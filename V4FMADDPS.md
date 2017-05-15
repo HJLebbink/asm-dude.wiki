@@ -34,3 +34,34 @@ src_base ← src_reg_id & ~3 // for src1 operand
 posneg ← 0 if negative form, 1 otherwise
 NFMA_PS(kl, vl, dest, k1, msrc, regs_loaded, src_base, posneg)
 ```
+
+That boils down to 64 float multiplications and 64 float additions (or subtractions)
+For posneg = 0:
+```
+reg[src_base+0] = [ a0, a1, ..., a15]  
+reg[src_base+1] = [ b0, b1, ..., b15]  
+reg[src_base+2] = [ c0, c1, ..., c15]  
+reg[src_base+3] = [ d0, d1, ..., d15]  
+
+msrc = [m0, m1, ..., m3]  
+
+DEST.f32[0]  -= ((a0  * m0) + (b0  * m1) + (c0  * m2) + (d0  * m3))
+DEST.f32[1]  -= ((a1  * m0) + (b1  * m1) + (c1  * m2) + (d1  * m3))
+DEST.f32[2]  -= ((a2  * m0) + (b2  * m1) + (c2  * m2) + (d2  * m3))
+DEST.f32[3]  -= ((a3  * m0) + (b3  * m1) + (c3  * m2) + (d3  * m3))
+DEST.f32[4]  -= ((a4  * m0) + (b4  * m1) + (c4  * m2) + (d4  * m3))
+DEST.f32[5]  -= ((a5  * m0) + (b5  * m1) + (c5  * m2) + (d5  * m3))
+DEST.f32[6]  -= ((a6  * m0) + (b6  * m1) + (c6  * m2) + (d6  * m3))
+DEST.f32[7]  -= ((a7  * m0) + (b7  * m1) + (c7  * m2) + (d7  * m3))
+DEST.f32[8]  -= ((a8  * m0) + (b8  * m1) + (c8  * m2) + (d8  * m3))
+DEST.f32[9]  -= ((a9  * m0) + (b9  * m1) + (c9  * m2) + (d9  * m3))
+DEST.f32[10] -= ((a10 * m0) + (b10 * m1) + (c10 * m2) + (d10 * m3))
+DEST.f32[11] -= ((a11 * m0) + (b11 * m1) + (c11 * m2) + (d11 * m3))
+DEST.f32[12] -= ((a12 * m0) + (b12 * m1) + (c12 * m2) + (d12 * m3))
+DEST.f32[13] -= ((a13 * m0) + (b13 * m1) + (c13 * m2) + (d13 * m3))
+DEST.f32[14] -= ((a14 * m0) + (b14 * m1) + (c14 * m2) + (d14 * m3))
+DEST.f32[15] -= ((a15 * m0) + (b15 * m1) + (c15 * m2) + (d15 * m3))
+
+
+
+
