@@ -35,7 +35,7 @@ posneg ← 0 if negative form, 1 otherwise
 NFMA_PS(kl, vl, dest, k1, msrc, regs_loaded, src_base, posneg)
 ```
 
-That boils down to 64 float multiplications and 64 float additions (or subtractions)
+That boils down to 64 float multiplications and 64 float additions (or subtractions).  
 For posneg = 0:
 ```
 reg[src_base+0] = [ a0, a1, ..., a15]  
@@ -43,7 +43,7 @@ reg[src_base+1] = [ b0, b1, ..., b15]
 reg[src_base+2] = [ c0, c1, ..., c15]  
 reg[src_base+3] = [ d0, d1, ..., d15]  
 
-msrc = [m0, m1, ..., m3]  
+msrc = [m0, m1, m2, m3]  
 
 DEST.f32[0]  -= ((a0  * m0) + (b0  * m1) + (c0  * m2) + (d0  * m3))
 DEST.f32[1]  -= ((a1  * m0) + (b1  * m1) + (c1  * m2) + (d1  * m3))
