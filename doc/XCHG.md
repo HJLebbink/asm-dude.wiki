@@ -1,0 +1,289 @@
+
+
+# XCHG
+
+<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+
+XCHG - Exchange Register/Memory with Register
+<table>
+	<tr>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>90+rw</td>
+		<td>XCHG AX, r16</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange r16 with AX.</td>
+	</tr>
+	<tr>
+		<td>90+rw</td>
+		<td>XCHG r16, AX</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange AX with r16.</td>
+	</tr>
+	<tr>
+		<td>90+rd</td>
+		<td>XCHG EAX, r32</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange r32 with EAX.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 90+rd</td>
+		<td>XCHG RAX, r64</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>N.E.</td>
+		<td>Exchange r64 with RAX.</td>
+	</tr>
+	<tr>
+		<td>90+rd</td>
+		<td>XCHG r32, EAX</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange EAX with r32.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 90+rd</td>
+		<td>XCHG r64, RAX</td>
+		<td>O</td>
+		<td>Valid</td>
+		<td>N.E.</td>
+		<td>Exchange RAX with r64.</td>
+	</tr>
+	<tr>
+		<td>86 /r</td>
+		<td>XCHG r/m8, r8</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange r8 (byte register) with byte from r/m8.</td>
+	</tr>
+	<tr>
+		<td>REX + 86 /r</td>
+		<td>XCHG r/m8*, r8*</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>N.E.</td>
+		<td>Exchange r8 (byte register) with byte from r/m8.</td>
+	</tr>
+	<tr>
+		<td>86 /r</td>
+		<td>XCHG r8, r/m8</td>
+		<td></td>
+		<td></td>
+		<td>Valid</td>
+		<td>Exchange byte from r/m8 with r8 (byte register).</td>
+	</tr>
+	<tr>
+		<td>REX + 86 /r</td>
+		<td>XCHG r8*, r/m8*</td>
+		<td></td>
+		<td></td>
+		<td>N.E.</td>
+		<td>Exchange byte from r/m8 with r8 (byte register).</td>
+	</tr>
+	<tr>
+		<td>87 /r</td>
+		<td>XCHG r/m16, r16</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange r16 with word from r/m16.</td>
+	</tr>
+	<tr>
+		<td>87 /r</td>
+		<td>XCHG r16, r/m16</td>
+		<td></td>
+		<td></td>
+		<td>Valid</td>
+		<td>Exchange word from r/m16 with r16.</td>
+	</tr>
+	<tr>
+		<td>87 /r</td>
+		<td>XCHG r/m32, r32</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Exchange r32 with doubleword from r/m32.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 87 /r</td>
+		<td>XCHG r/m64, r64</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>N.E.</td>
+		<td>Exchange r64 with quadword from r/m64.</td>
+	</tr>
+	<tr>
+		<td>87 /r</td>
+		<td>XCHG r32, r/m32</td>
+		<td></td>
+		<td></td>
+		<td>Valid</td>
+		<td>Exchange doubleword from r/m32 with r32.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 87 /r</td>
+		<td>XCHG r64, r/m64</td>
+		<td></td>
+		<td></td>
+		<td>N.E.</td>
+		<td>Exchange quadword from r/m64 with r64.</td>
+	</tr>
+</table>
+
+* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+<table>
+	<tr>
+		<td><b>Op/En</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>O</td>
+		<td>AX/EAX/RAX (r, w)</td>
+		<td>opcode + rd (r, w)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>O</td>
+		<td>opcode + rd (r, w)</td>
+		<td>AX/EAX/RAX (r, w)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>MR</td>
+		<td>ModRM:r/m (r, w)</td>
+		<td>ModRM:reg (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>RM</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+</table>
+
+
+
+### Description
+
+Exchanges the contents of the destination (first) and source (second) operands. The operands can be two general-
+purpose registers or a register and a memory location. If a memory operand is referenced, the processor’s locking
+protocol is automatically implemented for the duration of the exchange operation, regardless of the presence or
+absence of the LOCK prefix or of the value of the IOPL. (See the LOCK prefix description in this chapter for more
+information on the locking protocol.)
+
+This instruction is useful for implementing semaphores or similar data structures for process synchronization. (See
+“Bus Locking” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for
+more information on bus locking.)
+
+The XCHG instruction can also be used instead of the BSWAP instruction for 16-bit operands.
+
+In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
+access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
+the summary chart at the beginning of this section for encoding data and limits.
+NOTE
+
+XCHG (E)AX, (E)AX (encoded instruction byte is 90H) is an alias for NOP regardless of data size
+prefixes, including REX.W.
+
+
+### Operation
+
+```
+TEMP ← DEST;
+DEST ← SRC;
+SRC ← TEMP;
+
+```
+
+### Flags Affected
+
+
+None.
+
+
+### Protected Mode Exceptions
+
+
+\#GP(0)
+If either operand is in a non-writable segment.
+If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
+If the DS, ES, FS, or GS register contains a NULL segment selector.
+If a memory operand effective address is outside the SS segment limit.
+\#SS(0)
+If a page fault occurs.
+\#PF(fault-code)
+If alignment checking is enabled and an unaligned memory reference is made while the
+\#AC(0)
+current privilege level is 3.
+If the LOCK prefix is used but the destination is not a memory operand.
+\#UD
+
+
+### Real-Address Mode Exceptions
+
+
+\#GP
+If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
+\#SS
+If a memory operand effective address is outside the SS segment limit.
+\#UD
+If the LOCK prefix is used but the destination is not a memory operand.
+
+
+### Virtual-8086 Mode Exceptions
+
+
+\#GP(0)
+If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
+\#SS(0)
+If a memory operand effective address is outside the SS segment limit.
+\#PF(fault-code)
+If a page fault occurs.
+\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made.
+\#UD
+If the LOCK prefix is used but the destination is not a memory operand.
+
+
+### Compatibility Mode Exceptions
+
+
+Same exceptions as in protected mode.
+
+
+### 64-Bit Mode Exceptions
+
+
+\#SS(0)
+If a memory address referencing the SS segment is in a non-canonical form.
+\#GP(0)
+If the memory address is in a non-canonical form.
+\#PF(fault-code)
+If a page fault occurs.
+\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
+current privilege level is 3.
+\#UD
+If the LOCK prefix is used but the destination is not a memory operand.

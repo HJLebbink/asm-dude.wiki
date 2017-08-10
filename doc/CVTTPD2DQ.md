@@ -2,7 +2,9 @@
 
 # CVTTPD2DQ
 
-Convert with Truncation Packed Double-Precision Floating-Point Values to
+<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+
+CVTTPD2DQ - Convert with Truncation Packed Double-Precision Floating-Point Values to
 Packed Doubleword Integers
 <table>
 	<tr>
@@ -140,63 +142,63 @@ Figure 3-15.  VCVTTPD2DQ (VEX.256 encoded version)
 ```
 VCVTTPD2DQ (EVEX encoded versions) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
-FOR j  0 TO KL-1
-    i  j * 32
-    k  j * 64
+FOR j ← 0 TO KL-1
+    i ← j * 32
+    k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+31:i] 
+        THEN DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[k+63:k])
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+            ELSE
                             ; zeroing-masking
-                DEST[i+31:i]  0
+                DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL/2]  0
+DEST[MAX_VL-1:VL/2] ← 0
 VCVTTPD2DQ (EVEX encoded versions) when src operand is a memory source
 (KL, VL) = (2, 128), (4, 256), (8, 512)
-FOR j  0 TO KL-1
-    i  j * 32
-    k  j * 64
+FOR j ← 0 TO KL-1
+    i ← j * 32
+    k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN 
-            IF (EVEX.b = 1) 
+        THEN
+            IF (EVEX.b = 1)
             THEN
-                DEST[i+31:i] 
+                DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
-            ELSE 
-                DEST[i+31:i] 
+            ELSE
+                DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[k+63:k])
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+            ELSE
                             ; zeroing-masking
-                DEST[i+31:i]  0
+                DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL/2]  0
+DEST[MAX_VL-1:VL/2] ← 0
 VCVTTPD2DQ (VEX.256 encoded version)
-DEST[31:0] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
-DEST[63:32] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
-DEST[95:64] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[191:128])
-DEST[127:96] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[255:192)
-DEST[MAX_VL-1:128]0
+DEST[31:0] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
+DEST[63:32] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
+DEST[95:64] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[191:128])
+DEST[127:96] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[255:192)
+DEST[MAX_VL-1:128]←0
 VCVTTPD2DQ (VEX.128 encoded version)
-DEST[31:0] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
-DEST[63:32] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
-DEST[MAX_VL-1:64]0
+DEST[31:0] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
+DEST[63:32] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
+DEST[MAX_VL-1:64]←0
 CVTTPD2DQ (128-bit Legacy SSE version)
-DEST[31:0] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
-DEST[63:32] Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
-DEST[127:64] 0
+DEST[31:0] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0])
+DEST[63:32] ←Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[127:64])
+DEST[127:64] ←0
 DEST[MAX_VL-1:128] (unmodified)
 
 ```
@@ -221,10 +223,11 @@ CVTTPD2DQ __m128i _mm_cvttpd_epi32 (__m128d src);
 
 ### SIMD Floating-Point Exceptions
 
- Invalid, Precision
+Invalid, Precision
 
 
 ### Other Exceptions
+
 
 VEX-encoded instructions, see Exceptions Type 2;
 EVEX-encoded instructions, see Exceptions Type E2.

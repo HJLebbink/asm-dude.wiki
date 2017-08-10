@@ -1,8 +1,10 @@
 
 
-# KUNPCKBW/KUNPCKWD/KUNPCKDQ
+# KUNPCKBW / KUNPCKWD / KUNPCKDQ
 
-KUNPCKBW/KUNPCKWD/KUNPCKDQ - Unpack for Mask Registers
+<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+
+KUNPCKBW / KUNPCKWD / KUNPCKDQ - Unpack for Mask Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -91,6 +93,7 @@ None
 
 
 ### SIMD Floating-Point Exceptions
+
 
 None
 

@@ -1,0 +1,99 @@
+
+
+# UD
+
+<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+
+UD - Undefined Instruction
+<table>
+	<tr>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F FF</td>
+		<td>UD0</td>
+		<td>ZO</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Raise invalid opcode exception.</td>
+	</tr>
+	<tr>
+		<td>0F B9 /r</td>
+		<td>UD1 r32, r/m32</td>
+		<td></td>
+		<td></td>
+		<td>Valid</td>
+		<td>Raise invalid opcode exception.</td>
+	</tr>
+	<tr>
+		<td>0F 0B</td>
+		<td>UD2</td>
+		<td>ZO</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Raise invalid opcode exception.</td>
+	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Op/En</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>ZO</td>
+		<td>NA</td>
+		<td>NA</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>RM</td>
+		<td>ModRM:reg (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+</table>
+
+
+
+### Description
+
+Generates an invalid opcode exception. This instruction is provided for software testing to explicitly generate an
+invalid opcode exception. The opcodes for this instruction are reserved for this purpose.
+
+Other than raising the invalid opcode exception, this instruction has no effect on processor state or memory.
+
+Even though it is the execution of the UD instruction that causes the invalid opcode exception, the instruction
+pointer saved by delivery of the exception references the UD instruction (and not the following instruction).
+
+This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
+
+
+### Operation
+
+```
+\#UD (* Generates invalid opcode exception *);
+
+```
+
+### Flags Affected
+
+
+None.
+
+
+### Exceptions (All Operating Modes)
+
+
+\#UD
+Raises an invalid opcode exception in all operating modes.
