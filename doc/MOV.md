@@ -2,7 +2,7 @@
 
 # MOV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move
 <table>
@@ -398,20 +398,20 @@ beginning of this section for encoding data and limits.
 
 ```
 DEST ← SRC;
-Loading a segment register while in protected mode results in special checks and actions, as described in the
-following listing. These checks are performed on the segment selector and the segment descriptor to which it
+Loading a segment register while in protected mode results in special checks and actions, as described in the 
+following listing. These checks are performed on the segment selector and the segment descriptor to which it 
 points.
 IF SS is loaded
     THEN
         IF segment selector is NULL
-            THEN \#GP(0); FI;
-        IF segment selector index is outside descriptor table limits
+            THEN #GP(0); FI;
+        IF segment selector index is outside descriptor table limits 
         or segment selector's RPL ≠ CPL
         or segment is not a writable data segment
         or DPL ≠ CPL
-            THEN \#GP(selector); FI;
-        IF segment not marked present
-            THEN \#SS(selector);
+            THEN #GP(selector); FI;
+        IF segment not marked present 
+            THEN #SS(selector); 
             ELSE
             SS ← segment selector;
             SS ← segment descriptor; FI;
@@ -422,9 +422,9 @@ THEN
     or segment is not a data or readable code segment
     or ((segment is a data or nonconforming code segment)
     or ((RPL > DPL) and (CPL > DPL))
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
     IF segment not marked present
-        THEN \#NP(selector);
+        THEN #NP(selector);
         ELSE
             SegmentRegister ← segment selector;
             SegmentRegister ← segment descriptor; FI;
@@ -545,7 +545,7 @@ If the LOCK prefix is used.
 
 # MOV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move to/from Control Registers
 <table>
@@ -757,7 +757,7 @@ If the REX.R prefix is used to specify a register other than CR8.
 
 # MOV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move to/from Debug Registers
 <table>
@@ -852,8 +852,8 @@ opcode exception. See the summary chart at the beginning of this section for enc
 ```
 IF ((DE = 1) and (SRC or DEST = DR4 or DR5))
     THEN
-        \#UD;
-    ELSE
+        #UD;
+    ELSE 
         DEST ← SRC;
 FI;
 

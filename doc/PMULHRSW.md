@@ -2,7 +2,7 @@
 
 # PMULHRSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULHRSW -  Packed Multiply High with Round and Scale
 <table>
@@ -218,10 +218,10 @@ VPMULHRSW (EVEX encoded version)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             temp[31:0] ← ((SRC1[i+15:i] * SRC2[i+15:i]) >>14) + 1
             DEST[i+15:i] ← tmp[16:1]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*

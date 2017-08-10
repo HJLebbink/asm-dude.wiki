@@ -2,7 +2,7 @@
 
 # NEG
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 NEG - Two's Complement Negation
 <table>
@@ -92,9 +92,9 @@ the summary chart at the beginning of this section for encoding data and limits.
 ### Operation
 
 ```
-IF DEST = 0
+IF DEST = 0 
     THEN CF ← 0;
-    ELSE CF ← 1;
+    ELSE CF ← 1; 
 FI;
 DEST ← [– (DEST)]
 

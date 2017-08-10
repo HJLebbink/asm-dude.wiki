@@ -2,7 +2,7 @@
 
 # PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ - Unpack Low Data
 <table>
@@ -406,7 +406,7 @@ PUNPCKLDQ instruction with 64-bit operands:
 INTERLEAVE_BYTES_512b (SRC1, SRC2)
 TMP_DEST[255:0] ← INTERLEAVE_BYTES_256b(SRC1[255:0], SRC[255:0])
 TMP_DEST[511:256] ← INTERLEAVE_BYTES_256b(SRC1[511:256], SRC[511:256])
-INTERLEAVE_BYTES_256b (SRC1, SRC2)
+INTERLEAVE_BYTES_256b (SRC1, SRC2) 
 DEST[7:0] ← SRC1[7:0]
 DEST[15:8] ← SRC2[7:0]
 DEST[23:16] ← SRC1[15:8]
@@ -439,7 +439,7 @@ DEST[231:224] ← SRC1[183:176]
 DEST[239:232] ← SRC2[183:176]
 DEST[247:240] ← SRC1[191:184]
 DEST[255:248] ← SRC2[191:184]
-INTERLEAVE_BYTES (SRC1, SRC2)
+INTERLEAVE_BYTES (SRC1, SRC2) 
 DEST[7:0] ← SRC1[7:0]
 DEST[15:8] ← SRC2[7:0]
 DEST[23:16] ← SRC2[15:8]
@@ -537,7 +537,7 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← TMP_DEST[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -573,7 +573,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -616,7 +616,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
@@ -659,7 +659,7 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*

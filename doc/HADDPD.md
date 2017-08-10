@@ -2,7 +2,7 @@
 
 # HADDPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HADDPD - Packed Double-FP Horizontal Add
 <table>
@@ -163,7 +163,7 @@ HADDPD:
 __m128d _mm_hadd_pd (__m128d a, __m128d b);
 Exceptions
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (\#GP) will be generated.
+protection exception (#GP) will be generated. 
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
 

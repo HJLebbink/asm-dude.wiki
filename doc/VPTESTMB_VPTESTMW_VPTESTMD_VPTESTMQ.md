@@ -2,7 +2,7 @@
 
 # VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
 <table>
@@ -144,59 +144,59 @@ updated under the writemask.
 ### Operation
 
 ```
-VPTESTMB (EVEX encoded versions)
+VPTESTMB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] != 0)? 1 : 0;
-        ELSE
+        ELSE 
             DEST[j] = 0
                             ; zeroing-masking only
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMW (EVEX encoded versions)
+VPTESTMW (EVEX encoded versions) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] != 0)? 1 : 0;
-        ELSE
+        ELSE 
             DEST[j] = 0
                             ; zeroing-masking only
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMD (EVEX encoded versions)
+VPTESTMD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] != 0)? 1 : 0;
             ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] != 0)? 1 : 0;
             FI;
-        ELSE
+        ELSE 
             DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMQ (EVEX encoded versions)
+VPTESTMQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
             ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;
             FI;
-        ELSE
+        ELSE 
             DEST[j] ← 0
                             ; zeroing-masking only
     FI;

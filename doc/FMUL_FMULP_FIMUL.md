@@ -2,7 +2,7 @@
 
 # FMUL / FMULP / FIMUL
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FMUL / FMULP / FIMUL - Multiply
 <table>
@@ -188,8 +188,8 @@ IF Instruction = FIMUL
     ELSE (* Source operand is floating-point value *)
         DEST ← DEST ∗ SRC;
 FI;
-IF Instruction = FMULP
-    THEN
+IF Instruction = FMULP 
+    THEN 
         PopRegisterStack;
 FI;
 

@@ -2,7 +2,7 @@
 
 # MOVMSKPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVMSKPS - Extract Packed Single-Precision Floating-Point Sign Mask
 <table>
@@ -77,10 +77,10 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 ### Operation
 
 ```
-DEST[0] ← SRC[31];
-DEST[1] ← SRC[63];
-DEST[2] ← SRC[95];
-DEST[3] ← SRC[127];
+DEST[0] ← SRC[31]; 
+DEST[1] ← SRC[63]; 
+DEST[2] ← SRC[95]; 
+DEST[3] ← SRC[127]; 
 IF DEST = r32
     THEN DEST[31:4] ← ZeroExtend;
     ELSE DEST[63:4] ← ZeroExtend;

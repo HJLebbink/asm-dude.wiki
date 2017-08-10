@@ -2,7 +2,7 @@
 
 # DPPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DPPD -  Dot Product of Packed Double Precision Floating-Point Values
 <table>
@@ -90,19 +90,19 @@ If VDPPD is encoded with VEX.L= 1, an attempt to execute the instruction encoded
 
 ```
 DP_primitive (SRC1, SRC2)
-IF (imm8[4] = 1)
+IF (imm8[4] = 1) 
     THEN Temp1[63:0] ← DEST[63:0] * SRC[63:0]; // update SIMD exception flags
     ELSE Temp1[63:0] ← +0.0; FI;
-IF (imm8[5] = 1)
+IF (imm8[5] = 1) 
     THEN Temp1[127:64] ← DEST[127:64] * SRC[127:64]; // update SIMD exception flags
     ELSE Temp1[127:64] ← +0.0; FI;
 /* if unmasked exception reported, execute exception handler*/
 Temp2[63:0] ← Temp1[63:0] + Temp1[127:64]; // update SIMD exception flags
 /* if unmasked exception reported, execute exception handler*/
-IF (imm8[0] = 1)
+IF (imm8[0] = 1) 
     THEN DEST[63:0] ← Temp2[63:0];
     ELSE DEST[63:0] ← +0.0; FI;
-IF (imm8[1] = 1)
+IF (imm8[1] = 1) 
     THEN DEST[127:64] ← Temp2[63:0];
     ELSE DEST[127:64] ← +0.0; FI;
 DPPD (128-bit Legacy SSE version)

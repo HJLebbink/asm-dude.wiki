@@ -2,7 +2,7 @@
 
 # PSHUFB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSHUFB -  Packed Shuffle Bytes
 <table>
@@ -139,20 +139,20 @@ EVEX and VEX encoded version: Four/two in-lane 128-bit shuffles.
 ```
 PSHUFB (with 64 bit operands)
 TEMP ← DEST
-for i = 0 to 7 {
+for i = 0 to 7 { 
     if (SRC[(i * 8)+7] = 1 ) then
         DEST[(i*8)+7...(i*8)+0] ← 0;
-    else
+    else 
         index[2..0] ← SRC[(i*8)+2 .. (i*8)+0];
         DEST[(i*8)+7...(i*8)+0] ← TEMP[(index*8+7)..(index*8+0)];
     endif;
 }
 PSHUFB (with 128 bit operands)
 TEMP ← DEST
-for i = 0 to 15 {
+for i = 0 to 15 { 
     if (SRC[(i * 8)+7] = 1 ) then
         DEST[(i*8)+7..(i*8)+0] ← 0;
-    else
+     else 
         index[3..0] ← SRC[(i*8)+3 .. (i*8)+0];
         DEST[(i*8)+7..(i*8)+0] ← TEMP[(index*8+7)..(index*8+0)];
     endif
@@ -184,7 +184,7 @@ for i = 0 to 15 {
 }
 VPSHUFB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
-jmask ← (KL-1) & ~0xF
+jmask ← (KL-1) & ~0xF 
                             // 0x00, 0x10, 0x30 depending on the VL
 FOR j = 0 TO KL-1
                             // dest

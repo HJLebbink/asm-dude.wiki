@@ -2,7 +2,7 @@
 
 # SHRD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHRD - Double Precision Shift Right
 <table>
@@ -117,13 +117,13 @@ limits.
 ### Operation
 
 ```
-IF (In 64-Bit Mode and REX.W = 1)
+IF (In 64-Bit Mode and REX.W = 1) 
     THEN COUNT ← COUNT MOD 64;
     ELSE COUNT ← COUNT MOD 32;
 FI
 SIZE ← OperandSize;
 IF COUNT = 0
-    THEN
+    THEN 
         No operation;
     ELSE
         IF COUNT > SIZE

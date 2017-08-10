@@ -2,7 +2,7 @@
 
 # PMINUD / PMINUQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMINUD / PMINUQ - Minimum of Packed Unsigned Integers
 <table>
@@ -178,22 +178,22 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-            IF SRC1[i+31:i] < SRC2[31:0]
+            THEN 
+            IF SRC1[i+31:i] < SRC2[31:0] 
                 THEN DEST[i+31:i] ← SRC1[i+31:i];
-                ELSE DEST[i+31:i] ← SRC2[31:0];
+                ELSE DEST[i+31:i] ← SRC2[31:0]; 
             FI;
-            ELSE
-            IF SRC1[i+31:i] < SRC2[i+31:i]
+            ELSE 
+            IF SRC1[i+31:i] < SRC2[i+31:i] 
                 THEN DEST[i+31:i] ← SRC1[i+31:i];
-                ELSE DEST[i+31:i] ← SRC2[i+31:i];
+                ELSE DEST[i+31:i] ← SRC2[i+31:i]; 
             FI;
         FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -206,22 +206,22 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-            IF SRC1[i+63:i] < SRC2[63:0]
+            THEN 
+            IF SRC1[i+63:i] < SRC2[63:0] 
                 THEN DEST[i+63:i] ← SRC1[i+63:i];
-                ELSE DEST[i+63:i] ← SRC2[63:0];
+                ELSE DEST[i+63:i] ← SRC2[63:0]; 
             FI;
-            ELSE
-            IF SRC1[i+63:i] < SRC2[i+63:i]
+            ELSE 
+            IF SRC1[i+63:i] < SRC2[i+63:i] 
                 THEN DEST[i+63:i] ← SRC1[i+63:i];
-                ELSE DEST[i+63:i] ← SRC2[i+63:i];
+                ELSE DEST[i+63:i] ← SRC2[i+63:i]; 
             FI;
         FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

@@ -2,7 +2,7 @@
 
 # CBW / CWDE / CDQE
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CBW / CWDE / CDQE - Convert Byte to Word/Convert Word to Doubleword/Convert Doubleword to
 Quadword
@@ -80,7 +80,7 @@ this instruction (CDQE when promoted) to operate on 64-bit operands. In which ca
 
 ```
 IF OperandSize = 16 (* Instruction = CBW *)
-    THEN
+    THEN 
         AX ← SignExtend(AL);
     ELSE IF (OperandSize = 32, Instruction = CWDE)
         EAX ← SignExtend(AX); FI;

@@ -2,7 +2,7 @@
 
 # LAR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LAR - Load Access Rights Byte
 <table>
@@ -122,8 +122,8 @@ Table 3-52.  Segment and Gate Types
 
 ```
 IF Offset(SRC) > descriptor table limit
-    THEN
-        ZF ← 0;
+    THEN 
+        ZF ← 0; 
     ELSE
         SegmentDescriptor ← descriptor referenced by SRC;
         IF SegmentDescriptor(Type) ≠ conforming code segment

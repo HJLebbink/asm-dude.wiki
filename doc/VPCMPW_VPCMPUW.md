@@ -2,7 +2,7 @@
 
 # VPCMPW / VPCMPUW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCMPW / VPCMPUW - Compare Packed Word Values Into Mask
 <table>
@@ -101,13 +101,13 @@ Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseud
 
 ```
 CASE (COMPARISON PREDICATE) OF
-    0: OP ← EQ;
-    1: OP ← LT;
-    2: OP ← LE;
+    0: OP ← EQ; 
+    1: OP ← LT; 
+    2: OP ← LE; 
     3: OP ← FALSE;
     4: OP ← NEQ;
-    5: OP ← NLT;
-    6: OP ← NLE;
+    5: OP ← NLT; 
+    6: OP ← NLE; 
     7: OP ← TRUE;
 ESAC;
 VPCMPW (EVEX encoded versions)
@@ -115,14 +115,14 @@ VPCMPW (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             ICMP ← SRC1[i+15:i] OP SRC2[i+15:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
-            DEST[j] = 0
+            DEST[j] = 0 
                             ; zeroing-masking only
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -131,14 +131,14 @@ VPCMPUW (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             CMP ← SRC1[i+15:i] OP SRC2[i+15:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
-            DEST[j] = 0
+            DEST[j] = 0 
                             ; zeroing-masking only
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0

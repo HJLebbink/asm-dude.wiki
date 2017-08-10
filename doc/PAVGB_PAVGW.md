@@ -2,7 +2,7 @@
 
 # PAVGB / PAVGW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PAVGB / PAVGW - Average Packed Integers
 <table>
@@ -200,12 +200,12 @@ PAVGW (with 128-bit operands)
     (* Repeat operation performed for words 2 through 6 *)
     DEST[127:112] ← (SRC[127:112] + DEST[127:112] + 1) >> 1;
 VPAVGB (VEX.128 encoded version)
-    DEST[7:0] ← (SRC1[7:0] + SRC2[7:0] + 1) >> 1;
+    DEST[7:0] ← (SRC1[7:0] + SRC2[7:0] + 1) >> 1; 
     (* Repeat operation performed for bytes 2 through 15 *)
     DEST[127:120] ← (SRC1[127:120] + SRC2[127:120] + 1) >> 1
     DEST[VLMAX-1:128] ← 0
 VPAVGW (VEX.128 encoded version)
-    DEST[15:0] ← (SRC1[15:0] + SRC2[15:0] + 1) >> 1;
+    DEST[15:0] ← (SRC1[15:0] + SRC2[15:0] + 1) >> 1; 
     (* Repeat operation performed for 16-bit words 2 through 7 *)
     DEST[127:112] ← (SRC1[127:112] + SRC2[127:112] + 1) >> 1
     DEST[VLMAX-1:128] ← 0
@@ -223,7 +223,7 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← (SRC1[i+7:i] + SRC2[i+7:i] + 1) >> 1; (* Temp sum before shifting is 9 bits *)
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -241,7 +241,7 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← (SRC1[i+15:i] + SRC2[i+15:i] + 1) >> 1
                             ; (* Temp sum before shifting is 17 bits *)
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*

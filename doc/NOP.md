@@ -2,7 +2,7 @@
 
 # NOP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 NOP - No Operation
 <table>
@@ -82,11 +82,11 @@ instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 The one-byte NOP instruction is an alias mnemonic for the XCHG (E)AX, (E)AX instruction.
-The multi-byte NOP instruction performs no operation on supported processors and generates undefined opcode
+The multi-byte NOP instruction performs no operation on supported processors and generates undefined opcode 
 exception on processors that do not support the multi-byte NOP instruction.
-The memory operand form of the instruction allows software to create a byte sequence of “no operation” as one
-instruction. For situations where multiple-byte NOPs are needed, the recommended operations (32-bit mode and
-64-bit mode) are:
+The memory operand form of the instruction allows software to create a byte sequence of “no operation” as one 
+instruction. For situations where multiple-byte NOPs are needed, the recommended operations (32-bit mode and 
+64-bit mode) are: 
                     Table 4-12.  Recommended Multi-Byte Sequence of NOP Instruction
 <table>
 	<tr>

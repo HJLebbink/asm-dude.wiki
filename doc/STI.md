@@ -2,7 +2,7 @@
 
 # STI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STI - Set Interrupt Flag
 <table>
@@ -191,7 +191,7 @@ RET
 
 ```
 IF PE = 0  (* Executing in real-address mode *)
-    THEN
+    THEN 
         IF ← 1; (* Set Interrupt Flag *)
     ELSE  (* Executing in protected mode or virtual-8086 mode *)
         IF VM = 0  (* Executing in protected mode*)
@@ -201,25 +201,25 @@ IF PE = 0  (* Executing in real-address mode *)
                     IF ← 1;  (* Set Interrupt Flag *)
             ELSE
                 IF (IOPL < CPL) and (CPL = 3) and (PVI = 1)
-                    THEN
+                    THEN 
                         VIF ← 1;  (* Set Virtual Interrupt Flag *)
-                    ELSE
-                        \#GP(0);
+                    ELSE 
+                        #GP(0);
                 FI;
             FI;
             ELSE  (* Executing in Virtual-8086 mode *)
             IF IOPL = 3
                 THEN
                     IF ← 1;  (* Set Interrupt Flag *)
-            ELSE
+            ELSE 
                 IF ((IOPL < 3) and (VIP = 0) and (VME = 1))
                     THEN
                         VIF ← 1;  (* Set Virtual Interrupt Flag *)
                 ELSE
-                    \#GP(0); (* Trap to virtual-8086 monitor *)
+                    #GP(0); (* Trap to virtual-8086 monitor *)
                 FI;)
             FI;
-        FI;
+        FI; 
 FI;
 
 ```

@@ -2,7 +2,7 @@
 
 # VPCONFLICTD / Q
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCONFLICTD / Q - Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
 Memory/ Register
@@ -105,20 +105,20 @@ VPCONFLICTD
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j*32
-    IF MaskBit(j) OR *no writemask*THEN
+    IF MaskBit(j) OR *no writemask*THEN 
         FOR k ← 0 TO j-1
             m ← k*32
-            IF ((SRC[i+31:i] = SRC[m+31:m])) THEN
+            IF ((SRC[i+31:i] = SRC[m+31:m])) THEN 
             DEST[i+k] ← 1
-            ELSE
+            ELSE 
             DEST[i+k] ← 0
             FI
         ENDFOR
         DEST[i+31:i+j] ← 0
     ELSE
-        IF *merging-masking* THEN
+        IF *merging-masking* THEN 
             *DEST[i+31:i] remains unchanged*
-        ELSE
+        ELSE 
             DEST[i+31:i] ← 0
         FI
     FI
@@ -128,22 +128,22 @@ VPCONFLICTQ
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j*64
-    IF MaskBit(j) OR *no writemask*THEN
+    IF MaskBit(j) OR *no writemask*THEN 
         FOR k ← 0 TO j-1
             m ← k*64
-            IF ((SRC[i+63:i] = SRC[m+63:m])) THEN
+            IF ((SRC[i+63:i] = SRC[m+63:m])) THEN 
             DEST[i+k] ← 1
-            ELSE
+            ELSE 
             DEST[i+k] ← 0
             FI
         ENDFOR
         DEST[i+63:i+j] ← 0
     ELSE
-        IF *merging-masking* THEN
+        IF *merging-masking* THEN 
             *DEST[i+63:i] remains unchanged*
         ELSE
             DEST[i+63:i] ← 0
-        FI
+         FI
     FI
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0

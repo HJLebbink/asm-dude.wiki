@@ -2,7 +2,7 @@
 
 # PBLENDVB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PBLENDVB -  Variable Blend Packed Bytes
 <table>
@@ -238,7 +238,7 @@ ELSE DEST[255:248] ← SRC1[255:248]
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-(V)PBLENDVB:
+(V)PBLENDVB: 
 __m128i _mm_blendv_epi8 (__m128i v1, __m128i v2, __m128i mask);
 VPBLENDVB:
 __m256i _mm256_blendv_epi8 (__m256i v1, __m256i v2, __m256i mask);

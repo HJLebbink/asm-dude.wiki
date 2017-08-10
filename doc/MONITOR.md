@@ -2,7 +2,7 @@
 
 # MONITOR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MONITOR - Set Up Monitor Address
 <table>
@@ -57,9 +57,9 @@ The instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ### Operation
 
 ```
-MONITOR sets up an address range for the monitor hardware using the content of EAX (RAX in 64-bit mode) as an
-effective address and puts the monitor hardware in armed state. Always use memory of the write-back caching
-type. A store to the specified address range will trigger the monitor hardware. The content of ECX and EDX are
+MONITOR sets up an address range for the monitor hardware using the content of EAX (RAX in 64-bit mode) as an 
+effective address and puts the monitor hardware in armed state. Always use memory of the write-back caching 
+type. A store to the specified address range will trigger the monitor hardware. The content of ECX and EDX are 
 used to communicate other information to the monitor hardware.
 
 ```

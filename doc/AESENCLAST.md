@@ -2,7 +2,7 @@
 
 # AESENCLAST
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESENCLAST - Perform Last Round of an AES Encryption Flow
 <table>
@@ -73,14 +73,14 @@ register are zeroed.
 ### Operation
 
 ```
-AESENCLAST
+AESENCLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← ShiftRows( STATE );
 STATE ← SubBytes( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] (Unmodified)
-VAESENCLAST
+VAESENCLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← ShiftRows( STATE );

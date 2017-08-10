@@ -2,7 +2,7 @@
 
 # HSUBPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HSUBPS - Packed Single-FP Horizontal Subtract
 <table>
@@ -173,19 +173,19 @@ HSUBPS (128-bit Legacy SSE version)
 DEST[31:0] ← SRC1[31:0] - SRC1[63:32]
 DEST[63:32] ← SRC1[95:64] - SRC1[127:96]
 DEST[95:64] ← SRC2[31:0] - SRC2[63:32]
-DEST[127:96] ← SRC2[95:64] - SRC2[127:96]
+DEST[127:96] ← SRC2[95:64] - SRC2[127:96] 
 DEST[VLMAX-1:128] (Unmodified)
 VHSUBPS (VEX.128 encoded version)
 DEST[31:0] ← SRC1[31:0] - SRC1[63:32]
 DEST[63:32] ← SRC1[95:64] - SRC1[127:96]
 DEST[95:64] ← SRC2[31:0] - SRC2[63:32]
-DEST[127:96] ← SRC2[95:64] - SRC2[127:96]
+DEST[127:96] ← SRC2[95:64] - SRC2[127:96] 
 DEST[VLMAX-1:128] ← 0
 VHSUBPS (VEX.256 encoded version)
 DEST[31:0] ← SRC1[31:0] - SRC1[63:32]
 DEST[63:32] ← SRC1[95:64] - SRC1[127:96]
 DEST[95:64] ← SRC2[31:0] - SRC2[63:32]
-DEST[127:96] ← SRC2[95:64] - SRC2[127:96]
+DEST[127:96] ← SRC2[95:64] - SRC2[127:96] 
 DEST[159:128] ← SRC1[159:128] - SRC1[191:160]
 DEST[191:160] ← SRC1[223:192] - SRC1[255:224]
 DEST[223:192] ← SRC2[159:128] - SRC2[191:160]
@@ -201,7 +201,7 @@ __m128 _mm_hsub_ps(__m128 a, __m128 b);
 VHSUBPS: __m256 _mm256_hsub_ps (__m256 a, __m256 b);
 Exceptions
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (\#GP) will be generated.
+protection exception (#GP) will be generated.
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
 

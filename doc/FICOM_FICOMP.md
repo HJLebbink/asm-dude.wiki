@@ -2,7 +2,7 @@
 
 # FICOM / FICOMP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FICOM / FICOMP - Compare Integer
 <table>
@@ -109,9 +109,9 @@ CASE (relation of operands) OF
     Unordered:
                 C3, C2, C0 ← 111;
 ESAC;
-IF Instruction = FICOMP
-    THEN
-        PopRegisterStack;
+IF Instruction = FICOMP 
+    THEN 
+        PopRegisterStack; 
 FI;
 
 ```

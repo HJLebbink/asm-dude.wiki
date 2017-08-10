@@ -2,7 +2,7 @@
 
 # VFMADDSUB132PD / VFMADDSUB213PD / VFMADDSUB231PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFMADDSUB132PD / VFMADDSUB213PD / VFMADDSUB231PD - Fused Multiply-Alternating
 Add/Subtract of Packed Double-Precision Floating-Point Values
@@ -202,10 +202,10 @@ column.
 ### Operation
 
 ```
-In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no
+In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no 
 rounding).
-VFMADDSUB132PD DEST, SRC2, SRC3
-IF (VEX.128) THEN
+VFMADDSUB132PD DEST, SRC2, SRC3 
+IF (VEX.128) THEN 
     DEST[63:0] ←RoundFPControl_MXCSR(DEST[63:0]*SRC3[63:0] - SRC2[63:0])
     DEST[127:64] ←RoundFPControl_MXCSR(DEST[127:64]*SRC3[127:64] + SRC2[127:64])
     DEST[MAX_VL-1:128] ←0
@@ -215,8 +215,8 @@ ELSEIF (VEX.256)
     DEST[191:128] ←RoundFPControl_MXCSR(DEST[191:128]*SRC3[191:128] - SRC2[191:128])
     DEST[255:192] ←RoundFPControl_MXCSR(DEST[255:192]*SRC3[255:192] + SRC2[255:192]
 FI
-VFMADDSUB213PD DEST, SRC2, SRC3
-IF (VEX.128) THEN
+VFMADDSUB213PD DEST, SRC2, SRC3 
+IF (VEX.128) THEN 
     DEST[63:0] ←RoundFPControl_MXCSR(SRC2[63:0]*DEST[63:0] - SRC3[63:0])
     DEST[127:64] ←RoundFPControl_MXCSR(SRC2[127:64]*DEST[127:64] + SRC3[127:64])
     DEST[MAX_VL-1:128] ←0
@@ -226,8 +226,8 @@ ELSEIF (VEX.256)
     DEST[191:128] ←RoundFPControl_MXCSR(SRC2[191:128]*DEST[191:128] - SRC3[191:128])
     DEST[255:192] ←RoundFPControl_MXCSR(SRC2[255:192]*DEST[255:192] + SRC3[255:192]
 FI
-VFMADDSUB231PD DEST, SRC2, SRC3
-IF (VEX.128) THEN
+VFMADDSUB231PD DEST, SRC2, SRC3 
+IF (VEX.128) THEN 
     DEST[63:0] ←RoundFPControl_MXCSR(SRC2[63:0]*SRC3[63:0] - DEST[63:0])
     DEST[127:64] ←RoundFPControl_MXCSR(SRC2[127:64]*SRC3[127:64] + DEST[127:64])
     DEST[MAX_VL-1:128] ←0
@@ -242,24 +242,24 @@ VFMADDSUB132PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a re
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN DEST[i+63:i] ←
+            THEN DEST[i+63:i] ← 
                 RoundFPControl(DEST[i+63:i]*SRC3[i+63:i] - SRC2[i+63:i])
-            ELSE DEST[i+63:i] ←
+            ELSE DEST[i+63:i] ← 
                 RoundFPControl(DEST[i+63:i]*SRC3[i+63:i] + SRC2[i+63:i])
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -271,32 +271,32 @@ VFMADDSUB132PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a me
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN
-                IF (EVEX.b = 1)
+            THEN 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(DEST[i+63:i]*SRC3[63:0] - SRC2[i+63:i])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(DEST[i+63:i]*SRC3[i+63:i] - SRC2[i+63:i])
             FI;
-            ELSE
-                IF (EVEX.b = 1)
+            ELSE 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(DEST[i+63:i]*SRC3[63:0] + SRC2[i+63:i])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(DEST[i+63:i]*SRC3[i+63:i] + SRC2[i+63:i])
             FI;
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -308,24 +308,24 @@ VFMADDSUB213PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a re
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN DEST[i+63:i] ←
+            THEN DEST[i+63:i] ← 
                 RoundFPControl(SRC2[i+63:i]*DEST[i+63:i] - SRC3[i+63:i])
-            ELSE DEST[i+63:i] ←
+            ELSE DEST[i+63:i] ← 
                 RoundFPControl(SRC2[i+63:i]*DEST[i+63:i] + SRC3[i+63:i])
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -337,32 +337,32 @@ VFMADDSUB213PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a me
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN
-                IF (EVEX.b = 1)
+            THEN 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(SRC2[i+63:i]*DEST[i+63:i] - SRC3[63:0])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(SRC2[i+63:i]*DEST[i+63:i] - SRC3[i+63:i])
                 FI;
-            ELSE
-                IF (EVEX.b = 1)
+            ELSE 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(SRC2[i+63:i]*DEST[i+63:i] + SRC3[63:0])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                 RoundFPControl_MXCSR(SRC2[i+63:i]*DEST[i+63:i] + SRC3[i+63:i])
                 FI;
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -374,24 +374,24 @@ VFMADDSUB231PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a re
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN DEST[i+63:i] ←
+            THEN DEST[i+63:i] ← 
                 RoundFPControl(SRC2[i+63:i]*SRC3[i+63:i] - DEST[i+63:i])
-            ELSE DEST[i+63:i] ←
+            ELSE DEST[i+63:i] ← 
                 RoundFPControl(SRC2[i+63:i]*SRC3[i+63:i] + DEST[i+63:i])
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -403,32 +403,32 @@ VFMADDSUB231PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a me
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF j *is even*
-            THEN
-                IF (EVEX.b = 1)
+            THEN 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                     RoundFPControl_MXCSR(SRC2[i+63:i]*SRC3[63:0] - DEST[i+63:i])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                     RoundFPControl_MXCSR(SRC2[i+63:i]*SRC3[i+63:i] - DEST[i+63:i])
                 FI;
-            ELSE
-                IF (EVEX.b = 1)
+            ELSE 
+                IF (EVEX.b = 1) 
                     THEN
-                        DEST[i+63:i] ←
+                        DEST[i+63:i] ← 
                     RoundFPControl_MXCSR(SRC2[i+63:i]*SRC3[63:0] + DEST[i+63:i])
-                    ELSE
-                        DEST[i+63:i] ←
+                    ELSE 
+                        DEST[i+63:i] ← 
                     RoundFPControl_MXCSR(SRC2[i+63:i]*SRC3[i+63:i] + DEST[i+63:i])
                 FI;
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

@@ -2,7 +2,7 @@
 
 # DAS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DAS - Decimal Adjust AL after Subtraction
 <table>
@@ -59,15 +59,15 @@ This instruction executes as described above in compatibility mode and legacy mo
 ```
 IF 64-Bit Mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         old_AL ← AL;
         old_CF ← CF;
         CF ← 0;
         IF (((AL AND 0FH) > 9) or AF = 1)
-        
+         
             THEN
-        
+         
             AL ← AL - 6;
             CF ← old_CF or (Borrow from AL ← AL − 6);
             AF ← 1;
@@ -75,13 +75,13 @@ IF 64-Bit Mode
             AF ← 0;
         FI;
         IF ((old_AL > 99H) or (old_CF = 1))
-            THEN
+             THEN
             AL ← AL − 60H;
             CF ← 1;
         FI;
 FI;
 Example
-SUB
+SUB 
         AL, BL  Before: AL = 35H, BL = 47H, EFLAGS(OSZAPC) = XXXXXX
             After: AL = EEH, BL = 47H, EFLAGS(0SZAPC) = 010111
 DAA

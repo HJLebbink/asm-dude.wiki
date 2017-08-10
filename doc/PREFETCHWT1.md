@@ -2,7 +2,7 @@
 
 # PREFETCHWT1
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PREFETCHWT1 - Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
 <table>
@@ -75,8 +75,8 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ### Operation
 
 ```
-PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request
-for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a
+PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
+for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
 Prefetch (m8, Level = 1, EXCLUSIVE=1);
 

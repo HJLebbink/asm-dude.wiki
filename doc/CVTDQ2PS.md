@@ -2,7 +2,7 @@
 
 # CVTDQ2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTDQ2PS - Convert Packed Doubleword Integers to Packed Single-Precision Floating-Point
 Values
@@ -111,12 +111,12 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions wi
 ```
 VCVTDQ2PS (EVEX encoded versions) when SRC operand is a register
 (KL, VL) = (4, 128), (8, 256), (16, 512)
-IF (VL = 512) AND (EVEX.b = 1)
+IF (VL = 512) AND (EVEX.b = 1) 
     THEN
-        SET_RM(EVEX.RC);
+        SET_RM(EVEX.RC); 
                             ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
-    ELSE
-        SET_RM(MXCSR.RM);
+    ELSE 
+        SET_RM(MXCSR.RM); 
                             ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
 FI;
 FOR j ← 0 TO KL-1
@@ -124,11 +124,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ←
             Convert_Integer_To_Single_Precision_Floating_Point(SRC[i+31:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -140,20 +140,20 @@ VCVTDQ2PS (EVEX encoded versions) when SRC operand is a memory source
 FOR j ← 0 TO KL-1
     i ←j * 32
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
                 DEST[i+31:i] ←
             Convert_Integer_To_Single_Precision_Floating_Point(SRC[31:0])
-            ELSE
+            ELSE 
                 DEST[i+31:i] ←
             Convert_Integer_To_Single_Precision_Floating_Point(SRC[i+31:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

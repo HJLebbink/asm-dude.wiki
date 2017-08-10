@@ -2,7 +2,7 @@
 
 # REP / REPE / REPZ / REPNE / REPNZ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 REP / REPE / REPZ / REPNE / REPNZ - Repeat String Operation Prefix
 <table>
@@ -492,15 +492,15 @@ ware should ensure the write to the memory location does not cause an exception 
 
 ```
 IF AddressSize = 16
-THEN
-Use CX for CountReg;
-Implicit Source/Dest operand for memory use of SI/DI;
-ELSE IF AddressSize = 64
-THEN Use RCX for CountReg;
-Implicit Source/Dest operand for memory use of RSI/RDI;
-ELSE
-Use ECX for CountReg;
-Implicit Source/Dest operand for memory use of ESI/EDI;
+    THEN
+        Use CX for CountReg;
+        Implicit Source/Dest operand for memory use of SI/DI;
+    ELSE IF AddressSize = 64
+        THEN Use RCX for CountReg; 
+        Implicit Source/Dest operand for memory use of RSI/RDI;
+    ELSE
+        Use ECX for CountReg;
+        Implicit Source/Dest operand for memory use of ESI/EDI;
 FI;
 WHILE CountReg ≠ 0
     DO

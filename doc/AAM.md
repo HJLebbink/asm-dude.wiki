@@ -2,7 +2,7 @@
 
 # AAM
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAM - ASCII Adjust AX After Multiply
 <table>
@@ -73,7 +73,7 @@ This instruction executes as described in compatibility mode and legacy mode. It
 ```
 IF 64-Bit Mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         tempAL ← AL;
         AH ← tempAL / imm8; (* imm8 is set to 0AH for the AAM mnemonic *)

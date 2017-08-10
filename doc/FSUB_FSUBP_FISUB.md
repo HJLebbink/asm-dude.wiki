@@ -2,7 +2,7 @@
 
 # FSUB / FSUBP / FISUB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSUB / FSUBP / FISUB - Subtract
 <table>
@@ -174,8 +174,8 @@ IF Instruction = FISUB
     ELSE (* Source operand is floating-point value *)
         DEST ← DEST − SRC;
 FI;
-IF Instruction = FSUBP
-    THEN
+IF Instruction = FSUBP 
+    THEN 
         PopRegisterStack;
 FI;
 

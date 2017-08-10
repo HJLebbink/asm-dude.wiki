@@ -2,7 +2,7 @@
 
 # MOVSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVSS - Move or Merge Scalar Single-Precision Floating-Point Value
 <table>
@@ -191,11 +191,11 @@ VMOVSS (EVEX.NDS.LIG.F3.0F.W0 11 /r when the source operand is memory and the de
 IF k1[0] or *no writemask*
             DEST[31:0] ← SRC[31:0]
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] ← 0
         FI;
@@ -206,18 +206,18 @@ IF k1[0] or *no writemask*
     THEN
             DEST[31:0] ← SRC[31:0]
     ELSE
-            *DEST[31:0] remains unchanged*
+            *DEST[31:0] remains unchanged* 
                             ; merging-masking
 FI;
 VMOVSS (EVEX.NDS.LIG.F3.0F.W0 10/11 /r where the source and destination are XMM registers)
 IF k1[0] or *no writemask*
     THEN
             DEST[31:0] ← SRC2[31:0]
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] ← 0
         FI;
@@ -250,11 +250,11 @@ DEST[MAX_VL-1:128] (Unmodified)
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-VMOVSS __m128 _mm_mask_load_ss(__m128 s, __mmask8 k, float * p);
-VMOVSS __m128 _mm_maskz_load_ss( __mmask8 k, float * p);
-VMOVSS __m128 _mm_mask_move_ss(__m128 sh, __mmask8 k, __m128 sl, __m128 a);
-VMOVSS __m128 _mm_maskz_move_ss( __mmask8 k, __m128 s, __m128 a);
-VMOVSS void _mm_mask_store_ss(float * p, __mmask8 k, __m128 a);
+VMOVSS __m128 _mm_mask_load_ss(__m128 s, __mmask8 k, float * p); 
+VMOVSS __m128 _mm_maskz_load_ss( __mmask8 k, float * p); 
+VMOVSS __m128 _mm_mask_move_ss(__m128 sh, __mmask8 k, __m128 sl, __m128 a); 
+VMOVSS __m128 _mm_maskz_move_ss( __mmask8 k, __m128 s, __m128 a); 
+VMOVSS void _mm_mask_store_ss(float * p, __mmask8 k, __m128 a); 
 MOVSS __m128 _mm_load_ss(float * p)
 MOVSS void_mm_store_ss(float * p, __m128 a)
 MOVSS __m128 _mm_move_ss(__m128 a, __m128 b)

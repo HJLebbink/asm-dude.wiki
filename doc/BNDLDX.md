@@ -2,7 +2,7 @@
 
 # BNDLDX
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDLDX - Load Extended Bounds Using Address Translation
 <table>
@@ -77,16 +77,16 @@ Outside 64-bit mode
 A_BDE[31:0] ← (Zero_extend32(base[31:12] « 2) + (BNDCFG[31:12] «12 );
 A_BT[31:0] ← LoadFrom(A_BDE );
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H;
-    \#BR;
+    BNDSTATUS ← A_BDE | 02H; 
+    #BR; 
 FI;
 A_BTE[31:0] ← (Zero_extend32(base[11:2] « 4) + (A_BT[31:2] « 2 );
 Temp_lb[31:0] ← LoadFrom(A_BTE);
 Temp_ub[31:0] ← LoadFrom(A_BTE + 4);
 Temp_ptr[31:0] ← LoadFrom(A_BTE + 8);
 IF Temp_ptr equal ptr_value Then
-    BND.LB ← Temp_lb;
-    BND.UB ← Temp_ub;
+    BND.LB ← Temp_lb; 
+    BND.UB ← Temp_ub; 
 ELSE
     BND.LB ← 0;
     BND.UB ← 0;
@@ -95,16 +95,16 @@ In 64-bit mode
 A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:20] «12 );1
 A_BT[63:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H;
-    \#BR;
+    BNDSTATUS ← A_BDE | 02H; 
+    #BR; 
 FI;
 A_BTE[63:0] ← (Zero_extend64(base[19:3] « 5) + (A_BT[63:3] « 3 );
 Temp_lb[63:0] ← LoadFrom(A_BTE);
 Temp_ub[63:0] ← LoadFrom(A_BTE + 8);
 Temp_ptr[63:0] ← LoadFrom(A_BTE + 16);
 IF Temp_ptr equal ptr_value Then
-    BND.LB ← Temp_lb;
-    BND.UB ← Temp_ub;
+    BND.LB ← Temp_lb; 
+    BND.UB ← Temp_ub; 
 ELSE
     BND.LB ← 0;
     BND.UB ← 0;

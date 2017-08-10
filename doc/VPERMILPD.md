@@ -2,7 +2,7 @@
 
 # VPERMILPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 <table>
@@ -233,17 +233,17 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
+DEST[MAX_VL-1:VL] ←0 
 VPERMILPD (256-bit immediate version)
 IF (imm8[0] = 0) THEN DEST[63:0]←SRC1[63:0]
 IF (imm8[0] = 1) THEN DEST[63:0]←SRC1[127:64]
@@ -293,11 +293,11 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

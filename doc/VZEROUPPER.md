@@ -2,7 +2,7 @@
 
 # VZEROUPPER
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VZEROUPPER - Zero Upper Bits of YMM Registers
 <table>
@@ -56,7 +56,7 @@ mode only the lower 8 registers are modified.
 ### Operation
 
 ```
-VZEROUPPER
+VZEROUPPER 
 IF (64-bit mode)
     YMM0[VLMAX-1:128] ← 0
     YMM1[VLMAX-1:128] ← 0
@@ -92,7 +92,7 @@ FI
 
 ```
 VZEROUPPER:
-_mm256_zeroupper()
+ _mm256_zeroupper()
 
 ```
 

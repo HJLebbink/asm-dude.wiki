@@ -2,7 +2,7 @@
 
 # PCLMULQDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCLMULQDQ -  Carry-Less Multiplication Quadword
 <table>
@@ -131,13 +131,13 @@ Table 4-14.  Pseudo-Op and PCLMULQDQ Implementation
 
 ```
 PCLMULQDQ
-IF (Imm8[0] = 0 )
+IF (Imm8[0] = 0 ) 
     THEN
         TEMP1 ← SRC1 [63:0];
     ELSE
         TEMP1 ← SRC1 [127:64];
 FI
-IF (Imm8[4] = 0 )
+IF (Imm8[4] = 0 ) 
     THEN
         TEMP2 ← SRC2 [63:0];
     ELSE
@@ -159,14 +159,14 @@ For i = 64 to 126 {
 }
 DEST[127] ← 0;
 DEST[VLMAX-1:128] (Unmodified)
-VPCLMULQDQ
-IF (Imm8[0] = 0 )
+VPCLMULQDQ 
+IF (Imm8[0] = 0 ) 
     THEN
         TEMP1 ← SRC1 [63:0];
     ELSE
         TEMP1 ← SRC1 [127:64];
 FI
-IF (Imm8[4] = 0 )
+IF (Imm8[4] = 0 ) 
     THEN
         TEMP2 ← SRC2 [63:0];
     ELSE
@@ -194,7 +194,7 @@ DEST[VLMAX-1:127] ← 0;
 
 ```
 (V)PCLMULQDQ:
-__m128i  _mm_clmulepi64_si128 (__m128i, __m128i, const int)
+ __m128i  _mm_clmulepi64_si128 (__m128i, __m128i, const int)
 
 ```
 

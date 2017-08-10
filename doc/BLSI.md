@@ -2,7 +2,7 @@
 
 # BLSI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLSI -  Extract Lowest Set Isolated Bit
 <table>
@@ -62,7 +62,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 ### Operation
 
 ```
-temp ← (-SRC) bitwiseAND (SRC);
+temp ← (-SRC) bitwiseAND (SRC); 
 SF ← temp[OperandSize -1];
 ZF ← (temp = 0);
 IF SRC = 0

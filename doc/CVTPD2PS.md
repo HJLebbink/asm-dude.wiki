@@ -2,7 +2,7 @@
 
 # CVTPD2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPD2PS - Convert Packed Double-Precision Floating-Point Values to Packed Single-Precision
 Floating-Point Values
@@ -141,23 +141,23 @@ Figure 3-13.  VCVTPD2PS (VEX.256 encoded version)
 ```
 VCVTPD2PS (EVEX encoded version) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
-IF (VL = 512) AND (EVEX.b = 1)
+IF (VL = 512) AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+31:i] ← Convert_Double_Precision_Floating_Point_To_Single_Precision_Floating_Point(SRC[k+63:k])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -170,18 +170,18 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
                 DEST[i+31:i] ←Convert_Double_Precision_Floating_Point_To_Single_Precision_Floating_Point(SRC[63:0])
-            ELSE
+            ELSE 
                 DEST[i+31:i] ← Convert_Double_Precision_Floating_Point_To_Single_Precision_Floating_Point(SRC[k+63:k])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

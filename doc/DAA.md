@@ -2,7 +2,7 @@
 
 # DAA
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DAA - Decimal Adjust AL after Addition
 <table>
@@ -59,33 +59,33 @@ This instruction executes as described above in compatibility mode and legacy mo
 ```
 IF 64-Bit Mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         old_AL ← AL;
         old_CF ← CF;
         CF ← 0;
         IF (((AL AND 0FH) > 9) or AF = 1)
-            THEN
-            AL ← AL + 6;
-            CF ← old_CF or (Carry from AL ← AL + 6);
-            AF ← 1;
-
-            ELSE
-
-            AF ← 0;
+             THEN
+             AL ← AL + 6;
+             CF ← old_CF or (Carry from AL ← AL + 6);
+             AF ← 1;
+ 
+             ELSE
+ 
+             AF ← 0;
         FI;
         IF ((old_AL > 99H) or (old_CF = 1))
-
+ 
             THEN
-            AL ← AL + 60H;
-
-            CF ← 1;
+             AL ← AL + 60H;
+ 
+             CF ← 1;
             ELSE
-            CF ← 0;
+             CF ← 0;
         FI;
 FI;
 Example
-ADD
+ADD 
         AL, BL  Before: AL=79H BL=35H EFLAGS(OSZAPC)=XXXXXX
             After: AL=AEH BL=35H EFLAGS(0SZAPC)=110000
 DAA

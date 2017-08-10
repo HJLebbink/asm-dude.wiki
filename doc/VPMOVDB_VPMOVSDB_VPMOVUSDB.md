@@ -2,7 +2,7 @@
 
 # VPMOVDB / VPMOVSDB / VPMOVUSDB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
 <table>
@@ -123,7 +123,7 @@ VPMOVDB instruction (EVEX encoded versions) when dest is a register
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← TruncateDoubleWordToByte (SRC[m+31:m])
-            ELSE
+            ELSE 
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*
@@ -152,7 +152,7 @@ VPMOVSDB instruction (EVEX encoded versions) when dest is a register
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateSignedDoubleWordToByte (SRC[m+31:m])
-            ELSE
+            ELSE 
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*
@@ -181,7 +181,7 @@ VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateUnsignedDoubleWordToByte (SRC[m+31:m])
-            ELSE
+            ELSE 
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*

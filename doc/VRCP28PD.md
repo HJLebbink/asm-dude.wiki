@@ -2,7 +2,7 @@
 
 # VRCP28PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP28PD - Approximation to the Reciprocal of Packed Double-Precision Floating-Point Values
 with Less Than 2^-28 Relative Error
@@ -66,7 +66,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 ### Operation
 
 ```
-VRCP28PD (EVEX encoded versions)
+VRCP28PD (EVEX encoded versions) 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -75,11 +75,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← RCP_28_DP(1.0/SRC[63:0]);
             ELSE DEST[i+63:i] ← RCP_28_DP(1.0/SRC[i+63:i]);
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] ← 0
         FI;

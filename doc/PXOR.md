@@ -2,7 +2,7 @@
 
 # PXOR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PXOR - Logical Exclusive OR
 <table>
@@ -164,7 +164,7 @@ DEST[VLMAX-1:128] ← 0
 VPXOR (VEX.256 encoded version)
 DEST ← SRC1 XOR SRC2
 DEST[VLMAX-1:256] ← 0
-VPXORD (EVEX encoded versions)
+VPXORD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -173,18 +173,18 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE XOR SRC2[31:0]
             ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE XOR SRC2[i+31:i]
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0] ← 0
         FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPXORQ (EVEX encoded versions)
+VPXORQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -193,11 +193,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[63:0]
             ELSE DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[i+63:i]
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI;

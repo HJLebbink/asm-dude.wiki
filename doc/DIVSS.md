@@ -2,7 +2,7 @@
 
 # DIVSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIVSS - Divide Scalar Single-Precision Floating-Point Values
 <table>
@@ -99,17 +99,17 @@ VDIVSS (EVEX encoded version)
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
             DEST[31:0] ← SRC1[31:0] / SRC2[31:0]
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] ← 0
         FI;

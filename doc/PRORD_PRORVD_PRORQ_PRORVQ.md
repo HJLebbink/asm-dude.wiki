@@ -2,7 +2,7 @@
 
 # PRORD / PRORVD / PRORQ / PRORVQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PRORD / PRORVD / PRORQ / PRORVQ - Bit Rotate  Right
 <table>
@@ -165,12 +165,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← RIGHT_ROTATE_DWORDS( SRC1[31:0], imm8)
             ELSE DEST[i+31:i] ← RIGHT_ROTATE_DWORDS(SRC1[i+31:i], imm8)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -185,12 +185,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← RIGHT_ROTATE_DWORDS(SRC1[i+31:i], SRC2[31:0])
             ELSE DEST[i+31:i] ← RIGHT_ROTATE_DWORDS(SRC1[i+31:i], SRC2[i+31:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -205,12 +205,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← RIGHT_ROTATE_QWORDS(SRC1[63:0], imm8)
             ELSE DEST[i+63:i] ← RIGHT_ROTATE_QWORDS(SRC1[i+63:i], imm8])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;
@@ -225,12 +225,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← RIGHT_ROTATE_QWORDS(SRC1[i+63:i], SRC2[63:0])
             ELSE DEST[i+63:i] ← RIGHT_ROTATE_QWORDS(SRC1[i+63:i], SRC2[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;

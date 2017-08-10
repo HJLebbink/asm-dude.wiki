@@ -2,7 +2,7 @@
 
 # FSUBR / FSUBRP / FISUBR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSUBR / FSUBRP / FISUBR - Reverse Subtract
 <table>
@@ -177,8 +177,8 @@ IF Instruction = FISUBR
         DEST ← ConvertToDoubleExtendedPrecisionFP(SRC) − DEST;
     ELSE (* Source operand is floating-point value *)
         DEST ← SRC − DEST; FI;
-IF Instruction = FSUBRP
-    THEN
+IF Instruction = FSUBRP 
+    THEN 
         PopRegisterStack; FI;
 
 ```

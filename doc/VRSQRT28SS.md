@@ -2,7 +2,7 @@
 
 # VRSQRT28SS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT28SS - Approximation to the Reciprocal Square Root of Scalar Single-Precision Floating-
 Point Value with Less Than 2^-28 Relative Error
@@ -66,14 +66,14 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 ### Operation
 
 ```
-VRSQRT28SS (EVEX encoded versions)
+VRSQRT28SS (EVEX encoded versions) 
     IF k1[0] OR *no writemask* THEN
-            DEST[31: 0] ← (1.0/ SQRT(SRC[31: 0]));
-    ELSE
+             DEST[31: 0] ← (1.0/ SQRT(SRC[31: 0]));
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31: 0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31: 0] ← 0
         FI;

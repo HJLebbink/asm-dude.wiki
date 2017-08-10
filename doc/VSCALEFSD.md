@@ -2,7 +2,7 @@
 
 # VSCALEFSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSCALEFSD - Scale Scalar Float64 Values With Float64 Values
 <table>
@@ -78,16 +78,16 @@ VSCALEFSD (EVEX encoded version)
 IF (EVEX.b= 1) and SRC2 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] OR *no writemask*
     THEN DEST[63:0] ← SCALE(SRC1[63:0], SRC2[63:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI

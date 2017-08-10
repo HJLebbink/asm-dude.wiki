@@ -2,7 +2,7 @@
 
 # PHSUBW / PHSUBD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHSUBW / PHSUBD -  Packed Horizontal Subtract
 <table>
@@ -131,19 +131,19 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 ### Operation
 
 ```
-PHSUBW (with 64-bit operands)
-    mm1[15-0] = mm1[15-0] - mm1[31-16];
-    mm1[31-16] = mm1[47-32] - mm1[63-48];
+PHSUBW (with 64-bit operands) 
+    mm1[15-0] = mm1[15-0] - mm1[31-16]; 
+    mm1[31-16] = mm1[47-32] - mm1[63-48]; 
     mm1[47-32] = mm2/m64[15-0] - mm2/m64[31-16];
-    mm1[63-48] = mm2/m64[47-32] - mm2/m64[63-48];
+    mm1[63-48] = mm2/m64[47-32] - mm2/m64[63-48]; 
 PHSUBW (with 128-bit operands)
-    xmm1[15-0] = xmm1[15-0] - xmm1[31-16];
-    xmm1[31-16] = xmm1[47-32] - xmm1[63-48];
-    xmm1[47-32] = xmm1[79-64] - xmm1[95-80];
-    xmm1[63-48] = xmm1[111-96] - xmm1[127-112];
-    xmm1[79-64] = xmm2/m128[15-0] - xmm2/m128[31-16];
-    xmm1[95-80] = xmm2/m128[47-32] - xmm2/m128[63-48];
-    xmm1[111-96] = xmm2/m128[79-64] - xmm2/m128[95-80];
+    xmm1[15-0] = xmm1[15-0] - xmm1[31-16]; 
+    xmm1[31-16] = xmm1[47-32] - xmm1[63-48]; 
+    xmm1[47-32] = xmm1[79-64] - xmm1[95-80]; 
+    xmm1[63-48] = xmm1[111-96] - xmm1[127-112]; 
+    xmm1[79-64] = xmm2/m128[15-0] - xmm2/m128[31-16]; 
+    xmm1[95-80] = xmm2/m128[47-32] - xmm2/m128[63-48]; 
+    xmm1[111-96] = xmm2/m128[79-64] - xmm2/m128[95-80]; 
     xmm1[127-112] = xmm2/m128[111-96] - xmm2/m128[127-112];
 VPHSUBW (VEX.128 encoded version)
 DEST[15:0] ← SRC1[15:0] - SRC1[31:16]
@@ -176,10 +176,10 @@ PHSUBD (with 64-bit operands)
     mm1[31-0] = mm1[31-0] - mm1[63-32];
     mm1[63-32] = mm2/m64[31-0] - mm2/m64[63-32];
 PHSUBD (with 128-bit operands)
-    xmm1[31-0] = xmm1[31-0] - xmm1[63-32];
-    xmm1[63-32] = xmm1[95-64] - xmm1[127-96];
-    xmm1[95-64] = xmm2/m128[31-0] - xmm2/m128[63-32];
-    xmm1[127-96] = xmm2/m128[95-64] - xmm2/m128[127-96];
+    xmm1[31-0] = xmm1[31-0] - xmm1[63-32]; 
+    xmm1[63-32] = xmm1[95-64] - xmm1[127-96]; 
+    xmm1[95-64] = xmm2/m128[31-0] - xmm2/m128[63-32]; 
+    xmm1[127-96] = xmm2/m128[95-64] - xmm2/m128[127-96]; 
 VPHSUBD (VEX.128 encoded version)
 DEST[31-0] ← SRC1[31-0] - SRC1[63-32]
 DEST[63-32] ← SRC1[95-64] - SRC1[127-96]
@@ -197,13 +197,13 @@ DEST[223:192] ← SRC2[159:128] - SRC2[191:160]
 DEST[255:224] ← SRC2[223:192] - SRC2[255:224]
 Intel C/C++ Compiler Intrinsic Equivalents
 PHSUBW:
-            __m64 _mm_hsub_pi16 (__m64 a, __m64 b)
+             __m64 _mm_hsub_pi16 (__m64 a, __m64 b)
 PHSUBD:
-            __m64 _mm_hsub_pi32 (__m64 a, __m64 b)
+             __m64 _mm_hsub_pi32 (__m64 a, __m64 b)
 (V)PHSUBW:
-            __m128i _mm_hsub_epi16 (__m128i a, __m128i b)
+             __m128i _mm_hsub_epi16 (__m128i a, __m128i b)
 (V)PHSUBD:
-            __m128i _mm_hsub_epi32 (__m128i a, __m128i b)
+             __m128i _mm_hsub_epi32 (__m128i a, __m128i b)
 VPHSUBW:
             __m256i _mm256_hsub_epi16 (__m256i a, __m256i b)
 VPHSUBD:

@@ -2,7 +2,7 @@
 
 # VFPCLASSPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFPCLASSPD - Tests Types Of a Packed Float64 Values
 <table>
@@ -137,7 +137,7 @@ CheckFPClassDP (tsrc[63:0], imm8[7:0]){
     NegNum  ← tsrc[63];
     IF (tsrc[62:52]=07FFh) Then ExpAllOnes ← 1; FI;
     IF (tsrc[62:52]=0h) Then ExpAllZeros ← 1;
-    IF (ExpAllZeros AND MXCSR.DAZ) Then
+    IF (ExpAllZeros AND MXCSR.DAZ) Then 
         MantAllZeros ← 1;
     ELSIF (tsrc[51:0]=0h) Then
         MantAllZeros ← 1;
@@ -163,11 +163,11 @@ VFPCLASSPD (EVEX Encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b == 1) AND (SRC *is memory*)
             THEN
                 DEST[j] ← CheckFPClassDP(SRC1[63:0], imm8[7:0]);
-            ELSE
+            ELSE 
                 DEST[j] ← CheckFPClassDP(SRC1[i+63:i], imm8[7:0]);
             FI;
         ELSE DEST[j] ← 0

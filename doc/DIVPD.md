@@ -2,7 +2,7 @@
 
 # DIVPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIVPD - Divide Packed Double-Precision Floating-Point Values
 <table>
@@ -121,26 +121,26 @@ VDIVPD (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND SRC2 *is a register*
     THEN
-        SET_RM(EVEX.RC);
+        SET_RM(EVEX.RC); 
                         ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 DEST[i+63:i] ← SRC1[i+63:i] / SRC2[63:0]
-            ELSE
+            ELSE 
                 DEST[i+63:i] ← SRC1[i+63:i] / SRC2[i+63:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

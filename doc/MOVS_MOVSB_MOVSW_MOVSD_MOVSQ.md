@@ -2,7 +2,7 @@
 
 # MOVS / MOVSB / MOVSW / MOVSD / MOVSQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVS / MOVSB / MOVSW / MOVSD / MOVSQ - Move Data from String to String
 \
@@ -153,68 +153,68 @@ DEST ← SRC;
 Non-64-bit Mode:
 IF (Byte move)
     THEN IF DF = 0
-        THEN
-            (E)SI ← (E)SI + 1;
-            (E)DI ← (E)DI + 1;
-        ELSE
-            (E)SI ← (E)SI – 1;
-            (E)DI ← (E)DI – 1;
+        THEN 
+            (E)SI ← (E)SI + 1; 
+            (E)DI ← (E)DI + 1; 
+        ELSE 
+            (E)SI ← (E)SI – 1; 
+            (E)DI ← (E)DI – 1; 
         FI;
     ELSE IF (Word move)
         THEN IF DF = 0
-            (E)SI ← (E)SI + 2;
-            (E)DI ← (E)DI + 2;
+            (E)SI ← (E)SI + 2; 
+            (E)DI ← (E)DI + 2; 
             FI;
-        ELSE
-            (E)SI ← (E)SI – 2;
-            (E)DI ← (E)DI – 2;
+        ELSE 
+            (E)SI ← (E)SI – 2; 
+            (E)DI ← (E)DI – 2; 
         FI;
     ELSE IF (Doubleword move)
         THEN IF DF = 0
-            (E)SI ← (E)SI + 4;
-            (E)DI ← (E)DI + 4;
+            (E)SI ← (E)SI + 4; 
+            (E)DI ← (E)DI + 4; 
             FI;
-        ELSE
-            (E)SI ← (E)SI – 4;
-            (E)DI ← (E)DI – 4;
+        ELSE 
+            (E)SI ← (E)SI – 4; 
+            (E)DI ← (E)DI – 4; 
         FI;
 FI;
 64-bit Mode:
 IF (Byte move)
     THEN IF DF = 0
-        THEN
-            (R|E)SI ← (R|E)SI + 1;
-            (R|E)DI ← (R|E)DI + 1;
-        ELSE
-            (R|E)SI ← (R|E)SI – 1;
-            (R|E)DI ← (R|E)DI – 1;
+        THEN 
+            (R|E)SI ← (R|E)SI + 1; 
+            (R|E)DI ← (R|E)DI + 1; 
+        ELSE 
+            (R|E)SI ← (R|E)SI – 1; 
+            (R|E)DI ← (R|E)DI – 1; 
         FI;
     ELSE IF (Word move)
         THEN IF DF = 0
-            (R|E)SI ← (R|E)SI + 2;
-            (R|E)DI ← (R|E)DI + 2;
+            (R|E)SI ← (R|E)SI + 2; 
+            (R|E)DI ← (R|E)DI + 2; 
             FI;
-        ELSE
-            (R|E)SI ← (R|E)SI – 2;
-            (R|E)DI ← (R|E)DI – 2;
+        ELSE 
+            (R|E)SI ← (R|E)SI – 2; 
+            (R|E)DI ← (R|E)DI – 2; 
         FI;
     ELSE IF (Doubleword move)
         THEN IF DF = 0
-            (R|E)SI ← (R|E)SI + 4;
-            (R|E)DI ← (R|E)DI + 4;
+            (R|E)SI ← (R|E)SI + 4; 
+            (R|E)DI ← (R|E)DI + 4; 
             FI;
-        ELSE
-            (R|E)SI ← (R|E)SI – 4;
-            (R|E)DI ← (R|E)DI – 4;
+        ELSE 
+            (R|E)SI ← (R|E)SI – 4; 
+            (R|E)DI ← (R|E)DI – 4; 
         FI;
     ELSE IF (Quadword move)
         THEN IF DF = 0
-            (R|E)SI ← (R|E)SI + 8;
+            (R|E)SI ← (R|E)SI + 8; 
             (R|E)DI ← (R|E)DI + 8;
             FI;
-        ELSE
-            (R|E)SI ← (R|E)SI – 8;
-            (R|E)DI ← (R|E)DI – 8;
+        ELSE 
+            (R|E)SI ← (R|E)SI – 8; 
+            (R|E)DI ← (R|E)DI – 8; 
         FI;
 FI;
 

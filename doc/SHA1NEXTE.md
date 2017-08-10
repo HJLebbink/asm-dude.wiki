@@ -2,7 +2,7 @@
 
 # SHA1NEXTE
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1NEXTE - Calculate SHA1 State Variable E after Four Rounds
 <table>
@@ -49,12 +49,12 @@ operand, which contains the scheduled dwords.
 ### Operation
 
 ```
-SHA1NEXTE
-TMP ← (SRC1[127:96] ROL 30);
-DEST[127:96] ← SRC2[127:96] + TMP;
-DEST[95:64] ← SRC2[95:64];
-DEST[63:32] ← SRC2[63:32];
-DEST[31:0] ← SRC2[31:0];
+SHA1NEXTE 
+TMP ← (SRC1[127:96] ROL 30); 
+DEST[127:96] ← SRC2[127:96] + TMP; 
+DEST[95:64] ← SRC2[95:64]; 
+DEST[63:32] ← SRC2[63:32]; 
+DEST[31:0] ← SRC2[31:0]; 
 
 ```
 

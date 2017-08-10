@@ -2,7 +2,7 @@
 
 # VPERMILPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Values
 <table>
@@ -232,7 +232,7 @@ IF VL >= 256
     TMP_DEST[159:128] ← Select4(TMP_SRC1[255:128], imm8[1:0]); FI;
     TMP_DEST[191:160] ← Select4(TMP_SRC1[255:128], imm8[3:2]); FI;
     TMP_DEST[223:192] ← Select4(TMP_SRC1[255:128], imm8[5:4]); FI;
-    TMP_DEST[255:224] ← Select4(TMP_SRC1[255:128], imm8[7:6]); FI;
+    TMP_DEST[255:224] ← Select4(TMP_SRC1[255:128], imm8[7:6]); FI; 
 FI;
 IF VL >= 512
     TMP_DEST[287:256] ← Select4(TMP_SRC1[383:256], imm8[1:0]); FI;
@@ -248,7 +248,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
             THEN *DEST[i+31:i] remains unchanged*
             ELSE DEST[i+31:i] ← 0
@@ -305,7 +305,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
             THEN *DEST[i+31:i] remains unchanged*
             ELSE DEST[i+31:i] ← 0

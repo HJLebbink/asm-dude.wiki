@@ -2,7 +2,7 @@
 
 # VPSRAVW / VPSRAVD / VPSRAVQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
 <table>
@@ -162,26 +162,26 @@ is conditionally updated with writemask k1.
 ### Operation
 
 ```
-VPSRAVW (EVEX encoded version)
+VPSRAVW (EVEX encoded version) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             COUNT ← SRC2[i+3:i]
             IF COUNT < 16
                     DEST[i+15:i] ← SignExtend(SRC1[i+15:i] >> COUNT)
-            THEN
-            ELSE
-                FOR k← 0 TO 15
+            THEN 
+            ELSE 
+                FOR k← 0 TO 15 
                     DEST[i+k] ← SRC1[i+15]
                 ENDFOR;
             FI
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI
@@ -204,76 +204,76 @@ DEST[31:0] ← SignExtend(SRC1[31:0] >> COUNT_0);
     (* Repeat shift operation for 2nd through 7th dwords *)
 DEST[255:224] ← SignExtend(SRC1[255:224] >> COUNT_7);
 DEST[MAX_VL-1:256] ← 0;
-VPSRAVD (EVEX encoded version)
+VPSRAVD (EVEX encoded version) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
+            THEN 
                 COUNT ← SRC2[4:0]
                 IF COUNT < 32
-                    THEN
+                    THEN 
                             DEST[i+31:i] ← SignExtend(SRC1[i+31:i] >> COUNT)
-                    ELSE
-                        FOR k← 0 TO 31
+                    ELSE 
+                        FOR k← 0 TO 31 
                             DEST[i+k] ← SRC1[i+31]
                         ENDFOR;
                 FI
-            ELSE
+            ELSE 
                 COUNT ← SRC2[i+4:i]
                 IF COUNT < 32
-                    THEN
+                    THEN 
                             DEST[i+31:i] ← SignExtend(SRC1[i+31:i] >> COUNT)
-                    ELSE
-                        FOR k← 0 TO 31
+                    ELSE 
+                        FOR k← 0 TO 31 
                             DEST[i+k] ← SRC1[i+31]
                         ENDFOR;
                 FI
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0;
-VPSRAVQ (EVEX encoded version)
+VPSRAVQ (EVEX encoded version) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
+            THEN 
                 COUNT ← SRC2[5:0]
                 IF COUNT < 64
-                    THEN
+                    THEN 
                             DEST[i+63:i] ← SignExtend(SRC1[i+63:i] >> COUNT)
-                    ELSE
-                        FOR k← 0 TO 63
+                    ELSE 
+                        FOR k← 0 TO 63 
                             DEST[i+k] ← SRC1[i+63]
                         ENDFOR;
                 FI
-            ELSE
+            ELSE 
                 COUNT ← SRC2[i+5:i]
                 IF COUNT < 64
-                    THEN
+                    THEN 
                             DEST[i+63:i] ← SignExtend(SRC1[i+63:i] >> COUNT)
-                    ELSE
-                        FOR k← 0 TO 63
+                    ELSE 
+                        FOR k← 0 TO 63 
                             DEST[i+k] ← SRC1[i+63]
                         ENDFOR;
                 FI
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
             FI

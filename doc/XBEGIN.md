@@ -2,7 +2,7 @@
 
 # XBEGIN
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XBEGIN -  Transactional Begin
 <table>
@@ -79,10 +79,10 @@ IF RTM_NEST_COUNT < MAX_RTM_NEST_COUNT
             FI;
             IF (64-bit mode)
             THEN IF (fallbackRIP is not canonical)
-                THEN \#GP(0)
+                THEN #GP(0)
             FI;
             ELSE IF (fallbackEIP outside code segment limit)
-                THEN \#GP(0)
+                THEN #GP(0)
             FI;
             FI;
             RTM_ACTIVE ← 1

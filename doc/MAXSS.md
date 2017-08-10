@@ -2,7 +2,7 @@
 
 # MAXSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MAXSS - Return Maximum Scalar Single-Precision Floating-Point Value
 <table>
@@ -109,18 +109,18 @@ MAX(SRC1, SRC2)
         ELSE IF (SRC1 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC2 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC1 > SRC2) THEN DEST ←SRC1;
-        ELSE DEST ←SRC2;
-    FI;
+        ELSE DEST ←SRC2; 
+    FI; 
 }
 VMAXSS (EVEX encoded version)
 IF k1[0] or *no writemask*
             DEST[31:0] ← MAX(SRC1[31:0], SRC2[31:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] ← 0
         FI;

@@ -2,7 +2,7 @@
 
 # PSRAW / PSRAD / PSRAQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSRAW / PSRAD / PSRAQ - Shift Packed Data Right Arithmetic
 <table>
@@ -449,7 +449,7 @@ DEST[31:0] ← SignExtend(SRC[31:0] >> COUNT);
     (* Repeat shift operation for 2nd through 7th words *)
 DEST[255:224] ← SignExtend(SRC[255:224] >> COUNT);
                             ; VL: 128b, 256b or 512b
-ARITHMETIC_RIGHT_SHIFT_QWORDS(SRC, COUNT_SRC, VL)
+ARITHMETIC_RIGHT_SHIFT_QWORDS(SRC, COUNT_SRC, VL) 
 COUNT ← COUNT_SRC[63:0];
 IF (COUNT > 63)
     THEN
@@ -492,12 +492,12 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+15:i] = 0
             FI
     FI;
@@ -519,12 +519,12 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+15:i] = 0
             FI
     FI;
@@ -557,12 +557,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← ARITHMETIC_RIGHT_SHIFT_DWORDS1(SRC1[31:0], imm8)
             ELSE DEST[i+31:i] ← ARITHMETIC_RIGHT_SHIFT_DWORDS1(SRC1[i+31:i], imm8)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -584,12 +584,12 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -622,12 +622,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← ARITHMETIC_RIGHT_SHIFT_QWORDS1(SRC1[63:0], imm8)
             ELSE DEST[i+63:i] ← ARITHMETIC_RIGHT_SHIFT_QWORDS1(SRC1[i+63:i], imm8)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;
@@ -640,12 +640,12 @@ FOR j ← 0 TO 7
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;

@@ -2,7 +2,7 @@
 
 # CPUID
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CPUID - CPU Identification
 <table>
@@ -1917,10 +1917,10 @@ CASE (EAX) OF
         ECX ← Vendor identification string;
     BREAK;
     EAX = 1H:
-        EAX[3:0] ← Stepping ID;
-        EAX[7:4] ← Model;
-        EAX[11:8] ← Family;
-        EAX[13:12] ← Processor type;
+        EAX[3:0] ← Stepping ID; 
+        EAX[7:4] ← Model; 
+        EAX[11:8] ← Family; 
+        EAX[13:12] ← Processor type; 
         EAX[15:14] ← Reserved;
         EAX[19:16] ← Extended Model;
         EAX[27:20] ← Extended Family;
@@ -1933,217 +1933,217 @@ CASE (EAX) OF
         EDX ← Feature flags; (* See Figure 3-8. *)
     BREAK;
     EAX = 2H:
-        EAX ← Cache and TLB information;
-
-        EBX ← Cache and TLB information;
-
-        ECX ← Cache and TLB information;
-        EDX ← Cache and TLB information;
+        EAX ← Cache and TLB information; 
+ 
+        EBX ← Cache and TLB information; 
+ 
+        ECX ← Cache and TLB information; 
+        EDX ← Cache and TLB information; 
     BREAK;
     EAX = 3H:
-        EAX ← Reserved;
-
-        EBX ← Reserved;
-
-        ECX ← ProcessorSerialNumber[31:0];
+        EAX ← Reserved; 
+ 
+        EBX ← Reserved; 
+ 
+        ECX ← ProcessorSerialNumber[31:0]; 
         (* Pentium III processors only, otherwise reserved. *)
-        EDX ← ProcessorSerialNumber[63:32];
+        EDX ← ProcessorSerialNumber[63:32]; 
         (* Pentium III processors only, otherwise reserved. *
     BREAK
     EAX = 4H:
         EAX ← Deterministic Cache Parameters Leaf; (* See Table 3-8. *)
-        EBX ← Deterministic Cache Parameters Leaf;
-
-        ECX ← Deterministic Cache Parameters Leaf;
-        EDX ← Deterministic Cache Parameters Leaf;
+        EBX ← Deterministic Cache Parameters Leaf; 
+ 
+        ECX ← Deterministic Cache Parameters Leaf; 
+        EDX ← Deterministic Cache Parameters Leaf; 
     BREAK;
     EAX = 5H:
         EAX ← MONITOR/MWAIT Leaf; (* See Table 3-8. *)
-
-        EBX ← MONITOR/MWAIT Leaf;
-
-        ECX ← MONITOR/MWAIT Leaf;
-        EDX ← MONITOR/MWAIT Leaf;
+ 
+        EBX ← MONITOR/MWAIT Leaf; 
+ 
+        ECX ← MONITOR/MWAIT Leaf; 
+        EDX ← MONITOR/MWAIT Leaf; 
     BREAK;
     EAX = 6H:
         EAX ← Thermal and Power Management Leaf; (* See Table 3-8. *)
-
-        EBX ← Thermal and Power Management Leaf;
-
-        ECX ← Thermal and Power Management Leaf;
-        EDX ← Thermal and Power Management Leaf;
+ 
+        EBX ← Thermal and Power Management Leaf; 
+ 
+        ECX ← Thermal and Power Management Leaf; 
+        EDX ← Thermal and Power Management Leaf; 
     BREAK;
     EAX = 7H:
         EAX ← Structured Extended Feature Flags Enumeration Leaf; (* See Table 3-8. *)
-        EBX ← Structured Extended Feature Flags Enumeration Leaf;
-
-        ECX ← Structured Extended Feature Flags Enumeration Leaf;
-        EDX ← Structured Extended Feature Flags Enumeration Leaf;
+        EBX ← Structured Extended Feature Flags Enumeration Leaf; 
+ 
+        ECX ← Structured Extended Feature Flags Enumeration Leaf; 
+        EDX ← Structured Extended Feature Flags Enumeration Leaf; 
     BREAK;
     EAX = 8H:
         EAX ← Reserved = 0;
-
-        EBX ← Reserved = 0;
-
-        ECX ← Reserved = 0;
-        EDX ← Reserved = 0;
+ 
+        EBX ← Reserved = 0; 
+ 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX = 9H:
         EAX ← Direct Cache Access Information Leaf; (* See Table 3-8. *)
-
-        EBX ← Direct Cache Access Information Leaf;
-
-        ECX ← Direct Cache Access Information Leaf;
-        EDX ← Direct Cache Access Information Leaf;
+ 
+        EBX ← Direct Cache Access Information Leaf; 
+ 
+        ECX ← Direct Cache Access Information Leaf; 
+        EDX ← Direct Cache Access Information Leaf; 
     BREAK;
     EAX = AH:
         EAX ← Architectural Performance Monitoring Leaf; (* See Table 3-8. *)
-
-        EBX ← Architectural Performance Monitoring Leaf;
-
-        ECX ← Architectural Performance Monitoring Leaf;
-        EDX ← Architectural Performance Monitoring Leaf;
+ 
+        EBX ← Architectural Performance Monitoring Leaf; 
+ 
+        ECX ← Architectural Performance Monitoring Leaf; 
+        EDX ← Architectural Performance Monitoring Leaf; 
         BREAK
     EAX = BH:
         EAX ← Extended Topology Enumeration Leaf; (* See Table 3-8. *)
-        EBX ← Extended Topology Enumeration Leaf;
-
-        ECX ← Extended Topology Enumeration Leaf;
-        EDX ← Extended Topology Enumeration Leaf;
+        EBX ← Extended Topology Enumeration Leaf; 
+ 
+        ECX ← Extended Topology Enumeration Leaf; 
+        EDX ← Extended Topology Enumeration Leaf; 
     BREAK;
     EAX = CH:
         EAX ← Reserved = 0;
-
-        EBX ← Reserved = 0;
-
-        ECX ← Reserved = 0;
-        EDX ← Reserved = 0;
+ 
+        EBX ← Reserved = 0; 
+ 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX = DH:
         EAX ← Processor Extended State Enumeration Leaf; (* See Table 3-8. *)
-
-        EBX ← Processor Extended State Enumeration Leaf;
-
-        ECX ← Processor Extended State Enumeration Leaf;
-        EDX ← Processor Extended State Enumeration Leaf;
+ 
+        EBX ← Processor Extended State Enumeration Leaf; 
+ 
+        ECX ← Processor Extended State Enumeration Leaf; 
+        EDX ← Processor Extended State Enumeration Leaf; 
     BREAK;
     EAX = EH:
         EAX ← Reserved = 0;
-
-        EBX ← Reserved = 0;
-
-        ECX ← Reserved = 0;
-        EDX ← Reserved = 0;
+ 
+        EBX ← Reserved = 0; 
+ 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX = FH:
         EAX ← Intel Resource Director Technology Monitoring Enumeration Leaf; (* See Table 3-8. *)
-
-        EBX ← Intel Resource Director Technology Monitoring Enumeration Leaf;
-
-        ECX ← Intel Resource Director Technology Monitoring Enumeration Leaf;
-        EDX ← Intel Resource Director Technology Monitoring Enumeration Leaf;
+ 
+        EBX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
+ 
+        ECX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
+        EDX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
     BREAK;
     EAX = 10H:
         EAX ← Intel Resource Director Technology Allocation Enumeration Leaf; (* See Table 3-8. *)
-
-        EBX ← Intel Resource Director Technology Allocation Enumeration Leaf;
-
-        ECX ← Intel Resource Director Technology Allocation Enumeration Leaf;
-        EDX ← Intel Resource Director Technology Allocation Enumeration Leaf;
+ 
+        EBX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
+ 
+        ECX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
+        EDX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
     BREAK;
         EAX = 12H:
         EAX ← Intel SGX Enumeration Leaf; (* See Table 3-8. *)
-
-        EBX ← Intel SGX Enumeration Leaf;
-
-        ECX ← Intel SGX Enumeration Leaf;
-        EDX ← Intel SGX Enumeration Leaf;
+ 
+        EBX ← Intel SGX Enumeration Leaf; 
+ 
+        ECX ← Intel SGX Enumeration Leaf; 
+        EDX ← Intel SGX Enumeration Leaf; 
     BREAK;
     EAX = 14H:
         EAX ← Intel Processor Trace Enumeration Leaf; (* See Table 3-8. *)
-        EBX ← Intel Processor Trace Enumeration Leaf;
-
-        ECX ← Intel Processor Trace Enumeration Leaf;
-
-        EDX ← Intel Processor Trace Enumeration Leaf;
+        EBX ← Intel Processor Trace Enumeration Leaf; 
+ 
+        ECX ← Intel Processor Trace Enumeration Leaf; 
+ 
+        EDX ← Intel Processor Trace Enumeration Leaf; 
     BREAK;
     EAX = 15H:
         EAX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; (* See Table 3-8. *)
-
-        EBX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf;
-
-        ECX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf;
-        EDX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf;
+ 
+        EBX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
+ 
+        ECX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
+        EDX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
     BREAK;
     EAX = 16H:
         EAX ← Processor Frequency Information Enumeration Leaf; (* See Table 3-8. *)
-        EBX ← Processor Frequency Information Enumeration Leaf;
-
-        ECX ← Processor Frequency Information Enumeration Leaf;
-
-        EDX ← Processor Frequency Information Enumeration Leaf;
+        EBX ← Processor Frequency Information Enumeration Leaf; 
+ 
+        ECX ← Processor Frequency Information Enumeration Leaf; 
+ 
+        EDX ← Processor Frequency Information Enumeration Leaf; 
     BREAK;
     EAX = 17H:
         EAX ← System-On-Chip Vendor Attribute Enumeration Leaf; (* See Table 3-8. *)
-        EBX ← System-On-Chip Vendor Attribute Enumeration Leaf;
-
-        ECX ← System-On-Chip Vendor Attribute Enumeration Leaf;
-
-        EDX ← System-On-Chip Vendor Attribute Enumeration Leaf;
+        EBX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
+ 
+        ECX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
+ 
+        EDX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
     BREAK;
     EAX = 80000000H:
         EAX ← Highest extended function input value understood by CPUID;
-        EBX ← Reserved;
-        ECX ← Reserved;
-        EDX ← Reserved;
+        EBX ← Reserved; 
+        ECX ← Reserved; 
+        EDX ← Reserved; 
     BREAK;
     EAX = 80000001H:
-        EAX ← Reserved;
-        EBX ← Reserved;
-        ECX ← Extended Feature Bits (* See Table 3-8.*);
-        EDX ← Extended Feature Bits (* See Table 3-8. *);
+        EAX ← Reserved; 
+        EBX ← Reserved; 
+        ECX ← Extended Feature Bits (* See Table 3-8.*); 
+        EDX ← Extended Feature Bits (* See Table 3-8. *); 
     BREAK;
     EAX = 80000002H:
-        EAX ← Processor Brand String;
+        EAX ← Processor Brand String; 
         EBX ← Processor Brand String, continued;
-        ECX ← Processor Brand String, continued;
-        EDX ← Processor Brand String, continued;
+        ECX ← Processor Brand String, continued; 
+        EDX ← Processor Brand String, continued; 
     BREAK;
     EAX = 80000003H:
-        EAX ← Processor Brand String, continued;
-        EBX ← Processor Brand String, continued;
-        ECX ← Processor Brand String, continued;
-        EDX ← Processor Brand String, continued;
+        EAX ← Processor Brand String, continued; 
+        EBX ← Processor Brand String, continued; 
+        ECX ← Processor Brand String, continued; 
+        EDX ← Processor Brand String, continued; 
     BREAK;
     EAX = 80000004H:
-        EAX ← Processor Brand String, continued;
-        EBX ← Processor Brand String, continued;
-        ECX ← Processor Brand String, continued;
+        EAX ← Processor Brand String, continued; 
+        EBX ← Processor Brand String, continued; 
+        ECX ← Processor Brand String, continued; 
         EDX ← Processor Brand String, continued;
     BREAK;
     EAX = 80000005H:
-        EAX ← Reserved = 0;
-        EBX ← Reserved = 0;
-        ECX ← Reserved = 0;
-        EDX ← Reserved = 0;
+        EAX ← Reserved = 0; 
+        EBX ← Reserved = 0; 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX = 80000006H:
-        EAX ← Reserved = 0;
-        EBX ← Reserved = 0;
-        ECX ← Cache information;
-        EDX ← Reserved = 0;
+        EAX ← Reserved = 0; 
+        EBX ← Reserved = 0; 
+        ECX ← Cache information; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX = 80000007H:
-        EAX ← Reserved = 0;
-        EBX ← Reserved = 0;
-        ECX ← Reserved = 0;
-        EDX ← Reserved = Misc Feature Flags;
+        EAX ← Reserved = 0; 
+        EBX ← Reserved = 0; 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = Misc Feature Flags; 
     BREAK;
     EAX = 80000008H:
-        EAX ← Reserved = Physical Address Size Information;
-        EBX ← Reserved = Virtual Address Size Information;
-        ECX ← Reserved = 0;
-        EDX ← Reserved = 0;
+        EAX ← Reserved = Physical Address Size Information; 
+        EBX ← Reserved = Virtual Address Size Information; 
+        ECX ← Reserved = 0; 
+        EDX ← Reserved = 0; 
     BREAK;
     EAX >= 40000000H and EAX <= 4FFFFFFFH:
     DEFAULT: (* EAX = Value outside of recognized range for CPUID. *)

@@ -2,7 +2,7 @@
 
 # PMADDUBSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMADDUBSW -  Multiply and Add Packed Signed and Unsigned Bytes
 <table>
@@ -139,16 +139,16 @@ PMADDUBSW (with 64 bit operands)
     DEST[63-48] = SaturateToSignedWord(SRC[63-56]*DEST[63-56]+SRC[55-48]*DEST[55-48]);
 PMADDUBSW (with 128 bit operands)
     DEST[15-0] = SaturateToSignedWord(SRC[15-8]* DEST[15-8]+SRC[7-0]*DEST[7-0]);
-    // Repeat operation for 2nd through 7th word
+    // Repeat operation for 2nd through 7th word 
     SRC1/DEST[127-112] = SaturateToSignedWord(SRC[127-120]*DEST[127-120]+ SRC[119-112]* DEST[119-112]);
 VPMADDUBSW (VEX.128 encoded version)
 DEST[15:0] ← SaturateToSignedWord(SRC2[15:8]* SRC1[15:8]+SRC2[7:0]*SRC1[7:0])
-// Repeat operation for 2nd through 7th word
+// Repeat operation for 2nd through 7th word 
 DEST[127:112] ← SaturateToSignedWord(SRC2[127:120]*SRC1[127:120]+ SRC2[119:112]* SRC1[119:112])
 DEST[VLMAX-1:128] ← 0
 VPMADDUBSW (VEX.256 encoded version)
 DEST[15:0] ← SaturateToSignedWord(SRC2[15:8]* SRC1[15:8]+SRC2[7:0]*SRC1[7:0])
-// Repeat operation for 2nd through 15th word
+// Repeat operation for 2nd through 15th word 
 DEST[255:240] ← SaturateToSignedWord(SRC2[255:248]*SRC1[255:248]+ SRC2[247:240]* SRC1[247:240])
 DEST[VLMAX-1:256] ← 0
 VPMADDUBSW (EVEX encoded versions)
@@ -157,7 +157,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SaturateToSignedWord(SRC2[i+15:i+8]* SRC1[i+15:i+8] + SRC2[i+7:i]*SRC1[i+7:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -180,7 +180,7 @@ PMADDUBSW: __m64 _mm_maddubs_pi16 (__m64 a, __m64 b)
 (V)PMADDUBSW: __m128i _mm_maddubs_epi16 (__m128i a, __m128i b)
 VPMADDUBSW:
                 __m256i _mm256_maddubs_epi16 (__m256i a, __m256i b)
-            
+             
 
 ```
 

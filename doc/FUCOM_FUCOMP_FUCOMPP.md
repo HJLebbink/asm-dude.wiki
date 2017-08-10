@@ -2,7 +2,7 @@
 
 # FUCOM / FUCOMP / FUCOMPP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FUCOM / FUCOMP / FUCOMPP - Unordered Compare Floating Point Values
 <table>
@@ -123,22 +123,22 @@ CASE (relation of operands) OF
                 C3, C2, C0 ← 100;
 ESAC;
 IF ST(0) or SRC = QNaN, but not SNaN or unsupported format
-    THEN
+    THEN 
         C3, C2, C0 ← 111;
     ELSE (* ST(0) or SRC is SNaN or unsupported format *)
-        \#IA;
+         #IA;
         IF FPUControlWord.IM = 1
-            THEN
+            THEN 
             C3, C2, C0 ← 111;
         FI;
 FI;
-IF Instruction = FUCOMP
-    THEN
+IF Instruction = FUCOMP 
+    THEN 
         PopRegisterStack;
 FI;
-IF Instruction = FUCOMPP
-    THEN
-        PopRegisterStack;
+IF Instruction = FUCOMPP 
+    THEN 
+        PopRegisterStack; 
 FI;
 
 ```

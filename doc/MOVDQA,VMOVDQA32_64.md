@@ -2,7 +2,7 @@
 
 # MOVDQA,VMOVDQA32 / 64
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDQA,VMOVDQA32 / 64 - Move Aligned Packed Integer Values
 <table>
@@ -233,17 +233,17 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0
+            ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VMOVDQA32 (EVEX encoded versions, store-form)
+VMOVDQA32 (EVEX encoded versions, store-form) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -253,17 +253,17 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQA32 (EVEX encoded versions, load-form)
+VMOVDQA32 (EVEX encoded versions, load-form) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0
+            ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -275,17 +275,17 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0
+            ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VMOVDQA64 (EVEX encoded versions, store-form)
+VMOVDQA64 (EVEX encoded versions, store-form) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -295,17 +295,17 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQA64 (EVEX encoded versions, load-form)
+VMOVDQA64 (EVEX encoded versions, load-form) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0
+            ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -330,32 +330,32 @@ DEST[127:0] ← SRC[127:0]
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-VMOVDQA32 __m512i _mm512_load_epi32( void * sa);
-VMOVDQA32 __m512i _mm512_mask_load_epi32(__m512i s, __mmask16 k, void * sa);
-VMOVDQA32 __m512i _mm512_maskz_load_epi32( __mmask16 k, void * sa);
-VMOVDQA32 void _mm512_store_epi32(void * d, __m512i a);
-VMOVDQA32 void _mm512_mask_store_epi32(void * d, __mmask16 k, __m512i a);
-VMOVDQA32 __m256i _mm256_mask_load_epi32(__m256i s, __mmask8 k, void * sa);
-VMOVDQA32 __m256i _mm256_maskz_load_epi32( __mmask8 k, void * sa);
-VMOVDQA32 void _mm256_store_epi32(void * d, __m256i a);
-VMOVDQA32 void _mm256_mask_store_epi32(void * d, __mmask8 k, __m256i a);
-VMOVDQA32 __m128i _mm_mask_load_epi32(__m128i s, __mmask8 k, void * sa);
-VMOVDQA32 __m128i _mm_maskz_load_epi32( __mmask8 k, void * sa);
-VMOVDQA32 void _mm_store_epi32(void * d, __m128i a);
-VMOVDQA32 void _mm_mask_store_epi32(void * d, __mmask8 k, __m128i a);
-VMOVDQA64 __m512i _mm512_load_epi64( void * sa);
-VMOVDQA64 __m512i _mm512_mask_load_epi64(__m512i s, __mmask8 k, void * sa);
-VMOVDQA64 __m512i _mm512_maskz_load_epi64( __mmask8 k, void * sa);
-VMOVDQA64 void _mm512_store_epi64(void * d, __m512i a);
-VMOVDQA64 void _mm512_mask_store_epi64(void * d, __mmask8 k, __m512i a);
-VMOVDQA64 __m256i _mm256_mask_load_epi64(__m256i s, __mmask8 k, void * sa);
-VMOVDQA64 __m256i _mm256_maskz_load_epi64( __mmask8 k, void * sa);
-VMOVDQA64 void _mm256_store_epi64(void * d, __m256i a);
-VMOVDQA64 void _mm256_mask_store_epi64(void * d, __mmask8 k, __m256i a);
-VMOVDQA64 __m128i _mm_mask_load_epi64(__m128i s, __mmask8 k, void * sa);
-VMOVDQA64 __m128i _mm_maskz_load_epi64( __mmask8 k, void * sa);
-VMOVDQA64 void _mm_store_epi64(void * d, __m128i a);
-VMOVDQA64 void _mm_mask_store_epi64(void * d, __mmask8 k, __m128i a);
+VMOVDQA32 __m512i _mm512_load_epi32( void * sa); 
+VMOVDQA32 __m512i _mm512_mask_load_epi32(__m512i s, __mmask16 k, void * sa); 
+VMOVDQA32 __m512i _mm512_maskz_load_epi32( __mmask16 k, void * sa); 
+VMOVDQA32 void _mm512_store_epi32(void * d, __m512i a); 
+VMOVDQA32 void _mm512_mask_store_epi32(void * d, __mmask16 k, __m512i a); 
+VMOVDQA32 __m256i _mm256_mask_load_epi32(__m256i s, __mmask8 k, void * sa); 
+VMOVDQA32 __m256i _mm256_maskz_load_epi32( __mmask8 k, void * sa); 
+VMOVDQA32 void _mm256_store_epi32(void * d, __m256i a); 
+VMOVDQA32 void _mm256_mask_store_epi32(void * d, __mmask8 k, __m256i a); 
+VMOVDQA32 __m128i _mm_mask_load_epi32(__m128i s, __mmask8 k, void * sa); 
+VMOVDQA32 __m128i _mm_maskz_load_epi32( __mmask8 k, void * sa); 
+VMOVDQA32 void _mm_store_epi32(void * d, __m128i a); 
+VMOVDQA32 void _mm_mask_store_epi32(void * d, __mmask8 k, __m128i a); 
+VMOVDQA64 __m512i _mm512_load_epi64( void * sa); 
+VMOVDQA64 __m512i _mm512_mask_load_epi64(__m512i s, __mmask8 k, void * sa); 
+VMOVDQA64 __m512i _mm512_maskz_load_epi64( __mmask8 k, void * sa); 
+VMOVDQA64 void _mm512_store_epi64(void * d, __m512i a); 
+VMOVDQA64 void _mm512_mask_store_epi64(void * d, __mmask8 k, __m512i a); 
+VMOVDQA64 __m256i _mm256_mask_load_epi64(__m256i s, __mmask8 k, void * sa); 
+VMOVDQA64 __m256i _mm256_maskz_load_epi64( __mmask8 k, void * sa); 
+VMOVDQA64 void _mm256_store_epi64(void * d, __m256i a); 
+VMOVDQA64 void _mm256_mask_store_epi64(void * d, __mmask8 k, __m256i a); 
+VMOVDQA64 __m128i _mm_mask_load_epi64(__m128i s, __mmask8 k, void * sa); 
+VMOVDQA64 __m128i _mm_maskz_load_epi64( __mmask8 k, void * sa); 
+VMOVDQA64 void _mm_store_epi64(void * d, __m128i a); 
+VMOVDQA64 void _mm_mask_store_epi64(void * d, __mmask8 k, __m128i a); 
 MOVDQA void __m256i _mm256_load_si256 (__m256i * p);
 MOVDQA _mm256_store_si256(_m256i *p, __m256i a);
 MOVDQA __m128i _mm_load_si128 (__m128i * p);

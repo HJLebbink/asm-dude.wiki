@@ -2,7 +2,7 @@
 
 # VPGATHERDD / VPGATHERQD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPGATHERDD / VPGATHERQD -  Gather Packed Dword Values Using Signed Dword/Qword
 Indices
@@ -158,7 +158,7 @@ FOR j← 0 to 3
     FI;
 ENDFOR
 MASK[VLMAX-1:128] ← 0;
-FOR j← 0 to 3
+FOR j← 0 to 3 
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX[i+31:i])*SCALE + DISP;
     IF MASK[31+i] THEN
@@ -178,7 +178,7 @@ FOR j← 0 to 3
     FI;
 ENDFOR
 MASK[VLMAX-1:128] ← 0;
-FOR j← 0 to 1
+FOR j← 0 to 1 
     k ← j * 64;
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX1[k+63:k])*SCALE + DISP;
@@ -238,12 +238,12 @@ DEST[VLMAX-1:128] ← 0;
 VPGATHERDD: __m128i _mm_i32gather_epi32 (int const * base, __m128i index, const int scale);
 VPGATHERDD: __m128i _mm_mask_i32gather_epi32 (__m128i src, int const * base, __m128i index, __m128i mask, const int scale);
 VPGATHERDD: __m256i _mm256_i32gather_epi32 ( int const * base, __m256i index, const int scale);
-VPGATHERDD: __m256i _mm256_mask_i32gather_epi32 (__m256i src, int const * base, __m256i index, __m256i mask, const int
+VPGATHERDD: __m256i _mm256_mask_i32gather_epi32 (__m256i src, int const * base, __m256i index, __m256i mask, const int 
 scale);
 VPGATHERQD: __m128i _mm_i64gather_epi32 (int const * base, __m128i index, const int scale);
 VPGATHERQD: __m128i _mm_mask_i64gather_epi32 (__m128i src, int const * base, __m128i index, __m128i mask, const int scale);
 VPGATHERQD: __m128i _mm256_i64gather_epi32 (int const * base, __m256i index, const int scale);
-VPGATHERQD: __m128i _mm256_mask_i64gather_epi32 (__m128i src, int const * base, __m256i index, __m128i mask, const int
+VPGATHERQD: __m128i _mm256_mask_i64gather_epi32 (__m128i src, int const * base, __m256i index, __m128i mask, const int 
 scale);
 
 ```

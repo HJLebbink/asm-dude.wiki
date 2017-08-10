@@ -2,7 +2,7 @@
 
 # PSHUFW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSHUFW - Shuffle Packed Words
 <table>

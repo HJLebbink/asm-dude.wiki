@@ -2,7 +2,7 @@
 
 # VPMASKMOV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMASKMOV -  Conditional SIMD Integer Packed Loads and Stores
 <table>
@@ -138,51 +138,51 @@ reg_field, and the destination memory location is encoded in rm_field.
 
 ```
 VPMASKMOVD - 256-bit load
-DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0
-DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0
-DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0
-DEST[127:96] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0
-DEST[159:128] ← IF (SRC1[159]) Load_32(mem + 16) ELSE 0
-DEST[191:160] ← IF (SRC1[191]) Load_32(mem + 20) ELSE 0
-DEST[223:192] ← IF (SRC1[223]) Load_32(mem + 24) ELSE 0
-DEST[255:224] ← IF (SRC1[255]) Load_32(mem + 28) ELSE 0
-VPMASKMOVD -128-bit load
-DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0
-DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0
-DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0
-DEST[127:97] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0
+DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0 
+DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0 
+DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0 
+DEST[127:96] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0 
+DEST[159:128] ← IF (SRC1[159]) Load_32(mem + 16) ELSE 0 
+DEST[191:160] ← IF (SRC1[191]) Load_32(mem + 20) ELSE 0 
+DEST[223:192] ← IF (SRC1[223]) Load_32(mem + 24) ELSE 0 
+DEST[255:224] ← IF (SRC1[255]) Load_32(mem + 28) ELSE 0 
+VPMASKMOVD -128-bit load 
+DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0 
+DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0 
+DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0 
+DEST[127:97] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0 
 DEST[VLMAX-1:128] ← 0
 VPMASKMOVQ - 256-bit load
-DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0
-DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 8) ELSE 0
-DEST[195:128] ← IF (SRC1[191]) Load_64(mem + 16) ELSE 0
-DEST[255:196] ← IF (SRC1[255]) Load_64(mem + 24) ELSE 0
-VPMASKMOVQ - 128-bit load
-DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0
+DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0 
+DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 8) ELSE 0 
+DEST[195:128] ← IF (SRC1[191]) Load_64(mem + 16) ELSE 0 
+DEST[255:196] ← IF (SRC1[255]) Load_64(mem + 24) ELSE 0 
+VPMASKMOVQ - 128-bit load 
+DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0 
 DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 16) ELSE 0
 DEST[VLMAX-1:128] ← 0
 VPMASKMOVD - 256-bit store
-IF (SRC1[31]) DEST[31:0] ← SRC2[31:0]
-IF (SRC1[63]) DEST[63:32] ← SRC2[63:32]
-IF (SRC1[95]) DEST[95:64] ← SRC2[95:64]
-IF (SRC1[127]) DEST[127:96] ← SRC2[127:96]
-IF (SRC1[159]) DEST[159:128] ←SRC2[159:128]
-IF (SRC1[191]) DEST[191:160] ← SRC2[191:160]
-IF (SRC1[223]) DEST[223:192] ← SRC2[223:192]
-IF (SRC1[255]) DEST[255:224] ← SRC2[255:224]
+IF (SRC1[31]) DEST[31:0] ← SRC2[31:0] 
+IF (SRC1[63]) DEST[63:32] ← SRC2[63:32] 
+IF (SRC1[95]) DEST[95:64] ← SRC2[95:64] 
+IF (SRC1[127]) DEST[127:96] ← SRC2[127:96] 
+IF (SRC1[159]) DEST[159:128] ←SRC2[159:128] 
+IF (SRC1[191]) DEST[191:160] ← SRC2[191:160] 
+IF (SRC1[223]) DEST[223:192] ← SRC2[223:192] 
+IF (SRC1[255]) DEST[255:224] ← SRC2[255:224] 
 VPMASKMOVD - 128-bit store
-IF (SRC1[31]) DEST[31:0] ← SRC2[31:0]
-IF (SRC1[63]) DEST[63:32] ← SRC2[63:32]
-IF (SRC1[95]) DEST[95:64] ← SRC2[95:64]
-IF (SRC1[127]) DEST[127:96] ← SRC2[127:96]
+IF (SRC1[31]) DEST[31:0] ← SRC2[31:0] 
+IF (SRC1[63]) DEST[63:32] ← SRC2[63:32] 
+IF (SRC1[95]) DEST[95:64] ← SRC2[95:64] 
+IF (SRC1[127]) DEST[127:96] ← SRC2[127:96] 
 VPMASKMOVQ - 256-bit store
-IF (SRC1[63]) DEST[63:0] ← SRC2[63:0]
-IF (SRC1[127]) DEST[127:64] ←SRC2[127:64]
-IF (SRC1[191]) DEST[191:128] ← SRC2[191:128]
-IF (SRC1[255]) DEST[255:192] ← SRC2[255:192]
+IF (SRC1[63]) DEST[63:0] ← SRC2[63:0] 
+IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
+IF (SRC1[191]) DEST[191:128] ← SRC2[191:128] 
+IF (SRC1[255]) DEST[255:192] ← SRC2[255:192] 
 VPMASKMOVQ - 128-bit store
-IF (SRC1[63]) DEST[63:0] ← SRC2[63:0]
-IF (SRC1[127]) DEST[127:64] ←SRC2[127:64]
+IF (SRC1[63]) DEST[63:0] ← SRC2[63:0] 
+IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
 
 ```
 

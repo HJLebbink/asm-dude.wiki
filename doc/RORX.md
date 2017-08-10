@@ -2,7 +2,7 @@
 
 # RORX
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RORX -  Rotate Right Logical Without Affecting Flags
 <table>
@@ -64,7 +64,7 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 IF (OperandSize = 32)
     y ← imm8 AND 1FH;
     DEST ← (SRC >> y) | (SRC << (32-y));
-ELSEIF (OperandSize = 64 )
+ELSEIF (OperandSize = 64 ) 
     y ← imm8 AND 3FH;
     DEST ← (SRC >> y) | (SRC << (64-y));
 ENDIF

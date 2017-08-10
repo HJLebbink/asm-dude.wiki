@@ -2,7 +2,7 @@
 
 # PMOVMSKB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMOVMSKB - Move Byte Mask
 <table>
@@ -94,13 +94,13 @@ PMOVMSKB (with 64-bit source operand and r32)
     r32[0] ← SRC[7];
     r32[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 6 *)
-    r32[7] ← SRC[63];
+    r32[7] ← SRC[63]; 
     r32[31:8] ← ZERO_FILL;
 (V)PMOVMSKB (with 128-bit source operand and r32)
     r32[0] ← SRC[7];
     r32[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 14 *)
-    r32[15] ← SRC[127];
+    r32[15] ← SRC[127]; 
     r32[31:16] ← ZERO_FILL;
 VPMOVMSKB (with 256-bit source operand and r32)
 r32[0] ← SRC[7];
@@ -111,13 +111,13 @@ PMOVMSKB (with 64-bit source operand and r64)
     r64[0] ← SRC[7];
     r64[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 6 *)
-    r64[7] ← SRC[63];
+    r64[7] ← SRC[63]; 
     r64[63:8] ← ZERO_FILL;
 (V)PMOVMSKB (with 128-bit source operand and r64)
     r64[0] ← SRC[7];
     r64[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 14 *)
-    r64[15] ← SRC[127];
+    r64[15] ← SRC[127]; 
     r64[63:16] ← ZERO_FILL;
 VPMOVMSKB (with 256-bit source operand and r64)
 r64[0] ← SRC[7];

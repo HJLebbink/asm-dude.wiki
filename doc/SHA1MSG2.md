@@ -2,7 +2,7 @@
 
 # SHA1MSG2
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1MSG2 - Perform a Final Calculation for the Next Four SHA1 Message Dwords
 <table>
@@ -48,18 +48,18 @@ calculation to derive the next four SHA1 message dwords.
 ### Operation
 
 ```
-SHA1MSG2
-W13 ← SRC2[95:64] ;
-W14 ← SRC2[63: 32] ;
-W15 ← SRC2[31: 0] ;
-W16 ← (SRC1[127:96] XOR W13 ) ROL 1;
-W17 ← (SRC1[95:64] XOR W14) ROL 1;
-W18 ← (SRC1[63: 32] XOR W15) ROL 1;
-W19 ← (SRC1[31: 0] XOR W16) ROL 1;
-DEST[127:96] ← W16;
-DEST[95:64] ← W17;
-DEST[63:32] ← W18;
-DEST[31:0] ← W19;
+SHA1MSG2 
+W13 ← SRC2[95:64] ; 
+W14 ← SRC2[63: 32] ; 
+W15 ← SRC2[31: 0] ; 
+W16 ← (SRC1[127:96] XOR W13 ) ROL 1; 
+W17 ← (SRC1[95:64] XOR W14) ROL 1; 
+W18 ← (SRC1[63: 32] XOR W15) ROL 1; 
+W19 ← (SRC1[31: 0] XOR W16) ROL 1; 
+DEST[127:96] ← W16; 
+DEST[95:64] ← W17; 
+DEST[63:32] ← W18; 
+DEST[31:0] ← W19; 
 
 ```
 

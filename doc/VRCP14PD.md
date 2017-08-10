@@ -2,7 +2,7 @@
 
 # VRCP14PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
 <table>
@@ -124,7 +124,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 ### Operation
 
 ```
-VRCP14PD ((EVEX encoded versions)
+VRCP14PD ((EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -133,11 +133,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← APPROXIMATE(1.0/SRC[63:0]);
             ELSE DEST[i+63:i] ← APPROXIMATE(1.0/SRC[i+63:i]);
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] ← 0
         FI;

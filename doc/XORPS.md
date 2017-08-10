@@ -2,7 +2,7 @@
 
 # XORPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XORPS - Bitwise Logical XOR of Packed Single Precision Floating-Point Values
 <table>
@@ -126,7 +126,7 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE XOR SRC2[31:0];
             ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE XOR SRC2[i+31:i];
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*

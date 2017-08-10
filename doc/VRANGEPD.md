@@ -2,7 +2,7 @@
 
 # VRANGEPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGEPD - Range Restriction Calculation For Packed Pairs of Float64 Values
 <table>
@@ -254,11 +254,11 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
         ELSE IF (SRC1 <> QNAN) Set DE; FI;
     FI;
         (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
-    IF
+    IF 
     ELSE IF(SRC1 = QNAN) THEN{TMP[63:0] ← SRC2[63:0]}
     ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-13
     ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-14
-    ELSE
+    ELSE 
         Case(CmpOpCtl[1:0])
         00: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC1[63:0] : SRC2[63:0];
         01: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC2[63:0] : SRC1[63:0];
@@ -276,7 +276,7 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 }
 CmpOpCtl[1:0]= imm8[1:0];
 SignSelCtl[1:0]=imm8[3:2];
-VRANGEPD (EVEX encoded versions)
+VRANGEPD (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -285,11 +285,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
             ELSE DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[i+63:i], CmpOpCtl[1:0], SignSelCtl[1:0]);
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] = 0
         FI;
@@ -308,7 +308,7 @@ In case |zmm_src| < 1023 (i.e. SRC1 is smaller than 1023 in magnitude), then its
 zmm_dst. Otherwise, the value stored in zmm_dst will get the value of 1023 (received on zmm_1023, which is
 SRC2).
 However, the sign control (imm8[3:2]='00) instructs to select the sign of SRC1 received from zmm_src. So, even
-in the case of |zmm_src| ≥ 1023, the selected sign of SRC1 is kept.
+in the case of |zmm_src| ≥ 1023, the selected sign of SRC1 is kept. 
 Thus, if zmm_src < -1023, the result of VRANGEPD will be the minimal value of -1023 while if zmm_src > +1023,
 the result of VRANGE will be the maximal value of +1023.
 

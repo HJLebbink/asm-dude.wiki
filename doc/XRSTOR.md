@@ -2,7 +2,7 @@
 
 # XRSTOR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XRSTOR - Restore Processor Extended States
 <table>
@@ -105,7 +105,7 @@ XRSTOR_INFO.
 RFBM ← XCR0 AND EDX:EAX;
                         /* bitwise logical AND */
 COMPMASK ← XCOMP_BV field from XSAVE header;
-1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory,
+1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory, 
 RSTORMASK ← XSTATE_BV field from XSAVE header;
 IF COMPMASK[63] = 0
     THEN
@@ -150,7 +150,7 @@ IF COMPMASK[63] = 0
         IF CPUID.(EAX=0DH,ECX=1):EAX.XSAVEC[bit 1] = 0
                 /* compacted form not supported */
             THEN
-            \#GP(0);
+            #GP(0);
         FI;
         FORMAT = COMPMASK AND 7FFFFFFF_FFFFFFFFH;
         RESTORE_FEATURES = FORMAT AND RFBM;

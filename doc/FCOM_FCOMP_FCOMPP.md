@@ -2,7 +2,7 @@
 
 # FCOM / FCOMP / FCOMPP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCOM / FCOMP / FCOMPP - Compare Floating Point Values
 <table>
@@ -152,19 +152,19 @@ CASE (relation of operands) OF
                 C3, C2, C0 ← 100;
 ESAC;
 IF ST(0) or SRC = NaN or unsupported format
-    THEN
-        \#IA
+    THEN 
+        #IA
         IF FPUControlWord.IM = 1
-            THEN
+            THEN 
             C3, C2, C0 ← 111;
         FI;
 FI;
-IF Instruction = FCOMP
-    THEN
+IF Instruction = FCOMP 
+    THEN 
         PopRegisterStack;
 FI;
-IF Instruction = FCOMPP
-    THEN
+IF Instruction = FCOMPP 
+    THEN 
         PopRegisterStack;
         PopRegisterStack;
 FI;

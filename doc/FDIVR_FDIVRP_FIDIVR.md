@@ -2,7 +2,7 @@
 
 # FDIVR / FDIVRP / FIDIVR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FDIVR / FDIVRP / FIDIVR - Reverse Divide
 <table>
@@ -186,7 +186,7 @@ modes and 64-bit mode.
 ```
 IF DEST = 0
     THEN
-        \#Z;
+        #Z;
     ELSE
         IF Instruction = FIDIVR
             THEN
@@ -195,8 +195,8 @@ IF DEST = 0
             DEST ← SRC / DEST;
         FI;
 FI;
-IF Instruction = FDIVRP
-    THEN
+IF Instruction = FDIVRP 
+    THEN 
         PopRegisterStack;
 FI;
 

@@ -2,7 +2,7 @@
 
 # VCVTUSI2SS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTUSI2SS - Convert Unsigned Integer to Scalar Single-Precision Floating-Point Value
 <table>
@@ -71,10 +71,10 @@ EVEX.W1 version: promotes the instruction to use 64-bit input value in 64-bit mo
 
 ```
 VCVTUSI2SS (EVEX encoded version)
-IF (SRC2 *is register*) AND (EVEX.b = 1)
+IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF 64-Bit Mode And OperandSize = 64

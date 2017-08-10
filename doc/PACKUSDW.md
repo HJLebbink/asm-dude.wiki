@@ -2,7 +2,7 @@
 
 # PACKUSDW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PACKUSDW - Pack with Unsigned Saturation
 <table>
@@ -194,7 +194,7 @@ FOR j ← 0 TO ((KL/2) - 1)
     IF (EVEX.b == 1) AND (SRC2 *is memory*)
         THEN
             TMP_SRC2[i+31:i] ← SRC2[31:0]
-        ELSE
+        ELSE 
             TMP_SRC2[i+31:i] ← SRC2[i+31:i]
     FI;
 ENDFOR;
@@ -269,9 +269,9 @@ FI;
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*

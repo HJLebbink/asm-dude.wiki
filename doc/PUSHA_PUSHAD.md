@@ -2,7 +2,7 @@
 
 # PUSHA / PUSHAD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PUSHA / PUSHAD - Push All General-Purpose Registers
 <table>
@@ -77,8 +77,8 @@ This instruction executes as described in compatibility mode and legacy mode. It
 ### Operation
 
 ```
-IF 64-bit Mode
-    THEN \#UD
+IF 64-bit Mode 
+    THEN #UD
 FI;
 IF OperandSize = 32 (* PUSHAD instruction *)
     THEN

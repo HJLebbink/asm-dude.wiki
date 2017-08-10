@@ -2,7 +2,7 @@
 
 # VREDUCEPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCEPS - Perform Reduction Transformation on Packed Float32 Values
 <table>
@@ -98,7 +98,7 @@ ReduceArgumentSP(SRC[31:0], imm8[7:0])
     TMP[31:0] ← SRC[31:0] – TMP[31:0]; // subtraction under the same RC,SPE controls
 RETURN TMP[31:0]; // binary encoded FP with biased exponent and normalized significand
 }
-VREDUCEPS
+VREDUCEPS 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -107,11 +107,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← ReduceArgumentSP(SRC[31:0], imm8[7:0]);
             ELSE DEST[i+31:i] ← ReduceArgumentSP(SRC[i+31:i], imm8[7:0]);
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+31:i] = 0
         FI;

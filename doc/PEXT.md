@@ -2,7 +2,7 @@
 
 # PEXT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXT -  Parallel Bits Extract
 <table>
@@ -132,7 +132,7 @@ DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ k] ← TEMP[ m];
             k ← k+ 1;
-        
+            
         FI
 <table>
 </table>

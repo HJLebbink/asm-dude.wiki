@@ -2,7 +2,7 @@
 
 # PACKSSWB / PACKSSDW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PACKSSWB / PACKSSDW - Pack with Signed Saturation
 <table>
@@ -221,7 +221,7 @@ upper bits (MAX_VL-1:128) of the corresponding ZMM destination register destinat
 ```
 PACKSSWB instruction (128-bit Legacy SSE version)
     DEST[7:0] ← SaturateSignedWordToSignedByte (DEST[15:0]);
-    DEST[15:8] ← SaturateSignedWordToSignedByte (DEST[31:16]);
+    DEST[15:8] ← SaturateSignedWordToSignedByte (DEST[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (DEST[47:32]);
     DEST[31:24] ← SaturateSignedWordToSignedByte (DEST[63:48]);
     DEST[39:32] ← SaturateSignedWordToSignedByte (DEST[79:64]);
@@ -249,7 +249,7 @@ PACKSSDW instruction (128-bit Legacy SSE version)
     DEST[MAX_VL-1:128] (Unmodified)
 VPACKSSWB instruction (VEX.128 encoded version)
     DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
-    DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]);
+    DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (SRC1[47:32]);
     DEST[31:24] ← SaturateSignedWordToSignedByte (SRC1[63:48]);
     DEST[39:32] ← SaturateSignedWordToSignedByte (SRC1[79:64]);
@@ -277,7 +277,7 @@ VPACKSSDW instruction (VEX.128 encoded version)
     DEST[MAX_VL-1:128] ← 0;
 VPACKSSWB instruction (VEX.256 encoded version)
     DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
-    DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]);
+    DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (SRC1[47:32]);
     DEST[31:24] ← SaturateSignedWordToSignedByte (SRC1[63:48]);
     DEST[39:32] ← SaturateSignedWordToSignedByte (SRC1[79:64]);
@@ -293,7 +293,7 @@ VPACKSSWB instruction (VEX.256 encoded version)
     DEST[119:112] ← SaturateSignedWordToSignedByte (SRC2[111:96]);
     DEST[127:120] ← SaturateSignedWordToSignedByte (SRC2[127:112]);
     DEST[135:128] ← SaturateSignedWordToSignedByte (SRC1[143:128]);
-    DEST[143:136] ← SaturateSignedWordToSignedByte (SRC1[159:144]);
+    DEST[143:136] ← SaturateSignedWordToSignedByte (SRC1[159:144]); 
     DEST[151:144] ← SaturateSignedWordToSignedByte (SRC1[175:160]);
     DEST[159:152] ← SaturateSignedWordToSignedByte (SRC1[191:176]);
     DEST[167:160] ← SaturateSignedWordToSignedByte (SRC1[207:192]);
@@ -330,7 +330,7 @@ VPACKSSDW instruction (VEX.256 encoded version)
 VPACKSSWB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 TMP_DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
-TMP_DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]);
+TMP_DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
 TMP_DEST[23:16] ← SaturateSignedWordToSignedByte (SRC1[47:32]);
 TMP_DEST[31:24] ← SaturateSignedWordToSignedByte (SRC1[63:48]);
 TMP_DEST[39:32] ← SaturateSignedWordToSignedByte (SRC1[79:64]);
@@ -347,7 +347,7 @@ TMP_DEST[119:112] ← SaturateSignedWordToSignedByte (SRC2[111:96]);
 TMP_DEST[127:120] ← SaturateSignedWordToSignedByte (SRC2[127:112]);
 IF VL >= 256
     TMP_DEST[135:128]← SaturateSignedWordToSignedByte (SRC1[143:128]);
-    TMP_DEST[143:136] ← SaturateSignedWordToSignedByte (SRC1[159:144]);
+    TMP_DEST[143:136] ← SaturateSignedWordToSignedByte (SRC1[159:144]); 
     TMP_DEST[151:144] ← SaturateSignedWordToSignedByte (SRC1[175:160]);
     TMP_DEST[159:152] ← SaturateSignedWordToSignedByte (SRC1[191:176]);
     TMP_DEST[167:160] ← SaturateSignedWordToSignedByte (SRC1[207:192]);
@@ -365,7 +365,7 @@ IF VL >= 256
 FI;
 IF VL >= 512
     TMP_DEST[263:256] ← SaturateSignedWordToSignedByte (SRC1[271:256]);
-    TMP_DEST[271:264] ← SaturateSignedWordToSignedByte (SRC1[287:272]);
+    TMP_DEST[271:264] ← SaturateSignedWordToSignedByte (SRC1[287:272]); 
     TMP_DEST[279:272] ← SaturateSignedWordToSignedByte (SRC1[303:288]);
     TMP_DEST[287:280] ← SaturateSignedWordToSignedByte (SRC1[319:304]);
     TMP_DEST[295:288] ← SaturateSignedWordToSignedByte (SRC1[335:320]);
@@ -373,7 +373,7 @@ IF VL >= 512
     TMP_DEST[311:304] ← SaturateSignedWordToSignedByte (SRC1[367:352]);
     TMP_DEST[319:312] ← SaturateSignedWordToSignedByte (SRC1[383:368]);
     TMP_DEST[327:320] ← SaturateSignedWordToSignedByte (SRC2[271:256]);
-    TMP_DEST[335:328] ← SaturateSignedWordToSignedByte (SRC2[287:272]);
+    TMP_DEST[335:328] ← SaturateSignedWordToSignedByte (SRC2[287:272]); 
     TMP_DEST[343:336] ← SaturateSignedWordToSignedByte (SRC2[303:288]);
     TMP_DEST[351:344] ← SaturateSignedWordToSignedByte (SRC2[319:304]);
     TMP_DEST[359:352] ← SaturateSignedWordToSignedByte (SRC2[335:320]);
@@ -400,9 +400,9 @@ FI;
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+7:i] ← TMP_DEST[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -420,7 +420,7 @@ FOR j ← 0 TO ((KL/2) - 1)
     IF (EVEX.b == 1) AND (SRC2 *is memory*)
         THEN
             TMP_SRC2[i+31:i] ← SRC2[31:0]
-        ELSE
+        ELSE 
             TMP_SRC2[i+31:i] ← SRC2[i+31:i]
     FI;
 ENDFOR;
@@ -464,7 +464,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*

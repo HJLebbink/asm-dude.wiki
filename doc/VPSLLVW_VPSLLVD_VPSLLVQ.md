@@ -2,7 +2,7 @@
 
 # VPSLLVW / VPSLLVD / VPSLLVQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSLLVW / VPSLLVD / VPSLLVQ - Variable Bit Shift Left Logical
 <table>
@@ -168,17 +168,17 @@ ally updated with writemask k1.
 ### Operation
 
 ```
-VPSLLVW (EVEX encoded version)
+VPSLLVW (EVEX encoded version) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← ZeroExtend(SRC1[i+15:i] << SRC2[i+15:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI
@@ -213,7 +213,7 @@ DEST[255:224] ←ZeroExtend(SRC1[255:224] << COUNT_7);
 ELSE
 DEST[255:224] ←0;
 DEST[MAX_VL-1:256] ← 0;
-VPSLLVD (EVEX encoded version)
+VPSLLVD (EVEX encoded version) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -222,11 +222,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] << SRC2[31:0])
             ELSE DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] << SRC2[i+31:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -259,7 +259,7 @@ DEST[255:192] ←ZeroExtend(SRC1[255:192] << COUNT_3);
 ELSE
 DEST[255:192] ←0;
 DEST[MAX_VL-1:256] ← 0;
-VPSLLVQ (EVEX encoded version)
+VPSLLVQ (EVEX encoded version) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -268,11 +268,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] << SRC2[63:0])
             ELSE DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] << SRC2[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

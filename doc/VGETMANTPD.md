@@ -2,7 +2,7 @@
 
 # VGETMANTPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETMANTPD - Extract Float64 Vector of Normalized Mantissas from Float64 Vector
 <table>
@@ -159,29 +159,29 @@ GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0])
     InfiniteOperand ← (Dst.exp = 07FFh) AND (Dst.fraction = 0);
     NaNOperand ← (Dst.exp = 07FFh) AND (Dst.fraction != 0);
     // Check for NAN operand
-    IF (NaNOperand)
-    {
-        IF (SRC = SNaN) {Set \#IE;}
+    IF (NaNOperand) 
+    { 
+        IF (SRC = SNaN) {Set #IE;}
         Return QNAN(SRC);
     }
     // Check for Zero and Infinite operands
-    IF ((ZeroOperand) OR (InfiniteOperand)
+    IF ((ZeroOperand) OR (InfiniteOperand) 
     {
         Dst.exp ← 03FFh;
                             // Override exponent with BIAS
         Return ((Dst.sign<<63) | (Dst.exp<<52) | (Dst.fraction));
     }
     // Check for negative operand (including -0.0)
-    IF ((Src[63] = 1) AND SignCtrl[1])
+    IF ((Src[63] = 1) AND SignCtrl[1]) 
     {
-        Set \#IE;
+        Set #IE;
         Return QNaN_Indefinite;
     }
     // Checking for denormal operands
-    IF (DenormOperand)
+    IF (DenormOperand) 
     {
         IF (MXCSR.DAZ=1) Dst.fraction ← 0;// Zero out fraction
-        ELSE
+        ELSE 
         {
             // Jbit is the hidden integral bit. Zero in case of denormal operand.
             Src.Jbit ← 0;
@@ -197,18 +197,18 @@ GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0])
             Dst.exp--;
                         // Adjust the exponent
             }
-            SET \#DE;
+            SET #DE;
                         // Set DE bit
         }
             // At this point, Dst.fraction is normalized.
-    }
+    } 
     // Checking for exponent response
-    Unbiased.exp ← Dst.exp – 03FFh;
+    Unbiased.exp ← Dst.exp – 03FFh; 
                             // subtract the bias from exponent
     IsOddExp ← Unbiased.exp[0];
                             // recognized unbiased ODD exponent
     SignalingBit ← Dst.fraction[51];
-    CASE (interv[1:0])
+    CASE (interv[1:0]) 
         00: Dst.exp ← 03FFh;
                             // This is the bias
         01: Dst.exp ← (IsOddExp) ? 03FEh : 03FFh;
@@ -229,18 +229,18 @@ VGETMANTPD (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
             THEN
                 DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[63:0], sc, interv)
-            ELSE
+            ELSE 
                 DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[i+63:i], sc, interv)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

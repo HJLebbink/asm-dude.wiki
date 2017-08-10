@@ -2,7 +2,7 @@
 
 # MWAIT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MWAIT - Monitor Wait
 <table>
@@ -151,7 +151,7 @@ IA-32 Architectures Software Developer’s Manual, Volume 3A.
 ### Operation
 
 ```
-(* MWAIT takes the argument in EAX as a hint extension and is architected to take the argument in ECX as an instruction extension
+(* MWAIT takes the argument in EAX as a hint extension and is architected to take the argument in ECX as an instruction extension 
 MWAIT EAX, ECX *)
 {
 WHILE ( (“Monitor Hardware is in armed state”)) {
@@ -167,8 +167,8 @@ Set the state of Monitor Hardware as triggered;
 MWAIT:
 void _mm_mwait(unsigned extensions, unsigned hints)
 Example
-MONITOR/MWAIT instruction pair must be coded in the same loop because execution of the MWAIT instruction will
-trigger the monitor hardware. It is not a proper usage to execute MONITOR once and then execute MWAIT in a
+MONITOR/MWAIT instruction pair must be coded in the same loop because execution of the MWAIT instruction will 
+trigger the monitor hardware. It is not a proper usage to execute MONITOR once and then execute MWAIT in a 
 loop. Setting up MONITOR without executing MWAIT has no adverse effects.
 Typically the MONITOR/MWAIT pair is used in a sequence, such as:
 EAX = Logical Address(Trigger)
@@ -180,8 +180,8 @@ IF ( !trigger_store_happened ) {
 MWAIT EAX, ECX
 }
 }
-The above code sequence makes sure that a triggering store does not happen between the first check of the trigger
-and the execution of the monitor instruction. Without the second check that triggering store would go un-noticed.
+The above code sequence makes sure that a triggering store does not happen between the first check of the trigger 
+and the execution of the monitor instruction. Without the second check that triggering store would go un-noticed. 
 Typical usage of MONITOR and MWAIT would have the above code sequence within a loop.
 Numeric Exceptions
 None

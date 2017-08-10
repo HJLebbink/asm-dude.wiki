@@ -2,7 +2,7 @@
 
 # MUL
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MUL - Unsigned Multiply
 <table>
@@ -133,11 +133,11 @@ Table 4-9.  MUL Results
 
 ```
 IF (Byte operation)
-    THEN
+    THEN 
         AX ← AL ∗ SRC;
     ELSE (* Word or doubleword operation *)
         IF OperandSize = 16
-            THEN
+            THEN 
             DX:AX ← AX ∗ SRC;
             ELSE IF OperandSize = 32
             THEN EDX:EAX ← EAX ∗ SRC; FI;

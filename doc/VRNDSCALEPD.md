@@ -2,7 +2,7 @@
 
 # VRNDSCALEPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction Bits
 <table>
@@ -155,18 +155,18 @@ RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
     10: TMP[63:0] ← round_to_equal_or_larger_integer(2M*SRC[63:0])
     11: TMP[63:0] ← round_to_nearest_smallest_magnitude_integer(2M*SRC[63:0])
     ESAC
-    Dest[63:0] ← 2-M* TMP[63:0]
+    Dest[63:0] ← 2-M* TMP[63:0] 
                             ; scale down back to 2-M
     if (imm8[3] = 0) Then ; check SPE
         if (SRC[63:0] != Dest[63:0]) Then
                             ; check precision lost
             set_precision()
-                            ; set \#PE
+                            ; set #PE
         FI;
     FI;
     return(Dest[63:0])
 }
-VRNDSCALEPD (EVEX encoded versions)
+VRNDSCALEPD (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF *src is a memory operand*
     THEN TMP_SRC ← BROADCAST64(SRC, VL, k1)
@@ -176,11 +176,11 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← RoundToIntegerDP((TMP_SRC[i+63:i], imm8[7:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] ← 0
         FI;

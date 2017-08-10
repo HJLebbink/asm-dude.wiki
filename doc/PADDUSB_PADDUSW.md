@@ -2,7 +2,7 @@
 
 # PADDUSB / PADDUSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PADDUSB / PADDUSW - Add Packed Unsigned Integers with Unsigned Saturation
 <table>
@@ -190,7 +190,7 @@ upper bits (MAX_VL-1:128) of the corresponding register destination are unmodifi
 PADDUSB (with 64-bit operands)
     DEST[7:0] ← SaturateToUnsignedByte(DEST[7:0] + SRC (7:0] );
     (* Repeat add operation for 2nd through 7th bytes *)
-    DEST[63:56] ← SaturateToUnsignedByte(DEST[63:56] + SRC[63:56]
+    DEST[63:56] ← SaturateToUnsignedByte(DEST[63:56] + SRC[63:56] 
 PADDUSB (with 128-bit operands)
     DEST[7:0] ← SaturateToUnsignedByte (DEST[7:0] + SRC[7:0]);
     (* Repeat add operation for 2nd through 14th bytes *)
@@ -227,7 +227,7 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SaturateToUnsignedByte (SRC1[i+7:i] + SRC2[i+7:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -244,7 +244,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SaturateToUnsignedWord (SRC1[i+15:i] + SRC2[i+15:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -261,7 +261,7 @@ PADDUSB:
             __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
 PADDUSW:
             __m128i _mm_adds_epu8 ( __m128i a, __m128i b)
-(V)PADDUSB:
+(V)PADDUSB: 
             __m128i _mm_adds_epu16 ( __m128i a, __m128i b)
 (V)PADDUSW:
             __m256i _mm256_adds_epu8 ( __m256i a, __m256i b)

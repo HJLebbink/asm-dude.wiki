@@ -2,7 +2,7 @@
 
 # VSCATTERPF0DPS / VSCATTERPF0QPS / VSCATTERPF0DPD / VSCATTERPF0QPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSCATTERPF0DPS / VSCATTERPF0QPS / VSCATTERPF0DPD / VSCATTERPF0QPD - Sparse Prefetch
 Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint with Intent
@@ -100,14 +100,14 @@ BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a vector register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
 DISP is the optional 1, 2 or 4 byte displacement
-PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request
-for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a
+PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
+for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
 VSCATTERPF0DPS (EVEX encoded version)
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
-    IF k1[j]
+    IF k1[j] 
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+31:i]) * SCALE + DISP], Level=0, RFO = 1)
     FI;
 ENDFOR
@@ -116,7 +116,7 @@ VSCATTERPF0DPD (EVEX encoded version)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
-    IF k1[j]
+    IF k1[j] 
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+31:k]) * SCALE + DISP], Level=0, RFO = 1)
     FI;
 ENDFOR
@@ -124,7 +124,7 @@ VSCATTERPF0QPS (EVEX encoded version)
 (KL, VL) = (8, 256)
 FOR j ← 0 TO KL-1
     i ← j * 64
-    IF k1[j]
+    IF k1[j] 
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+63:i]) * SCALE + DISP], Level=0, RFO = 1)
     FI;
 ENDFOR
@@ -133,7 +133,7 @@ VSCATTERPF0QPD (EVEX encoded version)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 64
-    IF k1[j]
+    IF k1[j] 
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+63:k]) * SCALE + DISP], Level=0, RFO = 1)
     FI;
 ENDFOR

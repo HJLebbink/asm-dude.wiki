@@ -2,7 +2,7 @@
 
 # INS / INSB / INSW / INSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 INS / INSB / INSW / INSD - Input from Port to String
 <table>
@@ -138,8 +138,8 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
     THEN (* Protected mode with CPL > IOPL or virtual-8086 mode *)
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
-            \#GP(0);
-            ELSE (* I/O operation is allowed *)
+            #GP(0);
+            ELSE (* I/O operation is allowed *) 
             DEST ← SRC; (* Read from I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode with CPL IOPL *)
@@ -148,30 +148,30 @@ FI;
 Non-64-bit Mode:
 IF (Byte transfer)
     THEN IF DF = 0
-        THEN (E)DI ← (E)DI + 1;
+        THEN (E)DI ← (E)DI + 1; 
         ELSE (E)DI ← (E)DI – 1; FI;
     ELSE IF (Word transfer)
         THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 2;
+            THEN (E)DI ← (E)DI + 2; 
             ELSE (E)DI ← (E)DI – 2; FI;
         ELSE (* Doubleword transfer *)
             THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 4;
+            THEN (E)DI ← (E)DI + 4; 
             ELSE (E)DI ← (E)DI – 4; FI;
         FI;
 FI;
 FI64-bit Mode:
 IF (Byte transfer)
     THEN IF DF = 0
-        THEN (E|R)DI ← (E|R)DI + 1;
+        THEN (E|R)DI ← (E|R)DI + 1; 
         ELSE (E|R)DI ← (E|R)DI – 1; FI;
     ELSE IF (Word transfer)
         THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 2;
+            THEN (E)DI ← (E)DI + 2; 
             ELSE (E)DI ← (E)DI – 2; FI;
         ELSE (* Doubleword transfer *)
             THEN IF DF = 0
-            THEN (E|R)DI ← (E|R)DI + 4;
+            THEN (E|R)DI ← (E|R)DI + 4; 
             ELSE (E|R)DI ← (E|R)DI – 4; FI;
         FI;
 FI;

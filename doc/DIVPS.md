@@ -2,7 +2,7 @@
 
 # DIVPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIVPS - Divide Packed Single-Precision Floating-Point Values
 <table>
@@ -121,24 +121,24 @@ VDIVPS (EVEX encoded versions)
 IF (VL = 512) AND (EVEX.b = 1) AND SRC2 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 DEST[i+31:i] ← SRC1[i+31:i] / SRC2[31:0]
-            ELSE
+            ELSE 
                 DEST[i+31:i] ← SRC1[i+31:i] / SRC2[i+31:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

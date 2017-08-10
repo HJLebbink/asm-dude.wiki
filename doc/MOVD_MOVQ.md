@@ -2,7 +2,7 @@
 
 # MOVD / MOVQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVD / MOVQ - Move Doubleword/Move Quadword
 <table>
@@ -253,27 +253,27 @@ DEST[511:64] ← 0H
 MOVD:
 __m64 _mm_cvtsi32_si64 (int i )
 MOVD:
-int _mm_cvtsi64_si32 ( __m64m )
+int _mm_cvtsi64_si32 ( __m64m ) 
 MOVD:
-__m128i _mm_cvtsi32_si128 (int a)
+__m128i _mm_cvtsi32_si128 (int a) 
 MOVD:
 int _mm_cvtsi128_si32 ( __m128i a)
 MOVQ:
-__int64 _mm_cvtsi128_si64(__m128i);
+__int64 _mm_cvtsi128_si64(__m128i); 
 MOVQ:
 __m128i _mm_cvtsi64_si128(__int64);
 VMOVD
-__m128i _mm_cvtsi32_si128( int);
+ __m128i _mm_cvtsi32_si128( int);
 VMOVD
-int _mm_cvtsi128_si32( __m128i );
+ int _mm_cvtsi128_si32( __m128i );
 VMOVQ
-__m128i _mm_cvtsi64_si128 (__int64);
+ __m128i _mm_cvtsi64_si128 (__int64);
 VMOVQ
-__int64 _mm_cvtsi128_si64(__m128i );
+ __int64 _mm_cvtsi128_si64(__m128i );
 VMOVQ
-__m128i _mm_loadl_epi64( __m128i * s);
+ __m128i _mm_loadl_epi64( __m128i * s);
 VMOVQ
-void _mm_storel_epi64( __m128i * d, __m128i s);
+ void _mm_storel_epi64( __m128i * d, __m128i s);
 
 ```
 

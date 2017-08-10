@@ -2,7 +2,7 @@
 
 # VCVTSS2USI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTSS2USI - Convert Scalar Single-Precision Floating-Point Value to Unsigned Doubleword
 Integer
@@ -63,10 +63,10 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 ```
 VCVTSS2USI (EVEX encoded version)
-IF (SRC *is register*) AND (EVEX.b = 1)
+IF (SRC *is register*) AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF 64-bit Mode and OperandSize = 64

@@ -2,7 +2,7 @@
 
 # RDPKRU
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDPKRU - Read Protection Key Rights for User Pages
 <table>
@@ -58,11 +58,11 @@ On processors that support the Intel 64 Architecture, the high-order 32-bits of 
 ### Operation
 
 ```
-IF (ECX = 0)
+IF (ECX = 0) 
     THEN
         EAX ← PKRU;
         EDX ← 0;
-    ELSE \#GP(0);
+    ELSE #GP(0); 
 FI;
 
 ```

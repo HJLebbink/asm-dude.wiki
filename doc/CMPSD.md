@@ -2,7 +2,7 @@
 
 # CMPSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPSD - Compare Scalar Double-Precision Floating-Point Value
 <table>
@@ -349,14 +349,14 @@ CASE (COMPARISON PREDICATE) OF
     31: OP5 ←TRUE_US;
     DEFAULT: Reserved
 ESAC;
-VCMPSD (EVEX encoded version)
+VCMPSD (EVEX encoded version) 
 CMP0 ← SRC1[63:0] OP5 SRC2[63:0];
 IF k2[0] or *no writemask*
     THEN
             IF CMP0 = TRUE
             THEN DEST[0] ← 1;
             ELSE DEST[0] ← 0; FI;
-    ELSE
+    ELSE 
             DEST[0] ← 0
                             ; zeroing-masking only
 FI;

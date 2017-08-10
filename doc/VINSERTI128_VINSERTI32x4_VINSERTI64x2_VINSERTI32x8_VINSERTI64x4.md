@@ -2,7 +2,7 @@
 
 # VINSERTI128 / VINSERTI32x4 / VINSERTI64x2 / VINSERTI32x8 / VINSERTI64x4
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VINSERTI128 / VINSERTI32x4 / VINSERTI64x2 / VINSERTI32x8 / VINSERTI64x4 - Insert Packed
 Integer Values
@@ -117,7 +117,7 @@ diate are ignored. VEX.L must be 1, otherwise attempt to execute this instructio
 ### Operation
 
 ```
-VINSERTI32x4 (EVEX encoded versions)
+VINSERTI32x4 (EVEX encoded versions) 
 (KL, VL) = (8, 256), (16, 512)
 TEMP_DEST[VL-1:0] ← SRC1[VL-1:0]
 IF VL = 256
@@ -138,18 +138,18 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VINSERTI64x2 (EVEX encoded versions)
+VINSERTI64x2 (EVEX encoded versions) 
 (KL, VL) = (4, 256), (8, 512)
 TEMP_DEST[VL-1:0] ← SRC1[VL-1:0]
 IF VL = 256
@@ -170,11 +170,11 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -191,18 +191,18 @@ FOR j ← 0 TO 15
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VINSERTI64x4 (EVEX.512 encoded version)
+VINSERTI64x4 (EVEX.512 encoded version) 
 VL = 512
 TEMP_DEST[VL-1:0] ← SRC1[VL-1:0]
 CASE (imm8[0]) OF
@@ -213,11 +213,11 @@ FOR j ← 0 TO 7
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

@@ -2,7 +2,7 @@
 
 # PDEP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PDEP -  Parallel Bits Deposit
 <table>
@@ -140,7 +140,7 @@ DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ m] ← TEMP[ k];
             k ← k+ 1;
-        
+            
         FI
         m ← m+ 1;
 OD

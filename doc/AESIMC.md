@@ -2,7 +2,7 @@
 
 # AESIMC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESIMC - Perform the AES InvMixColumn Transformation
 <table>
@@ -71,7 +71,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 AESIMC
 DEST[127:0] ← InvMixColumns( SRC );
 DEST[VLMAX-1:128] (Unmodified)
-VAESIMC
+VAESIMC 
 DEST[127:0] ← InvMixColumns( SRC );
 DEST[VLMAX-1:128] ← 0;
 

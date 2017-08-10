@@ -2,7 +2,7 @@
 
 # RDSEED
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDSEED - Read Random SEED
 <table>
@@ -78,7 +78,7 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ```
 IF HW_NRND_GEN.ready = 1
-    THEN
+    THEN 
         CASE of
             osize is 64: DEST[63:0] ← HW_NRND_GEN.data;
             osize is 32: DEST[31:0] ← HW_NRND_GEN.data;

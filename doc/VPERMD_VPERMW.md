@@ -2,7 +2,7 @@
 
 # VPERMD / VPERMW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMD / VPERMW - Permute Packed Doublewords/Words Elements
 <table>
@@ -121,16 +121,16 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     id ← 32*SRC1[i+n:i]
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[i+31:i] ← SRC2[31:0];
             ELSE DEST[i+31:i] ← SRC2[id+31:id];
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -157,11 +157,11 @@ FOR j ← 0 TO KL-1
     id ← 16*SRC1[i+n:i]
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC2[id+15:id]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI

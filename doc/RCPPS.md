@@ -2,7 +2,7 @@
 
 # RCPPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RCPPS - Compute Reciprocals of Packed Single-Precision Floating-Point Values
 <table>
@@ -127,7 +127,7 @@ DEST[255:224] ← APPROXIMATE(1/SRC[255:224])
 RCCPS:
 __m128 _mm_rcp_ps(__m128 a)
 RCPPS:
-__m256 _mm256_rcp_ps (__m256 a);
+ __m256 _mm256_rcp_ps (__m256 a);
 
 ```
 

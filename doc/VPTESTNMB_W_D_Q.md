@@ -2,7 +2,7 @@
 
 # VPTESTNMB / W / D / Q
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTESTNMB / W / D / Q - Logical NAND and Set
 <table>
@@ -150,9 +150,9 @@ VPTESTNMB
 FOR j ← 0 TO KL-1
     i ← j*8
     IF MaskBit(j) OR *no writemask*
-        THEN
-            DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] == 0)? 1 : 0
-
+        THEN 
+             DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] == 0)? 1 : 0
+  
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
@@ -162,9 +162,9 @@ VPTESTNMW
 FOR j ← 0 TO KL-1
     i ← j*16
     IF MaskBit(j) OR *no writemask*
-        THEN
+        THEN 
             DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] == 0)? 1 : 0
-
+   
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
@@ -174,11 +174,11 @@ VPTESTNMD
 FOR j ← 0 TO KL-1
     i ← j*32
     IF MaskBit(j) OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            
+             
             THEN DEST[i+31:i] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] == 0)? 1 : 0
-
+  
             ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] == 0)? 1 : 0
             FI
         ELSE DEST[j] ← 0; zeroing masking only
@@ -190,7 +190,7 @@ VPTESTNMQ
 FOR j ← 0 TO KL-1
     i ← j*64
     IF MaskBit(j) OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
             ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;

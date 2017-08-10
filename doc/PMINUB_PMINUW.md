@@ -2,7 +2,7 @@
 
 # PMINUB / PMINUW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMINUB / PMINUW - Minimum of Packed Unsigned Integers
 <table>
@@ -217,15 +217,15 @@ VPMINUB (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask* THEN
-        IF SRC1[i+7:i] < SRC2[i+7:i]
+        IF SRC1[i+7:i] < SRC2[i+7:i] 
             THEN DEST[i+7:i] ← SRC1[i+7:i];
-            ELSE DEST[i+7:i] ← SRC2[i+7:i];
+            ELSE DEST[i+7:i] ← SRC2[i+7:i]; 
         FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+7:i] ← 0
             FI
@@ -270,15 +270,15 @@ VPMINUW (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask* THEN
-        IF SRC1[i+15:i] < SRC2[i+15:i]
+        IF SRC1[i+15:i] < SRC2[i+15:i] 
             THEN DEST[i+15:i] ← SRC1[i+15:i];
-            ELSE DEST[i+15:i] ← SRC2[i+15:i];
+            ELSE DEST[i+15:i] ← SRC2[i+15:i]; 
         FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI

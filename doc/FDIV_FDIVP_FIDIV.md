@@ -2,7 +2,7 @@
 
 # FDIV / FDIVP / FIDIV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FDIV / FDIVP / FIDIV - Divide
 <table>
@@ -183,7 +183,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 IF SRC = 0
     THEN
-        \#Z;
+        #Z;
     ELSE
         IF Instruction is FIDIV
             THEN
@@ -192,8 +192,8 @@ IF SRC = 0
             DEST ← DEST / SRC;
         FI;
 FI;
-IF Instruction = FDIVP
-    THEN
+IF Instruction = FDIVP 
+    THEN 
         PopRegisterStack;
 FI;
 

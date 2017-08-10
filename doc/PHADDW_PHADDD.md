@@ -2,7 +2,7 @@
 
 # PHADDW / PHADDD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHADDW / PHADDD -  Packed Horizontal Add
 <table>
@@ -183,19 +183,19 @@ Figure 4-10.  256-bit VPHADDD Instruction Operation
 
 ```
 PHADDW (with 64-bit operands)
-    mm1[15-0]  = mm1[31-16] + mm1[15-0];
-    mm1[31-16] = mm1[63-48] + mm1[47-32];
-    mm1[47-32] = mm2/m64[31-16] + mm2/m64[15-0];
-    mm1[63-48] = mm2/m64[63-48] + mm2/m64[47-32];
+    mm1[15-0]  = mm1[31-16] + mm1[15-0]; 
+    mm1[31-16] = mm1[63-48] + mm1[47-32]; 
+    mm1[47-32] = mm2/m64[31-16] + mm2/m64[15-0]; 
+    mm1[63-48] = mm2/m64[63-48] + mm2/m64[47-32]; 
 PHADDW (with 128-bit operands)
-    xmm1[15-0] = xmm1[31-16] + xmm1[15-0];
-    xmm1[31-16] = xmm1[63-48] + xmm1[47-32];
-    xmm1[47-32] = xmm1[95-80] + xmm1[79-64];
-    xmm1[63-48] = xmm1[127-112] + xmm1[111-96];
-    xmm1[79-64] = xmm2/m128[31-16] + xmm2/m128[15-0];
-    xmm1[95-80] = xmm2/m128[63-48] + xmm2/m128[47-32];
-    xmm1[111-96] = xmm2/m128[95-80] + xmm2/m128[79-64];
-    xmm1[127-112] = xmm2/m128[127-112] + xmm2/m128[111-96];
+    xmm1[15-0] = xmm1[31-16] + xmm1[15-0]; 
+    xmm1[31-16] = xmm1[63-48] + xmm1[47-32]; 
+    xmm1[47-32] = xmm1[95-80] + xmm1[79-64]; 
+    xmm1[63-48] = xmm1[127-112] + xmm1[111-96]; 
+    xmm1[79-64] = xmm2/m128[31-16] + xmm2/m128[15-0]; 
+    xmm1[95-80] = xmm2/m128[63-48] + xmm2/m128[47-32]; 
+    xmm1[111-96] = xmm2/m128[95-80] + xmm2/m128[79-64]; 
+    xmm1[127-112] = xmm2/m128[127-112] + xmm2/m128[111-96]; 
 VPHADDW (VEX.128 encoded version)
 DEST[15:0] ← SRC1[31:16] + SRC1[15:0]
 DEST[31:16] ← SRC1[63:48] + SRC1[47:32]
@@ -224,13 +224,13 @@ DEST[223:208] ← SRC2[159:144] + SRC2[175:160]
 DEST[239:224] ← SRC2[191:176] + SRC2[207:192]
 DEST[255:240] ← SRC2[223:208] + SRC2[239:224]
 PHADDD (with 64-bit operands)
-    mm1[31-0]  = mm1[63-32] + mm1[31-0];
-    mm1[63-32] = mm2/m64[63-32] + mm2/m64[31-0];
+    mm1[31-0]  = mm1[63-32] + mm1[31-0]; 
+    mm1[63-32] = mm2/m64[63-32] + mm2/m64[31-0]; 
 PHADDD (with 128-bit operands)
-    xmm1[31-0] = xmm1[63-32] + xmm1[31-0];
-    xmm1[63-32] = xmm1[127-96] + xmm1[95-64];
-    xmm1[95-64] = xmm2/m128[63-32] + xmm2/m128[31-0];
-    xmm1[127-96] = xmm2/m128[127-96] + xmm2/m128[95-64];
+    xmm1[31-0] = xmm1[63-32] + xmm1[31-0]; 
+    xmm1[63-32] = xmm1[127-96] + xmm1[95-64]; 
+    xmm1[95-64] = xmm2/m128[63-32] + xmm2/m128[31-0]; 
+    xmm1[127-96] = xmm2/m128[127-96] + xmm2/m128[95-64]; 
 VPHADDD (VEX.128 encoded version)
 DEST[31-0] ← SRC1[63-32] + SRC1[31-0]
 DEST[63-32] ← SRC1[127-96] + SRC1[95-64]

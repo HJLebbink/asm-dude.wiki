@@ -2,7 +2,7 @@
 
 # VGATHERDPD / VGATHERQPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERDPD / VGATHERQPD -  Gather Packed DP FP Values Using Signed Dword/Qword Indices
 <table>
@@ -176,7 +176,7 @@ FOR j← 0 to 1
         MASK[i +63:i] ← 0;
     FI;
 ENDFOR
-FOR j← 0 to 1
+FOR j← 0 to 1 
     i ← j * 64;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX1[i+63:i])*SCALE + DISP;
     IF MASK[63+i] THEN
@@ -231,16 +231,16 @@ ENDFOR
 
 ```
 VGATHERDPD: __m128d _mm_i32gather_pd (double const * base, __m128i index, const int scale);
-VGATHERDPD: __m128d _mm_mask_i32gather_pd (__m128d src, double const * base, __m128i index, __m128d mask, const int
+VGATHERDPD: __m128d _mm_mask_i32gather_pd (__m128d src, double const * base, __m128i index, __m128d mask, const int 
 scale);
 VGATHERDPD: __m256d _mm256_i32gather_pd (double const * base, __m128i index, const int scale);
-VGATHERDPD: __m256d _mm256_mask_i32gather_pd (__m256d src, double const * base, __m128i index, __m256d mask, const int
+VGATHERDPD: __m256d _mm256_mask_i32gather_pd (__m256d src, double const * base, __m128i index, __m256d mask, const int 
 scale);
 VGATHERQPD: __m128d _mm_i64gather_pd (double const * base, __m128i index, const int scale);
-VGATHERQPD: __m128d _mm_mask_i64gather_pd (__m128d src, double const * base, __m128i index, __m128d mask, const int
+VGATHERQPD: __m128d _mm_mask_i64gather_pd (__m128d src, double const * base, __m128i index, __m128d mask, const int 
 scale);
 VGATHERQPD: __m256d _mm256_i64gather_pd (double const * base, __m256i index, const int scale);
-VGATHERQPD: __m256d _mm256_mask_i64gather_pd (__m256d src, double const * base, __m256i index, __m256d mask, const int
+VGATHERQPD: __m256d _mm256_mask_i64gather_pd (__m256d src, double const * base, __m256i index, __m256d mask, const int 
 scale);
 
 ```

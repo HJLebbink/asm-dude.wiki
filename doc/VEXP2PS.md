@@ -2,7 +2,7 @@
 
 # VEXP2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXP2PS - Approximation to the Exponential 2^x of Packed Single-Precision Floating-Point
 Values with Less Than 2^-23 Relative Error
@@ -63,7 +63,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 ### Operation
 
 ```
-VEXP2PS
+VEXP2PS 
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -72,11 +72,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← EXP2_23_SP(SRC[31:0])
             ELSE DEST[i+31:i] ← EXP2_23_SP(SRC[i+31:i])
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+31:i] ← 0
         FI;

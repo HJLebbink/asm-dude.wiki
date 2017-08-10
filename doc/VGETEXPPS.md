@@ -2,7 +2,7 @@
 
 # VGETEXPPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETEXPPS - Convert Exponents of Packed SP FP Values to SP FP Values
 <table>
@@ -449,7 +449,7 @@ NormalizeExpTinySPFP(SRC[31:0])
 {
     // Jbit is the hidden integral bit of a FP number. In case of denormal number it has the value of ZERO.
     Src.Jbit ← 0;
-    Dst.exp ← 1;
+    Dst.exp ← 1; 
     Dst.fraction ← SRC[22:0];
     WHILE(Src.Jbit = 0)
     {
@@ -474,7 +474,7 @@ ConvertExpSPFP(SRC[31:0])
     Src.exp ← SRC[30:23];
     Src.fraction ← SRC[22:0];
     // Check for NaN
-    IF (SRC = NaN)
+    IF (SRC = NaN) 
     {
         IF ( SRC = SNAN ) SET IE;
         Return QNAN(SRC);
@@ -484,14 +484,14 @@ ConvertExpSPFP(SRC[31:0])
     // check if zero operand
     IF ((Src.exp = 0) AND ((Src.fraction = 0) OR (MXCSR.DAZ = 1))) Return (-INF);
     }
-    ELSE
+    ELSE 
             // check if denormal operand (notice that MXCSR.DAZ = 0)
     {
-        IF ((Src.exp = 0) AND (Src.fraction != 0))
+        IF ((Src.exp = 0) AND (Src.fraction != 0)) 
         {
             TMP[31:0] ← NormalizeExpTinySPFP(SRC[31:0]) ;
                             // Get Normalized Exponent
-            Set \#DE
+            Set #DE
         }
         ELSE
                 // exponent value is correct
@@ -513,20 +513,20 @@ VGETEXPPS (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
             THEN
                 DEST[i+31:i] ←
             ConvertExpSPFP(SRC[31:0])
-            ELSE
+            ELSE 
                 DEST[i+31:i] ←
             ConvertExpSPFP(SRC[i+31:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

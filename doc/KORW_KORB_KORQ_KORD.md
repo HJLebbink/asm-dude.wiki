@@ -2,7 +2,7 @@
 
 # KORW / KORB / KORQ / KORD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KORW / KORB / KORQ / KORD - Bitwise Logical OR Masks
 <table>

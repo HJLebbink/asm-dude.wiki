@@ -2,7 +2,7 @@
 
 # PABSB / PABSW / PABSD / PABSQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PABSB / PABSW / PABSD / PABSQ -  Packed Absolute Value
 <table>
@@ -251,25 +251,25 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions wil
 
 ```
 PABSB with 128 bit operands:
-    Unsigned DEST[7:0] ←ABS(SRC[7: 0])
-    Repeat operation for 2nd through 15th bytes
+    Unsigned DEST[7:0] ←ABS(SRC[7: 0]) 
+    Repeat operation for 2nd through 15th bytes 
     Unsigned DEST[127:120] ←ABS(SRC[127:120])
 VPABSB with 128 bit operands:
-    Unsigned DEST[7:0] ←ABS(SRC[7: 0])
-    Repeat operation for 2nd through 15th bytes
+    Unsigned DEST[7:0] ←ABS(SRC[7: 0]) 
+    Repeat operation for 2nd through 15th bytes 
     Unsigned DEST[127:120]←ABS(SRC[127:120])
 VPABSB with 256 bit operands:
-    Unsigned DEST[7:0]←ABS(SRC[7: 0])
-    Repeat operation for 2nd through 31st bytes
-    Unsigned DEST[255:248]←ABS(SRC[255:248])
+    Unsigned DEST[7:0]←ABS(SRC[7: 0]) 
+    Repeat operation for 2nd through 31st bytes 
+    Unsigned DEST[255:248]←ABS(SRC[255:248]) 
 VPABSB (EVEX encoded versions)
     (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             Unsigned DEST[i+7:i] ← ABS(SRC[i+7:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -281,25 +281,25 @@ FOR j ← 0 TO KL-1
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
 PABSW with 128 bit operands:
-    Unsigned DEST[15:0]←ABS(SRC[15:0])
-    Repeat operation for 2nd through 7th 16-bit words
-    Unsigned DEST[127:112]←ABS(SRC[127:112])
+    Unsigned DEST[15:0]←ABS(SRC[15:0]) 
+    Repeat operation for 2nd through 7th 16-bit words 
+    Unsigned DEST[127:112]←ABS(SRC[127:112]) 
 VPABSW with 128 bit operands:
-    Unsigned DEST[15:0] ←ABS(SRC[15:0])
-    Repeat operation for 2nd through 7th 16-bit words
-    Unsigned DEST[127:112]←ABS(SRC[127:112])
+    Unsigned DEST[15:0] ←ABS(SRC[15:0]) 
+    Repeat operation for 2nd through 7th 16-bit words 
+    Unsigned DEST[127:112]←ABS(SRC[127:112]) 
 VPABSW with 256 bit operands:
-    Unsigned DEST[15:0]←ABS(SRC[15:0])
-    Repeat operation for 2nd through 15th 16-bit words
-    Unsigned DEST[255:240] ←ABS(SRC[255:240])
+    Unsigned DEST[15:0]←ABS(SRC[15:0]) 
+    Repeat operation for 2nd through 15th 16-bit words 
+    Unsigned DEST[255:240] ←ABS(SRC[255:240]) 
 VPABSW (EVEX encoded versions)
     (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             Unsigned DEST[i+15:i] ← ABS(SRC[i+15:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -311,30 +311,30 @@ FOR j ← 0 TO KL-1
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
 PABSD with 128 bit operands:
-    Unsigned DEST[31:0]←ABS(SRC[31:0])
-    Repeat operation for 2nd through 3rd 32-bit double words
-    Unsigned DEST[127:96]←ABS(SRC[127:96])
+    Unsigned DEST[31:0]←ABS(SRC[31:0]) 
+    Repeat operation for 2nd through 3rd 32-bit double words 
+    Unsigned DEST[127:96]←ABS(SRC[127:96]) 
 VPABSD with 128 bit operands:
-    Unsigned DEST[31:0]←ABS(SRC[31:0])
-    Repeat operation for 2nd through 3rd 32-bit double words
-    Unsigned DEST[127:96]←ABS(SRC[127:96])
+    Unsigned DEST[31:0]←ABS(SRC[31:0]) 
+    Repeat operation for 2nd through 3rd 32-bit double words 
+    Unsigned DEST[127:96]←ABS(SRC[127:96]) 
 VPABSD with 256 bit operands:
-    Unsigned DEST[31:0] ←ABS(SRC[31:0])
-    Repeat operation for 2nd through 7th 32-bit double words
-    Unsigned DEST[255:224] ←ABS(SRC[255:224])
+    Unsigned DEST[31:0] ←ABS(SRC[31:0]) 
+    Repeat operation for 2nd through 7th 32-bit double words 
+    Unsigned DEST[255:224] ←ABS(SRC[255:224]) 
 VPABSD (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
             THEN
                 Unsigned DEST[i+31:i] ← ABS(SRC[31:0])
-            ELSE
+            ELSE 
                 Unsigned DEST[i+31:i] ← ABS(SRC[i+31:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
@@ -350,14 +350,14 @@ VPABSQ (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
             THEN
                 Unsigned DEST[i+63:i] ← ABS(SRC[63:0])
-            ELSE
+            ELSE 
                 Unsigned DEST[i+63:i] ← ABS(SRC[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*

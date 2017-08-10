@@ -2,7 +2,7 @@
 
 # PINSRB / PINSRD / PINSRQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PINSRB / PINSRD / PINSRQ -  Insert Byte/Dword/Qword
 <table>
@@ -141,18 +141,18 @@ wise the instruction will \#UD.
 ```
 CASE OF
     PINSRB: SEL ← COUNT[3:0];
-            MASK ← (0FFH << (SEL * 8));
+            MASK ← (0FFH << (SEL * 8)); 
             TEMP ← (((SRC[7:0] << (SEL *8)) AND MASK);
     PINSRD: SEL ← COUNT[1:0];
-            MASK ← (0FFFFFFFFH << (SEL * 32));
+            MASK ← (0FFFFFFFFH << (SEL * 32)); 
             TEMP ← (((SRC << (SEL *32)) AND MASK)
                             ;
     PINSRQ: SEL ← COUNT[0]
-            MASK ← (0FFFFFFFFFFFFFFFFH << (SEL * 64));
+            MASK ← (0FFFFFFFFFFFFFFFFH << (SEL * 64)); 
             TEMP ← (((SRC << (SEL *64)) AND MASK)
                             ;
 ESAC;
-        DEST ← ((DEST AND NOT MASK) OR TEMP);
+        DEST ← ((DEST AND NOT MASK) OR TEMP); 
 VPINSRB (VEX/EVEX encoded version)
 SEL ← imm8[3:0]
 DEST[127:0] ← write_b_element(SEL, SRC2, SRC1)
@@ -171,12 +171,12 @@ DEST[VLMAX-1:128] ← 0
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-PINSRB:
+PINSRB: 
 __m128i _mm_insert_epi8 (__m128i s1, int s2, const int ndx);
 PINSRD:
-__m128i _mm_insert_epi32 (__m128i s2, int s, const int ndx);
+ __m128i _mm_insert_epi32 (__m128i s2, int s, const int ndx);
 PINSRQ:
-__m128i _mm_insert_epi64(__m128i s2, __int64 s, const int ndx);
+ __m128i _mm_insert_epi64(__m128i s2, __int64 s, const int ndx);
 
 ```
 

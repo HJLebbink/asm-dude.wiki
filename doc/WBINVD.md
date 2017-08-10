@@ -2,7 +2,7 @@
 
 # WBINVD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WBINVD - Write Back and Invalidate Cache
 <table>

@@ -2,7 +2,7 @@
 
 # RDRAND
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDRAND - Read Random Number
 <table>
@@ -76,7 +76,7 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ```
 IF HW_RND_GEN.ready = 1
-    THEN
+    THEN 
         CASE of
             osize is 64: DEST[63:0] ← HW_RND_GEN.data;
             osize is 32: DEST[31:0] ← HW_RND_GEN.data;
@@ -106,11 +106,11 @@ set to 0.
 
 ```
 RDRAND:
-int _rdrand16_step( unsigned short * );
+ int _rdrand16_step( unsigned short * );
 RDRAND:
-int _rdrand32_step( unsigned int * );
+ int _rdrand32_step( unsigned int * );
 RDRAND:
-int _rdrand64_step( unsigned __int64 *);
+ int _rdrand64_step( unsigned __int64 *);
 
 ```
 

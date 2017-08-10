@@ -2,7 +2,7 @@
 
 # POP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POP - Pop a Value from the Stack
 <table>
@@ -238,8 +238,8 @@ IF StackAddrSize = 32
             ELSE (* OperandSize = 16*)
             DEST ← SS:ESP; (* Copy a word *)
 1.
-    If a code instruction breakpoint (for debug) is placed on an instruction located immediately after a POP SS instruction, the breakpoint
-    may not be triggered. However, in a sequence of instructions that POP the SS register, only the first instruction in the sequence is
+    If a code instruction breakpoint (for debug) is placed on an instruction located immediately after a POP SS instruction, the breakpoint 
+    may not be triggered. However, in a sequence of instructions that POP the SS register, only the first instruction in the sequence is 
     guaranteed to delay an interrupt.
     In the following sequence, interrupts may be recognized before POP ESP executes:
     POP SS
@@ -269,7 +269,7 @@ IF StackAddrSize = 32
                 SP ← SP + 4;
             FI;
 FI;
-Loading a segment register while in protected mode results in special actions, as described in the following listing.
+Loading a segment register while in protected mode results in special actions, as described in the following listing. 
 These checks are performed on the segment selector and the segment descriptor it points to.
 64-BIT_MODE
 IF FS, or GS is loaded with non-NULL selector;
@@ -278,9 +278,9 @@ IF FS, or GS is loaded with non-NULL selector;
             OR segment is not a data or readable code segment
             OR ((segment is a data or nonconforming code segment)
             AND (both RPL and CPL > DPL))
-                THEN \#GP(selector);
+                THEN #GP(selector);
             IF segment not marked present
-            THEN \#NP(selector);
+            THEN #NP(selector);
         ELSE
             SegmentRegister ← segment selector;
             SegmentRegister ← segment descriptor;
@@ -295,19 +295,19 @@ PREOTECTED MODE OR COMPATIBILITY MODE;
 IF SS is loaded;
     THEN
         IF segment selector is NULL
-            THEN \#GP(0);
+            THEN #GP(0); 
         FI;
-        IF segment selector index is outside descriptor table limits
+        IF segment selector index is outside descriptor table limits 
             or segment selector's RPL ≠ CPL
             or segment is not a writable data segment
             or DPL ≠ CPL
-            THEN \#GP(selector);
+            THEN #GP(selector); 
         FI;
-        IF segment not marked present
-            THEN \#SS(selector);
+        IF segment not marked present 
+            THEN #SS(selector); 
             ELSE
             SS ← segment selector;
-            SS ← segment descriptor;
+            SS ← segment descriptor; 
         FI;
 FI;
 IF DS, ES, FS, or GS is loaded with non-NULL selector;
@@ -316,14 +316,14 @@ IF DS, ES, FS, or GS is loaded with non-NULL selector;
             or segment is not a data or readable code segment
             or ((segment is a data or nonconforming code segment)
             and (both RPL and CPL > DPL))
-            THEN \#GP(selector);
+            THEN #GP(selector); 
         FI;
         IF segment not marked present
-            THEN \#NP(selector);
+            THEN #NP(selector);
             ELSE
             SegmentRegister ← segment selector;
             SegmentRegister ← segment descriptor;
-        FI;
+         FI;
 FI;
 IF DS, ES, FS, or GS is loaded with a NULL selector
     THEN

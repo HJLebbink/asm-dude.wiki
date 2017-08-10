@@ -2,7 +2,7 @@
 
 # RDFSBASE / RDGSBASE
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDFSBASE / RDGSBASE - Read FS/GS Segment Base
 <table>
@@ -92,9 +92,9 @@ None
 ```
 RDFSBASE:
 unsigned int _readfsbase_u32(void );
-RDFSBASE:
+RDFSBASE: 
 unsigned __int64 _readfsbase_u64(void );
-RDGSBASE:
+RDGSBASE: 
 unsigned int _readgsbase_u32(void );
 RDGSBASE:
 unsigned __int64 _readgsbase_u64(void );

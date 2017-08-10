@@ -2,7 +2,7 @@
 
 # FXRSTOR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXRSTOR - Restore x87 FPU, MMX, XMM, and MXCSR State
 <table>
@@ -75,9 +75,9 @@ in an FXSAVE state image.
 
 ```
 IF 64-Bit Mode
-THEN
-(x87 FPU, MMX, XMM15-XMM0, MXCSR)     Load(SRC);
-ELSE
+      THEN               
+             (x87 FPU, MMX, XMM15-XMM0, MXCSR)     Load(SRC);
+      ELSE
         (x87 FPU, MMX, XMM7-XMM0, MXCSR) ← Load(SRC);
 FI;
 x87 FPU and SIMD Floating-Point Exceptions

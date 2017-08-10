@@ -2,7 +2,7 @@
 
 # AESENC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESENC - Perform One Round of an AES Encryption Flow
 <table>
@@ -76,7 +76,7 @@ register are zeroed.
 ### Operation
 
 ```
-AESENC
+AESENC 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← ShiftRows( STATE );
@@ -84,7 +84,7 @@ STATE ← SubBytes( STATE );
 STATE ← MixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] (Unmodified)
-VAESENC
+VAESENC 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← ShiftRows( STATE );

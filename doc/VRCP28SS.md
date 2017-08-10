@@ -2,7 +2,7 @@
 
 # VRCP28SS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP28SS - Approximation to the Reciprocal of Scalar Single-Precision Floating-Point Value
 with Less Than 2^-28 Relative Error
@@ -65,14 +65,14 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 ### Operation
 
 ```
-VRCP28SS ((EVEX encoded versions)
+VRCP28SS ((EVEX encoded versions) 
 IF k1[0] OR *no writemask* THEN
             DEST[31: 0] ← RCP_28_SP(1.0/SRC2[31: 0]);
-ELSE
+ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31: 0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31: 0] ← 0
         FI;

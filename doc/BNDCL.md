@@ -2,7 +2,7 @@
 
 # BNDCL
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDCL - Check Lower Bound
 <table>
@@ -60,14 +60,14 @@ This instruction does not cause any memory access, and does not read or write an
 ```
 BNDCL BND, reg
 IF reg < BND.LB Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 BNDCL BND, mem
-TEMP ← LEA(mem);
+TEMP ← LEA(mem); 
 IF TEMP < BND.LB Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 
 ```

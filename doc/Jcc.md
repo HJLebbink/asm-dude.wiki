@@ -2,7 +2,7 @@
 
 # Jcc
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 Jcc - Jump if Condition Is Met
 <table>
@@ -879,18 +879,18 @@ Near is RIP = RIP + 32-bit offset sign extended to 64-bits.
 ```
 IF condition
     THEN
-
+ 
         tempEIP ← EIP + SignExtend(DEST);
-
+ 
         IF OperandSize = 16
             THEN tempEIP ← tempEIP AND 0000FFFFH;
-
+ 
         FI;
     IF tempEIP is not within code segment limit
-        THEN \#GP(0);
+        THEN #GP(0);
         ELSE EIP ← tempEIP
-
-
+ 
+ 
     FI;
 FI;
 

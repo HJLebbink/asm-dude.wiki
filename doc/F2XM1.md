@@ -2,7 +2,7 @@
 
 # F2XM1
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 F2XM1 - Compute 2x–1
 <table>

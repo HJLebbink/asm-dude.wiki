@@ -2,7 +2,7 @@
 
 # AESDECLAST
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESDECLAST - Perform Last Round of an AES Decryption Flow
 <table>
@@ -73,14 +73,14 @@ register are zeroed.
 ### Operation
 
 ```
-AESDECLAST
+AESDECLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← InvShiftRows( STATE );
 STATE ← InvSubBytes( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] (Unmodified)
-VAESDECLAST
+VAESDECLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← InvShiftRows( STATE );

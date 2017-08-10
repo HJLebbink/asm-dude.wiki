@@ -2,7 +2,7 @@
 
 # VEXPANDPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXPANDPS - Load Sparse Packed Single-Precision Floating-Point Values from Dense Memory
 <table>
@@ -79,20 +79,20 @@ instead of the size of the full vector.
 ### Operation
 
 ```
-VEXPANDPS (EVEX encoded versions)
+VEXPANDPS (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+31:i] ← SRC[k+31:k];
             k ← k + 32
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

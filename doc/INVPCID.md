@@ -2,7 +2,7 @@
 
 # INVPCID
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 INVPCID - Invalidate Process-Context Identifier
 <table>
@@ -93,7 +93,7 @@ tectures Software Developer’s Manual, Volume 3A).
 ### Operation
 
 ```
-INVPCID_TYPE ← value of register operand;
+INVPCID_TYPE ← value of register operand; 
                             // must be in the range of 0–3
 INVPCID_DESC ← value of memory operand;
 CASE INVPCID_TYPE OF

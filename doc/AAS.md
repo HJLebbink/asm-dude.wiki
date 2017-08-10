@@ -2,7 +2,7 @@
 
 # AAS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAS - ASCII Adjust AL After Subtraction
 <table>
@@ -63,7 +63,7 @@ This instruction executes as described in compatibility mode and legacy mode. It
 ```
 IF 64-bit mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         IF ((AL AND 0FH) > 9) or (AF = 1)
             THEN

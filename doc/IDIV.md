@@ -2,7 +2,7 @@
 
 # IDIV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 IDIV - Signed Divide
 <table>
@@ -118,14 +118,14 @@ Table 3-50.  IDIV Results
 
 ```
 IF SRC = 0
-    THEN \#DE; (* Divide error *)
+    THEN #DE; (* Divide error *) 
 FI;
 IF OperandSize = 8 (* Word/byte operation *)
     THEN
         temp ← AX / SRC; (* Signed division *)
-        IF (temp > 7FH) or (temp < 80H)
+        IF (temp > 7FH) or (temp < 80H) 
         (* If a positive result is greater than 7FH or a negative result is less than 80H *)
-            THEN \#DE; (* Divide error *)
+            THEN #DE; (* Divide error *) 
             ELSE
             AL ← temp;
             AH ← AX SignedModulus SRC;
@@ -133,11 +133,11 @@ IF OperandSize = 8 (* Word/byte operation *)
     ELSE IF OperandSize = 16 (* Doubleword/word operation *)
         THEN
             temp ← DX:AX / SRC; (* Signed division *)
-            IF (temp > 7FFFH) or (temp < 8000H)
-            (* If a positive result is greater than 7FFFH
+            IF (temp > 7FFFH) or (temp < 8000H) 
+            (* If a positive result is greater than 7FFFH 
             or a negative result is less than 8000H *)
             THEN
-                \#DE; (* Divide error *)
+                #DE; (* Divide error *) 
             ELSE
                 AX ← temp;
                 DX ← DX:AX SignedModulus SRC;
@@ -145,11 +145,11 @@ IF OperandSize = 8 (* Word/byte operation *)
         FI;
     ELSE IF OperandSize = 32 (* Quadword/doubleword operation *)
             temp ← EDX:EAX / SRC; (* Signed division *)
-            IF (temp > 7FFFFFFFH) or (temp < 80000000H)
-            (* If a positive result is greater than 7FFFFFFFH
+            IF (temp > 7FFFFFFFH) or (temp < 80000000H) 
+            (* If a positive result is greater than 7FFFFFFFH 
             or a negative result is less than 80000000H *)
-            THEN
-                \#DE; (* Divide error *)
+            THEN 
+                #DE; (* Divide error *) 
             ELSE
                 EAX ← temp;
                 EDX ← EDXE:AX SignedModulus SRC;
@@ -157,11 +157,11 @@ IF OperandSize = 8 (* Word/byte operation *)
         FI;
     ELSE IF OperandSize = 64 (* Doublequadword/quadword operation *)
             temp ← RDX:RAX / SRC; (* Signed division *)
-            IF (temp > 7FFFFFFFFFFFFFFFH) or (temp < 8000000000000000H)
-            (* If a positive result is greater than 7FFFFFFFFFFFFFFFH
+            IF (temp > 7FFFFFFFFFFFFFFFH) or (temp < 8000000000000000H) 
+            (* If a positive result is greater than 7FFFFFFFFFFFFFFFH 
             or a negative result is less than 8000000000000000H *)
-            THEN
-                \#DE; (* Divide error *)
+            THEN 
+                #DE; (* Divide error *) 
             ELSE
                 RAX ← temp;
                 RDX ← RDE:RAX SignedModulus SRC;

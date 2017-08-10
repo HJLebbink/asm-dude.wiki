@@ -2,7 +2,7 @@
 
 # BNDMK
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDMK - Make Bounds
 <table>
@@ -66,7 +66,7 @@ The instruction causes an invalid-opcode exception (\#UD) if executed in 64-bit 
 ```
 BND.LB ← SRCMEM.base;
 IF 64-bit mode Then
-    BND.UB ← NOT(LEA.64_bits(SRCMEM));
+    BND.UB ← NOT(LEA.64_bits(SRCMEM)); 
 ELSE
     BND.UB ← Zero_Extend.64_bits(NOT(LEA.32_bits(SRCMEM)));
 FI;
@@ -76,7 +76,7 @@ FI;
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size);
+BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size); 
 
 ```
 

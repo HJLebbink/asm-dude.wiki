@@ -2,7 +2,7 @@
 
 # VGATHERQPS / VGATHERQPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERQPS / VGATHERQPD - Gather Packed Single, Packed Double with Signed Qword Indices
 <table>
@@ -145,7 +145,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+31:i] ←
+        THEN DEST[i+31:i] ← 
             MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP]
             k1[j] ← 0
         ELSE *DEST[i+31:i] ← remains unchanged*

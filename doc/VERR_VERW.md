@@ -2,7 +2,7 @@
 
 # VERR / VERW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VERR / VERW - Verify a Segment for Reading or Writing
 <table>
@@ -94,14 +94,14 @@ IF SRC(Offset) > (GDTR(Limit) or (LDTR(Limit))
     THEN ZF ← 0; FI;
 Read segment descriptor;
 IF SegmentDescriptor(DescriptorType) = 0 (* System segment *)
-or (SegmentDescriptor(Type) ≠ conforming code segment)
+or (SegmentDescriptor(Type) ≠ conforming code segment) 
 and (CPL > DPL) or (RPL > DPL)
     THEN
         ZF ← 0;
     ELSE
         IF ((Instruction = VERR) and (Segment readable))
         or ((Instruction = VERW) and (Segment writable))
-            THEN
+            THEN 
             ZF ← 1;
         FI;
 FI;

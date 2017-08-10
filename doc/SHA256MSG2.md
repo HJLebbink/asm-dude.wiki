@@ -2,7 +2,7 @@
 
 # SHA256MSG2
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256MSG2 - Perform a Final Calculation for the Next Four SHA256 Message Dwords
 <table>
@@ -48,17 +48,17 @@ final calculation for the next four SHA256 message dwords.
 ### Operation
 
 ```
-SHA256MSG2
-W14 ← SRC2[95:64] ;
-W15 ← SRC2[127:96] ;
-W16 ← SRC1[31: 0] + σ1( W14) ;
-W17 ← SRC1[63: 32] + σ1( W15) ;
-W18 ← SRC1[95: 64] + σ1( W16) ;
-W19 ← SRC1[127: 96] + σ1( W17) ;
-DEST[127:96] ← W19 ;
-DEST[95:64] ← W18 ;
-DEST[63:32] ← W17 ;
-DEST[31:0] ← W16;
+SHA256MSG2 
+W14 ← SRC2[95:64] ; 
+W15 ← SRC2[127:96] ; 
+W16 ← SRC1[31: 0] + σ1( W14) ; 
+W17 ← SRC1[63: 32] + σ1( W15) ; 
+W18 ← SRC1[95: 64] + σ1( W16) ; 
+W19 ← SRC1[127: 96] + σ1( W17) ; 
+DEST[127:96] ← W19 ; 
+DEST[95:64] ← W18 ; 
+DEST[63:32] ← W17 ; 
+DEST[31:0] ← W16; 
 
 ```
 

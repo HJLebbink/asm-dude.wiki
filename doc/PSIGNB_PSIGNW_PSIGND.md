@@ -2,7 +2,7 @@
 
 # PSIGNB / PSIGNW / PSIGND
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSIGNB / PSIGNW / PSIGND -  Packed SIGN
 <table>
@@ -159,98 +159,98 @@ operand is an YMM register or a 256-bit memory location.
 
 ```
 PSIGNB (with 64 bit operands)
-    IF (SRC[7:0] < 0 )
-        DEST[7:0] ← Neg(DEST[7:0])
-    ELSEIF (SRC[7:0] = 0 )
-        DEST[7:0] ← 0
-    ELSEIF (SRC[7:0] > 0 )
-        DEST[7:0] ← DEST[7:0]
-    Repeat operation for 2nd through 7th bytes
+    IF (SRC[7:0] < 0 ) 
+        DEST[7:0] ← Neg(DEST[7:0]) 
+    ELSEIF (SRC[7:0] = 0 ) 
+        DEST[7:0] ← 0 
+    ELSEIF (SRC[7:0] > 0 ) 
+        DEST[7:0] ← DEST[7:0] 
+    Repeat operation for 2nd through 7th bytes 
     IF (SRC[63:56] < 0 )
-        DEST[63:56] ← Neg(DEST[63:56])
-    ELSEIF (SRC[63:56] = 0 )
-        DEST[63:56] ← 0
-    ELSEIF (SRC[63:56] > 0 )
-        DEST[63:56] ← DEST[63:56]
+        DEST[63:56] ← Neg(DEST[63:56]) 
+    ELSEIF (SRC[63:56] = 0 ) 
+        DEST[63:56] ← 0 
+    ELSEIF (SRC[63:56] > 0 ) 
+        DEST[63:56] ← DEST[63:56] 
 PSIGNB (with 128 bit operands)
-    IF (SRC[7:0] < 0 )
-        DEST[7:0] ← Neg(DEST[7:0])
+    IF (SRC[7:0] < 0 ) 
+        DEST[7:0] ← Neg(DEST[7:0]) 
     ELSEIF (SRC[7:0] = 0 )
-        DEST[7:0] ← 0
-    ELSEIF (SRC[7:0] > 0 )
-        DEST[7:0] ← DEST[7:0]
-    Repeat operation for 2nd through 15th bytes
-    IF (SRC[127:120] < 0 )
-        DEST[127:120] ← Neg(DEST[127:120])
-    ELSEIF (SRC[127:120] = 0 )
-        DEST[127:120] ← 0
-    ELSEIF (SRC[127:120] > 0 )
-        DEST[127:120] ← DEST[127:120]
+        DEST[7:0] ← 0 
+    ELSEIF (SRC[7:0] > 0 ) 
+        DEST[7:0] ← DEST[7:0] 
+    Repeat operation for 2nd through 15th bytes 
+    IF (SRC[127:120] < 0 ) 
+        DEST[127:120] ← Neg(DEST[127:120]) 
+    ELSEIF (SRC[127:120] = 0 ) 
+        DEST[127:120] ← 0 
+    ELSEIF (SRC[127:120] > 0 ) 
+        DEST[127:120] ← DEST[127:120] 
 VPSIGNB (VEX.128 encoded version)
 DEST[127:0] ←BYTE_SIGN(SRC1, SRC2)
 DEST[VLMAX-1:128] ← 0
 VPSIGNB (VEX.256 encoded version)
 DEST[255:0] ←BYTE_SIGN_256b(SRC1, SRC2)
 PSIGNW (with 64 bit operands)
-    IF (SRC[15:0] < 0 )
-        DEST[15:0] ← Neg(DEST[15:0])
-    ELSEIF (SRC[15:0] = 0 )
-        DEST[15:0] ← 0
-    ELSEIF (SRC[15:0] > 0 )
-        DEST[15:0] ← DEST[15:0]
-Repeat operation for 2nd through 3rd words
-    IF (SRC[63:48] < 0 )
-        DEST[63:48] ← Neg(DEST[63:48])
-    ELSEIF (SRC[63:48] = 0 )
-        DEST[63:48] ← 0
-    ELSEIF (SRC[63:48] > 0 )
-        DEST[63:48] ← DEST[63:48]
+    IF (SRC[15:0] < 0 ) 
+        DEST[15:0] ← Neg(DEST[15:0]) 
+    ELSEIF (SRC[15:0] = 0 ) 
+        DEST[15:0] ← 0 
+    ELSEIF (SRC[15:0] > 0 ) 
+        DEST[15:0] ← DEST[15:0] 
+Repeat operation for 2nd through 3rd words 
+    IF (SRC[63:48] < 0 ) 
+        DEST[63:48] ← Neg(DEST[63:48]) 
+    ELSEIF (SRC[63:48] = 0 ) 
+        DEST[63:48] ← 0 
+    ELSEIF (SRC[63:48] > 0 ) 
+        DEST[63:48] ← DEST[63:48] 
 PSIGNW (with 128 bit operands)
-    IF (SRC[15:0] < 0 )
+    IF (SRC[15:0] < 0 ) 
         DEST[15:0] ← Neg(DEST[15:0])
-    ELSEIF (SRC[15:0] = 0 )
-        DEST[15:0] ← 0
-    ELSEIF (SRC[15:0] > 0 )
-        DEST[15:0] ← DEST[15:0]
-    Repeat operation for 2nd through 7th words
-    IF (SRC[127:112] < 0 )
-        DEST[127:112] ← Neg(DEST[127:112])
-    ELSEIF (SRC[127:112] = 0 )
-        DEST[127:112] ← 0
-    ELSEIF (SRC[127:112] > 0 )
-        DEST[127:112] ← DEST[127:112]
+    ELSEIF (SRC[15:0] = 0 ) 
+        DEST[15:0] ← 0 
+    ELSEIF (SRC[15:0] > 0 ) 
+        DEST[15:0] ← DEST[15:0] 
+    Repeat operation for 2nd through 7th words 
+    IF (SRC[127:112] < 0 ) 
+        DEST[127:112] ← Neg(DEST[127:112]) 
+    ELSEIF (SRC[127:112] = 0 ) 
+        DEST[127:112] ← 0 
+    ELSEIF (SRC[127:112] > 0 ) 
+        DEST[127:112] ← DEST[127:112] 
 VPSIGNW (VEX.128 encoded version)
 DEST[127:0] ←WORD_SIGN(SRC1, SRC2)
 DEST[VLMAX-1:128] ← 0
 VPSIGNW (VEX.256 encoded version)
 DEST[255:0] ←WORD_SIGN(SRC1, SRC2)
 PSIGND (with 64 bit operands)
-    IF (SRC[31:0] < 0 )
-        DEST[31:0] ← Neg(DEST[31:0])
-    ELSEIF (SRC[31:0] = 0 )
-        DEST[31:0] ← 0
-    ELSEIF (SRC[31:0] > 0 )
+    IF (SRC[31:0] < 0 ) 
+        DEST[31:0] ← Neg(DEST[31:0]) 
+    ELSEIF (SRC[31:0] = 0 ) 
+        DEST[31:0] ← 0 
+    ELSEIF (SRC[31:0] > 0 ) 
         DEST[31:0] ← DEST[31:0]
-    IF (SRC[63:32] < 0 )
-        DEST[63:32] ← Neg(DEST[63:32])
-    ELSEIF (SRC[63:32] = 0 )
-        DEST[63:32] ← 0
-    ELSEIF (SRC[63:32] > 0 )
-        DEST[63:32] ← DEST[63:32]
+    IF (SRC[63:32] < 0 ) 
+        DEST[63:32] ← Neg(DEST[63:32]) 
+    ELSEIF (SRC[63:32] = 0 ) 
+        DEST[63:32] ← 0 
+    ELSEIF (SRC[63:32] > 0 ) 
+        DEST[63:32] ← DEST[63:32] 
 PSIGND (with 128 bit operands)
-    IF (SRC[31:0] < 0 )
-        DEST[31:0] ← Neg(DEST[31:0])
-    ELSEIF (SRC[31:0] = 0 )
-        DEST[31:0] ← 0
-    ELSEIF (SRC[31:0] > 0 )
-        DEST[31:0] ← DEST[31:0]
-    Repeat operation for 2nd through 3rd double words
-    IF (SRC[127:96] < 0 )
-        DEST[127:96] ← Neg(DEST[127:96])
-    ELSEIF (SRC[127:96] = 0 )
-        DEST[127:96] ← 0
-    ELSEIF (SRC[127:96] > 0 )
-        DEST[127:96] ← DEST[127:96]
+    IF (SRC[31:0] < 0 ) 
+        DEST[31:0] ← Neg(DEST[31:0]) 
+    ELSEIF (SRC[31:0] = 0 ) 
+        DEST[31:0] ← 0 
+    ELSEIF (SRC[31:0] > 0 ) 
+        DEST[31:0] ← DEST[31:0] 
+    Repeat operation for 2nd through 3rd double words 
+    IF (SRC[127:96] < 0 ) 
+        DEST[127:96] ← Neg(DEST[127:96]) 
+    ELSEIF (SRC[127:96] = 0 ) 
+        DEST[127:96] ← 0 
+    ELSEIF (SRC[127:96] > 0 ) 
+        DEST[127:96] ← DEST[127:96] 
 VPSIGND (VEX.128 encoded version)
 DEST[127:0] ←DWORD_SIGN(SRC1, SRC2)
 DEST[VLMAX-1:128] ← 0
@@ -263,21 +263,21 @@ DEST[255:0] ←DWORD_SIGN(SRC1, SRC2)
 
 ```
 PSIGNB:
-__m64 _mm_sign_pi8 (__m64 a, __m64 b)
+ __m64 _mm_sign_pi8 (__m64 a, __m64 b)
 (V)PSIGNB:
-__m128i _mm_sign_epi8 (__m128i a, __m128i b)
+ __m128i _mm_sign_epi8 (__m128i a, __m128i b)
 VPSIGNB:
 __m256i _mm256_sign_epi8 (__m256i a, __m256i b)
 PSIGNW:
-__m64 _mm_sign_pi16 (__m64 a, __m64 b)
+ __m64 _mm_sign_pi16 (__m64 a, __m64 b)
 (V)PSIGNW:
-__m128i _mm_sign_epi16 (__m128i a, __m128i b)
+ __m128i _mm_sign_epi16 (__m128i a, __m128i b)
 VPSIGNW:
 __m256i _mm256_sign_epi16 (__m256i a, __m256i b)
 PSIGND:
-__m64 _mm_sign_pi32 (__m64 a, __m64 b)
+ __m64 _mm_sign_pi32 (__m64 a, __m64 b)
 (V)PSIGND:
-__m128i _mm_sign_epi32 (__m128i a, __m128i b)
+ __m128i _mm_sign_epi32 (__m128i a, __m128i b)
 VPSIGND:
 __m256i _mm256_sign_epi32 (__m256i a, __m256i b)
 

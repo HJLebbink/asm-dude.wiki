@@ -2,7 +2,7 @@
 
 # POPA / POPAD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POPA / POPAD - Pop All General-Purpose Registers
 <table>
@@ -75,7 +75,7 @@ This instruction executes as described in non-64-bit modes. It is not valid in 6
 ```
 IF 64-Bit Mode
     THEN
-        \#UD;
+        #UD;
 ELSE
     IF OperandSize = 32 (* Instruction = POPAD *)
     THEN

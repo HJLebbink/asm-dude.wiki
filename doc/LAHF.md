@@ -2,7 +2,7 @@
 
 # LAHF
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LAHF - Load Status Flags into AH Register
 <table>
@@ -57,7 +57,7 @@ IF 64-Bit Mode
     THEN
         IF CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 1;
             THEN AH ← RFLAGS(SF:ZF:0:AF:0:PF:1:CF);
-            ELSE \#UD;
+            ELSE #UD; 
         FI;
     ELSE
         AH ← EFLAGS(SF:ZF:0:AF:0:PF:1:CF);

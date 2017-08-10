@@ -2,7 +2,7 @@
 
 # MOVUPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVUPS - Move Unaligned Packed Single-Precision Floating-Point Values
 <table>
@@ -177,17 +177,17 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0
+            ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VMOVUPS (EVEX encoded versions, store-form)
+VMOVUPS (EVEX encoded versions, store-form) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -197,17 +197,17 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVUPS (EVEX encoded versions, load-form)
+VMOVUPS (EVEX encoded versions, load-form) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0
+            ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;

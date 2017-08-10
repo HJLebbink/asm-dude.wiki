@@ -2,7 +2,7 @@
 
 # ENTER
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ENTER - Make Stack Frame for Procedure Parameters
 <table>
@@ -110,23 +110,23 @@ in the stack. This ensures “66H LEAVE” can restore 16-bits of data from the 
 AllocSize ← imm16;
 NestingLevel ← imm8 MOD 32;
 IF (OperandSize = 64)
-    THEN
+    THEN 
         Push(RBP); (* RSP decrements by 8 *)
-        FrameTemp ← RSP;
+        FrameTemp ← RSP; 
     ELSE IF OperandSize = 32
-        THEN
+        THEN 
             Push(EBP); (* (E)SP decrements by 4 *)
             FrameTemp ← ESP; FI;
     ELSE (* OperandSize = 16 *)
             Push(BP); (* RSP or (E)SP decrements by 2 *)
-            FrameTemp ← SP;
+            FrameTemp ← SP; 
 FI;
 IF NestingLevel = 0
     THEN GOTO CONTINUE;
 FI;
-IF (NestingLevel > 1)
+IF (NestingLevel > 1) 
     THEN FOR i ← 1 to (NestingLevel - 1)
-        DO
+        DO 
             IF (OperandSize = 64)
             THEN
                 RBP ← RBP - 8;
@@ -157,7 +157,7 @@ IF (OperandSize = 64) (* nestinglevel 1 *)
     THEN
         Push(FrameTemp); (* Quadword push and RSP decrements by 8 *)
     ELSE IF OperandSize = 32
-        THEN
+        THEN 
             Push(FrameTemp); FI; (* Doubleword push and (E)SP decrements by 4 *)
     ELSE (* OperandSize = 16 *)
             Push(FrameTemp); (* Word push and RSP|ESP|SP decrements by 2 *)
@@ -167,7 +167,7 @@ IF 64-Bit Mode (StackSize = 64)
     THEN
             RBP ← FrameTemp;
             RSP ← RSP − AllocSize;
-    ELSE IF OperandSize = 32
+    ELSE IF OperandSize = 32 
         THEN
             EBP ← FrameTemp;
             ESP ← ESP − AllocSize; FI;

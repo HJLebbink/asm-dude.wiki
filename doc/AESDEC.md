@@ -2,7 +2,7 @@
 
 # AESDEC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESDEC - Perform One Round of an AES Decryption Flow
 <table>
@@ -76,7 +76,7 @@ register are zeroed.
 ### Operation
 
 ```
-AESDEC
+AESDEC 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← InvShiftRows( STATE );
@@ -84,7 +84,7 @@ STATE ← InvSubBytes( STATE );
 STATE ← InvMixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] (Unmodified)
-VAESDEC
+VAESDEC 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← InvShiftRows( STATE );

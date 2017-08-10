@@ -2,7 +2,7 @@
 
 # POR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POR - Bitwise Logical OR
 <table>
@@ -163,7 +163,7 @@ DEST[VLMAX-1:128] ← 0
 VPOR (VEX.256 encoded version)
 DEST ← SRC1 OR SRC2
 DEST[VLMAX-1:256] ← 0
-VPORD (EVEX encoded versions)
+VPORD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -172,11 +172,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[31:0]
             ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[i+31:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI;

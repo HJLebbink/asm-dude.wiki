@@ -2,7 +2,7 @@
 
 # PSRLW / PSRLD / PSRLQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSRLW / PSRLD / PSRLQ - Shift Packed Data Right Logical
 <table>
@@ -459,7 +459,7 @@ VEX.vvvv/EVEX.vvvv encodes the destination register.
 ```
 PSRLW (with 64-bit operand)
     IF (COUNT > 15)
-    THEN
+    THEN 
         DEST[64:0] ← 0000000000000000H
     ELSE
         DEST[15:0] ← ZeroExtend(DEST[15:0] >> COUNT);
@@ -468,7 +468,7 @@ PSRLW (with 64-bit operand)
     FI;
 PSRLD (with 64-bit operand)
     IF (COUNT > 31)
-    THEN
+    THEN 
         DEST[64:0] ← 0000000000000000H
     ELSE
         DEST[31:0] ← ZeroExtend(DEST[31:0] >> COUNT);
@@ -476,7 +476,7 @@ PSRLD (with 64-bit operand)
     FI;
 PSRLQ (with 64-bit operand)
     IF (COUNT > 63)
-    THEN
+    THEN 
         DEST[64:0] ← 0000000000000000H
     ELSE
         DEST ← ZeroExtend(DEST >> COUNT);
@@ -573,12 +573,12 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+15:i] = 0
             FI
     FI;
@@ -600,12 +600,12 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+15:i] = 0
             FI
     FI;
@@ -645,12 +645,12 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -665,12 +665,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← LOGICAL_RIGHT_SHIFT_DWORDS1(SRC1[31:0], imm8)
             ELSE DEST[i+31:i] ← LOGICAL_RIGHT_SHIFT_DWORDS1(SRC1[i+31:i], imm8)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+31:i] ← 0
             FI
     FI;
@@ -712,12 +712,12 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;
@@ -732,12 +732,12 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← LOGICAL_RIGHT_SHIFT_QWORDS1(SRC1[63:0], imm8)
             ELSE DEST[i+63:i] ← LOGICAL_RIGHT_SHIFT_QWORDS1(SRC1[i+63:i], imm8)
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
             ELSE *zeroing-masking*
-                            ; zeroing-masking
+                            ; zeroing-masking 
                 DEST[i+63:i] ← 0
             FI
     FI;

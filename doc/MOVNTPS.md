@@ -2,7 +2,7 @@
 
 # MOVNTPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint
 <table>
@@ -110,7 +110,7 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 ### Operation
 
 ```
-VMOVNTPS (EVEX encoded versions)
+VMOVNTPS (EVEX encoded versions) 
 VL = 128, 256, 512
 DEST[VL-1:0] ← SRC[VL-1:0]
 DEST[MAX_VL-1:VL] ← 0

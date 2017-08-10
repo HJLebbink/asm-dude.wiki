@@ -2,7 +2,7 @@
 
 # VRANGESD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
 <table>
@@ -98,11 +98,11 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
         ELSE IF (SRC1 <> QNAN) Set DE; FI;
     FI;
         (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
-    IF
+    IF 
     ELSE IF(SRC1 = QNAN) THEN{TMP[63:0] ← SRC2[63:0]}
     ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-13
     ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-14
-    ELSE
+    ELSE 
         Case(CmpOpCtl[1:0])
         00: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC1[63:0] : SRC2[63:0];
         01: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC2[63:0] : SRC1[63:0];
@@ -120,14 +120,14 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 }
 CmpOpCtl[1:0]= imm8[1:0];
 SignSelCtl[1:0]=imm8[3:2];
-VRANGESD
+VRANGESD 
 IF k1[0] OR *no writemask*
         THEN DEST[63:0] ← RangeDP (SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] = 0
         FI;
@@ -145,7 +145,7 @@ IMM=02(imm8[1:0]=’10) selects the Min Absolute value operation with selection 
 In case |xmm_src| < 1023, then its value will be written into xmm_dst. Otherwise, the value stored in xmm_dst
 will get the value of 1023 (received on xmm_1023).
 However, the sign control (imm8[3:2]=’00) instructs to select the sign of SRC1 received from xmm_src. So, even
-in the case of |xmm_src| ≥ 1023, the selected sign of SRC1 is kept.
+in the case of |xmm_src| ≥ 1023, the selected sign of SRC1 is kept. 
 Thus, if xmm_src < -1023, the result of VRANGEPD will be the minimal value of -1023while if xmm_src > +1023,
 the result of VRANGE will be the maximal value of +1023.
 

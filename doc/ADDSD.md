@@ -2,7 +2,7 @@
 
 # ADDSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADDSD - Add Scalar Double-Precision Floating-Point Values
 <table>
@@ -97,17 +97,17 @@ VADDSD (EVEX encoded version)
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
             DEST[63:0] ← SRC1[63:0] + SRC2[63:0]
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;

@@ -2,7 +2,7 @@
 
 # VREDUCESD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCESD - Perform a Reduction Transformation on a Scalar Float64 Value
 <table>
@@ -85,15 +85,15 @@ ReduceArgumentDP(SRC[63:0], imm8[7:0])
     TMP[63:0] ← SRC[63:0] – TMP[63:0]; // subtraction under the same RC,SPE controls
     RETURN TMP[63:0]; // binary encoded FP with biased exponent and normalized significand
 }
-VREDUCESD
+VREDUCESD 
 IF k1[0] or *no writemask*
             DEST[63:0] ← ReduceArgumentDP(SRC2[63:0], imm8[7:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] = 0
         FI;

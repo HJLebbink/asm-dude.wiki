@@ -2,7 +2,7 @@
 
 # MOVNTPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTPD - Store Packed Double-Precision Floating-Point Values Using Non-Temporal Hint
 <table>
@@ -111,7 +111,7 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; ot
 ### Operation
 
 ```
-VMOVNTPD (EVEX encoded versions)
+VMOVNTPD (EVEX encoded versions) 
 VL = 128, 256, 512
 DEST[VL-1:0] ← SRC[VL-1:0]
 DEST[MAX_VL-1:VL] ← 0

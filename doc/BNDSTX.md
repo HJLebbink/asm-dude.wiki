@@ -2,7 +2,7 @@
 
 # BNDSTX
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDSTX - Store Extended Bounds Using Address Translation
 <table>
@@ -73,31 +73,31 @@ Outside 64-bit mode
 A_BDE[31:0] ← (Zero_extend32(base[31:12] « 2) + (BNDCFG[31:12] «12 );
 A_BT[31:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H;
-    \#BR;
+    BNDSTATUS ← A_BDE | 02H; 
+    #BR; 
 FI;
 A_DEST[31:0] ← (Zero_extend32(base[11:2] « 4) + (A_BT[31:2] « 2 ); // address of Bound table entry
-A_DEST[8][31:0] ← ptr_value;
-A_DEST[0][31:0] ← BND.LB;
-A_DEST[4][31:0] ← BND.UB;
+A_DEST[8][31:0] ← ptr_value; 
+A_DEST[0][31:0] ← BND.LB; 
+A_DEST[4][31:0] ← BND.UB; 
 In 64-bit mode
 A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:20] «12 );1
 A_BT[63:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H;
-    \#BR;
+    BNDSTATUS ← A_BDE | 02H; 
+    #BR; 
 FI;
 A_DEST[63:0] ← (Zero_extend64(base[19:3] « 5) + (A_BT[63:3] « 3 ); // address of Bound table entry
-A_DEST[16][63:0] ← ptr_value;
-A_DEST[0][63:0] ← BND.LB;
-A_DEST[8][63:0] ← BND.UB;
+A_DEST[16][63:0] ← ptr_value; 
+A_DEST[0][63:0] ← BND.LB; 
+A_DEST[8][63:0] ← BND.UB; 
 
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val);
+BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val); 
 
 ```
 

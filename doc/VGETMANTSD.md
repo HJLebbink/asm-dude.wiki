@@ -2,7 +2,7 @@
 
 # VGETMANTSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETMANTSD - Extract Float64 of Normalized Mantissas from Float64 Scalar
 <table>
@@ -79,20 +79,20 @@ values.
 // GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0]) is defined in the operation section of VGETMANTPD
 SignCtrl[1:0] ← IMM8[3:2];
 Interv[1:0] ← IMM8[1:0];
-VGETMANTSD (EVEX encoded version)
+VGETMANTSD (EVEX encoded version) 
 IF k1[0] OR *no writemask*
     THEN DEST[63:0] ←
             GetNormalizedMantissaDP(SRC2[63:0], sc, interv)
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI
 FI;
-DEST[127:64] ← SRC1[127:64]
+DEST[127:64] ← SRC1[127:64] 
 DEST[MAX_VL-1:128] ← 0
 
 ```

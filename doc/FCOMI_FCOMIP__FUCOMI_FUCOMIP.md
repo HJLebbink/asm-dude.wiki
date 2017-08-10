@@ -2,7 +2,7 @@
 
 # FCOMI / FCOMIP /  FUCOMI / FUCOMIP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCOMI / FCOMIP /  FUCOMI / FUCOMIP - Compare Floating Point Values and Set EFLAGS
 <table>
@@ -126,10 +126,10 @@ ESAC;
 IF Instruction is FCOMI or FCOMIP
     THEN
         IF ST(0) or ST(i) = NaN or unsupported format
-            THEN
-            \#IA
+            THEN 
+            #IA
             IF FPUControlWord.IM = 1
-                THEN
+                THEN 
                     ZF, PF, CF ← 111;
             FI;
         FI;
@@ -137,18 +137,18 @@ FI;
 IF Instruction is FUCOMI or FUCOMIP
     THEN
         IF ST(0) or ST(i) = QNaN, but not SNaN or unsupported format
-            THEN
+            THEN 
             ZF, PF, CF ← 111;
             ELSE (* ST(0) or ST(i) is SNaN or unsupported format *)
-            \#IA;
+             #IA;
             IF FPUControlWord.IM = 1
-                THEN
+                THEN 
                     ZF, PF, CF ← 111;
             FI;
         FI;
 FI;
-IF Instruction is FCOMIP or FUCOMIP
-    THEN
+IF Instruction is FCOMIP or FUCOMIP 
+    THEN 
         PopRegisterStack;
 FI;
 

@@ -2,7 +2,7 @@
 
 # CVTTSD2SI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTTSD2SI - Convert with Truncation Scalar Double-Precision Floating-Point Value to Signed
 Integer

@@ -2,7 +2,7 @@
 
 # PHADDSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHADDSW -  Packed Horizontal Add and Saturate
 <table>
@@ -102,19 +102,19 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 
 ```
 PHADDSW (with 64-bit operands)
-    mm1[15-0]  = SaturateToSignedWord((mm1[31-16] + mm1[15-0]);
+    mm1[15-0]  = SaturateToSignedWord((mm1[31-16] + mm1[15-0]); 
     mm1[31-16] = SaturateToSignedWord(mm1[63-48] + mm1[47-32]);
-    mm1[47-32] = SaturateToSignedWord(mm2/m64[31-16] + mm2/m64[15-0]);
-    mm1[63-48] = SaturateToSignedWord(mm2/m64[63-48] + mm2/m64[47-32]);
+    mm1[47-32] = SaturateToSignedWord(mm2/m64[31-16] + mm2/m64[15-0]); 
+    mm1[63-48] = SaturateToSignedWord(mm2/m64[63-48] + mm2/m64[47-32]); 
 PHADDSW (with 128-bit operands)
     xmm1[15-0]= SaturateToSignedWord(xmm1[31-16] + xmm1[15-0]);
     xmm1[31-16] = SaturateToSignedWord(xmm1[63-48] + xmm1[47-32]);
     xmm1[47-32] = SaturateToSignedWord(xmm1[95-80] + xmm1[79-64]);
-    xmm1[63-48] = SaturateToSignedWord(xmm1[127-112] + xmm1[111-96]);
+    xmm1[63-48] = SaturateToSignedWord(xmm1[127-112] + xmm1[111-96]); 
     xmm1[79-64] = SaturateToSignedWord(xmm2/m128[31-16] + xmm2/m128[15-0]);
     xmm1[95-80] = SaturateToSignedWord(xmm2/m128[63-48] + xmm2/m128[47-32]);
     xmm1[111-96] = SaturateToSignedWord(xmm2/m128[95-80] + xmm2/m128[79-64]);
-    xmm1[127-112] = SaturateToSignedWord(xmm2/m128[127-112] + xmm2/m128[111-96]);
+    xmm1[127-112] = SaturateToSignedWord(xmm2/m128[127-112] + xmm2/m128[111-96]); 
 VPHADDSW (VEX.128 encoded version)
 DEST[15:0]= SaturateToSignedWord(SRC1[31:16] + SRC1[15:0])
 DEST[31:16] = SaturateToSignedWord(SRC1[63:48] + SRC1[47:32])
@@ -149,9 +149,9 @@ DEST[255:240] = SaturateToSignedWord(SRC2[255:240] + SRC2[239:224])
 
 ```
 PHADDSW:
-__m64 _mm_hadds_pi16 (__m64 a, __m64 b)
+ __m64 _mm_hadds_pi16 (__m64 a, __m64 b)
 (V)PHADDSW:
-__m128i _mm_hadds_epi16 (__m128i a, __m128i b)
+ __m128i _mm_hadds_epi16 (__m128i a, __m128i b)
 VPHADDSW:
 __m256i _mm256_hadds_epi16 (__m256i a, __m256i b)
 

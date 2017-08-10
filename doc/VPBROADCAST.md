@@ -2,7 +2,7 @@
 
 # VPBROADCAST
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPBROADCAST - Load Integer and Broadcast
 <table>
@@ -399,11 +399,11 @@ FOR j ← 0 TO KL-1
     i ←j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SRC[7:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+7:i] ← 0
             FI
@@ -416,11 +416,11 @@ FOR j ← 0 TO KL-1
     i ←j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC[15:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI
@@ -451,11 +451,11 @@ FOR j ← 0 TO KL-1
     i ←j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[31:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -475,11 +475,11 @@ FOR j ← 0 TO KL-1
     i ←j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[63:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -493,11 +493,11 @@ FOR j ← 0 TO KL-1
     n ←(j mod 2) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -516,11 +516,11 @@ FOR j ← 0 TO KL-1
     n ←(j modulo 4) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -534,11 +534,11 @@ FOR j ← 0 TO KL-1
     n ←(j modulo 2) * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[n+63:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] = 0
             FI
@@ -550,11 +550,11 @@ FOR j ← 0 TO 15
     n ←(j modulo 8) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -567,11 +567,11 @@ FOR j ← 0 TO 7
     n ←(j modulo 4) * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[n+63:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

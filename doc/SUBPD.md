@@ -2,7 +2,7 @@
 
 # SUBPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SUBPD - Subtract Packed Double-Precision Floating-Point Values
 <table>
@@ -118,21 +118,21 @@ register destination are unmodified.
 ```
 VSUBPD (EVEX encoded versions) when src2 operand is a vector register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
-IF (VL = 512) AND (EVEX.b = 1)
+IF (VL = 512) AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i]
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI;
@@ -145,16 +145,16 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1)
-            THEN
+            THEN 
                     DEST[i+63:i] ← SRC1[i+63:i] - SRC2[63:0];
-            ELSE
+            ELSE 
                     EST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i];
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI;

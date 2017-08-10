@@ -2,7 +2,7 @@
 
 # VGETMANTSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETMANTSS - Extract Float32 Vector of Normalized Mantissa from Float32 Vector
 <table>
@@ -80,20 +80,20 @@ values.
 // GetNormalizeMantissaSP(SRC[31:0], SignCtrl[1:0], Interv[1:0]) is defined in the operation section of VGETMANTPD
 SignCtrl[1:0] ← IMM8[3:2];
 Interv[1:0] ← IMM8[1:0];
-VGETMANTSS (EVEX encoded version)
+VGETMANTSS (EVEX encoded version) 
 IF k1[0] OR *no writemask*
     THEN DEST[31:0] ←
             GetNormalizedMantissaSP(SRC2[31:0], sc, interv)
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0] ← 0
         FI
 FI;
-DEST[127:32] ← SRC1[127:64]
+DEST[127:32] ← SRC1[127:64] 
 DEST[MAX_VL-1:128] ← 0
 
 ```

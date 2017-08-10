@@ -2,7 +2,7 @@
 
 # LGDT / LIDT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LGDT / LIDT - Load Global/Interrupt Descriptor Table Register
 <table>
@@ -95,36 +95,36 @@ Developer’s Manual, Volume 2B, for information on storing the contents of the 
 IF Instruction is LIDT
     THEN
         IF OperandSize = 16
-            THEN
+            THEN 
             IDTR(Limit) ← SRC[0:15];
-            IDTR(Base) ← SRC[16:47] AND 00FFFFFFH;
+            IDTR(Base) ← SRC[16:47] AND 00FFFFFFH; 
             ELSE IF 32-bit Operand Size
             THEN
                 IDTR(Limit) ← SRC[0:15];
-                IDTR(Base) ← SRC[16:47];
+                IDTR(Base) ← SRC[16:47]; 
             FI;
             ELSE IF 64-bit Operand Size (* In 64-Bit Mode *)
             THEN
                 IDTR(Limit) ← SRC[0:15];
-                IDTR(Base) ← SRC[16:79];
+                IDTR(Base) ← SRC[16:79]; 
             FI;
         FI;
     ELSE (* Instruction is LGDT *)
         IF OperandSize = 16
-            THEN
+            THEN 
             GDTR(Limit) ← SRC[0:15];
-            GDTR(Base) ← SRC[16:47] AND 00FFFFFFH;
+            GDTR(Base) ← SRC[16:47] AND 00FFFFFFH; 
             ELSE IF 32-bit Operand Size
             THEN
                 GDTR(Limit) ← SRC[0:15];
-                GDTR(Base) ← SRC[16:47];
+                GDTR(Base) ← SRC[16:47]; 
             FI;
             ELSE IF 64-bit Operand Size (* In 64-Bit Mode *)
             THEN
                 GDTR(Limit) ← SRC[0:15];
-                GDTR(Base) ← SRC[16:79];
+                GDTR(Base) ← SRC[16:79]; 
             FI;
-        FI;
+        FI; 
 FI;
 
 ```

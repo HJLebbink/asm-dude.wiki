@@ -2,7 +2,7 @@
 
 # PHMINPOSUW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHMINPOSUW -  Packed Horizontal Word Minimum
 <table>
@@ -67,12 +67,12 @@ and must be 1111b, VEX.L must be 0, otherwise the instruction will \#UD.
 PHMINPOSUW (128-bit Legacy SSE version)
 INDEX ← 0;
 MIN ← SRC[15:0]
-IF (SRC[31:16] < MIN)
+IF (SRC[31:16] < MIN) 
     THEN INDEX ← 1;  MIN ← SRC[31:16]; FI;
-IF (SRC[47:32] < MIN)
+IF (SRC[47:32] < MIN) 
     THEN INDEX ← 2;  MIN ← SRC[47:32]; FI;
 * Repeat operation for words 3 through 6
-IF (SRC[127:112] < MIN)
+IF (SRC[127:112] < MIN) 
     THEN INDEX ← 7;  MIN ← SRC[127:112]; FI;
 DEST[15:0] ← MIN;
 DEST[18:16] ← INDEX;

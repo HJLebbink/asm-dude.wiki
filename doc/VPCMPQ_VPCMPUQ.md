@@ -2,7 +2,7 @@
 
 # VPCMPQ / VPCMPUQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCMPQ / VPCMPUQ - Compare Packed Integer Values into Mask
 <table>
@@ -99,13 +99,13 @@ Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseud
 
 ```
 CASE (COMPARISON PREDICATE) OF
-    0: OP ← EQ;
-    1: OP ← LT;
-    2: OP ← LE;
+    0: OP ← EQ; 
+    1: OP ← LT; 
+    2: OP ← LE; 
     3: OP ← FALSE;
     4: OP ← NEQ;
-    5: OP ← NLT;
-    6: OP ← NLE;
+    5: OP ← NLT; 
+    6: OP ← NLE; 
     7: OP ← TRUE;
 ESAC;
 VPCMPQ (EVEX encoded versions)
@@ -113,7 +113,7 @@ VPCMPQ (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN CMP ← SRC1[i+63:i] OP SRC2[63:0];
             ELSE CMP ← SRC1[i+63:i] OP SRC2[i+63:i];
@@ -121,9 +121,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+            DEST[j] ← 0 
                             ; zeroing-masking only
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -132,7 +132,7 @@ VPCMPUQ (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN CMP ← SRC1[i+63:i] OP SRC2[63:0];
             ELSE CMP ← SRC1[i+63:i] OP SRC2[i+63:i];
@@ -140,9 +140,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+            DEST[j] ← 0 
                             ; zeroing-masking only
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0

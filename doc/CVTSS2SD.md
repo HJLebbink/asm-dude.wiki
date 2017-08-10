@@ -2,7 +2,7 @@
 
 # CVTSS2SD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTSS2SD - Convert Scalar Single-Precision Floating-Point Value to Scalar Double-Precision
 Floating-Point Value
@@ -97,11 +97,11 @@ VCVTSS2SD (EVEX encoded version)
 IF k1[0] or *no writemask*
             DEST[63:0] ← Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC2[31:0]);
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] = 0
         FI;

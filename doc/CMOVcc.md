@@ -2,7 +2,7 @@
 
 # CMOVcc
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMOVcc - Conditional Move
 <table>
@@ -808,7 +808,7 @@ beginning of this section for encoding data and limits.
 ```
 temp ← SRC
 IF condition TRUE
-    THEN
+    THEN 
         DEST ← temp;
     FI;
 ELSE

@@ -2,7 +2,7 @@
 
 # CMPPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPPD - Compare Packed Double-Precision Floating-Point Values
 <table>
@@ -728,19 +728,19 @@ VCMPPD (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 CMP ← SRC1[i+63:i] OP5 SRC2[63:0]
-            ELSE
+            ELSE 
                 CMP ← SRC1[i+63:i] OP5 SRC2[i+63:i]
             FI;
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+            DEST[j] ← 0 
                             ; zeroing-masking only
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0

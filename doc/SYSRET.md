@@ -2,7 +2,7 @@
 
 # SYSRET
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SYSRET - Return From Fast System Call
 <table>
@@ -91,11 +91,11 @@ canonical. The OS can address this possibility using one or more of the followin
 ```
 IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
 (* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
-    THEN \#UD; FI;
-IF (CPL ≠ 0) OR (RCX is not canonical) THEN \#GP(0); FI;
-1. Regardless of the value of R11, the RF and VM flags are always 0 in RFLAGS after execution of SYSRET. In addition, all reserved bits
+    THEN #UD; FI;
+IF (CPL ≠ 0) OR (RCX is not canonical) THEN #GP(0); FI;
+1. Regardless of the value of R11, the RF and VM flags are always 0 in RFLAGS after execution of SYSRET. In addition, all reserved bits 
     in RFLAGS retain the fixed values.
-IF (operand size is 64-bit)
+IF (operand size is 64-bit) 
     THEN (* Return to 64-Bit Mode *)
         RIP ← RCX;
     ELSE (* Return to Compatibility Mode *)
@@ -103,7 +103,7 @@ IF (operand size is 64-bit)
 FI;
 RFLAGS ← (R11 & 3C7FD7H) | 2;
                             (* Clear RF, VM, reserved bits; set bit 2 *)
-IF (operand size is 64-bit)
+IF (operand size is 64-bit) 
     THEN CS.Selector ← IA32_STAR[63:48]+16;
     ELSE CS.Selector ← IA32_STAR[63:48];
 FI;
@@ -119,7 +119,7 @@ CS.Type ← 11;
 CS.S ← 1;
 CS.DPL ← 3;
 CS.P ← 1;
-IF (operand size is 64-bit)
+IF (operand size is 64-bit) 
     THEN (* Return to 64-Bit Mode *)
         CS.L ← 1;
                             (* 64-bit code segment *)

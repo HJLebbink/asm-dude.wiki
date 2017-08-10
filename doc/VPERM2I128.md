@@ -2,7 +2,7 @@
 
 # VPERM2I128
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERM2I128 -  Permute Integer Values
 <table>
@@ -80,13 +80,13 @@ VEX.L must be 1, otherwise the instruction will \#UD.
 
 ```
 VPERM2I128
-CASE IMM8[1:0] of
+CASE IMM8[1:0] of 
 0: DEST[127:0] ← SRC1[127:0]
 1: DEST[127:0] ← SRC1[255:128]
 2: DEST[127:0] ← SRC2[127:0]
 3: DEST[127:0] ← SRC2[255:128]
 ESAC
-CASE IMM8[5:4] of
+CASE IMM8[5:4] of 
 0: DEST[255:128] ← SRC1[127:0]
 1: DEST[255:128] ← SRC1[255:128]
 2: DEST[255:128] ← SRC2[127:0]

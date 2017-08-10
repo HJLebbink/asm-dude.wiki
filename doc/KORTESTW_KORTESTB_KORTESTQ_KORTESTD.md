@@ -2,7 +2,7 @@
 
 # KORTESTW / KORTESTB / KORTESTQ / KORTESTD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KORTESTW / KORTESTB / KORTESTQ / KORTESTD - OR Masks And Set Flags
 <table>
@@ -69,7 +69,7 @@ ZF flag is set if both sources are 0x0. CF is set if, after the OR operation is 
 ### Operation
 
 ```
-KORTESTW
+KORTESTW 
 TMP[15:0] ← DEST[15:0] BITWISE OR SRC[15:0]
 IF(TMP[15:0]=0)
     THEN ZF ← 1
@@ -79,7 +79,7 @@ IF(TMP[15:0]=FFFFh)
     THEN CF ← 1
     ELSE CF ← 0
 FI;
-KORTESTB
+KORTESTB 
 TMP[7:0] ← DEST[7:0] BITWISE OR SRC[7:0]
 IF(TMP[7:0]=0)
     THEN ZF ← 1
@@ -89,7 +89,7 @@ IF(TMP[7:0]==FFh)
     THEN CF ← 1
     ELSE CF ← 0
 FI;
-KORTESTQ
+KORTESTQ 
 TMP[63:0] ← DEST[63:0] BITWISE OR SRC[63:0]
 IF(TMP[63:0]=0)
     THEN ZF ← 1
@@ -99,7 +99,7 @@ IF(TMP[63:0]==FFFFFFFF_FFFFFFFFh)
     THEN CF ← 1
     ELSE CF ← 0
 FI;
-KORTESTD
+KORTESTD 
 TMP[31:0] ← DEST[31:0] BITWISE OR SRC[31:0]
 IF(TMP[31:0]=0)
     THEN ZF ← 1

@@ -2,7 +2,7 @@
 
 # PHSUBSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHSUBSW -  Packed Horizontal Subtract and Saturate
 <table>
@@ -103,17 +103,17 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 
 ```
 PHSUBSW (with 64-bit operands)
-    mm1[15-0] = SaturateToSignedWord(mm1[15-0] - mm1[31-16]);
+    mm1[15-0] = SaturateToSignedWord(mm1[15-0] - mm1[31-16]); 
     mm1[31-16] = SaturateToSignedWord(mm1[47-32] - mm1[63-48]);
-    mm1[47-32] = SaturateToSignedWord(mm2/m64[15-0] - mm2/m64[31-16]);
+    mm1[47-32] = SaturateToSignedWord(mm2/m64[15-0] - mm2/m64[31-16]); 
     mm1[63-48] = SaturateToSignedWord(mm2/m64[47-32] - mm2/m64[63-48]);
 PHSUBSW (with 128-bit operands)
-    xmm1[15-0] = SaturateToSignedWord(xmm1[15-0] - xmm1[31-16]);
+    xmm1[15-0] = SaturateToSignedWord(xmm1[15-0] - xmm1[31-16]); 
     xmm1[31-16] = SaturateToSignedWord(xmm1[47-32] - xmm1[63-48]);
     xmm1[47-32] = SaturateToSignedWord(xmm1[79-64] - xmm1[95-80]);
     xmm1[63-48] = SaturateToSignedWord(xmm1[111-96] - xmm1[127-112]);
-    xmm1[79-64] = SaturateToSignedWord(xmm2/m128[15-0] - xmm2/m128[31-16]);
-    xmm1[95-80] =SaturateToSignedWord(xmm2/m128[47-32] - xmm2/m128[63-48]);
+    xmm1[79-64] = SaturateToSignedWord(xmm2/m128[15-0] - xmm2/m128[31-16]); 
+    xmm1[95-80] =SaturateToSignedWord(xmm2/m128[47-32] - xmm2/m128[63-48]); 
     xmm1[111-96] =SaturateToSignedWord(xmm2/m128[79-64] - xmm2/m128[95-80]);
     xmm1[127-112]= SaturateToSignedWord(xmm2/m128[111-96] - xmm2/m128[127-112]);
 VPHSUBSW (VEX.128 encoded version)

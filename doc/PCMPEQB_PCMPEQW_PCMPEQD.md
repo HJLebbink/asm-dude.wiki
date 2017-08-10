@@ -2,7 +2,7 @@
 
 # PCMPEQB / PCMPEQW / PCMPEQD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 <table>
@@ -249,7 +249,7 @@ source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location.
 ```
 PCMPEQB (with 64-bit operands)
     IF DEST[7:0] = SRC[7:0]
-        THEN DEST[7:0) ← FFH;
+        THEN DEST[7:0) ← FFH; 
         ELSE DEST[7:0] ← 0; FI;
     (* Continue comparison of 2nd through 7th bytes in DEST and SRC *)
     IF DEST[63:56] = SRC[63:56]
@@ -294,20 +294,20 @@ VPCMPEQB (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             /* signed comparison */
             CMP ← SRC1[i+7:i] == SRC2[i+7:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 PCMPEQW (with 64-bit operands)
-    IF DEST[15:0] = SRC[15:0]
+    IF DEST[15:0] = SRC[15:0] 
         THEN DEST[15:0] ← FFFFH;
         ELSE DEST[15:0] ← 0; FI;
     (* Continue comparison of 2nd and 3rd words in DEST and SRC *)
@@ -329,21 +329,21 @@ VPCMPEQW (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             /* signed comparison */
             CMP ← SRC1[i+15:i] == SRC2[i+15:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 PCMPEQD (with 64-bit operands)
     IF DEST[31:0] = SRC[31:0]
-        THEN DEST[31:0] ← FFFFFFFFH;
+        THEN DEST[31:0] ← FFFFFFFFH; 
         ELSE DEST[31:0] ← 0; FI;
     IF DEST[63:32] = SRC[63:32]
         THEN DEST[63:32] ← FFFFFFFFH;
@@ -363,7 +363,7 @@ VPCMPEQD (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN CMP ← SRC1[i+31:i] = SRC2[31:0];
@@ -373,7 +373,7 @@ FOR j ← 0 TO KL-1
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
                             ; zeroing-masking only
     FI;
 ENDFOR

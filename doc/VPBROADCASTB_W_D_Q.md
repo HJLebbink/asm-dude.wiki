@@ -2,7 +2,7 @@
 
 # VPBROADCASTB / W / D / Q
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPBROADCASTB / W / D / Q - Load with Broadcast Integer Data from General Purpose Register
 <table>
@@ -137,11 +137,11 @@ FOR j ← 0 TO KL-1
     i ←j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SRC[7:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+7:i] ← 0
             FI
@@ -154,11 +154,11 @@ FOR j ← 0 TO KL-1
     i ←j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC[15:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI
@@ -171,11 +171,11 @@ FOR j ← 0 TO KL-1
     i ←j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[31:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -188,11 +188,11 @@ FOR j ← 0 TO KL-1
     i ←j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[63:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -231,5 +231,5 @@ VPBROADCASTW __m128i _mm_mask_set1_epi16(__m128i s, __mmask8 k, int a);
 VPBROADCASTW __m128i _mm_maskz_set1_epi16( __mmask8 k, int a);
 Exceptions
 EVEX-encoded instructions, see Exceptions Type E7NM.
-\#UD
+#UD
 If EVEX.vvvv != 1111B.

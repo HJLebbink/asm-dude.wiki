@@ -2,7 +2,7 @@
 
 # VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M - Convert a Vector Register to a Mask
 <table>
@@ -131,50 +131,50 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 ### Operation
 
 ```
-VPMOVB2M (EVEX encoded versions)
+VPMOVB2M (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF SRC[i+7]
-        THEN
-            DEST[j] ← 1
-        ELSE
+        THEN 
+            DEST[j] ← 1 
+        ELSE 
             DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVW2M (EVEX encoded versions)
+VPMOVW2M (EVEX encoded versions) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF SRC[i+15]
-        THEN
-            DEST[j] ← 1
-        ELSE
+        THEN 
+            DEST[j] ← 1 
+        ELSE 
             DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVD2M (EVEX encoded versions)
+VPMOVD2M (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF SRC[i+31]
-        THEN
-            DEST[j] ← 1
-        ELSE
+        THEN 
+            DEST[j] ← 1 
+        ELSE 
             DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVQ2M (EVEX encoded versions)
+VPMOVQ2M (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF SRC[i+63]
-        THEN
-            DEST[j] ← 1
-        ELSE
+        THEN 
+            DEST[j] ← 1 
+        ELSE 
             DEST[j] ← 0
     FI;
 ENDFOR

@@ -2,7 +2,7 @@
 
 # VFNMADD132PD / VFNMADD213PD / VFNMADD231PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFNMADD132PD / VFNMADD213PD / VFNMADD231PD - Fused Negative Multiply-Add of Packed
 Double-Precision Floating-Point Values
@@ -185,10 +185,10 @@ register are zeroed.
 ### Operation
 
 ```
-In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no
+In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no 
 rounding).
 VFNMADD132PD DEST, SRC2, SRC3 (VEX encoded version)
-IF (VEX.128) THEN
+IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
     MAXNUM ← 4
@@ -203,7 +203,7 @@ ELSEIF (VEX.256)
     DEST[MAX_VL-1:256] ← 0
 FI
 VFNMADD213PD DEST, SRC2, SRC3 (VEX encoded version)
-IF (VEX.128) THEN
+IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
     MAXNUM ← 4
@@ -218,7 +218,7 @@ ELSEIF (VEX.256)
     DEST[MAX_VL-1:256] ← 0
 FI
 VFNMADD231PD DEST, SRC2, SRC3 (VEX encoded version)
-IF (VEX.128) THEN
+IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
     MAXNUM ← 4
@@ -237,19 +237,19 @@ VFNMADD132PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a regi
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+63:i] ←
+        THEN DEST[i+63:i] ← 
             RoundFPControl(-(DEST[i+63:i]*SRC3[i+63:i]) + SRC2[i+63:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -261,20 +261,20 @@ VFNMADD132PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memo
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
-                DEST[i+63:i] ←
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(DEST[i+63:i]*SRC3[63:0]) + SRC2[i+63:i])
-            ELSE
-                DEST[i+63:i] ←
+            ELSE 
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(DEST[i+63:i]*SRC3[i+63:i]) + SRC2[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -286,19 +286,19 @@ VFNMADD213PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a regi
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+63:i] ←
+        THEN DEST[i+63:i] ← 
             RoundFPControl(-(SRC2[i+63:i]*DEST[i+63:i]) + SRC3[i+63:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -310,20 +310,20 @@ VFNMADD213PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memo
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
-                DEST[i+63:i] ←
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(SRC2[i+63:i]*DEST[i+63:i]) + SRC3[63:0])
-            ELSE
-                DEST[i+63:i] ←
+            ELSE 
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(SRC2[i+63:i]*DEST[i+63:i]) + SRC3[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -335,19 +335,19 @@ VFNMADD231PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a regi
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+63:i] ←
+        THEN DEST[i+63:i] ← 
             RoundFPControl(-(SRC2[i+63:i]*SRC3[i+63:i]) + DEST[i+63:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -359,20 +359,20 @@ VFNMADD231PD DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memo
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
-                DEST[i+63:i] ←
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(SRC2[i+63:i]*SRC3[63:0]) + DEST[i+63:i])
-            ELSE
-                DEST[i+63:i] ←
+            ELSE 
+                DEST[i+63:i] ← 
             RoundFPControl_MXCSR(-(SRC2[i+63:i]*SRC3[i+63:i]) + DEST[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

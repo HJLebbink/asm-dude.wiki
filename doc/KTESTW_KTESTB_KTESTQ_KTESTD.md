@@ -2,7 +2,7 @@
 
 # KTESTW / KTESTB / KTESTQ / KTESTD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KTESTW / KTESTB / KTESTQ / KTESTD - Packed Bit Test Masks and Set Flags
 <table>
@@ -71,7 +71,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 ### Operation
 
 ```
-KTESTW
+KTESTW 
 TEMP[15:0] ← SRC2[15:0] AND SRC1[15:0]
 IF (TEMP[15:0] = = 0)
     THEN ZF ←1;
@@ -83,7 +83,7 @@ IF (TEMP[15:0] = = 0)
     ELSE CF ← 0;
 FI;
 AF ← OF ← PF ← SF ← 0;
-KTESTB
+KTESTB 
 TEMP[7:0] ← SRC2[7:0] AND SRC1[7:0]
 IF (TEMP[7:0] = = 0)
     THEN ZF ←1;
@@ -95,7 +95,7 @@ IF (TEMP[7:0] = = 0)
     ELSE CF ← 0;
 FI;
 AF ← OF ← PF ← SF ← 0;
-KTESTQ
+KTESTQ 
 TEMP[63:0] ← SRC2[63:0] AND SRC1[63:0]
 IF (TEMP[63:0] = = 0)
     THEN ZF ←1;
@@ -107,7 +107,7 @@ IF (TEMP[63:0] = = 0)
     ELSE CF ← 0;
 FI;
 AF ← OF ← PF ← SF ← 0;
-KTESTD
+KTESTD 
 TEMP[31:0] ← SRC2[31:0] AND SRC1[31:0]
 IF (TEMP[31:0] = = 0)
     THEN ZF ←1;

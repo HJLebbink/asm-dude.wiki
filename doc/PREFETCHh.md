@@ -2,7 +2,7 @@
 
 # PREFETCHh
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PREFETCHh - Prefetch Data Into Caches
 <table>
@@ -115,8 +115,8 @@ FETCH (m8);
 
 ```
 void _mm_prefetch(char *p, int i)
-The argument “*p” gives the address of the byte (and corresponding cache line) to be prefetched. The value “i”
-gives a constant (_MM_HINT_T0, _MM_HINT_T1, _MM_HINT_T2, or _MM_HINT_NTA) that specifies the type of
+The argument “*p” gives the address of the byte (and corresponding cache line) to be prefetched. The value “i” 
+gives a constant (_MM_HINT_T0, _MM_HINT_T1, _MM_HINT_T2, or _MM_HINT_NTA) that specifies the type of 
 prefetch operation to be performed.
 Numeric Exceptions
 None.

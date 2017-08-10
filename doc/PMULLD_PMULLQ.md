@@ -2,7 +2,7 @@
 
 # PMULLD / PMULLQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULLD / PMULLQ - Multiply Packed Integers and Store Low Result
 <table>
@@ -145,11 +145,11 @@ FOR j ← 0 TO KL-1
             ELSE Temp[127:0] ← SRC1[i+63:i] * SRC2[i+63:i]
             FI;
             DEST[i+63:i] ← Temp[63:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -166,11 +166,11 @@ FOR j ← 0 TO KL-1
             ELSE Temp[63:0] ← SRC1[i+31:i] * SRC2[i+31:i]
             FI;
             DEST[i+31:i] ← Temp[31:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

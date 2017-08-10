@@ -2,7 +2,7 @@
 
 # PACKUSWB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PACKUSWB - Pack with Unsigned Saturation
 <table>
@@ -127,7 +127,7 @@ upper bits (MAX_VL-1:128) of the corresponding register destination are unmodifi
 
 ```
 PACKUSWB (with 64-bit operands)
-    DEST[7:0] ← SaturateSignedWordToUnsignedByte DEST[15:0];
+    DEST[7:0] ← SaturateSignedWordToUnsignedByte DEST[15:0]; 
     DEST[15:8] ← SaturateSignedWordToUnsignedByte DEST[31:16];
     DEST[23:16] ← SaturateSignedWordToUnsignedByte DEST[47:32];
     DEST[31:24] ← SaturateSignedWordToUnsignedByte DEST[63:48];
@@ -206,7 +206,7 @@ VPACKUSWB (VEX.256 encoded version)
 VPACKUSWB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 TMP_DEST[7:0] ← SaturateSignedWordToUnsignedByte (SRC1[15:0]);
-TMP_DEST[15:8] ← SaturateSignedWordToUnsignedByte (SRC1[31:16]);
+TMP_DEST[15:8] ← SaturateSignedWordToUnsignedByte (SRC1[31:16]); 
 TMP_DEST[23:16] ← SaturateSignedWordToUnsignedByte (SRC1[47:32]);
 TMP_DEST[31:24] ← SaturateSignedWordToUnsignedByte (SRC1[63:48]);
 TMP_DEST[39:32] ← SaturateSignedWordToUnsignedByte (SRC1[79:64]);
@@ -223,7 +223,7 @@ TMP_DEST[119:112] ← SaturateSignedWordToUnsignedByte (SRC2[111:96]);
 TMP_DEST[127:120] ← SaturateSignedWordToUnsignedByte (SRC2[127:112]);
 IF VL >= 256
     TMP_DEST[135:128]← SaturateSignedWordToUnsignedByte (SRC1[143:128]);
-    TMP_DEST[143:136] ← SaturateSignedWordToUnsignedByte (SRC1[159:144]);
+    TMP_DEST[143:136] ← SaturateSignedWordToUnsignedByte (SRC1[159:144]); 
     TMP_DEST[151:144] ← SaturateSignedWordToUnsignedByte (SRC1[175:160]);
     TMP_DEST[159:152] ← SaturateSignedWordToUnsignedByte (SRC1[191:176]);
     TMP_DEST[167:160] ← SaturateSignedWordToUnsignedByte (SRC1[207:192]);
@@ -241,7 +241,7 @@ IF VL >= 256
 FI;
 IF VL >= 512
     TMP_DEST[263:256] ← SaturateSignedWordToUnsignedByte (SRC1[271:256]);
-    TMP_DEST[271:264] ← SaturateSignedWordToUnsignedByte (SRC1[287:272]);
+    TMP_DEST[271:264] ← SaturateSignedWordToUnsignedByte (SRC1[287:272]); 
     TMP_DEST[279:272] ← SaturateSignedWordToUnsignedByte (SRC1[303:288]);
     TMP_DEST[287:280] ← SaturateSignedWordToUnsignedByte (SRC1[319:304]);
     TMP_DEST[295:288] ← SaturateSignedWordToUnsignedByte (SRC1[335:320]);
@@ -249,7 +249,7 @@ IF VL >= 512
     TMP_DEST[311:304] ← SaturateSignedWordToUnsignedByte (SRC1[367:352]);
     TMP_DEST[319:312] ← SaturateSignedWordToUnsignedByte (SRC1[383:368]);
     TMP_DEST[327:320] ← SaturateSignedWordToUnsignedByte (SRC2[271:256]);
-    TMP_DEST[335:328] ← SaturateSignedWordToUnsignedByte (SRC2[287:272]);
+    TMP_DEST[335:328] ← SaturateSignedWordToUnsignedByte (SRC2[287:272]); 
     TMP_DEST[343:336] ← SaturateSignedWordToUnsignedByte (SRC2[303:288]);
     TMP_DEST[351:344] ← SaturateSignedWordToUnsignedByte (SRC2[319:304]);
     TMP_DEST[359:352] ← SaturateSignedWordToUnsignedByte (SRC2[335:320]);
@@ -276,9 +276,9 @@ FI;
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+7:i] ← TMP_DEST[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*

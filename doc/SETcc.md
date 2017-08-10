@@ -2,7 +2,7 @@
 
 # SETcc
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SETcc - Set Byte on Condition
 <table>
@@ -556,8 +556,8 @@ registers. Otherwise, this instruction’s operation is the same as in legacy mo
 
 ```
 IF condition
-    THEN DEST ← 1;
-    ELSE DEST ← 0;
+    THEN DEST ← 1; 
+    ELSE DEST ← 0; 
 FI;
 
 ```

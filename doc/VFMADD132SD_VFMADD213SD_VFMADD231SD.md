@@ -2,7 +2,7 @@
 
 # VFMADD132SD / VFMADD213SD / VFMADD231SD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFMADD132SD / VFMADD213SD / VFMADD231SD - Fused Multiply-Add of Scalar Double-
 Precision Floating-Point Values
@@ -116,44 +116,44 @@ EVEX encoded version: The low quadword element of the destination is updated acc
 ### Operation
 
 ```
-In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no
+In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no 
 rounding).
 VFMADD132SD DEST, SRC2, SRC3 (EVEX encoded version)
 IF (EVEX.b = 1) and SRC3 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
             DEST[63:0] ← RoundFPControl(DEST[63:0]*SRC3[63:0] + SRC2[63:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← DEST[127:64]
 DEST[MAX_VL-1:128] ← 0
-VFMADD213SD DEST, SRC2, SRC3 (EVEX encoded version)
+VFMADD213SD DEST, SRC2, SRC3 (EVEX encoded version) 
 IF (EVEX.b = 1) and SRC3 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
             DEST[63:0] ← RoundFPControl(SRC2[63:0]*DEST[63:0] + SRC3[63:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;
@@ -164,32 +164,32 @@ VFMADD231SD DEST, SRC2, SRC3 (EVEX encoded version)
 IF (EVEX.b = 1) and SRC3 *is a register*
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
     THEN
             DEST[63:0] ← RoundFPControl(SRC2[63:0]*SRC3[63:0] + DEST[63:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← DEST[127:64]
 DEST[MAX_VL-1:128] ← 0
-VFMADD132SD DEST, SRC2, SRC3 (VEX encoded version)
+VFMADD132SD DEST, SRC2, SRC3 (VEX encoded version) 
 DEST[63:0] ← MAX_VL-1:128RoundFPControl_MXCSR(DEST[63:0]*SRC3[63:0] + SRC2[63:0])
 DEST[127:63] ← DEST[127:63]
 DEST[MAX_VL-1:128] ← 0
-VFMADD213SD DEST, SRC2, SRC3 (VEX encoded version)
+VFMADD213SD DEST, SRC2, SRC3 (VEX encoded version) 
 DEST[63:0] ← RoundFPControl_MXCSR(SRC2[63:0]*DEST[63:0] + SRC3[63:0])
 DEST[127:63] ← DEST[127:63]
 DEST[MAX_VL-1:128] ← 0
-VFMADD231SD DEST, SRC2, SRC3 (VEX encoded version)
+VFMADD231SD DEST, SRC2, SRC3 (VEX encoded version) 
 DEST[63:0] ← RoundFPControl_MXCSR(SRC2[63:0]*SRC3[63:0] + DEST[63:0])
 DEST[127:63] ← DEST[127:63]
 DEST[MAX_VL-1:128] ← 0

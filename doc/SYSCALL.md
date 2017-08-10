@@ -2,7 +2,7 @@
 
 # SYSCALL
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SYSCALL - Fast System Call
 <table>
@@ -72,7 +72,7 @@ before executing SYSRET.
 ```
 IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
 (* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
-    THEN \#UD;
+    THEN #UD;
 FI;
                             (* Will contain address of next instruction *)
 RCX ← RIP;

@@ -2,7 +2,7 @@
 
 # PBLENDW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PBLENDW -  Blend Packed Words
 <table>
@@ -160,7 +160,7 @@ ELSE DEST[255:240] ← SRC1[255:240]
 
 ```
 (V)PBLENDW:
-__m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
+ __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
 VPBLENDW:
 __m256i _mm256_blend_epi16 (__m256i v1, __m256i v2, const int mask)
 

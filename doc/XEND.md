@@ -2,7 +2,7 @@
 
 # XEND
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XEND -  Transactional End
 <table>
@@ -58,7 +58,7 @@ XEND executed outside a transactional region will cause a \#GP (General Protecti
 ```
 XEND
 IF (RTM_ACTIVE = 0) THEN
-    SIGNAL \#GP
+    SIGNAL #GP
 ELSE
     RTM_NEST_COUNT--
     IF (RTM_NEST_COUNT = 0) THEN

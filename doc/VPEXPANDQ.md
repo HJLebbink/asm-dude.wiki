@@ -2,7 +2,7 @@
 
 # VPEXPANDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPEXPANDQ - Load Sparse Packed Quadword Integer Values from Dense Memory / Register
 <table>
@@ -75,20 +75,20 @@ instead of the size of the full vector.
 ### Operation
 
 ```
-VPEXPANDQ (EVEX encoded versions)
+VPEXPANDQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+63:i] ← SRC[k+63:k];
             k ← k + 64
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 THEN DEST[i+63:i] ← 0
             FI

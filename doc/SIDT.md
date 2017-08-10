@@ -2,7 +2,7 @@
 
 # SIDT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SIDT - Store Interrupt Descriptor Table Register
 <table>
@@ -73,7 +73,7 @@ The 16-bit form of SIDT is compatible with the Intel 286 processor if the upper 
 IF instruction is SIDT
     THEN
         IF OperandSize = 16
-            THEN
+            THEN 
             DEST[0:15] ← IDTR(Limit);
             DEST[16:39] ← IDTR(Base); (* 24 bits of base address stored; *)
             DEST[40:47] ← 0;

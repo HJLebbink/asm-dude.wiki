@@ -2,7 +2,7 @@
 
 # SYSEXIT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SYSEXIT - Fast Return from Fast System Call
 <table>
@@ -104,7 +104,7 @@ flag as set, but does not support the SYSENTER/SYSEXIT instructions.
 ### Operation
 
 ```
-IF IA32_SYSENTER_CS[15:2] = 0 OR CR0.PE = 0 OR CPL ≠ 0 THEN \#GP(0); FI;
+IF IA32_SYSENTER_CS[15:2] = 0 OR CR0.PE = 0 OR CPL ≠ 0 THEN #GP(0); FI;
 IF operand size is 64-bit
     THEN
             (* Return to 64-bit mode *)

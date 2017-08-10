@@ -2,7 +2,7 @@
 
 # RSQRTPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RSQRTPS - Compute Reciprocals of Square Roots of Packed Single-Precision Floating-Point
 Values
@@ -123,7 +123,7 @@ DEST[255:224] ← APPROXIMATE(1/SQRT(SRC2[255:224]))
 RSQRTPS:
 __m128 _mm_rsqrt_ps(__m128 a)
 RSQRTPS:
-__m256 _mm256_rsqrt_ps (__m256 a);
+ __m256 _mm256_rsqrt_ps (__m256 a);
 
 ```
 

@@ -2,7 +2,7 @@
 
 # WRFSBASE / WRGSBASE
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WRFSBASE / WRGSBASE - Write FS/GS Segment Base
 <table>
@@ -91,13 +91,13 @@ None
 
 ```
 WRFSBASE:
-void _writefsbase_u32( unsigned int );
+ void _writefsbase_u32( unsigned int );
 WRFSBASE:
-_writefsbase_u64( unsigned __int64 );
+ _writefsbase_u64( unsigned __int64 );
 WRGSBASE:
-void _writegsbase_u32( unsigned int );
+ void _writegsbase_u32( unsigned int );
 WRGSBASE:
-_writegsbase_u64( unsigned __int64 );
+ _writegsbase_u64( unsigned __int64 );
 
 ```
 

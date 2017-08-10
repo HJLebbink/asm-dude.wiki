@@ -2,7 +2,7 @@
 
 # VPMOVQD / VPMOVSQD / VPMOVUSQD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
 <table>
@@ -149,7 +149,7 @@ VPMOVSQD instruction (EVEX encoded version) reg-reg form
         m ← j * 64
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateSignedQuadWordToDWord (SRC[m+63:m])
-            ELSE
+            ELSE 
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
@@ -178,7 +178,7 @@ VPMOVUSQD instruction (EVEX encoded version) reg-reg form
         m ← j * 64
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateUnsignedQuadWordToDWord (SRC[m+63:m])
-            ELSE
+            ELSE 
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*

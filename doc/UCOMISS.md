@@ -2,7 +2,7 @@
 
 # UCOMISS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 UCOMISS - Unordered Compare Scalar Single-Precision Floating-Point Values and Set EFLAGS
 <table>
@@ -102,16 +102,16 @@ OF, AF, SF ← 0; }
 
 ```
 VUCOMISS
-int _mm_comi_round_ss(__m128 a, __m128 b, int imm, int sae);
+int _mm_comi_round_ss(__m128 a, __m128 b, int imm, int sae); 
 UCOMISS
 int _mm_ucomieq_ss(__m128 a, __m128 b);
-UCOMISS
+UCOMISS 
 int _mm_ucomilt_ss(__m128 a, __m128 b);
-UCOMISS
+UCOMISS 
 int _mm_ucomile_ss(__m128 a, __m128 b);
-UCOMISS
+UCOMISS 
 int _mm_ucomigt_ss(__m128 a, __m128 b);
-UCOMISS
+UCOMISS 
 int _mm_ucomige_ss(__m128 a, __m128 b);
 UCOMISS
 int _mm_ucomineq_ss(__m128 a, __m128 b);

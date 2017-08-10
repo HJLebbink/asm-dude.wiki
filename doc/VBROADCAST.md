@@ -2,7 +2,7 @@
 
 # VBROADCAST
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VBROADCAST - Load with Broadcast Floating-Point Data
 <table>
@@ -324,11 +324,11 @@ FOR j ← 0 TO KL-1
     i ←j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[31:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -348,11 +348,11 @@ FOR j ← 0 TO KL-1
     i ←j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[63:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -366,11 +366,11 @@ FOR j ← 0 TO KL-1
     n ←(j mod 2) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -389,11 +389,11 @@ FOR j ← 0 TO KL-1
     n ←(j modulo 4) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -407,11 +407,11 @@ FOR j ← 0 TO KL-1
     n ←(j modulo 2) * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[n+63:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] = 0
             FI
@@ -423,11 +423,11 @@ FOR j ← 0 TO 15
     n ←(j modulo 8) * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[n+31:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -440,11 +440,11 @@ FOR j ← 0 TO 7
     n ←(j modulo 4) * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[n+63:n]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -481,16 +481,16 @@ VBROADCASTF64x2 __m256d _mm256_maskz_broadcast_f64x2( __mmask8 k, __m128d a);
 VBROADCASTF64x4 __m512d _mm512_broadcast_f64x4( __m256d a);
 VBROADCASTF64x4 __m512d _mm512_mask_broadcast_f64x4(__m512d s, __mmask8 k, __m256d a);
 VBROADCASTF64x4 __m512d _mm512_maskz_broadcast_f64x4( __mmask8 k, __m256d a);
-VBROADCASTSD __m512d _mm512_broadcastsd_pd( __m128d a);
-VBROADCASTSD __m512d _mm512_mask_broadcastsd_pd(__m512d s, __mmask8 k, __m128d a);
-VBROADCASTSD __m512d _mm512_maskz_broadcastsd_pd(__mmask8 k, __m128d a);
+VBROADCASTSD __m512d _mm512_broadcastsd_pd( __m128d a); 
+VBROADCASTSD __m512d _mm512_mask_broadcastsd_pd(__m512d s, __mmask8 k, __m128d a); 
+VBROADCASTSD __m512d _mm512_maskz_broadcastsd_pd(__mmask8 k, __m128d a); 
 VBROADCASTSD __m256d _mm256_broadcastsd_pd(__m128d a);
 VBROADCASTSD __m256d _mm256_mask_broadcastsd_pd(__m256d s, __mmask8 k, __m128d a);
 VBROADCASTSD __m256d _mm256_maskz_broadcastsd_pd( __mmask8 k, __m128d a);
 VBROADCASTSD __m256d _mm256_broadcast_sd(double *a);
-VBROADCASTSS __m512 _mm512_broadcastss_ps( __m128 a);
-VBROADCASTSS __m512 _mm512_mask_broadcastss_ps(__m512 s, __mmask16 k, __m128 a);
-VBROADCASTSS __m512 _mm512_maskz_broadcastss_ps( __mmask16 k, __m128 a);
+VBROADCASTSS __m512 _mm512_broadcastss_ps( __m128 a); 
+VBROADCASTSS __m512 _mm512_mask_broadcastss_ps(__m512 s, __mmask16 k, __m128 a); 
+VBROADCASTSS __m512 _mm512_maskz_broadcastss_ps( __mmask16 k, __m128 a); 
 VBROADCASTSS __m256 _mm256_broadcastss_ps(__m128 a);
 VBROADCASTSS __m256 _mm256_mask_broadcast_ss(__m256 s, __mmask8 k, __m128 a);
 VBROADCASTSS __m256 _mm256_maskz_broadcast_ss( __mmask8 k, __m128 a);
@@ -502,9 +502,9 @@ VBROADCASTSS __m256 _mm256_broadcast_ss(float *a);
 VBROADCASTF128 __m256 _mm256_broadcast_ps(__m128 * a);
 VBROADCASTF128 __m256d _mm256_broadcast_pd(__m128d * a);
 Exceptions
-VEX-encoded instructions, see Exceptions Type 6;
+VEX-encoded instructions, see Exceptions Type 6; 
 EVEX-encoded instructions, see Exceptions Type E6.
-\#UD
+#UD
 If VEX.L = 0 for VBROADCASTSD or VBROADCASTF128.
 If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64X2.
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.

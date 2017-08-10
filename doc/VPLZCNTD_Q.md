@@ -2,7 +2,7 @@
 
 # VPLZCNTD / Q
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
 <table>
@@ -105,23 +105,23 @@ VPLZCNTD
 FOR j ← 0 TO KL-1
     i ← j*32
     IF MaskBit(j) OR *no writemask*
-        THEN
-
+        THEN 
+   
             temp ← 32
-
+   
             DEST[i+31:i] ← 0
-
+   
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
             DO
-        
+           
             temp ← temp – 1
             DEST[i+31:i] ← DEST[i+31:i] + 1
-        OD
+            OD
         ELSE
-        IF *merging-masking*
+           IF *merging-masking* 
             THEN *DEST[i+31:i] remains unchanged*
             ELSE DEST[i+31:i] ← 0
-        FI
+           FI
     FI
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
@@ -131,22 +131,22 @@ FOR j ← 0 TO KL-1
     i ← j*64
     IF MaskBit(j) OR *no writemask*
         THEN
-
+   
             temp ← 64
-
+   
             DEST[i+63:i] ← 0
-
+   
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
             DO
-        
+          
             temp ← temp – 1
             DEST[i+63:i] ← DEST[i+63:i] + 1
-        OD
+            OD
         ELSE
-        IF *merging-masking*
+           IF *merging-masking* 
             THEN *DEST[i+63:i] remains unchanged*
             ELSE DEST[i+63:i] ← 0
-        FI
+           FI
     FI
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0

@@ -2,7 +2,7 @@
 
 # MAXPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MAXPD - Maximum of Packed Double-Precision Floating-Point Values
 <table>
@@ -130,26 +130,26 @@ MAX(SRC1, SRC2)
         ELSE IF (SRC1 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC2 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC1 > SRC2) THEN DEST ←SRC1;
-        ELSE DEST ←SRC2;
-    FI;
+        ELSE DEST ←SRC2; 
+    FI; 
 }
 VMAXPD (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[63:0])
-            ELSE
+            ELSE 
                 DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0
+            ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;

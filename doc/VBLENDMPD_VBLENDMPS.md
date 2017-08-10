@@ -2,7 +2,7 @@
 
 # VBLENDMPD / VBLENDMPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VBLENDMPD / VBLENDMPS - Blend Float64/Float32 Vectors Using an OpMask Control
 <table>
@@ -105,14 +105,14 @@ FOR j ← 0 TO KL-1
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 DEST[i+63:i] ← SRC2[63:0]
-            ELSE
+            ELSE 
                 DEST[i+63:i] ← SRC2[i+63:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN DEST[i+63:i] ← SRC1[i+63:i]
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI;
@@ -128,14 +128,14 @@ FOR j ← 0 TO KL-1
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 DEST[i+31:i] ← SRC2[31:0]
-            ELSE
+            ELSE 
                 DEST[i+31:i] ← SRC2[i+31:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN DEST[i+31:i] ← SRC1[i+31:i]
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI;

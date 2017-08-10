@@ -2,7 +2,7 @@
 
 # BNDMOV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDMOV - Move Bounds
 <table>
@@ -112,23 +112,23 @@ This instruction does not change flags.
 
 ```
 BNDMOV register to register
-DEST.LB ← SRC.LB;
-DEST.UB ← SRC.UB;
+DEST.LB ← SRC.LB; 
+DEST.UB ← SRC.UB; 
 BNDMOV from memory
 IF 64-bit mode THEN
-        DEST.LB ← LOAD_QWORD(SRC);
-        DEST.UB ← LOAD_QWORD(SRC+8);
+        DEST.LB ← LOAD_QWORD(SRC); 
+        DEST.UB ← LOAD_QWORD(SRC+8); 
     ELSE
-        DEST.LB ← LOAD_DWORD_ZERO_EXT(SRC);
-        DEST.UB ← LOAD_DWORD_ZERO_EXT(SRC+4);
+        DEST.LB ← LOAD_DWORD_ZERO_EXT(SRC); 
+        DEST.UB ← LOAD_DWORD_ZERO_EXT(SRC+4); 
 FI;
 BNDMOV to memory
 IF 64-bit mode THEN
-        DEST[63:0] ← SRC.LB;
-        DEST[127:64] ← SRC.UB;
+        DEST[63:0] ← SRC.LB; 
+        DEST[127:64] ← SRC.UB; 
     ELSE
-        DEST[31:0] ← SRC.LB;
-        DEST[63:32] ← SRC.UB;
+        DEST[31:0] ← SRC.LB; 
+        DEST[63:32] ← SRC.UB; 
 FI;
 
 ```
@@ -136,7 +136,7 @@ FI;
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-BNDMOV
+BNDMOV 
 void * _bnd_copy_ptr_bounds(const void *q, const void *r)
 
 ```

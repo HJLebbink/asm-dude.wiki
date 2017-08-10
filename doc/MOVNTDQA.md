@@ -2,7 +2,7 @@
 
 # MOVNTDQA
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
 <table>
@@ -141,7 +141,7 @@ DEST ←SRC
 DEST[MAX_VL-1:128] (Unmodified)
 VMOVNTDQA (VEX.128 and EVEX.128 encoded form)
 DEST ← SRC
-DEST[MAX_VL-1:128] ← 0
+DEST[MAX_VL-1:128] ← 0 
 VMOVNTDQA (VEX.256 and EVEX.256 encoded forms)
 DEST[255:0] ← SRC[255:0]
 DEST[MAX_VL-1:256] ← 0

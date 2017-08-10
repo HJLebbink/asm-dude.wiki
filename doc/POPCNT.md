@@ -2,7 +2,7 @@
 
 # POPCNT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POPCNT -  Return the Count of Number of Bits Set to 1
 <table>
@@ -69,10 +69,10 @@ first operand (a destination register).
 
 ```
 Count = 0;
-For (i=0; i < OperandSize; i++)
+For (i=0; i < OperandSize; i++) 
 {
         IF (SRC[ i] = 1) // i’th bit
-    
+     
         THEN Count++; FI;
 }
 DEST ← Count;
@@ -89,9 +89,9 @@ OF, SF, ZF, AF, CF, PF are all cleared. ZF is set if SRC = 0, otherwise ZF is cl
 
 ```
 POPCNT:
-int _mm_popcnt_u32(unsigned int a);
+ int _mm_popcnt_u32(unsigned int a);
 POPCNT:
-int64_t _mm_popcnt_u64(unsigned __int64 a);
+ int64_t _mm_popcnt_u64(unsigned __int64 a);
 
 ```
 

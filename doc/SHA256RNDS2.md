@@ -2,7 +2,7 @@
 
 # SHA256RNDS2
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256RNDS2 - Perform Two Rounds of SHA256 Operation
 <table>
@@ -53,31 +53,31 @@ updated state (C,D,G,H) in later rounds.
 ### Operation
 
 ```
-SHA256RNDS2
-A_0 ← SRC2[127:96];
-B_0 ← SRC2[95:64];
-C_0 ← SRC1[127:96];
-D_0 ← SRC1[95:64];
-E_0 ← SRC2[63:32];
-F_0 ← SRC2[31:0];
-G_0 ← SRC1[63:32];
-H_0 ← SRC1[31:0];
-WK0 ← XMM0[31: 0];
-WK1 ← XMM0[63: 32];
+SHA256RNDS2 
+A_0 ← SRC2[127:96]; 
+B_0 ← SRC2[95:64]; 
+C_0 ← SRC1[127:96]; 
+D_0 ← SRC1[95:64]; 
+E_0 ← SRC2[63:32]; 
+F_0 ← SRC2[31:0]; 
+G_0 ← SRC1[63:32]; 
+H_0 ← SRC1[31:0]; 
+WK0 ← XMM0[31: 0]; 
+WK1 ← XMM0[63: 32]; 
 FOR i = 0 to 1
-    A_(i +1) ← Ch (E_i, F_i, G_i) +Σ1( E_i) +WKi+ H_i + Maj(A_i , B_i, C_i) +Σ0( A_i);
-    B_(i +1) ← A_i;
-    C_(i +1) ← B_i ;
-    D_(i +1) ← C_i;
-    E_(i +1) ← Ch (E_i, F_i, G_i) +Σ1( E_i) +WKi+ H_i + D_i;
-    F_(i +1) ← E_i ;
-    G_(i +1) ← F_i;
-    H_(i +1) ← G_i;
+    A_(i +1) ← Ch (E_i, F_i, G_i) +Σ1( E_i) +WKi+ H_i + Maj(A_i , B_i, C_i) +Σ0( A_i); 
+    B_(i +1) ← A_i; 
+    C_(i +1) ← B_i ; 
+    D_(i +1) ← C_i; 
+    E_(i +1) ← Ch (E_i, F_i, G_i) +Σ1( E_i) +WKi+ H_i + D_i; 
+    F_(i +1) ← E_i ; 
+    G_(i +1) ← F_i; 
+    H_(i +1) ← G_i; 
 ENDFOR
-DEST[127:96] ← A_2;
-DEST[95:64] ← B_2;
-DEST[63:32] ← E_2;
-DEST[31:0] ← F_2;
+DEST[127:96] ← A_2; 
+DEST[95:64] ← B_2; 
+DEST[63:32] ← E_2; 
+DEST[31:0] ← F_2; 
 
 ```
 

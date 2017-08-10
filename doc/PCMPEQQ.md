@@ -2,7 +2,7 @@
 
 # PCMPEQQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPEQQ -  Compare Packed Qword Data for Equal
 <table>
@@ -117,10 +117,10 @@ according to the writemask k2.
 
 ```
 PCMPEQQ (with 128-bit operands)
-IF (DEST[63:0] = SRC[63:0])
+IF (DEST[63:0] = SRC[63:0]) 
     THEN DEST[63:0] ← FFFFFFFFFFFFFFFFH;
     ELSE DEST[63:0] ← 0; FI;
-IF (DEST[127:64] = SRC[127:64])
+IF (DEST[127:64] = SRC[127:64]) 
     THEN DEST[127:64] ← FFFFFFFFFFFFFFFFH;
     ELSE DEST[127:64] ← 0; FI;
 DEST[MAX_VL-1:128] (Unmodified)
@@ -143,7 +143,7 @@ VPCMPEQQ (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN CMP ← SRC1[i+63:i] = SRC2[63:0];
             ELSE CMP ← SRC1[i+63:i] = SRC2[i+63:i];
@@ -152,7 +152,7 @@ FOR j ← 0 TO KL-1
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
                             ; zeroing-masking only
     FI;
 ENDFOR

@@ -2,7 +2,7 @@
 
 # VSCALEFPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSCALEFPD - Scale Packed Float64 Values With Float64 Values
 <table>
@@ -170,14 +170,14 @@ TMP_SRC1 ← SRC1
 IF (SRC2 is denormal AND MXCSR.DAZ) THEN TMP_SRC2=0
 IF (SRC1 is denormal AND MXCSR.DAZ) THEN TMP_SRC1=0
     /* SRC2 is a 64 bits floating-point value */
-    DEST[63:0] ← TMP_SRC1[63:0] * POW(2, Floor(TMP_SRC2[63:0]))
+     DEST[63:0] ← TMP_SRC1[63:0] * POW(2, Floor(TMP_SRC2[63:0]))
 }
 VSCALEFPD (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND (SRC2 *is register*)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
@@ -187,11 +187,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← SCALE(SRC1[i+63:i], SRC2[63:0]);
             ELSE DEST[i+63:i] ← SCALE(SRC1[i+63:i], SRC2[i+63:i]);
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

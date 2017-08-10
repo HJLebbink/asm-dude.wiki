@@ -2,7 +2,7 @@
 
 # BOUND
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BOUND - Check Array Index Against Bounds
 <table>
@@ -75,12 +75,12 @@ This instruction executes as described in compatibility mode and legacy mode. It
 ```
 IF 64bit Mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         IF (ArrayIndex < LowerBound OR ArrayIndex > UpperBound) THEN
         (* Below lower bound or above upper bound *)
             IF <equation for PL enabled> THEN BNDSTATUS ← 0
-            \#BR;
+            #BR; 
         FI;
 FI;
 

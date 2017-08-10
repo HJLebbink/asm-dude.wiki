@@ -2,7 +2,7 @@
 
 # VCOMPRESSPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCOMPRESSPS - Store Sparse Packed Single-Precision Floating-Point Values into Dense Memory
 <table>
@@ -78,9 +78,9 @@ k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[k+SIZE-1:k]← SRC[i+31:i]
-            k ← k + SIZE
+            k ← k + SIZE 
     FI;
 ENDFOR;
 VCOMPRESSPS (EVEX encoded versions) reg-reg form
@@ -90,12 +90,12 @@ k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[k+SIZE-1:k]← SRC[i+31:i]
             k ← k + SIZE
     FI;
 ENDFOR
-IF *merging-masking*
+IF *merging-masking* 
     THEN *DEST[VL-1:k] remains unchanged*
     ELSE DEST[VL-1:k] ← 0
 FI

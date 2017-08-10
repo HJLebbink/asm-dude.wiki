@@ -2,7 +2,7 @@
 
 # ROUNDPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDPS -  Round Packed Single Precision Floating-Point Values
 <table>
@@ -88,9 +88,9 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b otherwise 
 ### Operation
 
 ```
-IF (imm[2] = ‘1)
-    THEN
-            // rounding mode is determined by MXCSR.RC
+IF (imm[2] = ‘1) 
+    THEN 
+            // rounding mode is determined by MXCSR.RC 
         DEST[31:0] ← ConvertSPFPToInteger_M(SRC[31:0]);
         DEST[63:32] ← ConvertSPFPToInteger_M(SRC[63:32]);
         DEST[95:64] ← ConvertSPFPToInteger_M(SRC[95:64]);

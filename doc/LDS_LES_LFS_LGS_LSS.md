@@ -2,7 +2,7 @@
 
 # LDS / LES / LFS / LGS / LSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LDS / LES / LFS / LGS / LSS - Load Far Pointer
 <table>
@@ -167,33 +167,33 @@ beginning of this section for encoding data and limits.
 
 ```
 64-BIT_MODE
-    IF SS is loaded
-        THEN
-            IF SegmentSelector = NULL and ( (RPL = 3) or
+    IF SS is loaded 
+        THEN 
+            IF SegmentSelector = NULL and ( (RPL = 3) or 
                 (RPL ≠ 3 and RPL ≠ CPL) )
-            THEN \#GP(0);
+            THEN #GP(0);
             ELSE IF descriptor is in non-canonical space
-            THEN \#GP(0); FI;
+            THEN #GP(0); FI;
             ELSE IF Segment selector index is not within descriptor table limits
                 or segment selector RPL ≠ CPL
                 or access rights indicate nonwritable data segment
                 or DPL ≠ CPL
-            THEN \#GP(selector); FI;
+            THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN \#SS(selector); FI;
+            THEN #SS(selector); FI;
             FI;
             SS ← SegmentSelector(SRC);
             SS ← SegmentDescriptor([SRC]);
-    ELSE IF attempt to load DS, or ES
-        THEN \#UD;
+    ELSE IF attempt to load DS, or ES 
+        THEN #UD;
     ELSE IF FS, or GS is loaded with non-NULL segment selector
         THEN IF Segment selector index is not within descriptor table limits
             or access rights indicate segment neither data nor readable code segment
-            or segment is data or nonconforming-code segment
+            or segment is data or nonconforming-code segment 
             and ( RPL > DPL or CPL > DPL)
-            THEN \#GP(selector); FI;
+            THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN \#NP(selector); FI;
+            THEN #NP(selector); FI;
             FI;
             SegmentRegister ← SegmentSelector(SRC) ;
             SegmentRegister ← SegmentDescriptor([SRC]);
@@ -201,33 +201,33 @@ beginning of this section for encoding data and limits.
     ELSE IF FS, or GS is loaded with a NULL selector:
         THEN
             SegmentRegister ← NULLSelector;
-            SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag;
+            SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag; 
             not accessible by software *)
     FI;
     DEST ← Offset(SRC);
 PREOTECTED MODE OR COMPATIBILITY MODE;
-    IF SS is loaded
-        THEN
-            IF SegementSelector = NULL
-            THEN \#GP(0);
+    IF SS is loaded 
+        THEN 
+            IF SegementSelector = NULL 
+            THEN #GP(0);
             ELSE IF Segment selector index is not within descriptor table limits
                 or segment selector RPL ≠ CPL
                 or access rights indicate nonwritable data segment
                 or DPL ≠ CPL
-            THEN \#GP(selector); FI;
+            THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN \#SS(selector); FI;
+            THEN #SS(selector); FI;
             FI;
             SS ← SegmentSelector(SRC);
             SS ← SegmentDescriptor([SRC]);
     ELSE IF DS, ES, FS, or GS is loaded with non-NULL segment selector
         THEN IF Segment selector index is not within descriptor table limits
             or access rights indicate segment neither data nor readable code segment
-            or segment is data or nonconforming-code segment
-            and (RPL > DPL or CPL > DPL)
-            THEN \#GP(selector); FI;
+            or segment is data or nonconforming-code segment 
+            and (RPL > DPL or CPL > DPL) 
+            THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN \#NP(selector); FI;
+            THEN #NP(selector); FI;
             FI;
             SegmentRegister ← SegmentSelector(SRC) AND RPL;
             SegmentRegister ← SegmentDescriptor([SRC]);
@@ -235,7 +235,7 @@ PREOTECTED MODE OR COMPATIBILITY MODE;
     ELSE IF DS, ES, FS, or GS is loaded with a NULL selector:
         THEN
             SegmentRegister ← NULLSelector;
-            SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag;
+            SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag; 
             not accessible by software *)
     FI;
     DEST ← Offset(SRC);

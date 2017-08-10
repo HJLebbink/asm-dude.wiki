@@ -2,7 +2,7 @@
 
 # SWAPGS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SWAPGS - Swap GS Base Register
 <table>
@@ -69,9 +69,9 @@ contains a canonical address.
 ```
 IF CS.L ≠ 1 (* Not in 64-Bit Mode *)
     THEN
-        \#UD; FI;
+        #UD; FI;
 IF CPL ≠ 0
-    THEN \#GP(0); FI;
+    THEN #GP(0); FI;
 tmp ← GS.base;
 GS.base ← IA32_KERNEL_GS_BASE;
 IA32_KERNEL_GS_BASE ← tmp;

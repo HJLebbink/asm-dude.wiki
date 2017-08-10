@@ -2,7 +2,7 @@
 
 # LOOP / LOOPcc
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LOOP / LOOPcc - Loop According to ECX Counter
 <table>
@@ -88,7 +88,7 @@ IF (AddressSize = 32)
     THEN Count is ECX;
 ELSE IF (AddressSize = 64)
     Count is RCX;
-ELSE Count is CX;
+ELSE Count is CX; 
 FI;
 Count ← Count – 1;
 IF Instruction is not LOOP
@@ -123,7 +123,7 @@ IF BranchCond = 1
         FI;
         IF OperandSize = (32 or 64)
             THEN IF (R/E)IP < CS.Base or (R/E)IP > CS.Limit
-            \#GP; FI;
+            #GP; FI;
             FI;
         FI;
     ELSE

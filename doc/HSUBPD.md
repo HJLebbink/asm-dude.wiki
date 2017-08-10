@@ -2,7 +2,7 @@
 
 # HSUBPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HSUBPD - Packed Double-FP Horizontal Subtract
 <table>
@@ -142,16 +142,16 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 ```
 HSUBPD (128-bit Legacy SSE version)
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
 DEST[VLMAX-1:128] (Unmodified)
 VHSUBPD (VEX.128 encoded version)
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
 DEST[VLMAX-1:128] ← 0
 VHSUBPD (VEX.256 encoded version)
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
 DEST[191:128] ← SRC1[191:128] - SRC1[255:192]
 DEST[255:192] ← SRC2[191:128] - SRC2[255:192]
 
@@ -166,7 +166,7 @@ VHSUBPD:
 __m256d _mm256_hsub_pd (__m256d a, __m256d b);
 Exceptions
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (\#GP) will be generated.
+protection exception (#GP) will be generated.
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
 

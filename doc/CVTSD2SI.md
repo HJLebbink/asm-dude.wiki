@@ -2,7 +2,7 @@
 
 # CVTSD2SI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTSD2SI - Convert Scalar Double-Precision Floating-Point Value to Doubleword Integer
 <table>
@@ -118,10 +118,10 @@ unpredictable behavior across different processor generations.
 
 ```
 VCVTSD2SI (EVEX encoded version)
-IF SRC *is register* AND (EVEX.b = 1)
+IF SRC *is register* AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF 64-Bit Mode and OperandSize = 64
@@ -130,7 +130,7 @@ IF 64-Bit Mode and OperandSize = 64
     ELSE
             DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0]);
 FI
-(V)CVTSD2SI
+(V)CVTSD2SI 
 IF 64-Bit Mode and OperandSize = 64
 THEN
     DEST[63:0] ←Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0]);

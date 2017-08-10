@@ -2,7 +2,7 @@
 
 # CVTTPD2PI
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTTPD2PI - Convert with Truncation Packed Double-Precision FP Values to Packed Dword
 Integers
@@ -72,7 +72,7 @@ DEST[63:32] ← Convert_Double_Precision_Floating_Point_To_Integer32_
 
 ```
 CVTTPD1PI:
-__m64 _mm_cvttpd_pi32(__m128d a)
+ __m64 _mm_cvttpd_pi32(__m128d a)
 
 ```
 

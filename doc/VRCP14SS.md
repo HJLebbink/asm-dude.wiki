@@ -2,7 +2,7 @@
 
 # VRCP14SS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP14SS - Compute Approximate Reciprocal of Scalar Float32 Value
 <table>
@@ -69,11 +69,11 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 VRCP14SS (EVEX version)
 IF k1[0] OR *no writemask*
         THEN DEST[31:0] ← APPROXIMATE(1.0/SRC2[31:0]);
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0] ← 0
         FI;

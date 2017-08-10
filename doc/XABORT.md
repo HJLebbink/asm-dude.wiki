@@ -2,7 +2,7 @@
 
 # XABORT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XABORT -  Transactional Abort
 <table>
@@ -53,7 +53,7 @@ instruction caused the abort, and the imm8 argument will be provided in bits 31:
 ```
 XABORT
 IF RTM_ACTIVE = 0
-    THEN
+    THEN 
         Treat as NOP;
     ELSE
         GOTO RTM_ABORT_PROCESSING;

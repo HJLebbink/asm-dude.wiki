@@ -2,7 +2,7 @@
 
 # STOS / STOSB / STOSW / STOSD / STOSQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STOS / STOSB / STOSW / STOSD / STOSQ - Store String
 <table>
@@ -148,23 +148,23 @@ IF (Byte store)
     THEN
         DEST ← AL;
             THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 1;
-            ELSE (E)DI ← (E)DI – 1;
+            THEN (E)DI ← (E)DI + 1; 
+            ELSE (E)DI ← (E)DI – 1; 
             FI;
     ELSE IF (Word store)
         THEN
             DEST ← AX;
             THEN IF DF = 0
-                THEN (E)DI ← (E)DI + 2;
-                ELSE (E)DI ← (E)DI – 2;
+                THEN (E)DI ← (E)DI + 2; 
+                ELSE (E)DI ← (E)DI – 2; 
             FI;
         FI;
     ELSE IF (Doubleword store)
         THEN
             DEST ← EAX;
             THEN IF DF = 0
-                THEN (E)DI ← (E)DI + 4;
-                ELSE (E)DI ← (E)DI – 4;
+                THEN (E)DI ← (E)DI + 4; 
+                ELSE (E)DI ← (E)DI – 4; 
             FI;
         FI;
 FI;
@@ -173,31 +173,31 @@ IF (Byte store)
     THEN
         DEST ← AL;
             THEN IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 1;
-            ELSE (R|E)DI ← (R|E)DI – 1;
+            THEN (R|E)DI ← (R|E)DI + 1; 
+            ELSE (R|E)DI ← (R|E)DI – 1; 
             FI;
     ELSE IF (Word store)
         THEN
             DEST ← AX;
             THEN IF DF = 0
-                THEN (R|E)DI ← (R|E)DI + 2;
-                ELSE (R|E)DI ← (R|E)DI – 2;
+                THEN (R|E)DI ← (R|E)DI + 2; 
+                ELSE (R|E)DI ← (R|E)DI – 2; 
             FI;
         FI;
     ELSE IF (Doubleword store)
         THEN
             DEST ← EAX;
             THEN IF DF = 0
-                THEN (R|E)DI ← (R|E)DI + 4;
-                ELSE (R|E)DI ← (R|E)DI – 4;
+                THEN (R|E)DI ← (R|E)DI + 4; 
+                ELSE (R|E)DI ← (R|E)DI – 4; 
             FI;
         FI;
     ELSE IF (Quadword store using REX.W )
         THEN
             DEST ← RAX;
             THEN IF DF = 0
-                THEN (R|E)DI ← (R|E)DI + 8;
-                ELSE (R|E)DI ← (R|E)DI – 8;
+                THEN (R|E)DI ← (R|E)DI + 8; 
+                ELSE (R|E)DI ← (R|E)DI – 8; 
             FI;
         FI;
 FI;

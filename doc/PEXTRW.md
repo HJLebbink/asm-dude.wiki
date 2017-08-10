@@ -2,7 +2,7 @@
 
 # PEXTRW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXTRW - Extract Word
 <table>
@@ -128,7 +128,7 @@ ELSE IF (64-Bit Mode and destination is a general-purpose register)
             r64[15:0] ← TEMP[15:0];
             r64[63:16] ← ZERO_FILL; };
         FOR (PEXTRW instruction with 128-bit source operand)
-        
+         
             { SEL ← COUNT[2:0];
             TEMP ← (SRC >> (SEL ∗ 16)) AND FFFFH;
             r64[15:0] ← TEMP[15:0];
@@ -169,7 +169,7 @@ FI
 PEXTRW:
 int _mm_extract_pi16 (__m64 a, int n)
 PEXTRW:
-int _mm_extract_epi16 ( __m128i a, int imm)
+int _mm_extract_epi16 ( __m128i a, int imm) 
 
 ```
 

@@ -2,7 +2,7 @@
 
 # AAD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAD - ASCII Adjust AX Before Division
 <table>
@@ -75,11 +75,11 @@ This instruction executes as described in compatibility mode and legacy mode. It
 ```
 IF 64-Bit Mode
     THEN
-        \#UD;
+        #UD;
     ELSE
         tempAL ← AL;
         tempAH ← AH;
-        AL ← (tempAL + (tempAH ∗ imm8)) AND FFH;
+        AL ← (tempAL + (tempAH ∗ imm8)) AND FFH; 
         (* imm8 is set to 0AH for the AAD mnemonic.*)
         AH ← 0;
 FI;

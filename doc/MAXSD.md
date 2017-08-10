@@ -2,7 +2,7 @@
 
 # MAXSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MAXSD - Return Maximum Scalar Double-Precision Floating-Point Value
 <table>
@@ -107,18 +107,18 @@ MAX(SRC1, SRC2)
         ELSE IF (SRC1 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC2 = SNaN) THEN DEST ←SRC2; FI;
         ELSE IF (SRC1 > SRC2) THEN DEST ←SRC1;
-        ELSE DEST ←SRC2;
-    FI;
+        ELSE DEST ←SRC2; 
+    FI; 
 }
 VMAXSD (EVEX encoded version)
 IF k1[0] or *no writemask*
             DEST[63:0] ← MAX(SRC1[63:0], SRC2[63:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI;

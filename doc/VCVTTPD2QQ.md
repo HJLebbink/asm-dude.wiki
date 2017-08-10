@@ -2,7 +2,7 @@
 
 # VCVTTPD2QQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTTPD2QQ - Convert with Truncation Packed Double-Precision Floating-Point Values to
 Packed Quadword Integers
@@ -72,11 +72,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ←
             Convert_Double_Precision_Floating_Point_To_QuadInteger_Truncate(SRC[i+63:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -88,19 +88,19 @@ VCVTTPD2QQ (EVEX encoded version) when src operand is a memory source
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b == 1)
+        THEN 
+            IF (EVEX.b == 1) 
             THEN
                 DEST[i+63:i] ←
                             Convert_Double_Precision_Floating_Point_To_QuadInteger_Truncate(SRC[63:0])
-            ELSE
+            ELSE 
                 DEST[i+63:i] ← Convert_Double_Precision_Floating_Point_To_QuadInteger_Truncate(SRC[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

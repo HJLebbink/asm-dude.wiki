@@ -2,7 +2,7 @@
 
 # VREDUCESS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCESS - Perform a Reduction Transformation on a Scalar Float32 Value
 <table>
@@ -83,15 +83,15 @@ ReduceArgumentSP(SRC[31:0], imm8[7:0])
     TMP[31:0] ← SRC[31:0] – TMP[31:0]; // subtraction under the same RC,SPE controls
 RETURN TMP[31:0]; // binary encoded FP with biased exponent and normalized significand
 }
-VREDUCESS
+VREDUCESS 
 IF k1[0] or *no writemask*
             DEST[31:0] ← ReduceArgumentSP(SRC2[31:0], imm8[7:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] = 0
         FI;

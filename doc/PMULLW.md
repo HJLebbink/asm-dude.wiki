@@ -2,7 +2,7 @@
 
 # PMULLW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULLW - Multiply Packed Signed Integers and Store Low Result
 <table>
@@ -174,7 +174,7 @@ PMULLW (with 64-bit operands)
     TEMP1[31:0] ←  DEST[31:16] ∗ SRC[31:16];
     TEMP2[31:0] ←  DEST[47:32] ∗ SRC[47:32];
     TEMP3[31:0] ← DEST[63:48] ∗ SRC[63:48];
-    DEST[15:0] ←
+    DEST[15:0] ← 
                 TEMP0[15:0];
     DEST[31:16] ←  TEMP1[15:0];
     DEST[47:32] ←  TEMP2[15:0];
@@ -188,7 +188,7 @@ PMULLW (with 128-bit operands)
     TEMP5[31:0] ←  DEST[95:80] ∗ SRC[95:80];
     TEMP6[31:0] ←  DEST[111:96] ∗ SRC[111:96];
     TEMP7[31:0] ← DEST[127:112] ∗ SRC[127:112];
-    DEST[15:0] ←
+    DEST[15:0] ← 
                 TEMP0[15:0];
     DEST[31:16] ←  TEMP1[15:0];
     DEST[47:32] ←  TEMP2[15:0];
@@ -221,10 +221,10 @@ PMULLW (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             temp[31:0] ← SRC1[i+15:i] * SRC2[i+15:i]
             DEST[i+15:i] ← temp[15:0]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*

@@ -2,7 +2,7 @@
 
 # RDPMC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDPMC - Read Performance-Monitoring Counters
 <table>
@@ -239,7 +239,7 @@ IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
         EAX ← PMC(ECX[30:0])[31:0];
         EDX ← PMC(ECX[30:0])[MSCB:32];
     ELSE (* ECX is not valid or CR4.PCE is 0 and CPL is 1, 2, or 3 and CR0.PE is 1 *)
-        \#GP(0);
+        #GP(0); 
 FI;
 (* Intel Core 2 Duo processor family and Intel Xeon processor 3000, 5100, 5300, 7400 series*)
 Most significant counter bit (MSCB) = 39
@@ -253,15 +253,15 @@ IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
     ELSE IF (ECX[30] = 0 and ECX[29:0] in valid special-purpose counter range)
         EAX ← PMC(ECX[30:0])[31:0]; (* 32-bit read *)
     ELSE (* ECX is not valid or CR4.PCE is 0 and CPL is 1, 2, or 3 and CR0.PE is 1 *)
-        \#GP(0);
+        #GP(0); 
 FI;
 (* P6 family processors and Pentium processor with MMX technology *)
 IF (ECX = 0 or 1) and ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
-    THEN
+    THEN 
         EAX ← PMC(ECX)[31:0];
         EDX ← PMC(ECX)[39:32];
     ELSE (* ECX is not 0 or 1 or CR4.PCE is 0 and CPL is 1, 2, or 3 and CR0.PE is 1 *)
-        \#GP(0);
+        #GP(0); 
 FI;
 (* Processors based on Intel NetBurst microarchitecture *)
 IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
@@ -281,11 +281,11 @@ IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
             EDX ← 0;
         FI;
     ELSE (* Invalid PMC index in ECX[30:0], see Table 4-19. *)
-        GP(0);
+        GP(0); 
     FI;
 ELSE (* CR4.PCE = 0 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)
-    \#GP(0);
-FI;
+    #GP(0); 
+FI; 
 
 ```
 

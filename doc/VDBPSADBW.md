@@ -2,7 +2,7 @@
 
 # VDBPSADBW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VDBPSADBW - Double Block Packed Sum-Absolute-Differences (SAD) on Unsigned Bytes
 <table>
@@ -244,7 +244,7 @@ FOR I =0 to VL step 64
     TMP_DEST[I+15:I] ← ABS(SRC1[I+7: I] - TMP1[I+7: I]) +
         ABS(SRC1[I+15: I+8]- TMP1[I+15: I+8]) +
         ABS(SRC1[I+23: I+16]- TMP1[I+23: I+16]) +
-        ABS(SRC1[I+31: I+24]- TMP1[I+31: I+24])
+        ABS(SRC1[I+31: I+24]- TMP1[I+31: I+24]) 
     TMP_DEST[I+31: I+16] ←ABS(SRC1[I+7: I] - TMP1[I+15: I+8]) +
         ABS(SRC1[I+15: I+8]- TMP1[I+23: I+16]) +
         ABS(SRC1[I+23: I+16]- TMP1[I+31: I+24]) +
@@ -252,7 +252,7 @@ FOR I =0 to VL step 64
     TMP_DEST[I+47: I+32] ←ABS(SRC1[I+39: I+32] - TMP1[I+23: I+16]) +
         ABS(SRC1[I+47: I+40]- TMP1[I+31: I+24]) +
         ABS(SRC1[I+55: I+48]- TMP1[I+39: I+32]) +
-        ABS(SRC1[I+63: I+56]- TMP1[I+47: I+40])
+        ABS(SRC1[I+63: I+56]- TMP1[I+47: I+40]) 
     TMP_DEST[I+63: I+48] ←ABS(SRC1[I+39: I+32] - TMP1[I+31: I+24]) +
         ABS(SRC1[I+47: I+40] - TMP1[I+39: I+32]) +
         ABS(SRC1[I+55: I+48] - TMP1[I+47: I+40]) +
@@ -262,11 +262,11 @@ FOR j ← 0 TO KL-1
     i ←  j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI

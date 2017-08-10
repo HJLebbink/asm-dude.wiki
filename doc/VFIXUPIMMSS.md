@@ -2,7 +2,7 @@
 
 # VFIXUPIMMSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
 <table>
@@ -102,13 +102,13 @@ FIXUPIMM_SP (dest[31:0], src1[31:0],tbl3[31:0], imm8 [7:0]){
         POS_VALUE_TOKEN: j = 7;
     }
             ; end source special CASE(tsrc…)
-    ; The required response from src3 table is extracted
+    ; The required response from src3 table is extracted 
     token_response[3:0] = tbl3[3+4*j:4*j];
     CASE(token_response[3:0]) {
                             ; preserve content of DEST
-        0000: dest[31:0] ← dest[31:0];
+        0000: dest[31:0] ← dest[31:0];  
                             ; pass through src1 normal input value, denormal as zero
-        0001: dest[31:0] ← tsrc[31:0];
+        0001: dest[31:0] ← tsrc[31:0];   
         0010: dest[31:0] ← QNaN(tsrc[31:0]);
         0011: dest[31:0] ← QNAN_Indefinite;
         0100: dest[31:0] ← -INF;
@@ -123,27 +123,27 @@ FIXUPIMM_SP (dest[31:0], src1[31:0],tbl3[31:0], imm8 [7:0]){
         1101: dest[31:0] ← PI/2;
         1110: dest[31:0] ← MAX_FLOAT;
         1111: dest[31:0] ← -MAX_FLOAT;
-            ; end of token_response CASE
-    }
-    ; The required fault reporting from imm8 is extracted
-    ; TOKENs are mutually exclusive and TOKENs priority defines the order. 
+            ; end of token_response CASE 
+    } 
+    ; The required fault reporting from imm8 is extracted 
+    ; TOKENs are mutually exclusive and TOKENs priority defines the order.  
     ; Multiple faults related to a single token can occur simultaneously.
-    IF (tsrc[31:0] of TOKEN_TYPE: ZERO_VALUE_TOKEN) AND imm8[0] then set \#ZE;
-    IF (tsrc[31:0] of TOKEN_TYPE: ZERO_VALUE_TOKEN) AND imm8[1] then set \#IE;
-    IF (tsrc[31:0] of TOKEN_TYPE: ONE_VALUE_TOKEN) AND imm8[2] then set \#ZE;
-    IF (tsrc[31:0] of TOKEN_TYPE: ONE_VALUE_TOKEN) AND imm8[3] then set \#IE;
-    IF (tsrc[31:0] of TOKEN_TYPE: SNAN_TOKEN) AND imm8[4] then set \#IE;
-    IF (tsrc[31:0] of TOKEN_TYPE: NEG_INF_TOKEN) AND imm8[5] then set \#IE;
-    IF (tsrc[31:0] of TOKEN_TYPE: NEG_VALUE_TOKEN) AND imm8[6] then set \#IE;
-    IF (tsrc[31:0] of TOKEN_TYPE: POS_INF_TOKEN) AND imm8[7] then set \#IE;
-        ; end fault reporting
+    IF (tsrc[31:0] of TOKEN_TYPE: ZERO_VALUE_TOKEN) AND imm8[0] then set #ZE;
+    IF (tsrc[31:0] of TOKEN_TYPE: ZERO_VALUE_TOKEN) AND imm8[1] then set #IE;
+    IF (tsrc[31:0] of TOKEN_TYPE: ONE_VALUE_TOKEN) AND imm8[2] then set #ZE;
+    IF (tsrc[31:0] of TOKEN_TYPE: ONE_VALUE_TOKEN) AND imm8[3] then set #IE;
+    IF (tsrc[31:0] of TOKEN_TYPE: SNAN_TOKEN) AND imm8[4] then set #IE;
+    IF (tsrc[31:0] of TOKEN_TYPE: NEG_INF_TOKEN) AND imm8[5] then set #IE;
+    IF (tsrc[31:0] of TOKEN_TYPE: NEG_VALUE_TOKEN) AND imm8[6] then set #IE;
+    IF (tsrc[31:0] of TOKEN_TYPE: POS_INF_TOKEN) AND imm8[7] then set #IE;
+        ; end fault reporting 
     return dest[31:0];
-}
+} 
         ; end of FIXUPIMM_SP()
 VFIXUPIMMSS (EVEX encoded version)
 IF k1[0] OR *no writemask*
     THEN DEST[31:0] ← FIXUPIMM_SP(DEST[31:0], SRC1[31:0], SRC2[31:0], imm8 [7:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*

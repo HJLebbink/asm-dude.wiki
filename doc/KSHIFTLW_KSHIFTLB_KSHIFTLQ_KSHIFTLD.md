@@ -2,7 +2,7 @@
 
 # KSHIFTLW / KSHIFTLB / KSHIFTLQ / KSHIFTLD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KSHIFTLW / KSHIFTLB / KSHIFTLQ / KSHIFTLD - Shift Left Mask Registers
 <table>
@@ -81,21 +81,21 @@ KSHIFTLB
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
 IF COUNT <=7
-        THEN
+        THEN 
             DEST[7:0] ← SRC1[7:0] << COUNT;
 FI;
 KSHIFTLQ
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
 IF COUNT <=63
-        THEN
+        THEN 
             DEST[63:0] ← SRC1[63:0] << COUNT;
 FI;
 KSHIFTLD
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
 IF COUNT <=31
-        THEN
+        THEN 
             DEST[31:0] ← SRC1[31:0] << COUNT;
 FI;
 

@@ -2,7 +2,7 @@
 
 # PEXTRB / PEXTRD / PEXTRQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXTRB / PEXTRD / PEXTRQ -  Extract Byte/Dword/Qword
 <table>
@@ -156,7 +156,7 @@ Mem8 ← (Src >> Src_Offset*8)
 VPEXTRB ( dest=reg)
 IF (64-Bit Mode )
 THEN
-    SRC_Offset ← Imm8[3:0]
+    SRC_Offset ← Imm8[3:0] 
     DEST[7:0] ← ((Src >> Src_Offset*8) AND 0FFh)
     DEST[63:8] ←ZERO_FILL;
 ELSE
@@ -172,7 +172,7 @@ FI
 ```
 PEXTRB:
 int _mm_extract_epi8 (__m128i src, const int ndx);
-PEXTRD:
+PEXTRD: 
 int _mm_extract_epi32 (__m128i src, const int ndx);
 PEXTRQ:
 __int64 _mm_extract_epi64 (__m128i src, const int ndx);

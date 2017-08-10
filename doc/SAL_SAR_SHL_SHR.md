@@ -2,7 +2,7 @@
 
 # SAL / SAR / SHL / SHR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SAL / SAR / SHL / SHR - Shift
 <table>
@@ -609,17 +609,17 @@ tempDEST ← DEST;
 WHILE (tempCOUNT ≠ 0)
 DO
     IF instruction is SAL or SHL
-        THEN
+        THEN 
             CF ← MSB(DEST);
         ELSE (* Instruction is SAR or SHR *)
             CF ← LSB(DEST);
     FI;
     IF instruction is SAL or SHL
-        THEN
+        THEN 
             DEST ← DEST ∗ 2;
-        ELSE
+        ELSE 
             IF instruction is SAR
-            THEN
+            THEN 
                 DEST ← DEST / 2; (* Signed divide, rounding toward negative infinity *)
             ELSE (* Instruction is SHR *)
                 DEST ← DEST / 2 ; (* Unsigned divide *)
@@ -631,11 +631,11 @@ OD;
 IF (COUNT and countMASK) = 1
     THEN
         IF instruction is SAL or SHL
-            THEN
+            THEN 
             OF ← MSB(DEST) XOR CF;
-            ELSE
+            ELSE 
             IF instruction is SAR
-                THEN
+                THEN 
                     OF ← 0;
                 ELSE (* Instruction is SHR *)
                     OF ← MSB(tempDEST);

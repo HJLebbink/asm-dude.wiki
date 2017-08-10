@@ -2,7 +2,7 @@
 
 # VGETEXPSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETEXPSD - Convert Exponents of Scalar DP FP Values to DP FP Value
 <table>
@@ -65,15 +65,15 @@ Notation floor(x) stands for maximal integer not exceeding real number x.
 ```
 // NormalizeExpTinyDPFP(SRC[63:0]) is defined in the Operation section of VGETEXPPD
 // ConvertExpDPFP(SRC[63:0]) is defined in the Operation section of VGETEXPPD
-VGETEXPSD (EVEX encoded version)
+VGETEXPSD (EVEX encoded version) 
 IF k1[0] OR *no writemask*
     THEN DEST[63:0] ←
             ConvertExpDPFP(SRC2[63:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[63:0] ← 0
         FI

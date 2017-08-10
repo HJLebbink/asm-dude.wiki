@@ -2,7 +2,7 @@
 
 # PADDB / PADDW / PADDD / PADDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PADDB / PADDW / PADDD / PADDQ - Add Packed Integers
 <table>
@@ -322,7 +322,7 @@ upper bits (MAX_VL-1:128) of the corresponding ZMM register destination are unmo
 
 ```
 PADDB (with 64-bit operands)
-    DEST[7:0] ← DEST[7:0] + SRC[7:0];
+    DEST[7:0] ← DEST[7:0] + SRC[7:0]; 
     (* Repeat add operation for 2nd through 7th byte *)
     DEST[63:56] ← DEST[63:56] + SRC[63:56];
 PADDW (with 64-bit operands)
@@ -335,7 +335,7 @@ PADDD (with 64-bit operands)
 PADDQ (with 64-Bit operands)
     DEST[63:0] ← DEST[63:0] + SRC[63:0];
 PADDB (Legacy SSE instruction)
-    DEST[7:0]← DEST[7:0] + SRC[7:0];
+    DEST[7:0]← DEST[7:0] + SRC[7:0]; 
     (* Repeat add operation for 2nd through 15th byte *)
     DEST[127:120]← DEST[127:120] + SRC[127:120];
     DEST[MAX_VL-1:128] (Unmodified)
@@ -354,7 +354,7 @@ PADDQ (Legacy SSE instruction)
     DEST[127:64]← DEST[127:64] + SRC[127:64];
     DEST[MAX_VL-1:128] (Unmodified)
 VPADDB (VEX.128 encoded instruction)
-    DEST[7:0]← SRC1[7:0] + SRC2[7:0];
+    DEST[7:0]← SRC1[7:0] + SRC2[7:0]; 
     (* Repeat add operation for 2nd through 15th byte *)
     DEST[127:120]← SRC1[127:120] + SRC2[127:120];
     DEST[MAX_VL-1:128] ← 0;
@@ -373,7 +373,7 @@ VPADDQ (VEX.128 encoded instruction)
     DEST[127:64] ← SRC1[127:64] + SRC2[127:64];
     DEST[MAX_VL-1:128] ← 0;
 VPADDB (VEX.256 encoded instruction)
-    DEST[7:0]← SRC1[7:0] + SRC2[7:0];
+    DEST[7:0]← SRC1[7:0] + SRC2[7:0]; 
     (* Repeat add operation for 2nd through 31th byte *)
     DEST[255:248]← SRC1[255:248] + SRC2[255:248];
 VPADDW (VEX.256 encoded instruction)
@@ -395,7 +395,7 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SRC1[i+7:i] + SRC2[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -412,7 +412,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC1[i+15:i] + SRC2[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -423,17 +423,17 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPADDD (EVEX encoded versions)
+VPADDD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[i+31:i] ← SRC1[i+31:i] + SRC2[31:0]
             ELSE DEST[i+31:i] ← SRC1[i+31:i] + SRC2[i+31:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
@@ -444,17 +444,17 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPADDQ (EVEX encoded versions)
+VPADDQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
             ELSE DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*

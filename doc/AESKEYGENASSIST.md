@@ -2,7 +2,7 @@
 
 # AESKEYGENASSIST
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESKEYGENASSIST - AES Round Key Generation Assist
 <table>
@@ -79,7 +79,7 @@ DEST[63:32 ] ← RotWord( SubWord(X1) ) XOR RCON;
 DEST[95:64] ← SubWord(X3);
 DEST[127:96] ← RotWord( SubWord(X3) ) XOR RCON;
 DEST[VLMAX-1:128] (Unmodified)
-VAESKEYGENASSIST
+VAESKEYGENASSIST 
 X3[31:0] ← SRC [127: 96];
 X2[31:0] ← SRC [95: 64];
 X1[31:0] ← SRC [63: 32];

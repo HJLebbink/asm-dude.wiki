@@ -2,7 +2,7 @@
 
 # PINSRW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PINSRW - Insert Word
 <table>
@@ -149,9 +149,9 @@ DEST[VLMAX-1:128] ← 0
 
 ```
 PINSRW:
-__m64 _mm_insert_pi16 (__m64 a, int d, int n)
+ __m64 _mm_insert_pi16 (__m64 a, int d, int n)
 PINSRW:
-__m128i _mm_insert_epi16 ( __m128i a, int b, int imm)
+ __m128i _mm_insert_epi16 ( __m128i a, int b, int imm)
 
 ```
 

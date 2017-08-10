@@ -2,7 +2,7 @@
 
 # PCMPGTQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPGTQ -  Compare Packed Data for Greater Than
 <table>
@@ -136,7 +136,7 @@ VPCMPGTQ (EVEX encoded versions)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN CMP ← SRC1[i+63:i] > SRC2[63:0];
@@ -146,7 +146,7 @@ FOR j ← 0 TO KL-1
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -163,7 +163,7 @@ VPCMPGTQ __mmask8 _mm256_cmpgt_epi64_mask( __m256i a, __m256i b);
 VPCMPGTQ __mmask8 _mm256_mask_cmpgt_epi64_mask(__mmask8 k, __m256i a, __m256i b);
 VPCMPGTQ __mmask8 _mm_cmpgt_epi64_mask( __m128i a, __m128i b);
 VPCMPGTQ __mmask8 _mm_mask_cmpgt_epi64_mask(__mmask8 k, __m128i a, __m128i b);
-(V)PCMPGTQ:
+(V)PCMPGTQ: 
 __m128i _mm_cmpgt_epi64(__m128i a, __m128i b)
 VPCMPGTQ:
 __m256i _mm256_cmpgt_epi64( __m256i a, __m256i b);

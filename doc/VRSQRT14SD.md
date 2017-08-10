@@ -2,7 +2,7 @@
 
 # VRSQRT14SD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT14SD - Compute Approximate Reciprocal of Square Root of Scalar Float64 Value
 <table>
@@ -72,11 +72,11 @@ VRSQRT14SD (EVEX version)
 IF k1[0] or *no writemask*
             DEST[63:0] ← APPROXIMATE(1.0/ SQRT(SRC2[63:0]))
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;

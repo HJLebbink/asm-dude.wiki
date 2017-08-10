@@ -2,7 +2,7 @@
 
 # LFENCE
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LFENCE - Load Fence
 <table>
@@ -83,6 +83,6 @@ Wait_On_Following_Instructions_Until(preceding_instructions_complete);
 ```
 void _mm_lfence(void)
 Exceptions (All Modes of Operation)
-\#UD
+#UD 
 If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.

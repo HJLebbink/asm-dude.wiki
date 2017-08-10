@@ -2,7 +2,7 @@
 
 # CMPPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPPS - Compare Packed Single-Precision Floating-Point Values
 <table>
@@ -366,16 +366,16 @@ CASE (COMPARISON PREDICATE) OF
     31: OP5 ← TRUE_US;
     DEFAULT: Reserved
 ESAC;
-VCMPPS (EVEX encoded versions)
+VCMPPS (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN
                 CMP ← SRC1[i+31:i] OP5 SRC2[31:0]
-            ELSE
+            ELSE 
                 CMP ← SRC1[i+31:i] OP5 SRC2[i+31:i]
             FI;
             IF CMP = TRUE
@@ -383,7 +383,7 @@ FOR j ← 0 TO KL-1
             ELSE DEST[j] ← 0; FI;
                             ; zeroing-masking onlyFI;
             DEST[j] ← 0
-        ELSE
+        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0

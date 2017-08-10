@@ -2,7 +2,7 @@
 
 # VCVTQQ2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTQQ2PS - Convert Packed Quadword Integers to Packed Single-Precision Floating-Point
 Values
@@ -68,11 +68,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[k+31:k] ←
             Convert_QuadInteger_To_Single_Precision_Floating_Point(SRC[i+63:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[k+31:k] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[k+31:k] ← 0
             FI
@@ -85,20 +85,20 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b == 1)
+        THEN 
+            IF (EVEX.b == 1) 
             THEN
                 DEST[k+31:k] ←
             Convert_QuadInteger_To_Single_Precision_Floating_Point(SRC[63:0])
-            ELSE
+            ELSE 
                 DEST[k+31:k] ←
             Convert_QuadInteger_To_Single_Precision_Floating_Point(SRC[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[k+31:k] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[k+31:k] ← 0
             FI

@@ -2,7 +2,7 @@
 
 # DIV
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIV - Unsigned Divide
 <table>
@@ -143,12 +143,12 @@ Table 3-15.  DIV Action
 
 ```
 IF SRC = 0
-    THEN \#DE; FI; (* Divide Error *)
+    THEN #DE; FI; (* Divide Error *) 
 IF OperandSize = 8 (* Word/Byte Operation *)
     THEN
         temp ← AX / SRC;
         IF temp > FFH
-            THEN \#DE; (* Divide error *)
+            THEN #DE; (* Divide error *) 
             ELSE
             AL ← temp;
             AH ← AX MOD SRC;
@@ -157,7 +157,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← DX:AX / SRC;
             IF temp > FFFFH
-            THEN \#DE; (* Divide error *)
+            THEN #DE; (* Divide error *) 
             ELSE
             AX ← temp;
             DX ← DX:AX MOD SRC;
@@ -167,7 +167,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← EDX:EAX / SRC;
             IF temp > FFFFFFFFH
-            THEN \#DE; (* Divide error *)
+            THEN #DE; (* Divide error *) 
             ELSE
             EAX ← temp;
             EDX ← EDX:EAX MOD SRC;
@@ -177,7 +177,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← RDX:RAX / SRC;
             IF temp > FFFFFFFFFFFFFFFFH
-            THEN \#DE; (* Divide error *)
+            THEN #DE; (* Divide error *) 
             ELSE
             RAX ← temp;
             RDX ← RDX:RAX MOD SRC;

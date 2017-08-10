@@ -2,7 +2,7 @@
 
 # PSUBB / PSUBW / PSUBD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSUBB / PSUBW / PSUBD - Subtract Packed Integers
 <table>
@@ -260,7 +260,7 @@ tionally updated with writemask k1.
 
 ```
 PSUBB (with 64-bit operands)
-    DEST[7:0] ← DEST[7:0] − SRC[7:0];
+    DEST[7:0] ← DEST[7:0] − SRC[7:0]; 
     (* Repeat subtract operation for 2nd through 7th byte *)
     DEST[63:56] ← DEST[63:56] − SRC[63:56];
 PSUBW (with 64-bit operands)
@@ -274,13 +274,13 @@ PSUBD (with 128-bit operands)
     DEST[31:0]  ← DEST[31:0] − SRC[31:0];
     (* Repeat subtract operation for 2nd and 3rd doubleword *)
     DEST[127:96] ← DEST[127:96] − SRC[127:96];
-VPSUBB (EVEX encoded versions)
+VPSUBB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SRC1[i+7:i] - SRC2[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -291,13 +291,13 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPSUBW (EVEX encoded versions)
+VPSUBW (EVEX encoded versions) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC1[i+15:i] - SRC2[i+15:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -317,7 +317,7 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+31:i] ← SRC1[i+31:i] - SRC2[31:0]
             ELSE DEST[i+31:i] ← SRC1[i+31:i] - SRC2[i+31:i]
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*

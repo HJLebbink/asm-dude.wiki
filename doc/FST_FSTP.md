@@ -2,7 +2,7 @@
 
 # FST / FSTP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FST / FSTP - Store Floating Point Value
 <table>
@@ -98,9 +98,9 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 DEST ← ST(0);
-IF Instruction = FSTP
-    THEN
-        PopRegisterStack;
+IF Instruction = FSTP 
+    THEN 
+        PopRegisterStack; 
 FI;
 
 ```

@@ -2,7 +2,7 @@
 
 # BNDCU / BNDCN
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDCU / BNDCN - Check Upper Bound
 <table>
@@ -80,25 +80,25 @@ Effective address computation of m32/64 has identical behavior to LEA
 ```
 BNDCU BND, reg
 IF reg > NOT(BND.UB) Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 BNDCU BND, mem
-TEMP ← LEA(mem);
+TEMP ← LEA(mem); 
 IF TEMP > NOT(BND.UB) Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 BNDCN BND, reg
 IF reg > BND.UB Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 BNDCN BND, mem
-TEMP ← LEA(mem);
+TEMP ← LEA(mem); 
 IF TEMP > BND.UB Then
-    BNDSTATUS ← 01H;
-    \#BR;
+    BNDSTATUS ← 01H; 
+    #BR; 
 FI;
 
 ```

@@ -2,7 +2,7 @@
 
 # ROUNDPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDPD -  Round Packed Double Precision Floating-Point Values
 <table>
@@ -142,9 +142,9 @@ Table 4-18.  Rounding Modes and Encoding of Rounding Control (RC) Field
 ### Operation
 
 ```
-IF (imm[2] = ‘1)
-    THEN
-            // rounding mode is determined by MXCSR.RC
+IF (imm[2] = ‘1) 
+    THEN 
+            // rounding mode is determined by MXCSR.RC 
         DEST[63:0] ← ConvertDPFPToInteger_M(SRC[63:0]);
         DEST[127:64] ← ConvertDPFPToInteger_M(SRC[127:64]);
     ELSE

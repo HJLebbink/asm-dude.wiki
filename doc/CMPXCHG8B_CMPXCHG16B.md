@@ -2,7 +2,7 @@
 
 # CMPXCHG8B / CMPXCHG16B
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPXCHG8B / CMPXCHG16B - Compare and Exchange Bytes
 <table>

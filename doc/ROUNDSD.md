@@ -2,7 +2,7 @@
 
 # ROUNDSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDSD -  Round Scalar Double Precision Floating-Point Values
 <table>
@@ -81,9 +81,9 @@ VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are 
 ### Operation
 
 ```
-IF (imm[2] = ‘1)
-    THEN
-            // rounding mode is determined by MXCSR.RC
+IF (imm[2] = ‘1) 
+    THEN 
+            // rounding mode is determined by MXCSR.RC 
         DEST[63:0] ← ConvertDPFPToInteger_M(SRC[63:0]);
     ELSE
             // rounding mode is determined by IMM8.RC

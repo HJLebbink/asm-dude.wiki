@@ -2,7 +2,7 @@
 
 # MOVQ2DQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVQ2DQ - Move Quadword from MMX Technology to XMM Register
 <table>

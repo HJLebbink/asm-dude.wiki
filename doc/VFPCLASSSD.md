@@ -2,7 +2,7 @@
 
 # VFPCLASSSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFPCLASSSD - Tests Types Of a Scalar Float64 Values
 <table>
@@ -62,7 +62,7 @@ CheckFPClassDP (tsrc[63:0], imm8[7:0]){
     NegNum  ← tsrc[63];
     IF (tsrc[62:52]=07FFh) Then ExpAllOnes ← 1; FI;
     IF (tsrc[62:52]=0h) Then ExpAllZeros ← 1;
-    IF (ExpAllZeros AND MXCSR.DAZ) Then
+    IF (ExpAllZeros AND MXCSR.DAZ) Then 
         MantAllZeros ← 1;
     ELSIF (tsrc[51:0]=0h) Then
         MantAllZeros ← 1;
@@ -85,7 +85,7 @@ CheckFPClassDP (tsrc[63:0], imm8[7:0]){
 } //* end of CheckFPClassDP() *//
 VFPCLASSSD (EVEX encoded version)
 IF k1[0] OR *no writemask*
-    THEN DEST[0] ←
+    THEN DEST[0] ← 
             CheckFPClassDP(SRC1[63:0], imm8[7:0])
     ELSE  DEST[0] ← 0
                             ; zeroing-masking only

@@ -2,7 +2,7 @@
 
 # XSAVEC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSAVEC - Save Processor Extended States with Compaction
 <table>
@@ -97,10 +97,10 @@ TO_BE_SAVED ← RFBM AND XINUSE;
                             /* bitwise logical AND */
 If MXCSR ≠ 1F80H AND RFBM[1]
     TO_BE_SAVED[1] = 1;
-1. There is an exception for state component 1 (SSE). MXCSR is part of SSE state, but XINUSE[1] may be 0 even if MXCSR does not
+1. There is an exception for state component 1 (SSE). MXCSR is part of SSE state, but XINUSE[1] may be 0 even if MXCSR does not 
     have its initial value of 1F80H. In this case, XSAVEC saves SSE state as long as RFBM[1] = 1.
 2. Unlike XSAVE and XSAVEOPT, XSAVEC clears bits in the XSTATE_BV field that correspond to bits that are clear in RFBM.
-3. There is an exception for state component 1 (SSE). MXCSR is part of SSE state, but XINUSE[1] may be 0 even if MXCSR does not
+3. There is an exception for state component 1 (SSE). MXCSR is part of SSE state, but XINUSE[1] may be 0 even if MXCSR does not 
     have its initial value of 1F80H. In this case, XSAVEC sets XSTATE_BV[1] to 1 as long as RFBM[1] = 1.
 FI;
 IF TO_BE_SAVED[0] = 1

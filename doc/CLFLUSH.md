@@ -2,7 +2,7 @@
 
 # CLFLUSH
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLFLUSH - Flush Cache Line
 <table>
@@ -90,7 +90,7 @@ Flush_Cache_Line(SRC);
 Intel C/C++ Compiler Intrinsic Equivalents
 CLFLUSH:
             void _mm_clflush(void const *p)
-1. Earlier versions of this manual specified that executions of the CLFLUSH instruction were ordered only by the MFENCE instruction.
+1. Earlier versions of this manual specified that executions of the CLFLUSH instruction were ordered only by the MFENCE instruction. 
     All processors implementing the CLFLUSH instruction also order it relative to the other operations enumerated above.
 
 ```

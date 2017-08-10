@@ -2,7 +2,7 @@
 
 # MASKMOVQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MASKMOVQ - Store Selected Bytes of Quadword
 <table>
@@ -91,10 +91,10 @@ In 64-bit mode, the memory address is specified by DS:RDI.
 ```
 IF (MASK[7] = 1)
     THEN DEST[DI/EDI] ← SRC[7:0] ELSE (* Memory location unchanged *); FI;
-IF (MASK[15] = 1)
+IF (MASK[15] = 1) 
     THEN DEST[DI/EDI +1] ← SRC[15:8] ELSE (* Memory location unchanged *); FI;
     (* Repeat operation for 3rd through 6th bytes in source operand *)
-IF (MASK[63] = 1)
+IF (MASK[63] = 1) 
     THEN DEST[DI/EDI +15] ← SRC[63:56] ELSE (* Memory location unchanged *); FI;
 
 ```

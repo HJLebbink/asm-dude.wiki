@@ -2,7 +2,7 @@
 
 # ADDSUBPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADDSUBPD - Packed Double-FP Add/Subtract
 <table>
@@ -126,8 +126,8 @@ __m128d _mm_addsub_pd(__m128d a, __m128d b)
 VADDSUBPD:
 __m256d _mm256_addsub_pd (__m256d a, __m256d b)
 Exceptions
-When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection
-exception (\#GP) will be generated.
+When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection 
+exception (#GP) will be generated.
 
 ```
 

@@ -2,7 +2,7 @@
 
 # ADDSUBPS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADDSUBPS - Packed Single-FP Add/Subtract
 <table>
@@ -148,7 +148,7 @@ VADDSUBPS:
 __m256 _mm256_addsub_ps (__m256 a, __m256 b)
 Exceptions
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (\#GP) will be generated.
+protection exception (#GP) will be generated.
 
 ```
 

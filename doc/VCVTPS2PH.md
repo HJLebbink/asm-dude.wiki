@@ -2,7 +2,7 @@
 
 # VCVTPS2PH
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTPS2PH - Convert Single-Precision FP value to 16-bit FP value
 <table>
@@ -143,10 +143,10 @@ k1. Bits (MAX_VL-1:256/128/64) of the corresponding destination register are zer
 vCvt_s2h(SRC1[31:0])
 {
 IF Imm[2] = 0
-THEN
+THEN 
         ; using Imm[1:0] for rounding control, see Table 5-3
     RETURN Cvt_Single_Precision_To_Half_Precision_FP_Imm(SRC1[31:0]);
-ELSE
+ELSE 
         ; using MXCSR.RC for rounding control
     RETURN Cvt_Single_Precision_To_Half_Precision_FP_Mxcsr(SRC1[31:0]);
 FI;
@@ -159,11 +159,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ←
             vCvt_s2h(SRC[k+31:k])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+15:i] ← 0
             FI
@@ -178,7 +178,7 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ←
             vCvt_s2h(SRC[k+31:k])
-        ELSE
+        ELSE 
             *DEST[i+15:i] remains unchanged*
                             ; merging-masking
     FI;
@@ -193,7 +193,7 @@ DEST[95:80] ←vCvt_s2h(SRC1[191:160]);
 DEST[111:96] ←vCvt_s2h(SRC1[223:192]);
 DEST[127:112] ←vCvt_s2h(SRC1[255:224]);
 DEST[MAX_VL-1:128] ← 0
-VCVTPS2PH (VEX.128 encoded version)
+VCVTPS2PH (VEX.128 encoded version) 
 DEST[15:0] ←vCvt_s2h(SRC1[31:0]);
 DEST[31:16] ←vCvt_s2h(SRC1[63:32]);
 DEST[47:32] ←vCvt_s2h(SRC1[95:64]);

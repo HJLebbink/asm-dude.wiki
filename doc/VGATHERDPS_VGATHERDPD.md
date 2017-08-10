@@ -2,7 +2,7 @@
 
 # VGATHERDPS / VGATHERDPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERDPS / VGATHERDPD - Gather Packed Single, Packed Double with Signed Dword
 <table>
@@ -142,8 +142,8 @@ VGATHERDPS (EVEX encoded version)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
-    IF k1[j]
-        THEN DEST[i+31:i] ←
+    IF k1[j] 
+        THEN DEST[i+31:i] ← 
             MEM[BASE_ADDR +
                 SignExtend(VINDEX[i+31:i]) * SCALE + DISP]
             k1[j] ← 0
@@ -157,7 +157,7 @@ VGATHERDPD (EVEX encoded version)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
-    IF k1[j]
+    IF k1[j] 
         THEN DEST[i+63:i] ← MEM[BASE_ADDR +
                 SignExtend(VINDEX[k+31:k]) * SCALE + DISP]
             k1[j] ← 0

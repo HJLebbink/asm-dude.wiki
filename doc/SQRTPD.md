@@ -2,7 +2,7 @@
 
 # SQRTPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SQRTPD - Square Root of Double-Precision Floating-Point Values
 <table>
@@ -116,7 +116,7 @@ VSQRTPD (EVEX encoded versions)
 IF (VL = 512) AND (EVEX.b = 1) AND (SRC *is register*)
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 FOR j ← 0 TO KL-1
@@ -126,11 +126,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← SQRT(SRC[63:0])
             ELSE DEST[i+63:i] ← SQRT(SRC[i+63:i])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

@@ -2,7 +2,7 @@
 
 # SCAS / SCASB / SCASW / SCASD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SCAS / SCASB / SCASW / SCASD - Scan String
 <table>
@@ -147,15 +147,15 @@ IF (Byte comparison)
     THEN
         temp ← AL − SRC;
         SetStatusFlags(temp);
-            THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 1;
+            THEN IF DF = 0 
+            THEN (E)DI ← (E)DI + 1; 
             ELSE (E)DI ← (E)DI – 1; FI;
     ELSE IF (Word comparison)
         THEN
             temp ← AX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (E)DI ← (E)DI + 2;
+            THEN (E)DI ← (E)DI + 2; 
             ELSE (E)DI ← (E)DI – 2; FI;
         FI;
     ELSE IF (Doubleword comparison)
@@ -163,7 +163,7 @@ IF (Byte comparison)
             temp ← EAX – SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (E)DI ← (E)DI + 4;
+            THEN (E)DI ← (E)DI + 4; 
             ELSE (E)DI ← (E)DI – 4; FI;
         FI;
 FI;
@@ -172,15 +172,15 @@ IF (Byte cmparison)
     THEN
         temp ← AL − SRC;
         SetStatusFlags(temp);
-            THEN IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 1;
+            THEN IF DF = 0 
+            THEN (R|E)DI ← (R|E)DI + 1; 
             ELSE (R|E)DI ← (R|E)DI – 1; FI;
     ELSE IF (Word comparison)
         THEN
             temp ← AX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 2;
+            THEN (R|E)DI ← (R|E)DI + 2; 
             ELSE (R|E)DI ← (R|E)DI – 2; FI;
         FI;
     ELSE IF (Doubleword comparison)
@@ -188,7 +188,7 @@ IF (Byte cmparison)
             temp ← EAX – SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 4;
+            THEN (R|E)DI ← (R|E)DI + 4; 
             ELSE (R|E)DI ← (R|E)DI – 4; FI;
         FI;
     ELSE IF (Quadword comparison using REX.W )
@@ -196,8 +196,8 @@ IF (Byte cmparison)
             temp ← RAX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 8;
-            ELSE (R|E)DI ← (R|E)DI – 8;
+            THEN (R|E)DI ← (R|E)DI + 8; 
+            ELSE (R|E)DI ← (R|E)DI – 8; 
             FI;
     FI;
 F

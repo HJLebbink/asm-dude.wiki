@@ -2,7 +2,7 @@
 
 # MOVSD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVSD - Move or Merge Scalar Double-Precision Floating-Point Value
 <table>
@@ -187,11 +187,11 @@ VMOVSD (EVEX.NDS.LIG.F2.0F 10 /r: VMOVSD xmm1, m64 with support for 32 registers
 IF k1[0] or *no writemask*
     THEN
             DEST[63:0] ← SRC[63:0]
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;
@@ -202,18 +202,18 @@ IF k1[0] or *no writemask*
     THEN
             DEST[63:0] ← SRC[63:0]
     ELSE
-            *DEST[63:0] remains unchanged*
+            *DEST[63:0] remains unchanged* 
                             ; merging-masking
 FI;
 VMOVSD (EVEX.NDS.LIG.F2.0F 11 /r: VMOVSD xmm1, xmm2, xmm3)
 IF k1[0] or *no writemask*
     THEN
             DEST[63:0] ← SRC2[63:0]
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;
@@ -246,11 +246,11 @@ DEST[MAX_VL-1:128] (Unmodified)
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-VMOVSD __m128d _mm_mask_load_sd(__m128d s, __mmask8 k, double * p);
-VMOVSD __m128d _mm_maskz_load_sd( __mmask8 k, double * p);
-VMOVSD __m128d _mm_mask_move_sd(__m128d sh, __mmask8 k, __m128d sl, __m128d a);
-VMOVSD __m128d _mm_maskz_move_sd( __mmask8 k, __m128d s, __m128d a);
-VMOVSD void _mm_mask_store_sd(double * p, __mmask8 k, __m128d s);
+VMOVSD __m128d _mm_mask_load_sd(__m128d s, __mmask8 k, double * p); 
+VMOVSD __m128d _mm_maskz_load_sd( __mmask8 k, double * p); 
+VMOVSD __m128d _mm_mask_move_sd(__m128d sh, __mmask8 k, __m128d sl, __m128d a); 
+VMOVSD __m128d _mm_maskz_move_sd( __mmask8 k, __m128d s, __m128d a); 
+VMOVSD void _mm_mask_store_sd(double * p, __mmask8 k, __m128d s); 
 MOVSD __m128d _mm_load_sd (double *p)
 MOVSD void _mm_store_sd (double *p, __m128d a)
 MOVSD __m128d _mm_move_sd ( __m128d a, __m128d b)

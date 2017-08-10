@@ -2,7 +2,7 @@
 
 # VPCMPB / VPCMPUB
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
 <table>
@@ -134,43 +134,43 @@ Table 5-10. Pseudo-Op and VPCMP* Implementation
 
 ```
 CASE (COMPARISON PREDICATE) OF
-    0: OP ← EQ;
-    1: OP ← LT;
-    2: OP ← LE;
+    0: OP ← EQ; 
+    1: OP ← LT; 
+    2: OP ← LE; 
     3: OP ← FALSE;
     4: OP ← NEQ;
-    5: OP ← NLT;
-    6: OP ← NLE;
+    5: OP ← NLT; 
+    6: OP ← NLE; 
     7: OP ← TRUE;
 ESAC;
-VPCMPB (EVEX encoded versions)
+VPCMPB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] = 0
-        ELSE
+        ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPCMPUB (EVEX encoded versions)
+VPCMPUB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k2[j] OR *no writemask*
-        THEN
+        THEN 
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
             THEN DEST[j] ← 1;
             ELSE DEST[j] ← 0; FI;
             DEST[j] = 0
-        ELSE
+        ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR

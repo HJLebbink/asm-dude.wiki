@@ -2,7 +2,7 @@
 
 # VEXP2PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXP2PD - Approximation to the Exponential 2^x of Packed Double-Precision Floating-Point
 Values with Less Than 2^-23 Relative Error
@@ -63,7 +63,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 ### Operation
 
 ```
-VEXP2PD
+VEXP2PD 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -72,11 +72,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← EXP2_23_DP(SRC[63:0])
             ELSE DEST[i+63:i] ← EXP2_23_DP(SRC[i+63:i])
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] ← 0
         FI;

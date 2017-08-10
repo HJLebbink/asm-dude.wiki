@@ -2,7 +2,7 @@
 
 # VALIGND / VALIGNQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VALIGND / VALIGNQ - Align Doubleword/Quadword Vectors
 <table>
@@ -93,10 +93,10 @@ values (merging-masking) or are set to 0 (zeroing-masking).
 ### Operation
 
 ```
-VALIGND (EVEX encoded versions)
+VALIGND (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
-    THEN
+    THEN 
         FOR j ← 0 TO KL-1
             i ←j * 32
             src[i+31:i] ← SRC2[31:0]
@@ -109,7 +109,7 @@ tmp[2VL-1:VL] ← SRC1[VL-1:0]
 ; Shift right doubleword elements
 IF VL = 128
     THEN SHIFT = imm8[1:0]
-    ELSE
+    ELSE 
         IF VL = 256
             THEN SHIFT = imm8[2:0]
             ELSE SHIFT = imm8[3:0]
@@ -121,21 +121,21 @@ FOR j ← 0 TO KL-1
     i ←j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← tmp[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VALIGNQ (EVEX encoded versions)
+VALIGNQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256),(8, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
-    THEN
+    THEN 
         FOR j ← 0 TO KL-1
             i ←j * 64
             src[i+63:i] ← SRC2[63:0]
@@ -148,7 +148,7 @@ tmp[2VL-1:VL] ← SRC1[VL-1:0]
 ; Shift right quadword elements
 IF VL = 128
     THEN SHIFT = imm8[0]
-    ELSE
+    ELSE 
         IF VL = 256
             THEN SHIFT = imm8[1:0]
             ELSE SHIFT = imm8[2:0]
@@ -160,11 +160,11 @@ FOR j ← 0 TO KL-1
     i ←j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← tmp[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

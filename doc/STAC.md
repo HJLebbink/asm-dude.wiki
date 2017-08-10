@@ -2,7 +2,7 @@
 
 # STAC
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STAC - Set AC Flag in EFLAGS Register
 <table>

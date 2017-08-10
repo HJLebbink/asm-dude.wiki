@@ -2,7 +2,7 @@
 
 # VRNDSCALESD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALESD - Round Scalar Float64 Value To Include A Given Number Of Fraction Bits
 <table>
@@ -108,13 +108,13 @@ RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
     10: TMP[63:0] ← round_to_equal_or_larger_integer(2M*SRC[63:0])
     11: TMP[63:0] ← round_to_nearest_smallest_magnitude_integer(2M*SRC[63:0])
     ESAC
-    Dest[63:0] ← 2-M* TMP[63:0]
+    Dest[63:0] ← 2-M* TMP[63:0] 
                             ; scale down back to 2-M
     if (imm8[3] = 0) Then ; check SPE
         if (SRC[63:0] != Dest[63:0]) Then
                             ; check precision lost
             set_precision()
-                            ; set \#PE
+                            ; set #PE
         FI;
     FI;
     return(Dest[63:0])
@@ -123,11 +123,11 @@ VRNDSCALESD (EVEX encoded version)
 IF k1[0] or *no writemask*
             DEST[63:0] ← RoundToIntegerDP(SRC2[63:0], Zero_upper_imm[7:0])
     THEN
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[63:0] ← 0
         FI;

@@ -2,7 +2,7 @@
 
 # KUNPCKBW / KUNPCKWD / KUNPCKDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KUNPCKBW / KUNPCKWD / KUNPCKDQ - Unpack for Mask Registers
 <table>

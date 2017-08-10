@@ -2,7 +2,7 @@
 
 # VCVTPH2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTPH2PS - Convert 16-bit FP values to Single-Precision FP values
 <table>
@@ -97,7 +97,7 @@ vCvt_h2s(SRC1[15:0])
 {
 RETURN Cvt_Half_Precision_To_Single_Precision(SRC1[15:0]);
 }
-VCVTPH2PS (EVEX encoded versions)
+VCVTPH2PS (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -105,11 +105,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ←
             vCvt_h2s(SRC[k+15:k])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -126,7 +126,7 @@ DEST[191:160] ←vCvt_h2s(SRC1[95:80]);
 DEST[223:192] ←vCvt_h2s(SRC1[111:96]);
 DEST[255:224] ←vCvt_h2s(SRC1[127:112]);
 DEST[MAX_VL-1:256] ← 0
-VCVTPH2PS (VEX.128 encoded version)
+VCVTPH2PS (VEX.128 encoded version) 
 DEST[31:0] ←vCvt_h2s(SRC1[15:0]);
 DEST[63:32] ←vCvt_h2s(SRC1[31:16]);
 DEST[95:64] ←vCvt_h2s(SRC1[47:32]);

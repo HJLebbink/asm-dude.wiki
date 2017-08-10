@@ -2,7 +2,7 @@
 
 # PSUBSB / PSUBSW
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSUBSB / PSUBSW - Subtract Packed Signed Integers with Signed Saturation
 <table>
@@ -202,13 +202,13 @@ PSUBSW (with 64-bit operands)
     DEST[15:0] ← SaturateToSignedWord (DEST[15:0] − SRC[15:0] );
     (* Repeat subtract operation for 2nd and 7th words *)
     DEST[63:48] ← SaturateToSignedWord (DEST[63:48] − SRC[63:48] );
-VPSUBSB (EVEX encoded versions)
+VPSUBSB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8;
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SaturateToSignedByte (SRC1[i+7:i] - SRC2[i+7:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -219,13 +219,13 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPSUBSW (EVEX encoded versions)
+VPSUBSW (EVEX encoded versions) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SaturateToSignedWord (SRC1[i+15:i] - SRC2[i+15:i])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+15:i] remains unchanged*
@@ -261,7 +261,7 @@ DEST[15:0] ← SaturateToSignedWord (SRC1[15:0] - SRC2[15:0]);
 (* Repeat subtract operation for 2nd through 7th words *)
 DEST[127:112] ← SaturateToSignedWord (SRC1[127:112] - SRC2[127:112]);
 DEST[MAX_VL-1:128] ← 0;
-PSUBSW (128-bit Legacy SSE Version)
+PSUBSW (128-bit Legacy SSE Version) 
 DEST[15:0] ← SaturateToSignedWord (DEST[15:0] - SRC[15:0]);
 (* Repeat subtract operation for 2nd through 7th words *)
 DEST[127:112] ← SaturateToSignedWord (DEST[127:112] - SRC[127:112]);

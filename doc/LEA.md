@@ -2,7 +2,7 @@
 
 # LEA
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LEA - Load Effective Address
 <table>
@@ -149,7 +149,7 @@ Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 
 ```
 IF OperandSize = 16 and AddressSize = 16
-    THEN
+    THEN 
         DEST ← EffectiveAddress(SRC); (* 16-bit address *)
     ELSE IF OperandSize = 16 and AddressSize = 32
         THEN
@@ -162,21 +162,21 @@ IF OperandSize = 16 and AddressSize = 16
             DEST ← ZeroExtend(temp); (* 32-bit address *)
         FI;
     ELSE IF OperandSize = 32 and AddressSize = 32
-        THEN
+        THEN 
             DEST ← EffectiveAddress(SRC); (* 32-bit address *)
         FI;
     ELSE IF OperandSize = 16 and AddressSize = 64
-        THEN
+        THEN 
             temp ← EffectiveAddress(SRC); (* 64-bit address *)
             DEST ← temp[0:15]; (* 16-bit address *)
         FI;
     ELSE IF OperandSize = 32 and AddressSize = 64
-        THEN
+        THEN 
             temp ← EffectiveAddress(SRC); (* 64-bit address *)
             DEST ← temp[0:31]; (* 16-bit address *)
         FI;
     ELSE IF OperandSize = 64 and AddressSize = 64
-        THEN
+        THEN 
             DEST ← EffectiveAddress(SRC); (* 64-bit address *)
         FI;
 FI;

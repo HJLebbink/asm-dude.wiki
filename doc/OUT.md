@@ -2,7 +2,7 @@
 
 # OUT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 OUT - Output to Port
 <table>
@@ -125,8 +125,8 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
     THEN (* Protected mode with CPL > IOPL or virtual-8086 mode *)
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
-            \#GP(0);
-            ELSE ( * I/O operation is allowed *)
+            #GP(0);
+            ELSE ( * I/O operation is allowed *) 
             DEST ← SRC; (* Writes to selected I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode with CPL ≤ IOPL *)

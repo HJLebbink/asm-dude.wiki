@@ -2,7 +2,7 @@
 
 # VCVTUSI2SD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTUSI2SD - Convert Unsigned Integer to Scalar Double-Precision Floating-Point Value
 <table>
@@ -61,10 +61,10 @@ EVEX.W0 version: attempt to encode this instruction with EVEX embedded rounding 
 
 ```
 VCVTUSI2SD (EVEX encoded version)
-IF (SRC2 *is register*) AND (EVEX.b = 1)
+IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
-    ELSE
+    ELSE 
         SET_RM(MXCSR.RM);
 FI;
 IF 64-Bit Mode And OperandSize = 64
@@ -81,7 +81,7 @@ DEST[MAX_VL-1:128] ← 0
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a);
+VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a); 
 VCVTUSI2SD __m128d _mm_cvtu64_sd( __m128d s, unsigned __int64 a);
 VCVTUSI2SD __m128d _mm_cvt_roundu64_sd( __m128d s, unsigned __int64 a, int r);
 

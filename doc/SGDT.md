@@ -2,7 +2,7 @@
 
 # SGDT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SGDT - Store Global Descriptor Table Register
 <table>
@@ -73,7 +73,7 @@ with 0s.
 ```
 IF instruction is SGDT
         IF OperandSize = 16
-            THEN
+            THEN 
             DEST[0:15] ← GDTR(Limit);
             DEST[16:39] ← GDTR(Base); (* 24 bits of base address stored *)
             DEST[40:47] ← 0;
@@ -84,7 +84,7 @@ IF instruction is SGDT
             ELSE (* 64-bit Operand Size *)
             DEST[0:15] ← GDTR(Limit);
             DEST[16:79] ← GDTR(Base); (* Full 64-bit base address stored *)
-        FI;
+        FI; 
 FI;
 
 ```

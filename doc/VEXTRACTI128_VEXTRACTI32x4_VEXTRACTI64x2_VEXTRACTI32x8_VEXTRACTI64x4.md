@@ -2,7 +2,7 @@
 
 # VEXTRACTI128 / VEXTRACTI32x4 / VEXTRACTI64x2 / VEXTRACTI32x8 / VEXTRACTI64x4
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXTRACTI128 / VEXTRACTI32x4 / VEXTRACTI64x2 / VEXTRACTI32x8 / VEXTRACTI64x4 - Extract
 packed Integer Values
@@ -133,7 +133,7 @@ IF VL = 256
         1: TMP_DEST[127:0] ← SRC1[255:128]
     ESAC.
 FI;
-IF VL = 512
+IF VL = 512 
     CASE (imm8[1:0]) OF
         00: TMP_DEST[127:0] ← SRC1[127:0]
         01: TMP_DEST[127:0] ← SRC1[255:128]
@@ -145,7 +145,7 @@ FOR j ← 0 TO 3
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
@@ -164,7 +164,7 @@ IF VL = 256
         1: TMP_DEST[127:0] ← SRC1[255:128]
     ESAC.
 FI;
-IF VL = 512
+IF VL = 512 
     CASE (imm8[1:0]) OF
         00: TMP_DEST[127:0] ← SRC1[127:0]
         01: TMP_DEST[127:0] ← SRC1[255:128]
@@ -188,7 +188,7 @@ IF VL = 256
         1: TMP_DEST[127:0] ← SRC1[255:128]
     ESAC.
 FI;
-IF VL = 512
+IF VL = 512 
     CASE (imm8[1:0]) OF
         00: TMP_DEST[127:0] ← SRC1[127:0]
         01: TMP_DEST[127:0] ← SRC1[255:128]
@@ -200,7 +200,7 @@ FOR j ← 0 TO 1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
@@ -219,7 +219,7 @@ IF VL = 256
         1: TMP_DEST[127:0] ← SRC1[255:128]
     ESAC.
 FI;
-IF VL = 512
+IF VL = 512 
     CASE (imm8[1:0]) OF
         00: TMP_DEST[127:0] ← SRC1[127:0]
         01: TMP_DEST[127:0] ← SRC1[255:128]
@@ -245,7 +245,7 @@ FOR j ← 0 TO 7
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
@@ -279,7 +279,7 @@ FOR j ← 0 TO 3
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*

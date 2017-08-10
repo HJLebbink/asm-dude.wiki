@@ -2,7 +2,7 @@
 
 # VCOMPRESSPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCOMPRESSPD - Store Sparse Packed Double-Precision Floating-Point Values into Dense
 Memory
@@ -79,7 +79,7 @@ k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[k+SIZE-1:k]← SRC[i+63:i]
             k ← k + SIZE
     FI;
@@ -91,12 +91,12 @@ k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[k+SIZE-1:k]← SRC[i+63:i]
             k ← k + SIZE
     FI;
 ENDFOR
-IF *merging-masking*
+IF *merging-masking* 
         THEN *DEST[VL-1:k] remains unchanged*
         ELSE DEST[VL-1:k] ← 0
 FI

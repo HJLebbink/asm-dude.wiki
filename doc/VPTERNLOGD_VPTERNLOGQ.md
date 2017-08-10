@@ -2,7 +2,7 @@
 
 # VPTERNLOGD / VPTERNLOGQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTERNLOGD / VPTERNLOGQ - Bitwise Ternary Logic
 <table>
@@ -197,46 +197,46 @@ various Boolean expressions.
 ### Operation
 
 ```
-VPTERNLOGD (EVEX encoded versions)
+VPTERNLOGD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
-            FOR k ← 0 TO 31
+        THEN 
+            FOR k ← 0 TO 31 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
                 ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
             FI;
                     ; table lookup of immediate bellow;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31+i:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31+i:i] ← 0
         FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-VPTERNLOGQ (EVEX encoded versions)
+VPTERNLOGQ (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            FOR k ← 0 TO 63
+        THEN 
+            FOR k ← 0 TO 63 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
                 ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
             FI;
                             ; table lookup of immediate bellow;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63+i:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[63+i:i] ← 0
             FI;

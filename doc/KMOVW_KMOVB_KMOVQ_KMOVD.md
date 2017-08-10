@@ -2,7 +2,7 @@
 
 # KMOVW / KMOVB / KMOVQ / KMOVD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KMOVW / KMOVB / KMOVQ / KMOVD - Move from and to Mask Registers
 <table>

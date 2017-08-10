@@ -2,7 +2,7 @@
 
 # CVTPI2PS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPI2PS - Convert Packed Dword Integers to Packed Single-Precision FP Values
 <table>

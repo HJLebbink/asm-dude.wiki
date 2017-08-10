@@ -2,7 +2,7 @@
 
 # VRNDSCALESS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction Bits
 <table>
@@ -108,14 +108,14 @@ RoundToIntegerSP(SRC[31:0], imm8[7:0]) {
     10: TMP[31:0] ← round_to_equal_or_larger_integer(2M*SRC[31:0])
     11: TMP[31:0] ← round_to_nearest_smallest_magnitude_integer(2M*SRC[31:0])
     ESAC;
-    Dest[31:0] ← 2-M* TMP[31:0]
+    Dest[31:0] ← 2-M* TMP[31:0] 
                             ; scale down back to 2-M
     if (imm8[3] = 0) Then
                         ; check SPE
         if (SRC[31:0] != Dest[31:0]) Then
                             ; check precision lost
             set_precision()
-                            ; set \#PE
+                            ; set #PE
         FI;
     FI;
     return(Dest[31:0])
@@ -124,11 +124,11 @@ VRNDSCALESS (EVEX encoded version)
 IF k1[0] or *no writemask*
     THEN
             DEST[31:0] ← RoundToIntegerSP(SRC2[31:0], Zero_upper_imm[7:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             THEN DEST[31:0] ← 0
         FI;

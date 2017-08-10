@@ -2,7 +2,7 @@
 
 # VPSCATTERDD / VPSCATTERDQ / VPSCATTERQD / VPSCATTERQQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSCATTERDD / VPSCATTERDQ / VPSCATTERQD / VPSCATTERQQ - Scatter Packed Dword, Packed
 Qword with Signed Dword, Signed Qword Indices

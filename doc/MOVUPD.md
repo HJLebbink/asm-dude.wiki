@@ -2,7 +2,7 @@
 
 # MOVUPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVUPD - Move Unaligned Packed Double-Precision Floating-Point Values
 <table>
@@ -177,17 +177,17 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0
+            ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-VMOVUPD (EVEX encoded versions, store-form)
+VMOVUPD (EVEX encoded versions, store-form) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -197,17 +197,17 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVUPD (EVEX encoded versions, load-form)
+VMOVUPD (EVEX encoded versions, load-form) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0
+            ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;

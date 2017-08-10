@@ -2,7 +2,7 @@
 
 # LLDT
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LLDT - Load Local Descriptor Table Register
 <table>
@@ -68,14 +68,14 @@ In 64-bit mode, the operand size is fixed at 16 bits.
 ### Operation
 
 ```
-IF SRC(Offset) > descriptor table limit
-    THEN \#GP(segment selector); FI;
+IF SRC(Offset) > descriptor table limit 
+    THEN #GP(segment selector); FI;
 IF segment selector is valid
     Read segment descriptor;
-    IF SegmentDescriptor(Type) ≠ LDT
-        THEN \#GP(segment selector); FI;
-    IF segment descriptor is not present
-        THEN \#NP(segment selector); FI;
+    IF SegmentDescriptor(Type) ≠ LDT 
+        THEN #GP(segment selector); FI;
+    IF segment descriptor is not present 
+        THEN #NP(segment selector); FI;
     LDTR(SegmentSelector) ← SRC;
     LDTR(SegmentDescriptor) ← GDTSegmentDescriptor;
 ELSE LDTR ← INVALID

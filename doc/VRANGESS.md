@@ -2,7 +2,7 @@
 
 # VRANGESS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGESS - Range Restriction Calculation From a Pair of Scalar Float32 Values
 <table>
@@ -98,11 +98,11 @@ RangeSP(SRC1[31:0], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0])
         ELSE IF (SRC1 <> QNAN) Set DE; FI;
     FI;
         (SRC2 = QNAN) THEN{TMP[31:0] ← SRC1[31:0]}
-    IF
+    IF 
     ELSE IF(SRC1 = QNAN) THEN{TMP[31:0] ← SRC2[31:0]}
     ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[31:0] ← from Table 5-13
     ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[31:0] ← from Table 5-14
-    ELSE
+    ELSE 
         Case(CmpOpCtl[1:0])
         00: TMP[31:0] ← (SRC1[31:0] ≤ SRC2[31:0]) ? SRC1[31:0] : SRC2[31:0];
         01: TMP[31:0] ← (SRC1[31:0] ≤ SRC2[31:0]) ? SRC2[31:0] : SRC1[31:0];
@@ -120,14 +120,14 @@ RangeSP(SRC1[31:0], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 }
 CmpOpCtl[1:0]= imm8[1:0];
 SignSelCtl[1:0]=imm8[3:2];
-VRANGESS
+VRANGESS 
 IF k1[0] OR *no writemask*
         THEN DEST[31:0] ← RangeSP (SRC1[31:0], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0] = 0
         FI;
@@ -145,7 +145,7 @@ IMM=02(imm8[1:0]=’10) selects the Min Absolute value operation with selection 
 In case |xmm_src| < 150, then its value will be written into zmm_dst. Otherwise, the value stored in xmm_dst
 will get the value of 150 (received on zmm_150).
 However, the sign control (imm8[3:2]=’00) instructs to select the sign of SRC1 received from xmm_src. So, even
-in the case of |xmm_src| ≥ 150, the selected sign of SRC1 is kept.
+in the case of |xmm_src| ≥ 150, the selected sign of SRC1 is kept. 
 Thus, if xmm_src < -150, the result of VRANGESS will be the minimal value of -150 while if xmm_src > +150,
 the result of VRANGE will be the maximal value of +150.
 

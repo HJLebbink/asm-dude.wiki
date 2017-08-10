@@ -2,7 +2,7 @@
 
 # VPGATHERQD / VPGATHERQQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword Indices
 <table>
@@ -149,7 +149,7 @@ FOR j ← 0 TO KL-1
     IF k1[j]
         THEN DEST[i+31:i] ← MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP]), 1)
             k1[j] ← 0
-        ELSE *DEST[i+31:i] ← remains unchanged*
+        ELSE *DEST[i+31:i] ← remains unchanged*  
                             ; Only merging masking is allowed
     FI;
 ENDFOR
@@ -160,10 +160,10 @@ VPGATHERQQ (EVEX encoded version)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j]
-        THEN DEST[i+63:i] ←
+        THEN DEST[i+63:i] ← 
             MEM[BASE_ADDR + (VINDEX[i+63:i]) * SCALE + DISP])
             k1[j] ← 0
-        ELSE *DEST[i+63:i] ← remains unchanged*
+        ELSE *DEST[i+63:i] ← remains unchanged*  
                             ; Only merging masking is allowed
     FI;
 ENDFOR

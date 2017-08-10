@@ -2,7 +2,7 @@
 
 # PALIGNR
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PALIGNR -  Packed Align Right
 <table>
@@ -247,8 +247,8 @@ Figure 4-7.  256-bit VPALIGN Instruction Operation
 
 ```
 PALIGNR (with 64-bit operands)
-    temp1[127:0] = CONCATENATE(DEST,SRC)>>(imm8*8)
-    DEST[63:0] = temp1[63:0]
+    temp1[127:0] = CONCATENATE(DEST,SRC)>>(imm8*8) 
+    DEST[63:0] = temp1[63:0] 
 PALIGNR (with 128-bit operands)
 temp1[255:0] ← ((DEST[127:0] << 128) OR SRC[127:0])>>(imm8*8);
 DEST[127:0] ← temp1[127:0]
@@ -272,7 +272,7 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← TMP_DEST[i+7:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+7:i] remains unchanged*
@@ -284,11 +284,11 @@ FOR j ← 0 TO KL-1
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
 Intel C/C++ Compiler Intrinsic Equivalents
-            __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
+             __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
 PALIGNR:
-            __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
+             __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
 (V)PALIGNR:
-            __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
+             __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
 VPALIGNR:
 VPALIGNR __m512i _mm512_alignr_epi8 (__m512i a, __m512i b, const int n)
 VPALIGNR __m512i _mm512_mask_alignr_epi8 (__m512i s, __mmask64 m, __m512i a, __m512i b, const int n)

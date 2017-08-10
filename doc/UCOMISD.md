@@ -2,7 +2,7 @@
 
 # UCOMISD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 UCOMISD - Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS
 <table>
@@ -103,7 +103,7 @@ OF, AF, SF ← 0; }
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-VUCOMISD int _mm_comi_round_sd(__m128d a, __m128d b, int imm, int sae);
+VUCOMISD int _mm_comi_round_sd(__m128d a, __m128d b, int imm, int sae); 
 UCOMISD int _mm_ucomieq_sd(__m128d a, __m128d b)
 UCOMISD int _mm_ucomilt_sd(__m128d a, __m128d b)
 UCOMISD int _mm_ucomile_sd(__m128d a, __m128d b)

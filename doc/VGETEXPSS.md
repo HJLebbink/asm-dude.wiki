@@ -2,7 +2,7 @@
 
 # VGETEXPSS
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETEXPSS - Convert Exponents of Scalar SP FP Values to SP FP Value
 <table>
@@ -69,15 +69,15 @@ FP exceptions.
 ```
 // NormalizeExpTinySPFP(SRC[31:0]) is defined in the Operation section of VGETEXPPS
 // ConvertExpSPFP(SRC[31:0]) is defined in the Operation section of VGETEXPPS
-VGETEXPSS (EVEX encoded version)
+VGETEXPSS (EVEX encoded version) 
 IF k1[0] OR *no writemask*
     THEN DEST[31:0] ←
             ConvertExpDPFP(SRC2[31:0])
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[31:0]← 0
             FI

@@ -2,7 +2,7 @@
 
 # SHA1MSG1
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1MSG1 - Perform an Intermediate Calculation for the Next Four SHA1 Message Dwords
 <table>
@@ -48,17 +48,17 @@ mediate calculation for the next four SHA1 message dwords.
 ### Operation
 
 ```
-SHA1MSG1
-W0 ← SRC1[127:96] ;
-W1 ← SRC1[95:64] ;
-W2 ← SRC1[63: 32] ;
-W3 ← SRC1[31: 0] ;
-W4 ← SRC2[127:96] ;
-W5 ← SRC2[95:64] ;
-DEST[127:96] ← W2 XOR W0;
-DEST[95:64] ← W3 XOR W1;
-DEST[63:32] ← W4 XOR W2;
-DEST[31:0] ← W5 XOR W3;
+SHA1MSG1 
+W0 ← SRC1[127:96] ; 
+W1 ← SRC1[95:64] ; 
+W2 ← SRC1[63: 32] ; 
+W3 ← SRC1[31: 0] ; 
+W4 ← SRC2[127:96] ; 
+W5 ← SRC2[95:64] ; 
+DEST[127:96] ← W2 XOR W0; 
+DEST[95:64] ← W3 XOR W1; 
+DEST[63:32] ← W4 XOR W2; 
+DEST[31:0] ← W5 XOR W3; 
 
 ```
 

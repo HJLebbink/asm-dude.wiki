@@ -2,7 +2,7 @@
 
 # MOVDDUP
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDDUP - Replicate Double FP Values
 <table>
@@ -134,9 +134,9 @@ Figure 4-2.  VMOVDDUP Operation
 ### Operation
 
 ```
-VMOVDDUP (EVEX encoded versions)
+VMOVDDUP (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
-TMP_SRC[63:0] ← SRC[63:0]
+TMP_SRC[63:0] ← SRC[63:0] 
 TMP_SRC[127:64] ← SRC[63:0]
 IF VL >= 256
     TMP_SRC[191:128] ← SRC[191:128]
@@ -152,14 +152,14 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_SRC[i+63:i]
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0 
             FI
     FI;
 ENDFOR

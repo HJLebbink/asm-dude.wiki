@@ -2,7 +2,7 @@
 
 # CVTPS2PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPS2PD - Convert Packed Single-Precision Floating-Point Values to Packed Double-Precision
 Floating-Point Values
@@ -141,11 +141,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ←
             Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC[k+31:k])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI
@@ -158,20 +158,20 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
                 DEST[i+63:i] ←
             Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC[31:0])
-            ELSE
+            ELSE 
                 DEST[i+63:i] ←
             Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC[k+31:k])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+63:i] ← 0
             FI

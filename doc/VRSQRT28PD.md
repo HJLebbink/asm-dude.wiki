@@ -2,7 +2,7 @@
 
 # VRSQRT28PD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT28PD - Approximation to the Reciprocal Square Root of Packed Double-Precision
 Floating-Point Values with Less Than 2^-28 Relative Error
@@ -67,7 +67,7 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 ### Operation
 
 ```
-VRSQRT28PD (EVEX encoded versions)
+VRSQRT28PD (EVEX encoded versions) 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -76,11 +76,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← (1.0/ SQRT(SRC[63:0]));
             ELSE DEST[i+63:i] ← (1.0/ SQRT(SRC[i+63:i]));
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] ← 0
         FI;

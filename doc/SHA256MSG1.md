@@ -2,7 +2,7 @@
 
 # SHA256MSG1
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256MSG1 - Perform an Intermediate Calculation for the Next Four SHA256 Message
 Dwords
@@ -49,16 +49,16 @@ intermediate calculation for the next four SHA256 message dwords.
 ### Operation
 
 ```
-SHA256MSG1
-W4 ← SRC2[31: 0] ;
-W3 ← SRC1[127:96] ;
-W2 ← SRC1[95:64] ;
-W1 ← SRC1[63: 32] ;
-W0 ← SRC1[31: 0] ;
-DEST[127:96] ← W3 + σ0( W4);
-DEST[95:64] ← W2 + σ0( W3);
-DEST[63:32] ← W1 + σ0( W2);
-DEST[31:0] ← W0 + σ0( W1);
+SHA256MSG1 
+W4 ← SRC2[31: 0] ; 
+W3 ← SRC1[127:96] ; 
+W2 ← SRC1[95:64] ; 
+W1 ← SRC1[63: 32] ; 
+W0 ← SRC1[31: 0] ; 
+DEST[127:96] ← W3 + σ0( W4); 
+DEST[95:64] ← W2 + σ0( W3); 
+DEST[63:32] ← W1 + σ0( W2); 
+DEST[31:0] ← W0 + σ0( W1); 
 
 ```
 

@@ -2,7 +2,7 @@
 
 # VCVTTPD2UDQ
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTTPD2UDQ - Convert with Truncation Packed Double-Precision Floating-Point Values to
 Packed Unsigned Doubleword Integers
@@ -73,14 +73,14 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
+        THEN 
             DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_UInteger_Truncate(SRC[k+63:k])
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI
@@ -93,20 +93,20 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN
-            IF (EVEX.b = 1)
+        THEN 
+            IF (EVEX.b = 1) 
             THEN
                 DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_UInteger_Truncate(SRC[63:0])
-            ELSE
+            ELSE 
                 DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_UInteger_Truncate(SRC[k+63:k])
             FI;
-        ELSE
+        ELSE 
             IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
                 DEST[i+31:i] ← 0
             FI

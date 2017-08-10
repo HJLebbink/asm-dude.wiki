@@ -2,7 +2,7 @@
 
 # VREDUCEPD
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCEPD - Perform Reduction Transformation on Packed Float64 Values
 <table>
@@ -164,7 +164,7 @@ ReduceArgumentDP(SRC[63:0], imm8[7:0])
     TMP[63:0] ← SRC[63:0] – TMP[63:0]; // subtraction under the same RC,SPE controls
     RETURN TMP[63:0]; // binary encoded FP with biased exponent and normalized significand
 }
-VREDUCEPD
+VREDUCEPD 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -173,11 +173,11 @@ FOR j ← 0 TO KL-1
             THEN DEST[i+63:i] ← ReduceArgumentDP(SRC[63:0], imm8[7:0]);
             ELSE DEST[i+63:i] ← ReduceArgumentDP(SRC[i+63:i], imm8[7:0]);
             FI;
-    ELSE
+    ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE
+            ELSE 
                             ; zeroing-masking
             DEST[i+63:i] = 0
         FI;

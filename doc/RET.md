@@ -2,7 +2,7 @@
 
 # RET
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RET - Return from Procedure
 <table>
@@ -125,37 +125,37 @@ near returns, not far returns; the default operation size of far returns is 32 b
 
 ```
 (* Near return *)
-IF instruction = near return
+IF instruction = near return 
     THEN;
         IF OperandSize = 32
             THEN
             IF top 4 bytes of stack not within stack limits
-                THEN \#SS(0); FI;
+                THEN #SS(0); FI;
             EIP ← Pop();
             ELSE
             IF OperandSize = 64
                 THEN
                     IF top 8 bytes of stack not within stack limits
-                        THEN \#SS(0); FI;
+                        THEN #SS(0); FI;
                     RIP ← Pop();
                 ELSE (* OperandSize = 16 *)
                     IF top 2 bytes of stack not within stack limits
-                        THEN \#SS(0); FI;
+                        THEN #SS(0); FI;
                     tempEIP ← Pop();
                     tempEIP ← tempEIP AND 0000FFFFH;
                     IF tempEIP not within code segment limits
-                        THEN \#GP(0); FI;
+                        THEN #GP(0); FI;
                     EIP ← tempEIP;
             FI;
         FI;
     IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             IF StackAddressSize = 32
-            THEN
+            THEN 
                 ESP ← ESP + SRC;
             ELSE
                 IF StackAddressSize = 64
-                    THEN
+                    THEN 
                         RSP ← RSP + SRC;
                     ELSE (* StackAddressSize = 16 *)
                         SP ← SP + SRC;
@@ -169,20 +169,20 @@ IF ((PE = 0) or (PE = 1 AND VM = 1)) and instruction = far return
         IF OperandSize = 32
             THEN
             IF top 8 bytes of stack not within stack limits
-                THEN \#SS(0); FI;
-            EIP ← Pop();
+                THEN #SS(0); FI;
+            EIP ← Pop(); 
             CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
             ELSE (* OperandSize = 16 *)
             IF top 4 bytes of stack not within stack limits
-                THEN \#SS(0); FI;
-            tempEIP ← Pop();
+                THEN #SS(0); FI;
+            tempEIP ← Pop(); 
             tempEIP ← tempEIP AND 0000FFFFH;
             IF tempEIP not within code segment limits
-                THEN \#GP(0); FI;
+                THEN #GP(0); FI;
             EIP ← tempEIP;
             CS ← Pop(); (* 16-bit pop *)
         FI;
-    IF instruction has immediate operand
+    IF instruction has immediate operand 
         THEN (* Release parameters from stack *)
             SP ← SP + (SRC AND FFFFH);
     FI;
@@ -191,38 +191,38 @@ FI;
 IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 0) and instruction = far return
     THEN
         IF OperandSize = 32
-            THEN
+            THEN 
             IF second doubleword on stack is not within stack limits
-                THEN \#SS(0); FI;
+                THEN #SS(0); FI;
             ELSE (* OperandSize = 16 *)
             IF second word on stack is not within stack limits
-                THEN \#SS(0); FI;
+                THEN #SS(0); FI;
         FI;
     IF return code segment selector is NULL
-        THEN \#GP(0); FI;
-    IF return code segment selector addresses descriptor beyond descriptor table limit
-        THEN \#GP(selector); FI;
+        THEN #GP(0); FI;
+    IF return code segment selector addresses descriptor beyond descriptor table limit 
+        THEN #GP(selector); FI;
     Obtain descriptor to which return code segment selector points from descriptor table;
     IF return code segment descriptor is not a code segment
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
     IF return code segment selector RPL < CPL
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
     IF return code segment descriptor is conforming
     and return code segment DPL > return code segment selector RPL
-        THEN \#GP(selector); FI;
-    IF return code segment descriptor is non-conforming and return code
+        THEN #GP(selector); FI;
+    IF return code segment descriptor is non-conforming and return code 
     segment DPL ≠ return code segment selector RPL
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
     IF return code segment descriptor is not present
-        THEN \#NP(selector); FI:
-    IF return code segment selector RPL > CPL
+        THEN #NP(selector); FI:
+    IF return code segment selector RPL > CPL 
         THEN GOTO RETURN-TO-OUTER-PRIVILEGE-LEVEL;
         ELSE GOTO RETURN-TO-SAME-PRIVILEGE-LEVEL;
     FI;
-FI;
+FI; 
 RETURN-TO-SAME-PRIVILEGE-LEVEL:
-    IF the return instruction pointer is not within the return code segment limit
-        THEN \#GP(0); FI;
+    IF the return instruction pointer is not within the return code segment limit 
+        THEN #GP(0); FI;
     IF OperandSize = 32
         THEN
             EIP ← Pop();
@@ -235,30 +235,30 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL:
     IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             IF StackAddressSize = 32
-            THEN
+            THEN 
                 ESP ← ESP + SRC;
             ELSE (* StackAddressSize = 16 *)
                 SP ← SP + SRC;
             FI;
     FI;
 RETURN-TO-OUTER-PRIVILEGE-LEVEL:
-    IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32)
+    IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32) 
     or top (8 + SRC) bytes of stack are not within stack limits (OperandSize = 16)
-            THEN \#SS(0); FI;
+            THEN #SS(0); FI;
     Read return segment selector;
     IF stack segment selector is NULL
-        THEN \#GP(0); FI;
+        THEN #GP(0); FI;
     IF return stack segment selector index is not within its descriptor table limits
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
     Read segment descriptor pointed to by return segment selector;
     IF stack segment selector RPL ≠ RPL of the return code segment selector
     or stack segment is not a writable data segment
     or stack segment descriptor DPL ≠ RPL of the return code segment selector
-            THEN \#GP(selector); FI;
+            THEN #GP(selector); FI;
     IF stack segment not present
-        THEN \#SS(StackSegmentSelector); FI;
+        THEN #SS(StackSegmentSelector); FI;
     IF the return instruction pointer is not within the return code segment limit
-        THEN \#GP(0); FI;
+        THEN #GP(0); FI;
     CPL ← ReturnCodeSegmentSelector(RPL);
     IF OperandSize = 32
         THEN
@@ -268,7 +268,7 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             IF instruction has immediate operand
             THEN (* Release parameters from called procedure’s stack *)
                 IF StackAddressSize = 32
-                    THEN
+                    THEN 
                         ESP ← ESP + SRC;
                     ELSE (* StackAddressSize = 16 *)
                         SP ← SP + SRC;
@@ -286,7 +286,7 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             IF instruction has immediate operand
             THEN (* Release parameters from called procedure’s stack *)
                 IF StackAddressSize = 32
-                    THEN
+                    THEN 
                         ESP ← ESP + SRC;
                     ELSE (* StackAddressSize = 16 *)
                         SP ← SP + SRC;
@@ -299,7 +299,7 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     FI;
     FOR each of segment register (ES, FS, GS, and DS)
         DO
-            IF segment register points to data or non-conforming code segment
+            IF segment register points to data or non-conforming code segment 
             and CPL > segment descriptor DPL (* DPL in hidden part of segment register *)
             THEN SegmentSelector ← 0; (* Segment selector invalid *)
             FI;
@@ -307,7 +307,7 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     IF instruction has immediate operand
         THEN (* Release parameters from calling procedure’s stack *)
             IF StackAddressSize = 32
-            THEN
+            THEN 
                 ESP ← ESP + SRC;
             ELSE (* StackAddressSize = 16 *)
                 SP ← SP + SRC;
@@ -317,59 +317,59 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 1) and instruction = far return
         THEN
             IF OperandSize = 32
-            THEN
+            THEN 
                 IF second doubleword on stack is not within stack limits
-                    THEN \#SS(0); FI;
+                    THEN #SS(0); FI;
                 IF first or second doubleword on stack is not in canonical space
-                    THEN \#SS(0); FI;
-            ELSE
+                    THEN #SS(0); FI;
+            ELSE 
                 IF OperandSize = 16
                     THEN
                         IF second word on stack is not within stack limits
-                            THEN \#SS(0); FI;
+                            THEN #SS(0); FI;
                         IF first or second word on stack is not in canonical space
-                            THEN \#SS(0); FI;
+                            THEN #SS(0); FI;
                     ELSE (* OperandSize = 64 *)
-                        IF first or second quadword on stack is not in canonical space
-                            THEN \#SS(0); FI;
+                        IF first or second quadword on stack is not in canonical space 
+                            THEN #SS(0); FI;
                 FI
             FI;
         IF return code segment selector is NULL
             THEN GP(0); FI;
-        IF return code segment selector addresses descriptor beyond descriptor table limit
+        IF return code segment selector addresses descriptor beyond descriptor table limit 
             THEN GP(selector); FI;
         IF return code segment selector addresses descriptor in non-canonical space
             THEN GP(selector); FI;
         Obtain descriptor to which return code segment selector points from descriptor table;
-        IF return code segment descriptor is not a code segment
-            THEN \#GP(selector); FI;
-        IF return code segment descriptor has L-bit = 1 and D-bit = 1
-            THEN \#GP(selector); FI;
-        IF return code segment selector RPL < CPL
-            THEN \#GP(selector); FI;
+        IF return code segment descriptor is not a code segment 
+            THEN #GP(selector); FI;
+        IF return code segment descriptor has L-bit = 1 and D-bit = 1 
+            THEN #GP(selector); FI;
+        IF return code segment selector RPL < CPL 
+            THEN #GP(selector); FI;
         IF return code segment descriptor is conforming
         and return code segment DPL > return code segment selector RPL
-            THEN \#GP(selector); FI;
+            THEN #GP(selector); FI;
         IF return code segment descriptor is non-conforming
         and return code segment DPL ≠ return code segment selector RPL
-            THEN \#GP(selector); FI;
-        IF return code segment descriptor is not present
-            THEN \#NP(selector); FI:
-        IF return code segment selector RPL > CPL
+            THEN #GP(selector); FI;
+        IF return code segment descriptor is not present 
+            THEN #NP(selector); FI:
+        IF return code segment selector RPL > CPL 
             THEN GOTO IA-32E-MODE-RETURN-TO-OUTER-PRIVILEGE-LEVEL;
             ELSE GOTO IA-32E-MODE-RETURN-TO-SAME-PRIVILEGE-LEVEL;
-        FI;
+        FI; 
     FI;
 IA-32E-MODE-RETURN-TO-SAME-PRIVILEGE-LEVEL:
-IF the return instruction pointer is not within the return code segment limit
-    THEN \#GP(0); FI;
+IF the return instruction pointer is not within the return code segment limit 
+    THEN #GP(0); FI;
 IF the return instruction pointer is not within canonical address space
-    THEN \#GP(0); FI;
+    THEN #GP(0); FI;
 IF OperandSize = 32
     THEN
         EIP ← Pop();
         CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
-    ELSE
+    ELSE 
         IF OperandSize = 16
             THEN
             EIP ← Pop();
@@ -379,11 +379,11 @@ IF OperandSize = 32
             RIP ← Pop();
             CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
         FI;
-FI;
+FI; 
 IF instruction has immediate operand
     THEN (* Release parameters from stack *)
         IF StackAddressSize = 32
-            THEN
+            THEN 
             ESP ← ESP + SRC;
             ELSE
             IF StackAddressSize = 16
@@ -395,36 +395,36 @@ IF instruction has immediate operand
         FI;
 FI;
 IA-32E-MODE-RETURN-TO-OUTER-PRIVILEGE-LEVEL:
-IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32)
+IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32) 
 or top (8 + SRC) bytes of stack are not within stack limits (OperandSize = 16)
-    THEN \#SS(0); FI;
-IF top (16 + SRC) bytes of stack are not in canonical address space (OperandSize = 32)
+    THEN #SS(0); FI;
+IF top (16 + SRC) bytes of stack are not in canonical address space (OperandSize = 32) 
 or top (8 + SRC) bytes of stack are not in canonical address space (OperandSize = 16)
 or top (32 + SRC) bytes of stack are not in canonical address space (OperandSize = 64)
-    THEN \#SS(0); FI;
+    THEN #SS(0); FI;
 Read return stack segment selector;
 IF stack segment selector is NULL
     THEN
-        IF new CS descriptor L-bit = 0
-            THEN \#GP(selector);
+        IF new CS descriptor L-bit = 0 
+            THEN #GP(selector);
         IF stack segment selector RPL = 3
-            THEN \#GP(selector);
+            THEN #GP(selector);
 FI;
 IF return stack segment descriptor is not within descriptor table limits
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
 IF return stack segment descriptor is in non-canonical address space
-        THEN \#GP(selector); FI;
+        THEN #GP(selector); FI;
 Read segment descriptor pointed to by return segment selector;
 IF stack segment selector RPL ≠ RPL of the return code segment selector
 or stack segment is not a writable data segment
 or stack segment descriptor DPL ≠ RPL of the return code segment selector
-    THEN \#GP(selector); FI;
-IF stack segment not present
-    THEN \#SS(StackSegmentSelector); FI;
-IF the return instruction pointer is not within the return code segment limit
-    THEN \#GP(0); FI:
-IF the return instruction pointer is not within canonical address space
-    THEN \#GP(0); FI;
+    THEN #GP(selector); FI;
+IF stack segment not present 
+    THEN #SS(StackSegmentSelector); FI;
+IF the return instruction pointer is not within the return code segment limit 
+    THEN #GP(0); FI:
+IF the return instruction pointer is not within canonical address space 
+    THEN #GP(0); FI;
 CPL ← ReturnCodeSegmentSelector(RPL);
 IF OperandSize = 32
     THEN
@@ -434,7 +434,7 @@ IF OperandSize = 32
         IF instruction has immediate operand
             THEN (* Release parameters from called procedure’s stack *)
             IF StackAddressSize = 32
-                THEN
+                THEN 
                     ESP ← ESP + SRC;
                 ELSE
                     IF StackAddressSize = 16
@@ -449,7 +449,7 @@ IF OperandSize = 32
         tempSS ← Pop(); (* 32-bit pop, high-order 16 bits discarded, segment descriptor loaded *)
         ESP ← tempESP;
         SS ← tempSS;
-    ELSE
+    ELSE 
         IF OperandSize = 16
             THEN
             EIP ← Pop();
@@ -459,7 +459,7 @@ IF OperandSize = 32
             IF instruction has immediate operand
                 THEN (* Release parameters from called procedure’s stack *)
                     IF StackAddressSize = 32
-                        THEN
+                        THEN 
                             ESP ← ESP + SRC;
                         ELSE
                             IF StackAddressSize = 16
@@ -498,7 +498,7 @@ FOR each of segment register (ES, FS, GS, and DS)
 IF instruction has immediate operand
     THEN (* Release parameters from calling procedure’s stack *)
         IF StackAddressSize = 32
-            THEN
+            THEN 
             ESP ← ESP + SRC;
             ELSE
             IF StackAddressSize = 16

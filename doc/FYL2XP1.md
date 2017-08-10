@@ -2,7 +2,7 @@
 
 # FYL2XP1
 
-<div style="text-align: right">Intel Architecture Software Developer's Manual (July 2017)</div>
+<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FYL2XP1 - Compute y ∗ log2(x +1)
 <table>
