@@ -98,9 +98,9 @@ in the second source operand (mask). All other bits (bits not set in mask) in de
 
 <table>
 	<tr>
-		<td colspan=4 rowspan=3><b>S3 0</b></td>
+		<td colspan=4 rowspan=3><b>S3 0 S2</b></td>
 		<td colspan=3 rowspan=3><b>S2 0 S1</b></td>
-		<td colspan=4 rowspan=3><b>S1 0 0</b></td>
+		<td colspan=4 rowspan=3><b>S1 0 0 S0</b></td>
 		<td colspan=4 rowspan=3><b>S0 0 0</b></td>
 	</tr>
 	<tr>
@@ -131,7 +131,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 TEMP ← SRC1;
 MASK ← SRC2;
 DEST ← 0 ;
@@ -156,7 +156,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PDEP:
 unsigned __int32 _pdep_u32(unsigned __int32 src, unsigned __int32 mask);
 PDEP:

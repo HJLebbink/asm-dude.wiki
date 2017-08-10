@@ -75,7 +75,7 @@ register are zeroed.
 
 ### Operation
 
-```
+```java
 AESENC 
 STATE ← SRC1;
 RoundKey ← SRC2;
@@ -96,7 +96,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)AESENC:
 __m128i _mm_aesenc (__m128i, __m128i)
 ```

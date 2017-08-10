@@ -73,7 +73,7 @@ tectures Software Developer’s Manual, Volume 2A.
 
 ### Operation
 
-```
+```java
 IF OperandSize is 64-bit
     THEN CF:DEST[63:0] ← DEST[63:0] + SRC[63:0] + CF;
     ELSE CF:DEST[31:0] ← DEST[31:0] + SRC[31:0] + CF;
@@ -88,7 +88,7 @@ CF is updated based on result. OF, SF, ZF, AF and PF flags are unmodified.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 unsigned char _addcarryx_u32 (unsigned char c_in, unsigned int src1, unsigned int src2, unsigned int *sum_out);
 unsigned char _addcarryx_u64 (unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 *sum_out);
 ```

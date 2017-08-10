@@ -61,7 +61,7 @@ operand (destination operand), starting from the low bytes. The result is zero-e
 
 ### Operation
 
-```
+```java
 KUNPCKBW
 DEST[7:0] ← SRC2[7:0]
 DEST[15:8] ← SRC1[7:0]
@@ -78,7 +78,7 @@ DEST[MAX_KL-1:64] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KUNPCKBW __mmask16 _mm512_kunpackb(__mmask16 a, __mmask16 b);
 KUNPCKDQ __mmask64 _mm512_kunpackd(__mmask64 a, __mmask64 b);
 KUNPCKWD __mmask32 _mm512_kunpackw(__mmask32 a, __mmask32 b);

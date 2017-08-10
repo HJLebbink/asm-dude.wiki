@@ -183,7 +183,7 @@ modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 IF DEST = 0
     THEN
         #Z;

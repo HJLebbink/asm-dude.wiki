@@ -63,7 +63,7 @@ fallback address following an abort is computed from the outermost XBEGIN instru
 
 ### Operation
 
-```
+```java
 XBEGIN
 IF RTM_NEST_COUNT < MAX_RTM_NEST_COUNT
     THEN
@@ -114,7 +114,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XBEGIN:
 unsigned int _xbegin( void );
 ```

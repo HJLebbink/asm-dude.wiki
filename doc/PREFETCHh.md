@@ -106,13 +106,13 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 FETCH (m8);
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_prefetch(char *p, int i)
 The argument “*p” gives the address of the byte (and corresponding cache line) to be prefetched. The value “i” 
 gives a constant (_MM_HINT_T0, _MM_HINT_T1, _MM_HINT_T2, or _MM_HINT_NTA) that specifies the type of 

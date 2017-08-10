@@ -179,7 +179,7 @@ The instruction will \#UD fault if the k0 mask register is specified
 
 ### Operation
 
-```
+```java
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
@@ -234,7 +234,7 @@ k1[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSCATTERDPD void _mm512_i32scatter_pd(void * base, __m256i vdx, __m512d a, int scale);
 VSCATTERDPD void _mm512_mask_i32scatter_pd(void * base, __mmask8 k, __m256i vdx, __m512d a, int scale);
 VSCATTERDPS void _mm512_i32scatter_ps(void * base, __m512i vdx, __m512 a, int scale);

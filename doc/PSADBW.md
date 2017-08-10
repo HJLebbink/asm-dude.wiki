@@ -202,7 +202,7 @@ Figure 4-14.  PSADBW Instruction Operation Using 64-bit Operands
 
 ### Operation
 
-```
+```java
 VPSADBW (EVEX encoded versions)
 VL = 128, 256, 512
 TEMP0 ← ABS(SRC1[7:0] - SRC2[7:0])
@@ -274,7 +274,7 @@ DEST[63:16] ← 000000000000H
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPSADBW __m512i _mm512_sad_epu8( __m512i a, __m512i b)
 PSADBW:__m64 _mm_sad_pu8(__m64 a,__m64 b)
 (V)PSADBW:__m128i _mm_sad_epu8(__m128i a, __m128i b)

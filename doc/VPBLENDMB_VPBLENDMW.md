@@ -92,7 +92,7 @@ related mask bit (0 for first source, 1 for second source).
 
 ### Operation
 
-```
+```java
 VPBLENDMB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
@@ -131,7 +131,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPBLENDMB __m512i _mm512_mask_blend_epi8(__mmask64 m, __m512i a, __m512i b);
 VPBLENDMB __m256i _mm256_mask_blend_epi8(__mmask32 m, __m256i a, __m256i b);
 VPBLENDMB __m128i _mm_mask_blend_epi8(__mmask16 m, __m128i a, __m128i b);

@@ -148,7 +148,7 @@ encoding data and limits.
 
 ### Operation
 
-```
+```java
 DEST ← SRC;
 Non-64-bit Mode:
 IF (Byte move)

@@ -102,7 +102,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 MAX(SRC1, SRC2)
 {
     IF ((SRC1 = 0.0) and (SRC2 = 0.0)) THEN DEST ←SRC2;
@@ -138,7 +138,7 @@ DEST[MAX_VL-1:32] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMAXSS __m128 _mm_max_round_ss( __m128 a, __m128 b, int);
 VMAXSS __m128 _mm_mask_max_round_ss(__m128 s, __mmask8 k, __m128 a, __m128 b, int);
 VMAXSS __m128 _mm_maskz_max_round_ss( __mmask8 k, __m128 a, __m128 b, int);

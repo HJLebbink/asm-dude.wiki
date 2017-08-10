@@ -116,7 +116,7 @@ limits.
 
 ### Operation
 
-```
+```java
 IF (In 64-Bit Mode and REX.W = 1) 
     THEN COUNT ← COUNT MOD 64;
     ELSE COUNT ← COUNT MOD 32;

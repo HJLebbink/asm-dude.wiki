@@ -87,7 +87,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VPBROADCASTMB2Q
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -106,7 +106,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPBROADCASTMB2Q __m512i _mm512_broadcastmb_epi64( __mmask8);
 VPBROADCASTMW2D __m512i _mm512_broadcastmw_epi32( __mmask16);
 VPBROADCASTMB2Q __m256i _mm256_broadcastmb_epi64( __mmask8);

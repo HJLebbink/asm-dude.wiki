@@ -245,7 +245,7 @@ Figure 4-7.  256-bit VPALIGN Instruction Operation
 
 ### Operation
 
-```
+```java
 PALIGNR (with 64-bit operands)
     temp1[127:0] = CONCATENATE(DEST,SRC)>>(imm8*8) 
     DEST[63:0] = temp1[63:0] 

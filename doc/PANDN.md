@@ -152,7 +152,7 @@ of the corresponding ZMM register destination are zeroed.
 
 ### Operation
 
-```
+```java
 PANDN (64-bit operand)
 DEST ← NOT(DEST) AND SRC
 PANDN (128-bit Legacy SSE version)

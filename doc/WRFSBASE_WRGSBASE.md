@@ -76,7 +76,7 @@ This instruction is supported only in 64-bit mode.
 
 ### Operation
 
-```
+```java
 FS/GS segment base address ← SRC;
 ```
 
@@ -88,7 +88,7 @@ None
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 WRFSBASE:
  void _writefsbase_u32( unsigned int );
 WRFSBASE:

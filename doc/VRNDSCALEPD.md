@@ -138,7 +138,7 @@ Table 5-22. VRNDSCALEPD/SD/PS/SS Special Cases
 
 ### Operation
 
-```
+```java
 RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
     if (imm8[2] = 1)
         rounding_direction ← MXCSR:RC
@@ -191,7 +191,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRNDSCALEPD __m512d _mm512_roundscale_pd( __m512d a, int imm);
 VRNDSCALEPD __m512d _mm512_roundscale_round_pd( __m512d a, int imm, int sae);
 VRNDSCALEPD __m512d _mm512_mask_roundscale_pd(__m512d s, __mmask8 k, __m512d a, int imm);

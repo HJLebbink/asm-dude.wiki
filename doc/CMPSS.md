@@ -313,7 +313,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 CASE (COMPARISON PREDICATE) OF
     0: OP3 ←EQ_OQ; OP5 ←EQ_OQ;
     1: OP3 ←LT_OS; OP5 ←LT_OS;
@@ -378,7 +378,7 @@ DEST[MAX_VL-1:128] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCMPSS __mmask8 _mm_cmp_ss_mask( __m128 a, __m128 b, int imm);
 VCMPSS __mmask8 _mm_cmp_round_ss_mask( __m128 a, __m128 b, int imm, int sae);
 VCMPSS __mmask8 _mm_mask_cmp_ss_mask( __mmask8 k1, __m128 a, __m128 b, int imm);

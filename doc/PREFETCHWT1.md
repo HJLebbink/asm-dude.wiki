@@ -74,7 +74,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
 for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
@@ -89,7 +89,7 @@ All flags are affected
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_prefetch( char const *, int hint= _MM_HINT_ET1);
 ```
 

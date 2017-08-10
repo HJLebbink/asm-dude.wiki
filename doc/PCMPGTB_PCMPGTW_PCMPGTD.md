@@ -248,7 +248,7 @@ source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location.
 
 ### Operation
 
-```
+```java
 PCMPGTB (with 64-bit operands)
     IF DEST[7:0] > SRC[7:0]
         THEN DEST[7:0) ← FFH; 

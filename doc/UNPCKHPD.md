@@ -124,7 +124,7 @@ tion operand is a XMM register, conditionally updated using writemask k1.
 
 ### Operation
 
-```
+```java
 VUNPCKHPD (EVEX encoded versions when SRC2 is a register)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF VL >= 128
@@ -212,7 +212,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VUNPCKHPD __m512d _mm512_unpackhi_pd( __m512d a, __m512d b);
 VUNPCKHPD __m512d _mm512_mask_unpackhi_pd(__m512d s, __mmask8 k, __m512d a, __m512d b);
 VUNPCKHPD __m512d _mm512_maskz_unpackhi_pd(__mmask8 k, __m512d a, __m512d b);

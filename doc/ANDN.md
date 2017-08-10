@@ -59,7 +59,7 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 DEST ← (NOT SRC1) bitwiseAND SRC2;
 SF ← DEST[OperandSize -1];
 ZF ← (DEST = 0);
@@ -73,7 +73,7 @@ SF and ZF are updated based on result. OF and CF flags are cleared. AF and PF fl
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Auto-generated from high-level language.
 ```
 

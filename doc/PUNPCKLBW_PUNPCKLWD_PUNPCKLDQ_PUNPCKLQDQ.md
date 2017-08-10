@@ -385,7 +385,7 @@ is conditionally updated with writemask k1.
 
 ### Operation
 
-```
+```java
 PUNPCKLBW instruction with 64-bit operands:
     DEST[63:56] ← SRC[31:24];
     DEST[55:48] ← DEST[31:24];

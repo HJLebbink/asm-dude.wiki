@@ -122,7 +122,7 @@ column.
 
 ### Operation
 
-```
+```java
 In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no 
 rounding).
 VFMSUB132SD DEST, SRC2, SRC3 (EVEX encoded version)
@@ -204,7 +204,7 @@ DEST[MAX_VL-1:128] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFMSUBxxxSD __m128d _mm_fmsub_round_sd(__m128d a, __m128d b, __m128d c, int r);
 VFMSUBxxxSD __m128d _mm_mask_fmsub_sd(__m128d a, __mmask8 k, __m128d b, __m128d c);
 VFMSUBxxxSD __m128d _mm_maskz_fmsub_sd(__mmask8 k, __m128d a, __m128d b, __m128d c);

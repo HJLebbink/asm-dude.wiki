@@ -201,7 +201,7 @@ column.
 
 ### Operation
 
-```
+```java
 In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no 
 rounding).
 VFMSUBADD132PD DEST, SRC2, SRC3 
@@ -439,7 +439,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFMSUBADDxxxPD __m512d _mm512_fmsubadd_pd(__m512d a, __m512d b, __m512d c);
 VFMSUBADDxxxPD __m512d _mm512_fmsubadd_round_pd(__m512d a, __m512d b, __m512d c, int r);
 VFMSUBADDxxxPD __m512d _mm512_mask_fmsubadd_pd(__m512d a, __mmask8 k, __m512d b, __m512d c);

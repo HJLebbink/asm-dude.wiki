@@ -103,7 +103,7 @@ flag as set, but does not support the SYSENTER/SYSEXIT instructions.
 
 ### Operation
 
-```
+```java
 IF IA32_SYSENTER_CS[15:2] = 0 OR CR0.PE = 0 OR CPL ≠ 0 THEN #GP(0); FI;
 IF operand size is 64-bit
     THEN

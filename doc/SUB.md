@@ -253,7 +253,7 @@ This instruction can be used with a LOCK prefix to allow the instruction to be e
 
 ### Operation
 
-```
+```java
 DEST ← (DEST – SRC);
 ```
 

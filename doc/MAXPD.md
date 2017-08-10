@@ -123,7 +123,7 @@ ZMM register destination are unmodified.
 
 ### Operation
 
-```
+```java
 MAX(SRC1, SRC2)
 {
     IF ((SRC1 = 0.0) and (SRC2 = 0.0)) THEN DEST ←SRC2;
@@ -173,7 +173,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMAXPD __m512d _mm512_max_pd( __m512d a, __m512d b);
 VMAXPD __m512d _mm512_mask_max_pd(__m512d s, __mmask8 k, __m512d a, __m512d b,);
 VMAXPD __m512d _mm512_maskz_max_pd( __mmask8 k, __m512d a, __m512d b);

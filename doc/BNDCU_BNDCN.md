@@ -77,7 +77,7 @@ Effective address computation of m32/64 has identical behavior to LEA
 
 ### Operation
 
-```
+```java
 BNDCU BND, reg
 IF reg > NOT(BND.UB) Then
     BNDSTATUS ← 01H; 
@@ -104,7 +104,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BNDCU .void   _bnd_chk_ptr_ubounds(const void *q)
 ```
 

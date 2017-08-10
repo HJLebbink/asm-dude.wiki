@@ -196,7 +196,7 @@ various Boolean expressions.
 
 ### Operation
 
-```
+```java
 VPTERNLOGD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1

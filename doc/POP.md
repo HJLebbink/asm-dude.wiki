@@ -228,7 +228,7 @@ chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 IF StackAddrSize = 32
     THEN
         IF OperandSize = 32

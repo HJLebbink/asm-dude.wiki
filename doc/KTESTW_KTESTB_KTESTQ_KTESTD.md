@@ -70,7 +70,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 KTESTW 
 TEMP[15:0] ← SRC2[15:0] AND SRC1[15:0]
 IF (TEMP[15:0] = = 0)
@@ -123,7 +123,7 @@ AF ← OF ← PF ← SF ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ```
 
 ### SIMD Floating-Point Exceptions

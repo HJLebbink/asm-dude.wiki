@@ -330,7 +330,7 @@ Table 3-5. Pseudo-Op and VCMPPS Implementation
 
 ### Operation
 
-```
+```java
 CASE (COMPARISON PREDICATE) OF
     0: OP3 ← EQ_OQ; OP5 ← EQ_OQ;
     1: OP3 ← LT_OS; OP5 ← LT_OS;
@@ -461,7 +461,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCMPPS __mmask16 _mm512_cmp_ps_mask( __m512 a, __m512 b, int imm);
 VCMPPS __mmask16 _mm512_cmp_round_ps_mask( __m512 a, __m512 b, int imm, int sae);
 VCMPPS __mmask16 _mm512_mask_cmp_ps_mask( __mmask16 k1, __m512 a, __m512 b, int imm);

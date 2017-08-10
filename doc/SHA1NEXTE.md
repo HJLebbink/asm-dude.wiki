@@ -48,7 +48,7 @@ operand, which contains the scheduled dwords.
 
 ### Operation
 
-```
+```java
 SHA1NEXTE 
 TMP ← (SRC1[127:96] ROL 30); 
 DEST[127:96] ← SRC2[127:96] + TMP; 
@@ -59,7 +59,7 @@ DEST[31:0] ← SRC2[31:0];
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA1NEXTE: __m128i _mm_sha1nexte_epu32(__m128i, __m128i);
 ```
 

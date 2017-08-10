@@ -69,7 +69,7 @@ EVEX.W1 version: promotes the instruction to use 64-bit input value in 64-bit mo
 
 ### Operation
 
-```
+```java
 VCVTUSI2SS (EVEX encoded version)
 IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
@@ -89,7 +89,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTUSI2SS __m128 _mm_cvtu32_ss( __m128 s, unsigned a);
 VCVTUSI2SS __m128 _mm_cvt_roundu32_ss( __m128 s, unsigned a, int r);
 VCVTUSI2SS __m128 _mm_cvtu64_ss( __m128 s, unsigned __int64 a);

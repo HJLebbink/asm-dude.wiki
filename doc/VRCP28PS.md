@@ -66,7 +66,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 
 ### Operation
 
-```
+```java
 VRCP28PS (EVEX encoded versions) 
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
@@ -144,7 +144,7 @@ ENDFOR;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRCP28PS _mm512_rcp28_round_ps ( __m512 a, int sae);
 VRCP28PS __m512 _mm512_mask_rcp28_round_ps(__m512 s, __mmask16 m, __m512 a, int sae);
 VRCP28PS __m512 _mm512_maskz_rcp28_round_ps( __mmask16 m, __m512 a, int sae);

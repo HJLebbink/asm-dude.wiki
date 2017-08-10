@@ -214,7 +214,7 @@ cause an \#UD exception.
 
 ### Operation
 
-```
+```java
 MOVD (when destination operand is MMX technology register)
     DEST[31:0] ← SRC;
     DEST[63:32] ← 00000000H;
@@ -248,7 +248,7 @@ DEST[511:64] ← 0H
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVD:
 __m64 _mm_cvtsi32_si64 (int i )
 MOVD:

@@ -97,7 +97,7 @@ Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseud
 
 ### Operation
 
-```
+```java
 CASE (COMPARISON PREDICATE) OF
     0: OP ← EQ; 
     1: OP ← LT; 
@@ -150,7 +150,7 @@ DEST[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPCMPD __mmask16 _mm512_cmp_epi32_mask( __m512i a, __m512i b, int imm);
 VPCMPD __mmask16 _mm512_mask_cmp_epi32_mask(__mmask16 k, __m512i a, __m512i b, int imm);
 VPCMPD __mmask16 _mm512_cmp[eq|ge|gt|le|lt|neq]_epi32_mask( __m512i a, __m512i b);

@@ -67,13 +67,13 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 DEST ← SRC;
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVNTQ:
 void _mm_stream_pi(__m64 * p, __m64 a)
 ```

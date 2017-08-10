@@ -78,7 +78,7 @@ this instruction (CDQE when promoted) to operate on 64-bit operands. In which ca
 
 ### Operation
 
-```
+```java
 IF OperandSize = 16 (* Instruction = CBW *)
     THEN 
         AX ← SignExtend(AL);

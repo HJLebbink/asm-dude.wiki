@@ -89,7 +89,7 @@ Note: VEX.vvvv is reserved and must be 1111b.
 
 ### Operation
 
-```
+```java
 PMOVMSKB (with 64-bit source operand and r32)
     r32[0] ← SRC[7];
     r32[1] ← SRC[15];
@@ -129,7 +129,7 @@ r64[63:32] ← ZERO_FILL;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PMOVMSKB:
 int _mm_movemask_pi8(__m64 a)
 (V)PMOVMSKB:

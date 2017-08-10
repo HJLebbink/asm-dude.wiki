@@ -94,7 +94,7 @@ Note that:
 
 ### Operation
 
-```
+```java
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a vector register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
@@ -140,7 +140,7 @@ ENDFOR
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGATHERPF0DPD void _mm512_mask_prefetch_i32gather_pd(__m256i vdx, __mmask8 m, void * base, int scale, int hint);
 VGATHERPF0DPS void _mm512_mask_prefetch_i32gather_ps(__m512i vdx, __mmask16 m, void * base, int scale, int hint);
 VGATHERPF0QPD void _mm512_mask_prefetch_i64gather_pd(__m512i vdx, __mmask8 m, void * base, int scale, int hint);

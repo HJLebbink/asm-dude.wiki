@@ -100,14 +100,14 @@ PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 76 /r VPCMPEQD k1 {k2}, xmm2, xmm3/m128/m32bcst</td>
 		<td>FV</td>
-		<td>V/V</td>
+		<td>V/V L</td>
 		<td>AVX512V L AVX512F</td>
 		<td>Compare Equal between int32 vector xmm2 and int32 vector xmm3/m128/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W0 76 /r VPCMPEQD k1 {k2}, ymm2, ymm3/m256/m32bcst</td>
 		<td>FV</td>
-		<td>V/V</td>
+		<td>L V/V</td>
 		<td>AVX512V L AVX512F</td>
 		<td>Compare Equal between int32 vector ymm2 and int32 vector ymm3/m256/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
@@ -121,7 +121,7 @@ PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, xmm2, xmm3 /m128</td>
 		<td></td>
-		<td></td>
+		<td>L</td>
 		<td>AVX512V L AVX512B W</td>
 		<td>Compare packed bytes in xmm3/m128 and xmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
@@ -131,7 +131,7 @@ PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 	<tr>
 		<td><b>EVEX.NDS.256.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, ymm2, ymm3 /m256</b></td>
 		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>L</b></td>
 		<td><b>AVX512V L AVX512B W</b></td>
 		<td><b>Compare packed bytes in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
 	</tr>
@@ -145,14 +145,14 @@ PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, xmm2, xmm3 /m128</td>
 		<td></td>
-		<td></td>
+		<td>L</td>
 		<td>AVX512V L AVX512B W</td>
 		<td>Compare packed words in xmm3/m128 and xmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, ymm2, ymm3 /m256</td>
 		<td></td>
-		<td></td>
+		<td>L</td>
 		<td>AVX512V L AVX512B W</td>
 		<td>Compare packed words in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
@@ -246,7 +246,7 @@ source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location.
 
 ### Operation
 
-```
+```java
 PCMPEQB (with 64-bit operands)
     IF DEST[7:0] = SRC[7:0]
         THEN DEST[7:0) ← FFH; 

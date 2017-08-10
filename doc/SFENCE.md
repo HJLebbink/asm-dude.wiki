@@ -67,13 +67,13 @@ is in the range 8-F.
 
 ### Operation
 
-```
+```java
 Wait_On_Following_Stores_Until(preceding_stores_globally_visible);
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_sfence(void)
 ```
 

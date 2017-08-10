@@ -123,7 +123,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 
 ### Operation
 
-```
+```java
 VRCP14PS (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -148,7 +148,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRCP14PS __m512 _mm512_rcp14_ps( __m512 a);
 VRCP14PS __m512 _mm512_mask_rcp14_ps(__m512 s, __mmask16 k, __m512 a);
 VRCP14PS __m512 _mm512_maskz_rcp14_ps( __mmask16 k, __m512 a);

@@ -136,7 +136,7 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ### Operation
 
-```
+```java
 CF ← Bit(BitBase, BitOffset);
 ```
 

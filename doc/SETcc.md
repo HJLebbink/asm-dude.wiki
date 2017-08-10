@@ -554,7 +554,7 @@ registers. Otherwise, this instruction’s operation is the same as in legacy mo
 
 ### Operation
 
-```
+```java
 IF condition
     THEN DEST ← 1; 
     ELSE DEST ← 0; 

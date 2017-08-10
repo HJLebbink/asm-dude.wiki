@@ -67,7 +67,7 @@ first operand (a destination register).
 
 ### Operation
 
-```
+```java
 Count = 0;
 For (i=0; i < OperandSize; i++) 
 {
@@ -86,7 +86,7 @@ OF, SF, ZF, AF, CF, PF are all cleared. ZF is set if SRC = 0, otherwise ZF is cl
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 POPCNT:
  int _mm_popcnt_u32(unsigned int a);
 POPCNT:

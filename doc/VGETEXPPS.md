@@ -112,6 +112,13 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td colspan=35 rowspan=13><b>31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 s Fraction exp Src = 2^1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 SAR Src, 23 = 080h 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 -Bias 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 1 Tmp - Bias = 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 Cvt_PI2PS(01h) = 2^0 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</b></td>
 	</tr>
 	<tr>
+		<td>s</td>
+		<td>s</td>
+		<td>s</td>
+		<td></td>
+		<td></td>
+		<td>exp</td>
+		<td>exp</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -126,14 +133,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Fraction</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -147,16 +147,16 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 	</tr>
 	<tr>
-		<td>s</td>
+		<td>s Src = 2^1</td>
 		<td rowspan=2>s</td>
-		<td colspan=8 rowspan=2>exp</td>
+		<td colspan=8 rowspan=2>s exp</td>
 		<td colspan=23 rowspan=2>Fraction</td>
 	</tr>
 	<tr>
 		<td>Src = 2^1</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>SAR Src, 23 = 080h</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -226,7 +226,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>-Bias</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -296,7 +296,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>Tmp - Bias = 1</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -366,7 +366,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>Cvt_PI2PS(01h) = 2^0</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -444,7 +444,7 @@ Figure 5-14.  VGETEXPPS Functionality On Normal Input values
 
 ### Operation
 
-```
+```java
 NormalizeExpTinySPFP(SRC[31:0])
 {
     // Jbit is the hidden integral bit of a FP number. In case of denormal number it has the value of ZERO.
@@ -537,7 +537,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGETEXPPS __m512 _mm512_getexp_ps( __m512 a);
 VGETEXPPS __m512 _mm512_mask_getexp_ps(__m512 s, __mmask16 k, __m512 a);
 VGETEXPPS __m512 _mm512_maskz_getexp_ps( __mmask16 k, __m512 a);

@@ -115,7 +115,7 @@ ZMM register destination are unmodified.
 
 ### Operation
 
-```
+```java
 VANDNPS (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -164,7 +164,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VANDNPS __m512 _mm512_andnot_ps (__m512 a, __m512 b);
 VANDNPS __m512 _mm512_mask_andnot_ps (__m512 s, __mmask16 k, __m512 a, __m512 b);
 VANDNPS __m512 _mm512_maskz_andnot_ps (__mmask16 k, __m512 a, __m512 b);

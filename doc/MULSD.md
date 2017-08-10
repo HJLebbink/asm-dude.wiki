@@ -91,7 +91,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VMULSD (EVEX encoded version)
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
@@ -125,7 +125,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMULSD __m128d _mm_mask_mul_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VMULSD __m128d _mm_maskz_mul_sd( __mmask8 k, __m128d a, __m128d b);
 VMULSD __m128d _mm_mul_round_sd( __m128d a, __m128d b, int);

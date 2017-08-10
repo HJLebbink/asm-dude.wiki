@@ -157,7 +157,7 @@ operand is an YMM register or a 256-bit memory location.
 
 ### Operation
 
-```
+```java
 PSIGNB (with 64 bit operands)
     IF (SRC[7:0] < 0 ) 
         DEST[7:0] ← Neg(DEST[7:0]) 
@@ -260,7 +260,7 @@ DEST[255:0] ←DWORD_SIGN(SRC1, SRC2)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PSIGNB:
  __m64 _mm_sign_pi8 (__m64 a, __m64 b)
 (V)PSIGNB:

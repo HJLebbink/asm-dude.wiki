@@ -166,7 +166,7 @@ REX.W cannot be used to modify the size of the general-purpose destination.
 
 ### Operation
 
-```
+```java
 KMOVW
 IF *destination is a memory location*
     DEST[15:0] ← SRC[15:0]
@@ -191,7 +191,7 @@ IF *destination is a mask register or a GPR *
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KMOVW __mmask16 _mm512_kmov(__mmask16 a);
 ```
 

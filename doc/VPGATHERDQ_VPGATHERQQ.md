@@ -140,7 +140,7 @@ bits are ignored.
 
 ### Operation
 
-```
+```java
 DEST ← SRC1;
 BASE_ADDR: base register encoded in VSIB addressing;
 VINDEX: the vector index register encoded by VSIB addressing;
@@ -229,7 +229,7 @@ ENDFOR
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPGATHERDQ: __m128i _mm_i32gather_epi64 (__int64 const * base, __m128i index, const int scale);
 VPGATHERDQ: __m128i _mm_mask_i32gather_epi64 (__m128i src, __int64 const * base, __m128i index, __m128i mask, const int 
 scale);

@@ -98,7 +98,7 @@ an \#UD exception.
 
 ### Operation
 
-```
+```java
 VINSERTPS (VEX.128 and EVEX encoded version)
 IF (SRC = REG) THEN COUNT_S ← imm8[7:6]
     ELSE COUNT_S ← 0
@@ -167,7 +167,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VINSERTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
 INSETRTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
 ```

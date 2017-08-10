@@ -120,7 +120,7 @@ encounter unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 (V)CVTTSD2SI (All versions)
 IF 64-Bit Mode and OperandSize = 64
 THEN
@@ -132,7 +132,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTTSD2SI int _mm_cvttsd_i32( __m128d a);
 VCVTTSD2SI int _mm_cvtt_roundsd_i32( __m128d a, int sae);
 VCVTTSD2SI __int64 _mm_cvttsd_i64( __m128d a);

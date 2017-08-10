@@ -84,7 +84,7 @@ opcode as CWD/CDQ. See the summary chart at the beginning of this section for en
 
 ### Operation
 
-```
+```java
 IF OperandSize = 16 (* CWD instruction *)
     THEN 
         DX ← SignExtend(AX);

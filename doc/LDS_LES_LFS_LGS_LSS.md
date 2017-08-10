@@ -165,7 +165,7 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 64-BIT_MODE
     IF SS is loaded 
         THEN 

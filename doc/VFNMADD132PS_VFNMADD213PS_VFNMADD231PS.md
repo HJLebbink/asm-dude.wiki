@@ -184,7 +184,7 @@ register are zeroed.
 
 ### Operation
 
-```
+```java
 In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no 
 rounding).
 VFNMADD132PS DEST, SRC2, SRC3 (VEX encoded version)
@@ -383,7 +383,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFNMADDxxxPS __m512 _mm512_fnmadd_ps(__m512 a, __m512 b, __m512 c);
 VFNMADDxxxPS __m512 _mm512_fnmadd_round_ps(__m512 a, __m512 b, __m512 c, int r);
 VFNMADDxxxPS __m512 _mm512_mask_fnmadd_ps(__m512 a, __mmask16 k, __m512 b, __m512 c);

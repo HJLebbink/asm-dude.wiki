@@ -80,7 +80,7 @@ instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 The one-byte NOP instruction is an alias mnemonic for the XCHG (E)AX, (E)AX instruction.
 The multi-byte NOP instruction performs no operation on supported processors and generates undefined opcode 
 exception on processors that do not support the multi-byte NOP instruction.

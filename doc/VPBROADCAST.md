@@ -392,7 +392,7 @@ Figure 5-20.  VBROADCASTI256 Operation (512-bit version)
 
 ### Operation
 
-```
+```java
 VPBROADCASTB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
@@ -582,7 +582,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPBROADCASTB __m512i _mm512_broadcastb_epi8( __m128i a);
 VPBROADCASTB __m512i _mm512_mask_broadcastb_epi8(__m512i s, __mmask64 k, __m128i a);
 VPBROADCASTB __m512i _mm512_maskz_broadcastb_epi8( __mmask64 k, __m128i a);

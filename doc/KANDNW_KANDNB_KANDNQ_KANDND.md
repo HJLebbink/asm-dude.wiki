@@ -68,7 +68,7 @@ mask k1.
 
 ### Operation
 
-```
+```java
 KANDNW
 DEST[15:0] ← (BITWISE NOT SRC1[15:0]) BITWISE AND SRC2[15:0]
 DEST[MAX_KL-1:16] ← 0
@@ -85,7 +85,7 @@ DEST[MAX_KL-1:32] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KANDNW __mmask16 _mm512_kandn(__mmask16 a, __mmask16 b);
 ```
 

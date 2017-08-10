@@ -133,7 +133,7 @@ Figure 4-2.  VMOVDDUP Operation
 
 ### Operation
 
-```
+```java
 VMOVDDUP (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 TMP_SRC[63:0] ← SRC[63:0] 
@@ -182,7 +182,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVDDUP __m512d _mm512_movedup_pd( __m512d a);
 VMOVDDUP __m512d _mm512_mask_movedup_pd(__m512d s, __mmask8 k, __m512d a);
 VMOVDDUP __m512d _mm512_maskz_movedup_pd( __mmask8 k, __m512d a);

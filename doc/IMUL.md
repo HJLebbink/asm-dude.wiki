@@ -202,7 +202,7 @@ operand are promoted to 64 bits. If the source operand is an immediate, it is si
 
 ### Operation
 
-```
+```java
 IF (NumberOfOperands = 1)
     THEN IF (OperandSize = 8)
         THEN

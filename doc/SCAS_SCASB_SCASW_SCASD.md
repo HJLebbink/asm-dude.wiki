@@ -141,7 +141,7 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 Non-64-bit Mode:
 IF (Byte comparison)
     THEN

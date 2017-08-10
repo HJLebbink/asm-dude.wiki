@@ -115,7 +115,7 @@ EVEX encoded version: The low quadword element of the destination is updated acc
 
 ### Operation
 
-```
+```java
 In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no 
 rounding).
 VFMADD132SD DEST, SRC2, SRC3 (EVEX encoded version)
@@ -197,7 +197,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFMADDxxxSD __m128d _mm_fmadd_round_sd(__m128d a, __m128d b, __m128d c, int r);
 VFMADDxxxSD __m128d _mm_mask_fmadd_sd(__m128d a, __mmask8 k, __m128d b, __m128d c);
 VFMADDxxxSD __m128d _mm_maskz_fmadd_sd(__mmask8 k, __m128d a, __m128d b, __m128d c);

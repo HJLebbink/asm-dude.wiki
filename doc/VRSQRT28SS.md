@@ -65,7 +65,7 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 
 ### Operation
 
-```
+```java
 VRSQRT28SS (EVEX encoded versions) 
     IF k1[0] OR *no writemask* THEN
              DEST[31: 0] ← (1.0/ SQRT(SRC[31: 0]));
@@ -124,7 +124,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRSQRT28SS __m128 _mm_rsqrt28_round_ss(__m128 a, __m128 b, int sae);
 VRSQRT28SS __m128 _mm512_mask_rsqrt28_round_ss(__m128 s, __mmask8 m,__m128 a,__m128 b, int sae);
 VRSQRT28SS __m128 _mm512_maskz_rsqrt28_round_ss(__mmask8 m,__m128 a,__m128 b, int sae);

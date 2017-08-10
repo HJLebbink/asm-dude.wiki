@@ -116,7 +116,7 @@ tion.
 
 ### Operation
 
-```
+```java
 VPERMQ (EVEX - imm8 control forms)
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -203,7 +203,7 @@ DEST[MAX_VL-1:256] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMQ __m512i _mm512_permutex_epi64( __m512i a, int imm);
 VPERMQ __m512i _mm512_mask_permutex_epi64(__m512i s, __mmask8 k, __m512i a, int imm);
 VPERMQ __m512i _mm512_maskz_permutex_epi64( __mmask8 k, __m512i a, int imm);

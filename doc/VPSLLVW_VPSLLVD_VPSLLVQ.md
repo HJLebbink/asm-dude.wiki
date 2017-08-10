@@ -167,7 +167,7 @@ ally updated with writemask k1.
 
 ### Operation
 
-```
+```java
 VPSLLVW (EVEX encoded version) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
@@ -283,7 +283,7 @@ DEST[MAX_VL-1:VL] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPSLLVW __m512i _mm512_sllv_epi16(__m512i a, __m512i cnt);
 VPSLLVW __m512i _mm512_mask_sllv_epi16(__m512i s, __mmask32 k, __m512i a, __m512i cnt);
 VPSLLVW __m512i _mm512_maskz_sllv_epi16( __mmask32 k, __m512i a, __m512i cnt);

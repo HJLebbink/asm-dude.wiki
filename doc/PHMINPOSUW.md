@@ -63,7 +63,7 @@ and must be 1111b, VEX.L must be 0, otherwise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 PHMINPOSUW (128-bit Legacy SSE version)
 INDEX ← 0;
 MIN ← SRC[15:0]
@@ -92,7 +92,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PHMINPOSUW:
 __m128i _mm_minpos_epu16( __m128i packed_words);
 ```

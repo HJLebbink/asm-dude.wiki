@@ -167,7 +167,7 @@ Note: EVEX.vvvv and VEX.vvvv are reserved and must be 1111b otherwise instructio
 
 ### Operation
 
-```
+```java
 PSHUFD (128-bit Legacy SSE version)
 DEST[31:0] ← (SRC >> (ORDER[1:0] * 32))[31:0];
 DEST[63:32] ← (SRC >> (ORDER[3:2] * 32))[31:0];
@@ -240,7 +240,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPSHUFD __m512i _mm512_shuffle_epi32(__m512i a, int n );
 VPSHUFD __m512i _mm512_mask_shuffle_epi32(__m512i s, __mmask16 k, __m512i a, int n );
 VPSHUFD __m512i _mm512_maskz_shuffle_epi32( __mmask16 k, __m512i a, int n );

@@ -72,7 +72,7 @@ This instruction executes as described in non-64-bit modes. It is not valid in 6
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode
     THEN
         #UD;

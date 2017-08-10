@@ -91,7 +91,7 @@ Developer’s Manual, Volume 2B, for information on storing the contents of the 
 
 ### Operation
 
-```
+```java
 IF Instruction is LIDT
     THEN
         IF OperandSize = 16

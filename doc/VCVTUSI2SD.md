@@ -59,7 +59,7 @@ EVEX.W0 version: attempt to encode this instruction with EVEX embedded rounding 
 
 ### Operation
 
-```
+```java
 VCVTUSI2SD (EVEX encoded version)
 IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
@@ -79,7 +79,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a); 
 VCVTUSI2SD __m128d _mm_cvtu64_sd( __m128d s, unsigned __int64 a);
 VCVTUSI2SD __m128d _mm_cvt_roundu64_sd( __m128d s, unsigned __int64 a, int r);

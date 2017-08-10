@@ -205,7 +205,7 @@ Note: For the imm8 version, VEX.vvvv and EVEX.vvvv are reserved and must be 1111
 
 ### Operation
 
-```
+```java
 Select4(SRC, control) {
 CASE (control[1:0]) OF
     0:  TMP ←SRC[31:0];
@@ -334,7 +334,7 @@ DEST[MAX_VL-1:128]←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMILPS __m512 _mm512_permute_ps( __m512 a, int imm);
 VPERMILPS __m512 _mm512_mask_permute_ps(__m512 s, __mmask16 k, __m512 a, int imm);
 VPERMILPS __m512 _mm512_maskz_permute_ps( __mmask16 k, __m512 a, int imm);

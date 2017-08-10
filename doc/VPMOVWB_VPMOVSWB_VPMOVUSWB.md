@@ -115,7 +115,7 @@ Note: EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VPMOVWB instruction (EVEX encoded versions) when dest is a register
     (KL, VL) = (8, 128), (16, 256), (32, 512)
     FOR j ← 0 TO Kl-1

@@ -119,7 +119,7 @@ The source operands for this instruction are restricted for the 80287 math copro
 
 ### Operation
 
-```
+```java
 ST(1) ← arctan(ST(1) / ST(0));
 PopRegisterStack;
 ```

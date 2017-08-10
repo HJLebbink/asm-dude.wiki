@@ -62,13 +62,13 @@ EMMS operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 x87FPUTagWord ← FFFFH;
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_empty()
 ```
 

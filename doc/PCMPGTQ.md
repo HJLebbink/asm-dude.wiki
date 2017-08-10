@@ -116,7 +116,7 @@ according to the writemask k2.
 
 ### Operation
 
-```
+```java
 COMPARE_QWORDS_GREATER (SRC1, SRC2)
     IF SRC1[63:0] > SRC2[63:0]
     THEN DEST[63:0] ←FFFFFFFFFFFFFFFFH;
@@ -155,7 +155,7 @@ DEST[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPCMPGTQ __mmask8 _mm512_cmpgt_epi64_mask( __m512i a, __m512i b);
 VPCMPGTQ __mmask8 _mm512_mask_cmpgt_epi64_mask(__mmask8 k, __m512i a, __m512i b);
 VPCMPGTQ __mmask8 _mm256_cmpgt_epi64_mask( __m256i a, __m256i b);

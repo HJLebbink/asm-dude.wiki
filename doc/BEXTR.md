@@ -66,7 +66,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 START ← SRC2[7:0];
 LEN ← SRC2[15:8];
 TEMP ← ZERO_EXTEND_TO_512 (SRC1 );
@@ -82,7 +82,7 @@ ZF is updated based on the result. AF, SF, and PF are undefined. All other flags
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BEXTR:
 unsigned __int32 _bextr_u32(unsigned __int32 src, unsigned __int32 start. unsigned __int32 len);
 BEXTR:

@@ -93,7 +93,7 @@ IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 ### Operation
 
-```
+```java
 IF (PE = 0) or (PE = 1 and ((VM = 0) or (VM = 1 and IOPL = 3)))
 (* Real-Address Mode, Protected mode, or Virtual-8086 mode with IOPL equal to 3 *)
     THEN

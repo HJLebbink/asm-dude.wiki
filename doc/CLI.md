@@ -154,7 +154,7 @@ Table 3-7.  Decision Table for CLI Results
 
 ### Operation
 
-```
+```java
 IF PE = 0
     THEN
         IF ← 0; (* Reset Interrupt Flag *)

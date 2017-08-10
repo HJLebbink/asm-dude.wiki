@@ -83,7 +83,7 @@ the ZF flag is changed by other instructions in the loop.
 
 ### Operation
 
-```
+```java
 IF (AddressSize = 32)
     THEN Count is ECX;
 ELSE IF (AddressSize = 64)

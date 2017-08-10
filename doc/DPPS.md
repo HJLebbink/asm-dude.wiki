@@ -95,7 +95,7 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 ### Operation
 
-```
+```java
 DP_primitive (SRC1, SRC2)
 IF (imm8[4] = 1) 
     THEN Temp1[31:0] ← DEST[31:0] * SRC[31:0]; // update SIMD exception flags
@@ -145,7 +145,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)DPPS:
 __m128 _mm_dp_ps ( __m128 a, __m128 b, const int mask);
 VDPPS:

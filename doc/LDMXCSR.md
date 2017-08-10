@@ -78,13 +78,13 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 MXCSR ← m32;
 ```
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 _mm_setcsr(unsigned int i)
 Numeric Exceptions
 None

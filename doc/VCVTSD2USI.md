@@ -56,7 +56,7 @@ returned, where w represents the number of bits in the destination format.
 
 ### Operation
 
-```
+```java
 VCVTSD2USI (EVEX encoded version)
 IF (SRC *is register*) AND (EVEX.b = 1) 
     THEN
@@ -74,7 +74,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTSD2USI unsigned int _mm_cvtsd_u32(__m128d);
 VCVTSD2USI unsigned int _mm_cvt_roundsd_u32(__m128d, int r);
 VCVTSD2USI unsigned __int64 _mm_cvtsd_u64(__m128d);

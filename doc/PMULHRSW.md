@@ -134,7 +134,7 @@ register conditionally updated with writemask k1.
 
 ### Operation
 
-```
+```java
 PMULHRSW (with 64-bit operands)
     temp0[31:0] = INT32 ((DEST[15:0] * SRC[15:0]) >>14) + 1;
     temp1[31:0] = INT32 ((DEST[31:16] * SRC[31:16]) >>14) + 1;

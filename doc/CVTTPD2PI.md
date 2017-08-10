@@ -61,7 +61,7 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 
 ### Operation
 
-```
+```java
 DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_Integer32_Truncate(SRC[63:0]);
 DEST[63:32] ← Convert_Double_Precision_Floating_Point_To_Integer32_
                 Truncate(SRC[127:64]);
@@ -69,7 +69,7 @@ DEST[63:32] ← Convert_Double_Precision_Floating_Point_To_Integer32_
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 CVTTPD1PI:
  __m64 _mm_cvttpd_pi32(__m128d a)
 ```

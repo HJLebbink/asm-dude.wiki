@@ -98,7 +98,7 @@ cause an \#UD exception.
 
 ### Operation
 
-```
+```java
 IF (MASK[7] = 1)
     THEN DEST[DI/EDI] ← SRC[7:0] ELSE (* Memory location unchanged *); FI;
 IF (MASK[15] = 1) 
@@ -110,7 +110,7 @@ IF (MASK[127] = 1)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_maskmoveu_si128(__m128i d, __m128i n, char * p)
 ```
 

@@ -92,7 +92,7 @@ values (merging-masking) or are set to 0 (zeroing-masking).
 
 ### Operation
 
-```
+```java
 VALIGND (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
@@ -175,7 +175,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VALIGND __m512i _mm512_alignr_epi32( __m512i a, __m512i b, int cnt);
 VALIGND __m512i _mm512_mask_alignr_epi32(__m512i s, __mmask16 k, __m512i a, __m512i b, int cnt);
 VALIGND __m512i _mm512_maskz_alignr_epi32( __mmask16 k, __m512i a, __m512i b, int cnt);
@@ -190,5 +190,8 @@ VALIGNQ __m256i _mm256_mask_alignr_epi64(__m256i s, __mmask8 k, __m256i a, __m25
 VALIGNQ __m256i _mm256_maskz_alignr_epi64( __mmask8 k, __m256i a, __m256i b, int cnt);
 VALIGNQ __m128i _mm_mask_alignr_epi64(__m128i s, __mmask8 k, __m128i a, __m128i b, int cnt);
 VALIGNQ __m128i _mm_maskz_alignr_epi64( __mmask8 k, __m128i a, __m128i b, int cnt);
-Exceptions
+```
+
+### Exceptions
+
 See Exceptions Type E4NF.

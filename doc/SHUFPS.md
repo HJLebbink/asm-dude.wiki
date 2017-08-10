@@ -163,7 +163,7 @@ Figure 4-26.  256-bit VSHUFPS Operation of Selection from Input Quadruplet and P
 
 ### Operation
 
-```
+```java
 Select4(SRC, control) {
 CASE (control[1:0]) OF
     0:  TMP ←SRC[31:0];
@@ -280,7 +280,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSHUFPS __m512 _mm512_shuffle_ps(__m512 a, __m512 b, int imm);
 VSHUFPS __m512 _mm512_mask_shuffle_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int imm);
 VSHUFPS __m512 _mm512_maskz_shuffle_ps(__mmask16 k, __m512 a, __m512 b, int imm);

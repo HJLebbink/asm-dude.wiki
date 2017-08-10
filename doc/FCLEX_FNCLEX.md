@@ -60,7 +60,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 FPUStatusWord[0:7] ← 0;
 FPUStatusWord[15] ← 0;
 ```

@@ -84,7 +84,7 @@ or a 256-bit memory location. The destination operand is a YMM register.
 
 ### Operation
 
-```
+```java
 PBLENDW (128-bit Legacy SSE version)
 IF (imm8[0] = 1) THEN DEST[15:0] ← SRC[15:0]
 ELSE DEST[15:0] ← DEST[15:0]
@@ -157,7 +157,7 @@ ELSE DEST[255:240] ← SRC1[255:240]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)PBLENDW:
  __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
 VPBLENDW:

@@ -73,7 +73,7 @@ in an FXSAVE state image.
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode
       THEN               
              (x87 FPU, MMX, XMM15-XMM0, MXCSR)     Load(SRC);

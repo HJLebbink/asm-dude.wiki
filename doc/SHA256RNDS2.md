@@ -52,7 +52,7 @@ updated state (C,D,G,H) in later rounds.
 
 ### Operation
 
-```
+```java
 SHA256RNDS2 
 A_0 ← SRC2[127:96]; 
 B_0 ← SRC2[95:64]; 
@@ -82,7 +82,7 @@ DEST[31:0] ← F_2;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA256RNDS2: __m128i _mm_sha256rnds2_epu32(__m128i, __m128i, __m128i);
 ```
 

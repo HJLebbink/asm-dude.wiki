@@ -139,7 +139,7 @@ tectures Software Developer’s Manual, Volume 2B, for a description of the REP 
 
 ### Operation
 
-```
+```java
 IF AL ← SRC; (* Byte load *)
     THEN AL ← SRC; (* Byte load *)
         IF DF = 0

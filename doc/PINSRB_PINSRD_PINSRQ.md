@@ -138,7 +138,7 @@ wise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 CASE OF
     PINSRB: SEL ← COUNT[3:0];
             MASK ← (0FFH << (SEL * 8)); 
@@ -169,7 +169,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PINSRB: 
 __m128i _mm_insert_epi8 (__m128i s1, int s2, const int ndx);
 PINSRD:

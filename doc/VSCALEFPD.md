@@ -162,7 +162,7 @@ Table 5-32. Additional VSCALEFPD/SD Special Cases
 
 ### Operation
 
-```
+```java
 SCALE(SRC1, SRC2)
 {
 TMP_SRC2 ← SRC2
@@ -202,7 +202,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSCALEFPD __m512d _mm512_scalef_round_pd(__m512d a, __m512d b, int);
 VSCALEFPD __m512d _mm512_mask_scalef_round_pd(__m512d s, __mmask8 k, __m512d a, __m512d b, int);
 VSCALEFPD __m512d _mm512_maskz_scalef_round_pd(__mmask8 k, __m512d a, __m512d b, int);

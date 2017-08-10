@@ -226,7 +226,7 @@ VEX.128 encoded version: Bits (MAX_VL-1:128) of the destination register are zer
 
 ### Operation
 
-```
+```java
 VMOVDQA32 (EVEX encoded versions, register-copy form)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -328,7 +328,7 @@ DEST[127:0] ← SRC[127:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVDQA32 __m512i _mm512_load_epi32( void * sa); 
 VMOVDQA32 __m512i _mm512_mask_load_epi32(__m512i s, __mmask16 k, void * sa); 
 VMOVDQA32 __m512i _mm512_maskz_load_epi32( __mmask16 k, void * sa); 

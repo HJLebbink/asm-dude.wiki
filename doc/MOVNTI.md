@@ -76,13 +76,13 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 DEST ← SRC;
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVNTI:
 void _mm_stream_si32 (int *p, int a)
 MOVNTI:

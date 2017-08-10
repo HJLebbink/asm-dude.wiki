@@ -81,7 +81,7 @@ tion on locking of caches.
 
 ### Operation
 
-```
+```java
 AssertLOCK#(DurationOfAccompaningInstruction);
 ```
 

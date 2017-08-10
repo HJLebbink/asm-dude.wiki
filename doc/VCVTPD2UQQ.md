@@ -64,7 +64,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VCVTPD2UQQ (EVEX encoded versions) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL == 512) AND (EVEX.b == 1) 
@@ -118,7 +118,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTPD2UQQ __m512i _mm512_cvtpd_epu64( __m512d a);
 VCVTPD2UQQ __m512i _mm512_mask_cvtpd_epu64( __m512i s, __mmask8 k, __m512d a);
 VCVTPD2UQQ __m512i _mm512_maskz_cvtpd_epu64( __mmask8 k, __m512d a);

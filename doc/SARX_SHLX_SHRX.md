@@ -99,7 +99,7 @@ SARX,SHRX, and SHLX instructions do not update flags.
 
 ### Operation
 
-```
+```java
 TEMP ← SRC1;
 IF VEX.W1 and CS.L = 1
 THEN
@@ -131,7 +131,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Auto-generated from high-level language.
 ```
 

@@ -66,7 +66,7 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VCVTTPD2UDQ (EVEX encoded versions) when src2 operand is a register
 (KL, VL) = (2, 128), (4, 256),(8, 512)
 FOR j ← 0 TO KL-1
@@ -117,7 +117,7 @@ DEST[MAX_VL-1:VL/2] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTTPD2UDQ __m256i _mm512_cvttpd_epu32( __m512d a);
 VCVTTPD2UDQ __m256i _mm512_mask_cvttpd_epu32( __m256i s, __mmask8 k, __m512d a);
 VCVTTPD2UDQ __m256i _mm512_maskz_cvttpd_epu32( __mmask8 k, __m512d a);

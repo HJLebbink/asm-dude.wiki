@@ -57,7 +57,7 @@ This instruction does not cause any memory access, and does not read or write an
 
 ### Operation
 
-```
+```java
 BNDCL BND, reg
 IF reg < BND.LB Then
     BNDSTATUS ← 01H; 
@@ -73,7 +73,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BNDCL void   _bnd_chk_ptr_lbounds(const void *q)
 ```
 

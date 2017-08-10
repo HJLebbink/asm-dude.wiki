@@ -122,23 +122,23 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 	</tr>
 	<tr>
 		<td colspan=2>55</td>
-		<td colspan=3>47</td>
+		<td colspan=3>55 47</td>
 		<td colspan=4>39</td>
 		<td colspan=20 rowspan=17>Src1 stationary dword 1 32 _ abs 31 _ abs 47 39 31 23 16 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs + 47 31</td>
 		<td colspan=3>23</td>
-		<td colspan=4>15</td>
-		<td colspan=6>7</td>
-		<td colspan=11 rowspan=19>Src1 stationary dword 0 0 _ abs 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs + 0</td>
+		<td colspan=4>23 15</td>
+		<td colspan=6>7 0</td>
+		<td colspan=11 rowspan=19>Src1 stationary dword 0 0 _ abs 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ _ abs _ abs _ abs + 0</td>
 	</tr>
 	<tr>
-		<td colspan=2></td>
-		<td colspan=2></td>
-		<td colspan=5></td>
-		<td colspan=2></td>
-		<td colspan=3></td>
-		<td colspan=3></td>
-		<td colspan=6></td>
-		<td colspan=4></td>
+		<td colspan=2>63 55</td>
+		<td colspan=2>55 47</td>
+		<td colspan=5>47</td>
+		<td colspan=2>39 32</td>
+		<td colspan=3>_</td>
+		<td colspan=3>_</td>
+		<td colspan=6>_</td>
+		<td colspan=4>_</td>
 	</tr>
 	<tr>
 	</tr>
@@ -169,28 +169,28 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 	</tr>
 	<tr>
 		<td colspan=3 rowspan=2>55</td>
-		<td colspan=3 rowspan=2>47</td>
+		<td colspan=3 rowspan=2>55 47</td>
 		<td colspan=2 rowspan=2>39</td>
-		<td colspan=19 rowspan=10>Src1 stationary dword 1 32 _ abs 31 15</td>
+		<td colspan=19 rowspan=10>Src1 stationary dword 1 39 32 _ abs 31 31 15</td>
 	</tr>
 	<tr>
 		<td colspan=4 rowspan=2>23</td>
-		<td colspan=2 rowspan=2>15</td>
-		<td colspan=3 rowspan=2>7</td>
-		<td colspan=3 rowspan=11>0 Src1 stationary dword 0 _ abs</td>
+		<td colspan=2 rowspan=2>23 15</td>
+		<td colspan=3 rowspan=2>7 0</td>
+		<td colspan=3 rowspan=11>0 Src1 stationary dword 0 _ abs 0</td>
 	</tr>
 	<tr>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
+		<td colspan=2 rowspan=2>_</td>
+		<td colspan=2 rowspan=2>_</td>
+		<td colspan=2 rowspan=2>_</td>
+		<td colspan=2 rowspan=2>_</td>
+		<td colspan=2 rowspan=2>_</td>
 	</tr>
 	<tr>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
+		<td colspan=4 rowspan=2>_</td>
+		<td colspan=3 rowspan=2>_</td>
+		<td colspan=2 rowspan=2>_</td>
+		<td colspan=3 rowspan=2>_</td>
 		<td colspan=2 rowspan=9>Src1 stationary dword 0</td>
 	</tr>
 	<tr>
@@ -229,7 +229,7 @@ Figure 5-8.  64-bit Super Block of SAD Operation in VDBPSADBW
 
 ### Operation
 
-```
+```java
 VDBPSADBW (EVEX encoded versions)
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 Selection of quadruplets:
@@ -277,7 +277,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VDBPSADBW __m512i _mm512_dbsad_epu8(__m512i a, __m512i b);
 VDBPSADBW __m512i _mm512_mask_dbsad_epu8(__m512i s, __mmask32 m, __m512i a, __m512i b);
 VDBPSADBW __m512i _mm512_maskz_dbsad_epu8(__mmask32 m, __m512i a, __m512i b);

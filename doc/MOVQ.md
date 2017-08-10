@@ -133,7 +133,7 @@ If VMOVQ is encoded with VEX.L= 1, an attempt to execute the instruction encoded
 
 ### Operation
 
-```
+```java
 MOVQ instruction when operating on MMX technology registers and memory locations:
     DEST ← SRC;
 MOVQ instruction when source and destination operands are XMM registers:
@@ -175,7 +175,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVQ __m128i _mm_loadu_si64( void * s);
 VMOVQ void _mm_storeu_si64( void * d, __m128i s);
 MOVQ

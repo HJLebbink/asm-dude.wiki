@@ -65,7 +65,7 @@ or a 256-bit memory location. The destination operand is a YMM register.
 
 ### Operation
 
-```
+```java
 VPBLENDD (VEX.256 encoded version)
 IF (imm8[0] == 1) THEN DEST[31:0] ← SRC2[31:0]
 ELSE DEST[31:0] ← SRC1[31:0]
@@ -97,7 +97,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPBLENDD:
 __m128i _mm_blend_epi32 (__m128i v1, __m128i v2, const int mask)
 VPBLENDD:

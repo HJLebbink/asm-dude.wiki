@@ -134,7 +134,7 @@ Figure 4-3.  MOVSHDUP Operation
 
 ### Operation
 
-```
+```java
 VMOVSHDUP (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 TMP_SRC[31:0] ← SRC[63:32]
@@ -198,7 +198,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVSHDUP __m512 _mm512_movehdup_ps( __m512 a);
 VMOVSHDUP __m512 _mm512_mask_movehdup_ps(__m512 s, __mmask16 k, __m512 a);
 VMOVSHDUP __m512 _mm512_maskz_movehdup_ps( __mmask16 k, __m512 a);

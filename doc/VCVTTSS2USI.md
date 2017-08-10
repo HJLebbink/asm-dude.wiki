@@ -62,7 +62,7 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VCVTTSS2USI (EVEX encoded version)
 IF 64-bit Mode and OperandSize = 64
 THEN
@@ -74,7 +74,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTTSS2USI unsigned int _mm_cvttss_u32( __m128 a);
 VCVTTSS2USI unsigned int _mm_cvtt_roundss_u32( __m128 a, int sae);
 VCVTTSS2USI unsigned __int64 _mm_cvttss_u64( __m128 a);

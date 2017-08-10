@@ -235,7 +235,7 @@ Table 5-14. Comparison Result of Equal-Magnitude Input Cases for MIN_ABS and MAX
 
 ### Operation
 
-```
+```java
 RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 {
     // Check if SNAN and report IE, see also Table 5-12
@@ -315,7 +315,7 @@ the result of VRANGE will be the maximal value of +1023.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRANGEPD __m512d _mm512_range_pd ( __m512d a, __m512d b, int imm);
 VRANGEPD __m512d _mm512_range_round_pd ( __m512d a, __m512d b, int imm, int sae);
 VRANGEPD __m512d _mm512_mask_range_pd (__m512 ds, __mmask8 k, __m512d a, __m512d b, int imm);

@@ -121,7 +121,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VCVTSI2SD (EVEX encoded version)
 IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
@@ -158,7 +158,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTSI2SD __m128d _mm_cvti32_sd(__m128d s, int a);
 VCVTSI2SD __m128d _mm_cvt_roundi32_sd(__m128d s, int a, int r);
 VCVTSI2SD __m128d _mm_cvti64_sd(__m128d s, __int64 a);

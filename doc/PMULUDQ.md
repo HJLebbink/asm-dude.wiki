@@ -148,7 +148,7 @@ bit granularity.
 
 ### Operation
 
-```
+```java
 PMULUDQ (with 64-Bit operands)
     DEST[63:0] ← DEST[31:0] ∗ SRC[31:0];
 PMULUDQ (with 128-Bit operands)
@@ -188,7 +188,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMULUDQ __m512i _mm512_mul_epu32(__m512i a, __m512i b);
 VPMULUDQ __m512i _mm512_mask_mul_epu32(__m512i s, __mmask8 k, __m512i a, __m512i b);
 VPMULUDQ __m512i _mm512_maskz_mul_epu32( __mmask8 k, __m512i a, __m512i b);

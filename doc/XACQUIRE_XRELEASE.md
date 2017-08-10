@@ -91,7 +91,7 @@ prior hardware, according to
 
 ### Operation
 
-```
+```java
 XACQUIRE
 IF XACQUIRE-enabled instruction
     THEN

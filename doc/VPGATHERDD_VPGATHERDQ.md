@@ -134,7 +134,7 @@ ignored.
 
 ### Operation
 
-```
+```java
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
@@ -172,7 +172,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPGATHERDD __m512i _mm512_i32gather_epi32( __m512i vdx, void * base, int scale);
 VPGATHERDD __m512i _mm512_mask_i32gather_epi32(__m512i s, __mmask16 k, __m512i vdx, void * base, int scale);
 VPGATHERDD __m256i _mm256_mmask_i32gather_epi32(__m256i s, __mmask8 k, __m256i vdx, void * base, int scale);

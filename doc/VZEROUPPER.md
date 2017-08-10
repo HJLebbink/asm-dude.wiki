@@ -55,7 +55,7 @@ mode only the lower 8 registers are modified.
 
 ### Operation
 
-```
+```java
 VZEROUPPER 
 IF (64-bit mode)
     YMM0[VLMAX-1:128] ← 0
@@ -89,7 +89,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VZEROUPPER:
  _mm256_zeroupper()
 ```

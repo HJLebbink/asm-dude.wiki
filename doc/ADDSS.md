@@ -92,7 +92,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VADDSS (EVEX encoded versions)
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
@@ -125,7 +125,7 @@ DEST[MAX_VL-1:32] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VADDSS __m128 _mm_mask_add_ss (__m128 s, __mmask8 k, __m128 a, __m128 b);
 VADDSS __m128 _mm_maskz_add_ss (__mmask8 k, __m128 a, __m128 b);
 VADDSS __m128 _mm_add_round_ss (__m128 a, __m128 b, int);

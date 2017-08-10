@@ -123,7 +123,7 @@ near returns, not far returns; the default operation size of far returns is 32 b
 
 ### Operation
 
-```
+```java
 (* Near return *)
 IF instruction = near return 
     THEN;

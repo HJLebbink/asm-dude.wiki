@@ -49,7 +49,7 @@ ally executing RTM region or a transactionally executing HLE region, then the ZF
 
 ### Operation
 
-```
+```java
 XTEST
 IF (RTM_ACTIVE = 1 OR HLE_ACTIVE = 1)
     THEN
@@ -68,7 +68,7 @@ AF, flags are cleared.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XTEST:
 int _xtest( void );
 ```

@@ -122,7 +122,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 IF PE = 0
     THEN GOTO REAL-ADDRESS-MODE;
 ELSIF (IA32_EFER.LMA = 0)

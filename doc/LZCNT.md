@@ -86,7 +86,7 @@ In 64-bit mode 64-bit operand size requires REX.W=1.
 
 ### Operation
 
-```
+```java
 temp ← OperandSize - 1
 DEST ← 0
 WHILE (temp >= 0) AND (Bit(SRC, temp) = 0)
@@ -115,7 +115,7 @@ to 1 if input was zero and cleared otherwise. OF, SF, PF and AF flags are undefi
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 LZCNT:
 unsigned __int32 _lzcnt_u32(unsigned __int32 src);
 LZCNT:

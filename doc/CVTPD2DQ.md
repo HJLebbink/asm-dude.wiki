@@ -140,7 +140,7 @@ Figure 3-12.  VCVTPD2DQ (VEX.256 encoded version)
 
 ### Operation
 
-```
+```java
 VCVTPD2DQ (EVEX encoded versions) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) 
@@ -211,7 +211,7 @@ DEST[MAX_VL-1:128] (unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTPD2DQ __m256i _mm512_cvtpd_epi32( __m512d a);
 VCVTPD2DQ __m256i _mm512_mask_cvtpd_epi32( __m256i s, __mmask8 k, __m512d a);
 VCVTPD2DQ __m256i _mm512_maskz_cvtpd_epi32( __mmask8 k, __m512d a);

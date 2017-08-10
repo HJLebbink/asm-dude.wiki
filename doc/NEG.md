@@ -91,7 +91,7 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 IF DEST = 0 
     THEN CF ← 0;
     ELSE CF ← 1; 

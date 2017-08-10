@@ -130,7 +130,7 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 PHSUBW (with 64-bit operands) 
     mm1[15-0] = mm1[15-0] - mm1[31-16]; 
     mm1[31-16] = mm1[47-32] - mm1[63-48]; 

@@ -85,7 +85,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 (V)UCOMISS (all versions)
 RESULT ←UnorderedCompare(DEST[31:0] <> SRC[31:0]) {
 (* Set EFLAGS *) CASE (RESULT) OF
@@ -99,7 +99,7 @@ OF, AF, SF ← 0; }
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VUCOMISS
 int _mm_comi_round_ss(__m128 a, __m128 b, int imm, int sae); 
 UCOMISS

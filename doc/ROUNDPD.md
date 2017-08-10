@@ -141,7 +141,7 @@ Table 4-18.  Rounding Modes and Encoding of Rounding Control (RC) Field
 
 ### Operation
 
-```
+```java
 IF (imm[2] = ‘1) 
     THEN 
             // rounding mode is determined by MXCSR.RC 
@@ -169,7 +169,7 @@ DEST[255:192] ← RoundToInteger(SRC[255:192] ], ROUND_CONTROL)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 __m128 _mm_round_pd(__m128d s1, int iRoundMode);
 __m128 _mm_floor_pd(__m128d s1);
 __m128 _mm_ceil_pd(__m128d s1)

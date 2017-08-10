@@ -105,7 +105,7 @@ wise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 PINSRW (with 64-bit source operand)
     SEL ← COUNT AND 3H;
         CASE (Determine word position) OF
@@ -146,7 +146,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PINSRW:
  __m64 _mm_insert_pi16 (__m64 a, int d, int n)
 PINSRW:

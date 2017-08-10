@@ -455,7 +455,7 @@ VEX.vvvv/EVEX.vvvv encodes the destination register.
 
 ### Operation
 
-```
+```java
 PSLLW (with 64-bit operand)
     IF (COUNT > 15)
     THEN 

@@ -114,7 +114,7 @@ for VPEXTRW is 64 bits, the bits above the least significant byte/word/dword dat
 
 ### Operation
 
-```
+```java
 IF (DEST = Mem16)
 THEN
     SEL ← COUNT[2:0];
@@ -164,7 +164,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PEXTRW:
 int _mm_extract_pi16 (__m64 a, int n)
 PEXTRW:

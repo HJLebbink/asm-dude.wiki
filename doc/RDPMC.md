@@ -228,7 +228,7 @@ must be read with the RDMSR instruction.
 
 ### Operation
 
-```
+```java
 (* Intel processors that support architectural performance monitoring *)
 Most significant counter bit (MSCB) = 47
 IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))

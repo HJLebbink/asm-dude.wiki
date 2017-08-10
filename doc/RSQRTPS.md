@@ -92,7 +92,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 RSQRTPS (128-bit Legacy SSE version)
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC[31:0]))
 DEST[63:32] ← APPROXIMATE(1/SQRT(SRC1[63:32]))
@@ -118,7 +118,7 @@ DEST[255:224] ← APPROXIMATE(1/SQRT(SRC2[255:224]))
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RSQRTPS:
 __m128 _mm_rsqrt_ps(__m128 a)
 RSQRTPS:

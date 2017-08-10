@@ -49,7 +49,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 TOP ← TOP − 1;
 ST(0) ← ConvertToDoubleExtendedPrecisionFP(SRC);
 ```

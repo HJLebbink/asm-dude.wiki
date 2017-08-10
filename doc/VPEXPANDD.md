@@ -74,7 +74,7 @@ instead of the size of the full vector.
 
 ### Operation
 
-```
+```java
 VPEXPANDD (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 k ← 0
@@ -99,7 +99,7 @@ DEST[MAX_VL-1:VL] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPEXPANDD __m512i _mm512_mask_expandloadu_epi32(__m512i s, __mmask16 k, void * a);
 VPEXPANDD __m512i _mm512_maskz_expandloadu_epi32( __mmask16 k, void * a);
 VPEXPANDD __m512i _mm512_mask_expand_epi32(__m512i s, __mmask16 k, __m512i a);

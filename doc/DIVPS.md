@@ -115,7 +115,7 @@ ZMM register destination are unmodified.
 
 ### Operation
 
-```
+```java
 VDIVPS (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND SRC2 *is a register*
@@ -171,7 +171,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VDIVPS __m512 _mm512_div_ps( __m512 a, __m512 b);
 VDIVPS __m512 _mm512_mask_div_ps(__m512 s, __mmask16 k, __m512 a, __m512 b);
 VDIVPS __m512 _mm512_maskz_div_ps(__mmask16 k, __m512 a, __m512 b);

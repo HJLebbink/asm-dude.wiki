@@ -100,7 +100,7 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 PHADDSW (with 64-bit operands)
     mm1[15-0]  = SaturateToSignedWord((mm1[31-16] + mm1[15-0]); 
     mm1[31-16] = SaturateToSignedWord(mm1[63-48] + mm1[47-32]);
@@ -146,7 +146,7 @@ DEST[255:240] = SaturateToSignedWord(SRC2[255:240] + SRC2[239:224])
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PHADDSW:
  __m64 _mm_hadds_pi16 (__m64 a, __m64 b)
 (V)PHADDSW:

@@ -68,7 +68,7 @@ QuarkTM X1000 processor.
 
 ### Operation
 
-```
+```java
 DEST[FPUControlWord] ← FPUControlWord;
 DEST[FPUStatusWord] ← FPUStatusWord;
 DEST[FPUTagWord] ← FPUTagWord;

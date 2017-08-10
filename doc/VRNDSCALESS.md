@@ -91,7 +91,7 @@ Handling of special case of input values are listed in Table 5-22.
 
 ### Operation
 
-```
+```java
 RoundToIntegerSP(SRC[31:0], imm8[7:0]) {
     if (imm8[2] = 1)
         rounding_direction ← MXCSR:RC
@@ -139,7 +139,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRNDSCALESS __m128 _mm_roundscale_ss ( __m128 a, __m128 b, int imm);
 VRNDSCALESS __m128 _mm_roundscale_round_ss ( __m128 a, __m128 b, int imm, int sae);
 VRNDSCALESS __m128 _mm_mask_roundscale_ss (__m128 s, __mmask8 k, __m128 a, __m128 b, int imm);

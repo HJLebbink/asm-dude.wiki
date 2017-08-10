@@ -249,7 +249,7 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions wil
 
 ### Operation
 
-```
+```java
 PABSB with 128 bit operands:
     Unsigned DEST[7:0] ←ABS(SRC[7: 0]) 
     Repeat operation for 2nd through 15th bytes 

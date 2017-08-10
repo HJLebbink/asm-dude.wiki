@@ -106,7 +106,7 @@ Table 5-33. Additional VSCALEFPS/SS Special Cases
 
 ### Operation
 
-```
+```java
 SCALE(SRC1, SRC2)
             ; Check for denormal operands
 {
@@ -147,7 +147,7 @@ DEST[MAX_VL-1:VL] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSCALEFPS __m512 _mm512_scalef_round_ps(__m512 a, __m512 b, int);
 VSCALEFPS __m512 _mm512_mask_scalef_round_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int);
 VSCALEFPS __m512 _mm512_maskz_scalef_round_ps(__mmask16 k, __m512 a, __m512 b, int);

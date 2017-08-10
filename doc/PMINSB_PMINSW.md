@@ -168,7 +168,7 @@ based on writemask k1.
 
 ### Operation
 
-```
+```java
 PMINSW (64-bit operands)
     IF DEST[15:0] < SRC[15:0] THEN
         DEST[15:0] ← DEST[15:0];
@@ -289,7 +289,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMINSB __m512i _mm512_min_epi8( __m512i a, __m512i b);
 VPMINSB __m512i _mm512_mask_min_epi8(__m512i s, __mmask64 k, __m512i a, __m512i b);
 VPMINSB __m512i _mm512_maskz_min_epi8( __mmask64 k, __m512i a, __m512i b);

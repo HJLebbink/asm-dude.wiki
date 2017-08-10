@@ -99,7 +99,7 @@ able in earlier IA-32 processors.
 
 ### Operation
 
-```
+```java
 IF condition TRUE
     THEN ST(0) ← ST(i);
 FI;

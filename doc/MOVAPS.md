@@ -187,7 +187,7 @@ unchanged.
 
 ### Operation
 
-```
+```java
 VMOVAPS (EVEX encoded versions, register-copy form)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -248,7 +248,7 @@ DEST[127:0] ← SRC[127:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVAPS __m512 _mm512_load_ps( void * m);
 VMOVAPS __m512 _mm512_mask_load_ps(__m512 s, __mmask16 k, void * m);
 VMOVAPS __m512 _mm512_maskz_load_ps( __mmask16 k, void * m);

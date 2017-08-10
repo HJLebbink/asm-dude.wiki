@@ -136,7 +136,7 @@ reg_field, and the destination memory location is encoded in rm_field.
 
 ### Operation
 
-```
+```java
 VPMASKMOVD - 256-bit load
 DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0 
 DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0 
@@ -187,7 +187,7 @@ IF (SRC1[127]) DEST[127:64] ←SRC2[127:64]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMASKMOVD: __m256i _mm256_maskload_epi32(int const *a, __m256i mask)
 VPMASKMOVD: void    _mm256_maskstore_epi32(int *a, __m256i mask, __m256i b)
 VPMASKMOVQ: __m256i _mm256_maskload_epi64(__int64 const *a, __m256i mask);

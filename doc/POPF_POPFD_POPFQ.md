@@ -552,7 +552,7 @@ NOTES:
 
 ### Operation
 
-```
+```java
 IF VM = 0 (* Not in Virtual-8086 Mode *)
     THEN IF CPL = 0
         THEN

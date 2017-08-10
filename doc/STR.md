@@ -61,7 +61,7 @@ The STR instruction is useful only in operating-system software. It can only be 
 
 ### Operation
 
-```
+```java
 DEST ← TR(SegmentSelector);
 ```
 

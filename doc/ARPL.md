@@ -71,7 +71,7 @@ tion.
 
 ### Operation
 
-```
+```java
 IF 64-BIT MODE
     THEN
         See MOVSXD;

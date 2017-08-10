@@ -89,7 +89,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 VTESTPS (128-bit version)
 TEMP[127:0] ← SRC[127:0] AND DEST[127:0]
 IF (TEMP[31] = TEMP[63] = TEMP[95] = TEMP[127] = 0)
@@ -138,7 +138,7 @@ AF ← OF ← PF ← SF ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VTESTPS
 int _mm256_testz_ps (__m256 s1, __m256 s2);
 int _mm256_testc_ps (__m256 s1, __m256 s2);

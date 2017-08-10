@@ -62,14 +62,14 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 
 ### Operation
 
-```
+```java
 DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_Integer(SRC[31:0]);
 DEST[63:32] ← Convert_Single_Precision_Floating_Point_To_Integer(SRC[63:32]);
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 CVTPS2PI:
 __m64 _mm_cvtps_pi32(__m128 a)
 ```

@@ -73,13 +73,13 @@ in the range 8-F.
 
 ### Operation
 
-```
+```java
 Wait_On_Following_Instructions_Until(preceding_instructions_complete);
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_lfence(void)
 Exceptions (All Modes of Operation)
 #UD 

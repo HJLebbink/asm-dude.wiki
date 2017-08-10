@@ -62,13 +62,13 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 m32 ← MXCSR;
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 _mm_getcsr(void)
 ```
 

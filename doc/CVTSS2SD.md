@@ -92,7 +92,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VCVTSS2SD (EVEX encoded version)
 IF k1[0] or *no writemask*
             DEST[63:0] ← Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC2[31:0]);
@@ -119,7 +119,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTSS2SD __m128d _mm_cvt_roundss_sd(__m128d a, __m128 b, int r);
 VCVTSS2SD __m128d _mm_mask_cvt_roundss_sd(__m128d s, __mmask8 m, __m128d a,__m128 b, int r);
 VCVTSS2SD __m128d _mm_maskz_cvt_roundss_sd(__mmask8 k, __m128d a, __m128 a, int r);

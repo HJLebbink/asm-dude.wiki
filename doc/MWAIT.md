@@ -150,7 +150,7 @@ IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 ### Operation
 
-```
+```java
 (* MWAIT takes the argument in EAX as a hint extension and is architected to take the argument in ECX as an instruction extension 
 MWAIT EAX, ECX *)
 {
@@ -162,7 +162,7 @@ Set the state of Monitor Hardware as triggered;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MWAIT:
 void _mm_mwait(unsigned extensions, unsigned hints)
 Example

@@ -52,7 +52,7 @@ CPL > 0 cause \#UD.
 
 ### Operation
 
-```
+```java
 EFLAGS.AC ← 0;
 ```
 

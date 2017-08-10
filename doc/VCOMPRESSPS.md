@@ -70,7 +70,7 @@ instead of the size of the full vector.
 
 ### Operation
 
-```
+```java
 VCOMPRESSPS (EVEX encoded versions) store form
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 SIZE ←32
@@ -104,7 +104,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCOMPRESSPS __m512 _mm512_mask_compress_ps( __m512 s, __mmask16 k, __m512 a);
 VCOMPRESSPS __m512 _mm512_maskz_compress_ps( __mmask16 k, __m512 a);
 VCOMPRESSPS void _mm512_mask_compressstoreu_ps( void * d, __mmask16 k, __m512 a);

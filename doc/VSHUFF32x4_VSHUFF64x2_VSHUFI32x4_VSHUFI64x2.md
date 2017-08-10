@@ -114,7 +114,7 @@ The writemask updates the destination operand with the granularity of 32/64-bit 
 
 ### Operation
 
-```
+```java
 Select2(SRC, control) {
 CASE (control[0]) OF
     0:  TMP ← SRC[127:0];
@@ -271,7 +271,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSHUFI32x4 __m512i _mm512_shuffle_i32x4(__m512i a, __m512i b, int imm);
 VSHUFI32x4 __m512i _mm512_mask_shuffle_i32x4(__m512i s, __mmask16 k, __m512i a, __m512i b, int imm);
 VSHUFI32x4 __m512i _mm512_maskz_shuffle_i32x4( __mmask16 k, __m512i a, __m512i b, int imm);

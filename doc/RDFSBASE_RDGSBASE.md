@@ -76,7 +76,7 @@ This instruction is supported only in 64-bit mode.
 
 ### Operation
 
-```
+```java
 DEST ← FS/GS segment base address;
 ```
 
@@ -88,7 +88,7 @@ None
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RDFSBASE:
 unsigned int _readfsbase_u32(void );
 RDFSBASE: 

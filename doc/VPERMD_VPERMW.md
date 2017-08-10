@@ -112,7 +112,7 @@ EVEX.128 encoded versions: Bits (MAX_VL-1:128) of the corresponding ZMM register
 
 ### Operation
 
-```
+```java
 VPERMD (EVEX encoded versions)
 (KL, VL) = (8, 256), (16, 512)
 IF VL = 256 THEN n ← 2; FI;
@@ -172,7 +172,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMD __m512i _mm512_permutexvar_epi32( __m512i idx, __m512i a);
 VPERMD __m512i _mm512_mask_permutexvar_epi32(__m512i s, __mmask16 k, __m512i idx, __m512i a);
 VPERMD __m512i _mm512_maskz_permutexvar_epi32( __mmask16 k, __m512i idx, __m512i a);

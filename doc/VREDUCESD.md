@@ -71,7 +71,7 @@ Handling of special case of input values are listed in Table 5-21.
 
 ### Operation
 
-```
+```java
 ReduceArgumentDP(SRC[63:0], imm8[7:0])
 {
     // Check for NaN
@@ -104,7 +104,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VREDUCESD __m128d _mm_mask_reduce_sd( __m128d a, __m128d b, int imm, int sae)
 VREDUCESD __m128d _mm_mask_reduce_sd(__m128d s, __mmask16 k, __m128d a, __m128d b, int imm, int sae)
 VREDUCESD __m128d _mm_maskz_reduce_sd(__mmask16 k, __m128d a, __m128d b, int imm, int sae)

@@ -55,7 +55,7 @@ XEND executed outside a transactional region will cause a \#GP (General Protecti
 
 ### Operation
 
-```
+```java
 XEND
 IF (RTM_ACTIVE = 0) THEN
     SIGNAL #GP
@@ -94,7 +94,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XEND:
 void _xend( void );
 ```

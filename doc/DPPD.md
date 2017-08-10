@@ -88,7 +88,7 @@ If VDPPD is encoded with VEX.L= 1, an attempt to execute the instruction encoded
 
 ### Operation
 
-```
+```java
 DP_primitive (SRC1, SRC2)
 IF (imm8[4] = 1) 
     THEN Temp1[63:0] ← DEST[63:0] * SRC[63:0]; // update SIMD exception flags
@@ -120,7 +120,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 DPPD:
 __m128d _mm_dp_pd ( __m128d a, __m128d b, const int mask);
 ```

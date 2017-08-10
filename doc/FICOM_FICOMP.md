@@ -98,7 +98,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 CASE (relation of operands) OF
     ST(0) > SRC:
                     C3, C2, C0 ← 000;

@@ -76,7 +76,7 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ### Operation
 
-```
+```java
 IF HW_NRND_GEN.ready = 1
     THEN 
         CASE of
@@ -104,7 +104,7 @@ are set to 0.
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RDSEED int _rdseed16_step( unsigned short * );
 RDSEED int _rdseed32_step( unsigned int * );
 RDSEED int _rdseed64_step( unsigned __int64 *);

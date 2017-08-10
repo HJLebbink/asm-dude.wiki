@@ -49,13 +49,13 @@ is in the range 0-7.
 
 ### Operation
 
-```
+```java
 Wait_On_Following_Loads_And_Stores_Until(preceding_loads_and_stores_globally_visible);
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_mfence(void)
 Exceptions (All Modes of Operation)
 #UD 

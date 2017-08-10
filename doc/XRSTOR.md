@@ -101,7 +101,7 @@ XRSTOR_INFO.
 
 ### Operation
 
-```
+```java
 RFBM ← XCR0 AND EDX:EAX;
                             /* bitwise logical AND */
 COMPMASK ← XCOMP_BV field from XSAVE header;
@@ -211,7 +211,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XRSTOR:
 void _xrstor( void * , unsigned __int64);
 XRSTOR:

@@ -101,7 +101,7 @@ xmm1
 
 ### Operation
 
-```
+```java
 ADDSUBPD (128-bit Legacy SSE version)
 DEST[63:0] ← DEST[63:0] - SRC[63:0]
 DEST[127:64] ← DEST[127:64] + SRC[127:64]
@@ -119,15 +119,19 @@ DEST[255:192] ← SRC1[255:192] + SRC2[255:192]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ADDSUBPD:
 __m128d _mm_addsub_pd(__m128d a, __m128d b)
 VADDSUBPD:
 __m256d _mm256_addsub_pd (__m256d a, __m256d b)
-Exceptions
-When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection 
-exception (#GP) will be generated.
 ```
+
+### Exceptions
+
+
+When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection
+exception (\#GP) will be generated.
+
 
 ### SIMD Floating-Point Exceptions
 

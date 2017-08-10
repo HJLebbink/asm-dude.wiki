@@ -189,7 +189,7 @@ unchanged.
 
 ### Operation
 
-```
+```java
 VMOVAPD (EVEX encoded versions, register-copy form)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -250,7 +250,7 @@ DEST[127:0] ← SRC[127:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVAPD __m512d _mm512_load_pd( void * m);
 VMOVAPD __m512d _mm512_mask_load_pd(__m512d s, __mmask8 k, void * m);
 VMOVAPD __m512d _mm512_maskz_load_pd( __mmask8 k, void * m);

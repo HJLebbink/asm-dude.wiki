@@ -341,7 +341,7 @@ gives an example of shifting words in a 64-bit operand.)
 	<tr>
 		<td colspan=3 rowspan=4></td>
 		<td colspan=3 rowspan=4></td>
-		<td colspan=3 rowspan=4></td>
+		<td colspan=3 rowspan=4>X1 >> COUNT</td>
 		<td colspan=3 rowspan=4></td>
 	</tr>
 	<tr>
@@ -400,7 +400,7 @@ VEX.vvvv/EVEX.vvvv encodes the destination register.
 
 ### Operation
 
-```
+```java
 PSRAW (with 64-bit operand)
     IF (COUNT > 15)
         THEN COUNT ← 16;

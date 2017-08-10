@@ -88,7 +88,7 @@ In 64-bit mode, the memory address is specified by DS:RDI.
 
 ### Operation
 
-```
+```java
 IF (MASK[7] = 1)
     THEN DEST[DI/EDI] ← SRC[7:0] ELSE (* Memory location unchanged *); FI;
 IF (MASK[15] = 1) 
@@ -100,7 +100,7 @@ IF (MASK[63] = 1)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _mm_maskmove_si64(__m64d, __m64n, char * p)
 ```
 

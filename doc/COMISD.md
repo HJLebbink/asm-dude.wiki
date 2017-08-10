@@ -85,7 +85,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 COMISD (all versions)
 RESULT ←OrderedCompare(DEST[63:0] <> SRC[63:0]) {
 (* Set EFLAGS *) CASE (RESULT) OF
@@ -99,7 +99,7 @@ OF, AF, SF ←0; }
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCOMISD int _mm_comi_round_sd(__m128d a, __m128d b, int imm, int sae); 
 VCOMISD int _mm_comieq_sd (__m128d a, __m128d b)
 VCOMISD int _mm_comilt_sd (__m128d a, __m128d b)

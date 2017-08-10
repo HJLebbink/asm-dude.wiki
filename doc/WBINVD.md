@@ -75,7 +75,7 @@ processor.
 
 ### Operation
 
-```
+```java
 WriteBack(InternalCaches);
 Flush(InternalCaches);
 SignalWriteBack(ExternalCaches);

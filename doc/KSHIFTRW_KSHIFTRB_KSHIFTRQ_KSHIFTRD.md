@@ -70,7 +70,7 @@ zero-extended. The destination is set to zero if the count value is greater than
 
 ### Operation
 
-```
+```java
 KSHIFTRW
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
@@ -102,7 +102,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Compiler auto generates KSHIFTRW when needed.
 ```
 

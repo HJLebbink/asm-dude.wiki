@@ -87,7 +87,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b otherwise 
 
 ### Operation
 
-```
+```java
 IF (imm[2] = ‘1) 
     THEN 
             // rounding mode is determined by MXCSR.RC 
@@ -127,7 +127,7 @@ DEST[255:224] ← RoundToInteger(SRC[255:224] ], ROUND_CONTROL)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 __m128 _mm_round_ps(__m128 s1, int iRoundMode);
 __m128 _mm_floor_ps(__m128 s1);
 __m128 _mm_ceil_ps(__m128 s1)

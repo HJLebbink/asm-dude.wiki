@@ -44,7 +44,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 TEMP ← Significand(ST(0));
 ST(0) ← Exponent(ST(0));
 TOP← TOP − 1;

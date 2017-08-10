@@ -256,13 +256,13 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 DEST ← DEST + SRC + CF;
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ADC:
 extern unsigned char _addcarry_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *sum_out);
 ADC:

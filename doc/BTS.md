@@ -122,7 +122,7 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 CF ← Bit(BitBase, BitOffset);
 Bit(BitBase, BitOffset) ← 1;
 ```

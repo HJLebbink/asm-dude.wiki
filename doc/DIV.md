@@ -141,7 +141,7 @@ Table 3-15.  DIV Action
 
 ### Operation
 
-```
+```java
 IF SRC = 0
     THEN #DE; FI; (* Divide Error *) 
 IF OperandSize = 8 (* Word/Byte Operation *)

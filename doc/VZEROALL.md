@@ -51,7 +51,7 @@ mode only the lower 8 registers are modified.
 
 ### Operation
 
-```
+```java
 VZEROALL (VEX.256 encoded version)
 IF (64-bit mode)
     YMM0[VLMAX-1:0] ← 0
@@ -85,7 +85,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VZEROALL:
  _mm256_zeroall()
 ```

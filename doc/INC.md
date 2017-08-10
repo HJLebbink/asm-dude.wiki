@@ -116,7 +116,7 @@ additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 
 
 ### Operation
 
-```
+```java
 DEST ← DEST + 1;
 AFlags Affected
 The CF flag is not affected. The OF, SF, ZF, AF, and PF flags are set according to the result.

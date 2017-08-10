@@ -66,7 +66,7 @@ FP exceptions.
 
 ### Operation
 
-```
+```java
 // NormalizeExpTinySPFP(SRC[31:0]) is defined in the Operation section of VGETEXPPS
 // ConvertExpSPFP(SRC[31:0]) is defined in the Operation section of VGETEXPPS
 VGETEXPSS (EVEX encoded version) 
@@ -89,7 +89,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGETEXPSS __m128 _mm_getexp_ss( __m128 a, __m128 b);
 VGETEXPSS __m128 _mm_mask_getexp_ss(__m128 s, __mmask8 k, __m128 a, __m128 b);
 VGETEXPSS __m128 _mm_maskz_getexp_ss( __mmask8 k, __m128 a, __m128 b);

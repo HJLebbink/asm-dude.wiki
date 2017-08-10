@@ -145,7 +145,7 @@ the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 temp ← SRC1 - SRC2;
 SetStatusFlags(temp);
 IF (64-Bit Mode)

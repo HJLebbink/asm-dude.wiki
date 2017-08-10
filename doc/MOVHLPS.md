@@ -84,7 +84,7 @@ EVEX.L’L= 1 will cause an \#UD exception.
 
 ### Operation
 
-```
+```java
 MOVHLPS (128-bit two-argument form)
 DEST[63:0] ← SRC[127:64]
 DEST[MAX_VL-1:64] (Unmodified)
@@ -96,7 +96,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVHLPS __m128 _mm_movehl_ps(__m128 a, __m128 b)
 ```
 

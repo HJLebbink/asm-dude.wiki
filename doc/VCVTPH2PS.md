@@ -92,7 +92,7 @@ Figure 5-6.  VCVTPH2PS (128-bit Version)
 
 ### Operation
 
-```
+```java
 vCvt_h2s(SRC1[15:0])
 {
 RETURN Cvt_Half_Precision_To_Single_Precision(SRC1[15:0]);
@@ -141,7 +141,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTPH2PS __m512 _mm512_cvtph_ps( __m256i a);
 VCVTPH2PS __m512 _mm512_mask_cvtph_ps(__m512 s, __mmask16 k, __m256i a);
 VCVTPH2PS __m512 _mm512_maskz_cvtph_ps(__mmask16 k, __m256i a);

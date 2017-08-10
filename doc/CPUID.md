@@ -1761,7 +1761,7 @@ Table 3-13.  Processor Brand String Returned with Pentium 4 Processor
 	</tr>
 	<tr>
 		<td>80000002H</td>
-		<td>EAX = 20202020H EBX = 20202020H ECX = 20202020H EDX = 6E492020H</td>
+		<td>EAX = 20202020H EBX = 20202020H ECX = 20202020H EDX = 6E492020H “ “ “</td>
 		<td>” “ ” “ “ ” “nI  ”</td>
 	</tr>
 	<tr>
@@ -1907,7 +1907,7 @@ Intel486 processor.
 
 ### Operation
 
-```
+```java
 IA32_BIOS_SIGN_ID MSR ← Update with installed microcode revision number;
 CASE (EAX) OF
     EAX = 0:

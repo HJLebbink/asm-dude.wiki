@@ -90,7 +90,7 @@ general-protection (\#GP) exception. In 64-bit mode, the upper 32 bits of RDX an
 
 ### Operation
 
-```
+```java
 RFBM ← XCR0 AND EDX:EAX;
                             /* bitwise logical AND */
 TO_BE_SAVED ← RFBM AND XINUSE;
@@ -131,7 +131,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XSAVEC:
 void _xsavec( void * , unsigned __int64);
 XSAVEC64:

@@ -64,7 +64,7 @@ In 64-bit mode, the operand size is still fixed at 16 bits. The instruction refe
 
 ### Operation
 
-```
+```java
 IF SRC is a NULL selector
     THEN #GP(0);
 IF SRC(Offset) > descriptor table limit OR IF SRC(type) ≠ global

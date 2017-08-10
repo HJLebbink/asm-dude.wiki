@@ -174,7 +174,7 @@ section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 TEMP ← SRC1 AND SRC2;
 SF ← MSB(TEMP);
 IF TEMP = 0

@@ -50,7 +50,7 @@ Clears the CF flag in the EFLAGS register. Operation is the same in all modes.
 
 ### Operation
 
-```
+```java
 CF ← 0;
 ```
 

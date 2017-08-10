@@ -67,7 +67,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 AESKEYGENASSIST
 X3[31:0] ← SRC [127: 96];
 X2[31:0] ← SRC [95: 64];
@@ -94,7 +94,7 @@ DEST[VLMAX-1:128] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)AESKEYGENASSIST:
 __m128i _mm_aeskeygenassist (__m128i, const int)
 ```

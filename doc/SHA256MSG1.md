@@ -48,7 +48,7 @@ intermediate calculation for the next four SHA256 message dwords.
 
 ### Operation
 
-```
+```java
 SHA256MSG1 
 W4 ← SRC2[31: 0] ; 
 W3 ← SRC1[127:96] ; 
@@ -63,7 +63,7 @@ DEST[31:0] ← W0 + σ0( W1);
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA256MSG1: __m128i _mm_sha256msg1_epu32(__m128i, __m128i);
 ```
 

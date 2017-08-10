@@ -168,7 +168,7 @@ Figure 4-12.  PMULHUW and PMULHW Instruction Operation Using 64-bit Operands
 
 ### Operation
 
-```
+```java
 PMULHUW (with 64-bit operands)
     TEMP0[31:0] ← DEST[15:0] ∗ SRC[15:0]; (* Unsigned multiplication *)
     TEMP1[31:0] ← DEST[31:16] ∗ SRC[31:16];
@@ -272,7 +272,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMULHUW __m512i _mm512_mulhi_epu16(__m512i a, __m512i b);
 VPMULHUW __m512i _mm512_mask_mulhi_epu16(__m512i s, __mmask32 k, __m512i a, __m512i b);
 VPMULHUW __m512i _mm512_maskz_mulhi_epu16( __mmask32 k, __m512i a, __m512i b);

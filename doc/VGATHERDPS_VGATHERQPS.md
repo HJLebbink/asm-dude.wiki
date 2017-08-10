@@ -140,7 +140,7 @@ bits are ignored.
 
 ### Operation
 
-```
+```java
 DEST ← SRC1;
 BASE_ADDR: base register encoded in VSIB addressing;
 VINDEX: the vector index register encoded by VSIB addressing;
@@ -232,7 +232,7 @@ DEST[VLMAX-1:128] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGATHERDPS:
 __m128 _mm_i32gather_ps (float const * base, __m128i index, const int scale);
 VGATHERDPS:

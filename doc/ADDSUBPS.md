@@ -114,7 +114,7 @@ OM15992
 
 ### Operation
 
-```
+```java
 ADDSUBPS (128-bit Legacy SSE version)
 DEST[31:0] ← DEST[31:0] - SRC[31:0]
 DEST[63:32] ← DEST[63:32] + SRC[63:32]
@@ -140,15 +140,19 @@ DEST[255:224] ← SRC1[255:224] + SRC2[255:224].
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ADDSUBPS:
 __m128 _mm_addsub_ps(__m128 a, __m128 b)
 VADDSUBPS:
 __m256 _mm256_addsub_ps (__m256 a, __m256 b)
-Exceptions
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (#GP) will be generated.
 ```
+
+### Exceptions
+
+
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
+protection exception (\#GP) will be generated.
+
 
 ### SIMD Floating-Point Exceptions
 

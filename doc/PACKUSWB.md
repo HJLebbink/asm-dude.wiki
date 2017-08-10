@@ -125,7 +125,7 @@ upper bits (MAX_VL-1:128) of the corresponding register destination are unmodifi
 
 ### Operation
 
-```
+```java
 PACKUSWB (with 64-bit operands)
     DEST[7:0] ← SaturateSignedWordToUnsignedByte DEST[15:0]; 
     DEST[15:8] ← SaturateSignedWordToUnsignedByte DEST[31:16];

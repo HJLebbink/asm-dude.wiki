@@ -282,7 +282,7 @@ Figure 4-5.  256-bit VMPSADBW Operation
 
 ### Operation
 
-```
+```java
 VMPSADBW (VEX.256 encoded version)
 BLK2_OFFSET ← imm8[1:0]*32
 BLK1_OFFSET ← imm8[2]*32
@@ -520,7 +520,7 @@ DEST[VLMAX-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)MPSADBW:
  __m128i _mm_mpsadbw_epu8 (__m128i s1, __m128i s2, const int mask);
 VMPSADBW:

@@ -132,7 +132,7 @@ EVEX.L’L= 1 will cause an \#UD exception.
 
 ### Operation
 
-```
+```java
 MOVHPS (128-bit Legacy SSE load)
 DEST[63:0] (Unmodified)
 DEST[127:64] ← SRC[63:0]
@@ -147,7 +147,7 @@ DEST[63:0] ← SRC[127:64]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVHPS __m128 _mm_loadh_pi ( __m128 a, __m64 *p)
 MOVHPS void _mm_storeh_pi (__m64 *p, __m128 a)
 ```

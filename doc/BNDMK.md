@@ -63,7 +63,7 @@ The instruction causes an invalid-opcode exception (\#UD) if executed in 64-bit 
 
 ### Operation
 
-```
+```java
 BND.LB ← SRCMEM.base;
 IF 64-bit mode Then
     BND.UB ← NOT(LEA.64_bits(SRCMEM)); 
@@ -74,7 +74,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size); 
 ```
 

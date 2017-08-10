@@ -138,7 +138,7 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 ### Operation
 
-```
+```java
 HADDPD (128-bit Legacy SSE version)
 DEST[63:0] ← SRC1[127:64] + SRC1[63:0]
 DEST[127:64] ← SRC2[127:64] + SRC2[63:0]
@@ -156,17 +156,22 @@ DEST[255:192] ← SRC2[255:192] + SRC2[191:128]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VHADDPD: __m256d _mm256_hadd_pd (__m256d a, __m256d b);
 HADDPD:
 __m128d _mm_hadd_pd (__m128d a, __m128d b);
-Exceptions
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (#GP) will be generated. 
-Numeric Exceptions
-Overflow, Underflow, Invalid, Precision, Denormal
 ```
 
+### Exceptions
+
+
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
+protection exception (\#GP) will be generated.
+Numeric Exceptions
+Overflow, Underflow, Invalid, Precision, Denormal
+
+
 ### Other Exceptions
+
 
 See Exceptions Type 2.

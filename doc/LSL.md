@@ -124,7 +124,7 @@ Table 3-55.  Segment and Gate Descriptor Types
 
 ### Operation
 
-```
+```java
 IF SRC(Offset) > descriptor table limit
     THEN ZF ← 0; FI;
 Read segment descriptor;

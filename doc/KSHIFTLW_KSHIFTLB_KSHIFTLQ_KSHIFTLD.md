@@ -70,7 +70,7 @@ word shift), 31 (for doubleword shift) or 63 (for quadword shift).
 
 ### Operation
 
-```
+```java
 KSHIFTLW
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
@@ -102,7 +102,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Compiler auto generates KSHIFTLW when needed.
 ```
 

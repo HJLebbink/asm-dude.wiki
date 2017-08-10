@@ -118,7 +118,7 @@ Note: In VEX encoded versions, VEX.vvvv is reserved and must be 1111b otherwise 
 
 ### Operation
 
-```
+```java
 PSHUFLW (128-bit Legacy SSE version)
 DEST[15:0] ← (SRC >> (imm[1:0] *16))[15:0]
 DEST[31:16] ← (SRC >> (imm[3:2] * 16))[15:0]
@@ -192,7 +192,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPSHUFLW __m512i _mm512_shufflelo_epi16(__m512i a, int n);
 VPSHUFLW __m512i _mm512_mask_shufflelo_epi16(__m512i s, __mmask16 k, __m512i a, int n );
 VPSHUFLW __m512i _mm512_maskz_shufflelo_epi16( __mmask16 k, __m512i a, int n );

@@ -76,7 +76,7 @@ This instruction encoding is not supported on Intel processors earlier than the 
 
 ### Operation
 
-```
+```java
 IF (64-Bit Mode and OperandSize = 64)
     THEN
         TEMP128 ← DEST

@@ -401,7 +401,7 @@ Note that only the low 64-bits of a 128-bit count operand are checked to compute
 	<tr>
 		<td colspan=3 rowspan=4></td>
 		<td colspan=3 rowspan=4></td>
-		<td colspan=3 rowspan=4></td>
+		<td colspan=3 rowspan=4>X1 >> COUNT</td>
 		<td colspan=3 rowspan=4></td>
 	</tr>
 	<tr>
@@ -456,7 +456,7 @@ VEX.vvvv/EVEX.vvvv encodes the destination register.
 
 ### Operation
 
-```
+```java
 PSRLW (with 64-bit operand)
     IF (COUNT > 15)
     THEN 

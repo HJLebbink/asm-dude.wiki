@@ -132,7 +132,7 @@ Table 5-10. Pseudo-Op and VPCMP* Implementation
 
 ### Operation
 
-```
+```java
 CASE (COMPARISON PREDICATE) OF
     0: OP ← EQ; 
     1: OP ← LT; 
@@ -179,7 +179,7 @@ DEST[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPCMPB __mmask64 _mm512_cmp_epi8_mask( __m512i a, __m512i b, int cmp);
 VPCMPB __mmask64 _mm512_mask_cmp_epi8_mask( __mmask64 m, __m512i a, __m512i b, int cmp);
 VPCMPB __mmask32 _mm256_cmp_epi8_mask( __m256i a, __m256i b, int cmp);

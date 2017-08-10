@@ -75,7 +75,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 CheckFPClassSP (tsrc[31:0], imm8[7:0]){
     //* Start checking the source operand for special type *//
     NegNum  ← tsrc[31];
@@ -123,7 +123,7 @@ DEST[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFPCLASSPS __mmask16 _mm512_fpclass_ps_mask( __m512 a, int c);
 VFPCLASSPS __mmask16 _mm512_mask_fpclass_ps_mask( __mmask16 m, __m512 a, int c)
 VFPCLASSPS __mmask8 _mm256_fpclass_ps_mask( __m256 a, int c)

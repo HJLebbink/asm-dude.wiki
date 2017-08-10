@@ -88,7 +88,7 @@ at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 DEST ← ZeroExtend(SRC);
 ```
 

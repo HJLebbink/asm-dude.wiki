@@ -152,7 +152,7 @@ of the corresponding ZMM register destination are zeroed.
 
 ### Operation
 
-```
+```java
 PAND (64-bit operand)
 DEST ← DEST AND SRC
 PAND (128-bit Legacy SSE version)

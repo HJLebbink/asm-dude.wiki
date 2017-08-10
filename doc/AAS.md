@@ -60,7 +60,7 @@ This instruction executes as described in compatibility mode and legacy mode. It
 
 ### Operation
 
-```
+```java
 IF 64-bit mode
     THEN
         #UD;

@@ -88,7 +88,7 @@ When the RC field is set to round-to-nearest, the FPU produces the same constant
 
 ### Operation
 
-```
+```java
 TOP ← TOP − 1;
 ST(0) ← CONSTANT;
 ```

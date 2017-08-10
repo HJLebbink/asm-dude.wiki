@@ -199,7 +199,7 @@ Note: For the imm8 versions, VEX.vvvv and EVEX.vvvv are reserved and must be 111
 
 ### Operation
 
-```
+```java
 VPERMILPD (EVEX immediate versions)
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
@@ -324,7 +324,7 @@ DEST[MAX_VL-1:128]←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMILPD __m512d _mm512_permute_pd( __m512d a, int imm);
 VPERMILPD __m512d _mm512_mask_permute_pd(__m512d s, __mmask8 k, __m512d a, int imm);
 VPERMILPD __m512d _mm512_maskz_permute_pd( __mmask8 k, __m512d a, int imm);

@@ -64,7 +64,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 // DEST1: ModRM:reg
 // DEST2: VEX.vvvv
 IF (OperandSize = 32)
@@ -86,7 +86,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Auto-generated from high-level language when possible.
 unsigned int mulx_u32(unsigned int a, unsigned int b, unsigned int * hi);
 unsigned __int64 mulx_u64(unsigned __int64 a, unsigned __int64 b, unsigned __int64 * hi);

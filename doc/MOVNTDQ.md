@@ -110,7 +110,7 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; ot
 
 ### Operation
 
-```
+```java
 VMOVNTDQ(EVEX encoded versions) 
 VL = 128, 256, 512
 DEST[VL-1:0] ← SRC[VL-1:0]
@@ -122,7 +122,7 @@ DEST ← SRC
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVNTDQ void _mm512_stream_si512(void * p, __m512i a);
 VMOVNTDQ void _mm256_stream_si256 (__m256i * p, __m256i a);
 MOVNTDQ void _mm_stream_si128 (__m128i * p, __m128i a);

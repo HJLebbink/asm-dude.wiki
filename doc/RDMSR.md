@@ -77,7 +77,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 EDX:EAX ← MSR[ECX];
 ```
 

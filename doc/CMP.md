@@ -250,7 +250,7 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 temp ← SRC1 − SignExtend(SRC2); 
 ModifyStatusFlags; (* Modify status flags in the same manner as the SUB instruction*)
 ```

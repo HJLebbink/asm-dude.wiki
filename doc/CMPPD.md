@@ -687,7 +687,7 @@ Table 3-3. Pseudo-Op and VCMPPD Implementation
 
 ### Operation
 
-```
+```java
 CASE (COMPARISON PREDICATE) OF
 0: OP3 ← EQ_OQ; OP5 ← EQ_OQ;
     1: OP3 ← LT_OS; OP5 ← LT_OS;
@@ -786,7 +786,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCMPPD __mmask8 _mm512_cmp_pd_mask( __m512d a, __m512d b, int imm);
 VCMPPD __mmask8 _mm512_cmp_round_pd_mask( __m512d a, __m512d b, int imm, int sae);
 VCMPPD __mmask8 _mm512_mask_cmp_pd_mask( __mmask8 k1, __m512d a, __m512d b, int imm);

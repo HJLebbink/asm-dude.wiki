@@ -186,7 +186,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VMOVSS (EVEX.NDS.LIG.F3.0F.W0 11 /r when the source operand is memory and the destination is an XMM register)
 IF k1[0] or *no writemask*
             DEST[31:0] ← SRC[31:0]
@@ -248,7 +248,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVSS __m128 _mm_mask_load_ss(__m128 s, __mmask8 k, float * p); 
 VMOVSS __m128 _mm_maskz_load_ss( __mmask8 k, float * p); 
 VMOVSS __m128 _mm_mask_move_ss(__m128 sh, __mmask8 k, __m128 sl, __m128 a); 

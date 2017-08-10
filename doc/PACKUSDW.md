@@ -116,7 +116,7 @@ upper bits (MAX_VL-1:128) of the corresponding destination register destination 
 
 ### Operation
 
-```
+```java
 PACKUSDW (Legacy SSE instruction)
 TMP[15:0] ← (DEST[31:0] < 0) ? 0 : DEST[15:0];
 DEST[15:0] ← (DEST[31:0] > FFFFH) ? FFFFH : TMP[15:0] ;

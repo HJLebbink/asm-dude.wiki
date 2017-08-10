@@ -90,7 +90,7 @@ ison operation with result listed in Table 5-14.
 
 ### Operation
 
-```
+```java
 RangeSP(SRC1[31:0], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 {
     // Check if SNAN and report IE, see also Table 5-12
@@ -169,7 +169,7 @@ the result of VRANGE will be the maximal value of +150.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRANGEPS __m512 _mm512_range_ps ( __m512 a, __m512 b, int imm);
 VRANGEPS __m512 _mm512_range_round_ps ( __m512 a, __m512 b, int imm, int sae);
 VRANGEPS __m512 _mm512_mask_range_ps (__m512 s, __mmask16 k, __m512 a, __m512 b, int imm);

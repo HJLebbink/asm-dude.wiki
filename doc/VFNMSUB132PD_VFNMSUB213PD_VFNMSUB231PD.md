@@ -184,7 +184,7 @@ register are zeroed.
 
 ### Operation
 
-```
+```java
 In the operations below, “*” and “-” symbols represent multiplication and subtraction with infinite precision inputs and outputs (no 
 rounding).
 VFNMSUB132PD DEST, SRC2, SRC3 (VEX encoded version)
@@ -383,7 +383,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFNMSUBxxxPD __m512d _mm512_fnmsub_pd(__m512d a, __m512d b, __m512d c);
 VFNMSUBxxxPD __m512d _mm512_fnmsub_round_pd(__m512d a, __m512d b, __m512d c, int r);
 VFNMSUBxxxPD __m512d _mm512_mask_fnmsub_pd(__m512d a, __mmask8 k, __m512d b, __m512d c);

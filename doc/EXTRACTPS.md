@@ -89,7 +89,7 @@ an \#UD exception.
 
 ### Operation
 
-```
+```java
 VEXTRACTPS (EVEX and VEX.128 encoded version)
 SRC_OFFSET ← IMM8[1:0]
 IF (64-Bit Mode and DEST is register)
@@ -110,7 +110,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 EXTRACTPS int _mm_extract_ps (__m128 a, const int nidx);
 ```
 

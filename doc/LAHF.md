@@ -52,7 +52,7 @@ if CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 1.
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode
     THEN
         IF CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 1;

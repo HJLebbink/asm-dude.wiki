@@ -182,7 +182,7 @@ is an XMM register or 128-bit memory location. The destination operand is an XMM
 
 ### Operation
 
-```
+```java
 PAVGB (with 64-bit operands)
     DEST[7:0] ← (SRC[7:0] + DEST[7:0] + 1) >> 1; (* Temp sum before shifting is 9 bits *)
     (* Repeat operation performed for bytes 2 through 6 *)

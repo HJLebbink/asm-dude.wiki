@@ -258,7 +258,7 @@ tionally updated with writemask k1.
 
 ### Operation
 
-```
+```java
 PSUBB (with 64-bit operands)
     DEST[7:0] ← DEST[7:0] − SRC[7:0]; 
     (* Repeat subtract operation for 2nd through 7th byte *)

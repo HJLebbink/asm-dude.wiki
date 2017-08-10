@@ -73,7 +73,7 @@ This instruction's operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 FETCH_WITH_EXCLUSIVE_OWNERSHIP (m8);
 ```
 
@@ -85,7 +85,7 @@ All flags are affected
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 void _m_prefetchw( void * );
 ```
 

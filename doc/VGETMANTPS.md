@@ -94,7 +94,7 @@ Note: EVEX.vvvv is reserved and must be 1111b, VEX.L must be 0; otherwise instru
 
 ### Operation
 
-```
+```java
 GetNormalizeMantissaSP(SRC[31:0] , SignCtrl[1:0], Interv[1:0])
 {
     // Extracting the SRC sign, exponent and mantissa fields
@@ -199,7 +199,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGETMANTPS __m512 _mm512_getmant_ps( __m512 a, enum intv, enum sgn);
 VGETMANTPS __m512 _mm512_mask_getmant_ps(__m512 s, __mmask16 k, __m512 a, enum intv, enum sgn;
 VGETMANTPS __m512 _mm512_maskz_getmant_ps(__mmask16 k, __m512 a, enum intv, enum sgn);

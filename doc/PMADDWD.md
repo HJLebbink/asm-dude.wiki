@@ -174,7 +174,7 @@ Figure 4-11.  PMADDWD Execution Model Using 64-bit Operands
 
 ### Operation
 
-```
+```java
 PMADDWD (with 64-bit operands)
     DEST[31:0] ← (DEST[15:0] ∗ SRC[15:0]) + (DEST[31:16] ∗ SRC[31:16]);
     DEST[63:32] ← (DEST[47:32] ∗ SRC[47:32]) + (DEST[63:48] ∗ SRC[63:48]);
@@ -220,7 +220,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMADDWD __m512i _mm512_mdd_epi16( __m512i a, __m512i b);
 VPMADDWD __m512i _mm512_mask_mdd_epi16(__m512i s, __mmask16 k, __m512i a, __m512i b);
 VPMADDWD __m512i _mm512_maskz_mdd_epi16( __mmask16 k, __m512i a, __m512i b);

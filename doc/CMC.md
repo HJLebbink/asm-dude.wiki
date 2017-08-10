@@ -50,7 +50,7 @@ Complements the CF flag in the EFLAGS register. CMC operation is the same in non
 
 ### Operation
 
-```
+```java
 EFLAGS.CF[bit 0]← NOT EFLAGS.CF[bit 0];
 ```
 

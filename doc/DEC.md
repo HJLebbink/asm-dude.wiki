@@ -117,7 +117,7 @@ See the summary chart at the beginning of this section for encoding data and lim
 
 ### Operation
 
-```
+```java
 DEST ← DEST – 1;
 ```
 

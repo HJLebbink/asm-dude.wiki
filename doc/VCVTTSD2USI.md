@@ -60,7 +60,7 @@ EVEX.W1 version: promotes the instruction to produce 64-bit data in 64-bit mode.
 
 ### Operation
 
-```
+```java
 VCVTTSD2USI (EVEX encoded version)
 IF 64-Bit Mode and OperandSize = 64
     THEN
@@ -72,7 +72,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTTSD2USI unsigned int _mm_cvttsd_u32(__m128d);
 VCVTTSD2USI unsigned int _mm_cvtt_roundsd_u32(__m128d, int sae);
 VCVTTSD2USI unsigned __int64 _mm_cvttsd_u64(__m128d);

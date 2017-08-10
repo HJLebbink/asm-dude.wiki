@@ -63,7 +63,7 @@ This instruction affects only the x87 FPU. It does not affect the XMM and MXCSR 
 
 ### Operation
 
-```
+```java
 FPUControlWord ← 037FH;
 FPUStatusWord ← 0;
 FPUTagWord ← FFFFH;

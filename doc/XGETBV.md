@@ -63,7 +63,7 @@ Use of any other value for ECX results in a general-protection (\#GP) exception.
 
 ### Operation
 
-```
+```java
 EDX:EAX ← XCR[ECX];
 ```
 
@@ -75,7 +75,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XGETBV:
 unsigned __int64 _xgetbv( unsigned int);
 ```

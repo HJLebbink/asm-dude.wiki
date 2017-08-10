@@ -116,7 +116,7 @@ register destination are unmodified.
 
 ### Operation
 
-```
+```java
 VXORPS (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -163,7 +163,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VXORPS __m512 _mm512_xor_ps (__m512 a, __m512 b);
 VXORPS __m512 _mm512_mask_xor_ps (__m512 a, __mmask16 m, __m512 b);
 VXORPS __m512 _mm512_maskz_xor_ps (__mmask16 m, __m512 a);

@@ -90,7 +90,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VSQRTSS (EVEX encoded version)
 IF (EVEX.b = 1) AND (SRC2 *is register*)
     THEN
@@ -123,7 +123,7 @@ DEST[MAX_VL-1:32] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSQRTSS __m128 _mm_sqrt_round_ss(__m128 a, __m128 b, int r);
 VSQRTSS __m128 _mm_mask_sqrt_round_ss(__m128 s, __mmask8 k, __m128 a, __m128 b, int r);
 VSQRTSS __m128 _mm_maskz_sqrt_round_ss( __mmask8 k, __m128 a, __m128 b, int r);

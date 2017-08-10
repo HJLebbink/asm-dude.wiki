@@ -85,7 +85,7 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 ### Operation
 
-```
+```java
 BLENDPD (128-bit Legacy SSE version)
 IF (IMM8[0] = 0)THEN DEST[63:0] ← DEST[63:0]
         ELSE DEST [63:0] ← SRC[63:0] FI
@@ -111,7 +111,7 @@ IF (IMM8[3] = 0) THEN DEST[255:192] ← SRC1[255:192]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BLENDPD:
 __m128d _mm_blend_pd (__m128d v1, __m128d v2, const int mask);
 VBLENDPD:

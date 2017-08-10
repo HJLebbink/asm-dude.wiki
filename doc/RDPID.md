@@ -56,7 +56,7 @@ and operand-size prefixes (66H and REX.W) do not affect the behavior of the RDPI
 
 ### Operation
 
-```
+```java
 DEST ← IA32_TSC_AUX 
 ```
 

@@ -181,7 +181,7 @@ Figure 4-10.  256-bit VPHADDD Instruction Operation
 
 ### Operation
 
-```
+```java
 PHADDW (with 64-bit operands)
     mm1[15-0]  = mm1[31-16] + mm1[15-0]; 
     mm1[31-16] = mm1[63-48] + mm1[47-32]; 

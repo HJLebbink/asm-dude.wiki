@@ -84,7 +84,7 @@ chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 IF AddressSize = 16
     THEN
         AL ← (DS:BX + ZeroExtend(AL));

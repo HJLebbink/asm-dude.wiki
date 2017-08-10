@@ -92,7 +92,7 @@ tectures Software Developer’s Manual, Volume 3A).
 
 ### Operation
 
-```
+```java
 INVPCID_TYPE ← value of register operand; 
                             // must be in the range of 0–3
 INVPCID_DESC ← value of memory operand;
@@ -121,7 +121,7 @@ ESAC;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 INVPCID:
 void _invpcid(unsigned __int32 type, void * descriptor);
 ```

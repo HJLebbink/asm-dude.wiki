@@ -35,7 +35,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 IF TOP = 0
     THEN TOP ← 7;
     ELSE TOP ← TOP – 1;

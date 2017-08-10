@@ -123,7 +123,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 TEMP ← SRC1;
 MASK ← SRC2;
 DEST ← 0 ;
@@ -148,7 +148,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PEXT:
 unsigned __int32 _pext_u32(unsigned __int32 src, unsigned __int32 mask);
 PEXT:

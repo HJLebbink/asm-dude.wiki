@@ -79,7 +79,7 @@ ison operation with result listed in Table 5-14.
 
 ### Operation
 
-```
+```java
 RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 {
     // Check if SNAN and report IE, see also Table 5-12
@@ -152,7 +152,7 @@ the result of VRANGE will be the maximal value of +1023.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRANGESD __m128d _mm_range_sd ( __m128d a, __m128d b, int imm);
 VRANGESD __m128d _mm_range_round_sd ( __m128d a, __m128d b, int imm, int sae);
 VRANGESD __m128d _mm_mask_range_sd (__m128d s, __mmask8 k, __m128d a, __m128d b, int imm);

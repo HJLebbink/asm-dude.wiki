@@ -65,7 +65,7 @@ Performs a bitwise NOT of vector mask k2 and writes the result into vector mask 
 
 ### Operation
 
-```
+```java
 KNOTW
 DEST[15:0] ← BITWISE NOT SRC[15:0]
 DEST[MAX_KL-1:16] ← 0
@@ -82,7 +82,7 @@ DEST[MAX_KL-1:32] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KNOTW __mmask16 _mm512_knot(__mmask16 a);
 ```
 

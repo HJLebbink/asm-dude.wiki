@@ -66,7 +66,7 @@ implementation specific.
 
 ### Operation
 
-```
+```java
 base ← mib.SIB.base ? mib.SIB.base + Disp: 0;
 ptr_value ← mib.SIB.index ? mib.SIB.index : 0;
 Outside 64-bit mode
@@ -95,7 +95,7 @@ A_DEST[8][63:0] ← BND.UB;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val); 
 ```
 

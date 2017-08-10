@@ -135,7 +135,7 @@ The 512-bit VMOVNTDQA addresses must be 64-byte aligned or the instruction will 
 
 ### Operation
 
-```
+```java
 MOVNTDQA (128bit- Legacy SSE form)
 DEST ←SRC
 DEST[MAX_VL-1:128] (Unmodified)
@@ -151,7 +151,7 @@ DEST[511:0] ← SRC[511:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVNTDQA __m512i _mm512_stream_load_si512(void * p);
 MOVNTDQA __m128i _mm_stream_load_si128 (__m128i *p);
 VMOVNTDQA __m256i _mm_stream_load_si256 (__m256i *p);

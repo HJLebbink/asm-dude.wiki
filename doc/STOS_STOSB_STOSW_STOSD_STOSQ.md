@@ -142,7 +142,7 @@ data needs to be moved into the AL, AX, or EAX register before it can be stored.
 
 ### Operation
 
-```
+```java
 Non-64-bit Mode:
 IF (Byte store)
     THEN

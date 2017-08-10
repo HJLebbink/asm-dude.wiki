@@ -120,7 +120,7 @@ EWBE\# pin.
 
 ### Operation
 
-```
+```java
 IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
     THEN (* Protected mode with CPL > IOPL or virtual-8086 mode *)
         IF (Any I/O Permission Bit for I/O port being accessed = 1)

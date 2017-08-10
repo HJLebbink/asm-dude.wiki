@@ -67,7 +67,7 @@ In 64-bit mode, the operand size is fixed at 16 bits.
 
 ### Operation
 
-```
+```java
 IF SRC(Offset) > descriptor table limit 
     THEN #GP(segment selector); FI;
 IF segment selector is valid

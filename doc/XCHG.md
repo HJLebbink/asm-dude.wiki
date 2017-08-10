@@ -210,7 +210,7 @@ prefixes, including REX.W.
 
 ### Operation
 
-```
+```java
 TEMP ← DEST;
 DEST ← SRC;
 SRC ← TEMP;

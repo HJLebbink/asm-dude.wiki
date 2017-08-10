@@ -95,7 +95,7 @@ VEX prefix will cause a \#UD exception.
 
 ### Operation
 
-```
+```java
 PBLENDVB (128-bit Legacy SSE version)
 MASK ← XMM0
 IF (MASK[7] = 1) THEN DEST[7:0] ← SRC[7:0];
@@ -236,7 +236,7 @@ ELSE DEST[255:248] ← SRC1[255:248]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)PBLENDVB: 
 __m128i _mm_blendv_epi8 (__m128i v1, __m128i v2, __m128i mask);
 VPBLENDVB:

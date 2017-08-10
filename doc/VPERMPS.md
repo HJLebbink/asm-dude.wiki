@@ -82,7 +82,7 @@ If VPERMPS is encoded with VEX.L= 0, an attempt to execute the instruction encod
 
 ### Operation
 
-```
+```java
 VPERMPS (EVEX forms)
 (KL, VL) (8, 256),= (16, 512)
 FOR j ← 0 TO KL-1
@@ -150,7 +150,7 @@ DEST[MAX_VL-1:256] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMPS __m512 _mm512_permutexvar_ps(__m512i i, __m512 a);
 VPERMPS __m512 _mm512_mask_permutexvar_ps(__m512 s, __mmask16 k, __m512i i, __m512 a);
 VPERMPS __m512 _mm512_maskz_permutexvar_ps( __mmask16 k, __m512i i, __m512 a);

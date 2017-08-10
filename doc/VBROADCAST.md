@@ -299,7 +299,7 @@ Figure 5-5.  VBROADCASTF64X4 Operation (512-bit version with writemask all 1s)
 
 ### Operation
 
-```
+```java
 VBROADCASTSS (128 bit version VEX and legacy)
 temp ← SRC[31:0]
 DEST[31:0] ← temp
@@ -455,7 +455,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VBROADCASTF32x2 __m512 _mm512_broadcast_f32x2( __m128 a);
 VBROADCASTF32x2 __m512 _mm512_mask_broadcast_f32x2(__m512 s, __mmask16 k, __m128 a);
 VBROADCASTF32x2 __m512 _mm512_maskz_broadcast_f32x2( __mmask16 k, __m128 a);
@@ -500,10 +500,15 @@ VBROADCASTSS __m128 _mm_broadcast_ss(float *a);
 VBROADCASTSS __m256 _mm256_broadcast_ss(float *a);
 VBROADCASTF128 __m256 _mm256_broadcast_ps(__m128 * a);
 VBROADCASTF128 __m256d _mm256_broadcast_pd(__m128d * a);
-Exceptions
-VEX-encoded instructions, see Exceptions Type 6; 
+```
+
+### Exceptions
+
+VEX-encoded instructions, see Exceptions Type 6;
 EVEX-encoded instructions, see Exceptions Type E6.
-#UD
+\#UD
 If VEX.L = 0 for VBROADCASTSD or VBROADCASTF128.
+
 If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64X2.
+
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.

@@ -116,7 +116,7 @@ diate are ignored. VEX.L must be 1, otherwise attempt to execute this instructio
 
 ### Operation
 
-```
+```java
 VINSERTI32x4 (EVEX encoded versions) 
 (KL, VL) = (8, 256), (16, 512)
 TEMP_DEST[VL-1:0] ← SRC1[VL-1:0]
@@ -235,7 +235,7 @@ DEST ←TEMP
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VINSERTI32x4 _mm512i _inserti32x4( __m512i a, __m128i b, int imm);
 VINSERTI32x4 _mm512i _mask_inserti32x4(__m512i s, __mmask16 k, __m512i a, __m128i b, int imm);
 VINSERTI32x4 _mm512i _maskz_inserti32x4( __mmask16 k, __m512i a, __m128i b, int imm);

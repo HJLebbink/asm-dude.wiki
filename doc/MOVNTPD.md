@@ -110,7 +110,7 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; ot
 
 ### Operation
 
-```
+```java
 VMOVNTPD (EVEX encoded versions) 
 VL = 128, 256, 512
 DEST[VL-1:0] ← SRC[VL-1:0]
@@ -122,7 +122,7 @@ DEST ← SRC
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVNTPD void _mm512_stream_pd(double * p, __m512d a);
 VMOVNTPD void _mm256_stream_pd (double * p, __m256d a);
 MOVNTPD void _mm_stream_pd (double * p, __m128d a);

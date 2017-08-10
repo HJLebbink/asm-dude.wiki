@@ -56,7 +56,7 @@ This instruction executes as described above in compatibility mode and legacy mo
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode
     THEN
         #UD;

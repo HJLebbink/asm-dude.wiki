@@ -189,7 +189,7 @@ RET
 
 ### Operation
 
-```
+```java
 IF PE = 0  (* Executing in real-address mode *)
     THEN 
         IF ← 1; (* Set Interrupt Flag *)

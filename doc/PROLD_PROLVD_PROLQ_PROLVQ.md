@@ -149,7 +149,7 @@ memory location.
 
 ### Operation
 
-```
+```java
 LEFT_ROTATE_DWORDS(SRC, COUNT_SRC)
 COUNT ←COUNT_SRC modulo 32;
 DEST[31:0] ← (SRC << COUNT) | (SRC >> (32 - COUNT));
@@ -240,7 +240,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPROLD __m512i _mm512_rol_epi32(__m512i a, int imm);
 VPROLD __m512i _mm512_mask_rol_epi32(__m512i a, __mmask16 k, __m512i b, int imm);
 VPROLD __m512i _mm512_maskz_rol_epi32( __mmask16 k, __m512i a, int imm);

@@ -34,7 +34,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 TAG(i) ← 11B;
 ```
 

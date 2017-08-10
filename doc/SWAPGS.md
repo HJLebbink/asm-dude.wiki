@@ -66,7 +66,7 @@ contains a canonical address.
 
 ### Operation
 
-```
+```java
 IF CS.L ≠ 1 (* Not in 64-Bit Mode *)
     THEN
         #UD; FI;

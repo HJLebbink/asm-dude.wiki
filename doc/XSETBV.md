@@ -67,7 +67,7 @@ Manual, Volume 1.
 
 ### Operation
 
-```
+```java
 XCR[ECX] ← EDX:EAX;
 ```
 
@@ -79,7 +79,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XSETBV:
 void _xsetbv( unsigned int, unsigned __int64);
 ```

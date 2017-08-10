@@ -119,7 +119,7 @@ zeros.
 
 ### Operation
 
-```
+```java
 CASE of
     PEXTRB: SEL ← COUNT[3:0];
             TEMP ← (Src >> SEL*8) AND FFH;
@@ -168,7 +168,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PEXTRB:
 int _mm_extract_epi8 (__m128i src, const int ndx);
 PEXTRD: 

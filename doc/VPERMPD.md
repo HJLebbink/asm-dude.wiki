@@ -116,7 +116,7 @@ If VPERMPD is encoded with VEX.L= 0, an attempt to execute the instruction encod
 
 ### Operation
 
-```
+```java
 VPERMPD (EVEX - imm8 control forms)
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -203,7 +203,7 @@ DEST[MAX_VL-1:256] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMPD __m512d _mm512_permutex_pd( __m512d a, int imm);
 VPERMPD __m512d _mm512_mask_permutex_pd(__m512d s, __mmask16 k, __m512d a, int imm);
 VPERMPD __m512d _mm512_maskz_permutex_pd( __mmask16 k, __m512d a, int imm);

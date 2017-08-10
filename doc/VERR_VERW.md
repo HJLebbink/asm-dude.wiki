@@ -89,7 +89,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode. 
 
 ### Operation
 
-```
+```java
 IF SRC(Offset) > (GDTR(Limit) or (LDTR(Limit))
     THEN ZF ← 0; FI;
 Read segment descriptor;

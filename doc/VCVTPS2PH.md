@@ -139,7 +139,7 @@ k1. Bits (MAX_VL-1:256/128/64) of the corresponding destination register are zer
 
 ### Operation
 
-```
+```java
 vCvt_s2h(SRC1[31:0])
 {
 IF Imm[2] = 0
@@ -208,7 +208,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTPS2PH __m256i _mm512_cvtps_ph(__m512 a);
 VCVTPS2PH __m256i _mm512_mask_cvtps_ph(__m256i s, __mmask16 k,__m512 a);
 VCVTPS2PH __m256i _mm512_maskz_cvtps_ph(__mmask16 k,__m512 a);

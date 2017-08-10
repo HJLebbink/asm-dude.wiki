@@ -876,7 +876,7 @@ Near is RIP = RIP + 32-bit offset sign extended to 64-bits.
 
 ### Operation
 
-```
+```java
 IF condition
     THEN
  

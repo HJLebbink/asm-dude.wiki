@@ -68,7 +68,7 @@ k1.
 
 ### Operation
 
-```
+```java
 KANDW
 DEST[15:0] ← SRC1[15:0] BITWISE AND SRC2[15:0]
 DEST[MAX_KL-1:16] ← 0
@@ -85,7 +85,7 @@ DEST[MAX_KL-1:32] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KANDW __mmask16 _mm512_kand(__mmask16 a, __mmask16 b);
 ```
 

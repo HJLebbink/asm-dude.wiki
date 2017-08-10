@@ -93,7 +93,7 @@ bits is set and the condition met for fault reporting, MXCSR.IE or MXCSR.ZE migh
 
 ### Operation
 
-```
+```java
 enum TOKEN_TYPE
 {
     QNAN_TOKEN ← 0,
@@ -190,7 +190,7 @@ Immediate Control Description:
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFIXUPIMMPS __m512 _mm512_fixupimm_ps( __m512 a, __m512i tbl, int imm);
 VFIXUPIMMPS __m512 _mm512_mask_fixupimm_ps(__m512 s, __mmask16 k, __m512 a, __m512i tbl, int imm);
 VFIXUPIMMPS __m512 _mm512_maskz_fixupimm_ps( __mmask16 k, __m512 a, __m512i tbl, int imm);

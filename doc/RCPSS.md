@@ -89,7 +89,7 @@ VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are 
 
 ### Operation
 
-```
+```java
 RCPSS (128-bit Legacy SSE version)
 DEST[31:0] ← APPROXIMATE(1/SRC[31:0])
 DEST[VLMAX-1:32] (Unmodified)
@@ -101,7 +101,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RCPSS:
 __m128 _mm_rcp_ss(__m128 a)
 ```

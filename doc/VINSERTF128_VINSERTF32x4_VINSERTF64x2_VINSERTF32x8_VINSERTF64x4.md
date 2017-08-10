@@ -115,7 +115,7 @@ location. The high 7 bits of the immediate are ignored. The destination operand 
 
 ### Operation
 
-```
+```java
 VINSERTF32x4 (EVEX encoded versions) 
 (KL, VL) = (8, 256), (16, 512)
 TEMP_DEST[VL-1:0] ← SRC1[VL-1:0]
@@ -234,7 +234,7 @@ DEST ←TEMP
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VINSERTF32x4 __m512 _mm512_insertf32x4( __m512 a, __m128 b, int imm);
 VINSERTF32x4 __m512 _mm512_mask_insertf32x4(__m512 s, __mmask16 k, __m512 a, __m128 b, int imm);
 VINSERTF32x4 __m512 _mm512_maskz_insertf32x4( __mmask16 k, __m512 a, __m128 b, int imm);

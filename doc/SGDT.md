@@ -70,7 +70,7 @@ with 0s.
 
 ### Operation
 
-```
+```java
 IF instruction is SGDT
         IF OperandSize = 16
             THEN 

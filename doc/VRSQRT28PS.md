@@ -67,7 +67,7 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 
 ### Operation
 
-```
+```java
 VRSQRT28PS (EVEX encoded versions) 
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
@@ -130,7 +130,7 @@ ENDFOR;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRSQRT28PS __m512 _mm512_rsqrt28_round_ps(__m512 a, int sae);
 VRSQRT28PS __m512 _mm512_mask_rsqrt28_round_ps(__m512 s, __mmask16 m,__m512 a, int sae);
 VRSQRT28PS __m512 _mm512_maskz_rsqrt28_round_ps(__mmask16 m,__m512 a, int sae);

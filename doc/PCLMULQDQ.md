@@ -129,7 +129,7 @@ Table 4-14.  Pseudo-Op and PCLMULQDQ Implementation
 
 ### Operation
 
-```
+```java
 PCLMULQDQ
 IF (Imm8[0] = 0 ) 
     THEN
@@ -191,7 +191,7 @@ DEST[VLMAX-1:127] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)PCLMULQDQ:
  __m128i  _mm_clmulepi64_si128 (__m128i, __m128i, const int)
 ```

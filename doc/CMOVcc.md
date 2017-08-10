@@ -805,7 +805,7 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 temp ← SRC
 IF condition TRUE
     THEN 

@@ -131,7 +131,7 @@ Table 4-9.  MUL Results
 
 ### Operation
 
-```
+```java
 IF (Byte operation)
     THEN 
         AX ← AL ∗ SRC;

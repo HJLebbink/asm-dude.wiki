@@ -288,7 +288,7 @@ address value of the IDTR after the processor is powered up or reset is 0.
 
 ### Operation
 
-```
+```java
 The following operational description applies not only to the INT n and INTO instructions, but also to external inter-
 rupts, nonmaskable interrupts (NMIs), and exceptions. Some of these events push onto the stack an error code.
 The operational description specifies numerous checks whose failure may result in delivery of a nested exception. 

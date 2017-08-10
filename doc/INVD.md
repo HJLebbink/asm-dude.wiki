@@ -77,7 +77,7 @@ The INVD instruction is implementation dependent; it may be implemented differen
 
 ### Operation
 
-```
+```java
 Flush(InternalCaches);
 SignalFlush(ExternalCaches);
 Continue (* Continue execution *)

@@ -119,7 +119,7 @@ cause an \#UD exception.
 
 ### Operation
 
-```
+```java
 VEXTRACTF32x4 (EVEX encoded versions) when destination is a register
 VL = 256, 512
 IF VL = 256
@@ -314,7 +314,7 @@ DEST[MAX_VL-1:128] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VEXTRACTF32x4 __m128 _mm512_extractf32x4_ps(__m512 a, const int nidx);
 VEXTRACTF32x4 __m128 _mm512_mask_extractf32x4_ps(__m128 s, __mmask8 k, __m512 a, const int nidx);
 VEXTRACTF32x4 __m128 _mm512_maskz_extractf32x4_ps( __mmask8 k, __m512 a, const int nidx);

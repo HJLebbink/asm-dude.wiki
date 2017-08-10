@@ -65,7 +65,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 
 ### Operation
 
-```
+```java
 VRCP14SD (EVEX version)
 IF k1[0] OR *no writemask*
         THEN DEST[63:0] ← APPROXIMATE(1.0/SRC2[63:0]);
@@ -84,7 +84,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRCP14SD __m128d _mm_rcp14_sd( __m128d a, __m128d b);
 VRCP14SD __m128d _mm_mask_rcp14_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VRCP14SD __m128d _mm_maskz_rcp14_sd( __mmask8 k, __m128d a, __m128d b);

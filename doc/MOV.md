@@ -396,7 +396,7 @@ beginning of this section for encoding data and limits.
 
 ### Operation
 
-```
+```java
 DEST ← SRC;
 Loading a segment register while in protected mode results in special checks and actions, as described in the 
 following listing. These checks are performed on the segment selector and the segment descriptor to which it 
@@ -671,7 +671,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 DEST ← SRC;
 ```
 
@@ -847,7 +847,7 @@ opcode exception. See the summary chart at the beginning of this section for enc
 
 ### Operation
 
-```
+```java
 IF ((DE = 1) and (SRC or DEST = DR4 or DR5))
     THEN
         #UD;

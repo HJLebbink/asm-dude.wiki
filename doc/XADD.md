@@ -96,7 +96,7 @@ you should provide an equivalent code sequence that runs on earlier processors.
 
 ### Operation
 
-```
+```java
 TEMP ← SRC + DEST;
 SRC ← DEST;
 DEST ← TEMP;

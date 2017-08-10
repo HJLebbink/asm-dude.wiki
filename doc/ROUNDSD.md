@@ -80,7 +80,7 @@ VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are 
 
 ### Operation
 
-```
+```java
 IF (imm[2] = ‘1) 
     THEN 
             // rounding mode is determined by MXCSR.RC 
@@ -101,7 +101,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ROUNDSD:
 __m128d mm_round_sd(__m128d dst, __m128d s1, int iRoundMode);
 __m128d mm_floor_sd(__m128d dst, __m128d s1);

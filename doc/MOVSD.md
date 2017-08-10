@@ -182,7 +182,7 @@ otherwise instruction will \#UD.
 
 ### Operation
 
-```
+```java
 VMOVSD (EVEX.NDS.LIG.F2.0F 10 /r: VMOVSD xmm1, m64 with support for 32 registers)
 IF k1[0] or *no writemask*
     THEN
@@ -244,7 +244,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVSD __m128d _mm_mask_load_sd(__m128d s, __mmask8 k, double * p); 
 VMOVSD __m128d _mm_maskz_load_sd( __mmask8 k, double * p); 
 VMOVSD __m128d _mm_mask_move_sd(__m128d sh, __mmask8 k, __m128d sl, __m128d a); 

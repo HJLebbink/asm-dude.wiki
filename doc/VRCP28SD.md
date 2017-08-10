@@ -65,7 +65,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 
 ### Operation
 
-```
+```java
 VRCP28SD ((EVEX encoded versions) 
 IF k1[0] OR *no writemask* THEN
             DEST[63: 0] ← RCP_28_DP(1.0/SRC2[63: 0]);
@@ -139,7 +139,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VRCP28SD __m128d _mm_rcp28_round_sd ( __m128d a, __m128d b, int sae);
 VRCP28SD __m128d _mm_mask_rcp28_round_sd(__m128d s, __mmask8 m, __m128d a, __m128d b, int sae);
 VRCP28SD __m128d _mm_maskz_rcp28_round_sd(__mmask8 m, __m128d a, __m128d b, int sae);

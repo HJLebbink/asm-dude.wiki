@@ -49,7 +49,7 @@ round message dwords, and state variable E from the second operand (a source ope
 
 ### Operation
 
-```
+```java
 SHA1RNDS4 
 The function f() and Constant K are dependent on the value of the immediate.
 IF ( imm8[1:0] = 0 )
@@ -90,7 +90,7 @@ DEST[31:0] ← D_4;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA1RNDS4: __m128i _mm_sha1rnds4_epu32(__m128i, __m128i, const int);
 ```
 

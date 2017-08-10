@@ -168,7 +168,7 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 ### Operation
 
-```
+```java
 HSUBPS (128-bit Legacy SSE version)
 DEST[31:0] ← SRC1[31:0] - SRC1[63:32]
 DEST[63:32] ← SRC1[95:64] - SRC1[127:96]
@@ -194,17 +194,23 @@ DEST[255:224] ← SRC2[223:192] - SRC2[255:224]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 HSUBPS:
 __m128 _mm_hsub_ps(__m128 a, __m128 b);
 VHSUBPS: __m256 _mm256_hsub_ps (__m256 a, __m256 b);
-Exceptions
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (#GP) will be generated.
-Numeric Exceptions
-Overflow, Underflow, Invalid, Precision, Denormal
 ```
 
+### Exceptions
+
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
+protection exception (\#GP) will be generated.
+
+Numeric Exceptions
+
+Overflow, Underflow, Invalid, Precision, Denormal
+
+
 ### Other Exceptions
+
 
 See Exceptions Type 2.

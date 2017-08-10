@@ -67,7 +67,7 @@ Adds the vector mask k2 and the vector mask k3, and writes the result into vecto
 
 ### Operation
 
-```
+```java
 KADDW
 DEST[15:0] ← SRC1[15:0] + SRC2[15:0]
 DEST[MAX_KL-1:16] ← 0
@@ -84,7 +84,7 @@ DEST[MAX_KL-1:32] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 ```
 
 ### SIMD Floating-Point Exceptions

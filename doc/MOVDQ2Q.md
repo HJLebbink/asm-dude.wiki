@@ -34,13 +34,13 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 
 ### Operation
 
-```
+```java
 DEST ← SRC[63:0];
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVDQ2Q:
 __m64 _mm_movepi64_pi64 ( __m128i a)
 ```

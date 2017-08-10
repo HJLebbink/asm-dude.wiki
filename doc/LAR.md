@@ -120,7 +120,7 @@ Table 3-52.  Segment and Gate Types
 
 ### Operation
 
-```
+```java
 IF Offset(SRC) > descriptor table limit
     THEN 
         ZF ← 0; 

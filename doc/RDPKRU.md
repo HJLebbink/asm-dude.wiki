@@ -57,7 +57,7 @@ On processors that support the Intel 64 Architecture, the high-order 32-bits of 
 
 ### Operation
 
-```
+```java
 IF (ECX = 0) 
     THEN
         EAX ← PKRU;
@@ -74,7 +74,7 @@ None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RDPKRU:
 uint32_t _rdpkru_u32(void);
 ```

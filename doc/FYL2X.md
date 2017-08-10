@@ -111,7 +111,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 ST(1) ← ST(1) ∗ log2ST(0);
 PopRegisterStack;
 ```

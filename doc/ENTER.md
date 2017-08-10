@@ -16,7 +16,7 @@ ENTER - Make Stack Frame for Procedure Parameters
 	</tr>
 	<tr>
 		<td>C8 iw 00</td>
-		<td>ENTER imm16, 0</td>
+		<td>ENTER imm16, 0 II</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -24,7 +24,7 @@ ENTER - Make Stack Frame for Procedure Parameters
 	</tr>
 	<tr>
 		<td>C8 iw 01</td>
-		<td>ENTER imm16,1</td>
+		<td>ENTER imm16,1 II</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -32,7 +32,7 @@ ENTER - Make Stack Frame for Procedure Parameters
 	</tr>
 	<tr>
 		<td>C8 iw ib</td>
-		<td>ENTER imm16, imm8</td>
+		<td>ENTER imm16, imm8 II</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -106,7 +106,7 @@ in the stack. This ensures “66H LEAVE” can restore 16-bits of data from the 
 
 ### Operation
 
-```
+```java
 AllocSize ← imm16;
 NestingLevel ← imm8 MOD 32;
 IF (OperandSize = 64)

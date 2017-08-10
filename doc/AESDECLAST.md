@@ -72,7 +72,7 @@ register are zeroed.
 
 ### Operation
 
-```
+```java
 AESDECLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
@@ -91,7 +91,7 @@ DEST[VLMAX-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)AESDECLAST:
 __m128i _mm_aesdeclast (__m128i, __m128i)
 ```

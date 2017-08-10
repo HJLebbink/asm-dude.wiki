@@ -75,7 +75,7 @@ processor.
 
 ### Operation
 
-```
+```java
 (* Save FPU State and Registers *)
 DEST[FPUControlWord] ← FPUControlWord;
 DEST[FPUStatusWord] ← FPUStatusWord;

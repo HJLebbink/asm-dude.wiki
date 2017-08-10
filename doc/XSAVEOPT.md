@@ -93,7 +93,7 @@ Developer’s Manual, Volume 1 for discussion of the bitmap XMODIFIED and of the
 
 ### Operation
 
-```
+```java
 RFBM ← XCR0 AND EDX:EAX;
                             /* bitwise logical AND */
     these to memory if RFBM[1] = 1 or RFBM[2] = 1, regardless of the value of XINUSE.
@@ -131,7 +131,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XSAVEOPT:
 void _xsaveopt( void * , unsigned __int64);
 XSAVEOPT:

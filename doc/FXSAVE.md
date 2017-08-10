@@ -598,7 +598,7 @@ Table 3-47.  Layout of the 64-bit-mode FXSAVE Map (REX.W = 0)
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode
     THEN
         IF REX.W = 1

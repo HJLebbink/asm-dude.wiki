@@ -99,7 +99,7 @@ mask and do not support non-destructive destination operation.
 
 ### Operation
 
-```
+```java
 BLENDVPD (128-bit Legacy SSE version)
 MASK ← XMM0
 IF (MASK[63] = 0) THEN DEST[63:0] ← DEST[63:0]
@@ -128,7 +128,7 @@ IF (MASK[255] = 0) THEN DEST[255:192] ← SRC1[255:192]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BLENDVPD:
 __m128d _mm_blendv_pd(__m128d v1, __m128d v2, __m128d v3);
 VBLENDVPD:

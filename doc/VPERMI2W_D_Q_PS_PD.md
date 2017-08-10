@@ -190,7 +190,7 @@ Bits (MAX_VL-1:256/128) of the destination are zeroed for VL=256,128.
 
 ### Operation
 
-```
+```java
 VPERMI2W (EVEX encoded versions)
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
@@ -297,7 +297,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERMI2D __m512i _mm512_permutex2var_epi32(__m512i a, __m512i idx, __m512i b);
 VPERMI2D __m512i _mm512_mask_permutex2var_epi32(__m512i a, __mmask16 k, __m512i idx, __m512i b);
 VPERMI2D __m512i _mm512_mask2_permutex2var_epi32(__m512i a, __m512i idx, __mmask16 k, __m512i b);

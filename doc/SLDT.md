@@ -77,7 +77,7 @@ regardless of the operand size.
 
 ### Operation
 
-```
+```java
 DEST ← LDTR(SegmentSelector);
 ```
 

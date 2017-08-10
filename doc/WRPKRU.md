@@ -56,7 +56,7 @@ On processors that support the Intel 64 Architecture, the high-order 32-bits of 
 
 ### Operation
 
-```
+```java
 IF (ECX = 0 AND EDX = 0) 
     THEN PKRU ← EAX;
     ELSE #GP(0); 
@@ -71,7 +71,7 @@ None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 WRPKRU:
 void _wrpkru(uint32_t);
 ```

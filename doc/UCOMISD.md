@@ -87,7 +87,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 (V)UCOMISD (all versions)
 RESULT ←UnorderedCompare(DEST[63:0] <> SRC[63:0]) {
 (* Set EFLAGS *) CASE (RESULT) OF
@@ -101,7 +101,7 @@ OF, AF, SF ← 0; }
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VUCOMISD int _mm_comi_round_sd(__m128d a, __m128d b, int imm, int sae); 
 UCOMISD int _mm_ucomieq_sd(__m128d a, __m128d b)
 UCOMISD int _mm_ucomilt_sd(__m128d a, __m128d b)

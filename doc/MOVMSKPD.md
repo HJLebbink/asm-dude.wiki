@@ -75,7 +75,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 (V)MOVMSKPD (128-bit versions)
 DEST[0] ← SRC[63]
 DEST[1] ← SRC[127]
@@ -96,7 +96,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MOVMSKPD:
 int _mm_movemask_pd ( __m128d a)
 VMOVMSKPD:

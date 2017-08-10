@@ -99,7 +99,7 @@ mask and do not support non-destructive destination operation.
 
 ### Operation
 
-```
+```java
 BLENDVPS (128-bit Legacy SSE version)
 MASK ← XMM0
 IF (MASK[31] = 0) THEN DEST[31:0] ← DEST[31:0]
@@ -144,7 +144,7 @@ IF (MASK[255] = 0) THEN DEST[255:224] ← SRC1[255:224]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BLENDVPS:
 __m128 _mm_blendv_ps(__m128 v1, __m128 v2, __m128 v3);
 VBLENDVPS:

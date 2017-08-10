@@ -67,7 +67,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 AESIMC
 DEST[127:0] ← InvMixColumns( SRC );
 DEST[VLMAX-1:128] (Unmodified)
@@ -78,7 +78,7 @@ DEST[VLMAX-1:128] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)AESIMC:
 __m128i _mm_aesimc (__m128i)
 ```

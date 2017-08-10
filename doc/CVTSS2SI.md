@@ -113,7 +113,7 @@ unpredictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VCVTSS2SI (EVEX encoded version)
 IF (SRC *is register*) AND (EVEX.b = 1) 
     THEN
@@ -138,7 +138,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTSS2SI int _mm_cvtss_i32( __m128 a);
 VCVTSS2SI int _mm_cvt_roundss_i32( __m128 a, int r);
 VCVTSS2SI __int64 _mm_cvtss_i64( __m128 a);

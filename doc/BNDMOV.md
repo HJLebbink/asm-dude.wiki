@@ -110,7 +110,7 @@ This instruction does not change flags.
 
 ### Operation
 
-```
+```java
 BNDMOV register to register
 DEST.LB ← SRC.LB; 
 DEST.UB ← SRC.UB; 
@@ -134,7 +134,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BNDMOV 
 void * _bnd_copy_ptr_bounds(const void *q, const void *r)
 ```

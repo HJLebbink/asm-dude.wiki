@@ -78,7 +78,7 @@ instead of the size of the full vector.
 
 ### Operation
 
-```
+```java
 VEXPANDPD (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 k ← 0
@@ -103,7 +103,7 @@ DEST[MAX_VL-1:VL] ←0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VEXPANDPD __m512d _mm512_mask_expand_pd( __m512d s, __mmask8 k, __m512d a);
 VEXPANDPD __m512d _mm512_maskz_expand_pd( __mmask8 k, __m512d a);
 VEXPANDPD __m512d _mm512_mask_expandloadu_pd( __m512d s, __mmask8 k, void * a);

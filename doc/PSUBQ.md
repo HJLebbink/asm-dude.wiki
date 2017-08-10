@@ -135,7 +135,7 @@ destination operands are ZMM/YMM/XMM registers. The destination is conditionally
 
 ### Operation
 
-```
+```java
 PSUBQ (with 64-Bit operands)
     DEST[63:0] ← DEST[63:0] − SRC[63:0];
 PSUBQ (with 128-Bit operands)

@@ -320,7 +320,7 @@ upper bits (MAX_VL-1:128) of the corresponding ZMM register destination are unmo
 
 ### Operation
 
-```
+```java
 PADDB (with 64-bit operands)
     DEST[7:0] ← DEST[7:0] + SRC[7:0]; 
     (* Repeat add operation for 2nd through 7th byte *)

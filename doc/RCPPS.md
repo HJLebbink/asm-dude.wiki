@@ -96,7 +96,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 RCPPS (128-bit Legacy SSE version)
 DEST[31:0] ← APPROXIMATE(1/SRC[31:0])
 DEST[63:32] ← APPROXIMATE(1/SRC[63:32])
@@ -122,7 +122,7 @@ DEST[255:224] ← APPROXIMATE(1/SRC[255:224])
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RCCPS:
 __m128 _mm_rcp_ps(__m128 a)
 RCPPS:

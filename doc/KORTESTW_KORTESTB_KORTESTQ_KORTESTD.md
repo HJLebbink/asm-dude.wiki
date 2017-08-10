@@ -68,7 +68,7 @@ ZF flag is set if both sources are 0x0. CF is set if, after the OR operation is 
 
 ### Operation
 
-```
+```java
 KORTESTW 
 TMP[15:0] ← DEST[15:0] BITWISE OR SRC[15:0]
 IF(TMP[15:0]=0)
@@ -113,7 +113,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KORTESTW __mmask16 _mm512_kortest[cz](__mmask16 a, __mmask16 b);
 ```
 

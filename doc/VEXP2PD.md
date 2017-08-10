@@ -62,7 +62,7 @@ ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vr
 
 ### Operation
 
-```
+```java
 VEXP2PD 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
@@ -120,7 +120,7 @@ ENDFOR;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VEXP2PD __m512d _mm512_exp2a23_round_pd (__m512d a, int sae);
 VEXP2PD __m512d _mm512_mask_exp2a23_round_pd (__m512d a, __mmask8 m, __m512d b, int sae);
 VEXP2PD __m512d _mm512_maskz_exp2a23_round_pd ( __mmask8 m, __m512d b, int sae);

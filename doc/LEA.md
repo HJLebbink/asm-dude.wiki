@@ -147,7 +147,7 @@ Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 
 ### Operation
 
-```
+```java
 IF OperandSize = 16 and AddressSize = 16
     THEN 
         DEST ← EffectiveAddress(SRC); (* 16-bit address *)

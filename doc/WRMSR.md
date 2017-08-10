@@ -81,7 +81,7 @@ results in an invalid opcode exception \#UD.
 
 ### Operation
 
-```
+```java
 MSR[ECX] ← EDX:EAX;
 ```
 

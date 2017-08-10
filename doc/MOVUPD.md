@@ -170,7 +170,7 @@ VEX.128 and EVEX.128 encoded versions: Bits (MAX_VL-1:128) of the destination re
 
 ### Operation
 
-```
+```java
 VMOVUPD (EVEX encoded versions, register-copy form)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -230,7 +230,7 @@ DEST[127:0] ← SRC[127:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMOVUPD __m512d _mm512_loadu_pd( void * s);
 VMOVUPD __m512d _mm512_mask_loadu_pd(__m512d a, __mmask8 k, void * s);
 VMOVUPD __m512d _mm512_maskz_loadu_pd( __mmask8 k, void * s);

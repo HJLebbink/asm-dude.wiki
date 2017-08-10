@@ -71,7 +71,7 @@ processors earlier than the Intel486 processor family.
 
 ### Operation
 
-```
+```java
 TEMP ← DEST
 IF 64-bit mode AND OperandSize = 64
     THEN

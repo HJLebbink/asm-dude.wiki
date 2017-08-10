@@ -116,7 +116,7 @@ Table 3-50.  IDIV Results
 
 ### Operation
 
-```
+```java
 IF SRC = 0
     THEN #DE; (* Divide error *) 
 FI;

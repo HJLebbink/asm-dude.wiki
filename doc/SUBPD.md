@@ -115,7 +115,7 @@ register destination are unmodified.
 
 ### Operation
 
-```
+```java
 VSUBPD (EVEX encoded versions) when src2 operand is a vector register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) 
@@ -179,7 +179,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSUBPD __m512d _mm512_sub_pd (__m512d a, __m512d b);
 VSUBPD __m512d _mm512_mask_sub_pd (__m512d s, __mmask8 k, __m512d a, __m512d b);
 VSUBPD __m512d _mm512_maskz_sub_pd (__mmask8 k, __m512d a, __m512d b);

@@ -88,7 +88,7 @@ canonical. The OS can address this possibility using one or more of the followin
 
 ### Operation
 
-```
+```java
 IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
 (* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
     THEN #UD; FI;

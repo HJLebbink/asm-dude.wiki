@@ -66,7 +66,7 @@ processors that do not support TZCNT, the instruction byte encoding is executed 
 
 ### Operation
 
-```
+```java
 temp ← 0
 DEST ← 0
 DO WHILE ( (temp < OperandSize) and (SRC[ temp] = 0) )
@@ -94,7 +94,7 @@ the input was zero and cleared otherwise. OF, SF, PF and AF flags are undefined.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 TZCNT:
 unsigned __int32 _tzcnt_u32(unsigned __int32 src);
 TZCNT:

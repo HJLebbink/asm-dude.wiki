@@ -61,7 +61,7 @@ to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 temp ← (-SRC) bitwiseAND (SRC); 
 SF ← temp[OperandSize -1];
 ZF ← (temp = 0);
@@ -82,7 +82,7 @@ flags are undefined.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BLSI:
 unsigned __int32 _blsi_u32(unsigned __int32 src);
 BLSI:

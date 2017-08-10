@@ -122,7 +122,7 @@ bit granularity.
 
 ### Operation
 
-```
+```java
 VPMULDQ (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -162,7 +162,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMULDQ __m512i _mm512_mul_epi32(__m512i a, __m512i b);
 VPMULDQ __m512i _mm512_mask_mul_epi32(__m512i s, __mmask8 k, __m512i a, __m512i b);
 VPMULDQ __m512i _mm512_maskz_mul_epi32( __mmask8 k, __m512i a, __m512i b);

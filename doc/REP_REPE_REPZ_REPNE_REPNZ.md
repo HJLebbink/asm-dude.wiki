@@ -490,7 +490,7 @@ ware should ensure the write to the memory location does not cause an exception 
 
 ### Operation
 
-```
+```java
 IF AddressSize = 16
     THEN
         Use CX for CountReg;

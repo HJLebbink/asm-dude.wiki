@@ -89,7 +89,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 DEST ← CR0[15:0]; 
 (* Machine status word *)
 ```

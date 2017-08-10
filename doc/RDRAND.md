@@ -74,7 +74,7 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ### Operation
 
-```
+```java
 IF HW_RND_GEN.ready = 1
     THEN 
         CASE of
@@ -103,7 +103,7 @@ set to 0.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 RDRAND:
  int _rdrand16_step( unsigned short * );
 RDRAND:

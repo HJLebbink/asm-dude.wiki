@@ -134,7 +134,7 @@ ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vec
 
 ### Operation
 
-```
+```java
 PMINSD (128-bit Legacy SSE version)
     IF DEST[31:0] < SRC[31:0] THEN
         DEST[31:0] ← DEST[31:0];
@@ -228,7 +228,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMINSD __m512i _mm512_min_epi32( __m512i a, __m512i b);
 VPMINSD __m512i _mm512_mask_min_epi32(__m512i s, __mmask16 k, __m512i a, __m512i b);
 VPMINSD __m512i _mm512_maskz_min_epi32( __mmask16 k, __m512i a, __m512i b);

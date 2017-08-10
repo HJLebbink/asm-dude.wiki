@@ -68,7 +68,7 @@ mask k1 (three-operand form).
 
 ### Operation
 
-```
+```java
 KXNORW
 DEST[15:0] ← NOT (SRC1[15:0] BITWISE XOR SRC2[15:0])
 DEST[MAX_KL-1:16] ← 0
@@ -85,7 +85,7 @@ DEST[MAX_KL-1:32] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 KXNORW __mmask16 _mm512_kxnor(__mmask16 a, __mmask16 b);
 ```
 

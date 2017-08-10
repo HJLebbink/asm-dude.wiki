@@ -69,7 +69,7 @@ The 16-bit form of SIDT is compatible with the Intel 286 processor if the upper 
 
 ### Operation
 
-```
+```java
 IF instruction is SIDT
     THEN
         IF OperandSize = 16

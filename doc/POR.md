@@ -151,7 +151,7 @@ writemask k1 at 32/64-bit granularity.
 
 ### Operation
 
-```
+```java
 POR (64-bit operand)
 DEST ← DEST OR SRC
 POR (128-bit Legacy SSE version)
@@ -187,7 +187,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPORD __m512i _mm512_or_epi32(__m512i a, __m512i b);
 VPORD __m512i _mm512_mask_or_epi32(__m512i s, __mmask16 k, __m512i a, __m512i b);
 VPORD __m512i _mm512_maskz_or_epi32( __mmask16 k, __m512i a, __m512i b);

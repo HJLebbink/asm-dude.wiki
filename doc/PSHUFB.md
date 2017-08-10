@@ -136,7 +136,7 @@ EVEX and VEX encoded version: Four/two in-lane 128-bit shuffles.
 
 ### Operation
 
-```
+```java
 PSHUFB (with 64 bit operands)
 TEMP ← DEST
 for i = 0 to 7 { 
@@ -210,7 +210,7 @@ DEST[MAX_VL-1:VL] ← 0;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPSHUFB __m512i _mm512_shuffle_epi8(__m512i a, __m512i b);
 VPSHUFB __m512i _mm512_mask_shuffle_epi8(__m512i s, __mmask64 k, __m512i a, __m512i b);
 VPSHUFB __m512i _mm512_maskz_shuffle_epi8( __mmask64 k, __m512i a, __m512i b);

@@ -102,7 +102,7 @@ have its initial value of 1F80H. In this case, XSAVES sets XSTATE_BV[1] to 1 as 
 
 ### Operation
 
-```
+```java
 RFBM ← (XCR0 OR IA32_XSS) AND EDX:EAX;
                             /* bitwise logical OR and AND */
 IF in VMX non-root operation
@@ -151,7 +151,7 @@ None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XSAVES:
 void _xsaves( void * , unsigned __int64);
 XSAVES64:

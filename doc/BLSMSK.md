@@ -60,7 +60,7 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 temp ← (SRC-1) XOR (SRC) ;
 SF ← temp[OperandSize -1];
 ZF ← 0;
@@ -81,7 +81,7 @@ undefined.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BLSMSK:
 unsigned __int32 _blsmsk_u32(unsigned __int32 src);
 BLSMSK:

@@ -85,7 +85,7 @@ CLFLUSH operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 Flush_Cache_Line(SRC);
 Intel C/C++ Compiler Intrinsic Equivalents
 CLFLUSH:

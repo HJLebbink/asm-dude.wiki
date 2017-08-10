@@ -74,7 +74,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 CR0[0:3] ← SRC[0:3];
 ```
 

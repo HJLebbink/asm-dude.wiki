@@ -193,7 +193,7 @@ tionally updated with writemask k1.
 
 ### Operation
 
-```
+```java
 PSUBUSB (with 64-bit operands)
     DEST[7:0] ← SaturateToUnsignedByte (DEST[7:0] − SRC (7:0] );
     (* Repeat add operation for 2nd through 7th bytes *)
@@ -373,7 +373,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ### Operation
 
-```
+```java
 (V)PTEST (128-bit version)
 IF (SRC[127:0] BITWISE AND DEST[127:0] = 0) 
     THEN ZF ← 1;
@@ -395,7 +395,7 @@ PTEST- Logical Compare
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 PTEST
 int _mm_testz_si128 (__m128i s1, __m128i s2);
 int _mm_testc_si128 (__m128i s1, __m128i s2);
@@ -485,7 +485,7 @@ Note: The instruction will \#UD if prefix 66H is used.
 
 ### Operation
 
-```
+```java
 IF (IA32_RTIT_STATUS.TriggerEn & IA32_RTIT_STATUS.ContextEn & IA32_RTIT_STATUS.FilterEn & IA32_RTIT_CTL.PTWEn) = 1
     PTW.PayloadBytes ← Encoded payload size;
     PTW.IP ← IA32_RTIT_CTL.FUPonPTW 

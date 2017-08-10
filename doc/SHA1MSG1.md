@@ -47,7 +47,7 @@ mediate calculation for the next four SHA1 message dwords.
 
 ### Operation
 
-```
+```java
 SHA1MSG1 
 W0 ← SRC1[127:96] ; 
 W1 ← SRC1[95:64] ; 
@@ -63,7 +63,7 @@ DEST[31:0] ← W5 XOR W3;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA1MSG1: __m128i _mm_sha1msg1_epu32(__m128i, __m128i);
 ```
 

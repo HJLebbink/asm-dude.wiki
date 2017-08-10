@@ -62,7 +62,7 @@ Notation floor(x) stands for maximal integer not exceeding real number x.
 
 ### Operation
 
-```
+```java
 // NormalizeExpTinyDPFP(SRC[63:0]) is defined in the Operation section of VGETEXPPD
 // ConvertExpDPFP(SRC[63:0]) is defined in the Operation section of VGETEXPPD
 VGETEXPSD (EVEX encoded version) 
@@ -84,7 +84,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VGETEXPSD __m128d _mm_getexp_sd( __m128d a, __m128d b);
 VGETEXPSD __m128d _mm_mask_getexp_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VGETEXPSD __m128d _mm_maskz_getexp_sd( __mmask8 k, __m128d a, __m128d b);

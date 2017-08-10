@@ -112,7 +112,7 @@ The destination operand is a ZMM/YMM/XMM register. The count operand applies to 
 
 ### Operation
 
-```
+```java
 VPSLLDQ (EVEX.U1.512 encoded version)
 TEMP ← COUNT
 IF (TEMP > 15) THEN TEMP ← 16; FI
@@ -141,7 +141,7 @@ DEST[VLMAX-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 (V)PSLLDQ:__m128i _mm_slli_si128 ( __m128i a, int imm)
 VPSLLDQ:__m256i _mm256_slli_si256 ( __m256i a, const int imm)
 VPSLLDQ __m512i _mm512_bslli_epi128 ( __m512i a, const int imm)

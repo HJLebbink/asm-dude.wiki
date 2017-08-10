@@ -63,7 +63,7 @@ Handling of special-case input values are listed in Table 5-31 and Table 5-32.
 
 ### Operation
 
-```
+```java
 SCALE(SRC1, SRC2)
 {
     ; Check for denormal operands
@@ -98,7 +98,7 @@ DEST[MAX_VL-1:128] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSCALEFSD __m128d _mm_scalef_round_sd(__m128d a, __m128d b, int);
 VSCALEFSD __m128d _mm_mask_scalef_round_sd(__m128d s, __mmask8 k, __m128d a, __m128d b, int);
 VSCALEFSD __m128d _mm_maskz_scalef_round_sd(__mmask8 k, __m128d a, __m128d b, int);

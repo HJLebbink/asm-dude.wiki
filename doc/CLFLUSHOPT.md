@@ -82,7 +82,7 @@ CLFLUSHOPT operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 Flush_Cache_Line_Optimized(SRC);
 Intel C/C++ Compiler Intrinsic Equivalents
 CLFLUSHOPT:void _mm_clflushopt(void const *p)

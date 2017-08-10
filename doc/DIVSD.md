@@ -95,7 +95,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VDIVSD (EVEX encoded version)
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
@@ -128,7 +128,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VDIVSD __m128d _mm_mask_div_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VDIVSD __m128d _mm_maskz_div_sd( __mmask8 k, __m128d a, __m128d b);
 VDIVSD __m128d _mm_div_round_sd( __m128d a, __m128d b, int);

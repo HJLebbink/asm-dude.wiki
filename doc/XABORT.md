@@ -50,7 +50,7 @@ instruction caused the abort, and the imm8 argument will be provided in bits 31:
 
 ### Operation
 
-```
+```java
 XABORT
 IF RTM_ACTIVE = 0
     THEN 
@@ -82,7 +82,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 XABORT:
 void _xabort( unsigned int);
 ```

@@ -144,7 +144,7 @@ writemask.
 
 ### Operation
 
-```
+```java
 VPTESTNMB
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
@@ -203,7 +203,7 @@ DEST[MAX_KL-1:KL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPTESTNMB __mmask64 _mm512_testn_epi8_mask( __m512i a, __m512i b);
 VPTESTNMB __mmask64 _mm512_mask_testn_epi8_mask(__mmask64, __m512i a, __m512i b);
 VPTESTNMB __mmask32 _mm256_testn_epi8_mask(__m256i a, __m256i b);

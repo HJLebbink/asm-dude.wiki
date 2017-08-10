@@ -102,7 +102,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 MIN(SRC1, SRC2)
 {
     IF ((SRC1 = 0.0) and (SRC2 = 0.0)) THEN DEST ←SRC2;
@@ -138,7 +138,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMINSD __m128d _mm_min_round_sd(__m128d a, __m128d b, int);
 VMINSD __m128d _mm_mask_min_round_sd(__m128d s, __mmask8 k, __m128d a, __m128d b, int);
 VMINSD __m128d _mm_maskz_min_round_sd( __mmask8 k, __m128d a, __m128d b, int);

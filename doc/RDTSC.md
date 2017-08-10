@@ -74,7 +74,7 @@ VMX non-root operation.
 
 ### Operation
 
-```
+```java
 IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0) 
     THEN EDX:EAX ← TimeStampCounter;
     ELSE (* CR4.TSD = 1 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)

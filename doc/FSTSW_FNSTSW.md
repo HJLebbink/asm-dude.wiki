@@ -79,7 +79,7 @@ QuarkTM X1000 processor.
 
 ### Operation
 
-```
+```java
 DEST ← FPUStatusWord;
 ```
 

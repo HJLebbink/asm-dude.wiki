@@ -334,7 +334,7 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 
 ### Operation
 
-```
+```java
 Packed_Zero_Extend_BYTE_to_WORD(DEST, SRC)
 DEST[15:0] ←ZeroExtend(SRC[7:0]);
 DEST[31:16] ←ZeroExtend(SRC[15:8]);
@@ -577,7 +577,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMOVZXBW __m512i _mm512_cvtepu8_epi16(__m256i a);
 VPMOVZXBW __m512i _mm512_mask_cvtepu8_epi16(__m512i a, __mmask32 k, __m256i b);
 VPMOVZXBW __m512i _mm512_maskz_cvtepu8_epi16( __mmask32 k, __m256i b);

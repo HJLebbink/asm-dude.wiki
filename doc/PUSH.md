@@ -229,7 +229,7 @@ of the SP register (that is the value after it has been decremented by 2).
 
 ### Operation
 
-```
+```java
 (* See Description section for possible sign-extension or zero-extension of source operand and for *)
 (* a case in which the size of the memory store may be smaller than the instruction’s operand size *)
 IF StackAddrSize = 64

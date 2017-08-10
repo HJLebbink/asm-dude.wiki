@@ -93,7 +93,7 @@ This instruction is not supported on Intel processors earlier than the Intel486 
 
 ### Operation
 
-```
+```java
 (* Accumulator = AL, AX, EAX, or RAX depending on whether a byte, word, doubleword, or quadword comparison is being performed *)
 TEMP ← DEST
 IF accumulator = TEMP

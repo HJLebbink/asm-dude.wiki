@@ -597,7 +597,7 @@ do mask the shift count to 5 bits, resulting in a maximum count of 31. This mask
 
 ### Operation
 
-```
+```java
 IF 64-Bit Mode and using REX.W
     THEN
         countMASK ← 3FH;

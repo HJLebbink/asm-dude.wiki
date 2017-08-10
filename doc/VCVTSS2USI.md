@@ -61,7 +61,7 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VCVTSS2USI (EVEX encoded version)
 IF (SRC *is register*) AND (EVEX.b = 1) 
     THEN
@@ -79,7 +79,7 @@ FI;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VCVTSS2USI unsigned _mm_cvtss_u32( __m128 a);
 VCVTSS2USI unsigned _mm_cvt_roundss_u32( __m128 a, int r);
 VCVTSS2USI unsigned __int64 _mm_cvtss_u64( __m128 a);

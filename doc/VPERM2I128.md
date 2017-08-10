@@ -78,7 +78,7 @@ VEX.L must be 1, otherwise the instruction will \#UD.
 
 ### Operation
 
-```
+```java
 VPERM2I128
 CASE IMM8[1:0] of 
 0: DEST[127:0] ← SRC1[127:0]
@@ -102,7 +102,7 @@ FI
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPERM2I128: __m256i _mm256_permute2x128_si256 (__m256i a, __m256i b, int control)
 ```
 

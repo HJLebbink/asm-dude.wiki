@@ -77,7 +77,7 @@ they cause transactional abort is implementation dependent.
 
 ### Operation
 
-```
+```java
 Cache_Line_Write_Back(m8);
 ```
 
@@ -91,7 +91,7 @@ None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 CLWB void _mm_clwb(void const *p);
 ```
 

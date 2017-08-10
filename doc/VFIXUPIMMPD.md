@@ -95,7 +95,7 @@ previous values or are set to 0.
 
 ### Operation
 
-```
+```java
 enum TOKEN_TYPE
 {
     QNAN_TOKEN ← 0,
@@ -192,7 +192,7 @@ Immediate Control Description:
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VFIXUPIMMPD __m512d _mm512_fixupimm_pd( __m512d a, __m512i tbl, int imm);
 VFIXUPIMMPD __m512d _mm512_mask_fixupimm_pd(__m512d s, __mmask8 k, __m512d a, __m512i tbl, int imm);
 VFIXUPIMMPD __m512d _mm512_maskz_fixupimm_pd( __mmask8 k, __m512d a, __m512i tbl, int imm);

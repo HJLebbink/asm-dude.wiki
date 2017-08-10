@@ -150,7 +150,7 @@ Figure 4-25.  256-bit VSHUFPD Operation of Four Pairs of DP FP Values
 
 ### Operation
 
-```
+```java
 VSHUFPD (EVEX encoded versions when SRC2 is a vector register)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF IMM0[0] = 0
@@ -282,7 +282,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSHUFPD __m512d _mm512_shuffle_pd(__m512d a, __m512d b, int imm);
 VSHUFPD __m512d _mm512_mask_shuffle_pd(__m512d s, __mmask8 k, __m512d a, __m512d b, int imm);
 VSHUFPD __m512d _mm512_maskz_shuffle_pd( __mmask8 k, __m512d a, __m512d b, int imm);

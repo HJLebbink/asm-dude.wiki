@@ -47,7 +47,7 @@ calculation to derive the next four SHA1 message dwords.
 
 ### Operation
 
-```
+```java
 SHA1MSG2 
 W13 ← SRC2[95:64] ; 
 W14 ← SRC2[63: 32] ; 
@@ -64,7 +64,7 @@ DEST[31:0] ← W19;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA1MSG2: __m128i _mm_sha1msg2_epu32(__m128i, __m128i);
 ```
 

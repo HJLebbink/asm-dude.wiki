@@ -124,7 +124,7 @@ ZMM register destination are unmodified.
 
 ### Operation
 
-```
+```java
 MIN(SRC1, SRC2)
 {
     IF ((SRC1 = 0.0) and (SRC2 = 0.0)) THEN DEST ←SRC2;
@@ -181,7 +181,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VMINPS __m512 _mm512_min_ps( __m512 a, __m512 b);
 VMINPS __m512 _mm512_mask_min_ps(__m512 s, __mmask16 k, __m512 a, __m512 b);
 VMINPS __m512 _mm512_maskz_min_ps( __mmask16 k, __m512 a, __m512 b);

@@ -116,7 +116,7 @@ corresponding destination are unmodified.
 
 ### Operation
 
-```
+```java
 VDIVPD (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND SRC2 *is a register*
@@ -165,7 +165,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VDIVPD __m512d _mm512_div_pd( __m512d a, __m512d b);
 VDIVPD __m512d _mm512_mask_div_pd(__m512d s, __mmask8 k, __m512d a, __m512d b);
 VDIVPD __m512d _mm512_maskz_div_pd( __mmask8 k, __m512d a, __m512d b);

@@ -577,7 +577,7 @@ operating modes (including the virtual-8086 mode) to reduce the maximum executio
 
 ### Operation
 
-```
+```java
 (* RCL and RCR instructions *)
 SIZE ← OperandSize;
 CASE (determine count) OF

@@ -74,7 +74,7 @@ Intel486 processor.
 
 ### Operation
 
-```
+```java
 Invalidate(RelevantTLBEntries);
 Continue; (* Continue execution *)
 ```

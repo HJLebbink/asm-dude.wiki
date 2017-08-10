@@ -135,7 +135,7 @@ ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vec
 
 ### Operation
 
-```
+```java
 PMINUD (128-bit Legacy SSE version)
 PMINUD instruction for 128-bit operands:
     IF DEST[31:0] < SRC[31:0] THEN
@@ -232,7 +232,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPMINUD __m512i _mm512_min_epu32( __m512i a, __m512i b);
 VPMINUD __m512i _mm512_mask_min_epu32(__m512i s, __mmask16 k, __m512i a, __m512i b);
 VPMINUD __m512i _mm512_maskz_min_epu32( __mmask16 k, __m512i a, __m512i b);

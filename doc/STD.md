@@ -51,7 +51,7 @@ ters (ESI and/or EDI). Operation is the same in all modes.
 
 ### Operation
 
-```
+```java
 DF ← 1;
 ```
 

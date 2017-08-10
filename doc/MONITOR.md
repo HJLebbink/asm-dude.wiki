@@ -56,7 +56,7 @@ The instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
-```
+```java
 MONITOR sets up an address range for the monitor hardware using the content of EAX (RAX in 64-bit mode) as an 
 effective address and puts the monitor hardware in armed state. Always use memory of the write-back caching 
 type. A store to the specified address range will trigger the monitor hardware. The content of ECX and EDX are 
@@ -65,7 +65,7 @@ used to communicate other information to the monitor hardware.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 MONITOR:
 void _mm_monitor(void const *p, unsigned extensions,unsigned hints)
 Numeric Exceptions

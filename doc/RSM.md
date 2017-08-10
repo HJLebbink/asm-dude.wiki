@@ -67,7 +67,7 @@ Manual, Volume 3C, for more information about SMM and the behavior of the RSM in
 
 ### Operation
 
-```
+```java
 ReturnFromSMM;
 IF (IA-32e mode supported) or (CPUID DisplayFamily_DisplayModel = 06H_0CH )
     THEN

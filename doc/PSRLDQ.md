@@ -120,7 +120,7 @@ Note: VEX.vvvv/EVEX.vvvv encodes the destination register.
 
 ### Operation
 
-```
+```java
 VPSRLDQ (EVEX.512 encoded version)
 TEMP ← COUNT
 IF (TEMP > 15) THEN TEMP ← 16; FI

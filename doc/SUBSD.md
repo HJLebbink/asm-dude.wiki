@@ -92,7 +92,7 @@ dictable behavior across different processor generations.
 
 ### Operation
 
-```
+```java
 VSUBSD (EVEX encoded version)
 IF (SRC2 *is register*) AND (EVEX.b = 1) 
     THEN
@@ -125,7 +125,7 @@ DEST[MAX_VL-1:64] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VSUBSD __m128d _mm_mask_sub_sd (__m128d s, __mmask8 k, __m128d a, __m128d b);
 VSUBSD __m128d _mm_maskz_sub_sd (__mmask8 k, __m128d a, __m128d b);
 VSUBSD __m128d _mm_sub_round_sd (__m128d a, __m128d b, int);

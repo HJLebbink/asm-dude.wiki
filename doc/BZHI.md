@@ -63,7 +63,7 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 N ← SRC2[7:0]
 DEST ← SRC1
 IF (N < OperandSize)
@@ -84,7 +84,7 @@ ZF, CF and SF flags are updated based on the result. OF flag is cleared. AF and 
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 BZHI:
 unsigned __int32 _bzhi_u32(unsigned __int32 src, unsigned __int32 index);
 BZHI:

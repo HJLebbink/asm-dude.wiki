@@ -218,7 +218,7 @@ upper bits (MAX_VL-1:128) of the corresponding ZMM destination register destinat
 
 ### Operation
 
-```
+```java
 PACKSSWB instruction (128-bit Legacy SSE version)
     DEST[7:0] ← SaturateSignedWordToSignedByte (DEST[15:0]);
     DEST[15:8] ← SaturateSignedWordToSignedByte (DEST[31:16]); 

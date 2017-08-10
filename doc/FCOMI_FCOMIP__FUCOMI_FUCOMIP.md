@@ -114,7 +114,7 @@ processors and are not available in earlier IA-32 processors.
 
 ### Operation
 
-```
+```java
 CASE (relation of operands) OF
                     ZF, PF, CF ← 000;
     ST(0) > ST(i):

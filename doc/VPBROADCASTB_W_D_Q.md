@@ -130,7 +130,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
-```
+```java
 VPBROADCASTB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
@@ -203,7 +203,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VPBROADCASTB __m512i _mm512_mask_set1_epi8(__m512i s, __mmask64 k, int a);
 VPBROADCASTB __m512i _mm512_maskz_set1_epi8( __mmask64 k, int a);
 VPBROADCASTB __m256i _mm256_mask_set1_epi8(__m256i s, __mmask32 k, int a);
@@ -228,7 +228,10 @@ VPBROADCASTW __m256i _mm256_mask_set1_epi16(__m256i s, __mmask16 k, int a);
 VPBROADCASTW __m256i _mm256_maskz_set1_epi16( __mmask16 k, int a);
 VPBROADCASTW __m128i _mm_mask_set1_epi16(__m128i s, __mmask8 k, int a);
 VPBROADCASTW __m128i _mm_maskz_set1_epi16( __mmask8 k, int a);
-Exceptions
+```
+
+### Exceptions
+
 EVEX-encoded instructions, see Exceptions Type E7NM.
-#UD
+\#UD
 If EVEX.vvvv != 1111B.

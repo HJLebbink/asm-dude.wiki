@@ -115,7 +115,7 @@ register destination are unmodified.
 
 ### Operation
 
-```
+```java
 VORPS (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -165,7 +165,7 @@ DEST[MAX_VL-1:128] (Unmodified)
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VORPS __m512 _mm512_or_ps ( __m512 a, __m512 b);
 VORPS __m512 _mm512_mask_or_ps ( __m512 s, __mmask16 k, __m512 a, __m512 b);
 VORPS __m512 _mm512_maskz_or_ps (__mmask16 k, __m512 a, __m512 b);

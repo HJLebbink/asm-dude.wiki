@@ -60,7 +60,7 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
-```
+```java
 IF (OperandSize = 32)
     y ← imm8 AND 1FH;
     DEST ← (SRC >> y) | (SRC << (32-y));
@@ -78,7 +78,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 Auto-generated from high-level language.
 ```
 

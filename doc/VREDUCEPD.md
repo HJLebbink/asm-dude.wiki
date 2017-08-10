@@ -150,7 +150,7 @@ Table 5-21. VREDUCEPD/SD/PS/SS Special Cases
 
 ### Operation
 
-```
+```java
 ReduceArgumentDP(SRC[63:0], imm8[7:0])
 {
     // Check for NaN
@@ -188,7 +188,7 @@ DEST[MAX_VL-1:VL] ← 0
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 VREDUCEPD __m512d _mm512_mask_reduce_pd( __m512d a, int imm, int sae)
 VREDUCEPD __m512d _mm512_mask_reduce_pd(__m512d s, __mmask8 k, __m512d a, int imm, int sae)
 VREDUCEPD __m512d _mm512_maskz_reduce_pd(__mmask8 k, __m512d a, int imm, int sae)

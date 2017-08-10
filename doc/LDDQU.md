@@ -98,7 +98,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b otherwise 
 
 ### Operation
 
-```
+```java
 LDDQU (128-bit Legacy SSE version)
 DEST[127:0] ← SRC[127:0]
 DEST[VLMAX-1:128] (Unmodified)
@@ -111,7 +111,7 @@ DEST[255:0] ← SRC[255:0]
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 LDDQU:
 __m128i _mm_lddqu_si128 (__m128i * p);
 VLDDQU: __m256i _mm256_lddqu_si256 (__m256i * p);

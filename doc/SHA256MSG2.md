@@ -47,7 +47,7 @@ final calculation for the next four SHA256 message dwords.
 
 ### Operation
 
-```
+```java
 SHA256MSG2 
 W14 ← SRC2[95:64] ; 
 W15 ← SRC2[127:96] ; 
@@ -63,7 +63,7 @@ DEST[31:0] ← W16;
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 SHA256MSG2 : __m128i _mm_sha256msg2_epu32(__m128i, __m128i);
 ```
 

@@ -97,7 +97,7 @@ least significant bit of the destination operand (bit 0), and so on, for all the
 
 ### Operation
 
-```
+```java
 Notes:
     BIT_REFLECT64: DST[63-0] = SRC[0-63]
     BIT_REFLECT32: DST[31-0] = SRC[0-31]
@@ -155,7 +155,7 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
-```
+```c
 unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data )
 unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data )
 unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data )
