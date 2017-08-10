@@ -2,7 +2,7 @@
 
 # XEND
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XEND -  Transactional End
 <table>
@@ -65,9 +65,9 @@ ELSE
         Try to commit transaction
         IF fail to commit transactional execution
             THEN
-            GOTO RTM_ABORT_PROCESSING;
+                GOTO RTM_ABORT_PROCESSING;
             ELSE (* commit success *)
-            RTM_ACTIVE ← 0
+                RTM_ACTIVE ← 0
         FI;
     FI;
 FI;
@@ -85,7 +85,6 @@ RTM_ABORT_PROCESSING:
             EIP ← fallbackEIP
     FI;
 END
-
 ```
 
 ### Flags Affected
@@ -98,7 +97,6 @@ None
 ```
 XEND:
 void _xend( void );
-
 ```
 
 ### SIMD Floating-Point Exceptions

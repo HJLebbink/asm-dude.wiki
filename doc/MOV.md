@@ -2,7 +2,7 @@
 
 # MOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move
 <table>
@@ -413,8 +413,8 @@ IF SS is loaded
         IF segment not marked present 
             THEN #SS(selector); 
             ELSE
-            SS ← segment selector;
-            SS ← segment descriptor; FI;
+                SS ← segment selector;
+                SS ← segment descriptor; FI;
 FI;
 IF DS, ES, FS, or GS is loaded with non-NULL selector
 THEN
@@ -434,7 +434,6 @@ IF DS, ES, FS, or GS is loaded with NULL selector
         SegmentRegister ← segment selector;
         SegmentRegister ← segment descriptor;
 FI;
-
 ```
 
 ### Flags Affected
@@ -545,7 +544,7 @@ If the LOCK prefix is used.
 
 # MOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move to/from Control Registers
 <table>
@@ -674,7 +673,6 @@ VMX non-root operation.
 
 ```
 DEST ← SRC;
-
 ```
 
 ### Flags Affected
@@ -757,7 +755,7 @@ If the REX.R prefix is used to specify a register other than CR8.
 
 # MOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOV - Move to/from Debug Registers
 <table>
@@ -856,7 +854,6 @@ IF ((DE = 1) and (SRC or DEST = DR4 or DR5))
     ELSE 
         DEST ← SRC;
 FI;
-
 ```
 
 ### Flags Affected

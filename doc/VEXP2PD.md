@@ -2,7 +2,7 @@
 
 # VEXP2PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXP2PD - Approximation to the Exponential 2^x of Packed Double-Precision Floating-Point
 Values with Less Than 2^-23 Relative Error
@@ -69,8 +69,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← EXP2_23_DP(SRC[63:0])
-            ELSE DEST[i+63:i] ← EXP2_23_DP(SRC[i+63:i])
+                THEN DEST[i+63:i] ← EXP2_23_DP(SRC[63:0])
+                ELSE DEST[i+63:i] ← EXP2_23_DP(SRC[i+63:i])
             FI;
     ELSE 
         IF *merging-masking*
@@ -78,7 +78,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
@@ -116,7 +116,6 @@ ENDFOR;
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -125,7 +124,6 @@ ENDFOR;
 VEXP2PD __m512d _mm512_exp2a23_round_pd (__m512d a, int sae);
 VEXP2PD __m512d _mm512_mask_exp2a23_round_pd (__m512d a, __mmask8 m, __m512d b, int sae);
 VEXP2PD __m512d _mm512_maskz_exp2a23_round_pd ( __mmask8 m, __m512d b, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

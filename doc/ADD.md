@@ -2,7 +2,7 @@
 
 # ADD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADD - Add
 <table>
@@ -255,7 +255,6 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 ```
 DEST ← DEST + SRC;
-
 ```
 
 ### Flags Affected

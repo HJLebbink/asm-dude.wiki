@@ -2,7 +2,7 @@
 
 # VCVTPD2UQQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTPD2UQQ - Convert Packed Double-Precision Floating-Point Values to Packed Unsigned
 Quadword Integers
@@ -81,10 +81,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -96,25 +96,24 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b == 1) 
-            THEN
-                DEST[i+63:i] ←
+                THEN
+                    DEST[i+63:i] ←
             Convert_Double_Precision_Floating_Point_To_UQuadInteger(SRC[63:0])
-            ELSE 
-                DEST[i+63:i] ←
+                ELSE 
+                    DEST[i+63:i] ←
             Convert_Double_Precision_Floating_Point_To_UQuadInteger(SRC[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -132,7 +131,6 @@ VCVTPD2UQQ __m128i _mm_mask_cvtpd_epu64( __m128i s, __mmask8 k, __m128d a);
 VCVTPD2UQQ __m128i _mm_maskz_cvtpd_epu64( __mmask8 k, __m128d a);
 VCVTPD2UQQ __m256i _mm256_cvtpd_epu64 (__m256d src)
 VCVTPD2UQQ __m128i _mm_cvtpd_epu64 (__m128d src)
-
 ```
 
 ### SIMD Floating-Point Exceptions

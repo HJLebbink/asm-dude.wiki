@@ -2,7 +2,7 @@
 
 # SUBPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SUBPD - Subtract Packed Double-Precision Floating-Point Values
 <table>
@@ -134,7 +134,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
         FI;
     FI;
 ENDFOR
@@ -145,10 +145,10 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1)
-            THEN 
-                    DEST[i+63:i] ← SRC1[i+63:i] - SRC2[63:0];
-            ELSE 
-                    EST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i];
+                THEN 
+                        DEST[i+63:i] ← SRC1[i+63:i] - SRC2[63:0];
+                ELSE 
+                        EST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i];
             FI;
     ELSE 
         IF *merging-masking*
@@ -156,7 +156,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
         FI;
     FI;
 ENDFOR
@@ -175,7 +175,6 @@ SUBPD (128-bit Legacy SSE version)
 DEST[63:0] ← DEST[63:0] - SRC[63:0]
 DEST[127:64] ← DEST[127:64] - SRC[127:64]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -193,7 +192,6 @@ VSUBPD __m256d _mm256_maskz_sub_pd (__mmask8 k, __m256d a, __m256d b);
 SUBPD __m128d _mm_sub_pd (__m128d a, __m128d b);
 VSUBPD __m128d _mm_mask_sub_pd (__m128d s, __mmask8 k, __m128d a, __m128d b);
 VSUBPD __m128d _mm_maskz_sub_pd (__mmask8 k, __m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

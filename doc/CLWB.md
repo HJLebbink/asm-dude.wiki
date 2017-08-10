@@ -2,7 +2,7 @@
 
 # CLWB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLWB - Cache Line Write Back
 <table>
@@ -79,7 +79,6 @@ they cause transactional abort is implementation dependent.
 
 ```
 Cache_Line_Write_Back(m8);
-
 ```
 
 ### Flags Affected
@@ -94,7 +93,6 @@ None.
 
 ```
 CLWB void _mm_clwb(void const *p);
-
 ```
 
 ### Protected Mode Exceptions

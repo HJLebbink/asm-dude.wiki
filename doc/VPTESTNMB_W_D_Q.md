@@ -2,7 +2,7 @@
 
 # VPTESTNMB / W / D / Q
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTESTNMB / W / D / Q - Logical NAND and Set
 <table>
@@ -177,9 +177,9 @@ FOR j ← 0 TO KL-1
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
              
-            THEN DEST[i+31:i] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] == 0)? 1 : 0
+                THEN DEST[i+31:i] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] == 0)? 1 : 0
   
-            ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] == 0)? 1 : 0
+                ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] == 0)? 1 : 0
             FI
         ELSE DEST[j] ← 0; zeroing masking only
     FI
@@ -192,14 +192,13 @@ FOR j ← 0 TO KL-1
     IF MaskBit(j) OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
-            ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;
+                THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
+                ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;
             FI;
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -229,7 +228,6 @@ VPTESTNMQ __mmask8 _mm256_testn_epi64_mask(__m256i a, __m256i b);
 VPTESTNMQ __mmask8 _mm256_mask_testn_epi64_mask(__mmask8, __m256i a, __m256i b);
 VPTESTNMQ __mmask8 _mm_testn_epi64_mask(__m128i a, __m128i b);
 VPTESTNMQ __mmask8 _mm_mask_testn_epi64_mask(__mmask8, __m128i a, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

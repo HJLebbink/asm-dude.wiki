@@ -2,7 +2,7 @@
 
 # SARX / SHLX / SHRX
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SARX / SHLX / SHRX -  Shift Without Affecting Flags
 <table>
@@ -115,14 +115,13 @@ DO WHILE (COUNT ≠ 0)
             DEST[] ← DEST *2;
         ELSE IF instruction is SHRX
             THEN
-            DEST[] ← DEST /2; //unsigned divide
+                DEST[] ← DEST /2; //unsigned divide
         ELSE
-                // SARX
-            DEST[] ← DEST /2; // signed divide, round toward negative infinity
+                    // SARX
+                DEST[] ← DEST /2; // signed divide, round toward negative infinity
     FI;
     COUNT ← COUNT - 1;
 OD
-
 ```
 
 ### Flags Affected
@@ -134,7 +133,6 @@ None.
 
 ```
 Auto-generated from high-level language.
-
 ```
 
 ### SIMD Floating-Point Exceptions

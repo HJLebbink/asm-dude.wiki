@@ -2,7 +2,7 @@
 
 # BNDMK
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDMK - Make Bounds
 <table>
@@ -70,14 +70,12 @@ IF 64-bit mode Then
 ELSE
     BND.UB ← Zero_Extend.64_bits(NOT(LEA.32_bits(SRCMEM)));
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size); 
-
 ```
 
 ### Flags Affected

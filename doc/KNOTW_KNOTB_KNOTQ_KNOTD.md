@@ -2,7 +2,7 @@
 
 # KNOTW / KNOTB / KNOTQ / KNOTD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KNOTW / KNOTB / KNOTQ / KNOTD - NOT Mask Register
 <table>
@@ -78,14 +78,12 @@ DEST[MAX_KL-1:64] ← 0
 KNOTD
 DEST[31:0] ← BITWISE NOT SRC[31:0]
 DEST[MAX_KL-1:32] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KNOTW __mmask16 _mm512_knot(__mmask16 a);
-
 ```
 
 ### Flags Affected

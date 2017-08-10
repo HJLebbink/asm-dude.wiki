@@ -2,7 +2,7 @@
 
 # BSWAP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BSWAP - Byte Swap
 <table>
@@ -89,7 +89,6 @@ IF 64-bit mode AND OperandSize = 64
         DEST[23:16] ← TEMP[15:8];
         DEST[31:24] ← TEMP[7:0];
 FI;
-
 ```
 
 ### Flags Affected

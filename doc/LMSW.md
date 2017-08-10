@@ -2,7 +2,7 @@
 
 # LMSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LMSW - Load Machine Status Word
 <table>
@@ -76,7 +76,6 @@ VMX non-root operation.
 
 ```
 CR0[0:3] ← SRC[0:3];
-
 ```
 
 ### Flags Affected

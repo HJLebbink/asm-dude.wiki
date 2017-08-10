@@ -2,7 +2,7 @@
 
 # VGATHERQPS / VGATHERQPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERQPS / VGATHERQPD - Gather Packed Single, Packed Double with Signed Qword Indices
 <table>
@@ -165,7 +165,6 @@ FOR j ← 0 TO KL-1
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -179,7 +178,6 @@ VGATHERQPS __m256 _mm512_i64gather_ps( __m512i vdx, void * base, int scale);
 VGATHERQPS __m256 _mm512_mask_i64gather_ps(__m256 s, __mmask16 k, __m512i vdx, void * base, int scale);
 VGATHERQPS __m128 _mm256_mask_i64gather_ps(__m128 s, __mmask8 k, __m256i vdx, void * base, int scale);
 VGATHERQPS __m128 _mm_mask_i64gather_ps(__m128 s, __mmask8 k, __m128i vdx, void * base, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

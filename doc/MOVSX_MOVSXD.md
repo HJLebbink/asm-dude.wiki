@@ -2,7 +2,7 @@
 
 # MOVSX / MOVSXD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVSX / MOVSXD - Move with Sign-Extension
 <table>
@@ -101,7 +101,6 @@ beginning of this section for encoding data and limits.
 
 ```
 DEST ← SignExtend(SRC);
-
 ```
 
 ### Flags Affected

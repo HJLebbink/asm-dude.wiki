@@ -2,7 +2,7 @@
 
 # AAA
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAA - ASCII Adjust After Addition
 <table>
@@ -66,16 +66,15 @@ IF 64-Bit Mode
     ELSE
         IF ((AL AND 0FH) > 9) or (AF = 1)
             THEN
-            AX ← AX + 106H;
-            AF ← 1;
-            CF ← 1;
+                AX ← AX + 106H;
+                AF ← 1;
+                CF ← 1;
             ELSE
-            AF ← 0;
-            CF ← 0;
+                AF ← 0;
+                CF ← 0;
         FI;
         AL ← AL AND 0FH;
 FI;
-
 ```
 
 ### Flags Affected

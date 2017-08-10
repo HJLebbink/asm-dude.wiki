@@ -2,7 +2,7 @@
 
 # BSF
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BSF - Bit Scan Forward
 <table>
@@ -87,7 +87,6 @@ IF SRC = 0
         OD;
         DEST ← temp;
 FI;
-
 ```
 
 ### Flags Affected

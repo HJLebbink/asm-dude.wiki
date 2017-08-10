@@ -2,7 +2,7 @@
 
 # FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ - Load Constant
 <table>
@@ -91,7 +91,6 @@ When the RC field is set to round-to-nearest, the FPU produces the same constant
 ```
 TOP ← TOP − 1;
 ST(0) ← CONSTANT;
-
 ```
 
 ### FPU Flags Affected

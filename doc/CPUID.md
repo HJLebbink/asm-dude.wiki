@@ -2,7 +2,7 @@
 
 # CPUID
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CPUID - CPU Identification
 <table>
@@ -2154,7 +2154,6 @@ CASE (EAX) OF
         EDX ← Reserved; (* Information returned for highest basic information leaf. *)
     BREAK;
 ESAC;
-
 ```
 
 ### Flags Affected

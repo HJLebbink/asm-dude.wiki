@@ -2,7 +2,7 @@
 
 # KADDW / KADDB / KADDQ / KADDD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KADDW / KADDB / KADDQ / KADDD - ADD Two Masks
 <table>
@@ -80,13 +80,11 @@ DEST[MAX_KL-1:64] ← 0
 KADDD
 DEST[31:0] ← SRC1[31:0] + SRC2[31:0]
 DEST[MAX_KL-1:32] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-
 ```
 
 ### SIMD Floating-Point Exceptions

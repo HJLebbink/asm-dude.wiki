@@ -2,7 +2,7 @@
 
 # PMADDUBSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMADDUBSW -  Multiply and Add Packed Signed and Unsigned Bytes
 <table>
@@ -160,10 +160,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR;
@@ -179,9 +179,8 @@ VPMADDUBSW __m128i _mm_maskz_maddubs_epi16( __mmask8 k, __m128i a, __m128i b);
 PMADDUBSW: __m64 _mm_maddubs_pi16 (__m64 a, __m64 b)
 (V)PMADDUBSW: __m128i _mm_maddubs_epi16 (__m128i a, __m128i b)
 VPMADDUBSW:
-                __m256i _mm256_maddubs_epi16 (__m256i a, __m256i b)
-             
-
+                    __m256i _mm256_maddubs_epi16 (__m256i a, __m256i b)
+                 
 ```
 
 ### SIMD Floating-Point Exceptions

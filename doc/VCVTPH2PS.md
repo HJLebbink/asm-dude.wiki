@@ -2,7 +2,7 @@
 
 # VCVTPH2PS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTPH2PS - Convert 16-bit FP values to Single-Precision FP values
 <table>
@@ -108,10 +108,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -132,7 +132,6 @@ DEST[63:32] ←vCvt_h2s(SRC1[31:16]);
 DEST[95:64] ←vCvt_h2s(SRC1[47:32]);
 DEST[127:96] ←vCvt_h2s(SRC1[63:48]);
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Flags Affected
@@ -155,7 +154,6 @@ VCVTPH2PS __m128 _mm_mask_cvtph_ps(__m128 s, __mmask8 k, __m128i a);
 VCVTPH2PS __m128 _mm_maskz_cvtph_ps(__mmask8 k, __m128i a);
 VCVTPH2PS __m128 _mm_cvtph_ps ( __m128i m1);
 VCVTPH2PS __m256 _mm256_cvtph_ps ( __m128i m1)
-
 ```
 
 ### SIMD Floating-Point Exceptions

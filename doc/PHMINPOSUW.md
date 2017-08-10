@@ -2,7 +2,7 @@
 
 # PHMINPOSUW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHMINPOSUW -  Packed Horizontal Word Minimum
 <table>
@@ -88,7 +88,6 @@ DEST[15:0] ← MIN
 DEST[18:16] ← INDEX
 DEST[127:19] ← 0000000000000000000000000000H
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -96,7 +95,6 @@ DEST[VLMAX-1:128] ← 0
 ```
 PHMINPOSUW:
 __m128i _mm_minpos_epu16( __m128i packed_words);
-
 ```
 
 ### Flags Affected

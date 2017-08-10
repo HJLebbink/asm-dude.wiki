@@ -2,7 +2,7 @@
 
 # BLENDPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLENDPS -  Blend Packed Single Precision Floating-Point Values
 <table>
@@ -123,7 +123,6 @@ IF (IMM8[6] = 0) THEN DEST[223:192] ← SRC1[223:192]
         ELSE DEST [223:192] ← SRC2[223:192] FI
 IF (IMM8[7] = 0) THEN DEST[255:224] ← SRC1[255:224]
         ELSE DEST [255:224] ← SRC2[255:224] FI.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -133,7 +132,6 @@ BLENDPS:
 __m128 _mm_blend_ps (__m128 v1, __m128 v2, const int mask);
 VBLENDPS:
 __m256 _mm256_blend_ps (__m256 a, __m256 b, const int mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

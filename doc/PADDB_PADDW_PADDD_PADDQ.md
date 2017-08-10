@@ -2,7 +2,7 @@
 
 # PADDB / PADDW / PADDD / PADDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PADDB / PADDW / PADDD / PADDQ - Add Packed Integers
 <table>
@@ -398,10 +398,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] = 0
+                    DEST[i+7:i] = 0
             FI
     FI;
 ENDFOR;
@@ -415,10 +415,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR;
@@ -430,16 +430,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← SRC1[i+31:i] + SRC2[31:0]
-            ELSE DEST[i+31:i] ← SRC1[i+31:i] + SRC2[i+31:i]
+                THEN DEST[i+31:i] ← SRC1[i+31:i] + SRC2[31:0]
+                ELSE DEST[i+31:i] ← SRC1[i+31:i] + SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -451,16 +451,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
-            ELSE DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
+                THEN DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
+                ELSE DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -506,7 +506,6 @@ PADDB __m64 _mm_add_pi8(__m64 m1, __m64 m2)
 PADDW __m64 _mm_add_pi16(__m64 m1, __m64 m2)
 PADDD __m64 _mm_add_pi32(__m64 m1, __m64 m2)
 PADDQ __m64 _mm_add_pi64(__m64 m1, __m64 m2)
-
 ```
 
 ### SIMD Floating-Point Exceptions

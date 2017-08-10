@@ -2,7 +2,7 @@
 
 # SCAS / SCASB / SCASW / SCASD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SCAS / SCASB / SCASW / SCASD - Scan String
 <table>
@@ -148,23 +148,23 @@ IF (Byte comparison)
         temp ← AL − SRC;
         SetStatusFlags(temp);
             THEN IF DF = 0 
-            THEN (E)DI ← (E)DI + 1; 
-            ELSE (E)DI ← (E)DI – 1; FI;
+                THEN (E)DI ← (E)DI + 1; 
+                ELSE (E)DI ← (E)DI – 1; FI;
     ELSE IF (Word comparison)
         THEN
             temp ← AX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (E)DI ← (E)DI + 2; 
-            ELSE (E)DI ← (E)DI – 2; FI;
+                THEN (E)DI ← (E)DI + 2; 
+                ELSE (E)DI ← (E)DI – 2; FI;
         FI;
     ELSE IF (Doubleword comparison)
         THEN
             temp ← EAX – SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (E)DI ← (E)DI + 4; 
-            ELSE (E)DI ← (E)DI – 4; FI;
+                THEN (E)DI ← (E)DI + 4; 
+                ELSE (E)DI ← (E)DI – 4; FI;
         FI;
 FI;
 64-bit Mode:
@@ -173,35 +173,34 @@ IF (Byte cmparison)
         temp ← AL − SRC;
         SetStatusFlags(temp);
             THEN IF DF = 0 
-            THEN (R|E)DI ← (R|E)DI + 1; 
-            ELSE (R|E)DI ← (R|E)DI – 1; FI;
+                THEN (R|E)DI ← (R|E)DI + 1; 
+                ELSE (R|E)DI ← (R|E)DI – 1; FI;
     ELSE IF (Word comparison)
         THEN
             temp ← AX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 2; 
-            ELSE (R|E)DI ← (R|E)DI – 2; FI;
+                THEN (R|E)DI ← (R|E)DI + 2; 
+                ELSE (R|E)DI ← (R|E)DI – 2; FI;
         FI;
     ELSE IF (Doubleword comparison)
         THEN
             temp ← EAX – SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 4; 
-            ELSE (R|E)DI ← (R|E)DI – 4; FI;
+                THEN (R|E)DI ← (R|E)DI + 4; 
+                ELSE (R|E)DI ← (R|E)DI – 4; FI;
         FI;
     ELSE IF (Quadword comparison using REX.W )
         THEN
             temp ← RAX − SRC;
             SetStatusFlags(temp);
             IF DF = 0
-            THEN (R|E)DI ← (R|E)DI + 8; 
-            ELSE (R|E)DI ← (R|E)DI – 8; 
+                THEN (R|E)DI ← (R|E)DI + 8; 
+                ELSE (R|E)DI ← (R|E)DI – 8; 
             FI;
     FI;
 F
-
 ```
 
 ### Flags Affected

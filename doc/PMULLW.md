@@ -2,7 +2,7 @@
 
 # PMULLW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULLW - Multiply Packed Signed Integers and Store Low Result
 <table>
@@ -175,7 +175,7 @@ PMULLW (with 64-bit operands)
     TEMP2[31:0] ←  DEST[47:32] ∗ SRC[47:32];
     TEMP3[31:0] ← DEST[63:48] ∗ SRC[63:48];
     DEST[15:0] ← 
-                TEMP0[15:0];
+                    TEMP0[15:0];
     DEST[31:16] ←  TEMP1[15:0];
     DEST[47:32] ←  TEMP2[15:0];
     DEST[63:48] ←  TEMP3[15:0];
@@ -189,7 +189,7 @@ PMULLW (with 128-bit operands)
     TEMP6[31:0] ←  DEST[111:96] ∗ SRC[111:96];
     TEMP7[31:0] ← DEST[127:112] ∗ SRC[127:112];
     DEST[15:0] ← 
-                TEMP0[15:0];
+                    TEMP0[15:0];
     DEST[31:16] ←  TEMP1[15:0];
     DEST[47:32] ←  TEMP2[15:0];
     DEST[63:48] ←  TEMP3[15:0];
@@ -227,15 +227,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -251,7 +250,6 @@ VPMULLW __m128i _mm_maskz_mullo_epi16( __mmask8 k, __m128i a, __m128i b);
 PMULLW: __m64 _mm_mullo_pi16(__m64 m1, __m64 m2)
 (V)PMULLW: __m128i _mm_mullo_epi16 ( __m128i a, __m128i b)
 VPMULLW:__m256i _mm256_mullo_epi16 ( __m256i a, __m256i b);
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # XADD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XADD - Exchange and Add
 <table>
@@ -100,7 +100,6 @@ you should provide an equivalent code sequence that runs on earlier processors.
 TEMP ← SRC + DEST;
 SRC ← DEST;
 DEST ← TEMP;
-
 ```
 
 ### Flags Affected

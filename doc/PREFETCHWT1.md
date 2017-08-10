@@ -2,7 +2,7 @@
 
 # PREFETCHWT1
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PREFETCHWT1 - Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
 <table>
@@ -79,7 +79,6 @@ PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem�
 for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
 Prefetch (m8, Level = 1, EXCLUSIVE=1);
-
 ```
 
 ### Flags Affected
@@ -92,7 +91,6 @@ All flags are affected
 
 ```
 void _mm_prefetch( char const *, int hint= _MM_HINT_ET1);
-
 ```
 
 ### Protected Mode Exceptions

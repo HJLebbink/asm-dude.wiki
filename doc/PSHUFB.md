@@ -2,7 +2,7 @@
 
 # PSHUFB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSHUFB -  Packed Shuffle Bytes
 <table>
@@ -206,7 +206,6 @@ DEST[MAX_VL-1:VL] ← 0;
 </table>
 
                             Figure 4-15.  PSHUFB with 64-Bit Operands
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -222,7 +221,6 @@ VPSHUFB __m128i _mm_maskz_shuffle_epi8( __mmask16 k, __m128i a, __m128i b);
 PSHUFB: __m64 _mm_shuffle_pi8 (__m64 a, __m64 b)
 (V)PSHUFB: __m128i _mm_shuffle_epi8 (__m128i a, __m128i b)
 VPSHUFB:__m256i _mm256_shuffle_epi8(__m256i a, __m256i b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

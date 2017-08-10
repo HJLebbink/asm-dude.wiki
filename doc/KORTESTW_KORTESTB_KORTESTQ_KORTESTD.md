@@ -2,7 +2,7 @@
 
 # KORTESTW / KORTESTB / KORTESTQ / KORTESTD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KORTESTW / KORTESTB / KORTESTQ / KORTESTD - OR Masks And Set Flags
 <table>
@@ -109,14 +109,12 @@ IF(TMP[31:0]=FFFFFFFFh)
     THEN CF ← 1
     ELSE CF ← 0
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KORTESTW __mmask16 _mm512_kortest[cz](__mmask16 a, __mmask16 b);
-
 ```
 
 ### Flags Affected

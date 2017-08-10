@@ -2,7 +2,7 @@
 
 # KXNORW / KXNORB / KXNORQ / KXNORD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KXNORW / KXNORB / KXNORQ / KXNORD - Bitwise Logical XNOR Masks
 <table>
@@ -81,14 +81,12 @@ DEST[MAX_KL-1:64] ← 0
 KXNORD
 DEST[31:0] ← NOT (SRC1[31:0] BITWISE XOR SRC2[31:0])
 DEST[MAX_KL-1:32] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KXNORW __mmask16 _mm512_kxnor(__mmask16 a, __mmask16 b);
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # CVTTSS2SI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTTSS2SI - Convert with Truncation Scalar Single-Precision Floating-Point Value to Integer
 <table>
@@ -121,7 +121,6 @@ THEN
 ELSE
     DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[31:0]);
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -133,7 +132,6 @@ VCVTTSS2SI __int64 _mm_cvttss_i64( __m128 a);
 VCVTTSS2SI __int64 _mm_cvtt_roundss_i64( __m128 a, int sae);
 CVTTSS2SI int _mm_cvttss_si32( __m128 a);
 CVTTSS2SI __int64 _mm_cvttss_si64( __m128 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

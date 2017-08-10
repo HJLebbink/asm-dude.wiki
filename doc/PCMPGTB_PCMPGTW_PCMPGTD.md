@@ -2,7 +2,7 @@
 
 # PCMPGTB / PCMPGTW / PCMPGTD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPGTB / PCMPGTW / PCMPGTD - Compare Packed Signed Integers for Greater Than
 <table>
@@ -300,9 +300,9 @@ FOR j ← 0 TO KL-1
             /* signed comparison */
             CMP ← SRC1[i+7:i] > SRC2[i+7:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
@@ -335,10 +335,10 @@ FOR j ← 0 TO KL-1
             /* signed comparison */
             CMP ← SRC1[i+15:i] > SRC2[i+15:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
@@ -368,13 +368,13 @@ FOR j ← 0 TO KL-1
         THEN 
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN CMP ← SRC1[i+31:i] > SRC2[31:0];
-            ELSE CMP ← SRC1[i+31:i] > SRC2[i+31:i];
+                THEN CMP ← SRC1[i+31:i] > SRC2[31:0];
+                ELSE CMP ← SRC1[i+31:i] > SRC2[i+31:i];
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking only
     FI;
@@ -406,12 +406,11 @@ PCMPGTD:__m64 _mm_pcmpgt_pi32 (__m64 m1, __m64 m2)
 (V)PCMPGTW:__m128i _mm_cmpgt_epi16 ( __m128i a, __m128i b)
 (V)DCMPGTD:__m128i _mm_cmpgt_epi32 ( __m128i a, __m128i b)
 VPCMPGTB:
-            __m256i _mm256_cmpgt_epi8 ( __m256i a, __m256i b)
+                __m256i _mm256_cmpgt_epi8 ( __m256i a, __m256i b)
 VPCMPGTW:
-            __m256i _mm256_cmpgt_epi16 ( __m256i a, __m256i b)
+                __m256i _mm256_cmpgt_epi16 ( __m256i a, __m256i b)
 VPCMPGTD:
-            __m256i _mm256_cmpgt_epi32 ( __m256i a, __m256i b)
-
+                __m256i _mm256_cmpgt_epi32 ( __m256i a, __m256i b)
 ```
 
 ### Flags Affected

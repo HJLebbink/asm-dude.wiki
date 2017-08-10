@@ -2,7 +2,7 @@
 
 # POP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POP - Pop a Value from the Stack
 <table>
@@ -233,10 +233,10 @@ IF StackAddrSize = 32
     THEN
         IF OperandSize = 32
             THEN
-            DEST ← SS:ESP; (* Copy a doubleword *)
-            ESP ← ESP + 4;
+                DEST ← SS:ESP; (* Copy a doubleword *)
+                ESP ← ESP + 4;
             ELSE (* OperandSize = 16*)
-            DEST ← SS:ESP; (* Copy a word *)
+                DEST ← SS:ESP; (* Copy a word *)
 1.
     If a code instruction breakpoint (for debug) is placed on an instruction located immediately after a POP SS instruction, the breakpoint 
     may not be triggered. However, in a sequence of instructions that POP the SS register, only the first instruction in the sequence is 
@@ -245,28 +245,28 @@ IF StackAddrSize = 32
     POP SS
     POP SS
     POP ESP
-            ESP ← ESP + 2;
+                ESP ← ESP + 2;
         FI;
     ELSE IF StackAddrSize = 64
         THEN
             IF OperandSize = 64
-            THEN
-                DEST ← SS:RSP; (* Copy quadword *)
-                RSP ← RSP + 8;
-            ELSE (* OperandSize = 16*)
-                DEST ← SS:RSP; (* Copy a word *)
-                RSP ← RSP + 2;
+                THEN
+                    DEST ← SS:RSP; (* Copy quadword *)
+                    RSP ← RSP + 8;
+                ELSE (* OperandSize = 16*)
+                    DEST ← SS:RSP; (* Copy a word *)
+                    RSP ← RSP + 2;
             FI;
         FI;
     ELSE StackAddrSize = 16
         THEN
             IF OperandSize = 16
-            THEN
-                DEST ← SS:SP; (* Copy a word *)
-                SP ← SP + 2;
-            ELSE (* OperandSize = 32 *)
-                DEST ← SS:SP; (* Copy a doubleword *)
-                SP ← SP + 4;
+                THEN
+                    DEST ← SS:SP; (* Copy a word *)
+                    SP ← SP + 2;
+                ELSE (* OperandSize = 32 *)
+                    DEST ← SS:SP; (* Copy a doubleword *)
+                    SP ← SP + 4;
             FI;
 FI;
 Loading a segment register while in protected mode results in special actions, as described in the following listing. 
@@ -277,10 +277,10 @@ IF FS, or GS is loaded with non-NULL selector;
         IF segment selector index is outside descriptor table limits
             OR segment is not a data or readable code segment
             OR ((segment is a data or nonconforming code segment)
-            AND (both RPL and CPL > DPL))
-                THEN #GP(selector);
+                AND (both RPL and CPL > DPL))
+                    THEN #GP(selector);
             IF segment not marked present
-            THEN #NP(selector);
+                THEN #NP(selector);
         ELSE
             SegmentRegister ← segment selector;
             SegmentRegister ← segment descriptor;
@@ -301,13 +301,13 @@ IF SS is loaded;
             or segment selector's RPL ≠ CPL
             or segment is not a writable data segment
             or DPL ≠ CPL
-            THEN #GP(selector); 
+                THEN #GP(selector); 
         FI;
         IF segment not marked present 
             THEN #SS(selector); 
             ELSE
-            SS ← segment selector;
-            SS ← segment descriptor; 
+                SS ← segment selector;
+                SS ← segment descriptor; 
         FI;
 FI;
 IF DS, ES, FS, or GS is loaded with non-NULL selector;
@@ -316,13 +316,13 @@ IF DS, ES, FS, or GS is loaded with non-NULL selector;
             or segment is not a data or readable code segment
             or ((segment is a data or nonconforming code segment)
             and (both RPL and CPL > DPL))
-            THEN #GP(selector); 
+                THEN #GP(selector); 
         FI;
         IF segment not marked present
             THEN #NP(selector);
             ELSE
-            SegmentRegister ← segment selector;
-            SegmentRegister ← segment descriptor;
+                SegmentRegister ← segment selector;
+                SegmentRegister ← segment descriptor;
          FI;
 FI;
 IF DS, ES, FS, or GS is loaded with a NULL selector
@@ -330,7 +330,6 @@ IF DS, ES, FS, or GS is loaded with a NULL selector
         SegmentRegister ← segment selector;
         SegmentRegister ← segment descriptor;
 FI;
-
 ```
 
 ### Flags Affected

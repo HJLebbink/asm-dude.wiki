@@ -2,7 +2,7 @@
 
 # SHRD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHRD - Double Precision Shift Right
 <table>
@@ -128,21 +128,20 @@ IF COUNT = 0
     ELSE
         IF COUNT > SIZE
             THEN (* Bad parameters *)
-            DEST is undefined;
-            CF, OF, SF, ZF, AF, PF are undefined;
+                DEST is undefined;
+                CF, OF, SF, ZF, AF, PF are undefined;
             ELSE (* Perform the shift *)
-            CF ← BIT[DEST, COUNT – 1]; (* Last bit shifted out on exit *)
-            FOR i ← 0 TO SIZE – 1 – COUNT
-                DO
-                    BIT[DEST, i] ← BIT[DEST, i + COUNT];
-                OD;
-            FOR i ← SIZE – COUNT TO SIZE – 1
-                DO
-                    BIT[DEST,i] ← BIT[SRC, i + COUNT – SIZE];
-                OD;
+                CF ← BIT[DEST, COUNT – 1]; (* Last bit shifted out on exit *)
+                FOR i ← 0 TO SIZE – 1 – COUNT
+                    DO
+                        BIT[DEST, i] ← BIT[DEST, i + COUNT];
+                    OD;
+                FOR i ← SIZE – COUNT TO SIZE – 1
+                    DO
+                        BIT[DEST,i] ← BIT[SRC, i + COUNT – SIZE];
+                    OD;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

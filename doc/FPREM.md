@@ -2,7 +2,7 @@
 
 # FPREM
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FPREM - Partial Remainder
 <table>
@@ -140,7 +140,6 @@ IF D < 64
         QQ ← Integer(TruncateTowardZero((ST(0)  / ST(1)) / 2(D − N)));
         ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2(D − N)); 
 FI;
-
 ```
 
 ### FPU Flags Affected

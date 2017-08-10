@@ -2,7 +2,7 @@
 
 # KXORW / KXORB / KXORQ / KXORD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KXORW / KXORB / KXORQ / KXORD - Bitwise Logical XOR Masks
 <table>
@@ -81,14 +81,12 @@ DEST[MAX_KL-1:64] ← 0
 KXORD
 DEST[31:0] ← SRC1[31:0] BITWISE XOR SRC2[31:0]
 DEST[MAX_KL-1:32] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KXORW __mmask16 _mm512_kxor(__mmask16 a, __mmask16 b);
-
 ```
 
 ### Flags Affected

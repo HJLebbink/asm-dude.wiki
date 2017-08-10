@@ -2,7 +2,7 @@
 
 # CBW / CWDE / CDQE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CBW / CWDE / CDQE - Convert Byte to Word/Convert Word to Doubleword/Convert Doubleword to
 Quadword
@@ -87,7 +87,6 @@ IF OperandSize = 16 (* Instruction = CBW *)
     ELSE (* 64-Bit Mode, OperandSize = 64, Instruction = CDQE*)
         RAX ← SignExtend(EAX);
 FI;
-
 ```
 
 ### Flags Affected

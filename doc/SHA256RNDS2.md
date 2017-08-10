@@ -2,7 +2,7 @@
 
 # SHA256RNDS2
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256RNDS2 - Perform Two Rounds of SHA256 Operation
 <table>
@@ -78,14 +78,12 @@ DEST[127:96] ← A_2;
 DEST[95:64] ← B_2; 
 DEST[63:32] ← E_2; 
 DEST[31:0] ← F_2; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA256RNDS2: __m128i _mm_sha256rnds2_epu32(__m128i, __m128i, __m128i);
-
 ```
 
 ### Flags Affected

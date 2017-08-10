@@ -2,7 +2,7 @@
 
 # BLENDPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLENDPD -  Blend Packed Double Precision Floating-Point Values
 <table>
@@ -107,7 +107,6 @@ IF (IMM8[2] = 0) THEN DEST[191:128] ← SRC1[191:128]
         ELSE DEST [191:128] ← SRC2[191:128] FI
 IF (IMM8[3] = 0) THEN DEST[255:192] ← SRC1[255:192]
         ELSE DEST [255:192] ← SRC2[255:192] FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -117,7 +116,6 @@ BLENDPD:
 __m128d _mm_blend_pd (__m128d v1, __m128d v2, const int mask);
 VBLENDPD:
 __m256d _mm256_blend_pd (__m256d a, __m256d b, const int mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # PMOVMSKB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMOVMSKB - Move Byte Mask
 <table>
@@ -125,7 +125,6 @@ r64[1] ← SRC[15];
 (* Repeat operation for bytes 2 through 31*)
 r64[31] ← SRC[255];
 r64[63:32] ← ZERO_FILL;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -137,7 +136,6 @@ int _mm_movemask_pi8(__m64 a)
 int _mm_movemask_epi8 ( __m128i a)
 VPMOVMSKB:
 int _mm256_movemask_epi8 ( __m256i a)
-
 ```
 
 ### Flags Affected

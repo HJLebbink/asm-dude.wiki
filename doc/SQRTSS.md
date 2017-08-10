@@ -2,7 +2,7 @@
 
 # SQRTSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SQRTSS - Compute Square Root of Scalar Single-Precision Value
 <table>
@@ -107,7 +107,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[31:0] ← 0
+                DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:31] ← SRC1[127:31]
@@ -119,7 +119,6 @@ DEST[MAX_VL-1:128] ←0
 SQRTSS (128-bit Legacy SSE version)
 DEST[31:0] ←SQRT(SRC2[31:0])
 DEST[MAX_VL-1:32] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -129,7 +128,6 @@ VSQRTSS __m128 _mm_sqrt_round_ss(__m128 a, __m128 b, int r);
 VSQRTSS __m128 _mm_mask_sqrt_round_ss(__m128 s, __mmask8 k, __m128 a, __m128 b, int r);
 VSQRTSS __m128 _mm_maskz_sqrt_round_ss( __mmask8 k, __m128 a, __m128 b, int r);
 SQRTSS __m128 _mm_sqrt_ss(__m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # SHA256MSG2
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256MSG2 - Perform a Final Calculation for the Next Four SHA256 Message Dwords
 <table>
@@ -59,14 +59,12 @@ DEST[127:96] ← W19 ;
 DEST[95:64] ← W18 ; 
 DEST[63:32] ← W17 ; 
 DEST[31:0] ← W16; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA256MSG2 : __m128i _mm_sha256msg2_epu32(__m128i, __m128i);
-
 ```
 
 ### Flags Affected

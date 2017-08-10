@@ -2,7 +2,7 @@
 
 # MOVNTPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint
 <table>
@@ -117,7 +117,6 @@ DEST[MAX_VL-1:VL] ← 0
 1. ModRM.MOD = 011B required
 MOVNTPS
 DEST ← SRC
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -126,7 +125,6 @@ DEST ← SRC
 VMOVNTPS void _mm512_stream_ps(float * p, __m512d a);
 MOVNTPS void _mm_stream_ps (float * p, __m128d a);
 VMOVNTPS void _mm256_stream_ps (float * p, __m256 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

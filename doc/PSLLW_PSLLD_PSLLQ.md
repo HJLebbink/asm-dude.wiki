@@ -2,7 +2,7 @@
 
 # PSLLW / PSLLD / PSLLQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSLLW / PSLLD / PSLLQ - Shift Packed Data Left Logical
 <table>
@@ -578,10 +578,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR
@@ -605,10 +605,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR
@@ -637,16 +637,16 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC1 *is memory*)
-            THEN DEST[i+31:i] ← LOGICAL_LEFT_SHIFT_DWORDS1(SRC1[31:0], imm8)
-            ELSE DEST[i+31:i] ← LOGICAL_LEFT_SHIFT_DWORDS1(SRC1[i+31:i], imm8)
+                THEN DEST[i+31:i] ← LOGICAL_LEFT_SHIFT_DWORDS1(SRC1[31:0], imm8)
+                ELSE DEST[i+31:i] ← LOGICAL_LEFT_SHIFT_DWORDS1(SRC1[i+31:i], imm8)
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -670,10 +670,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -702,16 +702,16 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC1 *is memory*)
-            THEN DEST[i+63:i] ← LOGICAL_LEFT_SHIFT_QWORDS1(SRC1[63:0], imm8)
-            ELSE DEST[i+63:i] ← LOGICAL_LEFT_SHIFT_QWORDS1(SRC1[i+63:i], imm8)
+                THEN DEST[i+63:i] ← LOGICAL_LEFT_SHIFT_QWORDS1(SRC1[63:0], imm8)
+                ELSE DEST[i+63:i] ← LOGICAL_LEFT_SHIFT_QWORDS1(SRC1[i+63:i], imm8)
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -734,10 +734,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking 
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -821,7 +821,6 @@ PSLLQ:__m64 _mm_sll_si64(__m64 m, __m64 count)
 (V)PSLLQ:__m128i _mm_sll_epi64(__m128i m, __m128i count)
 VPSLLQ:__m256i _mm256_slli_epi64 (__m256i m, int count)
 VPSLLQ:__m256i _mm256_sll_epi64 (__m256i m, __m128i count)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # VPERMI2W / D / Q / PS / PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
 <table>
@@ -209,14 +209,14 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             DEST[i+15:i]=TMP_DEST[i+id+1] ? SRC2[off+15:off] 
-                   : SRC1[off+15:off]
+                       : SRC1[off+15:off]
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
@@ -239,20 +239,20 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                DEST[i+31:i]  ← TMP_DEST[i+id+1] ? SRC2[31:0] 
-                   : SRC1[off+31:off]
+                THEN 
+                    DEST[i+31:i]  ← TMP_DEST[i+id+1] ? SRC2[31:0] 
+                       : SRC1[off+31:off]
             ELSE 
-            DEST[i+31:i] ← TMP_DEST[i+id+1] ? SRC2[off+31:off] 
-                   : SRC1[off+31:off]
+                DEST[i+31:i] ← TMP_DEST[i+id+1] ? SRC2[off+31:off] 
+                       : SRC1[off+31:off]
             FI 
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -275,25 +275,24 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[63:0] 
-                   : SRC1[off+63:off]
+                THEN 
+                    DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[63:0] 
+                       : SRC1[off+63:off]
             ELSE 
-            DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[off+63:off] 
-                   : SRC1[off+63:off]
+                DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[off+63:off] 
+                       : SRC1[off+63:off]
             FI 
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -359,7 +358,6 @@ VPERMI2W __m128i _mm_permutex2var_epi16(__m128i a, __m128i idx, __m128i b);
 VPERMI2W __m128i _mm_mask_permutex2var_epi16(__m128i a, __mmask8 k, __m128i idx, __m128i b);
 VPERMI2W __m128i _mm_mask2_permutex2var_epi16(__m128i a, __m128i idx, __mmask8 k, __m128i b);
 VPERMI2W __m128i _mm_maskz_permutex2var_epi16(__mmask8 k, __m128i a, __m128i idx, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # VSCALEFSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSCALEFSD - Scale Scalar Float64 Values With Float64 Values
 <table>
@@ -89,12 +89,11 @@ IF k1[0] OR *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
         FI
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -103,7 +102,6 @@ DEST[MAX_VL-1:128] ← 0
 VSCALEFSD __m128d _mm_scalef_round_sd(__m128d a, __m128d b, int);
 VSCALEFSD __m128d _mm_mask_scalef_round_sd(__m128d s, __mmask8 k, __m128d a, __m128d b, int);
 VSCALEFSD __m128d _mm_maskz_scalef_round_sd(__mmask8 k, __m128d a, __m128d b, int);
-
 ```
 
 ### SIMD Floating-Point Exceptions

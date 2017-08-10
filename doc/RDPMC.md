@@ -2,7 +2,7 @@
 
 # RDPMC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDPMC - Read Performance-Monitoring Counters
 <table>
@@ -268,12 +268,12 @@ IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
     THEN IF (ECX[30:0] = 0:17)
         THEN IF ECX[31] = 0
             THEN
-            EAX ← PMC(ECX[30:0])[31:0]; (* 40-bit read *)
-            EDX ← PMC(ECX[30:0])[39:32];
+                EAX ← PMC(ECX[30:0])[31:0]; (* 40-bit read *)
+                EDX ← PMC(ECX[30:0])[39:32];
         ELSE (* ECX[31] = 1*)
             THEN
-            EAX ← PMC(ECX[30:0])[31:0]; (* 32-bit read *)
-            EDX ← 0;
+                EAX ← PMC(ECX[30:0])[31:0]; (* 32-bit read *)
+                EDX ← 0;
         FI;
     ELSE IF (*64-bit Intel processor based on Intel NetBurst microarchitecture with L3 *)
         THEN IF (ECX[30:0] = 18:25 )
@@ -286,7 +286,6 @@ IF ((CR4.PCE = 1) or (CPL = 0) or (CR0.PE = 0))
 ELSE (* CR4.PCE = 0 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)
     #GP(0); 
 FI; 
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # INVD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 INVD - Invalidate Internal Caches
 <table>
@@ -81,7 +81,6 @@ The INVD instruction is implementation dependent; it may be implemented differen
 Flush(InternalCaches);
 SignalFlush(ExternalCaches);
 Continue (* Continue execution *)
-
 ```
 
 ### Flags Affected

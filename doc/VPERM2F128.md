@@ -2,7 +2,7 @@
 
 # VPERM2F128
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERM2F128 -  Permute Floating-Point Values
 <table>
@@ -98,7 +98,6 @@ FI
 IF (imm8[7])
 DEST[VLMAX-1:128] ← 0
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -110,7 +109,6 @@ VPERM2F128:
  __m256d _mm256_permute2f128_pd (__m256d a, __m256d b, int control)
 VPERM2F128:
  __m256i _mm256_permute2f128_si256 (__m256i a, __m256i b, int control)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # VRCP14SD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP14SD - Compute Approximate Reciprocal of Scalar Float64 Value
 <table>
@@ -75,12 +75,11 @@ IF k1[0] OR *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -89,7 +88,6 @@ DEST[MAX_VL-1:128] ← 0
 VRCP14SD __m128d _mm_rcp14_sd( __m128d a, __m128d b);
 VRCP14SD __m128d _mm_mask_rcp14_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VRCP14SD __m128d _mm_maskz_rcp14_sd( __mmask8 k, __m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

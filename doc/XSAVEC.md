@@ -2,7 +2,7 @@
 
 # XSAVEC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSAVEC - Save Processor Extended States with Compaction
 <table>
@@ -115,14 +115,13 @@ FOR i ← 2 TO 62
     IF RFBM[i] = 1
         THEN
             IF TO_BE_SAVED[i]
-            THEN save XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
+                THEN save XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
             FI;
             NEXT_FEATURE_OFFSET = NEXT_FEATURE_OFFSET + n (n enumerated by CPUID(EAX=0DH,ECX=i):EAX);
     FI;
 ENDFOR;
 XSTATE_BV field in XSAVE header ← TO_BE_SAVED;
 XCOMP_BV field in XSAVE header ← RFBM OR 80000000_00000000H;
-
 ```
 
 ### Flags Affected
@@ -137,7 +136,6 @@ XSAVEC:
 void _xsavec( void * , unsigned __int64);
 XSAVEC64:
 void _xsavec64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

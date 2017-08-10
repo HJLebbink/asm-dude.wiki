@@ -2,7 +2,7 @@
 
 # DPPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DPPD -  Dot Product of Packed Double Precision Floating-Point Values
 <table>
@@ -111,7 +111,6 @@ DEST[VLMAX-1:128] (Unmodified)
 VDPPD (VEX.128 encoded version)
 DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Flags Affected
@@ -124,7 +123,6 @@ None
 ```
 DPPD:
 __m128d _mm_dp_pd ( __m128d a, __m128d b, const int mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # VBLENDMPD / VBLENDMPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VBLENDMPD / VBLENDMPS - Blend Float64/Float32 Vectors Using an OpMask Control
 <table>
@@ -103,18 +103,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no controlmask*
         THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+63:i] ← SRC2[63:0]
-            ELSE 
-                DEST[i+63:i] ← SRC2[i+63:i]
+                THEN
+                    DEST[i+63:i] ← SRC2[63:0]
+                ELSE 
+                    DEST[i+63:i] ← SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN DEST[i+63:i] ← SRC1[i+63:i]
-            ELSE 
+                THEN DEST[i+63:i] ← SRC1[i+63:i]
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI;
     FI;
 ENDFOR
@@ -126,23 +126,22 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no controlmask*
         THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+31:i] ← SRC2[31:0]
-            ELSE 
-                DEST[i+31:i] ← SRC2[i+31:i]
+                THEN
+                    DEST[i+31:i] ← SRC2[31:0]
+                ELSE 
+                    DEST[i+31:i] ← SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN DEST[i+31:i] ← SRC1[i+31:i]
-            ELSE 
+                THEN DEST[i+31:i] ← SRC1[i+31:i]
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI;
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -154,7 +153,6 @@ VBLENDMPD __m128d _mm_mask_blend_pd(__mmask8 k, __m128d a, __m128d b);
 VBLENDMPS __m512 _mm512_mask_blend_ps(__mmask16 k, __m512 a, __m512 b);
 VBLENDMPS __m256 _mm256_mask_blend_ps(__mmask8 k, __m256 a, __m256 b);
 VBLENDMPS __m128 _mm_mask_blend_ps(__mmask8 k, __m128 a, __m128 b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

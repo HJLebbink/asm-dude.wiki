@@ -2,7 +2,7 @@
 
 # FXCH
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXCH - Exchange Register Contents
 <table>
@@ -60,7 +60,6 @@ IF (Number-of-operands) is 1
         ST(0) ← ST(1);
         ST(1) ← temp;
 FI;
-
 ```
 
 ### FPU Flags Affected

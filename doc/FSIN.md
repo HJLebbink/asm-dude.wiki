@@ -2,7 +2,7 @@
 
 # FSIN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSIN - Sine
 <table>
@@ -93,7 +93,6 @@ IF -263 < ST(0) < 263
     ELSE (* Source operand out of range *)
         C2 ← 1;
 FI;
-
 ```
 
 ### FPU Flags Affected

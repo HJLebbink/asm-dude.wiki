@@ -2,7 +2,7 @@
 
 # CVTPI2PS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPI2PS - Convert Packed Dword Integers to Packed Single-Precision FP Values
 <table>
@@ -64,7 +64,6 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 DEST[31:0] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[31:0]);
 DEST[63:32] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[63:32]);
 (* High quadword of destination unchanged *)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -72,7 +71,6 @@ DEST[63:32] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[63:32]);
 ```
 CVTPI2PS:
 __m128 _mm_cvtpi32_ps(__m128 a, __m64 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

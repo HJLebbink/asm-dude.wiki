@@ -2,7 +2,7 @@
 
 # CMPPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPPS - Compare Packed Single-Precision Floating-Point Values
 <table>
@@ -373,16 +373,16 @@ FOR j ← 0 TO KL-1
     IF k2[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                CMP ← SRC1[i+31:i] OP5 SRC2[31:0]
-            ELSE 
-                CMP ← SRC1[i+31:i] OP5 SRC2[i+31:i]
+                THEN
+                    CMP ← SRC1[i+31:i] OP5 SRC2[31:0]
+                ELSE 
+                    CMP ← SRC1[i+31:i] OP5 SRC2[i+31:i]
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
                             ; zeroing-masking onlyFI;
-            DEST[j] ← 0
+                DEST[j] ← 0
         ELSE 
     FI;
 ENDFOR
@@ -457,7 +457,6 @@ IF CMP3 = TRUE
     THEN DEST[127:96] ← FFFFFFFFH;
     ELSE DEST[127:96] ←000000000H; FI;
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -473,7 +472,6 @@ VCMPPS __mmask8 _mm_cmp_ps_mask( __m128 a, __m128 b, int imm);
 VCMPPS __mmask8 _mm_mask_cmp_ps_mask( __mmask8 k1, __m128 a, __m128 b, int imm);
 VCMPPS __m256 _mm256_cmp_ps(__m256 a, __m256 b, int imm)
 CMPPS __m128 _mm_cmp_ps(__m128 a, __m128 b, int imm)
-
 ```
 
 ### SIMD Floating-Point Exceptions

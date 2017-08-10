@@ -2,7 +2,7 @@
 
 # VGETEXPSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETEXPSD - Convert Exponents of Scalar DP FP Values to DP FP Value
 <table>
@@ -75,12 +75,11 @@ IF k1[0] OR *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
         FI
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -92,7 +91,6 @@ VGETEXPSD __m128d _mm_maskz_getexp_sd( __mmask8 k, __m128d a, __m128d b);
 VGETEXPSD __m128d _mm_getexp_round_sd( __m128d a, __m128d b, int sae);
 VGETEXPSD __m128d _mm_mask_getexp_round_sd(__m128d s, __mmask8 k, __m128d a, __m128d b, int sae);
 VGETEXPSD __m128d _mm_maskz_getexp_round_sd( __mmask8 k, __m128d a, __m128d b, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

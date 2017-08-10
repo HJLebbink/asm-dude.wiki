@@ -2,7 +2,7 @@
 
 # PSRLDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSRLDQ - Shift Double Quadword Right Logical
 <table>
@@ -149,7 +149,6 @@ Intel C/C++ Compiler Intrinsic Equivalents
 (V)PSRLDQ __m128i _mm_srli_si128 ( __m128i a, int imm)
 VPSRLDQ __m256i _mm256_bsrli_epi128 ( __m256i, const int)
 VPSRLDQ __m512i _mm512_bsrli_epi128 ( __m512i, int)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # PMULDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULDQ - Multiply Packed Doubleword Integers
 <table>
@@ -130,16 +130,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[31:0])
-            ELSE DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[i+31:i])
+                THEN DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[31:0])
+                ELSE DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[i+31:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -158,7 +158,6 @@ PMULDQ (128-bit Legacy SSE version)
 DEST[63:0] ←SignExtend64( DEST[31:0]) * SignExtend64( SRC[31:0])
 DEST[127:64] ←SignExtend64( DEST[95:64]) * SignExtend64( SRC[95:64])
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -173,7 +172,6 @@ VPMULDQ __m128i _mm_mask_mul_epi32(__m128i s, __mmask8 k, __m128i a, __m128i b);
 VPMULDQ __m128i _mm_mask_mul_epi32( __mmask8 k, __m128i a, __m128i b);
 (V)PMULDQ __m128i _mm_mul_epi32( __m128i a, __m128i b);
 VPMULDQ __m256i _mm256_mul_epi32( __m256i a, __m256i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

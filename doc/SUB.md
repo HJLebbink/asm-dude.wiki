@@ -2,7 +2,7 @@
 
 # SUB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SUB - Subtract
 <table>
@@ -255,7 +255,6 @@ This instruction can be used with a LOCK prefix to allow the instruction to be e
 
 ```
 DEST ← (DEST – SRC);
-
 ```
 
 ### Flags Affected

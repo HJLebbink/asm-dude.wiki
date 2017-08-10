@@ -2,7 +2,7 @@
 
 # MOVSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVSD - Move or Merge Scalar Double-Precision Floating-Point Value
 <table>
@@ -193,7 +193,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[511:64] ← 0
@@ -215,7 +215,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -240,7 +240,6 @@ MOVSD (128-bit Legacy SSE version: MOVSD XMM1, m64)
 DEST[63:0] ←SRC[63:0]
 DEST[127:64] ←0
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -254,7 +253,6 @@ VMOVSD void _mm_mask_store_sd(double * p, __mmask8 k, __m128d s);
 MOVSD __m128d _mm_load_sd (double *p)
 MOVSD void _mm_store_sd (double *p, __m128d a)
 MOVSD __m128d _mm_move_sd ( __m128d a, __m128d b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

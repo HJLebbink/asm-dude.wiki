@@ -2,7 +2,7 @@
 
 # VRNDSCALEPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction Bits
 <table>
@@ -148,7 +148,7 @@ RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
                             ; get round control from imm8[1:0]
     FI
     M ← imm8[7:4]
-                    ; get the scaling factor
+                        ; get the scaling factor
     case (rounding_direction)
     00: TMP[63:0] ← round_to_nearest_even_integer(2M*SRC[63:0])
     01: TMP[63:0] ← round_to_equal_or_smaller_integer(2M*SRC[63:0])
@@ -182,12 +182,11 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -205,7 +204,6 @@ VRNDSCALEPD __m256d _mm256_maskz_roundscale_pd( __mmask8 k, __m256d a, int imm);
 VRNDSCALEPD __m128d _mm_roundscale_pd( __m128d a, int imm);
 VRNDSCALEPD __m128d _mm_mask_roundscale_pd(__m128d s, __mmask8 k, __m128d a, int imm);
 VRNDSCALEPD __m128d _mm_maskz_roundscale_pd( __mmask8 k, __m128d a, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

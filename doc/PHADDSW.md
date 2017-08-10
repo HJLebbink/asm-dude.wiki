@@ -2,7 +2,7 @@
 
 # PHADDSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHADDSW -  Packed Horizontal Add and Saturate
 <table>
@@ -142,7 +142,6 @@ DEST[207:192] = SaturateToSignedWord(SRC2[127:112] + SRC2[143:128])
 DEST[223:208] = SaturateToSignedWord(SRC2[159:144] + SRC2[175:160])
 DEST[239:224] = SaturateToSignedWord(SRC2[191-160] + SRC2[159-128])
 DEST[255:240] = SaturateToSignedWord(SRC2[255:240] + SRC2[239:224])
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -154,7 +153,6 @@ PHADDSW:
  __m128i _mm_hadds_epi16 (__m128i a, __m128i b)
 VPHADDSW:
 __m256i _mm256_hadds_epi16 (__m256i a, __m256i b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

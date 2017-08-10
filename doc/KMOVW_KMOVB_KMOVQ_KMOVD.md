@@ -2,7 +2,7 @@
 
 # KMOVW / KMOVB / KMOVQ / KMOVD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KMOVW / KMOVB / KMOVQ / KMOVD - Move from and to Mask Registers
 <table>
@@ -187,14 +187,12 @@ IF *destination is a memory location*
     DEST[31:0] ← SRC[31:0]
 IF *destination is a mask register or a GPR *
     DEST ← ZeroExtension(SRC[31:0])
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KMOVW __mmask16 _mm512_kmov(__mmask16 a);
-
 ```
 
 ### Flags Affected

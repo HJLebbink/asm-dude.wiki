@@ -2,7 +2,7 @@
 
 # TEST
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 TEST - Logical Compare
 <table>
@@ -185,7 +185,6 @@ PF ← BitwiseXNOR(TEMP[0:7]);
 CF ← 0;
 OF ← 0;
 (* AF is undefined *)
-
 ```
 
 ### Flags Affected

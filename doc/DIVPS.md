@@ -2,7 +2,7 @@
 
 # DIVPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIVPS - Divide Packed Single-Precision Floating-Point Values
 <table>
@@ -129,18 +129,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+31:i] ← SRC1[i+31:i] / SRC2[31:0]
-            ELSE 
-                DEST[i+31:i] ← SRC1[i+31:i] / SRC2[i+31:i]
+                THEN
+                    DEST[i+31:i] ← SRC1[i+31:i] / SRC2[31:0]
+                ELSE 
+                    DEST[i+31:i] ← SRC1[i+31:i] / SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -167,7 +167,6 @@ DEST[63:32] ←SRC1[63:32] / SRC2[63:32]
 DEST[95:64] ←SRC1[95:64] / SRC2[95:64]
 DEST[127:96] ←SRC1[127:96] / SRC2[127:96]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -185,7 +184,6 @@ VDIVPS __m512 _mm512_mask_div_round_ps(__m512 s, __mmask16 k, __m512 a, __m512 b
 VDIVPS __m512 _mm512_maskz_div_round_ps(__mmask16 k, __m512 a, __m512 b, int);
 VDIVPS __m256 _mm256_div_ps (__m256 a, __m256 b);
 DIVPS __m128 _mm_div_ps (__m128 a, __m128 b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

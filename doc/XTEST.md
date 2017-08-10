@@ -2,7 +2,7 @@
 
 # XTEST
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XTEST -  Test If In Transactional Execution
 <table>
@@ -57,7 +57,6 @@ IF (RTM_ACTIVE = 1 OR HLE_ACTIVE = 1)
     ELSE
         ZF ← 1
 FI;
-
 ```
 
 ### Flags Affected
@@ -72,7 +71,6 @@ AF, flags are cleared.
 ```
 XTEST:
 int _xtest( void );
-
 ```
 
 ### SIMD Floating-Point Exceptions

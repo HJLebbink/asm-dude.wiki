@@ -2,7 +2,7 @@
 
 # EXTRACTPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 EXTRACTPS - Extract Packed Floating-Point Values
 <table>
@@ -106,14 +106,12 @@ IF (64-Bit Mode and DEST is register)
 ELSE
     DEST[31:0] ←(SRC[127:0] >> (SRC_OFFSET*32)) AND 0FFFFFFFFh
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 EXTRACTPS int _mm_extract_ps (__m128 a, const int nidx);
-
 ```
 
 ### SIMD Floating-Point Exceptions

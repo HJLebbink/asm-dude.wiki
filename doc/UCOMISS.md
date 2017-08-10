@@ -2,7 +2,7 @@
 
 # UCOMISS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 UCOMISS - Unordered Compare Scalar Single-Precision Floating-Point Values and Set EFLAGS
 <table>
@@ -95,7 +95,6 @@ RESULT ←UnorderedCompare(DEST[31:0] <> SRC[31:0]) {
     EQUAL: ZF,PF,CF ← 100;
 ESAC;
 OF, AF, SF ← 0; }
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -115,7 +114,6 @@ UCOMISS
 int _mm_ucomige_ss(__m128 a, __m128 b);
 UCOMISS
 int _mm_ucomineq_ss(__m128 a, __m128 b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

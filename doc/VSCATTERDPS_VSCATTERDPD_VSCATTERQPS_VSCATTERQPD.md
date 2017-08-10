@@ -2,7 +2,7 @@
 
 # VSCATTERDPS / VSCATTERDPD / VSCATTERQPS / VSCATTERQPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSCATTERDPS / VSCATTERDPD / VSCATTERQPS / VSCATTERQPD - Scatter Packed Single, Packed
 Double with Signed Dword and Qword Indices
@@ -230,7 +230,6 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -260,7 +259,6 @@ VSCATTERQPD void _mm_i64scatter_pd(void * base, __m128i vdx, __m128d a, int scal
 VSCATTERQPD void _mm_mask_i64scatter_pd(void * base, __mmask8 k, __m128i vdx, __m128d a, int scale);
 VSCATTERQPS void _mm_i64scatter_ps(void * base, __m128i vdx, __m128 a, int scale);
 VSCATTERQPS void _mm_mask_i64scatter_ps(void * base, __mmask8 k, __m128i vdx, __m128 a, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

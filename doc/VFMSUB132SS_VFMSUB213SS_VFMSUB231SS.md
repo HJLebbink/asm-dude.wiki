@@ -2,7 +2,7 @@
 
 # VFMSUB132SS / VFMSUB213SS / VFMSUB231SS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFMSUB132SS / VFMSUB213SS / VFMSUB231SS - Fused Multiply-Subtract of Scalar Single-
 Precision Floating-Point Values
@@ -141,7 +141,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← DEST[127:32]
@@ -162,7 +162,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← DEST[127:32]
@@ -183,7 +183,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← DEST[127:32]
@@ -200,7 +200,6 @@ VFMSUB231SS DEST, SRC2, SRC3 (VEX encoded version)
 DEST[31:0] ←RoundFPControl_MXCSR(SRC2[31:0]*SRC3[31:0] - DEST[31:0])
 DEST[127:32] ←DEST[127:32]
 DEST[MAX_VL-1:128] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -214,7 +213,6 @@ VFMSUBxxxSS __m128 _mm_mask_fmsub_round_ss(__m128 a, __mmask8 k, __m128 b, __m12
 VFMSUBxxxSS __m128 _mm_maskz_fmsub_round_ss(__mmask8 k, __m128 a, __m128 b, __m128 c, int r);
 VFMSUBxxxSS __m128 _mm_mask3_fmsub_round_ss(__m128 a, __m128 b, __m128 c, __mmask8 k, int r);
 VFMSUBxxxSS __m128 _mm_fmsub_ss (__m128 a, __m128 b, __m128 c);
-
 ```
 
 ### SIMD Floating-Point Exceptions

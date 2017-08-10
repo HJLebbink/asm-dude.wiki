@@ -2,7 +2,7 @@
 
 # STD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STD - Set Direction Flag
 <table>
@@ -53,7 +53,6 @@ ters (ESI and/or EDI). Operation is the same in all modes.
 
 ```
 DF ← 1;
-
 ```
 
 ### Flags Affected

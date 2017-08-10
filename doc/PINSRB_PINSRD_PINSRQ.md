@@ -2,7 +2,7 @@
 
 # PINSRB / PINSRD / PINSRQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PINSRB / PINSRD / PINSRQ -  Insert Byte/Dword/Qword
 <table>
@@ -165,7 +165,6 @@ VPINSRQ (VEX/EVEX encoded version)
 SEL ← imm8[0]
 DEST[127:0] ← write_q_element(SEL, SRC2, SRC1)
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -177,7 +176,6 @@ PINSRD:
  __m128i _mm_insert_epi32 (__m128i s2, int s, const int ndx);
 PINSRQ:
  __m128i _mm_insert_epi64(__m128i s2, __int64 s, const int ndx);
-
 ```
 
 ### Flags Affected

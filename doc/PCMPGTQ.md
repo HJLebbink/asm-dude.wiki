@@ -2,7 +2,7 @@
 
 # PCMPGTQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPGTQ -  Compare Packed Data for Greater Than
 <table>
@@ -139,19 +139,18 @@ FOR j ← 0 TO KL-1
         THEN 
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN CMP ← SRC1[i+63:i] > SRC2[63:0];
-            ELSE CMP ← SRC1[i+63:i] > SRC2[i+63:i];
+                THEN CMP ← SRC1[i+63:i] > SRC2[63:0];
+                ELSE CMP ← SRC1[i+63:i] > SRC2[i+63:i];
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking only
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -167,7 +166,6 @@ VPCMPGTQ __mmask8 _mm_mask_cmpgt_epi64_mask(__mmask8 k, __m128i a, __m128i b);
 __m128i _mm_cmpgt_epi64(__m128i a, __m128i b)
 VPCMPGTQ:
 __m256i _mm256_cmpgt_epi64( __m256i a, __m256i b);
-
 ```
 
 ### Flags Affected

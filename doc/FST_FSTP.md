@@ -2,7 +2,7 @@
 
 # FST / FSTP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FST / FSTP - Store Floating Point Value
 <table>
@@ -102,7 +102,6 @@ IF Instruction = FSTP
     THEN 
         PopRegisterStack; 
 FI;
-
 ```
 
 ### FPU Flags Affected

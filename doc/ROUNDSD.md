@@ -2,7 +2,7 @@
 
 # ROUNDSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDSD -  Round Scalar Double Precision Floating-Point Values
 <table>
@@ -97,7 +97,6 @@ VROUNDSD (VEX.128 encoded version)
 DEST[63:0] ← RoundToInteger(SRC2[63:0], ROUND_CONTROL)
 DEST[127:64] ← SRC1[127:64]
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -107,7 +106,6 @@ ROUNDSD:
 __m128d mm_round_sd(__m128d dst, __m128d s1, int iRoundMode);
 __m128d mm_floor_sd(__m128d dst, __m128d s1);
 __m128d mm_ceil_sd(__m128d dst, __m128d s1);
-
 ```
 
 ### SIMD Floating-Point Exceptions

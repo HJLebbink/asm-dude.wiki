@@ -2,7 +2,7 @@
 
 # FDIV / FDIVP / FIDIV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FDIV / FDIVP / FIDIV - Divide
 <table>
@@ -187,16 +187,15 @@ IF SRC = 0
     ELSE
         IF Instruction is FIDIV
             THEN
-            DEST ← DEST / ConvertToDoubleExtendedPrecisionFP(SRC);
+                DEST ← DEST / ConvertToDoubleExtendedPrecisionFP(SRC);
             ELSE (* Source operand is floating-point value *)
-            DEST ← DEST / SRC;
+                DEST ← DEST / SRC;
         FI;
 FI;
 IF Instruction = FDIVP 
     THEN 
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

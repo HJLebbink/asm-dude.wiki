@@ -2,7 +2,7 @@
 
 # LDMXCSR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LDMXCSR - Load MXCSR Register
 <table>
@@ -80,7 +80,6 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ```
 MXCSR ← m32;
-
 ```
 
 ### C/C++ Compiler Intrinsic Equivalent
@@ -89,7 +88,6 @@ MXCSR ← m32;
 _mm_setcsr(unsigned int i)
 Numeric Exceptions
 None
-
 ```
 
 ### Other Exceptions

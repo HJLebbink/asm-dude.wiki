@@ -2,7 +2,7 @@
 
 # VPSRLVW / VPSRLVD / VPSRLVQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSRLVW / VPSRLVD / VPSRLVQ - Variable Bit Shift Right Logical
 <table>
@@ -177,10 +177,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -219,16 +219,16 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[31:0])
-            ELSE DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[i+31:i])
+                THEN DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[31:0])
+                ELSE DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[i+31:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -265,21 +265,20 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[63:0])
-            ELSE DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[i+63:i])
+                THEN DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[63:0])
+                ELSE DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -310,7 +309,6 @@ VPSRLVQ __m128i _mm_maskz_srlv_epi64( __mmask8 k, __m128i a, __m128i cnt);
 VPSRLVQ __m256i _mm256_srlv_epi64 (__m256i m, __m256i count)
 VPSRLVD __m128i _mm_srlv_epi32( __m128i a, __m128i cnt);
 VPSRLVQ __m128i _mm_srlv_epi64( __m128i a, __m128i cnt);
-
 ```
 
 ### SIMD Floating-Point Exceptions

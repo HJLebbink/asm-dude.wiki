@@ -2,7 +2,7 @@
 
 # PABSB / PABSW / PABSD / PABSQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PABSB / PABSW / PABSD / PABSQ -  Packed Absolute Value
 <table>
@@ -272,10 +272,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] ← 0
+                    DEST[i+7:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -302,10 +302,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -329,18 +329,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN
-                Unsigned DEST[i+31:i] ← ABS(SRC[31:0])
-            ELSE 
-                Unsigned DEST[i+31:i] ← ABS(SRC[i+31:i])
+                THEN
+                    Unsigned DEST[i+31:i] ← ABS(SRC[31:0])
+                ELSE 
+                    Unsigned DEST[i+31:i] ← ABS(SRC[i+31:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -352,18 +352,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN
-                Unsigned DEST[i+63:i] ← ABS(SRC[63:0])
-            ELSE 
-                Unsigned DEST[i+63:i] ← ABS(SRC[i+63:i])
+                THEN
+                    Unsigned DEST[i+63:i] ← ABS(SRC[63:0])
+                ELSE 
+                    Unsigned DEST[i+63:i] ← ABS(SRC[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -406,7 +406,6 @@ VPABSW __m256i _mm256_abs_epi16 (__m256i a)
 PABSD __m128i _mm_abs_epi32 (__m128i a)
 VPABSD __m128i _mm_abs_epi32 (__m128i a)
 VPABSD __m256i _mm256_abs_epi32 (__m256i a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

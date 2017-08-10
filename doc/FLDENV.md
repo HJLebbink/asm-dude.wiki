@@ -2,7 +2,7 @@
 
 # FLDENV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FLDENV - Load x87 FPU Environment
 <table>
@@ -62,7 +62,6 @@ FPUTagWord ← SRC[FPUTagWord];
 FPUDataPointer ← SRC[FPUDataPointer];
 FPUInstructionPointer ← SRC[FPUInstructionPointer];
 FPULastInstructionOpcode ← SRC[FPULastInstructionOpcode];
-
 ```
 
 ### FPU Flags Affected

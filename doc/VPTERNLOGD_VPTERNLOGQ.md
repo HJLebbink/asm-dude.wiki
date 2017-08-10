@@ -2,7 +2,7 @@
 
 # VPTERNLOGD / VPTERNLOGQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTERNLOGD / VPTERNLOGQ - Bitwise Ternary Logic
 <table>
@@ -204,18 +204,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             FOR k ← 0 TO 31 
-            IF (EVEX.b = 1) AND (SRC2 *is memory*)
-                THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
-                ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
-            FI;
-                    ; table lookup of immediate bellow;
+                IF (EVEX.b = 1) AND (SRC2 *is memory*)
+                    THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
+                    ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
+                FI;
+                        ; table lookup of immediate bellow;
     ELSE 
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31+i:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[31+i:i] ← 0
+                DEST[31+i:i] ← 0
         FI;
     FI;
 ENDFOR;
@@ -227,18 +227,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             FOR k ← 0 TO 63 
-            IF (EVEX.b = 1) AND (SRC2 *is memory*)
-                THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
-                ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
-            FI;
+                IF (EVEX.b = 1) AND (SRC2 *is memory*)
+                    THEN DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ k ]]
+                    ELSE DEST[j][k] ← imm[(DEST[i+k] << 2) + (SRC1[ i+k ] << 1) + SRC2[ i+k ]]
+                FI;
                             ; table lookup of immediate bellow;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[63+i:i] remains unchanged*
-            ELSE 
+                THEN *DEST[63+i:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[63+i:i] ← 0
+                    DEST[63+i:i] ← 0
             FI;
     FI;
 ENDFOR;
@@ -262,7 +262,6 @@ VPTERNLOGQ __m256i _mm256_maskz_ternarylogic_epi64( __mmask8 m, __m256i a, __m25
 VPTERNLOGQ __m128i _mm_ternarylogic_epi64(__m128i a, __m128i b, int imm);
 VPTERNLOGQ __m128i _mm_mask_ternarylogic_epi64(__m128i s, __mmask8 m, __m128i a, __m128i b, int imm);
 VPTERNLOGQ __m128i _mm_maskz_ternarylogic_epi64( __mmask8 m, __m128i a, __m128i b, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # XSAVE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSAVE - Save Processor Extended States
 <table>
@@ -87,7 +87,7 @@ general-protection (\#GP) exception. In 64-bit mode, the upper 32 bits of RDX an
 
 ```
 RFBM ← XCR0 AND EDX:EAX;
-                        /* bitwise logical AND */
+                            /* bitwise logical AND */
 OLD_BV ← XSTATE_BV field from XSAVE header;
 IF RFBM[0] = 1
     THEN store x87 state into legacy region of XSAVE area;
@@ -105,7 +105,6 @@ FOR i ← 2 TO 62
     FI;
 ENDFOR;
 XSTATE_BV field in XSAVE header ← (OLD_BV AND NOT RFBM) OR (XINUSE AND RFBM);
-
 ```
 
 ### Flags Affected
@@ -120,7 +119,6 @@ XSAVE:
 void _xsave( void * , unsigned __int64);
 XSAVE:
 void _xsave64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

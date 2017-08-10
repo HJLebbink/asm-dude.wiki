@@ -2,7 +2,7 @@
 
 # MOVNTI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTI - Store Doubleword Using Non-Temporal Hint
 <table>
@@ -78,7 +78,6 @@ beginning of this section for encoding data and limits.
 
 ```
 DEST ← SRC;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -88,7 +87,6 @@ MOVNTI:
 void _mm_stream_si32 (int *p, int a)
 MOVNTI:
 void _mm_stream_si64(__int64 *p, __int64 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

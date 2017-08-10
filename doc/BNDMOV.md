@@ -2,7 +2,7 @@
 
 # BNDMOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDMOV - Move Bounds
 <table>
@@ -130,7 +130,6 @@ IF 64-bit mode THEN
         DEST[31:0] ← SRC.LB; 
         DEST[63:32] ← SRC.UB; 
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -138,7 +137,6 @@ FI;
 ```
 BNDMOV 
 void * _bnd_copy_ptr_bounds(const void *q, const void *r)
-
 ```
 
 ### Flags Affected

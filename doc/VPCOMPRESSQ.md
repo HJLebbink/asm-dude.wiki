@@ -2,7 +2,7 @@
 
 # VPCOMPRESSQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCOMPRESSQ - Store Sparse Packed Quadword Integer Values into Dense Memory/Register
 <table>
@@ -110,7 +110,6 @@ IF *merging-masking*
         ELSE DEST[VL-1:k] ← 0
 FI
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -125,7 +124,6 @@ VPCOMPRESSQ void _mm256_mask_compressstoreu_epi64(void * a, __mmask8 c, __m256i 
 VPCOMPRESSQ __m128i _mm_mask_compress_epi64(__m128i s, __mmask8 c, __m128i a);
 VPCOMPRESSQ __m128i _mm_maskz_compress_epi64( __mmask8 c, __m128i a);
 VPCOMPRESSQ void _mm_mask_compressstoreu_epi64(void * a, __mmask8 c, __m128i s);
-
 ```
 
 ### SIMD Floating-Point Exceptions

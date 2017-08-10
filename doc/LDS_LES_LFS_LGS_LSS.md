@@ -2,7 +2,7 @@
 
 # LDS / LES / LFS / LGS / LSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LDS / LES / LFS / LGS / LSS - Load Far Pointer
 <table>
@@ -170,17 +170,17 @@ beginning of this section for encoding data and limits.
     IF SS is loaded 
         THEN 
             IF SegmentSelector = NULL and ( (RPL = 3) or 
-                (RPL ≠ 3 and RPL ≠ CPL) )
-            THEN #GP(0);
+                    (RPL ≠ 3 and RPL ≠ CPL) )
+                THEN #GP(0);
             ELSE IF descriptor is in non-canonical space
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
             ELSE IF Segment selector index is not within descriptor table limits
-                or segment selector RPL ≠ CPL
-                or access rights indicate nonwritable data segment
-                or DPL ≠ CPL
-            THEN #GP(selector); FI;
+                    or segment selector RPL ≠ CPL
+                    or access rights indicate nonwritable data segment
+                    or DPL ≠ CPL
+                THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN #SS(selector); FI;
+                THEN #SS(selector); FI;
             FI;
             SS ← SegmentSelector(SRC);
             SS ← SegmentDescriptor([SRC]);
@@ -191,9 +191,9 @@ beginning of this section for encoding data and limits.
             or access rights indicate segment neither data nor readable code segment
             or segment is data or nonconforming-code segment 
             and ( RPL > DPL or CPL > DPL)
-            THEN #GP(selector); FI;
+                THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN #NP(selector); FI;
+                THEN #NP(selector); FI;
             FI;
             SegmentRegister ← SegmentSelector(SRC) ;
             SegmentRegister ← SegmentDescriptor([SRC]);
@@ -202,21 +202,21 @@ beginning of this section for encoding data and limits.
         THEN
             SegmentRegister ← NULLSelector;
             SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag; 
-            not accessible by software *)
+                not accessible by software *)
     FI;
     DEST ← Offset(SRC);
 PREOTECTED MODE OR COMPATIBILITY MODE;
     IF SS is loaded 
         THEN 
             IF SegementSelector = NULL 
-            THEN #GP(0);
+                THEN #GP(0);
             ELSE IF Segment selector index is not within descriptor table limits
-                or segment selector RPL ≠ CPL
-                or access rights indicate nonwritable data segment
-                or DPL ≠ CPL
-            THEN #GP(selector); FI;
+                    or segment selector RPL ≠ CPL
+                    or access rights indicate nonwritable data segment
+                    or DPL ≠ CPL
+                THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN #SS(selector); FI;
+                THEN #SS(selector); FI;
             FI;
             SS ← SegmentSelector(SRC);
             SS ← SegmentDescriptor([SRC]);
@@ -225,9 +225,9 @@ PREOTECTED MODE OR COMPATIBILITY MODE;
             or access rights indicate segment neither data nor readable code segment
             or segment is data or nonconforming-code segment 
             and (RPL > DPL or CPL > DPL) 
-            THEN #GP(selector); FI;
+                THEN #GP(selector); FI;
             ELSE IF Segment marked not present
-            THEN #NP(selector); FI;
+                THEN #NP(selector); FI;
             FI;
             SegmentRegister ← SegmentSelector(SRC) AND RPL;
             SegmentRegister ← SegmentDescriptor([SRC]);
@@ -236,13 +236,12 @@ PREOTECTED MODE OR COMPATIBILITY MODE;
         THEN
             SegmentRegister ← NULLSelector;
             SegmentRegister(DescriptorValidBit) ← 0; FI; (* Hidden flag; 
-            not accessible by software *)
+                not accessible by software *)
     FI;
     DEST ← Offset(SRC);
 Real-Address or Virtual-8086 Mode
     SegmentRegister ← SegmentSelector(SRC); FI;
     DEST ← Offset(SRC);
-
 ```
 
 ### Flags Affected

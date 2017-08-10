@@ -2,7 +2,7 @@
 
 # INVPCID
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 INVPCID - Invalidate Process-Context Identifier
 <table>
@@ -97,27 +97,26 @@ INVPCID_TYPE ← value of register operand;
                             // must be in the range of 0–3
 INVPCID_DESC ← value of memory operand;
 CASE INVPCID_TYPE OF
-                // individual-address invalidation
+                    // individual-address invalidation
     0:
         PCID ← INVPCID_DESC[11:0];
         L_ADDR ← INVPCID_DESC[127:64];
         Invalidate mappings for L_ADDR associated with PCID except global translations;
         BREAK;
-                // single PCID invalidation
+                    // single PCID invalidation
     1:
         PCID ← INVPCID_DESC[11:0];
         Invalidate all mappings associated with PCID except global translations;
         BREAK;
-                // all PCID invalidation including global translations
+                    // all PCID invalidation including global translations
     2:
         Invalidate all mappings for all PCIDs, including global translations;
         BREAK;
-                // all PCID invalidation retaining global translations
+                    // all PCID invalidation retaining global translations
     3:
         Invalidate all mappings for all PCIDs except global translations;
         BREAK;
 ESAC;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -125,7 +124,6 @@ ESAC;
 ```
 INVPCID:
 void _invpcid(unsigned __int32 type, void * descriptor);
-
 ```
 
 ### SIMD Floating-Point Exceptions

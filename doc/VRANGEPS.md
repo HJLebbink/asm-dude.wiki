@@ -2,7 +2,7 @@
 
 # VRANGEPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGEPS - Range Restriction Calculation For Packed Pairs of Float32 Values
 <table>
@@ -137,8 +137,8 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← RangeSP (SRC1[i+31:i], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
-            ELSE DEST[i+31:i] ← RangeSP (SRC1[i+31:i], SRC2[i+31:i], CmpOpCtl[1:0], SignSelCtl[1:0]);
+                THEN DEST[i+31:i] ← RangeSP (SRC1[i+31:i], SRC2[31:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
+                ELSE DEST[i+31:i] ← RangeSP (SRC1[i+31:i], SRC2[i+31:i], CmpOpCtl[1:0], SignSelCtl[1:0]);
             FI;
     ELSE 
         IF *merging-masking*
@@ -146,7 +146,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+31:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+31:i] = 0
+                DEST[i+31:i] = 0
         FI;
     FI;
 ENDFOR;
@@ -165,7 +165,6 @@ However, the sign control (imm8[3:2]=’00) instructs to select the sign of SRC1
 in the case of |zmm_src| ≥ 150, the selected sign of SRC1 is kept. 
 Thus, if zmm_src < -150, the result of VRANGEPS will be the minimal value of -150 while if zmm_src > +150,
 the result of VRANGE will be the maximal value of +150.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -183,7 +182,6 @@ VRANGEPS __m256 _mm256_maskz_range_ps ( __mmask8 k, __m256 a, __m256 b, int imm)
 VRANGEPS __m128 _mm_range_ps ( __m128 a, __m128 b, int imm);
 VRANGEPS __m128 _mm_mask_range_ps (__m128 s, __mmask8 k, __m128 a, __m128 b, int imm);
 VRANGEPS __m128 _mm_maskz_range_ps ( __mmask8 k, __m128 a, __m128 b, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # PSUBUSB / PSUBUSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSUBUSB / PSUBUSW - Subtract Packed Unsigned Integers with Unsigned Saturation
 <table>
@@ -211,10 +211,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] ← 0;
+                    DEST[i+7:i] ← 0;
             FI
     FI;
 ENDFOR;
@@ -228,10 +228,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0;
+                    DEST[i+15:i] ← 0;
             FI
     FI;
 ENDFOR;
@@ -287,7 +287,6 @@ VPSUBUSB:__m256i _mm256_subs_epu8(__m256i m1, __m256i m2)
 PSUBUSW:__m64 _mm_subs_pu16(__m64 m1, __m64 m2)
 (V)PSUBUSW:__m128i _mm_subs_epu16(__m128i m1, __m128i m2)
 VPSUBUSW:__m256i _mm256_subs_epu16(__m256i m1, __m256i m2)
-
 ```
 
 ### Flags Affected
@@ -392,7 +391,6 @@ IF (SRC[255:0] BITWISE AND NOT DEST[255:0] = 0) THEN CF ← 1;
 DEST (unmodified)
 AF ← OF ← PF ← SF ← 0;
 PTEST- Logical Compare
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -409,7 +407,6 @@ int _mm256_testnzc_si256 (__m256i s1, __m256i s2);
 int _mm_testz_si128 (__m128i s1, __m128i s2);
 int _mm_testc_si128 (__m128i s1, __m128i s2);
 int _mm_testnzc_si128 (__m128i s1, __m128i s2);
-
 ```
 
 ### Flags Affected
@@ -496,7 +493,6 @@ IF (IA32_RTIT_STATUS.TriggerEn & IA32_RTIT_STATUS.ContextEn & IA32_RTIT_STATUS.F
         Insert FUP packet with IP of PTWRITE;
     FI;
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # VPEXPANDD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPEXPANDD - Load Sparse Packed Doubleword Integer Values from Dense Memory / Register
 <table>
@@ -87,15 +87,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -113,7 +112,6 @@ VPEXPANDD __m128i _mm_mask_expandloadu_epi32(__m128i s, __mmask8 k, void * a);
 VPEXPANDD __m128i _mm_maskz_expandloadu_epi32( __mmask8 k, void * a);
 VPEXPANDD __m128i _mm_mask_expand_epi32(__m128i s, __mmask8 k, __m128i a);
 VPEXPANDD __m128i _mm_maskz_expand_epi32( __mmask8 k, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

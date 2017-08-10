@@ -2,7 +2,7 @@
 
 # POR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POR - Bitwise Logical OR
 <table>
@@ -169,21 +169,20 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[31:0]
-            ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[i+31:i]
+                THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[31:0]
+                ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            *DEST[i+31:i] remains unchanged*
-            ELSE 
+                *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -210,7 +209,6 @@ VPORQ __m128i _mm_maskz_or_epi64( __mmask8 k, __m128i a, __m128i b);
 POR __m64 _mm_or_si64(__m64 m1, __m64 m2)
 (V)POR: __m128i _mm_or_si128(__m128i m1, __m128i m2)
 VPOR: __m256i _mm256_or_si256 ( __m256i a, __m256i b)
-
 ```
 
 ### Flags Affected

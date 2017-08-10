@@ -2,7 +2,7 @@
 
 # MAXPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MAXPD - Maximum of Packed Double-Precision Floating-Point Values
 <table>
@@ -140,16 +140,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[63:0])
-            ELSE 
-                DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[i+63:i])
+                THEN
+                    DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[63:0])
+                ELSE 
+                    DEST[i+63:i] ← MAX(SRC1[i+63:i], SRC2[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -169,7 +169,6 @@ MAXPD (128-bit Legacy SSE version)
 DEST[63:0] ←MAX(DEST[63:0], SRC[63:0])
 DEST[127:64] ←MAX(DEST[127:64], SRC[127:64])
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -187,7 +186,6 @@ VMAXPD __m128d _mm_mask_max_pd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VMAXPD __m128d _mm_maskz_max_pd( __mmask8 k, __m128d a, __m128d b);
 VMAXPD __m256d _mm256_max_pd (__m256d a, __m256d b);
 (V)MAXPD __m128d _mm_max_pd (__m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

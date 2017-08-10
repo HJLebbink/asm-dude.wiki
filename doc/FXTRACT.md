@@ -2,7 +2,7 @@
 
 # FXTRACT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXTRACT - Extract Exponent and Significand
 <table>
@@ -49,7 +49,6 @@ TEMP ← Significand(ST(0));
 ST(0) ← Exponent(ST(0));
 TOP← TOP − 1;
 ST(0) ← TEMP;
-
 ```
 
 ### FPU Flags Affected

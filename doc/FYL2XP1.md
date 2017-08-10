@@ -2,7 +2,7 @@
 
 # FYL2XP1
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FYL2XP1 - Compute y ∗ log2(x +1)
 <table>
@@ -111,7 +111,6 @@ ST(1) ← ST(1) ∗ log2(ST(0) + 1.0);
 PopRegisterStack;
 <table>
 </table>
-
 
 ```
 

@@ -2,7 +2,7 @@
 
 # MULX
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MULX -  Unsigned Multiply Without Affecting Flags
 <table>
@@ -76,7 +76,6 @@ ELSE IF (OperandSize = 64)
         DEST2 ← (SRC1*SRC2)[63:0];
         DEST1 ← (SRC1*SRC2)[127:64];
 FI
-
 ```
 
 ### Flags Affected
@@ -91,7 +90,6 @@ None
 Auto-generated from high-level language when possible.
 unsigned int mulx_u32(unsigned int a, unsigned int b, unsigned int * hi);
 unsigned __int64 mulx_u64(unsigned __int64 a, unsigned __int64 b, unsigned __int64 * hi);
-
 ```
 
 ### SIMD Floating-Point Exceptions

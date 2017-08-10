@@ -2,7 +2,7 @@
 
 # ARPL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ARPL - Adjust RPL Field of Segment Selector
 <table>
@@ -78,13 +78,12 @@ IF 64-BIT MODE
     ELSE
         IF DEST[RPL] < SRC[RPL]
             THEN
-            ZF ← 1;
-            DEST[RPL] ← SRC[RPL];
+                ZF ← 1;
+                DEST[RPL] ← SRC[RPL];
             ELSE
-            ZF ← 0;
+                ZF ← 0;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

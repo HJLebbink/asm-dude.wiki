@@ -2,7 +2,7 @@
 
 # PSADBW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSADBW - Compute Sum of Absolute Differences
 <table>
@@ -270,7 +270,6 @@ TEMP0 ← ABS(DEST[7:0] - SRC[7:0])
 TEMP7 ← ABS(DEST[63:56] - SRC[63:56])
 DEST[15:0] ←SUM(TEMP0:TEMP7)
 DEST[63:16] ← 000000000000H
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -280,7 +279,6 @@ VPSADBW __m512i _mm512_sad_epu8( __m512i a, __m512i b)
 PSADBW:__m64 _mm_sad_pu8(__m64 a,__m64 b)
 (V)PSADBW:__m128i _mm_sad_epu8(__m128i a, __m128i b)
 VPSADBW:__m256i _mm256_sad_epu8( __m256i a, __m256i b)
-
 ```
 
 ### Flags Affected

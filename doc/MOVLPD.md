@@ -2,7 +2,7 @@
 
 # MOVLPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVLPD - Move Low Packed Double-Precision Floating-Point Value
 <table>
@@ -142,7 +142,6 @@ DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
 VMOVLPD (store)
 DEST[63:0] ← SRC[63:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -150,7 +149,6 @@ DEST[63:0] ← SRC[63:0]
 ```
 MOVLPD __m128d _mm_loadl_pd ( __m128d a, double *p)
 MOVLPD void _mm_storel_pd (double *p, __m128d a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

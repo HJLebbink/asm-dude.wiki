@@ -2,7 +2,7 @@
 
 # PAUSE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PAUSE - Spin Loop Hint
 <table>
@@ -71,7 +71,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 Execute_Next_Instruction(DELAY);
 Numeric Exceptions
 None.
-
 ```
 
 ### Exceptions (All Operating Modes)

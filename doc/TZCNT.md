@@ -2,7 +2,7 @@
 
 # TZCNT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 TZCNT -  Count the Number of Trailing Zero Bits
 <table>
@@ -83,7 +83,6 @@ IF DEST = 0
 ELSE
     ZF ← 0
 FI
-
 ```
 
 ### Flags Affected
@@ -100,7 +99,6 @@ TZCNT:
 unsigned __int32 _tzcnt_u32(unsigned __int32 src);
 TZCNT:
 unsigned __int64 _tzcnt_u64(unsigned __int64 src);
-
 ```
 
 ### Protected Mode Exceptions

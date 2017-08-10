@@ -2,7 +2,7 @@
 
 # XRSTORS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XRSTORS - Restore Processor Extended States Supervisor
 <table>
@@ -139,9 +139,9 @@ FOR i ← 2 TO 62
     IF FORMAT[i] = 1
         THEN
             IF TO_BE_RESTORED[i] = 1
-            THEN
-                load XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
-                XINUSE[i] ← 1;
+                THEN
+                    load XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
+                    XINUSE[i] ← 1;
             FI;
             NEXT_FEATURE_OFFSET = NEXT_FEATURE_OFFSET + n (n enumerated by CPUID(EAX=0DH,ECX=i):EAX);
     FI;
@@ -158,7 +158,6 @@ IF in VMX non-root operation
 FI;
 LAXA ← linear address of XSAVE area;
 XRSTOR_INFO ← CPL,VMXNR,LAXA,COMPMASK;
-
 ```
 
 ### Flags Affected
@@ -172,7 +171,6 @@ None.
 XRSTORS:
 void _xrstors( void * , unsigned __int64);
 XRSTORS64: void _xrstors64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

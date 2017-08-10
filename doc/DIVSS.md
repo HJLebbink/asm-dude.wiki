@@ -2,7 +2,7 @@
 
 # DIVSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIVSS - Divide Scalar Single-Precision Floating-Point Values
 <table>
@@ -111,7 +111,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
@@ -123,7 +123,6 @@ DEST[MAX_VL-1:128] ←0
 DIVSS (128-bit Legacy SSE version)
 DEST[31:0] ←DEST[31:0] / SRC[31:0]
 DEST[MAX_VL-1:32] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -135,7 +134,6 @@ VDIVSS __m128 _mm_div_round_ss( __m128 a, __m128 b, int);
 VDIVSS __m128 _mm_mask_div_round_ss(__m128 s, __mmask8 k, __m128 a, __m128 b, int);
 VDIVSS __m128 _mm_maskz_div_round_ss( __mmask8 k, __m128 a, __m128 b, int);
 DIVSS __m128 _mm_div_ss(__m128 a, __m128 b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

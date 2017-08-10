@@ -2,7 +2,7 @@
 
 # VGETEXPPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETEXPPD - Convert Exponents of Packed DP FP Values to DP FP Values
 <table>
@@ -120,19 +120,19 @@ NormalizeExpTinyDPFP(SRC[63:0])
         Dst.fraction ← Dst.fraction << 1 ;
                             // One bit shift left
         Dst.exp-- ;
-                        // Decrement the exponent
+                            // Decrement the exponent
     }
     Dst.fraction ← 0;
-                        // zero out fraction bits
+                            // zero out fraction bits
     Dst.sign ← 1;
-                        // Return negative sign
+                            // Return negative sign
     TMP[63:0] ← MXCSR.DAZ? 0 : (Dst.sign << 63) OR (Dst.exp << 52) OR (Dst.fraction) ;
     Return (TMP[63:0]);
 }
 ConvertExpDPFP(SRC[63:0])
 {
     Src.sign ← 0;
-                        // Zero out sign bit
+                            // Zero out sign bit
     Src.exp ← SRC[62:52];
     Src.fraction ← SRC[51:0];
     // Check for NaN
@@ -147,7 +147,7 @@ ConvertExpDPFP(SRC[63:0])
     IF ((Src.exp = 0) AND ((Src.fraction = 0) OR (MXCSR.DAZ = 1))) Return (-INF);
     }
     ELSE 
-            // check if denormal operand (notice that MXCSR.DAZ = 0)
+                // check if denormal operand (notice that MXCSR.DAZ = 0)
     {
         IF ((Src.exp = 0) AND (Src.fraction != 0)) 
         {
@@ -156,7 +156,7 @@ ConvertExpDPFP(SRC[63:0])
             Set #DE
         }
         ELSE
-                // exponent value is correct
+                    // exponent value is correct
         {
             Dst.fraction ← 0;
                             // zero out fraction bits
@@ -177,25 +177,24 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN
-                DEST[i+63:i] ←
+                THEN
+                    DEST[i+63:i] ←
             ConvertExpDPFP(SRC[63:0])
-            ELSE 
-                DEST[i+63:i] ←
+                ELSE 
+                    DEST[i+63:i] ←
             ConvertExpDPFP(SRC[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -213,7 +212,6 @@ VGETEXPPD __m256d _mm256_maskz_getexp_pd( __mmask8 k, __m256d a);
 VGETEXPPD __m128d _mm_getexp_pd(__m128d a);
 VGETEXPPD __m128d _mm_mask_getexp_pd(__m128d s, __mmask8 k, __m128d a);
 VGETEXPPD __m128d _mm_maskz_getexp_pd( __mmask8 k, __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

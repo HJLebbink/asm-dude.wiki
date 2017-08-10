@@ -2,7 +2,7 @@
 
 # NOP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 NOP - No Operation
 <table>
@@ -87,7 +87,7 @@ exception on processors that do not support the multi-byte NOP instruction.
 The memory operand form of the instruction allows software to create a byte sequence of “no operation” as one 
 instruction. For situations where multiple-byte NOPs are needed, the recommended operations (32-bit mode and 
 64-bit mode) are: 
-                    Table 4-12.  Recommended Multi-Byte Sequence of NOP Instruction
+                        Table 4-12.  Recommended Multi-Byte Sequence of NOP Instruction
 <table>
 	<tr>
 		<td><b>Length</b></td>
@@ -100,7 +100,6 @@ instruction. For situations where multiple-byte NOPs are needed, the recommended
 		<td>66 90H 0F 1F 00H 0F 1F 40 00H 0F 1F 44 00 00H 66 0F 1F 44 00 00H 0F 1F 80 00 00 00 00H 0F 1F 84 00 00 00 00 00H 66 0F 1F 84 00 00 00 00 00H</td>
 	</tr>
 </table>
-
 
 ```
 

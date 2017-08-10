@@ -2,7 +2,7 @@
 
 # VFIXUPIMMPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFIXUPIMMPS - Fix Up Special Packed Float32 Values
 <table>
@@ -163,16 +163,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+31:i] ← FIXUPIMM_SP(DEST[i+31:i], SRC1[i+31:i], SRC2[31:0], imm8 [7:0])
-            ELSE 
-                DEST[i+31:i] ← FIXUPIMM_SP(DEST[i+31:i], SRC1[i+31:i], SRC2[i+31:i], imm8 [7:0])
+                THEN
+                    DEST[i+31:i] ← FIXUPIMM_SP(DEST[i+31:i], SRC1[i+31:i], SRC2[31:0], imm8 [7:0])
+                ELSE 
+                    DEST[i+31:i] ← FIXUPIMM_SP(DEST[i+31:i], SRC1[i+31:i], SRC2[i+31:i], imm8 [7:0])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0
                             ; zeroing-masking
             FI
     FI;
@@ -185,8 +185,7 @@ Immediate Control Description:
 	</tr>
 </table>
 
-                        Figure 5-10.  VFIXUPIMMPS Immediate Control Description
-
+                            Figure 5-10.  VFIXUPIMMPS Immediate Control Description
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -204,7 +203,6 @@ VFIXUPIMMPS __m256 _mm256_maskz_fixupimm_ps( __mmask8 k, __m256 a, __m256i tbl, 
 VFIXUPIMMPS __m128 _mm_fixupimm_ps( __m128 a, __m128i tbl, int imm);
 VFIXUPIMMPS __m128 _mm_mask_fixupimm_ps(__m128 s, __mmask8 k, __m128 a, __m128i tbl, int imm);
 VFIXUPIMMPS __m128 _mm_maskz_fixupimm_ps( __mmask8 k, __m128 a, __m128i tbl, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

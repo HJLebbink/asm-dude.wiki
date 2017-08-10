@@ -2,7 +2,7 @@
 
 # XLAT / XLATB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XLAT / XLATB - Table Look-up Translation
 <table>
@@ -93,7 +93,6 @@ IF AddressSize = 16
     ELSE (AddressSize = 64)
         AL ← (RBX + ZeroExtend(AL));
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # MOVNTDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTDQ - Store Packed Integers Using Non-Temporal Hint
 <table>
@@ -118,7 +118,6 @@ DEST[MAX_VL-1:VL] ← 0
 1. ModRM.MOD = 011B required
 MOVNTDQ (Legacy and VEX versions)
 DEST ← SRC
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -127,7 +126,6 @@ DEST ← SRC
 VMOVNTDQ void _mm512_stream_si512(void * p, __m512i a);
 VMOVNTDQ void _mm256_stream_si256 (__m256i * p, __m256i a);
 MOVNTDQ void _mm_stream_si128 (__m128i * p, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

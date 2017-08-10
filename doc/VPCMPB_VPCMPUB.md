@@ -2,7 +2,7 @@
 
 # VPCMPB / VPCMPUB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
 <table>
@@ -151,9 +151,9 @@ FOR j ← 0 TO KL-1
         THEN 
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] = 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] = 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
@@ -167,15 +167,14 @@ FOR j ← 0 TO KL-1
         THEN 
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] = 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] = 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -205,7 +204,6 @@ VPCMPUB __mmask32 _mm256_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __m256i a, __m256i b
 VPCMPUB __mmask32 _mm256_mask_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __mmask32 m, __m256i a, __m256i b, int cmp);
 VPCMPUB __mmask16 _mm_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __m128i a, __m128i b, int cmp);
 VPCMPUB __mmask16 _mm_mask_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __mmask16 m, __m128i a, __m128i b, int cmp);
-
 ```
 
 ### SIMD Floating-Point Exceptions

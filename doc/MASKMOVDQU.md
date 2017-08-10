@@ -2,7 +2,7 @@
 
 # MASKMOVDQU
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MASKMOVDQU - Store Selected Bytes of Double Quadword
 <table>
@@ -106,14 +106,12 @@ IF (MASK[15] = 1)
     (* Repeat operation for 3rd through 14th bytes in source operand *)
 IF (MASK[127] = 1) 
     THEN DEST[DI/EDI +15] ← SRC[127:120] ELSE (* Memory location unchanged *); FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 void _mm_maskmoveu_si128(__m128i d, __m128i n, char * p)
-
 ```
 
 ### Other Exceptions

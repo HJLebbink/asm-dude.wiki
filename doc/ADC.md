@@ -2,7 +2,7 @@
 
 # ADC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADC - Add with Carry
 <table>
@@ -258,7 +258,6 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 ```
 DEST ← DEST + SRC + CF;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -274,7 +273,6 @@ extern unsigned char _addcarry_u32(unsigned char c_in, unsigned int src1, unsign
 ADC:
 extern unsigned char _addcarry_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 
 *sum_out);
-
 ```
 
 ### Flags Affected

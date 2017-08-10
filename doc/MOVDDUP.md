@@ -2,7 +2,7 @@
 
 # MOVDDUP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDDUP - Replicate Double FP Values
 <table>
@@ -155,11 +155,11 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
                             ; zeroing-masking
-                DEST[i+63:i] ← 0 
+                    DEST[i+63:i] ← 0 
             FI
     FI;
 ENDFOR
@@ -178,7 +178,6 @@ MOVDDUP (128-bit Legacy SSE version)
 DEST[63:0] ←SRC[63:0]
 DEST[127:64] ←SRC[63:0]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -193,7 +192,6 @@ VMOVDDUP __m128d _mm_mask_movedup_pd(__m128d s, __mmask8 k, __m128d a);
 VMOVDDUP __m128d _mm_maskz_movedup_pd( __mmask8 k, __m128d a);
 MOVDDUP __m256d _mm256_movedup_pd (__m256d a);
 MOVDDUP __m128d _mm_movedup_pd (__m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

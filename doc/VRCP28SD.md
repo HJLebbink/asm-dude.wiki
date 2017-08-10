@@ -2,7 +2,7 @@
 
 # VRCP28SD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP28SD - Approximation to the Reciprocal of Scalar Double-Precision Floating-Point Value
 with Less Than 2^-28 Relative Error
@@ -75,7 +75,7 @@ ELSE
             THEN *DEST[63: 0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63: 0] ← 0
+                DEST[63: 0] ← 0
         FI;
 FI;
 ENDFOR;
@@ -135,7 +135,6 @@ DEST[MAX_VL-1:128] ← 0
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -144,7 +143,6 @@ DEST[MAX_VL-1:128] ← 0
 VRCP28SD __m128d _mm_rcp28_round_sd ( __m128d a, __m128d b, int sae);
 VRCP28SD __m128d _mm_mask_rcp28_round_sd(__m128d s, __mmask8 m, __m128d a, __m128d b, int sae);
 VRCP28SD __m128d _mm_maskz_rcp28_round_sd(__mmask8 m, __m128d a, __m128d b, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

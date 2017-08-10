@@ -2,7 +2,7 @@
 
 # VPSRAVW / VPSRAVD / VPSRAVQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
 <table>
@@ -170,20 +170,20 @@ FOR j ← 0 TO KL-1
         THEN 
             COUNT ← SRC2[i+3:i]
             IF COUNT < 16
-                    DEST[i+15:i] ← SignExtend(SRC1[i+15:i] >> COUNT)
-            THEN 
-            ELSE 
-                FOR k← 0 TO 15 
-                    DEST[i+k] ← SRC1[i+15]
-                ENDFOR;
+                        DEST[i+15:i] ← SignExtend(SRC1[i+15:i] >> COUNT)
+                THEN 
+                ELSE 
+                    FOR k← 0 TO 15 
+                        DEST[i+k] ← SRC1[i+15]
+                    ENDFOR;
             FI
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -210,26 +210,26 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                COUNT ← SRC2[4:0]
-                IF COUNT < 32
-                    THEN 
+                THEN 
+                    COUNT ← SRC2[4:0]
+                    IF COUNT < 32
+                        THEN 
                             DEST[i+31:i] ← SignExtend(SRC1[i+31:i] >> COUNT)
-                    ELSE 
-                        FOR k← 0 TO 31 
+                        ELSE 
+                            FOR k← 0 TO 31 
                             DEST[i+k] ← SRC1[i+31]
-                        ENDFOR;
-                FI
-            ELSE 
-                COUNT ← SRC2[i+4:i]
-                IF COUNT < 32
-                    THEN 
+                            ENDFOR;
+                    FI
+                ELSE 
+                    COUNT ← SRC2[i+4:i]
+                    IF COUNT < 32
+                        THEN 
                             DEST[i+31:i] ← SignExtend(SRC1[i+31:i] >> COUNT)
-                    ELSE 
-                        FOR k← 0 TO 31 
+                        ELSE 
+                            FOR k← 0 TO 31 
                             DEST[i+k] ← SRC1[i+31]
-                        ENDFOR;
-                FI
+                            ENDFOR;
+                    FI
             FI;
     ELSE 
         IF *merging-masking*
@@ -237,7 +237,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[31:0] ← 0
+                DEST[31:0] ← 0
             FI
     FI;
 ENDFOR;
@@ -248,26 +248,26 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                COUNT ← SRC2[5:0]
-                IF COUNT < 64
-                    THEN 
+                THEN 
+                    COUNT ← SRC2[5:0]
+                    IF COUNT < 64
+                        THEN 
                             DEST[i+63:i] ← SignExtend(SRC1[i+63:i] >> COUNT)
-                    ELSE 
-                        FOR k← 0 TO 63 
+                        ELSE 
+                            FOR k← 0 TO 63 
                             DEST[i+k] ← SRC1[i+63]
-                        ENDFOR;
-                FI
-            ELSE 
-                COUNT ← SRC2[i+5:i]
-                IF COUNT < 64
-                    THEN 
+                            ENDFOR;
+                    FI
+                ELSE 
+                    COUNT ← SRC2[i+5:i]
+                    IF COUNT < 64
+                        THEN 
                             DEST[i+63:i] ← SignExtend(SRC1[i+63:i] >> COUNT)
-                    ELSE 
-                        FOR k← 0 TO 63 
+                        ELSE 
+                            FOR k← 0 TO 63 
                             DEST[i+k] ← SRC1[i+63]
-                        ENDFOR;
-                FI
+                            ENDFOR;
+                    FI
             FI;
     ELSE 
         IF *merging-masking*
@@ -275,12 +275,11 @@ FOR j ← 0 TO KL-1
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] ← 0
+                DEST[63:0] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -314,7 +313,6 @@ VPSRAVW __m128i _mm_srav_epi16(__m128i a, __m128i cnt);
 VPSRAVW __m128i _mm_mask_srav_epi16(__m128i s, __mmask8 m, __m128i a, __m128i cnt);
 VPSRAVW __m128i _mm_maskz_srav_epi32(__mmask8 m, __m128i a, __m128i cnt);
 VPSRAVD __m256i _mm256_srav_epi32 (__m256i m, __m256i count)
-
 ```
 
 ### SIMD Floating-Point Exceptions

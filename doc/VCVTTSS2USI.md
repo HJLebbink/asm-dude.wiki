@@ -2,7 +2,7 @@
 
 # VCVTTSS2USI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTTSS2USI - Convert with Truncation Scalar Single-Precision Floating-Point Value to
 Unsigned Integer
@@ -70,7 +70,6 @@ THEN
 ELSE
     DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_UInteger_Truncate(SRC[31:0]);
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -80,7 +79,6 @@ VCVTTSS2USI unsigned int _mm_cvttss_u32( __m128 a);
 VCVTTSS2USI unsigned int _mm_cvtt_roundss_u32( __m128 a, int sae);
 VCVTTSS2USI unsigned __int64 _mm_cvttss_u64( __m128 a);
 VCVTTSS2USI unsigned __int64 _mm_cvtt_roundss_u64( __m128 a, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

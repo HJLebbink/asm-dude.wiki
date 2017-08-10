@@ -2,7 +2,7 @@
 
 # VPBLENDMB / VPBLENDMW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPBLENDMB / VPBLENDMW - Blend Byte/Word Vectors Using an Opmask Control
 <table>
@@ -102,10 +102,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN DEST[i+7:i] ← SRC1[i+7:i]
-            ELSE 
+                THEN DEST[i+7:i] ← SRC1[i+7:i]
+                ELSE 
                             ; zeroing-masking
-                DEST[i+7:i] ← 0
+                    DEST[i+7:i] ← 0
             FI;
     FI;
 ENDFOR
@@ -119,15 +119,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN DEST[i+15:i] ← SRC1[i+15:i]
-            ELSE 
+                THEN DEST[i+15:i] ← SRC1[i+15:i]
+                ELSE 
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI;
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -139,7 +138,6 @@ VPBLENDMB __m128i _mm_mask_blend_epi8(__mmask16 m, __m128i a, __m128i b);
 VPBLENDMW __m512i _mm512_mask_blend_epi16(__mmask32 m, __m512i a, __m512i b);
 VPBLENDMW __m256i _mm256_mask_blend_epi16(__mmask16 m, __m256i a, __m256i b);
 VPBLENDMW __m128i _mm_mask_blend_epi16(__mmask8 m, __m128i a, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

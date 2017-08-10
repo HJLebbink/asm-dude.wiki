@@ -2,7 +2,7 @@
 
 # VGATHERDPD / VGATHERQPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERDPD / VGATHERQPD -  Gather Packed DP FP Values Using Signed Dword/Qword Indices
 <table>
@@ -224,7 +224,6 @@ FOR j← 0 to 3
     MASK[i +63:i] ← 0;
 ENDFOR
 (non-masked elements of the mask register have the content of respective element  cleared)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -242,7 +241,6 @@ scale);
 VGATHERQPD: __m256d _mm256_i64gather_pd (double const * base, __m256i index, const int scale);
 VGATHERQPD: __m256d _mm256_mask_i64gather_pd (__m256d src, double const * base, __m256i index, __m256d mask, const int 
 scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

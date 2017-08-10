@@ -2,7 +2,7 @@
 
 # ADDSUBPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADDSUBPD - Packed Double-FP Add/Subtract
 <table>
@@ -115,7 +115,6 @@ DEST[63:0] ← SRC1[63:0] - SRC2[63:0]
 DEST[127:64] ← SRC1[127:64] + SRC2[127:64]
 DEST[191:128] ← SRC1[191:128] - SRC2[191:128]
 DEST[255:192] ← SRC1[255:192] + SRC2[255:192]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -128,7 +127,6 @@ __m256d _mm256_addsub_pd (__m256d a, __m256d b)
 Exceptions
 When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection 
 exception (#GP) will be generated.
-
 ```
 
 ### SIMD Floating-Point Exceptions

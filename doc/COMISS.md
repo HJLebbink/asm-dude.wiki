@@ -2,7 +2,7 @@
 
 # COMISS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 COMISS - Compare Scalar Ordered Single-Precision Floating-Point Values and Set EFLAGS
 <table>
@@ -95,7 +95,6 @@ RESULT ←OrderedCompare(DEST[31:0] <> SRC[31:0]) {
     EQUAL: ZF,PF,CF ← 100;
 ESAC;
 OF, AF, SF ← 0; }
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -108,7 +107,6 @@ VCOMISS int _mm_comile_ss (__m128 a, __m128 b)
 VCOMISS int _mm_comigt_ss (__m128 a, __m128 b)
 VCOMISS int _mm_comige_ss (__m128 a, __m128 b)
 VCOMISS int _mm_comineq_ss (__m128 a, __m128 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

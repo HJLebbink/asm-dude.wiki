@@ -2,7 +2,7 @@
 
 # RDPID
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDPID - Read Processor ID
 <table>
@@ -58,7 +58,6 @@ and operand-size prefixes (66H and REX.W) do not affect the behavior of the RDPI
 
 ```
 DEST ← IA32_TSC_AUX 
-
 ```
 
 ### Flags Affected

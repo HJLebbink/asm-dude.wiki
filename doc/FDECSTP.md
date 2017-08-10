@@ -2,7 +2,7 @@
 
 # FDECSTP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FDECSTP - Decrement Stack-Top Pointer
 <table>
@@ -40,7 +40,6 @@ IF TOP = 0
     THEN TOP ← 7;
     ELSE TOP ← TOP – 1;
 FI;
-
 ```
 
 ### FPU Flags Affected

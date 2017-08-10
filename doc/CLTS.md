@@ -2,7 +2,7 @@
 
 # CLTS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLTS - Clear Task-Switched Flag in CR0
 <table>
@@ -64,7 +64,6 @@ Manual, Volume 3C, for more information about the behavior of this instruction i
 
 ```
 CR0.TS[bit 3] ← 0;
-
 ```
 
 ### Flags Affected

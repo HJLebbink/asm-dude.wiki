@@ -2,7 +2,7 @@
 
 # WRPKRU
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WRPKRU - Write Data to User Page Key Register
 <table>
@@ -61,7 +61,6 @@ IF (ECX = 0 AND EDX = 0)
     THEN PKRU ← EAX;
     ELSE #GP(0); 
 FI;
-
 ```
 
 ### Flags Affected
@@ -75,7 +74,6 @@ None.
 ```
 WRPKRU:
 void _wrpkru(uint32_t);
-
 ```
 
 ### Protected Mode Exceptions

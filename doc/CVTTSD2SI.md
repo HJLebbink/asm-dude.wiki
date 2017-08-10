@@ -2,7 +2,7 @@
 
 # CVTTSD2SI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTTSD2SI - Convert with Truncation Scalar Double-Precision Floating-Point Value to Signed
 Integer
@@ -128,7 +128,6 @@ THEN
 ELSE
     DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0]);
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -140,7 +139,6 @@ VCVTTSD2SI __int64 _mm_cvttsd_i64( __m128d a);
 VCVTTSD2SI __int64 _mm_cvtt_roundsd_i64( __m128d a, int sae);
 CVTTSD2SI int _mm_cvttsd_si32( __m128d a);
 CVTTSD2SI __int64 _mm_cvttsd_si64( __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

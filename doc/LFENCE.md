@@ -2,7 +2,7 @@
 
 # LFENCE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LFENCE - Load Fence
 <table>
@@ -75,7 +75,6 @@ in the range 8-F.
 
 ```
 Wait_On_Following_Instructions_Until(preceding_instructions_complete);
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent

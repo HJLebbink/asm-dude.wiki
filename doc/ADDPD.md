@@ -2,7 +2,7 @@
 
 # ADDPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADDPD - Add Packed Double-Precision Floating-Point Values
 <table>
@@ -131,10 +131,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -146,18 +146,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) 
-            THEN
-                DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
-            ELSE 
-                DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
+                THEN
+                    DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
+                ELSE 
+                    DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -177,7 +177,6 @@ ADDPD (128-bit Legacy SSE version)
 DEST[63:0] ← DEST[63:0] + SRC[63:0]
 DEST[127:64] ← DEST[127:64] + SRC[127:64]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -195,7 +194,6 @@ VADDPD __m512d _mm512_mask_add_round_pd (__m512d s, __mmask8 k, __m512d a, __m51
 VADDPD __m512d _mm512_maskz_add_round_pd (__mmask8 k, __m512d a, __m512d b, int);
 ADDPD __m256d _mm256_add_pd (__m256d a, __m256d b);
 ADDPD __m128d _mm_add_pd (__m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

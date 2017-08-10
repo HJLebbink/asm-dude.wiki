@@ -2,7 +2,7 @@
 
 # BLSR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLSR -  Reset Lowest Set Bit
 <table>
@@ -71,7 +71,6 @@ ELSE
     CF ← 0;
 FI
 DEST ← temp;
-
 ```
 
 ### Flags Affected
@@ -88,7 +87,6 @@ BLSR:
 unsigned __int32 _blsr_u32(unsigned __int32 src);
 BLSR:
 unsigned __int64 _blsr_u64(unsigned __int64 src);
-
 ```
 
 ### SIMD Floating-Point Exceptions

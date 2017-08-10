@@ -2,7 +2,7 @@
 
 # VREDUCEPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCEPD - Perform Reduction Transformation on Packed Float64 Values
 <table>
@@ -170,8 +170,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b == 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← ReduceArgumentDP(SRC[63:0], imm8[7:0]);
-            ELSE DEST[i+63:i] ← ReduceArgumentDP(SRC[i+63:i], imm8[7:0]);
+                THEN DEST[i+63:i] ← ReduceArgumentDP(SRC[63:0], imm8[7:0]);
+                ELSE DEST[i+63:i] ← ReduceArgumentDP(SRC[i+63:i], imm8[7:0]);
             FI;
     ELSE 
         IF *merging-masking*
@@ -179,12 +179,11 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] = 0
+                DEST[i+63:i] = 0
         FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -199,7 +198,6 @@ VREDUCEPD __m256d _mm256_maskz_reduce_pd(__mmask8 k, __m256d a, int imm)
 VREDUCEPD __m128d _mm_mask_reduce_pd( __m128d a, int imm)
 VREDUCEPD __m128d _mm_mask_reduce_pd(__m128d s, __mmask8 k, __m128d a, int imm)
 VREDUCEPD __m128d _mm_maskz_reduce_pd(__mmask8 k, __m128d a, int imm)
-
 ```
 
 ### SIMD Floating-Point Exceptions

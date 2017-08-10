@@ -2,7 +2,7 @@
 
 # CALL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CALL - Call Procedure
 <table>
@@ -353,58 +353,58 @@ IF near call
     THEN IF near relative call
         THEN 
             IF OperandSize = 64
-            THEN
-                tempDEST ← SignExtend(DEST); (* DEST is rel32 *) 
-                tempRIP ← RIP + tempDEST;
-                IF stack not large enough for a 8-byte return address
-                    THEN #SS(0); FI;
-                Push(RIP);
-                RIP ← tempRIP;
+                THEN
+                    tempDEST ← SignExtend(DEST); (* DEST is rel32 *) 
+                    tempRIP ← RIP + tempDEST;
+                    IF stack not large enough for a 8-byte return address
+                        THEN #SS(0); FI;
+                    Push(RIP);
+                    RIP ← tempRIP;
             FI;
             IF OperandSize = 32
-            THEN
-                tempEIP ← EIP + DEST; (* DEST is rel32 *)
-                IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                IF stack not large enough for a 4-byte return address
-                    THEN #SS(0); FI;
-                Push(EIP);
-                EIP ← tempEIP;
+                THEN
+                    tempEIP ← EIP + DEST; (* DEST is rel32 *)
+                    IF tempEIP is not within code segment limit THEN #GP(0); FI;
+                    IF stack not large enough for a 4-byte return address
+                        THEN #SS(0); FI;
+                    Push(EIP);
+                    EIP ← tempEIP;
             FI;
             IF OperandSize = 16
-            THEN
-                tempEIP ← (EIP + DEST) AND 0000FFFFH; (* DEST is rel16 *)
-                IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                IF stack not large enough for a 2-byte return address 
-                    THEN #SS(0); FI;
-                Push(IP);
-                EIP ← tempEIP;
+                THEN
+                    tempEIP ← (EIP + DEST) AND 0000FFFFH; (* DEST is rel16 *)
+                    IF tempEIP is not within code segment limit THEN #GP(0); FI;
+                    IF stack not large enough for a 2-byte return address 
+                        THEN #SS(0); FI;
+                    Push(IP);
+                    EIP ← tempEIP;
             FI;
         ELSE (* Near absolute call *)
             IF OperandSize = 64
-            THEN
-                tempRIP ← DEST; (* DEST is r/m64 *)
-                IF stack not large enough for a 8-byte return address 
-                    THEN #SS(0); FI;
-                Push(RIP); 
-                RIP ← tempRIP;
+                THEN
+                    tempRIP ← DEST; (* DEST is r/m64 *)
+                    IF stack not large enough for a 8-byte return address 
+                        THEN #SS(0); FI;
+                    Push(RIP); 
+                    RIP ← tempRIP;
             FI;
             IF OperandSize = 32
-            THEN
-                tempEIP ← DEST; (* DEST is r/m32 *)
-                IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                IF stack not large enough for a 4-byte return address 
-                    THEN #SS(0); FI;
-                Push(EIP); 
-                EIP ← tempEIP;
+                THEN
+                    tempEIP ← DEST; (* DEST is r/m32 *)
+                    IF tempEIP is not within code segment limit THEN #GP(0); FI;
+                    IF stack not large enough for a 4-byte return address 
+                        THEN #SS(0); FI;
+                    Push(EIP); 
+                    EIP ← tempEIP;
             FI;
             IF OperandSize = 16
-            THEN
-                tempEIP ← DEST AND 0000FFFFH; (* DEST is r/m16 *)
-                IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                IF stack not large enough for a 2-byte return address 
-                    THEN #SS(0); FI;
-                Push(IP);
-                EIP ← tempEIP;
+                THEN
+                    tempEIP ← DEST AND 0000FFFFH; (* DEST is r/m16 *)
+                    IF tempEIP is not within code segment limit THEN #GP(0); FI;
+                    IF stack not large enough for a 2-byte return address 
+                        THEN #SS(0); FI;
+                    Push(IP);
+                    EIP ← tempEIP;
             FI;
     FI;rel/abs
 FI; near
@@ -412,20 +412,20 @@ IF far call and (PE = 0 or (PE = 1 and VM = 1)) (* Real-address or virtual-8086 
     THEN
         IF OperandSize = 32
             THEN
-            IF stack not large enough for a 6-byte return address 
-                THEN #SS(0); FI;
-            IF DEST[31:16] is not zero THEN #GP(0); FI;
-            Push(CS); (* Padded with 16 high-order bits *)
-            Push(EIP);
-            CS ← DEST[47:32]; (* DEST is ptr16:32 or [m16:32] *)
-            EIP ← DEST[31:0]; (* DEST is ptr16:32 or [m16:32] *)
+                IF stack not large enough for a 6-byte return address 
+                    THEN #SS(0); FI;
+                IF DEST[31:16] is not zero THEN #GP(0); FI;
+                Push(CS); (* Padded with 16 high-order bits *)
+                Push(EIP);
+                CS ← DEST[47:32]; (* DEST is ptr16:32 or [m16:32] *)
+                EIP ← DEST[31:0]; (* DEST is ptr16:32 or [m16:32] *)
             ELSE (* OperandSize = 16 *)
-            IF stack not large enough for a 4-byte return address 
-                THEN #SS(0); FI;
-            Push(CS);
-            Push(IP);
-            CS ← DEST[31:16]; (* DEST is ptr16:16 or [m16:16] *)
-            EIP ← DEST[15:0]; (* DEST is ptr16:16 or [m16:16]; clear upper 16 bits *)
+                IF stack not large enough for a 4-byte return address 
+                    THEN #SS(0); FI;
+                Push(CS);
+                Push(IP);
+                CS ← DEST[31:16]; (* DEST is ptr16:16 or [m16:16] *)
+                EIP ← DEST[15:0]; (* DEST is ptr16:16 or [m16:16]; clear upper 16 bits *)
         FI;
 FI;
 IF far call and (PE = 1 and VM = 0) (* Protected mode or IA-32e Mode, not virtual-8086 mode*)
@@ -437,13 +437,13 @@ IF far call and (PE = 1 and VM = 0) (* Protected mode or IA-32e Mode, not virtua
         Read type and access rights of selected segment descriptor;
         IF IA32_EFER.LMA = 0
             THEN
-            IF segment type is not a conforming or nonconforming code segment, call 
-            gate, task gate, or TSS 
-                THEN #GP(segment selector); FI;
+                IF segment type is not a conforming or nonconforming code segment, call 
+                gate, task gate, or TSS 
+                    THEN #GP(segment selector); FI;
             ELSE 
-            IF segment type is not a conforming or nonconforming code segment or 
-            64-bit call gate, 
-                THEN #GP(segment selector); FI;
+                IF segment type is not a conforming or nonconforming code segment or 
+                64-bit call gate, 
+                    THEN #GP(segment selector); FI;
         FI;
         Depending on type and access rights:
             GO TO CONFORMING-CODE-SEGMENT;
@@ -480,20 +480,20 @@ CONFORMING-CODE-SEGMENT:
             EIP ← tempEIP;
         ELSE
             IF OperandSize = 16
-            THEN
-                Push(CS);
-                Push(IP);
-                CS ← DEST(CodeSegmentSelector); 
-                (* Segment descriptor information also loaded *)
-                CS(RPL) ← CPL;
-                EIP ← tempEIP;
-            ELSE (* OperandSize = 64 *)
-                Push(CS); (* Padded with 48 high-order bits *)
-                Push(RIP);
-                CS ← DEST(CodeSegmentSelector); 
-                (* Segment descriptor information also loaded *)
-                CS(RPL) ← CPL;
-                RIP ← tempEIP;
+                THEN
+                    Push(CS);
+                    Push(IP);
+                    CS ← DEST(CodeSegmentSelector); 
+                    (* Segment descriptor information also loaded *)
+                    CS(RPL) ← CPL;
+                    EIP ← tempEIP;
+                ELSE (* OperandSize = 64 *)
+                    Push(CS); (* Padded with 48 high-order bits *)
+                    Push(RIP);
+                    CS ← DEST(CodeSegmentSelector); 
+                    (* Segment descriptor information also loaded *)
+                    CS(RPL) ← CPL;
+                    RIP ← tempEIP;
             FI;
     FI;
 END;
@@ -524,20 +524,20 @@ NONCONFORMING-CODE-SEGMENT:
             EIP ← tempEIP;
         ELSE
             IF OperandSize = 16
-            THEN
-                Push(CS);
-                Push(IP);
-                CS ← DEST(CodeSegmentSelector); 
-                (* Segment descriptor information also loaded *)
-                CS(RPL) ← CPL;
-                EIP ← tempEIP;
-            ELSE (* OperandSize = 64 *)
-                Push(CS); (* Padded with 48 high-order bits *)
-                Push(RIP);
-                CS ← DEST(CodeSegmentSelector); 
-                (* Segment descriptor information also loaded *)
-                CS(RPL) ← CPL;
-                RIP ← tempEIP;
+                THEN
+                    Push(CS);
+                    Push(IP);
+                    CS ← DEST(CodeSegmentSelector); 
+                    (* Segment descriptor information also loaded *)
+                    CS(RPL) ← CPL;
+                    EIP ← tempEIP;
+                ELSE (* OperandSize = 64 *)
+                    Push(CS); (* Padded with 48 high-order bits *)
+                    Push(RIP);
+                    CS ← DEST(CodeSegmentSelector); 
+                    (* Segment descriptor information also loaded *)
+                    CS(RPL) ← CPL;
+                    RIP ← tempEIP;
             FI;
     FI;
 END;
@@ -569,23 +569,23 @@ MORE-PRIVILEGE:
         THEN 
             TSSstackAddress ← (new code-segment DPL ∗ 8) + 4;
             IF (TSSstackAddress + 5) > current TSS limit
-            THEN #TS(current TSS selector); FI;
+                THEN #TS(current TSS selector); FI;
             NewSS ← 2 bytes loaded from (TSS base + TSSstackAddress + 4);
             NewESP ← 4 bytes loaded from (TSS base + TSSstackAddress);
         ELSE 
             IF current TSS is 16-bit
-            THEN
-                TSSstackAddress ← (new code-segment DPL ∗ 4) + 2
-                IF (TSSstackAddress + 3) > current TSS limit
-                    THEN #TS(current TSS selector); FI;
-                NewSS ← 2 bytes loaded from (TSS base + TSSstackAddress + 2);
-                NewESP ← 2 bytes loaded from (TSS base + TSSstackAddress);
-            ELSE (* current TSS is 64-bit *)
-                TSSstackAddress ← (new code-segment DPL ∗ 8) + 4;
-                IF (TSSstackAddress + 7) > current TSS limit
-                    THEN #TS(current TSS selector); FI;
-                NewSS ← new code-segment DPL; (* NULL selector with RPL = new CPL *)
-                NewRSP ← 8 bytes loaded from (current TSS base + TSSstackAddress);
+                THEN
+                    TSSstackAddress ← (new code-segment DPL ∗ 4) + 2
+                    IF (TSSstackAddress + 3) > current TSS limit
+                        THEN #TS(current TSS selector); FI;
+                    NewSS ← 2 bytes loaded from (TSS base + TSSstackAddress + 2);
+                    NewESP ← 2 bytes loaded from (TSS base + TSSstackAddress);
+                ELSE (* current TSS is 64-bit *)
+                    TSSstackAddress ← (new code-segment DPL ∗ 8) + 4;
+                    IF (TSSstackAddress + 7) > current TSS limit
+                        THEN #TS(current TSS selector); FI;
+                    NewSS ← new code-segment DPL; (* NULL selector with RPL = new CPL *)
+                    NewRSP ← 8 bytes loaded from (current TSS base + TSSstackAddress);
             FI;
     FI;
     IF IA32_EFER.LMA = 0 and NewSS is NULL
@@ -600,9 +600,9 @@ MORE-PRIVILEGE:
     IF CallGateSize = 32
         THEN
             IF new stack does not have room for parameters plus 16 bytes
-            THEN #SS(NewSS); FI;
+                THEN #SS(NewSS); FI;
             IF CallGate(InstructionPointer) not within new code-segment limit 
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
             SS ← newSS;  (* Segment descriptor information also loaded *)
             ESP ← newESP; 
             CS:EIP ← CallGate(CS:InstructionPointer); 
@@ -613,30 +613,30 @@ MORE-PRIVILEGE:
             Push(oldCS:oldEIP); (* Return address to calling procedure *)
         ELSE 
             IF CallGateSize = 16
-            THEN
-                IF new stack does not have room for parameters plus 8 bytes
-                    THEN #SS(NewSS); FI;
-                IF (CallGate(InstructionPointer) AND FFFFH) not in new code-segment limit
-                    THEN #GP(0); FI;
-                SS ← newSS;  (* Segment descriptor information also loaded *)
-                ESP ← newESP; 
-                CS:IP ← CallGate(CS:InstructionPointer);
-                (* Segment descriptor information also loaded *)
-                Push(oldSS:oldESP); (* From calling procedure *)
-                temp ← parameter count from call gate, masked to 5 bits;
-                Push(parameters from calling procedure’s stack, temp)
-                Push(oldCS:oldEIP); (* Return address to calling procedure *)
-            ELSE (* CallGateSize = 64 *)
-                IF pushing 32 bytes on the stack would use a non-canonical address
-                    THEN #SS(NewSS); FI;
-                IF (CallGate(InstructionPointer) is non-canonical) 
-                    THEN #GP(0); FI;
-                SS ← NewSS; (* NewSS is NULL)
-                RSP ← NewESP; 
-                CS:IP ← CallGate(CS:InstructionPointer);
-                (* Segment descriptor information also loaded *)
-                Push(oldSS:oldESP); (* From calling procedure *)
-                Push(oldCS:oldEIP); (* Return address to calling procedure *)
+                THEN
+                    IF new stack does not have room for parameters plus 8 bytes
+                        THEN #SS(NewSS); FI;
+                    IF (CallGate(InstructionPointer) AND FFFFH) not in new code-segment limit
+                        THEN #GP(0); FI;
+                    SS ← newSS;  (* Segment descriptor information also loaded *)
+                    ESP ← newESP; 
+                    CS:IP ← CallGate(CS:InstructionPointer);
+                    (* Segment descriptor information also loaded *)
+                    Push(oldSS:oldESP); (* From calling procedure *)
+                    temp ← parameter count from call gate, masked to 5 bits;
+                    Push(parameters from calling procedure’s stack, temp)
+                    Push(oldCS:oldEIP); (* Return address to calling procedure *)
+                ELSE (* CallGateSize = 64 *)
+                    IF pushing 32 bytes on the stack would use a non-canonical address
+                        THEN #SS(NewSS); FI;
+                    IF (CallGate(InstructionPointer) is non-canonical) 
+                        THEN #GP(0); FI;
+                    SS ← NewSS; (* NewSS is NULL)
+                    RSP ← NewESP; 
+                    CS:IP ← CallGate(CS:InstructionPointer);
+                    (* Segment descriptor information also loaded *)
+                    Push(oldSS:oldESP); (* From calling procedure *)
+                    Push(oldCS:oldEIP); (* Return address to calling procedure *)
             FI;
     FI;
     CPL ← CodeSegment(DPL)
@@ -646,29 +646,29 @@ SAME-PRIVILEGE:
     IF CallGateSize = 32
         THEN
             IF stack does not have room for 8 bytes
-            THEN #SS(0); FI;
+                THEN #SS(0); FI;
             IF CallGate(InstructionPointer) not within code segment limit 
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
             CS:EIP ← CallGate(CS:EIP) (* Segment descriptor information also loaded *)
             Push(oldCS:oldEIP); (* Return address to calling procedure *)
         ELSE 
             If CallGateSize = 16
-            THEN
-                IF stack does not have room for 4 bytes
-                    THEN #SS(0); FI;
-                IF CallGate(InstructionPointer) not within code segment limit 
-                    THEN #GP(0); FI;
-                CS:IP ← CallGate(CS:instruction pointer); 
-                (* Segment descriptor information also loaded *)
-                Push(oldCS:oldIP); (* Return address to calling procedure *)
-            ELSE (* CallGateSize = 64)
-                IF pushing 16 bytes on the stack touches non-canonical addresses
-                    THEN #SS(0); FI;
-                IF RIP non-canonical 
-                    THEN #GP(0); FI;
-                CS:IP ← CallGate(CS:instruction pointer); 
-                (* Segment descriptor information also loaded *)
-                Push(oldCS:oldIP); (* Return address to calling procedure *)
+                THEN
+                    IF stack does not have room for 4 bytes
+                        THEN #SS(0); FI;
+                    IF CallGate(InstructionPointer) not within code segment limit 
+                        THEN #GP(0); FI;
+                    CS:IP ← CallGate(CS:instruction pointer); 
+                    (* Segment descriptor information also loaded *)
+                    Push(oldCS:oldIP); (* Return address to calling procedure *)
+                ELSE (* CallGateSize = 64)
+                    IF pushing 16 bytes on the stack touches non-canonical addresses
+                        THEN #SS(0); FI;
+                    IF RIP non-canonical 
+                        THEN #GP(0); FI;
+                    CS:IP ← CallGate(CS:instruction pointer); 
+                    (* Segment descriptor information also loaded *)
+                    Push(oldCS:oldIP); (* Return address to calling procedure *)
             FI;
     FI;
     CS(RPL) ← CPL
@@ -701,7 +701,6 @@ TASK-STATE-SEGMENT:
     IF EIP not within code segment limit 
         THEN #GP(0); FI;
 END;
-
 ```
 
 ### Flags Affected

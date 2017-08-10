@@ -2,7 +2,7 @@
 
 # VZEROALL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VZEROALL - Zero All YMM Registers
 <table>
@@ -81,7 +81,6 @@ ELSE
     YMM7[VLMAX-1:0] ← 0
     YMM8-15: Unmodified
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -89,7 +88,6 @@ FI
 ```
 VZEROALL:
  _mm256_zeroall()
-
 ```
 
 ### SIMD Floating-Point Exceptions

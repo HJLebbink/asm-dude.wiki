@@ -2,7 +2,7 @@
 
 # FSTENV / FNSTENV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSTENV / FNSTENV - Store x87 FPU Environment
 <table>
@@ -75,7 +75,6 @@ DEST[FPUTagWord] ← FPUTagWord;
 DEST[FPUDataPointer] ← FPUDataPointer;
 DEST[FPUInstructionPointer] ← FPUInstructionPointer;
 DEST[FPULastInstructionOpcode] ← FPULastInstructionOpcode;
-
 ```
 
 ### FPU Flags Affected

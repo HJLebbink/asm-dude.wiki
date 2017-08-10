@@ -2,7 +2,7 @@
 
 # VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
 <table>
@@ -150,9 +150,9 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN 
-            DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] != 0)? 1 : 0;
+                DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] != 0)? 1 : 0;
         ELSE 
-            DEST[j] = 0
+                DEST[j] = 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -163,9 +163,9 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN 
-            DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] != 0)? 1 : 0;
+                DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] != 0)? 1 : 0;
         ELSE 
-            DEST[j] = 0
+                DEST[j] = 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -177,11 +177,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] != 0)? 1 : 0;
-            ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] != 0)? 1 : 0;
+                THEN DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] != 0)? 1 : 0;
+                ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] != 0)? 1 : 0;
             FI;
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -193,11 +193,11 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
-            ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;
+                THEN DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[63:0] != 0)? 1 : 0;
+                ELSE DEST[j] ← (SRC1[i+63:i] BITWISE AND SRC2[i+63:i] != 0)? 1 : 0;
             FI;
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -211,7 +211,6 @@ VPTESTMD __mmask16 _mm512_test_epi32_mask( __m512i a, __m512i b);
 VPTESTMD __mmask16 _mm512_mask_test_epi32_mask(__mmask16, __m512i a, __m512i b);
 VPTESTMQ __mmask8 _mm512_test_epi64_mask(__m512i a, __m512i b);
 VPTESTMQ __mmask8 _mm512_mask_test_epi64_mask(__mmask8, __m512i a, __m512i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

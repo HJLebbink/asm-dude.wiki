@@ -2,7 +2,7 @@
 
 # VCVTTSD2USI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTTSD2USI - Convert with Truncation Scalar Double-Precision Floating-Point Value to
 Unsigned Integer
@@ -68,7 +68,6 @@ IF 64-Bit Mode and OperandSize = 64
     ELSE
             DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_UInteger_Truncate(SRC[63:0]);
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -78,7 +77,6 @@ VCVTTSD2USI unsigned int _mm_cvttsd_u32(__m128d);
 VCVTTSD2USI unsigned int _mm_cvtt_roundsd_u32(__m128d, int sae);
 VCVTTSD2USI unsigned __int64 _mm_cvttsd_u64(__m128d);
 VCVTTSD2USI unsigned __int64 _mm_cvtt_roundsd_u64(__m128d, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

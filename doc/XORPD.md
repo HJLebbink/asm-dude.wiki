@@ -2,7 +2,7 @@
 
 # XORPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XORPD - Bitwise Logical XOR of Packed Double Precision Floating-Point Values
 <table>
@@ -123,16 +123,16 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[63:0];
-            ELSE DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[i+63:i];
+                THEN DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[63:0];
+                ELSE DEST[i+63:i] ← SRC1[i+63:i] BITWISE XOR SRC2[i+63:i];
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] = 0
+                    DEST[i+63:i] = 0
             FI
     FI;
 ENDFOR
@@ -151,7 +151,6 @@ XORPD (128-bit Legacy SSE version)
 DEST[63:0] ← DEST[63:0] BITWISE XOR SRC[63:0]
 DEST[127:64] ← DEST[127:64] BITWISE XOR SRC[127:64]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -166,7 +165,6 @@ VXORPD __m256d _mm256_maskz_xor_pd (__mmask8 m, __m256d a);
 XORPD __m128d _mm_xor_pd (__m128d a, __m128d b);
 VXORPD __m128d _mm_mask_xor_pd (__m128d a, __mmask8 m, __m128d b);
 VXORPD __m128d _mm_maskz_xor_pd (__mmask8 m, __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

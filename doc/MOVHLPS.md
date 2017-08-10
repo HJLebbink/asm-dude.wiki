@@ -2,7 +2,7 @@
 
 # MOVHLPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVHLPS - Move Packed Single-Precision Floating-Point Values High to Low
 <table>
@@ -92,14 +92,12 @@ VMOVHLPS (128-bit three-argument form - VEX & EVEX)
 DEST[63:0] ← SRC2[127:64]
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 MOVHLPS __m128 _mm_movehl_ps(__m128 a, __m128 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

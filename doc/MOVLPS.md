@@ -2,7 +2,7 @@
 
 # MOVLPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVLPS - Move Low Packed Single-Precision Floating-Point Values
 <table>
@@ -142,7 +142,6 @@ DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
 VMOVLPS (store)
 DEST[63:0] ← SRC[63:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -150,7 +149,6 @@ DEST[63:0] ← SRC[63:0]
 ```
 MOVLPS __m128 _mm_loadl_pi ( __m128 a, __m64 *p)
 MOVLPS void _mm_storel_pi (__m64 *p, __m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

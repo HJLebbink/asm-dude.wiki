@@ -2,7 +2,7 @@
 
 # BZHI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BZHI -  Zero High Bits Starting with Specified Bit Position
 <table>
@@ -74,7 +74,6 @@ IF (N > OperandSize - 1)
 ELSE
     CF ← 0
 FI
-
 ```
 
 ### Flags Affected
@@ -90,7 +89,6 @@ BZHI:
 unsigned __int32 _bzhi_u32(unsigned __int32 src, unsigned __int32 index);
 BZHI:
 unsigned __int64 _bzhi_u64(unsigned __int64 src, unsigned __int32 index);
-
 ```
 
 ### SIMD Floating-Point Exceptions

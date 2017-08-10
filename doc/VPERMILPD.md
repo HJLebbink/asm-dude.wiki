@@ -2,7 +2,7 @@
 
 # VPERMILPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 <table>
@@ -236,10 +236,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -296,10 +296,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -320,7 +320,6 @@ IF (SRC2[1] = 1) THEN DEST[63:0]←SRC1[127:64]
 IF (SRC2[65] = 0) THEN DEST[127:64]←SRC1[63:0]
 IF (SRC2[65] = 1) THEN DEST[127:64]←SRC1[127:64]
 DEST[MAX_VL-1:128]←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -344,7 +343,6 @@ VPERMILPD __m128d _mm_permute_pd (__m128d a, int control)
 VPERMILPD __m256d _mm256_permute_pd (__m256d a, int control)
 VPERMILPD __m128d _mm_permutevar_pd (__m128d a, __m128i control);
 VPERMILPD __m256d _mm256_permutevar_pd (__m256d a, __m256i control);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # RDTSC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDTSC - Read Time-Stamp Counter
 <table>
@@ -80,7 +80,6 @@ IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0)
     ELSE (* CR4.TSD = 1 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)
         #GP(0);
 FI;
-
 ```
 
 ### Flags Affected

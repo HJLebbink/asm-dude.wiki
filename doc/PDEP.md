@@ -2,7 +2,7 @@
 
 # PDEP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PDEP -  Parallel Bits Deposit
 <table>
@@ -147,7 +147,6 @@ OD
 <table>
 </table>
 
-
 ```
 
 ### Flags Affected
@@ -162,7 +161,6 @@ PDEP:
 unsigned __int32 _pdep_u32(unsigned __int32 src, unsigned __int32 mask);
 PDEP:
 unsigned __int64 _pdep_u64(unsigned __int64 src, unsigned __int32 mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

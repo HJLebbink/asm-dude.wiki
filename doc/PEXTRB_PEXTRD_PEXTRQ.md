@@ -2,7 +2,7 @@
 
 # PEXTRB / PEXTRD / PEXTRQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXTRB / PEXTRD / PEXTRQ -  Extract Byte/Dword/Qword
 <table>
@@ -124,15 +124,15 @@ CASE of
     PEXTRB: SEL ← COUNT[3:0];
             TEMP ← (Src >> SEL*8) AND FFH;
             IF (DEST = Mem8)
-            THEN
-            Mem8 ← TEMP[7:0];
+                THEN
+                Mem8 ← TEMP[7:0];
             ELSE IF (64-Bit Mode and 64-bit register selected)
-            THEN
-                R64[7:0] ← TEMP[7:0];
-                r64[63:8] ← ZERO_FILL; };
+                THEN
+                    R64[7:0] ← TEMP[7:0];
+                    r64[63:8] ← ZERO_FILL; };
             ELSE
-                R32[7:0] ← TEMP[7:0];
-                r32[31:8] ← ZERO_FILL; };
+                    R32[7:0] ← TEMP[7:0];
+                    r32[31:8] ← ZERO_FILL; };
             FI;
     PEXTRD:SEL ← COUNT[1:0];
             TEMP ← (Src >> SEL*32) AND FFFF_FFFFH;
@@ -164,7 +164,6 @@ ELSE
     DEST[7:0] ← ((Src >> Src_Offset*8) AND 0FFh);
     DEST[31:8] ←ZERO_FILL;
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -176,7 +175,6 @@ PEXTRD:
 int _mm_extract_epi32 (__m128i src, const int ndx);
 PEXTRQ:
 __int64 _mm_extract_epi64 (__m128i src, const int ndx);
-
 ```
 
 ### Flags Affected

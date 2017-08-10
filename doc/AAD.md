@@ -2,7 +2,7 @@
 
 # AAD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAD - ASCII Adjust AX Before Division
 <table>
@@ -84,7 +84,6 @@ IF 64-Bit Mode
         AH ← 0;
 FI;
 The immediate value (imm8) is taken from the second byte of the instruction.
-
 ```
 
 ### Flags Affected

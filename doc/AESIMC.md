@@ -2,7 +2,7 @@
 
 # AESIMC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESIMC - Perform the AES InvMixColumn Transformation
 <table>
@@ -74,7 +74,6 @@ DEST[VLMAX-1:128] (Unmodified)
 VAESIMC 
 DEST[127:0] ← InvMixColumns( SRC );
 DEST[VLMAX-1:128] ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -82,7 +81,6 @@ DEST[VLMAX-1:128] ← 0;
 ```
 (V)AESIMC:
 __m128i _mm_aesimc (__m128i)
-
 ```
 
 ### SIMD Floating-Point Exceptions

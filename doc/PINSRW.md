@@ -2,7 +2,7 @@
 
 # PINSRW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PINSRW - Insert Word
 <table>
@@ -110,39 +110,38 @@ PINSRW (with 64-bit source operand)
     SEL ← COUNT AND 3H;
         CASE (Determine word position) OF
             SEL ← 0:
-                    MASK ← 000000000000FFFFH;
+                        MASK ← 000000000000FFFFH;
             SEL ← 1:
-                    MASK ← 00000000FFFF0000H;
+                        MASK ← 00000000FFFF0000H;
             SEL ← 2:
-                    MASK ← 0000FFFF00000000H;
+                        MASK ← 0000FFFF00000000H;
             SEL ← 3:
-                    MASK ← FFFF000000000000H;
+                        MASK ← FFFF000000000000H;
     DEST ← (DEST AND NOT MASK) OR (((SRC << (SEL ∗ 16)) AND MASK);
 PINSRW (with 128-bit source operand)
     SEL ← COUNT AND 7H;
         CASE (Determine word position) OF
             SEL ← 0:
-                    MASK ← 0000000000000000000000000000FFFFH;
+                        MASK ← 0000000000000000000000000000FFFFH;
             SEL ← 1:
-                    MASK ← 000000000000000000000000FFFF0000H;
+                        MASK ← 000000000000000000000000FFFF0000H;
             SEL ← 2:
-                    MASK ← 00000000000000000000FFFF00000000H;
+                        MASK ← 00000000000000000000FFFF00000000H;
             SEL ← 3:
-                    MASK ← 0000000000000000FFFF000000000000H;
+                        MASK ← 0000000000000000FFFF000000000000H;
             SEL ← 4:
-                    MASK ← 000000000000FFFF0000000000000000H;
+                        MASK ← 000000000000FFFF0000000000000000H;
             SEL ← 5:
-                    MASK ← 00000000FFFF00000000000000000000H;
+                        MASK ← 00000000FFFF00000000000000000000H;
             SEL ← 6:
-                    MASK ← 0000FFFF000000000000000000000000H;
+                        MASK ← 0000FFFF000000000000000000000000H;
             SEL ← 7:
-                    MASK ← FFFF0000000000000000000000000000H;
+                        MASK ← FFFF0000000000000000000000000000H;
     DEST ← (DEST AND NOT MASK) OR (((SRC << (SEL ∗ 16)) AND MASK);
 VPINSRW (VEX/EVEX encoded version)
 SEL ← imm8[2:0]
 DEST[127:0] ← write_w_element(SEL, SRC2, SRC1)
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -152,7 +151,6 @@ PINSRW:
  __m64 _mm_insert_pi16 (__m64 a, int d, int n)
 PINSRW:
  __m128i _mm_insert_epi16 ( __m128i a, int b, int imm)
-
 ```
 
 ### Flags Affected

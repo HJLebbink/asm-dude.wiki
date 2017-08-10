@@ -2,7 +2,7 @@
 
 # VREDUCESD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VREDUCESD - Perform a Reduction Transformation on a Scalar Float64 Value
 <table>
@@ -95,12 +95,11 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] = 0
+                THEN DEST[63:0] = 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -109,7 +108,6 @@ DEST[MAX_VL-1:128] ← 0
 VREDUCESD __m128d _mm_mask_reduce_sd( __m128d a, __m128d b, int imm, int sae)
 VREDUCESD __m128d _mm_mask_reduce_sd(__m128d s, __mmask16 k, __m128d a, __m128d b, int imm, int sae)
 VREDUCESD __m128d _mm_maskz_reduce_sd(__mmask16 k, __m128d a, __m128d b, int imm, int sae)
-
 ```
 
 ### SIMD Floating-Point Exceptions

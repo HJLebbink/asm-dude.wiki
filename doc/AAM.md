@@ -2,7 +2,7 @@
 
 # AAM
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAM - ASCII Adjust AX After Multiply
 <table>
@@ -80,7 +80,6 @@ IF 64-Bit Mode
         AL ← tempAL MOD imm8;
 FI;
 The immediate value (imm8) is taken from the second byte of the instruction.
-
 ```
 
 ### Flags Affected

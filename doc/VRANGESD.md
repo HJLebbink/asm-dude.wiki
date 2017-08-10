@@ -2,7 +2,7 @@
 
 # VRANGESD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
 <table>
@@ -129,7 +129,7 @@ IF k1[0] OR *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[63:0] = 0
+                DEST[63:0] = 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -148,7 +148,6 @@ However, the sign control (imm8[3:2]=’00) instructs to select the sign of SRC1
 in the case of |xmm_src| ≥ 1023, the selected sign of SRC1 is kept. 
 Thus, if xmm_src < -1023, the result of VRANGEPD will be the minimal value of -1023while if xmm_src > +1023,
 the result of VRANGE will be the maximal value of +1023.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -160,7 +159,6 @@ VRANGESD __m128d _mm_mask_range_sd (__m128d s, __mmask8 k, __m128d a, __m128d b,
 VRANGESD __m128d _mm_mask_range_round_sd (__m128d s, __mmask8 k, __m128d a, __m128d b, int imm, int sae);
 VRANGESD __m128d _mm_maskz_range_sd ( __mmask8 k, __m128d a, __m128d b, int imm);
 VRANGESD __m128d _mm_maskz_range_round_sd ( __mmask8 k, __m128d a, __m128d b, int imm, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

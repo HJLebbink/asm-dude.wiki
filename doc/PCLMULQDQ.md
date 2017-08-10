@@ -2,7 +2,7 @@
 
 # PCLMULQDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCLMULQDQ -  Carry-Less Multiplication Quadword
 <table>
@@ -187,7 +187,6 @@ For i = 64 to 126 {
     DEST[i] ← TmpB[i];
 }
 DEST[VLMAX-1:127] ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -195,7 +194,6 @@ DEST[VLMAX-1:127] ← 0;
 ```
 (V)PCLMULQDQ:
  __m128i  _mm_clmulepi64_si128 (__m128i, __m128i, const int)
-
 ```
 
 ### SIMD Floating-Point Exceptions

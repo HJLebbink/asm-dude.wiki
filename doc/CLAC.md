@@ -2,7 +2,7 @@
 
 # CLAC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLAC - Clear AC Flag in EFLAGS Register
 <table>
@@ -54,7 +54,6 @@ CPL > 0 cause \#UD.
 
 ```
 EFLAGS.AC ← 0;
-
 ```
 
 ### Flags Affected

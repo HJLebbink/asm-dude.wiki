@@ -2,7 +2,7 @@
 
 # SHUFPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHUFPS - Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-Point Values
 <table>
@@ -202,10 +202,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -246,10 +246,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -276,7 +276,6 @@ DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
 DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
 DEST[127:96] ←Select4(SRC2[127:0], imm8[7:6]);
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -291,7 +290,6 @@ VSHUFPS __m256 _mm256_maskz_shuffle_ps(__mmask8 k, __m256 a, __m256 b, int imm);
 SHUFPS __m128 _mm_shuffle_ps (__m128 a, __m128 b, const int select);
 VSHUFPS __m128 _mm_mask_shuffle_ps(__m128 s, __mmask8 k, __m128 a, __m128 b, int imm);
 VSHUFPS __m128 _mm_maskz_shuffle_ps(__mmask8 k, __m128 a, __m128 b, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # CWD / CDQ / CQO
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CWD / CDQ / CQO - Convert Word to Doubleword/Convert Doubleword to Quadword
 <table>
@@ -93,7 +93,6 @@ IF OperandSize = 16 (* CWD instruction *)
     ELSE IF 64-Bit Mode and OperandSize = 64 (* CQO instruction*)
         RDX ← SignExtend(RAX); FI;
 FI;
-
 ```
 
 ### Flags Affected

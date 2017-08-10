@@ -2,7 +2,7 @@
 
 # VRSQRT14PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT14PD - Compute Approximate Reciprocals of Square Roots of Packed Float64 Values
 <table>
@@ -98,8 +98,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[63:0]));
-            ELSE DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[i+63:i]));
+                THEN DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[63:0]));
+                ELSE DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[i+63:i]));
             FI;
     ELSE 
         IF *merging-masking*
@@ -107,7 +107,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
@@ -151,7 +151,6 @@ DEST[MAX_VL-1:VL] ← 0
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -166,7 +165,6 @@ VRSQRT14PD __m256d _mm512_maskz_rsqrt14_pd( __mmask8 k, __m256d a);
 VRSQRT14PD __m128d _mm_rsqrt14_pd( __m128d a);
 VRSQRT14PD __m128d _mm_mask_rsqrt14_pd(__m128d s, __mmask8 k, __m128d a);
 VRSQRT14PD __m128d _mm_maskz_rsqrt14_pd( __mmask8 k, __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

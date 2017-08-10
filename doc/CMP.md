@@ -2,7 +2,7 @@
 
 # CMP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMP - Compare Two Operands
 <table>
@@ -253,7 +253,6 @@ beginning of this section for encoding data and limits.
 ```
 temp ← SRC1 − SignExtend(SRC2); 
 ModifyStatusFlags; (* Modify status flags in the same manner as the SUB instruction*)
-
 ```
 
 ### Flags Affected

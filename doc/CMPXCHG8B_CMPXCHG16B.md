@@ -2,7 +2,7 @@
 
 # CMPXCHG8B / CMPXCHG16B
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPXCHG8B / CMPXCHG16B - Compare and Exchange Bytes
 <table>
@@ -82,28 +82,27 @@ IF (64-Bit Mode and OperandSize = 64)
         TEMP128 ← DEST
         IF (RDX:RAX = TEMP128)
             THEN
-            ZF ← 1;
-            DEST ← RCX:RBX;
+                ZF ← 1;
+                DEST ← RCX:RBX;
             ELSE
-            ZF ← 0;
-            RDX:RAX ← TEMP128;
-            DEST ← TEMP128;
-            FI;
+                ZF ← 0;
+                RDX:RAX ← TEMP128;
+                DEST ← TEMP128;
+                FI;
         FI
     ELSE
         TEMP64 ← DEST;
         IF (EDX:EAX = TEMP64)
             THEN
-            ZF ← 1;
-            DEST ← ECX:EBX;
+                ZF ← 1;
+                DEST ← ECX:EBX;
             ELSE
-            ZF ← 0;
-            EDX:EAX ← TEMP64;
-            DEST ← TEMP64;
-            FI;
+                ZF ← 0;
+                EDX:EAX ← TEMP64;
+                DEST ← TEMP64;
+                FI;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

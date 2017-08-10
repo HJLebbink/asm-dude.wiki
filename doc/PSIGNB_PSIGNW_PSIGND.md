@@ -2,7 +2,7 @@
 
 # PSIGNB / PSIGNW / PSIGND
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSIGNB / PSIGNW / PSIGND -  Packed SIGN
 <table>
@@ -256,7 +256,6 @@ DEST[127:0] ←DWORD_SIGN(SRC1, SRC2)
 DEST[VLMAX-1:128] ← 0
 VPSIGND (VEX.256 encoded version)
 DEST[255:0] ←DWORD_SIGN(SRC1, SRC2)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -280,7 +279,6 @@ PSIGND:
  __m128i _mm_sign_epi32 (__m128i a, __m128i b)
 VPSIGND:
 __m256i _mm256_sign_epi32 (__m256i a, __m256i b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

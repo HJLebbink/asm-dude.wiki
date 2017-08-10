@@ -2,7 +2,7 @@
 
 # CVTSS2SD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTSS2SD - Convert Scalar Single-Precision Floating-Point Value to Scalar Double-Precision
 Floating-Point Value
@@ -103,7 +103,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] = 0
+                THEN DEST[63:0] = 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -115,7 +115,6 @@ DEST[MAX_VL-1:128] ←0
 CVTSS2SD (128-bit Legacy SSE version)
 DEST[63:0] ←Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC[31:0]);
 DEST[MAX_VL-1:64] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -127,7 +126,6 @@ VCVTSS2SD __m128d _mm_maskz_cvt_roundss_sd(__mmask8 k, __m128d a, __m128 a, int 
 VCVTSS2SD __m128d _mm_mask_cvtss_sd(__m128d s, __mmask8 m, __m128d a,__m128 b);
 VCVTSS2SD __m128d _mm_maskz_cvtss_sd(__mmask8 m, __m128d a,__m128 b);
 CVTSS2SD __m128d_mm_cvtss_sd(__m128d a, __m128 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

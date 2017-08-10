@@ -2,7 +2,7 @@
 
 # STAC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STAC - Set AC Flag in EFLAGS Register
 <table>
@@ -54,7 +54,6 @@ CPL > 0 cause \#UD.
 
 ```
 EFLAGS.AC ← 1;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # SHLD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHLD - Double Precision Shift Left
 <table>
@@ -128,22 +128,21 @@ IF COUNT = 0
     ELSE
         IF COUNT > SIZE
             THEN (* Bad parameters *)
-            DEST is undefined;
-            CF, OF, SF, ZF, AF, PF are undefined;
+                DEST is undefined;
+                CF, OF, SF, ZF, AF, PF are undefined;
             ELSE (* Perform the shift *)
-            CF ← BIT[DEST, SIZE – COUNT];
-            (* Last bit shifted out on exit *)
-            FOR i ← SIZE – 1 DOWN TO COUNT
-                DO
-                    Bit(DEST, i) ← Bit(DEST, i – COUNT);
-                OD;
-            FOR i ← COUNT – 1 DOWN TO 0
-                DO
-                    BIT[DEST, i] ← BIT[SRC, i – COUNT + SIZE];
-                OD;
+                CF ← BIT[DEST, SIZE – COUNT];
+                (* Last bit shifted out on exit *)
+                FOR i ← SIZE – 1 DOWN TO COUNT
+                    DO
+                        Bit(DEST, i) ← Bit(DEST, i – COUNT);
+                    OD;
+                FOR i ← COUNT – 1 DOWN TO 0
+                    DO
+                        BIT[DEST, i] ← BIT[SRC, i – COUNT + SIZE];
+                    OD;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

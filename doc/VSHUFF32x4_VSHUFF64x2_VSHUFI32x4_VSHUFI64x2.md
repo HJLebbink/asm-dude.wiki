@@ -2,7 +2,7 @@
 
 # VSHUFF32x4 / VSHUFF64x2 / VSHUFI32x4 / VSHUFI64x2
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VSHUFF32x4 / VSHUFF64x2 / VSHUFI32x4 / VSHUFI64x2 - Shuffle Packed Values at 128-bit
 Granularity
@@ -157,10 +157,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                THEN DEST[i+31:i] ← 0
+                    THEN DEST[i+31:i] ← 0
             FI;
     FI;
 ENDFOR
@@ -191,10 +191,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                THEN DEST[i+63:i] ←0
+                    THEN DEST[i+63:i] ←0
             FI
     FI;
 ENDFOR
@@ -225,10 +225,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                THEN DEST[i+31:i] ← 0
+                    THEN DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -259,15 +259,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                THEN DEST[i+63:i] ←0
+                    THEN DEST[i+63:i] ←0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -288,7 +287,6 @@ VSHUFI64x2 __m512i _mm512_maskz_shuffle_i64x2( __mmask8 k, __m512i a, __m512i b,
 VSHUFF64x2 __m512d _mm512_shuffle_f64x2(__m512d a, __m512d b, int imm);
 VSHUFF64x2 __m512d _mm512_mask_shuffle_f64x2(__m512d s, __mmask8 k, __m512d a, __m512d b, int imm);
 VSHUFF64x2 __m512d _mm512_maskz_shuffle_f64x2( __mmask8 k, __m512d a, __m512d b, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

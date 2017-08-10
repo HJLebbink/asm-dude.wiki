@@ -2,7 +2,7 @@
 
 # AESDECLAST
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESDECLAST - Perform Last Round of an AES Decryption Flow
 <table>
@@ -87,7 +87,6 @@ STATE ← InvShiftRows( STATE );
 STATE ← InvSubBytes( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -95,7 +94,6 @@ DEST[VLMAX-1:128] ← 0
 ```
 (V)AESDECLAST:
 __m128i _mm_aesdeclast (__m128i, __m128i)
-
 ```
 
 ### SIMD Floating-Point Exceptions

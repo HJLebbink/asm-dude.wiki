@@ -2,7 +2,7 @@
 
 # VTESTPD / VTESTPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VTESTPD / VTESTPS - Packed Bit Test
 <table>
@@ -134,7 +134,6 @@ IF (TEMP[63] = TEMP[127] = TEMP[191] = TEMP[255] = 0)
     ELSE CF ← 0;
 DEST (unmodified)
 AF ← OF ← PF ← SF ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -154,7 +153,6 @@ int _mm256_testnzc_pd (__m256d s1, __m256d s2);
 int _mm_testz_pd (__m128d s1, __m128d s2);
 int _mm_testc_pd (__m128d s1, __m128d s2);
 int _mm_testnzc_pd (__m128d s1, __m128d s2);
-
 ```
 
 ### Flags Affected

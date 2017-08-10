@@ -2,7 +2,7 @@
 
 # AAS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AAS - ASCII Adjust AL After Subtraction
 <table>
@@ -67,18 +67,17 @@ IF 64-bit mode
     ELSE
         IF ((AL AND 0FH) > 9) or (AF = 1)
             THEN
-            AX ← AX – 6;
-            AH ← AH – 1;
-            AF ← 1;
-            CF ← 1;
-            AL ← AL AND 0FH;
+                AX ← AX – 6;
+                AH ← AH – 1;
+                AF ← 1;
+                CF ← 1;
+                AL ← AL AND 0FH;
             ELSE
-            CF ← 0;
-            AF ← 0;
-            AL ← AL AND 0FH;
+                CF ← 0;
+                AF ← 0;
+                AL ← AL AND 0FH;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

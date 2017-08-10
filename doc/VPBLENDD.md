@@ -2,7 +2,7 @@
 
 # VPBLENDD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPBLENDD -  Blend Packed Dwords
 <table>
@@ -93,7 +93,6 @@ ELSE DEST[95:64] ← SRC1[95:64]
 IF (imm8[3] == 1) THEN DEST[127:96] ← SRC2[127:96]
 ELSE DEST[127:96] ← SRC1[127:96]
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -103,7 +102,6 @@ VPBLENDD:
 __m128i _mm_blend_epi32 (__m128i v1, __m128i v2, const int mask)
 VPBLENDD:
 __m256i _mm256_blend_epi32 (__m256i v1, __m256i v2, const int mask)
-
 ```
 
 ### SIMD Floating-Point Exceptions

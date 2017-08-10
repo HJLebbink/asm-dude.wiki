@@ -2,7 +2,7 @@
 
 # VPLZCNTD / Q
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
 <table>
@@ -114,8 +114,8 @@ FOR j ← 0 TO KL-1
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
             DO
            
-            temp ← temp – 1
-            DEST[i+31:i] ← DEST[i+31:i] + 1
+                temp ← temp – 1
+                DEST[i+31:i] ← DEST[i+31:i] + 1
             OD
         ELSE
            IF *merging-masking* 
@@ -139,8 +139,8 @@ FOR j ← 0 TO KL-1
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
             DO
           
-            temp ← temp – 1
-            DEST[i+63:i] ← DEST[i+63:i] + 1
+                temp ← temp – 1
+                DEST[i+63:i] ← DEST[i+63:i] + 1
             OD
         ELSE
            IF *merging-masking* 
@@ -150,7 +150,6 @@ FOR j ← 0 TO KL-1
     FI
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -174,7 +173,6 @@ VPLZCNTD __m128i _mm_maskz_lzcnt_epi32( __mmask8 m, __m128i a);
 VPLZCNTQ __m128i _mm_lzcnt_epi64(__m128i a);
 VPLZCNTQ __m128i _mm_mask_lzcnt_epi64(__m128i s, __mmask8 m, __m128i a);
 VPLZCNTQ __m128i _mm_maskz_lzcnt_epi64(__mmask8 m, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

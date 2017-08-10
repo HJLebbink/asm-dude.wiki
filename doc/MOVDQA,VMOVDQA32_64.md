@@ -2,7 +2,7 @@
 
 # MOVDQA,VMOVDQA32 / 64
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDQA,VMOVDQA32 / 64 - Move Aligned Packed Integer Values
 <table>
@@ -236,8 +236,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -262,8 +262,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -278,8 +278,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -304,8 +304,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -324,7 +324,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[MAX_VL-1:128] (Unmodified)
 (V)MOVDQA (128-bit store-form version)
 DEST[127:0] ← SRC[127:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -360,7 +359,6 @@ MOVDQA void __m256i _mm256_load_si256 (__m256i * p);
 MOVDQA _mm256_store_si256(_m256i *p, __m256i a);
 MOVDQA __m128i _mm_load_si128 (__m128i * p);
 MOVDQA void _mm_store_si128(__m128i *p, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

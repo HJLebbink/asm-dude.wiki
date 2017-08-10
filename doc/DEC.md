@@ -2,7 +2,7 @@
 
 # DEC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DEC - Decrement by 1
 <table>
@@ -119,7 +119,6 @@ See the summary chart at the beginning of this section for encoding data and lim
 
 ```
 DEST ← DEST – 1;
-
 ```
 
 ### Flags Affected

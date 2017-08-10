@@ -2,7 +2,7 @@
 
 # MPSADBW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MPSADBW -  Compute Multiple Packed Sums of Absolute Difference
 <table>
@@ -516,7 +516,6 @@ TEMP2 ← ABS( DEST_BYTE9 - SRC_BYTE2)
 TEMP3 ← ABS( DEST_BYTE10 - SRC_BYTE3) 
 DEST[127:112] ← TEMP0 + TEMP1 + TEMP2 + TEMP3
 DEST[VLMAX-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -526,7 +525,6 @@ DEST[VLMAX-1:128] (Unmodified)
  __m128i _mm_mpsadbw_epu8 (__m128i s1, __m128i s2, const int mask);
 VMPSADBW:
  __m256i _mm256_mpsadbw_epu8 (__m256i s1, __m256i s2, const int mask);
-
 ```
 
 ### Flags Affected

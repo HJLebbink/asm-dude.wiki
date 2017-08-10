@@ -2,7 +2,7 @@
 
 # PEXT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXT -  Parallel Bits Extract
 <table>
@@ -139,7 +139,6 @@ DO WHILE m< OperandSize
 
         m ← m+ 1;
 OD
-
 ```
 
 ### Flags Affected
@@ -154,7 +153,6 @@ PEXT:
 unsigned __int32 _pext_u32(unsigned __int32 src, unsigned __int32 mask);
 PEXT:
 unsigned __int64 _pext_u64(unsigned __int64 src, unsigned __int32 mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

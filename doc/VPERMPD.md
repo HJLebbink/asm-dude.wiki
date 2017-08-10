@@ -2,7 +2,7 @@
 
 # VPERMPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMPD - Permute Double-Precision Floating-Point Elements
 <table>
@@ -143,10 +143,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
@@ -184,10 +184,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
@@ -199,7 +199,6 @@ DEST[127:64] ←(SRC[255:0] >> (IMM8[3:2] * 64))[63:0];
 DEST[191:128] ←(SRC[255:0] >> (IMM8[5:4] * 64))[63:0];
 DEST[255:192] ←(SRC[255:0] >> (IMM8[7:6] * 64))[63:0];
 DEST[MAX_VL-1:256] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -217,7 +216,6 @@ VPERMPD __m256d _mm256_maskz_permutex_epi64( __mmask8 k, __m256d a, int imm);
 VPERMPD __m256d _mm256_permutexvar_epi64( __m256i i, __m256d a);
 VPERMPD __m256d _mm256_mask_permutexvar_epi64(__m256i s, __mmask8 k, __m256i i, __m256d a);
 VPERMPD __m256d _mm256_maskz_permutexvar_epi64( __mmask8 k, __m256i i, __m256d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

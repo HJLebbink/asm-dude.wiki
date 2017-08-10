@@ -2,7 +2,7 @@
 
 # REP / REPE / REPZ / REPNE / REPNZ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 REP / REPE / REPZ / REPNE / REPNZ - Repeat String Operation Prefix
 <table>
@@ -513,7 +513,6 @@ WHILE CountReg ≠ 0
         or (Repeat prefix is REPNZ or REPNE) and (ZF = 1)
             THEN exit WHILE loop; FI;
     OD;
-
 ```
 
 ### Flags Affected

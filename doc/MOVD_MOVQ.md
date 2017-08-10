@@ -2,7 +2,7 @@
 
 # MOVD / MOVQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVD / MOVQ - Move Doubleword/Move Quadword
 <table>
@@ -244,7 +244,6 @@ DEST[511:32] ← 0H
 VMOVQ (EVEX-encoded version when destination is an XMM register)
 DEST[63:0] ← SRC[63:0]
 DEST[511:64] ← 0H
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -274,7 +273,6 @@ VMOVQ
  __m128i _mm_loadl_epi64( __m128i * s);
 VMOVQ
  void _mm_storel_epi64( __m128i * d, __m128i s);
-
 ```
 
 ### Flags Affected

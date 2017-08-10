@@ -2,7 +2,7 @@
 
 # FINCSTP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FINCSTP - Increment Stack-Top Pointer
 <table>
@@ -41,7 +41,6 @@ IF TOP = 7
     THEN TOP ← 0;
     ELSE TOP ← TOP + 1;
 FI;
-
 ```
 
 ### FPU Flags Affected

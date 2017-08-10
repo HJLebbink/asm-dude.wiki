@@ -2,7 +2,7 @@
 
 # ADCX
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ADCX -  Unsigned Integer Addition of Two Operands with Carry Flag
 <table>
@@ -78,7 +78,6 @@ IF OperandSize is 64-bit
     THEN CF:DEST[63:0] ← DEST[63:0] + SRC[63:0] + CF;
     ELSE CF:DEST[31:0] ← DEST[31:0] + SRC[31:0] + CF;
 FI;
-
 ```
 
 ### Flags Affected
@@ -92,7 +91,6 @@ CF is updated based on result. OF, SF, ZF, AF and PF flags are unmodified.
 ```
 unsigned char _addcarryx_u32 (unsigned char c_in, unsigned int src1, unsigned int src2, unsigned int *sum_out);
 unsigned char _addcarryx_u64 (unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 *sum_out);
-
 ```
 
 ### SIMD Floating-Point Exceptions

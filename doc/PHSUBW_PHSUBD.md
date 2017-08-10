@@ -2,7 +2,7 @@
 
 # PHSUBW / PHSUBD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHSUBW / PHSUBD -  Packed Horizontal Subtract
 <table>
@@ -197,18 +197,17 @@ DEST[223:192] ← SRC2[159:128] - SRC2[191:160]
 DEST[255:224] ← SRC2[223:192] - SRC2[255:224]
 Intel C/C++ Compiler Intrinsic Equivalents
 PHSUBW:
-             __m64 _mm_hsub_pi16 (__m64 a, __m64 b)
+                 __m64 _mm_hsub_pi16 (__m64 a, __m64 b)
 PHSUBD:
-             __m64 _mm_hsub_pi32 (__m64 a, __m64 b)
+                 __m64 _mm_hsub_pi32 (__m64 a, __m64 b)
 (V)PHSUBW:
-             __m128i _mm_hsub_epi16 (__m128i a, __m128i b)
+                 __m128i _mm_hsub_epi16 (__m128i a, __m128i b)
 (V)PHSUBD:
-             __m128i _mm_hsub_epi32 (__m128i a, __m128i b)
+                 __m128i _mm_hsub_epi32 (__m128i a, __m128i b)
 VPHSUBW:
-            __m256i _mm256_hsub_epi16 (__m256i a, __m256i b)
+                __m256i _mm256_hsub_epi16 (__m256i a, __m256i b)
 VPHSUBD:
-            __m256i _mm256_hsub_epi32 (__m256i a, __m256i b)
-
+                __m256i _mm256_hsub_epi32 (__m256i a, __m256i b)
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # VCOMPRESSPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCOMPRESSPD - Store Sparse Packed Double-Precision Floating-Point Values into Dense
 Memory
@@ -101,7 +101,6 @@ IF *merging-masking*
         ELSE DEST[VL-1:k] ← 0
 FI
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -116,7 +115,6 @@ VCOMPRESSPD void _mm256_mask_compressstoreu_pd( void * d, __mmask8 k, __m256d a)
 VCOMPRESSPD __m128d _mm_mask_compress_pd( __m128d s, __mmask8 k, __m128d a);
 VCOMPRESSPD __m128d _mm_maskz_compress_pd( __mmask8 k, __m128d a);
 VCOMPRESSPD void _mm_mask_compressstoreu_pd( void * d, __mmask8 k, __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

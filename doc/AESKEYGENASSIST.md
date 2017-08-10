@@ -2,7 +2,7 @@
 
 # AESKEYGENASSIST
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESKEYGENASSIST - AES Round Key Generation Assist
 <table>
@@ -90,7 +90,6 @@ DEST[63:32 ] ← RotWord( SubWord(X1) ) XOR RCON;
 DEST[95:64] ← SubWord(X3);
 DEST[127:96] ← RotWord( SubWord(X3) ) XOR RCON;
 DEST[VLMAX-1:128] ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -98,7 +97,6 @@ DEST[VLMAX-1:128] ← 0;
 ```
 (V)AESKEYGENASSIST:
 __m128i _mm_aeskeygenassist (__m128i, const int)
-
 ```
 
 ### SIMD Floating-Point Exceptions

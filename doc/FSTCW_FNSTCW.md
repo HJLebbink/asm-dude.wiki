@@ -2,7 +2,7 @@
 
 # FSTCW / FNSTCW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSTCW / FNSTCW - Store x87 FPU Control Word
 <table>
@@ -58,7 +58,6 @@ QuarkTM X1000 processor.
 
 ```
 DEST ← FPUControlWord;
-
 ```
 
 ### FPU Flags Affected

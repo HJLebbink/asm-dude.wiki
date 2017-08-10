@@ -2,7 +2,7 @@
 
 # CLI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLI -  Clear Interrupt Flag
 <table>
@@ -161,32 +161,31 @@ IF PE = 0
     ELSE
         IF VM = 0;
             THEN
-            IF IOPL ≥ CPL
-                THEN
-                    IF ← 0; (* Reset Interrupt Flag *)
-            ELSE
-                IF ((IOPL < CPL) and (CPL = 3) and (PVI = 1))
+                IF IOPL ≥ CPL
                     THEN
-                        VIF ← 0; (* Reset Virtual Interrupt Flag *)
-                    ELSE
-                        #GP(0);
-                FI;
-            FI;
-            ELSE (* VM = 1 *)
-            IF IOPL = 3
-                THEN
-                    IF ← 0; (* Reset Interrupt Flag *)
-                ELSE 
-                    IF (IOPL < 3) AND (VME = 1)
+                        IF ← 0; (* Reset Interrupt Flag *)
+                ELSE
+                    IF ((IOPL < CPL) and (CPL = 3) and (PVI = 1))
                         THEN
                             VIF ← 0; (* Reset Virtual Interrupt Flag *)
                         ELSE
                             #GP(0);
                     FI;
-            FI;
+                FI;
+            ELSE (* VM = 1 *)
+                IF IOPL = 3
+                    THEN
+                        IF ← 0; (* Reset Interrupt Flag *)
+                    ELSE 
+                        IF (IOPL < 3) AND (VME = 1)
+                            THEN
+                            VIF ← 0; (* Reset Virtual Interrupt Flag *)
+                            ELSE
+                            #GP(0);
+                        FI;
+                FI;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

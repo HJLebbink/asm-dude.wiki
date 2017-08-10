@@ -2,7 +2,7 @@
 
 # VCVTUSI2SD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTUSI2SD - Convert Unsigned Integer to Scalar Double-Precision Floating-Point Value
 <table>
@@ -75,7 +75,6 @@ ELSE
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -84,7 +83,6 @@ DEST[MAX_VL-1:128] ← 0
 VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a); 
 VCVTUSI2SD __m128d _mm_cvtu64_sd( __m128d s, unsigned __int64 a);
 VCVTUSI2SD __m128d _mm_cvt_roundu64_sd( __m128d s, unsigned __int64 a, int r);
-
 ```
 
 ### SIMD Floating-Point Exceptions

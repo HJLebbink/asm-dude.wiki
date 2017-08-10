@@ -2,7 +2,7 @@
 
 # VPMOVWB / VPMOVSWB / VPMOVUSWB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVWB / VPMOVSWB / VPMOVUSWB - Down Convert Word to Byte
 <table>
@@ -124,13 +124,13 @@ VPMOVWB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← TruncateWordToByte (SRC[m+15:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] = 0
-            FI
+                        DEST[i+7:i] = 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -142,7 +142,7 @@ VPMOVWB instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← TruncateWordToByte (SRC[m+15:m])
             ELSE 
-            *DEST[i+7:i] remains unchanged*
+                *DEST[i+7:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -154,13 +154,13 @@ VPMOVSWB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateSignedWordToByte (SRC[m+15:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] = 0
-            FI
+                        DEST[i+7:i] = 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -172,7 +172,7 @@ VPMOVSWB instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateSignedWordToByte (SRC[m+15:m])
             ELSE 
-            *DEST[i+7:i] remains unchanged*
+                *DEST[i+7:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -184,13 +184,13 @@ VPMOVUSWB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateUnsignedWordToByte (SRC[m+15:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] = 0
-            FI
+                        DEST[i+7:i] = 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -202,7 +202,7 @@ VPMOVUSWB instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateUnsignedWordToByte (SRC[m+15:m])
             ELSE 
-            *DEST[i+7:i] remains unchanged*
+                *DEST[i+7:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -243,7 +243,6 @@ VPMOVWB __m128i _mm_cvtepi16_epi8(__m128i a);
 VPMOVWB __m128i _mm_mask_cvtepi16_epi8(__m128i a, __mmask8 k, __m128i b);
 VPMOVWB __m128i _mm_maskz_cvtepi16_epi8( __mmask8 k, __m128i b);
 VPMOVWB void _mm_mask_cvtepi16_storeu_epi8(void * , __mmask8 k, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

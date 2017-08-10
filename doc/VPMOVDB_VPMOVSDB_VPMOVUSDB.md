@@ -2,7 +2,7 @@
 
 # VPMOVDB / VPMOVSDB / VPMOVUSDB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
 <table>
@@ -124,13 +124,13 @@ VPMOVDB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← TruncateDoubleWordToByte (SRC[m+31:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] ← 0
-            FI
+                        DEST[i+7:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -153,13 +153,13 @@ VPMOVSDB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateSignedDoubleWordToByte (SRC[m+31:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] ← 0
-            FI
+                        DEST[i+7:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -182,13 +182,13 @@ VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateUnsignedDoubleWordToByte (SRC[m+31:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+7:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+7:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+7:i] ← 0
-            FI
+                        DEST[i+7:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -240,7 +240,6 @@ VPMOVDB __m128i _mm_cvtepi32_epi8(__m128i a);
 VPMOVDB __m128i _mm_mask_cvtepi32_epi8(__m128i a, __mmask8 k, __m128i b);
 VPMOVDB __m128i _mm_maskz_cvtepi32_epi8( __mmask8 k, __m128i b);
 VPMOVDB void _mm_mask_cvtepi32_storeu_epi8(void * , __mmask8 k, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

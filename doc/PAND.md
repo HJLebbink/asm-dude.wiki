@@ -2,7 +2,7 @@
 
 # PAND
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PAND - Logical AND
 <table>
@@ -171,16 +171,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE AND SRC2[31:0]
-            ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE AND SRC2[i+31:i]
+                THEN DEST[i+31:i] ← SRC1[i+31:i] BITWISE AND SRC2[31:0]
+                ELSE DEST[i+31:i] ← SRC1[i+31:i] BITWISE AND SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -192,16 +192,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← SRC1[i+63:i] BITWISE AND SRC2[63:0]
-            ELSE DEST[i+63:i] ← SRC1[i+63:i] BITWISE AND SRC2[i+63:i]
+                THEN DEST[i+63:i] ← SRC1[i+63:i] BITWISE AND SRC2[63:0]
+                ELSE DEST[i+63:i] ← SRC1[i+63:i] BITWISE AND SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -225,7 +225,6 @@ PAND:  __m64 _mm_and_si64 (__m64 m1, __m64 m2)
 (V)PAND:__m128i _mm_and_si128 ( __m128i a, __m128i b)
 VPAND:
             __m256i _mm256_and_si256 ( __m256i a, __m256i b)
-
 ```
 
 ### Flags Affected

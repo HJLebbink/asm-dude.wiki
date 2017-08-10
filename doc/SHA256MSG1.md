@@ -2,7 +2,7 @@
 
 # SHA256MSG1
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA256MSG1 - Perform an Intermediate Calculation for the Next Four SHA256 Message
 Dwords
@@ -59,14 +59,12 @@ DEST[127:96] ← W3 + σ0( W4);
 DEST[95:64] ← W2 + σ0( W3); 
 DEST[63:32] ← W1 + σ0( W2); 
 DEST[31:0] ← W0 + σ0( W1); 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA256MSG1: __m128i _mm_sha256msg1_epu32(__m128i, __m128i);
-
 ```
 
 ### Flags Affected

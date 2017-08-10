@@ -2,7 +2,7 @@
 
 # VGETMANTPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGETMANTPD - Extract Float64 Vector of Normalized Mantissas from Float64 Vector
 <table>
@@ -190,15 +190,15 @@ GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0])
                             // Override exponent with BIAS
             WHILE (Src.Jbit = 0) {
                             // normalize mantissa
-            Src.Jbit ← Dst.fraction[51];
+                Src.Jbit ← Dst.fraction[51];
                             // Get the fraction MSB
-            Dst.fraction ← (Dst.fraction << 1);
+                Dst.fraction ← (Dst.fraction << 1);
                             // Start normalizing the mantissa
-            Dst.exp--;
-                        // Adjust the exponent
+                Dst.exp--;
+                            // Adjust the exponent
             }
             SET #DE;
-                        // Set DE bit
+                            // Set DE bit
         }
             // At this point, Dst.fraction is normalized.
     } 
@@ -231,23 +231,22 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN
-                DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[63:0], sc, interv)
-            ELSE 
-                DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[i+63:i], sc, interv)
+                THEN
+                    DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[63:0], sc, interv)
+                ELSE 
+                    DEST[i+63:i] ←GetNormalizedMantissaDP(SRC[i+63:i], sc, interv)
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -265,7 +264,6 @@ VGETMANTPD __m256d _mm256_maskz_getmant_pd( __mmask8 k, __m256d a, enum intv, en
 VGETMANTPD __m128d _mm_getmant_pd( __m128d a, enum intv, enum sgn);
 VGETMANTPD __m128d _mm_mask_getmant_pd(__m128d s, __mmask8 k, __m128d a, enum intv, enum sgn);
 VGETMANTPD __m128d _mm_maskz_getmant_pd( __mmask8 k, __m128d a, enum intv, enum sgn);
-
 ```
 
 ### SIMD Floating-Point Exceptions

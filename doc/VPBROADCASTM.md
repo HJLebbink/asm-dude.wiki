@@ -2,7 +2,7 @@
 
 # VPBROADCASTM
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPBROADCASTM - Broadcast Mask to Vector Register
 <table>
@@ -102,7 +102,6 @@ FOR j ← 0 TO KL-1
     DEST[i+31:i] ← ZeroExtend(SRC[15:0])
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -114,7 +113,6 @@ VPBROADCASTMB2Q __m256i _mm256_broadcastmb_epi64( __mmask8);
 VPBROADCASTMW2D __m256i _mm256_broadcastmw_epi32( __mmask8);
 VPBROADCASTMB2Q __m128i _mm_broadcastmb_epi64( __mmask8);
 VPBROADCASTMW2D __m128i _mm_broadcastmw_epi32( __mmask8);
-
 ```
 
 ### SIMD Floating-Point Exceptions

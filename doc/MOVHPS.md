@@ -2,7 +2,7 @@
 
 # MOVHPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVHPS - Move High Packed Single-Precision Floating-Point Values
 <table>
@@ -143,7 +143,6 @@ DEST[127:64] ← SRC2[63:0]
 DEST[MAX_VL-1:128] ← 0
 VMOVHPS (store)
 DEST[63:0] ← SRC[127:64]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -151,7 +150,6 @@ DEST[63:0] ← SRC[127:64]
 ```
 MOVHPS __m128 _mm_loadh_pi ( __m128 a, __m64 *p)
 MOVHPS void _mm_storeh_pi (__m64 *p, __m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

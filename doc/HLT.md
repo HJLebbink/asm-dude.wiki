@@ -2,7 +2,7 @@
 
 # HLT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HLT - Halt
 <table>
@@ -64,7 +64,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 Enter Halt state;
-
 ```
 
 ### Flags Affected

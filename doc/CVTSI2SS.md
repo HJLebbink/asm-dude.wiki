@@ -2,7 +2,7 @@
 
 # CVTSI2SS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTSI2SS - Convert Doubleword Integer to Scalar Single-Precision Floating-Point Value
 <table>
@@ -152,7 +152,6 @@ ELSE
     DEST[31:0] ←Convert_Integer_To_Single_Precision_Floating_Point(SRC[31:0]);
 FI;
 DEST[MAX_VL-1:32] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -164,7 +163,6 @@ VCVTSI2SS __m128 _mm_cvti64_ss(__m128 s, __int64 a);
 VCVTSI2SS __m128 _mm_cvt_roundi64_ss(__m128 s, __int64 a, int r);
 CVTSI2SS __m128 _mm_cvtsi64_ss(__m128 s, __int64 a);
 CVTSI2SS __m128 _mm_cvtsi32_ss(__m128 a, int b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

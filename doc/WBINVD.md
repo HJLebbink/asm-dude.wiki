@@ -2,7 +2,7 @@
 
 # WBINVD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WBINVD - Write Back and Invalidate Cache
 <table>
@@ -81,7 +81,6 @@ Flush(InternalCaches);
 SignalWriteBack(ExternalCaches);
 SignalFlush(ExternalCaches);
 Continue; (* Continue execution *)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # SUBSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SUBSD - Subtract Scalar Double-Precision Floating-Point Value
 <table>
@@ -109,7 +109,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -121,7 +121,6 @@ DEST[MAX_VL-1:128] ←0
 SUBSD (128-bit Legacy SSE version)
 DEST[63:0] ←DEST[63:0] - SRC[63:0]
 DEST[MAX_VL-1:64] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -133,7 +132,6 @@ VSUBSD __m128d _mm_sub_round_sd (__m128d a, __m128d b, int);
 VSUBSD __m128d _mm_mask_sub_round_sd (__m128d s, __mmask8 k, __m128d a, __m128d b, int);
 VSUBSD __m128d _mm_maskz_sub_round_sd (__mmask8 k, __m128d a, __m128d b, int);
 SUBSD __m128d _mm_sub_sd (__m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

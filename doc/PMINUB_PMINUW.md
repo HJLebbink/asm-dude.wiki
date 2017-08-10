@@ -2,7 +2,7 @@
 
 # PMINUB / PMINUW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMINUB / PMINUW - Minimum of Packed Unsigned Integers
 <table>
@@ -224,10 +224,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+7:i] ← 0
+                    DEST[i+7:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -277,15 +277,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -310,7 +309,6 @@ VPMINUW __m128i _mm_maskz_min_epu16( __mmask8 k, __m128i a, __m128i b);
 VPMINUB __m256i _mm256_min_epu8 ( __m256i a, __m256i b)
 VPMINUW __m256i _mm256_min_epu16 ( __m256i a, __m256i b);
 PMINUB: __m64 _m_min_pu8 (__m64 a, __m64 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

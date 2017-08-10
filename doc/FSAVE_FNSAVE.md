@@ -2,7 +2,7 @@
 
 # FSAVE / FNSAVE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSAVE / FNSAVE - Store x87 FPU State
 <table>
@@ -98,7 +98,6 @@ FPUTagWord ← FFFFH;
 FPUDataPointer ← 0;
 FPUInstructionPointer ← 0;
 FPULastInstructionOpcode ← 0;
-
 ```
 
 ### FPU Flags Affected

@@ -2,7 +2,7 @@
 
 # VFPCLASSPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFPCLASSPS - Tests Types Of a Packed Float32 Values
 <table>
@@ -109,17 +109,16 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b == 1) AND (SRC *is memory*)
-            THEN
-                DEST[j] ← CheckFPClassDP(SRC1[31:0], imm8[7:0]);
-            ELSE 
-                DEST[j] ← CheckFPClassDP(SRC1[i+31:i], imm8[7:0]);
+                THEN
+                    DEST[j] ← CheckFPClassDP(SRC1[31:0], imm8[7:0]);
+                ELSE 
+                    DEST[j] ← CheckFPClassDP(SRC1[i+31:i], imm8[7:0]);
             FI;
         ELSE  DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -131,7 +130,6 @@ VFPCLASSPS __mmask8 _mm256_fpclass_ps_mask( __m256 a, int c)
 VFPCLASSPS __mmask8 _mm256_mask_fpclass_ps_mask( __mmask8 m, __m256 a, int c)
 VFPCLASSPS __mmask8 _mm_fpclass_ps_mask( __m128 a, int c)
 VFPCLASSPS __mmask8 _mm_mask_fpclass_ps_mask( __mmask8 m, __m128 a, int c)
-
 ```
 
 ### SIMD Floating-Point Exceptions

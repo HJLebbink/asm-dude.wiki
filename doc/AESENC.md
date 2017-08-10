@@ -2,7 +2,7 @@
 
 # AESENC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 AESENC - Perform One Round of an AES Encryption Flow
 <table>
@@ -92,7 +92,6 @@ STATE ← SubBytes( STATE );
 STATE ← MixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -100,7 +99,6 @@ DEST[VLMAX-1:128] ← 0
 ```
 (V)AESENC:
 __m128i _mm_aesenc (__m128i, __m128i)
-
 ```
 
 ### SIMD Floating-Point Exceptions

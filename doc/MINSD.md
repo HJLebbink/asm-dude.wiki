@@ -2,7 +2,7 @@
 
 # MINSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MINSD - Return Minimum Scalar Double-Precision Floating-Point Value
 <table>
@@ -122,7 +122,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -134,7 +134,6 @@ DEST[MAX_VL-1:128] ←0
 MINSD (128-bit Legacy SSE version)
 DEST[63:0] ←MIN(SRC1[63:0], SRC2[63:0])
 DEST[MAX_VL-1:64] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -144,7 +143,6 @@ VMINSD __m128d _mm_min_round_sd(__m128d a, __m128d b, int);
 VMINSD __m128d _mm_mask_min_round_sd(__m128d s, __mmask8 k, __m128d a, __m128d b, int);
 VMINSD __m128d _mm_maskz_min_round_sd( __mmask8 k, __m128d a, __m128d b, int);
 MINSD __m128d _mm_min_sd(__m128d a, __m128d b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

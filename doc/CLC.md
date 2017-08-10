@@ -2,7 +2,7 @@
 
 # CLC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLC - Clear Carry Flag
 <table>
@@ -52,7 +52,6 @@ Clears the CF flag in the EFLAGS register. Operation is the same in all modes.
 
 ```
 CF ← 0;
-
 ```
 
 ### Flags Affected

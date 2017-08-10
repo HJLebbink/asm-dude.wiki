@@ -2,7 +2,7 @@
 
 # VZEROUPPER
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VZEROUPPER - Zero Upper Bits of YMM Registers
 <table>
@@ -85,7 +85,6 @@ ELSE
     YMM7[VLMAX-1:128] ← 0
     YMM8-15: unmodified
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -93,7 +92,6 @@ FI
 ```
 VZEROUPPER:
  _mm256_zeroupper()
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # VRANGESS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGESS - Range Restriction Calculation From a Pair of Scalar Float32 Values
 <table>
@@ -129,7 +129,7 @@ IF k1[0] OR *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[31:0] = 0
+                DEST[31:0] = 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
@@ -148,7 +148,6 @@ However, the sign control (imm8[3:2]=’00) instructs to select the sign of SRC1
 in the case of |xmm_src| ≥ 150, the selected sign of SRC1 is kept. 
 Thus, if xmm_src < -150, the result of VRANGESS will be the minimal value of -150 while if xmm_src > +150,
 the result of VRANGE will be the maximal value of +150.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -160,7 +159,6 @@ VRANGESS __m128 _mm_mask_range_ss (__m128 s, __mmask8 k, __m128 a, __m128 b, int
 VRANGESS __m128 _mm_mask_range_round_ss (__m128 s, __mmask8 k, __m128 a, __m128 b, int imm, int sae);
 VRANGESS __m128 _mm_maskz_range_ss ( __mmask8 k, __m128 a, __m128 b, int imm);
 VRANGESS __m128 _mm_maskz_range_round_ss ( __mmask8 k, __m128 a, __m128 b, int imm, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

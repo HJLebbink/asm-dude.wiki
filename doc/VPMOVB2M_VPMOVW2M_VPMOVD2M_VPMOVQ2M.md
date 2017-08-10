@@ -2,7 +2,7 @@
 
 # VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M - Convert a Vector Register to a Mask
 <table>
@@ -137,9 +137,9 @@ FOR j ← 0 TO KL-1
     i ← j * 8
     IF SRC[i+7]
         THEN 
-            DEST[j] ← 1 
+                DEST[j] ← 1 
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -149,9 +149,9 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF SRC[i+15]
         THEN 
-            DEST[j] ← 1 
+                DEST[j] ← 1 
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -161,9 +161,9 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF SRC[i+31]
         THEN 
-            DEST[j] ← 1 
+                DEST[j] ← 1 
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -173,9 +173,9 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF SRC[i+63]
         THEN 
-            DEST[j] ← 1 
+                DEST[j] ← 1 
         ELSE 
-            DEST[j] ← 0
+                DEST[j] ← 0
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -192,7 +192,6 @@ VPMPOVB2M __mmask16 _mm_movepi8_mask( __m128i );
 VPMPOVD2M __mmask8 _mm_movepi32_mask( __m128i );
 VPMPOVQ2M __mmask8 _mm_movepi64_mask( __m128i );
 VPMPOVW2M __mmask8 _mm_movepi16_mask( __m128i );
-
 ```
 
 ### SIMD Floating-Point Exceptions

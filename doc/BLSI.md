@@ -2,7 +2,7 @@
 
 # BLSI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLSI -  Extract Lowest Set Isolated Bit
 <table>
@@ -71,7 +71,6 @@ ELSE
     CF ← 1;
 FI
 DEST ← temp;
-
 ```
 
 ### Flags Affected
@@ -88,7 +87,6 @@ BLSI:
 unsigned __int32 _blsi_u32(unsigned __int32 src);
 BLSI:
 unsigned __int64 _blsi_u64(unsigned __int64 src);
-
 ```
 
 ### SIMD Floating-Point Exceptions

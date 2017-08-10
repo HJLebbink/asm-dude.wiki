@@ -2,7 +2,7 @@
 
 # PUSHA / PUSHAD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PUSHA / PUSHAD - Push All General-Purpose Registers
 <table>
@@ -102,7 +102,6 @@ IF OperandSize = 32 (* PUSHAD instruction *)
         Push(SI);
         Push(DI);
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # ROUNDPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDPD -  Round Packed Double Precision Floating-Point Values
 <table>
@@ -165,7 +165,6 @@ DEST[63:0] ← RoundToInteger(SRC[63:0], ROUND_CONTROL)
 DEST[127:64] ← RoundToInteger(SRC[127:64]], ROUND_CONTROL)
 DEST[191:128] ← RoundToInteger(SRC[191:128]], ROUND_CONTROL)
 DEST[255:192] ← RoundToInteger(SRC[255:192] ], ROUND_CONTROL)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -177,7 +176,6 @@ __m128 _mm_ceil_pd(__m128d s1)
 __m256 _mm256_round_pd(__m256d s1, int iRoundMode);
 __m256 _mm256_floor_pd(__m256d s1);
 __m256 _mm256_ceil_pd(__m256d s1)
-
 ```
 
 ### SIMD Floating-Point Exceptions

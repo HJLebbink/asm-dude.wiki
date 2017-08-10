@@ -2,7 +2,7 @@
 
 # VRSQRT28SS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT28SS - Approximation to the Reciprocal Square Root of Scalar Single-Precision Floating-
 Point Value with Less Than 2^-28 Relative Error
@@ -75,7 +75,7 @@ VRSQRT28SS (EVEX encoded versions)
             THEN *DEST[31: 0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[31: 0] ← 0
+                DEST[31: 0] ← 0
         FI;
     FI;
 ENDFOR;
@@ -120,7 +120,6 @@ DEST[MAX_VL-1:128] ← 0
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -129,7 +128,6 @@ DEST[MAX_VL-1:128] ← 0
 VRSQRT28SS __m128 _mm_rsqrt28_round_ss(__m128 a, __m128 b, int sae);
 VRSQRT28SS __m128 _mm512_mask_rsqrt28_round_ss(__m128 s, __mmask8 m,__m128 a,__m128 b, int sae);
 VRSQRT28SS __m128 _mm512_maskz_rsqrt28_round_ss(__mmask8 m,__m128 a,__m128 b, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

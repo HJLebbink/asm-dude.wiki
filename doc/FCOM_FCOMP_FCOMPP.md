@@ -2,7 +2,7 @@
 
 # FCOM / FCOMP / FCOMPP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCOM / FCOMP / FCOMPP - Compare Floating Point Values
 <table>
@@ -145,18 +145,18 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 CASE (relation of operands) OF
     ST > SRC:
-                C3, C2, C0 ← 000;
+                    C3, C2, C0 ← 000;
     ST < SRC:
-                C3, C2, C0 ← 001;
+                    C3, C2, C0 ← 001;
     ST = SRC:
-                C3, C2, C0 ← 100;
+                    C3, C2, C0 ← 100;
 ESAC;
 IF ST(0) or SRC = NaN or unsupported format
     THEN 
         #IA
         IF FPUControlWord.IM = 1
             THEN 
-            C3, C2, C0 ← 111;
+                C3, C2, C0 ← 111;
         FI;
 FI;
 IF Instruction = FCOMP 
@@ -168,7 +168,6 @@ IF Instruction = FCOMPP
         PopRegisterStack;
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

@@ -2,7 +2,7 @@
 
 # VRANGEPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRANGEPD - Range Restriction Calculation For Packed Pairs of Float64 Values
 <table>
@@ -282,8 +282,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
-            ELSE DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[i+63:i], CmpOpCtl[1:0], SignSelCtl[1:0]);
+                THEN DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
+                ELSE DEST[i+63:i] ← RangeDP (SRC1[i+63:i], SRC2[i+63:i], CmpOpCtl[1:0], SignSelCtl[1:0]);
             FI;
     ELSE 
         IF *merging-masking*
@@ -291,7 +291,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] = 0
+                DEST[i+63:i] = 0
         FI;
     FI;
 ENDFOR;
@@ -311,7 +311,6 @@ However, the sign control (imm8[3:2]='00) instructs to select the sign of SRC1 r
 in the case of |zmm_src| ≥ 1023, the selected sign of SRC1 is kept. 
 Thus, if zmm_src < -1023, the result of VRANGEPD will be the minimal value of -1023 while if zmm_src > +1023,
 the result of VRANGE will be the maximal value of +1023.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -329,7 +328,6 @@ VRANGEPD __m256d _mm256_maskz_range_pd ( __mmask8 k, __m256d a, __m256d b, int i
 VRANGEPD __m128d _mm_range_pd ( __m128 a, __m128d b, int imm);
 VRANGEPD __m128d _mm_mask_range_pd (__m128 s, __mmask8 k, __m128d a, __m128d b, int imm);
 VRANGEPD __m128d _mm_maskz_range_pd ( __mmask8 k, __m128d a, __m128d b, int imm);
-
 ```
 
 ### SIMD Floating-Point Exceptions

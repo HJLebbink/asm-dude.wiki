@@ -2,7 +2,7 @@
 
 # PALIGNR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PALIGNR -  Packed Align Right
 <table>
@@ -275,20 +275,20 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] = 0
+                    DEST[i+7:i] = 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
 Intel C/C++ Compiler Intrinsic Equivalents
-             __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
+                 __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
 PALIGNR:
-             __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
+                 __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
 (V)PALIGNR:
-             __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
+                 __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
 VPALIGNR:
 VPALIGNR __m512i _mm512_alignr_epi8 (__m512i a, __m512i b, const int n)
 VPALIGNR __m512i _mm512_mask_alignr_epi8 (__m512i s, __mmask64 m, __m512i a, __m512i b, const int n)
@@ -297,7 +297,6 @@ VPALIGNR __m256i _mm256_mask_alignr_epi8 (__m256i s, __mmask32 m, __m256i a, __m
 VPALIGNR __m256i _mm256_maskz_alignr_epi8 (__mmask32 m, __m256i a, __m256i b, const int n)
 VPALIGNR __m128i _mm_mask_alignr_epi8 (__m128i s, __mmask16 m, __m128i a, __m128i b, const int n)
 VPALIGNR __m128i _mm_maskz_alignr_epi8 (__mmask16 m, __m128i a, __m128i b, const int n)
-
 ```
 
 ### SIMD Floating-Point Exceptions

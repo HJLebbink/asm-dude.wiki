@@ -2,7 +2,7 @@
 
 # RCPSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RCPSS - Compute Reciprocal of Scalar Single-Precision Floating-Point Values
 <table>
@@ -97,7 +97,6 @@ VRCPSS (VEX.128 encoded version)
 DEST[31:0] ← APPROXIMATE(1/SRC2[31:0])
 DEST[127:32] ← SRC1[127:32]
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -105,7 +104,6 @@ DEST[VLMAX-1:128] ← 0
 ```
 RCPSS:
 __m128 _mm_rcp_ss(__m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # MWAIT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MWAIT - Monitor Wait
 <table>
@@ -158,7 +158,6 @@ WHILE ( (“Monitor Hardware is in armed state”)) {
     implementation_dependent_optimized_state(EAX, ECX); }
 Set the state of Monitor Hardware as triggered;
 }
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -185,7 +184,6 @@ and the execution of the monitor instruction. Without the second check that trig
 Typical usage of MONITOR and MWAIT would have the above code sequence within a loop.
 Numeric Exceptions
 None
-
 ```
 
 ### Protected Mode Exceptions

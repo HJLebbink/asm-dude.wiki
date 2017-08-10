@@ -2,7 +2,7 @@
 
 # PMINSD / PMINSQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMINSD / PMINSQ - Minimum of Packed Signed Integers
 <table>
@@ -175,23 +175,23 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask* THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN 
-            IF SRC1[i+31:i] < SRC2[31:0] 
-                THEN DEST[i+31:i] ← SRC1[i+31:i];
-                ELSE DEST[i+31:i] ← SRC2[31:0]; 
-            FI;
+                IF SRC1[i+31:i] < SRC2[31:0] 
+                    THEN DEST[i+31:i] ← SRC1[i+31:i];
+                    ELSE DEST[i+31:i] ← SRC2[31:0]; 
+                FI;
             ELSE 
-            IF SRC1[i+31:i] < SRC2[i+31:i] 
-                THEN DEST[i+31:i] ← SRC1[i+31:i];
-                ELSE DEST[i+31:i] ← SRC2[i+31:i]; 
+                IF SRC1[i+31:i] < SRC2[i+31:i] 
+                    THEN DEST[i+31:i] ← SRC1[i+31:i];
+                    ELSE DEST[i+31:i] ← SRC2[i+31:i]; 
             FI;
         FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -203,28 +203,27 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask* THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
             THEN 
-            IF SRC1[i+63:i] < SRC2[63:0] 
-                THEN DEST[i+63:i] ← SRC1[i+63:i];
-                ELSE DEST[i+63:i] ← SRC2[63:0]; 
-            FI;
+                IF SRC1[i+63:i] < SRC2[63:0] 
+                    THEN DEST[i+63:i] ← SRC1[i+63:i];
+                    ELSE DEST[i+63:i] ← SRC2[63:0]; 
+                FI;
             ELSE 
-            IF SRC1[i+63:i] < SRC2[i+63:i] 
-                THEN DEST[i+63:i] ← SRC1[i+63:i];
-                ELSE DEST[i+63:i] ← SRC2[i+63:i]; 
+                IF SRC1[i+63:i] < SRC2[i+63:i] 
+                    THEN DEST[i+63:i] ← SRC1[i+63:i];
+                    ELSE DEST[i+63:i] ← SRC2[i+63:i]; 
             FI;
         FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -246,7 +245,6 @@ VPMINSQ __m128i _mm_mask_min_epi64(__m128i s, __mmask8 k, __m128i a, __m128i b);
 VPMINSQ __m128i _mm_maskz_min_epu64( __mmask8 k, __m128i a, __m128i b);
 (V)PMINSD __m128i _mm_min_epi32 ( __m128i a, __m128i b);
 VPMINSD __m256i _mm256_min_epi32 (__m256i a, __m256i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

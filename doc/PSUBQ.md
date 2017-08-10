@@ -2,7 +2,7 @@
 
 # PSUBQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSUBQ - Subtract Packed Quadword Integers
 <table>
@@ -157,16 +157,16 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+63:i] ← SRC1[i+63:i] - SRC2[63:0]
-            ELSE DEST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i]
+                THEN DEST[i+63:i] ← SRC1[i+63:i] - SRC2[63:0]
+                ELSE DEST[i+63:i] ← SRC1[i+63:i] - SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -182,7 +182,6 @@ VPSUBQ __m128i _mm_maskz_sub_epi64( __mmask8 k, __m128i a, __m128i b);
 PSUBQ:__m64 _mm_sub_si64(__m64 m1, __m64 m2)
 (V)PSUBQ:__m128i _mm_sub_epi64(__m128i m1, __m128i m2)
 VPSUBQ:__m256i _mm256_sub_epi64(__m256i m1, __m256i m2)
-
 ```
 
 ### Flags Affected

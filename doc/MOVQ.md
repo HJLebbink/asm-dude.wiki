@@ -2,7 +2,7 @@
 
 # MOVQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVQ - Move Quadword
 <table>
@@ -166,7 +166,6 @@ DEST[63:0] ← SRC[63:0]
 DEST[:MAX_VL-1:64] ← 0
 VMOVQ (D6) with memory dest:
 DEST[63:0] ← SRC2[63:0]
-
 ```
 
 ### Flags Affected
@@ -181,7 +180,6 @@ VMOVQ __m128i _mm_loadu_si64( void * s);
 VMOVQ void _mm_storeu_si64( void * d, __m128i s);
 MOVQ
 m128i _mm_mov_epi64(__m128i a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

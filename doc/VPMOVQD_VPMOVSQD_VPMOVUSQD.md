@@ -2,7 +2,7 @@
 
 # VPMOVQD / VPMOVSQD / VPMOVUSQD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
 <table>
@@ -126,8 +126,8 @@ VPMOVQD instruction (EVEX encoded version) reg-reg form
             THEN DEST[i+31:i] ← TruncateQuadWordToDWord (SRC[m+63:m])
             ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+31:i] ← 0
-            FI
+                        DEST[i+31:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -150,13 +150,13 @@ VPMOVSQD instruction (EVEX encoded version) reg-reg form
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateSignedQuadWordToDWord (SRC[m+63:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+31:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+31:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+31:i] ← 0
-            FI
+                        DEST[i+31:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -179,13 +179,13 @@ VPMOVUSQD instruction (EVEX encoded version) reg-reg form
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateUnsignedQuadWordToDWord (SRC[m+63:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+31:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+31:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+31:i] ← 0
-            FI
+                        DEST[i+31:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/2] ← 0;
@@ -237,7 +237,6 @@ VPMOVQD __m128i _mm_cvtepi64_epi32(__m128i a);
 VPMOVQD __m128i _mm_mask_cvtepi64_epi32(__m128i a, __mmask8 k, __m128i b);
 VPMOVQD __m128i _mm_maskz_cvtepi64_epi32( __mmask8 k, __m128i b);
 VPMOVQD void _mm_mask_cvtepi64_storeu_epi32(void * , __mmask8 k, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

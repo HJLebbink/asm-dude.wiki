@@ -2,7 +2,7 @@
 
 # LODS / LODSB / LODSW / LODSD / LODSQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LODS / LODSB / LODSW / LODSD / LODSQ - Load String
 <table>
@@ -165,7 +165,6 @@ ELSE IF RAX ← SRC; (* Quadword load *)
         FI;
     FI;
 FI;
-
 ```
 
 ### Flags Affected

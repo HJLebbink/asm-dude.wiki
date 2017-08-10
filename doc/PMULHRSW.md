@@ -2,7 +2,7 @@
 
 # PMULHRSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULHRSW -  Packed Multiply High with Round and Scale
 <table>
@@ -224,10 +224,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
@@ -243,7 +243,6 @@ VPMULHRSW __m128i _mm_maskz_mulhrs_epi16( __mmask8 k, __m128i a, __m128i b);
 PMULHRSW:  __m64 _mm_mulhrs_pi16 (__m64 a, __m64 b)
 (V)PMULHRSW: __m128i _mm_mulhrs_epi16 (__m128i a, __m128i b)
 VPMULHRSW:__m256i _mm256_mulhrs_epi16 (__m256i a, __m256i b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

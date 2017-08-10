@@ -2,7 +2,7 @@
 
 # PEXTRW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PEXTRW - Extract Word
 <table>
@@ -160,7 +160,6 @@ ELSE
     DEST[15:0] ← ((Src >> Src_Offset*16) AND 0FFFFh)
     DEST[31:16] ←ZERO_FILL;
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -170,7 +169,6 @@ PEXTRW:
 int _mm_extract_pi16 (__m64 a, int n)
 PEXTRW:
 int _mm_extract_epi16 ( __m128i a, int imm) 
-
 ```
 
 ### Flags Affected

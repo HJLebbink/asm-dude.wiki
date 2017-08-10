@@ -2,7 +2,7 @@
 
 # VPGATHERQD / VPGATHERQQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword Indices
 <table>
@@ -169,7 +169,6 @@ FOR j ← 0 TO KL-1
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -183,7 +182,6 @@ VPGATHERQQ __m512i _mm512_i64gather_epi64( __m512i vdx, void * base, int scale);
 VPGATHERQQ __m512i _mm512_mask_i64gather_epi64(__m512i s, __mmask8 k, __m512i vdx, void * base, int scale);
 VPGATHERQQ __m256i _mm256_mask_i64gather_epi64(__m256i s, __mmask8 k, __m256i vdx, void * base, int scale);
 VPGATHERQQ __m128i _mm_mask_i64gather_epi64(__m128i s, __mmask8 k, __m128i vdx, void * base, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

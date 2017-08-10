@@ -2,7 +2,7 @@
 
 # CMPSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMPSS - Compare Scalar Single-Precision Floating-Point Value
 <table>
@@ -354,8 +354,8 @@ CMP0 ← SRC1[31:0] OP5 SRC2[31:0];
 IF k2[0] or *no writemask*
     THEN
             IF CMP0 = TRUE
-            THEN DEST[0] ← 1;
-            ELSE DEST[0] ← 0; FI;
+                THEN DEST[0] ← 1;
+                ELSE DEST[0] ← 0; FI;
     ELSE 
             DEST[0] ← 0
                             ; zeroing-masking only
@@ -374,7 +374,6 @@ THEN DEST[31:0] ←FFFFFFFFH;
 ELSE DEST[31:0] ←00000000H; FI;
 DEST[127:32] ←SRC1[127:32]
 DEST[MAX_VL-1:128] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -385,7 +384,6 @@ VCMPSS __mmask8 _mm_cmp_round_ss_mask( __m128 a, __m128 b, int imm, int sae);
 VCMPSS __mmask8 _mm_mask_cmp_ss_mask( __mmask8 k1, __m128 a, __m128 b, int imm);
 VCMPSS __mmask8 _mm_mask_cmp_round_ss_mask( __mmask8 k1, __m128 a, __m128 b, int imm, int sae);
 (V)CMPSS __m128 _mm_cmp_ss(__m128 a, __m128 b, const int imm)
-
 ```
 
 ### SIMD Floating-Point Exceptions

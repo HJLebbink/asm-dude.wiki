@@ -2,7 +2,7 @@
 
 # SYSEXIT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SYSEXIT - Fast Return from Fast System Call
 <table>
@@ -164,7 +164,6 @@ SS.P ← 1;
 SS.B ← 1;
                             (* 4-KByte granularity *)
 SS.G ← 1;
-
 ```
 
 ### Flags Affected

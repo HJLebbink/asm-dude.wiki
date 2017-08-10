@@ -2,7 +2,7 @@
 
 # PADDUSB / PADDUSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PADDUSB / PADDUSW - Add Packed Unsigned Integers with Unsigned Saturation
 <table>
@@ -230,10 +230,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] = 0
+                    DEST[i+7:i] = 0
             FI
     FI;
 ENDFOR;
@@ -247,26 +247,26 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
 Intel C/C++ Compiler Intrinsic Equivalents
-            __m64 _mm_adds_pu8(__m64 m1, __m64 m2)
+                __m64 _mm_adds_pu8(__m64 m1, __m64 m2)
 PADDUSB:
-            __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
+                __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
 PADDUSW:
-            __m128i _mm_adds_epu8 ( __m128i a, __m128i b)
+                __m128i _mm_adds_epu8 ( __m128i a, __m128i b)
 (V)PADDUSB: 
-            __m128i _mm_adds_epu16 ( __m128i a, __m128i b)
+                __m128i _mm_adds_epu16 ( __m128i a, __m128i b)
 (V)PADDUSW:
-            __m256i _mm256_adds_epu8 ( __m256i a, __m256i b)
+                __m256i _mm256_adds_epu8 ( __m256i a, __m256i b)
 VPADDUSB:
-            __m256i _mm256_adds_epu16 ( __m256i a, __m256i b)
+                __m256i _mm256_adds_epu16 ( __m256i a, __m256i b)
 VPADDUSW:
 VPADDUSB__m512i _mm512_adds_epu8 ( __m512i a, __m512i b)
 VPADDUSW__m512i _mm512_adds_epu16 ( __m512i a, __m512i b)
@@ -282,7 +282,6 @@ VPADDUSB__m128i _mm_mask_adds_epu8 (__m128i s, __mmask16 m, __m128i a, __m128i b
 VPADDUSW__m128i _mm_mask_adds_epu16 (__m128i s, __mmask8 m, __m128i a, __m128i b)
 VPADDUSB__m128i _mm_maskz_adds_epu8 (__mmask16 m, __m128i a, __m128i b)
 VPADDUSW__m128i _mm_maskz_adds_epu16 (__mmask8 m, __m128i a, __m128i b)
-
 ```
 
 ### Flags Affected

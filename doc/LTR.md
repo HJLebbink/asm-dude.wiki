@@ -2,7 +2,7 @@
 
 # LTR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LTR - Load Task Register
 <table>
@@ -78,7 +78,6 @@ TSSsegmentDescriptor(busy) ← 1;
 (* Locked read-modify-write operation on the entire descriptor when setting busy flag *)
 TaskRegister(SegmentSelector) ← SRC;
 TaskRegister(SegmentDescriptor) ← TSSSegmentDescriptor;
-
 ```
 
 ### Flags Affected

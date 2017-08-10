@@ -2,7 +2,7 @@
 
 # MOVSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVSS - Move or Merge Scalar Single-Precision Floating-Point Value
 <table>
@@ -197,7 +197,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[511:32] ← 0
@@ -219,7 +219,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
@@ -244,7 +244,6 @@ MOVSS (Legacy SSE version when the source operand is memory and the destination 
 DEST[31:0] ←SRC[31:0]
 DEST[127:32] ←0
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -258,7 +257,6 @@ VMOVSS void _mm_mask_store_ss(float * p, __mmask8 k, __m128 a);
 MOVSS __m128 _mm_load_ss(float * p)
 MOVSS void_mm_store_ss(float * p, __m128 a)
 MOVSS __m128 _mm_move_ss(__m128 a, __m128 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

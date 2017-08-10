@@ -2,7 +2,7 @@
 
 # CVTPD2DQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPD2DQ - Convert Packed Double-Precision Floating-Point Values to Packed Doubleword
 Integers
@@ -158,10 +158,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -174,20 +174,20 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) 
-            THEN
-                DEST[i+31:i] ←
+                THEN
+                    DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0])
-            ELSE 
-                DEST[i+31:i] ←
+                ELSE 
+                    DEST[i+31:i] ←
             Convert_Double_Precision_Floating_Point_To_Integer(SRC[k+63:k])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -207,7 +207,6 @@ DEST[31:0] ←Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0])
 DEST[63:32] ←Convert_Double_Precision_Floating_Point_To_Integer(SRC[127:64])
 DEST[127:64] ←0
 DEST[MAX_VL-1:128] (unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -225,7 +224,6 @@ VCVTPD2DQ __m128i _mm_mask_cvtpd_epi32( __m128i s, __mmask8 k, __m128d a);
 VCVTPD2DQ __m128i _mm_maskz_cvtpd_epi32( __mmask8 k, __m128d a);
 VCVTPD2DQ __m128i _mm256_cvtpd_epi32 (__m256d src)
 CVTPD2DQ __m128i _mm_cvtpd_epi32 (__m128d src)
-
 ```
 
 ### SIMD Floating-Point Exceptions

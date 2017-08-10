@@ -2,7 +2,7 @@
 
 # MOVDQU,VMOVDQU8 / 16 / 32 / 64
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
 <table>
@@ -318,8 +318,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE  DEST[i+7:i] ← 0 
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE  DEST[i+7:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -345,8 +345,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE  DEST[i+7:i] ← 0 
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE  DEST[i+7:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -361,8 +361,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE  DEST[i+15:i] ← 0 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE  DEST[i+15:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -388,8 +388,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE  DEST[i+15:i] ← 0 
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE  DEST[i+15:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -404,8 +404,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -431,8 +431,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -447,8 +447,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -473,8 +473,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -493,7 +493,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[MAX_VL-1:128] (Unmodified)
 (V)MOVDQU (128-bit store-form version)
 DEST[127:0] ← SRC[127:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -549,7 +548,6 @@ MOVDQU __m256i _mm256_loadu_si256 (__m256i * p);
 MOVDQU _mm256_storeu_si256(_m256i *p, __m256i a);
 MOVDQU __m128i _mm_loadu_si128 (__m128i * p);
 MOVDQU _mm_storeu_si128(__m128i *p, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

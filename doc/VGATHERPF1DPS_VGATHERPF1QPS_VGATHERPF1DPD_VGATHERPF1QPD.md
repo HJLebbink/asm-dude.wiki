@@ -2,7 +2,7 @@
 
 # VGATHERPF1DPS / VGATHERPF1QPS / VGATHERPF1DPD / VGATHERPF1QPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERPF1DPS / VGATHERPF1QPS / VGATHERPF1DPD / VGATHERPF1QPD - Sparse Prefetch
 Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint
@@ -136,7 +136,6 @@ FOR j ← 0 TO KL-1
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+63:k]) * SCALE + DISP], Level=1, RFO = 0)
     FI;
 ENDFOR
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -146,7 +145,6 @@ VGATHERPF1DPD void _mm512_mask_prefetch_i32gather_pd(__m256i vdx, __mmask8 m, vo
 VGATHERPF1DPS void _mm512_mask_prefetch_i32gather_ps(__m512i vdx, __mmask16 m, void * base, int scale, int hint);
 VGATHERPF1QPD void _mm512_mask_prefetch_i64gather_pd(__m512i vdx, __mmask8 m, void * base, int scale, int hint);
 VGATHERPF1QPS void _mm512_mask_prefetch_i64gather_ps(__m512i vdx, __mmask8 m, void * base, int scale, int hint);
-
 ```
 
 ### SIMD Floating-Point Exceptions

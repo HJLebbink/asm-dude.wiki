@@ -2,7 +2,7 @@
 
 # CLFLUSHOPT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLFLUSHOPT - Flush Cache Line Optimized
 <table>
@@ -86,7 +86,6 @@ CLFLUSHOPT operation is the same in non-64-bit modes and 64-bit mode.
 Flush_Cache_Line_Optimized(SRC);
 Intel C/C++ Compiler Intrinsic Equivalents
 CLFLUSHOPT:void _mm_clflushopt(void const *p)
-
 ```
 
 ### Protected Mode Exceptions

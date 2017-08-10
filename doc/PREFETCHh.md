@@ -2,7 +2,7 @@
 
 # PREFETCHh
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PREFETCHh - Prefetch Data Into Caches
 <table>
@@ -108,7 +108,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 FETCH (m8);
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -120,7 +119,6 @@ gives a constant (_MM_HINT_T0, _MM_HINT_T1, _MM_HINT_T2, or _MM_HINT_NTA) that s
 prefetch operation to be performed.
 Numeric Exceptions
 None.
-
 ```
 
 ### Exceptions (All Operating Modes)

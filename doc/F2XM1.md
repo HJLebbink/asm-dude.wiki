@@ -2,7 +2,7 @@
 
 # F2XM1
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 F2XM1 - Compute 2x–1
 <table>
@@ -68,7 +68,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 ST(0) ← (2ST(0) − 1);
-
 ```
 
 ### FPU Flags Affected

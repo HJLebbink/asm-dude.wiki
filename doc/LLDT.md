@@ -2,7 +2,7 @@
 
 # LLDT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LLDT - Load Local Descriptor Table Register
 <table>
@@ -80,7 +80,6 @@ IF segment selector is valid
     LDTR(SegmentDescriptor) ← GDTSegmentDescriptor;
 ELSE LDTR ← INVALID
 FI;
-
 ```
 
 ### Flags Affected

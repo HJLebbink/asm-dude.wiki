@@ -2,7 +2,7 @@
 
 # VGATHERDPS / VGATHERQPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERDPS / VGATHERQPS -  Gather Packed SP FP values Using Signed Dword/Qword Indices
 <table>
@@ -228,7 +228,6 @@ ENDFOR
 MASK[VLMAX-1:128] ← 0;
 DEST[VLMAX-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -252,7 +251,6 @@ __m128 _mm256_i64gather_ps (float const * base, __m256i index, const int scale);
 VGATHERQPS:
 __m128 _mm256_mask_i64gather_ps (__m128 src, float const * base, __m256i index, __m128 mask, const int 
 scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

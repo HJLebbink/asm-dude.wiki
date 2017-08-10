@@ -2,7 +2,7 @@
 
 # XSETBV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSETBV - Set Extended Control Register
 <table>
@@ -69,7 +69,6 @@ Manual, Volume 1.
 
 ```
 XCR[ECX] ← EDX:EAX;
-
 ```
 
 ### Flags Affected
@@ -83,7 +82,6 @@ None.
 ```
 XSETBV:
 void _xsetbv( unsigned int, unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

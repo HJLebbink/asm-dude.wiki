@@ -2,7 +2,7 @@
 
 # VFPCLASSSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFPCLASSSS - Tests Types Of a Scalar Float32 Values
 <table>
@@ -92,7 +92,6 @@ IF k1[0] OR *no writemask*
                             ; zeroing-masking only
 FI;
 DEST[MAX_KL-1:1] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -100,7 +99,6 @@ DEST[MAX_KL-1:1] ← 0
 ```
 VFPCLASSSS __mmask8 _mm_fpclass_ss_mask( __m128 a, int c)
 VFPCLASSSS __mmask8 _mm_mask_fpclass_ss_mask( __mmask8 m, __m128 a, int c)
-
 ```
 
 ### SIMD Floating-Point Exceptions

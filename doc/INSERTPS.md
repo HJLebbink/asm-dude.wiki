@@ -2,7 +2,7 @@
 
 # INSERTPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 INSERTPS - Insert Scalar Single-Precision Floating-Point Value
 <table>
@@ -163,7 +163,6 @@ IF (ZMASK[2] = 1) THEN DEST[95:64] ←00000000H
 IF (ZMASK[3] = 1) THEN DEST[127:96] ←00000000H
     ELSE DEST[127:96] ←TMP2[127:96]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -171,7 +170,6 @@ DEST[MAX_VL-1:128] (Unmodified)
 ```
 VINSERTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
 INSETRTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
-
 ```
 
 ### SIMD Floating-Point Exceptions

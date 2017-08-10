@@ -2,7 +2,7 @@
 
 # XACQUIRE / XRELEASE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XACQUIRE / XRELEASE -  Hardware Lock Elision Prefix Hints
 <table>
@@ -98,25 +98,25 @@ IF XACQUIRE-enabled instruction
         IF (HLE_NEST_COUNT < MAX_HLE_NEST_COUNT) THEN
             HLE_NEST_COUNT++
             IF (HLE_NEST_COUNT = 1) THEN
-            HLE_ACTIVE ← 1
-            IF 64-bit mode
-                THEN 
-                    restartRIP ← instruction pointer of the XACQUIRE-enabled instruction
-                ELSE
-                    restartEIP ← instruction pointer of the XACQUIRE-enabled instruction
-            FI;
-            Enter HLE Execution (* record register state, start tracking memory state *)
+                HLE_ACTIVE ← 1
+                IF 64-bit mode
+                    THEN 
+                        restartRIP ← instruction pointer of the XACQUIRE-enabled instruction
+                    ELSE
+                        restartEIP ← instruction pointer of the XACQUIRE-enabled instruction
+                FI;
+                Enter HLE Execution (* record register state, start tracking memory state *)
             FI; (* HLE_NEST_COUNT = 1*)
             IF ElisionBufferAvailable 
-            THEN
-                Allocate elision buffer
-                Record address and data for forwarding and commit checking
-                Perform elision
-            ELSE 
-                Perform lock acquire operation transactionally but without elision
+                THEN
+                    Allocate elision buffer
+                    Record address and data for forwarding and commit checking
+                    Perform elision
+                ELSE 
+                    Perform lock acquire operation transactionally but without elision
             FI;
         ELSE (* HLE_NEST_COUNT = MAX_HLE_NEST_COUNT *)
-            GOTO HLE_ABORT_PROCESSING
+                GOTO HLE_ABORT_PROCESSING
         FI;
     ELSE
         Treat instruction as non-XACQUIRE F2H prefixed legacy instruction
@@ -126,18 +126,18 @@ IF XRELEASE-enabled instruction
     THEN
         IF (HLE_NEST_COUNT > 0) 
             THEN
-            HLE_NEST_COUNT--
-            IF lock address matches in elision buffer THEN
-                IF lock satisfies address and value requirements THEN
-                    Deallocate elision buffer
-                ELSE
-                    GOTO HLE_ABORT_PROCESSING
+                HLE_NEST_COUNT--
+                IF lock address matches in elision buffer THEN
+                    IF lock satisfies address and value requirements THEN
+                        Deallocate elision buffer
+                    ELSE
+                        GOTO HLE_ABORT_PROCESSING
+                    FI;
                 FI;
-            FI;
-            IF (HLE_NEST_COUNT = 0) 
-                THEN
-                    IF NoAllocatedElisionBuffer 
-                        THEN
+                IF (HLE_NEST_COUNT = 0) 
+                    THEN
+                        IF NoAllocatedElisionBuffer 
+                            THEN
                             Try to commit transactional execution
                             IF fail to commit transactional execution 
                             THEN
@@ -145,10 +145,10 @@ IF XRELEASE-enabled instruction
                             ELSE (* commit success *)
                             HLE_ACTIVE ← 0
                             FI;
-                        ELSE
+                            ELSE
                             GOTO HLE_ABORT_PROCESSING
-                    FI;
-            FI;
+                        FI;
+                FI;
         FI; (* HLE_NEST_COUNT > 0 *)
     ELSE 
         Treat instruction as non-XRELEASE F3H prefixed legacy instruction
@@ -168,7 +168,6 @@ HLE_ABORT_PROCESSING:
     FI;
     Execute and retire instruction at RIP (or EIP) and ignore any HLE hint
 END
-
 ```
 
 ### SIMD Floating-Point Exceptions

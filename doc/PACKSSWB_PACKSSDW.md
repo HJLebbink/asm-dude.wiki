@@ -2,7 +2,7 @@
 
 # PACKSSWB / PACKSSDW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PACKSSWB / PACKSSDW - Pack with Signed Saturation
 <table>
@@ -405,10 +405,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] ← 0
+                    DEST[i+7:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -467,10 +467,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -494,7 +494,6 @@ PACKSSWB __m128i _mm_packs_epi16(__m128i m1, __m128i m2)
 PACKSSDW __m128i _mm_packs_epi32(__m128i m1, __m128i m2)
 VPACKSSWB __m256i _mm256_packs_epi16(__m256i m1, __m256i m2)
 VPACKSSDW __m256i _mm256_packs_epi32(__m256i m1, __m256i m2)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # POPCNT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POPCNT -  Return the Count of Number of Bits Set to 1
 <table>
@@ -76,7 +76,6 @@ For (i=0; i < OperandSize; i++)
         THEN Count++; FI;
 }
 DEST ← Count;
-
 ```
 
 ### Flags Affected
@@ -92,7 +91,6 @@ POPCNT:
  int _mm_popcnt_u32(unsigned int a);
 POPCNT:
  int64_t _mm_popcnt_u64(unsigned __int64 a);
-
 ```
 
 ### Protected Mode Exceptions

@@ -2,7 +2,7 @@
 
 # RSQRTSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RSQRTSS - Compute Reciprocal of Square Root of Scalar Single-Precision Floating-Point Value
 <table>
@@ -92,7 +92,6 @@ VRSQRTSS (VEX.128 encoded version)
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC2[31:0]))
 DEST[127:32] ← SRC1[127:32]
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -100,7 +99,6 @@ DEST[VLMAX-1:128] ← 0
 ```
 RSQRTSS:
 __m128 _mm_rsqrt_ss(__m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

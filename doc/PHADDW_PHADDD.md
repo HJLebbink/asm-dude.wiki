@@ -2,7 +2,7 @@
 
 # PHADDW / PHADDD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHADDW / PHADDD -  Packed Horizontal Add
 <table>
@@ -248,18 +248,17 @@ DEST[223-192] ← SRC2[191-160] + SRC2[159-128]
 DEST[255-224] ← SRC2[255-224] + SRC2[223-192]
 Intel C/C++ Compiler Intrinsic Equivalents
 PHADDW:
-            __m64 _mm_hadd_pi16 (__m64 a, __m64 b)
+                __m64 _mm_hadd_pi16 (__m64 a, __m64 b)
 PHADDD:
-            __m64 _mm_hadd_pi32 (__m64 a, __m64 b)
+                __m64 _mm_hadd_pi32 (__m64 a, __m64 b)
 (V)PHADDW:
-            __m128i _mm_hadd_epi16 (__m128i a, __m128i b)
+                __m128i _mm_hadd_epi16 (__m128i a, __m128i b)
 (V)PHADDD:
-            __m128i _mm_hadd_epi32 (__m128i a, __m128i b)
+                __m128i _mm_hadd_epi32 (__m128i a, __m128i b)
 VPHADDW:
-            __m256i _mm256_hadd_epi16 (__m256i a, __m256i b)
+                __m256i _mm256_hadd_epi16 (__m256i a, __m256i b)
 VPHADDD:
-            __m256i _mm256_hadd_epi32 (__m256i a, __m256i b)
-
+                __m256i _mm256_hadd_epi32 (__m256i a, __m256i b)
 ```
 
 ### SIMD Floating-Point Exceptions

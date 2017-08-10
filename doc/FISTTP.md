@@ -2,7 +2,7 @@
 
 # FISTTP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FISTTP - Store Integer with Truncation
 <table>
@@ -89,7 +89,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 DEST ←  ST;
 pop ST;
-
 ```
 
 ### Flags Affected

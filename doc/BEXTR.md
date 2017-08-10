@@ -2,7 +2,7 @@
 
 # BEXTR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BEXTR -  Bit Field Extract
 <table>
@@ -72,7 +72,6 @@ LEN ← SRC2[15:8];
 TEMP ← ZERO_EXTEND_TO_512 (SRC1 );
 DEST ← ZERO_EXTEND(TEMP[START+LEN -1: START]);
 ZF ← (DEST = 0);
-
 ```
 
 ### Flags Affected
@@ -88,7 +87,6 @@ BEXTR:
 unsigned __int32 _bextr_u32(unsigned __int32 src, unsigned __int32 start. unsigned __int32 len);
 BEXTR:
 unsigned __int64 _bextr_u64(unsigned __int64 src, unsigned __int32 start. unsigned __int32 len);
-
 ```
 
 ### SIMD Floating-Point Exceptions

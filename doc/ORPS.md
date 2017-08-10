@@ -2,7 +2,7 @@
 
 # ORPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ORPS - Bitwise Logical OR of Packed Single Precision Floating-Point Values
 <table>
@@ -123,18 +123,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[31:0]
-            ELSE 
-                DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[i+31:i]
+                THEN
+                    DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[31:0]
+                ELSE 
+                    DEST[i+31:i] ← SRC1[i+31:i] BITWISE OR SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -161,7 +161,6 @@ DEST[63:32] ← SRC1[63:32] BITWISE OR SRC2[63:32]
 DEST[95:64] ← SRC1[95:64] BITWISE OR SRC2[95:64]
 DEST[127:96] ← SRC1[127:96] BITWISE OR SRC2[127:96]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -176,7 +175,6 @@ VORPS __m128 _mm_mask_or_ps ( __m128 s, __mmask8 k, __m128 a, __m128 b);
 VORPS __m128 _mm_maskz_or_ps (__mmask8 k, __m128 a, __m128 b);
 VORPS __m256 _mm256_or_ps (__m256 a, __m256 b);
 ORPS __m128 _mm_or_ps (__m128 a, __m128 b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

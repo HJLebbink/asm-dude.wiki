@@ -2,7 +2,7 @@
 
 # VPGATHERDD / VPGATHERDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPGATHERDD / VPGATHERDQ - Gather Packed Dword, Packed Qword with Signed Dword Indices
 <table>
@@ -145,7 +145,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j]
         THEN DEST[i+31:i] ← MEM[BASE_ADDR +
-                SignExtend(VINDEX[i+31:i]) * SCALE + DISP]), 1)
+                    SignExtend(VINDEX[i+31:i]) * SCALE + DISP]), 1)
             k1[j] ← 0
         ELSE *DEST[i+31:i] ← remains unchanged*  
                             ; Only merging masking is allowed
@@ -168,7 +168,6 @@ FOR j ← 0 TO KL-1
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -182,7 +181,6 @@ VPGATHERDQ __m512i _mm512_i32logather_epi64( __m256i vdx, void * base, int scale
 VPGATHERDQ __m512i _mm512_mask_i32logather_epi64(__m512i s, __mmask8 k, __m256i vdx, void * base, int scale);
 VPGATHERDQ __m256i _mm256_mmask_i32logather_epi64(__m256i s, __mmask8 k, __m128i vdx, void * base, int scale);
 VPGATHERDQ __m128i _mm_mmask_i32gather_epi64(__m128i s, __mmask8 k, __m128i vdx, void * base, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

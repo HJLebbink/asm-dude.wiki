@@ -2,7 +2,7 @@
 
 # PSUBB / PSUBW / PSUBD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSUBB / PSUBW / PSUBD - Subtract Packed Integers
 <table>
@@ -283,10 +283,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] = 0
+                    DEST[i+7:i] = 0
             FI
     FI;
 ENDFOR;
@@ -300,10 +300,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR;
@@ -314,16 +314,16 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN DEST[i+31:i] ← SRC1[i+31:i] - SRC2[31:0]
-            ELSE DEST[i+31:i] ← SRC1[i+31:i] - SRC2[i+31:i]
+                THEN DEST[i+31:i] ← SRC1[i+31:i] - SRC2[31:0]
+                ELSE DEST[i+31:i] ← SRC1[i+31:i] - SRC2[i+31:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -489,7 +489,6 @@ VPSUBW:__m256i _mm256_sub_epi16 ( __m256i a, __m256i b)
 PSUBD:__m64 _mm_sub_pi32(__m64 m1, __m64 m2)
 (V)PSUBD:__m128i _mm_sub_epi32 ( __m128i a, __m128i b)
 VPSUBD:__m256i _mm256_sub_epi32 ( __m256i a, __m256i b)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # FSUBR / FSUBRP / FISUBR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSUBR / FSUBRP / FISUBR - Reverse Subtract
 <table>
@@ -180,7 +180,6 @@ IF Instruction = FISUBR
 IF Instruction = FSUBRP 
     THEN 
         PopRegisterStack; FI;
-
 ```
 
 ### FPU Flags Affected

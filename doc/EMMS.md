@@ -2,7 +2,7 @@
 
 # EMMS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 EMMS - Empty MMX Technology State
 <table>
@@ -64,14 +64,12 @@ EMMS operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 x87FPUTagWord ← FFFFH;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 void _mm_empty()
-
 ```
 
 ### Flags Affected

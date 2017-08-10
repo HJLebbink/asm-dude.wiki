@@ -2,7 +2,7 @@
 
 # MOVDQ2Q
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVDQ2Q - Move Quadword from XMM to MMX Technology Register
 <table>
@@ -36,7 +36,6 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 
 ```
 DEST ← SRC[63:0];
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -44,7 +43,6 @@ DEST ← SRC[63:0];
 ```
 MOVDQ2Q:
 __m64 _mm_movepi64_pi64 ( __m128i a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

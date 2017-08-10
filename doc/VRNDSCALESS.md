@@ -2,7 +2,7 @@
 
 # VRNDSCALESS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction Bits
 <table>
@@ -101,7 +101,7 @@ RoundToIntegerSP(SRC[31:0], imm8[7:0]) {
                             ; get round control from imm8[1:0]
     FI
     M ← imm8[7:4]
-                    ; get the scaling factor
+                        ; get the scaling factor
     case (rounding_direction)
     00: TMP[31:0] ← round_to_nearest_even_integer(2M*SRC[31:0])
     01: TMP[31:0] ← round_to_equal_or_smaller_integer(2M*SRC[31:0])
@@ -111,7 +111,7 @@ RoundToIntegerSP(SRC[31:0], imm8[7:0]) {
     Dest[31:0] ← 2-M* TMP[31:0] 
                             ; scale down back to 2-M
     if (imm8[3] = 0) Then
-                        ; check SPE
+                            ; check SPE
         if (SRC[31:0] != Dest[31:0]) Then
                             ; check precision lost
             set_precision()
@@ -130,12 +130,11 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -147,7 +146,6 @@ VRNDSCALESS __m128 _mm_mask_roundscale_ss (__m128 s, __mmask8 k, __m128 a, __m12
 VRNDSCALESS __m128 _mm_mask_roundscale_round_ss (__m128 s, __mmask8 k, __m128 a, __m128 b, int imm, int sae);
 VRNDSCALESS __m128 _mm_maskz_roundscale_ss ( __mmask8 k, __m128 a, __m128 b, int imm);
 VRNDSCALESS __m128 _mm_maskz_roundscale_round_ss ( __mmask8 k, __m128 a, __m128 b, int imm, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

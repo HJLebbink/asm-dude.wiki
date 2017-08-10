@@ -2,7 +2,7 @@
 
 # CMC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CMC - Complement Carry Flag
 <table>
@@ -52,7 +52,6 @@ Complements the CF flag in the EFLAGS register. CMC operation is the same in non
 
 ```
 EFLAGS.CF[bit 0]← NOT EFLAGS.CF[bit 0];
-
 ```
 
 ### Flags Affected

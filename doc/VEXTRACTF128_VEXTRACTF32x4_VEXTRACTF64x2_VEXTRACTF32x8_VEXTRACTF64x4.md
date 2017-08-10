@@ -2,7 +2,7 @@
 
 # VEXTRACTF128 / VEXTRACTF32x4 / VEXTRACTF64x2 / VEXTRACTF32x8 / VEXTRACTF64x4
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXTRACTF128 / VEXTRACTF32x4 / VEXTRACTF64x2 / VEXTRACTF32x8 / VEXTRACTF64x4 - Extr
 act Packed Floating-Point Values
@@ -143,10 +143,10 @@ FOR j ← 0 TO 3
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -198,10 +198,10 @@ FOR j ← 0 TO 1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -243,10 +243,10 @@ FOR j ← 0 TO 7
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -277,10 +277,10 @@ FOR j ← 0 TO 3
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -295,7 +295,7 @@ FOR j ← 0 TO 3
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
         ELSE 
-            ; merging-masking
+                ; merging-masking
             *DEST[i+63:i] remains unchanged*
     FI;
 ENDFOR
@@ -310,7 +310,6 @@ CASE (imm8[0]) OF
     1: DEST[127:0] ←SRC1[255:128]
 ESAC.
 DEST[MAX_VL-1:128] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -337,7 +336,6 @@ VEXTRACTF64x4 __m256d _mm512_maskz_extractf64x4_pd( __mmask8 k, __m512d a, const
 VEXTRACTF128 __m128 _mm256_extractf128_ps (__m256 a, int offset);
 VEXTRACTF128 __m128d _mm256_extractf128_pd (__m256d a, int offset);
 VEXTRACTF128 __m128i_mm256_extractf128_si256(__m256i a, int offset);
-
 ```
 
 ### SIMD Floating-Point Exceptions

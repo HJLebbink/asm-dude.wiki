@@ -2,7 +2,7 @@
 
 # VCVTSS2USI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTSS2USI - Convert Scalar Single-Precision Floating-Point Value to Unsigned Doubleword
 Integer
@@ -75,7 +75,6 @@ THEN
 ELSE
     DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_UInteger(SRC[31:0]);
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -85,7 +84,6 @@ VCVTSS2USI unsigned _mm_cvtss_u32( __m128 a);
 VCVTSS2USI unsigned _mm_cvt_roundss_u32( __m128 a, int r);
 VCVTSS2USI unsigned __int64 _mm_cvtss_u64( __m128 a);
 VCVTSS2USI unsigned __int64 _mm_cvt_roundss_u64( __m128 a, int r);
-
 ```
 
 ### SIMD Floating-Point Exceptions

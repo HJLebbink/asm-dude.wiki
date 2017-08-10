@@ -2,7 +2,7 @@
 
 # FSUB / FSUBP / FISUB
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSUB / FSUBP / FISUB - Subtract
 <table>
@@ -178,7 +178,6 @@ IF Instruction = FSUBP
     THEN 
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

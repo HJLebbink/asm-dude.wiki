@@ -2,7 +2,7 @@
 
 # MOVBE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVBE - Move Data After Swapping Bytes
 <table>
@@ -76,7 +76,6 @@ IF ( OperandSize = 16)
         DEST[55:48] ← TEMP[15:8];
         DEST[63:56] ← TEMP[7:0];
 FI;
-
 ```
 
 ### Flags Affected

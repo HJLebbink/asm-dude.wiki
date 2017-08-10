@@ -2,7 +2,7 @@
 
 # VPGATHERDQ / VPGATHERQQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPGATHERDQ / VPGATHERQQ -  Gather Packed Qword Values Using Signed Dword/Qword
 Indices
@@ -225,7 +225,6 @@ FOR j← 0 to 3
     MASK[i +63:i] ← 0;
 ENDFOR
 (non-masked elements of the mask register have the content of respective element  cleared)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -243,7 +242,6 @@ scale);
 VPGATHERQQ: __m256i _mm256_i64gather_epi64 __(int64 const * base, __m256i index, const int scale);
 VPGATHERQQ: __m256i _mm256_mask_i64gather_epi64 (__m256i src, __int64 const * base, __m256i index, __m256i mask, const 
 int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

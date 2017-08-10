@@ -2,7 +2,7 @@
 
 # PHSUBSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PHSUBSW -  Packed Horizontal Subtract and Saturate
 <table>
@@ -143,7 +143,6 @@ DEST[207:192] = SaturateToSignedWord(SRC2[143:128] - SRC2[159:144])
 DEST[223:208] = SaturateToSignedWord(SRC2[175:160] - SRC2[191:176])
 DEST[239:224] = SaturateToSignedWord(SRC2[207:192] - SRC2[223:208])
 DEST[255:240] = SaturateToSignedWord(SRC2[239:224] - SRC2[255:240])
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -155,7 +154,6 @@ __m64 _mm_hsubs_pi16 (__m64 a, __m64 b)
 __m128i _mm_hsubs_epi16 (__m128i a, __m128i b)
 VPHSUBSW:
 __m256i _mm256_hsubs_epi16 (__m256i a, __m256i b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

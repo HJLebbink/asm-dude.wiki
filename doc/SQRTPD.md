@@ -2,7 +2,7 @@
 
 # SQRTPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SQRTPD - Square Root of Double-Precision Floating-Point Values
 <table>
@@ -123,16 +123,16 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← SQRT(SRC[63:0])
-            ELSE DEST[i+63:i] ← SQRT(SRC[i+63:i])
+                THEN DEST[i+63:i] ← SQRT(SRC[63:0])
+                ELSE DEST[i+63:i] ← SQRT(SRC[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -152,7 +152,6 @@ SQRTPD (128-bit Legacy SSE version)
 DEST[63:0] ←SQRT(SRC[63:0])
 DEST[127:64] ←SQRT(SRC[127:64])
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -167,7 +166,6 @@ VSQRTPD __m256d _mm256_maskz_sqrt_pd( __mmask8 k, __m256d a, int r);
 SQRTPD __m128d _mm_sqrt_pd (__m128d a);
 VSQRTPD __m128d _mm_mask_sqrt_pd(__m128d s, __mmask8 k, __m128d a, int r);
 VSQRTPD __m128d _mm_maskz_sqrt_pd( __mmask8 k, __m128d a, int r);
-
 ```
 
 ### SIMD Floating-Point Exceptions

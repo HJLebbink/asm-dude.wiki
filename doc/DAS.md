@@ -2,7 +2,7 @@
 
 # DAS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DAS - Decimal Adjust AL after Subtraction
 <table>
@@ -68,26 +68,25 @@ IF 64-Bit Mode
          
             THEN
          
-            AL ← AL - 6;
-            CF ← old_CF or (Borrow from AL ← AL − 6);
-            AF ← 1;
+                AL ← AL - 6;
+                CF ← old_CF or (Borrow from AL ← AL − 6);
+                AF ← 1;
             ELSE
-            AF ← 0;
+                AF ← 0;
         FI;
         IF ((old_AL > 99H) or (old_CF = 1))
              THEN
-            AL ← AL − 60H;
-            CF ← 1;
+                AL ← AL − 60H;
+                CF ← 1;
         FI;
 FI;
 Example
 SUB 
         AL, BL  Before: AL = 35H, BL = 47H, EFLAGS(OSZAPC) = XXXXXX
-            After: AL = EEH, BL = 47H, EFLAGS(0SZAPC) = 010111
+                After: AL = EEH, BL = 47H, EFLAGS(0SZAPC) = 010111
 DAA
-            Before: AL = EEH, BL = 47H, EFLAGS(OSZAPC) = 010111
-            After: AL = 88H, BL = 47H, EFLAGS(0SZAPC) = X10111
-
+                Before: AL = EEH, BL = 47H, EFLAGS(OSZAPC) = 010111
+                After: AL = 88H, BL = 47H, EFLAGS(0SZAPC) = X10111
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # RCL / RCR / ROL / ROR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RCL / RCR / ROL / ROR - Rotate
 <table>
@@ -582,13 +582,13 @@ operating modes (including the virtual-8086 mode) to reduce the maximum executio
 SIZE ← OperandSize;
 CASE (determine count) OF
     SIZE ← 8:
-            tempCOUNT ← (COUNT AND 1FH) MOD 9;
+                tempCOUNT ← (COUNT AND 1FH) MOD 9;
     SIZE ← 16:
-            tempCOUNT ← (COUNT AND 1FH) MOD 17;
+                tempCOUNT ← (COUNT AND 1FH) MOD 17;
     SIZE ← 32:
-            tempCOUNT ← COUNT AND 1FH;
+                tempCOUNT ← COUNT AND 1FH;
     SIZE ← 64:
-            tempCOUNT ← COUNT AND 3FH;
+                tempCOUNT ← COUNT AND 3FH;
 ESAC;
 (* RCL instruction operation *)
 WHILE (tempCOUNT ≠ 0)
@@ -652,7 +652,6 @@ IF (COUNT & COUNTMASK) = 1
     THEN OF ← MSB(DEST) XOR MSB − 1(DEST);
     ELSE OF is undefined;
 FI;
-
 ```
 
 ### Flags Affected

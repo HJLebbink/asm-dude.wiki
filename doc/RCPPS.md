@@ -2,7 +2,7 @@
 
 # RCPPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RCPPS - Compute Reciprocals of Packed Single-Precision Floating-Point Values
 <table>
@@ -118,7 +118,6 @@ DEST[159:128] ← APPROXIMATE(1/SRC[159:128])
 DEST[191:160] ← APPROXIMATE(1/SRC[191:160])
 DEST[223:192] ← APPROXIMATE(1/SRC[223:192])
 DEST[255:224] ← APPROXIMATE(1/SRC[255:224])
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -128,7 +127,6 @@ RCCPS:
 __m128 _mm_rcp_ps(__m128 a)
 RCPPS:
  __m256 _mm256_rcp_ps (__m256 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

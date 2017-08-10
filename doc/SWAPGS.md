@@ -2,7 +2,7 @@
 
 # SWAPGS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SWAPGS - Swap GS Base Register
 <table>
@@ -75,7 +75,6 @@ IF CPL ≠ 0
 tmp ← GS.base;
 GS.base ← IA32_KERNEL_GS_BASE;
 IA32_KERNEL_GS_BASE ← tmp;
-
 ```
 
 ### Flags Affected

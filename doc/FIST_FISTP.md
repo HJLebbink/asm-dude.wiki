@@ -2,7 +2,7 @@
 
 # FIST / FISTP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FIST / FISTP - Store Integer
 <table>
@@ -129,7 +129,6 @@ IF Instruction = FISTP
     THEN 
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

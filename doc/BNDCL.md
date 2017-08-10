@@ -2,7 +2,7 @@
 
 # BNDCL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDCL - Check Lower Bound
 <table>
@@ -69,14 +69,12 @@ IF TEMP < BND.LB Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 BNDCL void   _bnd_chk_ptr_lbounds(const void *q)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # HADDPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HADDPS - Packed Single-FP Horizontal Add
 <table>
@@ -190,7 +190,6 @@ DEST[159:128] ← SRC1[191:160] + SRC1[159:128]
 DEST[191:160] ← SRC1[255:224] + SRC1[223:192]
 DEST[223:192] ← SRC2[191:160] + SRC2[159:128]
 DEST[255:224] ← SRC2[255:224] + SRC2[223:192]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -205,7 +204,6 @@ When the source operand is a memory operand, the operand must be aligned on a 16
 protection exception (#GP) will be generated.
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
-
 ```
 
 ### Other Exceptions

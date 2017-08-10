@@ -2,7 +2,7 @@
 
 # FSTSW / FNSTSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FSTSW / FNSTSW - Store x87 FPU Status Word
 <table>
@@ -81,7 +81,6 @@ QuarkTM X1000 processor.
 
 ```
 DEST ← FPUStatusWord;
-
 ```
 
 ### FPU Flags Affected

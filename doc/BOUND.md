@@ -2,7 +2,7 @@
 
 # BOUND
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BOUND - Check Array Index Against Bounds
 <table>
@@ -83,7 +83,6 @@ IF 64bit Mode
             #BR; 
         FI;
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # ANDNPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ANDNPD - Bitwise Logical AND NOT of Packed Double Precision Floating-Point Values
 <table>
@@ -122,18 +122,18 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN
-                DEST[i+63:i] ← (NOT(SRC1[i+63:i])) BITWISE AND SRC2[63:0]
-            ELSE 
-                DEST[i+63:i] ← (NOT(SRC1[i+63:i])) BITWISE AND SRC2[i+63:i]
+                THEN
+                    DEST[i+63:i] ← (NOT(SRC1[i+63:i])) BITWISE AND SRC2[63:0]
+                ELSE 
+                    DEST[i+63:i] ← (NOT(SRC1[i+63:i])) BITWISE AND SRC2[i+63:i]
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] = 0
+                    DEST[i+63:i] = 0
             FI;
     FI;
 ENDFOR
@@ -152,7 +152,6 @@ ANDNPD (128-bit Legacy SSE version)
 DEST[63:0] ← (NOT(DEST[63:0])) BITWISE AND SRC[63:0]
 DEST[127:64] ← (NOT(DEST[127:64])) BITWISE AND SRC[127:64]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -167,7 +166,6 @@ VANDNPD __m128d _mm_mask_andnot_pd (__m128d s, __mmask8 k, __m128d a, __m128d b)
 VANDNPD __m128d _mm_maskz_andnot_pd (__mmask8 k, __m128d a, __m128d b);
 VANDNPD __m256d _mm256_andnot_pd (__m256d a, __m256d b);
 ANDNPD __m128d _mm_andnot_pd (__m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

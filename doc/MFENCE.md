@@ -2,7 +2,7 @@
 
 # MFENCE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MFENCE - Memory Fence
 <table>
@@ -51,7 +51,6 @@ is in the range 0-7.
 
 ```
 Wait_On_Following_Loads_And_Stores_Until(preceding_loads_and_stores_globally_visible);
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent

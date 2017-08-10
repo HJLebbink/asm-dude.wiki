@@ -2,7 +2,7 @@
 
 # MOVUPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVUPS - Move Unaligned Packed Single-Precision Floating-Point Values
 <table>
@@ -180,8 +180,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -206,8 +206,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -226,7 +226,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[MAX_VL-1:128] (Unmodified)
 (V)MOVUPS (128-bit store-form version)
 DEST[127:0] ← SRC[127:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -247,7 +246,6 @@ MOVUPS __m256 _mm256_loadu_ps ( float * p);
 MOVUPS void _mm256 _storeu_ps( float *p, __m256 a);
 MOVUPS __m128 _mm_loadu_ps ( float * p);
 MOVUPS void _mm_storeu_ps( float *p, __m128 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # FNOP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FNOP - No Operation
 <table>

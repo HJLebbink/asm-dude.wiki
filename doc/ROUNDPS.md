@@ -2,7 +2,7 @@
 
 # ROUNDPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDPS -  Round Packed Single Precision Floating-Point Values
 <table>
@@ -123,7 +123,6 @@ DEST[159:128] ← RoundToInteger(SRC[159:128]], ROUND_CONTROL)
 DEST[191:160] ← RoundToInteger(SRC[191:160]], ROUND_CONTROL)
 DEST[223:192] ← RoundToInteger(SRC[223:192] ], ROUND_CONTROL)
 DEST[255:224] ← RoundToInteger(SRC[255:224] ], ROUND_CONTROL)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -135,7 +134,6 @@ __m128 _mm_ceil_ps(__m128 s1)
 __m256 _mm256_round_ps(__m256 s1, int iRoundMode);
 __m256 _mm256_floor_ps(__m256 s1);
 __m256 _mm256_ceil_ps(__m256 s1)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # SIDT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SIDT - Store Interrupt Descriptor Table Register
 <table>
@@ -74,18 +74,17 @@ IF instruction is SIDT
     THEN
         IF OperandSize = 16
             THEN 
-            DEST[0:15] ← IDTR(Limit);
-            DEST[16:39] ← IDTR(Base); (* 24 bits of base address stored; *)
-            DEST[40:47] ← 0;
+                DEST[0:15] ← IDTR(Limit);
+                DEST[16:39] ← IDTR(Base); (* 24 bits of base address stored; *)
+                DEST[40:47] ← 0;
             ELSE IF (32-bit Operand Size)
-            DEST[0:15] ← IDTR(Limit);
-            DEST[16:47] ← IDTR(Base); FI; (* Full 32-bit base address stored *)
+                DEST[0:15] ← IDTR(Limit);
+                DEST[16:47] ← IDTR(Base); FI; (* Full 32-bit base address stored *)
             ELSE (* 64-bit Operand Size *)
-            DEST[0:15] ← IDTR(Limit);
-            DEST[16:79] ← IDTR(Base); (* Full 64-bit base address stored *)
+                DEST[0:15] ← IDTR(Limit);
+                DEST[16:79] ← IDTR(Base); (* Full 64-bit base address stored *)
         FI;
 FI;
-
 ```
 
 ### Flags Affected

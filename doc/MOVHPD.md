@@ -2,7 +2,7 @@
 
 # MOVHPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVHPD - Move High Packed Double-Precision Floating-Point Value
 <table>
@@ -143,7 +143,6 @@ DEST[127:64] ← SRC2[63:0]
 DEST[MAX_VL-1:128] ← 0
 VMOVHPD (store)
 DEST[63:0] ← SRC[127:64]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -151,7 +150,6 @@ DEST[63:0] ← SRC[127:64]
 ```
 MOVHPD __m128d _mm_loadh_pd ( __m128d a, double *p)
 MOVHPD void _mm_storeh_pd (double *p, __m128d a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

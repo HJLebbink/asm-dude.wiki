@@ -2,7 +2,7 @@
 
 # MAXSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MAXSS - Return Maximum Scalar Single-Precision Floating-Point Value
 <table>
@@ -122,7 +122,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[31:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[31:0] ← 0
+                THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
@@ -134,7 +134,6 @@ DEST[MAX_VL-1:128] ←0
 MAXSS (128-bit Legacy SSE version)
 DEST[31:0] ←MAX(DEST[31:0], SRC[31:0])
 DEST[MAX_VL-1:32] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -144,7 +143,6 @@ VMAXSS __m128 _mm_max_round_ss( __m128 a, __m128 b, int);
 VMAXSS __m128 _mm_mask_max_round_ss(__m128 s, __mmask8 k, __m128 a, __m128 b, int);
 VMAXSS __m128 _mm_maskz_max_round_ss( __mmask8 k, __m128 a, __m128 b, int);
 MAXSS __m128 _mm_max_ss(__m128 a, __m128 b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

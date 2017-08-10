@@ -2,7 +2,7 @@
 
 # PCMPEQB / PCMPEQW / PCMPEQD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 <table>
@@ -298,9 +298,9 @@ FOR j ← 0 TO KL-1
             /* signed comparison */
             CMP ← SRC1[i+7:i] == SRC2[i+7:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
@@ -333,9 +333,9 @@ FOR j ← 0 TO KL-1
             /* signed comparison */
             CMP ← SRC1[i+15:i] == SRC2[i+15:i];
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
@@ -366,13 +366,13 @@ FOR j ← 0 TO KL-1
         THEN 
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN CMP ← SRC1[i+31:i] = SRC2[31:0];
-            ELSE CMP ← SRC1[i+31:i] = SRC2[i+31:i];
+                THEN CMP ← SRC1[i+31:i] = SRC2[31:0];
+                ELSE CMP ← SRC1[i+31:i] = SRC2[i+31:i];
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking only
     FI;
@@ -404,12 +404,11 @@ PCMPEQD: __m64 _mm_cmpeq_pi32 (__m64 m1, __m64 m2)
 (V)PCMPEQW: __m128i _mm_cmpeq_epi16 ( __m128i a, __m128i b)
 (V)PCMPEQD: __m128i _mm_cmpeq_epi32 ( __m128i a, __m128i b)
 VPCMPEQB:
-            __m256i _mm256_cmpeq_epi8 ( __m256i a, __m256i b)
+                __m256i _mm256_cmpeq_epi8 ( __m256i a, __m256i b)
 VPCMPEQW:
-            __m256i _mm256_cmpeq_epi16 ( __m256i a, __m256i b)
+                __m256i _mm256_cmpeq_epi16 ( __m256i a, __m256i b)
 VPCMPEQD:
-            __m256i _mm256_cmpeq_epi32 ( __m256i a, __m256i b)
-
+                __m256i _mm256_cmpeq_epi32 ( __m256i a, __m256i b)
 ```
 
 ### Flags Affected

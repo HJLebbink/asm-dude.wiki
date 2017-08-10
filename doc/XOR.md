@@ -2,7 +2,7 @@
 
 # XOR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XOR - Logical Exclusive OR
 <table>
@@ -251,7 +251,6 @@ section for encoding data and limits.
 
 ```
 DEST ← DEST XOR SRC;
-
 ```
 
 ### Flags Affected

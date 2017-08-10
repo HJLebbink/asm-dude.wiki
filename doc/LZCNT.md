@@ -2,7 +2,7 @@
 
 # LZCNT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LZCNT -  Count the Number of Leading Zero Bits
 <table>
@@ -104,7 +104,6 @@ IF DEST = 0
 ELSE
     ZF ← 0
 FI
-
 ```
 
 ### Flags Affected
@@ -121,7 +120,6 @@ LZCNT:
 unsigned __int32 _lzcnt_u32(unsigned __int32 src);
 LZCNT:
 unsigned __int64 _lzcnt_u64(unsigned __int64 src);
-
 ```
 
 ### Protected Mode Exceptions

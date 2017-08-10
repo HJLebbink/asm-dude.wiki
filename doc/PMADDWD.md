@@ -2,7 +2,7 @@
 
 # PMADDWD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMADDWD - Multiply and Add Packed Integers
 <table>
@@ -208,15 +208,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+31:i] = 0
+                    DEST[i+31:i] = 0
             FI
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -232,7 +231,6 @@ VPMADDWD __m128i _mm_maskz_madd_epi16( __mmask8 k, __m128i a, __m128i b);
 PMADDWD:__m64 _mm_madd_pi16(__m64 m1, __m64 m2)
 (V)PMADDWD:__m128i _mm_madd_epi16 ( __m128i a, __m128i b)
 VPMADDWD:__m256i _mm256_madd_epi16 ( __m256i a, __m256i b)
-
 ```
 
 ### Flags Affected

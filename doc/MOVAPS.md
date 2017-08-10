@@ -2,7 +2,7 @@
 
 # MOVAPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVAPS - Move Aligned Packed Single-Precision Floating-Point Values
 <table>
@@ -197,8 +197,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -224,8 +224,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE  DEST[i+31:i] ← 0 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE  DEST[i+31:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -244,7 +244,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[MAX_VL-1:128] (Unmodified)
 (V)MOVAPS (128-bit store-form version)
 DEST[127:0] ← SRC[127:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -265,7 +264,6 @@ MOVAPS __m256 _mm256_load_ps (float * p);
 MOVAPS void _mm256_store_ps(float * p, __m256 a);
 MOVAPS __m128 _mm_load_ps (float * p);
 MOVAPS void _mm_store_ps(float * p, __m128 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

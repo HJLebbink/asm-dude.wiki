@@ -2,7 +2,7 @@
 
 # FRSTOR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FRSTOR - Restore x87 FPU State
 <table>
@@ -64,7 +64,6 @@ ST(4) ← SRC[ST(4)];
 ST(5) ← SRC[ST(5)];
 ST(6) ← SRC[ST(6)];
 ST(7) ← SRC[ST(7)];
-
 ```
 
 ### FPU Flags Affected

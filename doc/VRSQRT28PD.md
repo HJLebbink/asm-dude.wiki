@@ -2,7 +2,7 @@
 
 # VRSQRT28PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT28PD - Approximation to the Reciprocal Square Root of Packed Double-Precision
 Floating-Point Values with Less Than 2^-28 Relative Error
@@ -73,8 +73,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← (1.0/ SQRT(SRC[63:0]));
-            ELSE DEST[i+63:i] ← (1.0/ SQRT(SRC[i+63:i]));
+                THEN DEST[i+63:i] ← (1.0/ SQRT(SRC[63:0]));
+                ELSE DEST[i+63:i] ← (1.0/ SQRT(SRC[i+63:i]));
             FI;
     ELSE 
         IF *merging-masking*
@@ -82,7 +82,7 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
@@ -125,7 +125,6 @@ ENDFOR;
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -134,7 +133,6 @@ ENDFOR;
 VRSQRT28PD __m512d _mm512_rsqrt28_round_pd(__m512d a, int sae);
 VRSQRT28PD __m512d _mm512_mask_rsqrt28_round_pd(__m512d s, __mmask8 m,__m512d a, int sae);
 VRSQRT28PD __m512d _mm512_maskz_rsqrt28_round_pd(__mmask8 m,__m512d a, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

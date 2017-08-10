@@ -2,7 +2,7 @@
 
 # BLENDVPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BLENDVPS -  Variable Blend Packed Single Precision Floating-Point Values
 <table>
@@ -140,7 +140,6 @@ IF (MASK[223] = 0) THEN DEST[223:192] ← SRC1[223:192]
         ELSE DEST [223:192] ← SRC2[223:192] FI
 IF (MASK[255] = 0) THEN DEST[255:224] ← SRC1[255:224]
         ELSE DEST [255:224] ← SRC2[255:224] FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -152,7 +151,6 @@ VBLENDVPS:
 __m128 _mm_blendv_ps (__m128 a, __m128 b, __m128 mask);
 VBLENDVPS:
 __m256 _mm256_blendv_ps (__m256 a, __m256 b, __m256 mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

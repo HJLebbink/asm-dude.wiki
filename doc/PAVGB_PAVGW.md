@@ -2,7 +2,7 @@
 
 # PAVGB / PAVGW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PAVGB / PAVGW - Average Packed Integers
 <table>
@@ -226,10 +226,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+7:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+7:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+7:i] = 0
+                    DEST[i+7:i] = 0
             FI
     FI;
 ENDFOR;
@@ -244,10 +244,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] = 0
+                    DEST[i+15:i] = 0
             FI
     FI;
 ENDFOR;
@@ -272,10 +272,9 @@ PAVGW: __m64 _mm_avg_pu16 (__m64 a, __m64 b)
 (V)PAVGB: __m128i _mm_avg_epu8 ( __m128i a, __m128i b)
 (V)PAVGW: __m128i _mm_avg_epu16 ( __m128i a, __m128i b)
 VPAVGB:
-            __m256i _mm256_avg_epu8 ( __m256i a, __m256i b)
+                __m256i _mm256_avg_epu8 ( __m256i a, __m256i b)
 VPAVGW:
-            __m256i _mm256_avg_epu16 ( __m256i a, __m256i b)
-
+                __m256i _mm256_avg_epu16 ( __m256i a, __m256i b)
 ```
 
 ### Flags Affected

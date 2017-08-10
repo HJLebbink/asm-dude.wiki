@@ -2,7 +2,7 @@
 
 # RSM
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RSM - Resume from System Management Mode
 <table>
@@ -75,7 +75,6 @@ IF (IA-32e mode supported) or (CPUID DisplayFamily_DisplayModel = 06H_0CH )
     Else
         ProcessorState ← Restore(SMMDump(Non-32-Bit-Mode SMM STATE MAP));
 FI
-
 ```
 
 ### Flags Affected

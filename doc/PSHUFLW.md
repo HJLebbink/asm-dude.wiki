@@ -2,7 +2,7 @@
 
 # PSHUFLW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSHUFLW - Shuffle Packed Low Words
 <table>
@@ -180,15 +180,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -203,7 +202,6 @@ VPSHUFLW __m128i _mm_mask_shufflelo_epi16(__m128i s, __mmask8 k, __m128i a, int 
 VPSHUFLW __m128i _mm_maskz_shufflelo_epi16( __mmask8 k, __m128i a, int n );
 (V)PSHUFLW:__m128i _mm_shufflelo_epi16(__m128i a, int n)
 VPSHUFLW:__m256i _mm256_shufflelo_epi16(__m256i a, const int n)
-
 ```
 
 ### Flags Affected

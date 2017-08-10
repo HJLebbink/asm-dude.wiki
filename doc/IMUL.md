@@ -2,7 +2,7 @@
 
 # IMUL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 IMUL - Signed Multiply
 <table>
@@ -209,46 +209,45 @@ IF (NumberOfOperands = 1)
             TMP_XP ← AL ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *); 
             AX ← TMP_XP[15:0];
             IF SignExtend(TMP_XP[7:0]) = TMP_XP
-            THEN CF ← 0; OF ← 0;
-            ELSE CF ← 1; OF ← 1; FI;
-        ELSE IF OperandSize = 16
-            THEN 
-            TMP_XP ← AX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *) 
-            DX:AX ← TMP_XP[31:0];
-            IF SignExtend(TMP_XP[15:0]) = TMP_XP
                 THEN CF ← 0; OF ← 0;
                 ELSE CF ← 1; OF ← 1; FI;
-            ELSE IF OperandSize = 32 
+        ELSE IF OperandSize = 16
             THEN 
-                TMP_XP ← EAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC*) 
-                EDX:EAX ← TMP_XP[63:0];
-                IF SignExtend(TMP_XP[31:0]) = TMP_XP
+                TMP_XP ← AX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *) 
+                DX:AX ← TMP_XP[31:0];
+                IF SignExtend(TMP_XP[15:0]) = TMP_XP
                     THEN CF ← 0; OF ← 0;
                     ELSE CF ← 1; OF ← 1; FI;
-            ELSE (* OperandSize = 64 *)
-                TMP_XP ← RAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *)
-                EDX:EAX ← TMP_XP[127:0];
-                IF SignExtend(TMP_XP[63:0]) = TMP_XP
-                    THEN CF ← 0; OF ← 0;
-                    ELSE CF ← 1; OF ← 1; FI;
-            FI;
+            ELSE IF OperandSize = 32 
+                THEN 
+                    TMP_XP ← EAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC*) 
+                    EDX:EAX ← TMP_XP[63:0];
+                    IF SignExtend(TMP_XP[31:0]) = TMP_XP
+                        THEN CF ← 0; OF ← 0;
+                        ELSE CF ← 1; OF ← 1; FI;
+                ELSE (* OperandSize = 64 *)
+                    TMP_XP ← RAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *)
+                    EDX:EAX ← TMP_XP[127:0];
+                    IF SignExtend(TMP_XP[63:0]) = TMP_XP
+                        THEN CF ← 0; OF ← 0;
+                        ELSE CF ← 1; OF ← 1; FI;
+                FI;
         FI;
     ELSE IF (NumberOfOperands = 2)
         THEN 
             TMP_XP ← DEST ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *)
             DEST ← TruncateToOperandSize(TMP_XP);
             IF SignExtend(DEST) ≠ TMP_XP
-            THEN CF ← 1; OF ← 1;
-            ELSE CF ← 0; OF ← 0; FI;
+                THEN CF ← 1; OF ← 1;
+                ELSE CF ← 0; OF ← 0; FI;
         ELSE (* NumberOfOperands = 3 *)
             TMP_XP ← SRC1 ∗ SRC2 (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC1 *)
             DEST ← TruncateToOperandSize(TMP_XP);
             IF SignExtend(DEST) ≠ TMP_XP
-            THEN CF ← 1; OF ← 1;
-            ELSE CF ← 0; OF ← 0; FI;
+                THEN CF ← 1; OF ← 1;
+                ELSE CF ← 0; OF ← 0; FI;
     FI;
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # MOVMSKPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVMSKPD - Extract Packed Double-Precision Floating-Point Sign Mask
 <table>
@@ -92,7 +92,6 @@ IF DEST = r32
     THEN DEST[31:4] ← 0;
     ELSE DEST[63:4] ← 0;
 FI
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -102,7 +101,6 @@ MOVMSKPD:
 int _mm_movemask_pd ( __m128d a)
 VMOVMSKPD:
 _mm256_movemask_pd(__m256d a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

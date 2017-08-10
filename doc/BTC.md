@@ -2,7 +2,7 @@
 
 # BTC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BTC - Bit Test and Complement
 <table>
@@ -125,7 +125,6 @@ the summary chart at the beginning of this section for encoding data and limits.
 ```
 CF ← Bit(BitBase, BitOffset);
 Bit(BitBase, BitOffset) ← NOT Bit(BitBase, BitOffset);
-
 ```
 
 ### Flags Affected

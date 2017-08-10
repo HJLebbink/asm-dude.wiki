@@ -2,7 +2,7 @@
 
 # XSAVEOPT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSAVEOPT - Save Processor Extended States Optimized
 <table>
@@ -95,7 +95,7 @@ Developer’s Manual, Volume 1 for discussion of the bitmap XMODIFIED and of the
 
 ```
 RFBM ← XCR0 AND EDX:EAX;
-                        /* bitwise logical AND */
+                            /* bitwise logical AND */
     these to memory if RFBM[1] = 1 or RFBM[2] = 1, regardless of the value of XINUSE.
 OLD_BV ← XSTATE_BV field from XSAVE header;
 TO_BE_SAVED ← RFBM AND XINUSE;
@@ -122,7 +122,6 @@ FOR i ← 2 TO 62
     FI;
 ENDFOR;
 XSTATE_BV field in XSAVE header ← (OLD_BV AND NOT RFBM) OR (XINUSE AND RFBM);
-
 ```
 
 ### Flags Affected
@@ -137,7 +136,6 @@ XSAVEOPT:
 void _xsaveopt( void * , unsigned __int64);
 XSAVEOPT:
 void _xsaveopt64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

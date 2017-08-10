@@ -2,7 +2,7 @@
 
 # FTST
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FTST - TEST
 <table>
@@ -77,15 +77,14 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 CASE (relation of operands) OF
     Not comparable:
-                C3, C2, C0 ← 111;
+                    C3, C2, C0 ← 111;
     ST(0) > 0.0:
-                C3, C2, C0 ← 000;
+                    C3, C2, C0 ← 000;
     ST(0) < 0.0:
-                C3, C2, C0 ← 001;
+                    C3, C2, C0 ← 001;
     ST(0) = 0.0:
-                C3, C2, C0 ← 100;
+                    C3, C2, C0 ← 100;
 ESAC;
-
 ```
 
 ### FPU Flags Affected

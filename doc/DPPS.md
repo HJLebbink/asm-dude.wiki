@@ -2,7 +2,7 @@
 
 # DPPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DPPS -  Dot Product of Packed Single Precision Floating-Point Values
 <table>
@@ -136,7 +136,6 @@ DEST[VLMAX-1:128] ← 0
 VDPPS (VEX.256 encoded version)
 DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
 DEST[255:128]←DP_Primitive(SRC1[255:128], SRC2[255:128]);
-
 ```
 
 ### Flags Affected
@@ -151,7 +150,6 @@ None
 __m128 _mm_dp_ps ( __m128 a, __m128 b, const int mask);
 VDPPS:
 __m256 _mm256_dp_ps ( __m256 a, __m256 b, const int mask);
-
 ```
 
 ### SIMD Floating-Point Exceptions

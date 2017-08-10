@@ -2,7 +2,7 @@
 
 # XGETBV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XGETBV - Get Value of Extended Control Register
 <table>
@@ -65,7 +65,6 @@ Use of any other value for ECX results in a general-protection (\#GP) exception.
 
 ```
 EDX:EAX ← XCR[ECX];
-
 ```
 
 ### Flags Affected
@@ -79,7 +78,6 @@ None.
 ```
 XGETBV:
 unsigned __int64 _xgetbv( unsigned int);
-
 ```
 
 ### Protected Mode Exceptions

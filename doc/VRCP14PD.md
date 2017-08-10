@@ -2,7 +2,7 @@
 
 # VRCP14PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
 <table>
@@ -130,8 +130,8 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
-            THEN DEST[i+63:i] ← APPROXIMATE(1.0/SRC[63:0]);
-            ELSE DEST[i+63:i] ← APPROXIMATE(1.0/SRC[i+63:i]);
+                THEN DEST[i+63:i] ← APPROXIMATE(1.0/SRC[63:0]);
+                ELSE DEST[i+63:i] ← APPROXIMATE(1.0/SRC[i+63:i]);
             FI;
     ELSE 
         IF *merging-masking*
@@ -139,12 +139,11 @@ FOR j ← 0 TO KL-1
             THEN *DEST[i+63:i] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            DEST[i+63:i] ← 0
+                DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -153,7 +152,6 @@ DEST[MAX_VL-1:VL] ← 0
 VRCP14PD __m512d _mm512_rcp14_pd( __m512d a);
 VRCP14PD __m512d _mm512_mask_rcp14_pd(__m512d s, __mmask8 k, __m512d a);
 VRCP14PD __m512d _mm512_maskz_rcp14_pd( __mmask8 k, __m512d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

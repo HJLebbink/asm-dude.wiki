@@ -2,7 +2,7 @@
 
 # RDRAND
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDRAND - Read Random Number
 <table>
@@ -92,7 +92,6 @@ IF HW_RND_GEN.ready = 1
         CF ← 0;
 FI
 OF, SF, ZF, AF, PF ← 0;
-
 ```
 
 ### Flags Affected
@@ -111,7 +110,6 @@ RDRAND:
  int _rdrand32_step( unsigned int * );
 RDRAND:
  int _rdrand64_step( unsigned __int64 *);
-
 ```
 
 ### Protected Mode Exceptions

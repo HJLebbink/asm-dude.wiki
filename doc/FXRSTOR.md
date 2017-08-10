@@ -2,7 +2,7 @@
 
 # FXRSTOR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXRSTOR - Restore x87 FPU, MMX, XMM, and MXCSR State
 <table>
@@ -82,7 +82,6 @@ IF 64-Bit Mode
 FI;
 x87 FPU and SIMD Floating-Point Exceptions
 None.
-
 ```
 
 ### Protected Mode Exceptions

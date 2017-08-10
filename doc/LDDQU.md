@@ -2,7 +2,7 @@
 
 # LDDQU
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LDDQU - Load Unaligned Integer 128 Bits
 <table>
@@ -107,7 +107,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[VLMAX-1:128] ← 0
 VLDDQU (VEX.256 encoded version)
 DEST[255:0] ← SRC[255:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -118,7 +117,6 @@ __m128i _mm_lddqu_si128 (__m128i * p);
 VLDDQU: __m256i _mm256_lddqu_si256 (__m256i * p);
 Numeric Exceptions
 None
-
 ```
 
 ### Other Exceptions

@@ -2,7 +2,7 @@
 
 # PSHUFW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSHUFW - Shuffle Packed Words
 <table>
@@ -64,7 +64,6 @@ DEST[15:0] ← (SRC >> (ORDER[1:0] * 16))[15:0];
 DEST[31:16] ← (SRC >> (ORDER[3:2] * 16))[15:0];
 DEST[47:32] ← (SRC >> (ORDER[5:4] * 16))[15:0];
 DEST[63:48] ← (SRC >> (ORDER[7:6] * 16))[15:0];
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -72,7 +71,6 @@ DEST[63:48] ← (SRC >> (ORDER[7:6] * 16))[15:0];
 ```
 PSHUFW:
 __m64 _mm_shuffle_pi16(__m64 a, int n)
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # XBEGIN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XBEGIN -  Transactional Begin
 <table>
@@ -70,20 +70,20 @@ IF RTM_NEST_COUNT < MAX_RTM_NEST_COUNT
         RTM_NEST_COUNT++
         IF RTM_NEST_COUNT = 1 THEN
             IF 64-bit Mode
-            THEN
-                    fallbackRIP ← RIP + SignExtend64(IMM)
+                THEN
+                        fallbackRIP ← RIP + SignExtend64(IMM)
                             (* RIP is instruction following XBEGIN instruction *)
-                ELSE
-                    fallbackEIP ← EIP + SignExtend32(IMM)
+                    ELSE
+                        fallbackEIP ← EIP + SignExtend32(IMM)
                             (* EIP is instruction following XBEGIN instruction *)
             FI;
             IF (64-bit mode)
-            THEN IF (fallbackRIP is not canonical)
-                THEN #GP(0)
-            FI;
-            ELSE IF (fallbackEIP outside code segment limit)
-                THEN #GP(0)
-            FI;
+                THEN IF (fallbackRIP is not canonical)
+                    THEN #GP(0)
+                FI;
+                ELSE IF (fallbackEIP outside code segment limit)
+                    THEN #GP(0)
+                FI;
             FI;
             RTM_ACTIVE ← 1
             Enter RTM Execution (* record register state, start tracking memory state*)
@@ -105,7 +105,6 @@ RTM_ABORT_PROCESSING:
             EIP ← fallbackEIP
     FI;
 END
-
 ```
 
 ### Flags Affected
@@ -118,7 +117,6 @@ None
 ```
 XBEGIN:
 unsigned int _xbegin( void );
-
 ```
 
 ### SIMD Floating-Point Exceptions

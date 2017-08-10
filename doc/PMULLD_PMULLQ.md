@@ -2,7 +2,7 @@
 
 # PMULLD / PMULLQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PMULLD / PMULLQ - Multiply Packed Integers and Store Low Result
 <table>
@@ -141,17 +141,17 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b == 1) AND (SRC2 *is memory*)
-            THEN Temp[127:0] ← SRC1[i+63:i] * SRC2[63:0]
-            ELSE Temp[127:0] ← SRC1[i+63:i] * SRC2[i+63:i]
+                THEN Temp[127:0] ← SRC1[i+63:i] * SRC2[63:0]
+                ELSE Temp[127:0] ← SRC1[i+63:i] * SRC2[i+63:i]
             FI;
             DEST[i+63:i] ← Temp[63:0]
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -162,17 +162,17 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask* THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN Temp[63:0] ← SRC1[i+31:i] * SRC2[31:0]
-            ELSE Temp[63:0] ← SRC1[i+31:i] * SRC2[i+31:i]
+                THEN Temp[63:0] ← SRC1[i+31:i] * SRC2[31:0]
+                ELSE Temp[63:0] ← SRC1[i+31:i] * SRC2[i+31:i]
             FI;
             DEST[i+31:i] ← Temp[31:0]
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            *DEST[i+31:i] remains unchanged*
-            ELSE 
+                *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -215,7 +215,6 @@ DEST[63:32] ← Temp1[31:0]
 DEST[95:64] ← Temp2[31:0]
 DEST[127:96] ← Temp3[31:0]
 DEST[MAX_VL-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -239,7 +238,6 @@ VPMULLQ __m256i _mm256_maskz_mullo_epi64( __mmask8 k, __m256i a, __m256i b);
 VPMULLQ __m128i _mm_mullo_epi64(__m128i a, __m128i b);
 VPMULLQ __m128i _mm_mask_mullo_epi64(__m128i s, __mmask8 k, __m128i a, __m128i b);
 VPMULLQ __m128i _mm_maskz_mullo_epi64( __mmask8 k, __m128i a, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

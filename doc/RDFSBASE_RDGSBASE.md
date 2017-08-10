@@ -2,7 +2,7 @@
 
 # RDFSBASE / RDGSBASE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDFSBASE / RDGSBASE - Read FS/GS Segment Base
 <table>
@@ -78,7 +78,6 @@ This instruction is supported only in 64-bit mode.
 
 ```
 DEST ← FS/GS segment base address;
-
 ```
 
 ### Flags Affected
@@ -98,7 +97,6 @@ RDGSBASE:
 unsigned int _readgsbase_u32(void );
 RDGSBASE:
 unsigned __int64 _readgsbase_u64(void );
-
 ```
 
 ### Protected Mode Exceptions

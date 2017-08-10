@@ -2,7 +2,7 @@
 
 # VMASKMOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VMASKMOV - Conditional SIMD Packed Loads and Stores
 <table>
@@ -183,7 +183,6 @@ IF (SRC1[63]) DEST[63:0] ← SRC2[63:0]
 IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
 IF (SRC1[191]) DEST[191:128] ← SRC2[191:128] 
 IF (SRC1[255]) DEST[255:192] ← SRC2[255:192] 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -197,7 +196,6 @@ __m128 _mm128_maskload_ps(float const *a, __m128i mask)
 void    _mm128_maskstore_ps(float *a, __m128i mask, __m128 b)
 __m128d _mm128_maskload_pd(double *a, __m128i mask);
 void    _mm128_maskstore_pd(double *a, __m128i mask, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

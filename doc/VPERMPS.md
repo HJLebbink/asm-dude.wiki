@@ -2,7 +2,7 @@
 
 # VPERMPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMPS - Permute Single-Precision Floating-Point Elements
 <table>
@@ -127,10 +127,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
@@ -146,7 +146,6 @@ DEST[191:160] ←(SRC2[255:0] >> (SRC1[162:160] * 32))[31:0];
 DEST[223:192] ←(SRC2[255:0] >> (SRC1[194:192] * 32))[31:0];
 DEST[255:224] ←(SRC2[255:0] >> (SRC1[226:224] * 32))[31:0];
 DEST[MAX_VL-1:256] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -158,7 +157,6 @@ VPERMPS __m512 _mm512_maskz_permutexvar_ps( __mmask16 k, __m512i i, __m512 a);
 VPERMPS __m256 _mm256_permutexvar_ps(__m256 i, __m256 a);
 VPERMPS __m256 _mm256_mask_permutexvar_ps(__m256 s, __mmask8 k, __m256 i, __m256 a);
 VPERMPS __m256 _mm256_maskz_permutexvar_ps( __mmask8 k, __m256 i, __m256 a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # RDMSR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDMSR - Read from Model Specific Register
 <table>
@@ -79,7 +79,6 @@ VMX non-root operation.
 
 ```
 EDX:EAX ← MSR[ECX];
-
 ```
 
 ### Flags Affected

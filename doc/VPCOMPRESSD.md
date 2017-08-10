@@ -2,7 +2,7 @@
 
 # VPCOMPRESSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCOMPRESSD - Store Sparse Packed Doubleword Integer Values into Dense Memory/Register
 <table>
@@ -110,7 +110,6 @@ IF *merging-masking*
         ELSE DEST[VL-1:k] ← 0
 FI
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -125,7 +124,6 @@ VPCOMPRESSD void _mm256_mask_compressstoreu_epi32(void * a, __mmask8 c, __m256i 
 VPCOMPRESSD __m128i _mm_mask_compress_epi32(__m128i s, __mmask8 c, __m128i a);
 VPCOMPRESSD __m128i _mm_maskz_compress_epi32( __mmask8 c, __m128i a);
 VPCOMPRESSD void _mm_mask_compressstoreu_epi32(void * a, __mmask8 c, __m128i s);
-
 ```
 
 ### SIMD Floating-Point Exceptions

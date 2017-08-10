@@ -2,7 +2,7 @@
 
 # STMXCSR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STMXCSR - Store MXCSR Register State
 <table>
@@ -64,14 +64,12 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 ```
 m32 ← MXCSR;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 _mm_getcsr(void)
-
 ```
 
 ### SIMD Floating-Point Exceptions

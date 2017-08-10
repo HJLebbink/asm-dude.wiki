@@ -2,7 +2,7 @@
 
 # FCOS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCOS -  Cosine
 <table>
@@ -93,7 +93,6 @@ THEN
 ELSE (* Source operand is out-of-range *)
     C2 ← 1;
 FI;
-
 ```
 
 ### FPU Flags Affected

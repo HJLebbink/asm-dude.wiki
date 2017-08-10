@@ -2,7 +2,7 @@
 
 # OUTS / OUTSB / OUTSW / OUTSD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 OUTS / OUTSB / OUTSW / OUTSD - Output String to Port
 <table>
@@ -141,9 +141,9 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
     THEN (* Protected mode with CPL > IOPL or virtual-8086 mode *)
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
-            #GP(0);
+                #GP(0);
             ELSE (* I/O operation is allowed *) 
-            DEST ← SRC; (* Writes to I/O port *)
+                DEST ← SRC; (* Writes to I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode or 64-Bit Mode with CPL ≤ IOPL *)
         DEST ← SRC; (* Writes to I/O port *)
@@ -152,75 +152,74 @@ Byte transfer:
     IF 64-bit mode
         Then
             IF 64-Bit Address Size 
-            THEN 
-                IF DF = 0
-                    THEN RSI ← RSI RSI + 1; 
-                    ELSE RSI ← RSI or – 1; 
-                FI;
-            ELSE (* 32-Bit Address Size *)
-                IF DF = 0
-                    THEN 
+                THEN 
+                    IF DF = 0
+                        THEN RSI ← RSI RSI + 1; 
+                        ELSE RSI ← RSI or – 1; 
+                    FI;
+                ELSE (* 32-Bit Address Size *)
+                    IF DF = 0
+                        THEN 
                             ESI ← ESI + 1; 
-                    ELSE 
+                        ELSE 
                             ESI ← ESI – 1; 
-                FI;
+                    FI;
             FI;
         ELSE 
             IF DF = 0
-            THEN 
-                    (E)SI ← (E)SI + 1; 
-            ELSE (E)SI ← (E)SI – 1; 
+                THEN 
+                        (E)SI ← (E)SI + 1; 
+                ELSE (E)SI ← (E)SI – 1; 
             FI;
     FI;
 Word transfer:
     IF 64-bit mode
         Then
             IF 64-Bit Address Size 
-            THEN 
-                IF DF = 0
-                    THEN RSI ← RSI RSI + 2; 
-                    ELSE RSI ← RSI or – 2; 
-                FI;
-            ELSE (* 32-Bit Address Size *)
-                IF DF = 0
-                    THEN 
+                THEN 
+                    IF DF = 0
+                        THEN RSI ← RSI RSI + 2; 
+                        ELSE RSI ← RSI or – 2; 
+                    FI;
+                ELSE (* 32-Bit Address Size *)
+                    IF DF = 0
+                        THEN 
                             ESI ← ESI + 2; 
-                    ELSE 
+                        ELSE 
                             ESI ← ESI – 2; 
-                FI;
+                    FI;
             FI;
         ELSE 
             IF DF = 0
-            THEN 
-                    (E)SI ← (E)SI + 2; 
-            ELSE (E)SI ← (E)SI – 2; 
+                THEN 
+                        (E)SI ← (E)SI + 2; 
+                ELSE (E)SI ← (E)SI – 2; 
             FI;
     FI;
 Doubleword transfer:
     IF 64-bit mode
         Then
             IF 64-Bit Address Size 
-            THEN 
-                IF DF = 0
-                    THEN RSI ← RSI RSI + 4; 
-                    ELSE RSI ← RSI or – 4; 
-                FI;
-            ELSE (* 32-Bit Address Size *)
-                IF DF = 0
-                    THEN 
+                THEN 
+                    IF DF = 0
+                        THEN RSI ← RSI RSI + 4; 
+                        ELSE RSI ← RSI or – 4; 
+                    FI;
+                ELSE (* 32-Bit Address Size *)
+                    IF DF = 0
+                        THEN 
                             ESI ← ESI + 4; 
-                    ELSE 
+                        ELSE 
                             ESI ← ESI – 4; 
-                FI;
+                    FI;
             FI;
         ELSE 
             IF DF = 0
-            THEN 
-                    (E)SI ← (E)SI + 4; 
-            ELSE (E)SI ← (E)SI – 4; 
+                THEN 
+                        (E)SI ← (E)SI + 4; 
+                ELSE (E)SI ← (E)SI – 4; 
             FI;
     FI;
-
 ```
 
 ### Flags Affected

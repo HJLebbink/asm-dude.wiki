@@ -2,7 +2,7 @@
 
 # FCMOVcc
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCMOVcc - Floating-Point Conditional Move
 <table>
@@ -103,7 +103,6 @@ able in earlier IA-32 processors.
 IF condition TRUE
     THEN ST(0) ← ST(i);
 FI;
-
 ```
 
 ### FPU Flags Affected

@@ -2,7 +2,7 @@
 
 # MOVS / MOVSB / MOVSW / MOVSD / MOVSQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVS / MOVSB / MOVSW / MOVSD / MOVSQ - Move Data from String to String
 \
@@ -217,7 +217,6 @@ IF (Byte move)
             (R|E)DI ← (R|E)DI – 8; 
         FI;
 FI;
-
 ```
 
 ### Flags Affected

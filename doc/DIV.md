@@ -2,7 +2,7 @@
 
 # DIV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 DIV - Unsigned Divide
 <table>
@@ -150,41 +150,40 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         IF temp > FFH
             THEN #DE; (* Divide error *) 
             ELSE
-            AL ← temp;
-            AH ← AX MOD SRC;
+                AL ← temp;
+                AH ← AX MOD SRC;
         FI;
     ELSE IF OperandSize = 16 (* Doubleword/word operation *)
         THEN
             temp ← DX:AX / SRC;
             IF temp > FFFFH
-            THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *) 
             ELSE
-            AX ← temp;
-            DX ← DX:AX MOD SRC;
+                AX ← temp;
+                DX ← DX:AX MOD SRC;
             FI;
         FI;
     ELSE IF Operandsize = 32 (* Quadword/doubleword operation *)
         THEN
             temp ← EDX:EAX / SRC;
             IF temp > FFFFFFFFH
-            THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *) 
             ELSE
-            EAX ← temp;
-            EDX ← EDX:EAX MOD SRC;
+                EAX ← temp;
+                EDX ← EDX:EAX MOD SRC;
             FI;
         FI;
     ELSE IF 64-Bit Mode and Operandsize = 64 (* Doublequadword/quadword operation *)
         THEN
             temp ← RDX:RAX / SRC;
             IF temp > FFFFFFFFFFFFFFFFH
-            THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *) 
             ELSE
-            RAX ← temp;
-            RDX ← RDX:RAX MOD SRC;
+                RAX ← temp;
+                RDX ← RDX:RAX MOD SRC;
             FI;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

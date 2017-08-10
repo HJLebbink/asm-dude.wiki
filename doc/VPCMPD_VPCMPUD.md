@@ -2,7 +2,7 @@
 
 # VPCMPD / VPCMPUD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCMPD / VPCMPUD - Compare Packed Integer Values into Mask
 <table>
@@ -115,14 +115,14 @@ FOR j ← 0 TO KL-1
     IF k2[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN CMP ← SRC1[i+31:i] OP SRC2[31:0];
-            ELSE CMP ← SRC1[i+31:i] OP SRC2[i+31:i];
+                THEN CMP ← SRC1[i+31:i] OP SRC2[31:0];
+                ELSE CMP ← SRC1[i+31:i] OP SRC2[i+31:i];
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
                             ; zeroing-masking onlyFI;
-            DEST[j] ← 0
+                DEST[j] ← 0
         ELSE 
     FI;
 ENDFOR
@@ -134,19 +134,18 @@ FOR j ← 0 TO KL-1
     IF k2[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN CMP ← SRC1[i+31:i] OP SRC2[31:0];
-            ELSE CMP ← SRC1[i+31:i] OP SRC2[i+31:i];
+                THEN CMP ← SRC1[i+31:i] OP SRC2[31:0];
+                ELSE CMP ← SRC1[i+31:i] OP SRC2[i+31:i];
             FI;
             IF CMP = TRUE
-            THEN DEST[j] ← 1;
-            ELSE DEST[j] ← 0; FI;
-            DEST[j] ← 0
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] ← 0
         ELSE 
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -176,7 +175,6 @@ VPCMPUD __mmask8 _mm_cmp_epu32_mask( __m128i a, __m128i b, int imm);
 VPCMPUD __mmask8 _mm_mask_cmp_epu32_mask(__mmask8 k, __m128i a, __m128i b, int imm);
 VPCMPUD __mmask8 _mm_cmp[eq|ge|gt|le|lt|neq]_epu32_mask( __m128i a, __m128i b);
 VPCMPUD __mmask8 _mm_mask_cmp[eq|ge|gt|le|lt|neq]_epu32_mask(__mmask8 k, __m128i a, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

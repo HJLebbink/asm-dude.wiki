@@ -2,7 +2,7 @@
 
 # IRET / IRETD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 IRET / IRETD - Interrupt Return
 <table>
@@ -151,18 +151,18 @@ RETURN-FROM-VIRTUAL-8086-MODE:
     IF IOPL = 3 (* Virtual mode: PE = 1, VM = 1, IOPL = 3 *)
         THEN IF OperandSize = 32
             THEN
-            EIP ← Pop();
-            CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
-            EFLAGS ← Pop();
-            (* VM, IOPL,VIP and VIF EFLAG bits not modified by pop *)
-            IF EIP not within CS limit
-                THEN #GP(0); FI;
+                EIP ← Pop();
+                CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
+                EFLAGS ← Pop();
+                (* VM, IOPL,VIP and VIF EFLAG bits not modified by pop *)
+                IF EIP not within CS limit
+                    THEN #GP(0); FI;
             ELSE (* OperandSize = 16 *)
-            EIP ← Pop(); (* 16-bit pop; clear upper 16 bits *)
-            CS ← Pop(); (* 16-bit pop *)
-            EFLAGS[15:0] ← Pop(); (* IOPL in EFLAGS not modified by pop *)
-            IF EIP not within CS limit
-                THEN #GP(0); FI;
+                EIP ← Pop(); (* 16-bit pop; clear upper 16 bits *)
+                CS ← Pop(); (* 16-bit pop *)
+                EFLAGS[15:0] ← Pop(); (* IOPL in EFLAGS not modified by pop *)
+                IF EIP not within CS limit
+                    THEN #GP(0); FI;
             FI;
         ELSE 
             #GP(0); (* Trap to virtual-8086 monitor: PE = 1, VM = 1, IOPL < 3 *)
@@ -227,10 +227,10 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     IF new mode ≠ 64-Bit Mode
         THEN
             IF EIP is not within CS limit
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
         ELSE (* new mode = 64-bit mode *)
             IF RIP is non-canonical
-                THEN #GP(0); FI;
+                    THEN #GP(0); FI;
     FI;
     EFLAGS (CF, PF, AF, ZF, SF, TF, DF, OF, NT) ← tempEFLAGS;
     IF OperandSize = 32 or or OperandSize = 64
@@ -241,15 +241,15 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
         THEN
             EFLAGS(IOPL) ← tempEFLAGS;
             IF OperandSize = 32 or OperandSize = 64
-            THEN EFLAGS(VIF, VIP) ← tempEFLAGS; FI;
+                THEN EFLAGS(VIF, VIP) ← tempEFLAGS; FI;
     FI;
     CPL ← CS(RPL);
     FOR each SegReg in (ES, FS, GS, and DS)
         DO
             tempDesc ← descriptor cache for SegReg (* hidden part of segment register *)
             IF tempDesc(DPL) < CPL AND tempDesc(Type) is data or non-conforming code
-            THEN (* Segment register invalid *)
-                SegReg ← NULL;
+                THEN (* Segment register invalid *)
+                    SegReg ← NULL;
             FI;
         OD;
 END;
@@ -257,10 +257,10 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL: (* PE = 1, RPL = CPL *)
     IF new mode ≠ 64-Bit Mode
         THEN
             IF EIP is not within CS limit
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
         ELSE (* new mode = 64-bit mode *)
             IF RIP is non-canonical
-                THEN #GP(0); FI;
+                    THEN #GP(0); FI;
     FI;
     EFLAGS (CF, PF, AF, ZF, SF, TF, DF, OF, NT) ← tempEFLAGS;
     IF OperandSize = 32 or OperandSize = 64
@@ -272,7 +272,7 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL: (* PE = 1, RPL = CPL *)
  
              EFLAGS(IOPL) ← tempEFLAGS;
              IF OperandSize = 32 or OperandSize = 64
-            THEN EFLAGS(VIF, VIP) ← tempEFLAGS; FI;
+                THEN EFLAGS(VIF, VIP) ← tempEFLAGS; FI;
  
     FI;
 END;
@@ -286,37 +286,36 @@ IA-32e-MODE:
             tempEFLAGS ← Pop();
         ELSE IF OperandSize = 16 
             THEN
-            EIP ← Pop(); (* 16-bit pop; clear upper bits *)
-            CS ← Pop(); (* 16-bit pop *)
-            tempEFLAGS ← Pop(); (* 16-bit pop; clear upper bits *)
+                EIP ← Pop(); (* 16-bit pop; clear upper bits *)
+                CS ← Pop(); (* 16-bit pop *)
+                tempEFLAGS ← Pop(); (* 16-bit pop; clear upper bits *)
             FI;
         ELSE (* OperandSize = 64 *)
             THEN
-                RIP ← Pop();
-                CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
-                tempRFLAGS ← Pop();
+                    RIP ← Pop();
+                    CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
+                    tempRFLAGS ← Pop();
     FI;
     IF CS.RPL > CPL
         THEN GOTO RETURN-TO-OUTER-PRIVILEGE-LEVEL;
         ELSE
             IF instruction began in 64-Bit Mode
-            THEN
-                IF OperandSize = 32
-                    THEN
-                        ESP ← Pop();
-                        SS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
-                ELSE IF OperandSize = 16 
-                    THEN
-                        ESP ← Pop(); (* 16-bit pop; clear upper bits *)
-                        SS ← Pop(); (* 16-bit pop *)
-                    ELSE (* OperandSize = 64 *)
-                        RSP ← Pop();
-                        SS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
-                FI;
+                THEN
+                    IF OperandSize = 32
+                        THEN
+                            ESP ← Pop();
+                            SS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
+                    ELSE IF OperandSize = 16 
+                        THEN
+                            ESP ← Pop(); (* 16-bit pop; clear upper bits *)
+                            SS ← Pop(); (* 16-bit pop *)
+                        ELSE (* OperandSize = 64 *)
+                            RSP ← Pop();
+                            SS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
+                    FI;
             FI;
             GOTO RETURN-TO-SAME-PRIVILEGE-LEVEL; FI;
 END;
-
 ```
 
 ### Flags Affected

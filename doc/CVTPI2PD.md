@@ -2,7 +2,7 @@
 
 # CVTPI2PD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTPI2PD - Convert Packed Dword Integers to Packed Double-Precision FP Values
 <table>
@@ -68,7 +68,6 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 ```
 DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0]);
 DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32]);
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -76,7 +75,6 @@ DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32]);
 ```
 CVTPI2PD:
 __m128d _mm_cvtpi32_pd(__m64 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

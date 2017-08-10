@@ -2,7 +2,7 @@
 
 # SHA1RNDS4
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1RNDS4 - Perform Four Rounds of SHA1 Operation
 <table>
@@ -86,14 +86,12 @@ DEST[127:96] ← A_4;
 DEST[95:64] ← B_4; 
 DEST[63:32] ← C_4; 
 DEST[31:0] ← D_4; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA1RNDS4: __m128i _mm_sha1rnds4_epu32(__m128i, __m128i, const int);
-
 ```
 
 ### Flags Affected

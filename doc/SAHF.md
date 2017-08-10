@@ -2,7 +2,7 @@
 
 # SAHF
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SAHF - Store AH into Flags
 <table>
@@ -61,14 +61,13 @@ IF IA-64 Mode
     THEN
         IF CPUID.80000001H.ECX[0] = 1;
             THEN
-            RFLAGS(SF:ZF:0:AF:0:PF:1:CF) ← AH;
+                RFLAGS(SF:ZF:0:AF:0:PF:1:CF) ← AH;
             ELSE
-            #UD;
+                #UD;
         FI
     ELSE
         EFLAGS(SF:ZF:0:AF:0:PF:1:CF) ← AH;
 FI;
-
 ```
 
 ### Flags Affected

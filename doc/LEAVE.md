@@ -2,7 +2,7 @@
 
 # LEAVE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LEAVE - High Level Procedure Exit
 <table>
@@ -94,7 +94,6 @@ IF OperandSize = 32
     ELSE IF OperandSize = 16
         THEN BP ← Pop(); FI;
 FI;
-
 ```
 
 ### Flags Affected

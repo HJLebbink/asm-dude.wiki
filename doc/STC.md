@@ -2,7 +2,7 @@
 
 # STC
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STC - Set Carry Flag
 <table>
@@ -52,7 +52,6 @@ Sets the CF flag in the EFLAGS register. Operation is the same in all modes.
 
 ```
 CF ← 1;
-
 ```
 
 ### Flags Affected

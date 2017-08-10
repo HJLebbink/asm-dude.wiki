@@ -2,7 +2,7 @@
 
 # MOVNTQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTQ - Store of Quadword Using Non-Temporal Hint
 <table>
@@ -69,7 +69,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 DEST ← SRC;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -77,7 +76,6 @@ DEST ← SRC;
 ```
 MOVNTQ:
 void _mm_stream_pi(__m64 * p, __m64 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # ENTER
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ENTER - Make Stack Frame for Procedure Parameters
 <table>
@@ -128,29 +128,29 @@ IF (NestingLevel > 1)
     THEN FOR i ← 1 to (NestingLevel - 1)
         DO 
             IF (OperandSize = 64)
-            THEN
-                RBP ← RBP - 8;
-                Push([RBP]); (* Quadword push *)
-            ELSE IF OperandSize = 32
                 THEN
+                    RBP ← RBP - 8;
+                    Push([RBP]); (* Quadword push *)
+                ELSE IF OperandSize = 32
+                    THEN
+                        IF StackSize = 32
+                            EBP ← EBP - 4;
+                            Push([EBP]); (* Doubleword push *)
+                        ELSE (* StackSize = 16 *)
+                            BP ← BP - 4;
+                            Push([BP]); (* Doubleword push *)
+                        FI;
+                    FI;
+                ELSE (* OperandSize = 16 *)
                     IF StackSize = 32
-                        EBP ← EBP - 4;
-                        Push([EBP]); (* Doubleword push *)
-                    ELSE (* StackSize = 16 *)
-                        BP ← BP - 4;
-                        Push([BP]); (* Doubleword push *)
+                        THEN
+                            EBP ← EBP - 2;
+                            Push([EBP]); (* Word push *)
+                        ELSE (* StackSize = 16 *)
+                            BP ← BP - 2;
+                            Push([BP]); (* Word push *)
                     FI;
                 FI;
-            ELSE (* OperandSize = 16 *)
-                IF StackSize = 32
-                    THEN
-                        EBP ← EBP - 2;
-                        Push([EBP]); (* Word push *)
-                    ELSE (* StackSize = 16 *)
-                        BP ← BP - 2;
-                        Push([BP]); (* Word push *)
-                FI;
-            FI;
     OD;
 FI;
 IF (OperandSize = 64) (* nestinglevel 1 *)
@@ -176,7 +176,6 @@ IF 64-Bit Mode (StackSize = 64)
             SP ← SP − AllocSize;
 FI;
 END;
-
 ```
 
 ### Flags Affected

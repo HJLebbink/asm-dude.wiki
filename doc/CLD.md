@@ -2,7 +2,7 @@
 
 # CLD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CLD - Clear Direction Flag
 <table>
@@ -53,7 +53,6 @@ ters (ESI and/or EDI). Operation is the same in all modes.
 
 ```
 DF ← 0;
-
 ```
 
 ### Flags Affected

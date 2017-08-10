@@ -2,7 +2,7 @@
 
 # STR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 STR - Store Task Register
 <table>
@@ -63,7 +63,6 @@ The STR instruction is useful only in operating-system software. It can only be 
 
 ```
 DEST ← TR(SegmentSelector);
-
 ```
 
 ### Flags Affected

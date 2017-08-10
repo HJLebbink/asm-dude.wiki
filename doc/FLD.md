@@ -2,7 +2,7 @@
 
 # FLD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FLD - Load Floating Point Value
 <table>
@@ -72,7 +72,6 @@ IF SRC is memory-operand
     ELSE (* SRC is ST(i) *)
         ST(0) ← temp;
 FI;
-
 ```
 
 ### FPU Flags Affected

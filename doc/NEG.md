@@ -2,7 +2,7 @@
 
 # NEG
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 NEG - Two's Complement Negation
 <table>
@@ -97,7 +97,6 @@ IF DEST = 0
     ELSE CF ← 1; 
 FI;
 DEST ← [– (DEST)]
-
 ```
 
 ### Flags Affected

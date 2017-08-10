@@ -2,7 +2,7 @@
 
 # VCVTQQ2PS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTQQ2PS - Convert Packed Quadword Integers to Packed Single-Precision Floating-Point
 Values
@@ -71,10 +71,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[k+31:k] remains unchanged*
-            ELSE 
+                THEN *DEST[k+31:k] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[k+31:k] ← 0
+                    DEST[k+31:k] ← 0
             FI
     FI;
 ENDFOR
@@ -87,25 +87,24 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b == 1) 
-            THEN
-                DEST[k+31:k] ←
+                THEN
+                    DEST[k+31:k] ←
             Convert_QuadInteger_To_Single_Precision_Floating_Point(SRC[63:0])
-            ELSE 
-                DEST[k+31:k] ←
+                ELSE 
+                    DEST[k+31:k] ←
             Convert_QuadInteger_To_Single_Precision_Floating_Point(SRC[i+63:i])
             FI;
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[k+31:k] remains unchanged*
-            ELSE 
+                THEN *DEST[k+31:k] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[k+31:k] ← 0
+                    DEST[k+31:k] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL/2] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -123,7 +122,6 @@ VCVTQQ2PS __m128 _mm256_maskz_cvtepi64_ps( __mmask8 k, __m256i a);
 VCVTQQ2PS __m128 _mm_cvtepi64_ps( __m128i a);
 VCVTQQ2PS __m128 _mm_mask_cvtepi64_ps( __m128 s, __mmask8 k, __m128i a);
 VCVTQQ2PS __m128 _mm_maskz_cvtepi64_ps( __mmask8 k, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

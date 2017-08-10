@@ -2,7 +2,7 @@
 
 # VPERMILPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Values
 <table>
@@ -250,8 +250,8 @@ FOR j ← 0 TO KL-1
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
         ELSE 
             IF *merging-masking*
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE DEST[i+31:i] ← 0
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE DEST[i+31:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
@@ -307,8 +307,8 @@ FOR j ← 0 TO KL-1
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
         ELSE 
             IF *merging-masking*
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE DEST[i+31:i] ← 0
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE DEST[i+31:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
@@ -330,7 +330,6 @@ DEST[63:32] ←Select4(SRC1[127:0], SRC2[33:32]);
 DEST[95:64] ←Select4(SRC1[127:0], SRC2[65:64]);
 DEST[127:96] ←Select4(SRC1[127:0], SRC2[97:96]);
 DEST[MAX_VL-1:128]←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -354,7 +353,6 @@ VPERMILPS __m128 _mm_permute_ps (__m128 a, int control);
 VPERMILPS __m256 _mm256_permute_ps (__m256 a, int control);
 VPERMILPS __m128 _mm_permutevar_ps (__m128 a, __m128i control);
 VPERMILPS __m256 _mm256_permutevar_ps (__m256 a, __m256i control);
-
 ```
 
 ### SIMD Floating-Point Exceptions

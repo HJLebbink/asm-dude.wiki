@@ -2,7 +2,7 @@
 
 # MOVNTDQA
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
 <table>
@@ -147,7 +147,6 @@ DEST[255:0] ← SRC[255:0]
 DEST[MAX_VL-1:256] ← 0
 VMOVNTDQA (EVEX.512 encoded form)
 DEST[511:0] ← SRC[511:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -156,7 +155,6 @@ DEST[511:0] ← SRC[511:0]
 VMOVNTDQA __m512i _mm512_stream_load_si512(void * p);
 MOVNTDQA __m128i _mm_stream_load_si128 (__m128i *p);
 VMOVNTDQA __m256i _mm_stream_load_si256 (__m256i *p);
-
 ```
 
 ### SIMD Floating-Point Exceptions

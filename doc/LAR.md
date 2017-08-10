@@ -2,7 +2,7 @@
 
 # LAR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LAR - Load Access Rights Byte
 <table>
@@ -130,13 +130,12 @@ IF Offset(SRC) > descriptor table limit
         and (CPL > DPL) or (RPL > DPL)
         or SegmentDescriptor(Type) is not valid for instruction
             THEN
-            ZF ← 0;
+                ZF ← 0;
             ELSE
-            DEST ← access rights from SegmentDescriptor as given in Description section;
-            ZF ← 1;
+                DEST ← access rights from SegmentDescriptor as given in Description section;
+                ZF ← 1;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

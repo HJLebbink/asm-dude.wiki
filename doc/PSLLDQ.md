@@ -2,7 +2,7 @@
 
 # PSLLDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PSLLDQ - Shift Double Quadword Left Logical
 <table>
@@ -137,7 +137,6 @@ TEMP ← COUNT
 IF (TEMP > 15) THEN TEMP ← 16; FI
 DEST ← DEST << (TEMP * 8)
 DEST[VLMAX-1:128] (Unmodified)
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -146,7 +145,6 @@ DEST[VLMAX-1:128] (Unmodified)
 (V)PSLLDQ:__m128i _mm_slli_si128 ( __m128i a, int imm)
 VPSLLDQ:__m256i _mm256_slli_si256 ( __m256i a, const int imm)
 VPSLLDQ __m512i _mm512_bslli_epi128 ( __m512i a, const int imm)
-
 ```
 
 ### Flags Affected

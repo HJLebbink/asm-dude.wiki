@@ -2,7 +2,7 @@
 
 # SYSENTER
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SYSENTER - Fast System Call
 <table>
@@ -172,7 +172,6 @@ SS.B ← 1;
                             (* 32-bit stack segment*)
 SS.G ← 1;
                             (* 4-KByte granularity *)
-
 ```
 
 ### Flags Affected

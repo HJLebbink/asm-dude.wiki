@@ -2,7 +2,7 @@
 
 # LOCK
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LOCK - Assert LOCK# Signal Prefix
 <table>
@@ -83,7 +83,6 @@ tion on locking of caches.
 
 ```
 AssertLOCK#(DurationOfAccompaningInstruction);
-
 ```
 
 ### Flags Affected

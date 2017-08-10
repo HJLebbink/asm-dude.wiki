@@ -2,7 +2,7 @@
 
 # VRSQRT14SD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRSQRT14SD - Compute Approximate Reciprocal of Square Root of Scalar Float64 Value
 <table>
@@ -78,7 +78,7 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
@@ -122,7 +122,6 @@ DEST[MAX_VL-1:128] ← 0
 	</tr>
 </table>
 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -131,7 +130,6 @@ DEST[MAX_VL-1:128] ← 0
 VRSQRT14SD __m128d _mm_rsqrt14_sd( __m128d a, __m128d b);
 VRSQRT14SD __m128d _mm_mask_rsqrt14_sd(__m128d s, __mmask8 k, __m128d a, __m128d b);
 VRSQRT14SD __m128d _mm_maskz_rsqrt14_sd( __mmask8d m, __m128d a, __m128d b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

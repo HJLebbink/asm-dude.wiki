@@ -2,7 +2,7 @@
 
 # VPCONFLICTD / Q
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPCONFLICTD / Q - Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
 Memory/ Register
@@ -109,9 +109,9 @@ FOR j ← 0 TO KL-1
         FOR k ← 0 TO j-1
             m ← k*32
             IF ((SRC[i+31:i] = SRC[m+31:m])) THEN 
-            DEST[i+k] ← 1
+                DEST[i+k] ← 1
             ELSE 
-            DEST[i+k] ← 0
+                DEST[i+k] ← 0
             FI
         ENDFOR
         DEST[i+31:i+j] ← 0
@@ -132,9 +132,9 @@ FOR j ← 0 TO KL-1
         FOR k ← 0 TO j-1
             m ← k*64
             IF ((SRC[i+63:i] = SRC[m+63:m])) THEN 
-            DEST[i+k] ← 1
+                DEST[i+k] ← 1
             ELSE 
-            DEST[i+k] ← 0
+                DEST[i+k] ← 0
             FI
         ENDFOR
         DEST[i+63:i+j] ← 0
@@ -147,7 +147,6 @@ FOR j ← 0 TO KL-1
     FI
 ENDFOR
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -171,7 +170,6 @@ VPCONFLICTD __m128i _mm_maskz_conflict_epi32(__mmask8 m, __m128i a);
 VPCONFLICTQ __m128i _mm_conflict_epi64( __m128i a);
 VPCONFLICTQ __m128i _mm_mask_conflict_epi64(__m128i s, __mmask8 m, __m128i a);
 VPCONFLICTQ __m128i _mm_maskz_conflict_epi64(__mmask8 m, __m128i a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

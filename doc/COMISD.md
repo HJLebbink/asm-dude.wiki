@@ -2,7 +2,7 @@
 
 # COMISD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 COMISD - Compare Scalar Ordered Double-Precision Floating-Point Values and Set EFLAGS
 <table>
@@ -95,7 +95,6 @@ RESULT ←OrderedCompare(DEST[63:0] <> SRC[63:0]) {
     EQUAL: ZF,PF,CF ← 100;
 ESAC;
 OF, AF, SF ←0; }
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -108,7 +107,6 @@ VCOMISD int _mm_comile_sd (__m128d a, __m128d b)
 VCOMISD int _mm_comigt_sd (__m128d a, __m128d b)
 VCOMISD int _mm_comige_sd (__m128d a, __m128d b)
 VCOMISD int _mm_comineq_sd (__m128d a, __m128d b)
-
 ```
 
 ### SIMD Floating-Point Exceptions

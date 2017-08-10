@@ -2,7 +2,7 @@
 
 # PBLENDW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PBLENDW -  Blend Packed Words
 <table>
@@ -153,7 +153,6 @@ IF (imm8[6] == 1) THEN DEST[239:224] ← SRC2[239:224]
 ELSE DEST[239:224] ← SRC1[239:224]
 IF (imm8[7] == 1) THEN DEST[255:240] ← SRC2[255:240]
 ELSE DEST[255:240] ← SRC1[255:240]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -163,7 +162,6 @@ ELSE DEST[255:240] ← SRC1[255:240]
  __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
 VPBLENDW:
 __m256i _mm256_blend_epi16 (__m256i v1, __m256i v2, const int mask)
-
 ```
 
 ### Flags Affected

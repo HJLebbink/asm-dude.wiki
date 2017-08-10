@@ -2,7 +2,7 @@
 
 # RORX
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RORX -  Rotate Right Logical Without Affecting Flags
 <table>
@@ -68,7 +68,6 @@ ELSEIF (OperandSize = 64 )
     y ← imm8 AND 3FH;
     DEST ← (SRC >> y) | (SRC << (64-y));
 ENDIF
-
 ```
 
 ### Flags Affected
@@ -81,7 +80,6 @@ None
 
 ```
 Auto-generated from high-level language.
-
 ```
 
 ### SIMD Floating-Point Exceptions

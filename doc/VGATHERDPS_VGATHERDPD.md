@@ -2,7 +2,7 @@
 
 # VGATHERDPS / VGATHERDPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VGATHERDPS / VGATHERDPD - Gather Packed Single, Packed Double with Signed Dword
 <table>
@@ -145,7 +145,7 @@ FOR j ← 0 TO KL-1
     IF k1[j] 
         THEN DEST[i+31:i] ← 
             MEM[BASE_ADDR +
-                SignExtend(VINDEX[i+31:i]) * SCALE + DISP]
+                    SignExtend(VINDEX[i+31:i]) * SCALE + DISP]
             k1[j] ← 0
         ELSE *DEST[i+31:i] ← remains unchanged*
     FI;
@@ -159,14 +159,13 @@ FOR j ← 0 TO KL-1
     k ← j * 32
     IF k1[j] 
         THEN DEST[i+63:i] ← MEM[BASE_ADDR +
-                SignExtend(VINDEX[k+31:k]) * SCALE + DISP]
+                    SignExtend(VINDEX[k+31:k]) * SCALE + DISP]
             k1[j] ← 0
         ELSE *DEST[i+63:i] ← remains unchanged*
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 DEST[MAX_VL-1:VL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -180,7 +179,6 @@ VGATHERDPS __m512 _mm512_i32gather_ps( __m512i vdx, void * base, int scale);
 VGATHERDPS __m512 _mm512_mask_i32gather_ps(__m512 s, __mmask16 k, __m512i vdx, void * base, int scale);
 VGATHERDPS __m256 _mm256_mmask_i32gather_ps(__m256 s, __mmask8 k, __m256i vdx, void * base, int scale);
 GATHERDPS __m128 _mm_mmask_i32gather_ps(__m128 s, __mmask8 k, __m128i vdx, void * base, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

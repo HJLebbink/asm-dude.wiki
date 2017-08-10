@@ -2,7 +2,7 @@
 
 # ANDN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ANDN -  Logical AND NOT
 <table>
@@ -63,7 +63,6 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 DEST ← (NOT SRC1) bitwiseAND SRC2;
 SF ← DEST[OperandSize -1];
 ZF ← (DEST = 0);
-
 ```
 
 ### Flags Affected
@@ -76,7 +75,6 @@ SF and ZF are updated based on result. OF and CF flags are cleared. AF and PF fl
 
 ```
 Auto-generated from high-level language.
-
 ```
 
 ### SIMD Floating-Point Exceptions

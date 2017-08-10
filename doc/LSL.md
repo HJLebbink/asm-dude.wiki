@@ -2,7 +2,7 @@
 
 # LSL
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 LSL - Load Segment Limit
 <table>
@@ -136,16 +136,15 @@ or Segment type is not valid for instruction
         ELSE
             temp ← SegmentLimit([SRC]);
             IF (G ← 1)
-            THEN temp ← ShiftLeft(12, temp) OR 00000FFFH;
+                THEN temp ← ShiftLeft(12, temp) OR 00000FFFH;
             ELSE IF OperandSize = 32 
-            THEN DEST ← temp; FI;
+                THEN DEST ← temp; FI;
             ELSE IF OperandSize = 64 (* REX.W used *)
-            THEN DEST (* Zero-extended *) ← temp; FI;
+                THEN DEST (* Zero-extended *) ← temp; FI;
             ELSE (* OperandSize = 16 *)
-            DEST ← temp AND FFFFH;
+                DEST ← temp AND FFFFH;
             FI;
 FI;
-
 ```
 
 ### Flags Affected

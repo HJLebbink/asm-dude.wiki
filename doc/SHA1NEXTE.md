@@ -2,7 +2,7 @@
 
 # SHA1NEXTE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1NEXTE - Calculate SHA1 State Variable E after Four Rounds
 <table>
@@ -55,14 +55,12 @@ DEST[127:96] ← SRC2[127:96] + TMP;
 DEST[95:64] ← SRC2[95:64]; 
 DEST[63:32] ← SRC2[63:32]; 
 DEST[31:0] ← SRC2[31:0]; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA1NEXTE: __m128i _mm_sha1nexte_epu32(__m128i, __m128i);
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # KTESTW / KTESTB / KTESTQ / KTESTD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KTESTW / KTESTB / KTESTQ / KTESTD - Packed Bit Test Masks and Set Flags
 <table>
@@ -119,13 +119,11 @@ IF (TEMP[31:0] = = 0)
     ELSE CF ← 0;
 FI;
 AF ← OF ← PF ← SF ← 0;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
-
 ```
 
 ### SIMD Floating-Point Exceptions

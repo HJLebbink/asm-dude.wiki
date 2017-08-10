@@ -2,7 +2,7 @@
 
 # BNDCU / BNDCN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDCU / BNDCN - Check Upper Bound
 <table>
@@ -100,14 +100,12 @@ IF TEMP > BND.UB Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 BNDCU .void   _bnd_chk_ptr_ubounds(const void *q)
-
 ```
 
 ### Flags Affected

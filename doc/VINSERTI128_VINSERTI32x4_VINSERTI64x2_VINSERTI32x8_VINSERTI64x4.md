@@ -2,7 +2,7 @@
 
 # VINSERTI128 / VINSERTI32x4 / VINSERTI64x2 / VINSERTI32x8 / VINSERTI64x4
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VINSERTI128 / VINSERTI32x4 / VINSERTI64x2 / VINSERTI32x8 / VINSERTI64x4 - Insert Packed
 Integer Values
@@ -141,10 +141,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -173,10 +173,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -194,10 +194,10 @@ FOR j ← 0 TO 15
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
@@ -216,10 +216,10 @@ FOR j ← 0 TO 7
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+63:i] ← 0
+                    DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
@@ -231,7 +231,6 @@ CASE (imm8[0]) OF
     1: TEMP[255:128] ←SRC2[127:0]
 ESAC
 DEST ←TEMP
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -256,7 +255,6 @@ VINSERTI64x4 _mm512_inserti64x4( __m512i a, __m256i b, int imm);
 VINSERTI64x4 _mm512_mask_inserti64x4(__m512i s, __mmask8 k, __m512i a, __m256i b, int imm);
 VINSERTI64x4 _mm512_maskz_inserti64x4( __mmask m, __m512i a, __m256i b, int imm);
 VINSERTI128 __m256i _mm256_insertf128_si256 (__m256i a, __m128i b, int offset);
-
 ```
 
 ### SIMD Floating-Point Exceptions

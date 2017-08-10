@@ -2,7 +2,7 @@
 
 # CVTTPS2PI
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CVTTPS2PI - Convert with Truncation Packed Single-Precision FP Values to Packed Dword
 Integers
@@ -65,7 +65,6 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 ```
 DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[31:0]);
 DEST[63:32] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[63:32]);
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -73,7 +72,6 @@ DEST[63:32] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[
 ```
 CVTTPS2PI:
 __m64 _mm_cvttps_pi32(__m128 a)
-
 ```
 
 ### SIMD Floating-Point Exceptions

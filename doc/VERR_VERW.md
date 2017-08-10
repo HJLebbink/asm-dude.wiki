@@ -2,7 +2,7 @@
 
 # VERR / VERW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VERR / VERW - Verify a Segment for Reading or Writing
 <table>
@@ -102,10 +102,9 @@ and (CPL > DPL) or (RPL > DPL)
         IF ((Instruction = VERR) and (Segment readable))
         or ((Instruction = VERW) and (Segment writable))
             THEN 
-            ZF ← 1;
+                ZF ← 1;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

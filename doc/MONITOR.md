@@ -2,7 +2,7 @@
 
 # MONITOR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MONITOR - Set Up Monitor Address
 <table>
@@ -61,7 +61,6 @@ MONITOR sets up an address range for the monitor hardware using the content of E
 effective address and puts the monitor hardware in armed state. Always use memory of the write-back caching 
 type. A store to the specified address range will trigger the monitor hardware. The content of ECX and EDX are 
 used to communicate other information to the monitor hardware.
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -71,7 +70,6 @@ MONITOR:
 void _mm_monitor(void const *p, unsigned extensions,unsigned hints)
 Numeric Exceptions
 None
-
 ```
 
 ### Protected Mode Exceptions

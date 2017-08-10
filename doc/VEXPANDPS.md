@@ -2,7 +2,7 @@
 
 # VEXPANDPS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VEXPANDPS - Load Sparse Packed Single-Precision Floating-Point Values from Dense Memory
 <table>
@@ -91,15 +91,14 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
+                THEN *DEST[i+31:i] remains unchanged*
+                ELSE 
                             ; zeroing-masking
-                DEST[i+31:i] ← 0
+                    DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
 DEST[MAX_VL-1:VL] ←0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -117,7 +116,6 @@ VEXPANDPD __m128 _mm_mask_expand_ps( __m128 s, __mmask8 k, __m128 a);
 VEXPANDPD __m128 _mm_maskz_expand_ps( __mmask8 k, __m128 a);
 VEXPANDPD __m128 _mm_mask_expandloadu_ps( __m128 s, __mmask8 k, void * a);
 VEXPANDPD __m128 _mm_maskz_expandloadu_ps( __mmask8 k, void * a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

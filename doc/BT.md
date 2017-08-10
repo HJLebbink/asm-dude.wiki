@@ -2,7 +2,7 @@
 
 # BT
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BT - Bit Test
 <table>
@@ -138,7 +138,6 @@ ands. See the summary chart at the beginning of this section for encoding data a
 
 ```
 CF ← Bit(BitBase, BitOffset);
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # RDSEED
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDSEED - Read Random SEED
 <table>
@@ -94,7 +94,6 @@ IF HW_NRND_GEN.ready = 1
         CF ← 0;
 FI;
 OF, SF, ZF, AF, PF ← 0;
-
 ```
 
 ### Flags Affected
@@ -109,7 +108,6 @@ are set to 0.
 RDSEED int _rdseed16_step( unsigned short * );
 RDSEED int _rdseed32_step( unsigned int * );
 RDSEED int _rdseed64_step( unsigned __int64 *);
-
 ```
 
 ### Protected Mode Exceptions

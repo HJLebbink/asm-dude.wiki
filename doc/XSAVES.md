@@ -2,7 +2,7 @@
 
 # XSAVES
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XSAVES - Save Processor Extended States Supervisor
 <table>
@@ -130,19 +130,18 @@ FOR i ← 2 TO 62
     IF RFBM[i] = 1
         THEN
             IF TO_BE_SAVED[i]
-            THEN
-                save XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
-                IF i = 8
+                THEN
+                    save XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
+                    IF i = 8
                             // state component 8 is for PT state
-                    THEN IA32_RTIT_CTL.TraceEn[bit 0] ← 0;
-                FI;
+                        THEN IA32_RTIT_CTL.TraceEn[bit 0] ← 0;
+                    FI;
             FI;
             NEXT_FEATURE_OFFSET = NEXT_FEATURE_OFFSET + n (n enumerated by CPUID(EAX=0DH,ECX=i):EAX);
     FI;
 ENDFOR;
 XSTATE_BV field in XSAVE header ← TO_BE_SAVED;
 XCOMP_BV field in XSAVE header ← COMPMASK;
-
 ```
 
 ### Flags Affected
@@ -157,7 +156,6 @@ XSAVES:
 void _xsaves( void * , unsigned __int64);
 XSAVES64:
 void _xsaves64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

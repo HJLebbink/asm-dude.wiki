@@ -2,7 +2,7 @@
 
 # RET
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RET - Return from Procedure
 <table>
@@ -129,37 +129,37 @@ IF instruction = near return
     THEN;
         IF OperandSize = 32
             THEN
-            IF top 4 bytes of stack not within stack limits
-                THEN #SS(0); FI;
-            EIP ← Pop();
+                IF top 4 bytes of stack not within stack limits
+                    THEN #SS(0); FI;
+                EIP ← Pop();
             ELSE
-            IF OperandSize = 64
-                THEN
-                    IF top 8 bytes of stack not within stack limits
-                        THEN #SS(0); FI;
-                    RIP ← Pop();
-                ELSE (* OperandSize = 16 *)
-                    IF top 2 bytes of stack not within stack limits
-                        THEN #SS(0); FI;
-                    tempEIP ← Pop();
-                    tempEIP ← tempEIP AND 0000FFFFH;
-                    IF tempEIP not within code segment limits
-                        THEN #GP(0); FI;
-                    EIP ← tempEIP;
-            FI;
+                IF OperandSize = 64
+                    THEN
+                        IF top 8 bytes of stack not within stack limits
+                            THEN #SS(0); FI;
+                        RIP ← Pop();
+                    ELSE (* OperandSize = 16 *)
+                        IF top 2 bytes of stack not within stack limits
+                            THEN #SS(0); FI;
+                        tempEIP ← Pop();
+                        tempEIP ← tempEIP AND 0000FFFFH;
+                        IF tempEIP not within code segment limits
+                            THEN #GP(0); FI;
+                        EIP ← tempEIP;
+                FI;
         FI;
     IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             IF StackAddressSize = 32
-            THEN 
-                ESP ← ESP + SRC;
-            ELSE
-                IF StackAddressSize = 64
-                    THEN 
-                        RSP ← RSP + SRC;
-                    ELSE (* StackAddressSize = 16 *)
-                        SP ← SP + SRC;
-                FI;
+                THEN 
+                    ESP ← ESP + SRC;
+                ELSE
+                    IF StackAddressSize = 64
+                        THEN 
+                            RSP ← RSP + SRC;
+                        ELSE (* StackAddressSize = 16 *)
+                            SP ← SP + SRC;
+                    FI;
             FI;
     FI;
 FI;
@@ -168,19 +168,19 @@ IF ((PE = 0) or (PE = 1 AND VM = 1)) and instruction = far return
     THEN
         IF OperandSize = 32
             THEN
-            IF top 8 bytes of stack not within stack limits
-                THEN #SS(0); FI;
-            EIP ← Pop(); 
-            CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
+                IF top 8 bytes of stack not within stack limits
+                    THEN #SS(0); FI;
+                EIP ← Pop(); 
+                CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
             ELSE (* OperandSize = 16 *)
-            IF top 4 bytes of stack not within stack limits
-                THEN #SS(0); FI;
-            tempEIP ← Pop(); 
-            tempEIP ← tempEIP AND 0000FFFFH;
-            IF tempEIP not within code segment limits
-                THEN #GP(0); FI;
-            EIP ← tempEIP;
-            CS ← Pop(); (* 16-bit pop *)
+                IF top 4 bytes of stack not within stack limits
+                    THEN #SS(0); FI;
+                tempEIP ← Pop(); 
+                tempEIP ← tempEIP AND 0000FFFFH;
+                IF tempEIP not within code segment limits
+                    THEN #GP(0); FI;
+                EIP ← tempEIP;
+                CS ← Pop(); (* 16-bit pop *)
         FI;
     IF instruction has immediate operand 
         THEN (* Release parameters from stack *)
@@ -192,11 +192,11 @@ IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 0) and instruction = far return
     THEN
         IF OperandSize = 32
             THEN 
-            IF second doubleword on stack is not within stack limits
-                THEN #SS(0); FI;
+                IF second doubleword on stack is not within stack limits
+                    THEN #SS(0); FI;
             ELSE (* OperandSize = 16 *)
-            IF second word on stack is not within stack limits
-                THEN #SS(0); FI;
+                IF second word on stack is not within stack limits
+                    THEN #SS(0); FI;
         FI;
     IF return code segment selector is NULL
         THEN #GP(0); FI;
@@ -235,10 +235,10 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL:
     IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             IF StackAddressSize = 32
-            THEN 
-                ESP ← ESP + SRC;
-            ELSE (* StackAddressSize = 16 *)
-                SP ← SP + SRC;
+                THEN 
+                    ESP ← ESP + SRC;
+                ELSE (* StackAddressSize = 16 *)
+                    SP ← SP + SRC;
             FI;
     FI;
 RETURN-TO-OUTER-PRIVILEGE-LEVEL:
@@ -266,13 +266,13 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded; segment descriptor loaded *)
             CS(RPL) ← CPL;
             IF instruction has immediate operand
-            THEN (* Release parameters from called procedure’s stack *)
-                IF StackAddressSize = 32
-                    THEN 
-                        ESP ← ESP + SRC;
-                    ELSE (* StackAddressSize = 16 *)
-                        SP ← SP + SRC;
-                FI;
+                THEN (* Release parameters from called procedure’s stack *)
+                    IF StackAddressSize = 32
+                        THEN 
+                            ESP ← ESP + SRC;
+                        ELSE (* StackAddressSize = 16 *)
+                            SP ← SP + SRC;
+                    FI;
             FI;
             tempESP ← Pop();
             tempSS ← Pop(); (* 32-bit pop, high-order 16 bits discarded; seg. descriptor loaded *)
@@ -284,13 +284,13 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             CS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
             CS(RPL) ← CPL;
             IF instruction has immediate operand
-            THEN (* Release parameters from called procedure’s stack *)
-                IF StackAddressSize = 32
-                    THEN 
-                        ESP ← ESP + SRC;
-                    ELSE (* StackAddressSize = 16 *)
-                        SP ← SP + SRC;
-                FI;
+                THEN (* Release parameters from called procedure’s stack *)
+                    IF StackAddressSize = 32
+                        THEN 
+                            ESP ← ESP + SRC;
+                        ELSE (* StackAddressSize = 16 *)
+                            SP ← SP + SRC;
+                    FI;
             FI;
             tempESP ← Pop();
             tempSS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
@@ -301,38 +301,38 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
         DO
             IF segment register points to data or non-conforming code segment 
             and CPL > segment descriptor DPL (* DPL in hidden part of segment register *)
-            THEN SegmentSelector ← 0; (* Segment selector invalid *)
+                THEN SegmentSelector ← 0; (* Segment selector invalid *)
             FI;
         OD;
     IF instruction has immediate operand
         THEN (* Release parameters from calling procedure’s stack *)
             IF StackAddressSize = 32
-            THEN 
-                ESP ← ESP + SRC;
-            ELSE (* StackAddressSize = 16 *)
-                SP ← SP + SRC;
+                THEN 
+                    ESP ← ESP + SRC;
+                ELSE (* StackAddressSize = 16 *)
+                    SP ← SP + SRC;
             FI;
     FI;
 (* IA-32e Mode *)
     IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 1) and instruction = far return
         THEN
             IF OperandSize = 32
-            THEN 
-                IF second doubleword on stack is not within stack limits
-                    THEN #SS(0); FI;
-                IF first or second doubleword on stack is not in canonical space
-                    THEN #SS(0); FI;
-            ELSE 
-                IF OperandSize = 16
-                    THEN
-                        IF second word on stack is not within stack limits
+                THEN 
+                    IF second doubleword on stack is not within stack limits
+                        THEN #SS(0); FI;
+                    IF first or second doubleword on stack is not in canonical space
+                        THEN #SS(0); FI;
+                ELSE 
+                    IF OperandSize = 16
+                        THEN
+                            IF second word on stack is not within stack limits
                             THEN #SS(0); FI;
-                        IF first or second word on stack is not in canonical space
+                            IF first or second word on stack is not in canonical space
                             THEN #SS(0); FI;
-                    ELSE (* OperandSize = 64 *)
-                        IF first or second quadword on stack is not in canonical space 
+                        ELSE (* OperandSize = 64 *)
+                            IF first or second quadword on stack is not in canonical space 
                             THEN #SS(0); FI;
-                FI
+                    FI
             FI;
         IF return code segment selector is NULL
             THEN GP(0); FI;
@@ -372,26 +372,26 @@ IF OperandSize = 32
     ELSE 
         IF OperandSize = 16
             THEN
-            EIP ← Pop();
-            EIP ← EIP AND 0000FFFFH;
-            CS ← Pop(); (* 16-bit pop *)
+                EIP ← Pop();
+                EIP ← EIP AND 0000FFFFH;
+                CS ← Pop(); (* 16-bit pop *)
             ELSE (* OperandSize = 64 *)
-            RIP ← Pop();
-            CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
+                RIP ← Pop();
+                CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
         FI;
 FI; 
 IF instruction has immediate operand
     THEN (* Release parameters from stack *)
         IF StackAddressSize = 32
             THEN 
-            ESP ← ESP + SRC;
+                ESP ← ESP + SRC;
             ELSE
-            IF StackAddressSize = 16
-                THEN
-                    SP ← SP + SRC;
-                ELSE (* StackAddressSize = 64 *)
-                    RSP ← RSP + SRC;
-            FI;
+                IF StackAddressSize = 16
+                    THEN
+                        SP ← SP + SRC;
+                    ELSE (* StackAddressSize = 64 *)
+                        RSP ← RSP + SRC;
+                FI;
         FI;
 FI;
 IA-32E-MODE-RETURN-TO-OUTER-PRIVILEGE-LEVEL:
@@ -433,17 +433,17 @@ IF OperandSize = 32
         CS(RPL) ← CPL;
         IF instruction has immediate operand
             THEN (* Release parameters from called procedure’s stack *)
-            IF StackAddressSize = 32
-                THEN 
-                    ESP ← ESP + SRC;
-                ELSE
-                    IF StackAddressSize = 16
-                        THEN
+                IF StackAddressSize = 32
+                    THEN 
+                        ESP ← ESP + SRC;
+                    ELSE
+                        IF StackAddressSize = 16
+                            THEN
                             SP ← SP + SRC;
-                        ELSE (* StackAddressSize = 64 *)
+                            ELSE (* StackAddressSize = 64 *)
                             RSP ← RSP + SRC;
-                    FI;
-            FI;
+                        FI;
+                FI;
         FI;
         tempESP ← Pop();
         tempSS ← Pop(); (* 32-bit pop, high-order 16 bits discarded, segment descriptor loaded *)
@@ -452,40 +452,40 @@ IF OperandSize = 32
     ELSE 
         IF OperandSize = 16
             THEN
-            EIP ← Pop();
-            EIP ← EIP AND 0000FFFFH;
-            CS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-            CS(RPL) ← CPL;
-            IF instruction has immediate operand
-                THEN (* Release parameters from called procedure’s stack *)
-                    IF StackAddressSize = 32
-                        THEN 
+                EIP ← Pop();
+                EIP ← EIP AND 0000FFFFH;
+                CS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
+                CS(RPL) ← CPL;
+                IF instruction has immediate operand
+                    THEN (* Release parameters from called procedure’s stack *)
+                        IF StackAddressSize = 32
+                            THEN 
                             ESP ← ESP + SRC;
-                        ELSE
+                            ELSE
                             IF StackAddressSize = 16
                             THEN
                             SP ← SP + SRC;
                             ELSE (* StackAddressSize = 64 *)
                             RSP ← RSP + SRC;
                             FI;
-                    FI;
-            FI;
-            tempESP ← Pop();
-            tempSS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-            ESP ← tempESP;
-            SS ← tempSS;
+                        FI;
+                FI;
+                tempESP ← Pop();
+                tempSS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
+                ESP ← tempESP;
+                SS ← tempSS;
             ELSE (* OperandSize = 64 *)
-            RIP ← Pop();
-            CS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. descriptor loaded *)
-            CS(RPL) ← CPL;
-            IF instruction has immediate operand
-                THEN (* Release parameters from called procedure’s stack *)
-                    RSP ← RSP + SRC;
-            FI;
-            tempESP ← Pop();
-            tempSS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. desc. loaded *)
-            ESP ← tempESP;
-            SS ← tempSS;
+                RIP ← Pop();
+                CS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. descriptor loaded *)
+                CS(RPL) ← CPL;
+                IF instruction has immediate operand
+                    THEN (* Release parameters from called procedure’s stack *)
+                        RSP ← RSP + SRC;
+                FI;
+                tempESP ← Pop();
+                tempSS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. desc. loaded *)
+                ESP ← tempESP;
+                SS ← tempSS;
         FI;
 FI;
 FOR each of segment register (ES, FS, GS, and DS)
@@ -499,17 +499,16 @@ IF instruction has immediate operand
     THEN (* Release parameters from calling procedure’s stack *)
         IF StackAddressSize = 32
             THEN 
-            ESP ← ESP + SRC;
+                ESP ← ESP + SRC;
             ELSE
-            IF StackAddressSize = 16
-                THEN
-                    SP ← SP + SRC;
-                ELSE (* StackAddressSize = 64 *)
-                    RSP ← RSP + SRC;
-            FI;
+                IF StackAddressSize = 16
+                    THEN
+                        SP ← SP + SRC;
+                    ELSE (* StackAddressSize = 64 *)
+                        RSP ← RSP + SRC;
+                FI;
         FI;
 FI;
-
 ```
 
 ### Flags Affected

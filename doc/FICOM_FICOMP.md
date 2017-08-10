@@ -2,7 +2,7 @@
 
 # FICOM / FICOMP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FICOM / FICOMP - Compare Integer
 <table>
@@ -101,19 +101,18 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 CASE (relation of operands) OF
     ST(0) > SRC:
-                C3, C2, C0 ← 000;
+                    C3, C2, C0 ← 000;
     ST(0) < SRC:
-                C3, C2, C0 ← 001;
+                    C3, C2, C0 ← 001;
     ST(0) = SRC:
-                C3, C2, C0 ← 100;
+                    C3, C2, C0 ← 100;
     Unordered:
-                C3, C2, C0 ← 111;
+                    C3, C2, C0 ← 111;
 ESAC;
 IF Instruction = FICOMP 
     THEN 
         PopRegisterStack; 
 FI;
-
 ```
 
 ### FPU Flags Affected

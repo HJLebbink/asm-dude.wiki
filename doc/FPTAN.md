@@ -2,7 +2,7 @@
 
 # FPTAN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FPTAN - Partial Tangent
 <table>
@@ -101,7 +101,6 @@ IF ST(0) < 263
     ELSE (* Source operand is out-of-range *)
         C2 ← 1;
 FI;
-
 ```
 
 ### FPU Flags Affected

@@ -2,7 +2,7 @@
 
 # KANDW / KANDB / KANDQ / KANDD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KANDW / KANDB / KANDQ / KANDD - Bitwise Logical AND Masks
 <table>
@@ -81,14 +81,12 @@ DEST[MAX_KL-1:64] ← 0
 KANDD
 DEST[31:0] ← SRC1[31:0] BITWISE AND SRC2[31:0]
 DEST[MAX_KL-1:32] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 KANDW __mmask16 _mm512_kand(__mmask16 a, __mmask16 b);
-
 ```
 
 ### Flags Affected

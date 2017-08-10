@@ -2,7 +2,7 @@
 
 # FADD / FADDP / FIADD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FADD / FADDP / FIADD - Add
 <table>
@@ -176,7 +176,6 @@ IF Instruction = FADDP
     THEN 
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

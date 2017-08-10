@@ -2,7 +2,7 @@
 
 # VFIXUPIMMSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
 <table>
@@ -160,8 +160,7 @@ Immediate Control Description:
 	</tr>
 </table>
 
-                        Figure 5-12.  VFIXUPIMMSS Immediate Control Description
-
+                            Figure 5-12.  VFIXUPIMMSS Immediate Control Description
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -173,7 +172,6 @@ VFIXUPIMMSS __m128 _mm_maskz_fixupimm_ss( __mmask8 k, __m128 a, __m128i tbl, int
 VFIXUPIMMSS __m128 _mm_fixupimm_round_ss( __m128 a, __m128i tbl, int imm, int sae);
 VFIXUPIMMSS __m128 _mm_mask_fixupimm_round_ss(__m128 s, __mmask8 k, __m128 a, __m128i tbl, int imm, int sae);
 VFIXUPIMMSS __m128 _mm_maskz_fixupimm_round_ss( __mmask8 k, __m128 a, __m128i tbl, int imm, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

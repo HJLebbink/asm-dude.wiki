@@ -2,7 +2,7 @@
 
 # FCHS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FCHS - Change Sign
 <table>
@@ -75,7 +75,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```
 SignBit(ST(0)) ← NOT (SignBit(ST(0)));
-
 ```
 
 ### FPU Flags Affected

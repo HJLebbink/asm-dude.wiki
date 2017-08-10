@@ -2,7 +2,7 @@
 
 # WRMSR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WRMSR - Write to Model Specific Register
 <table>
@@ -83,7 +83,6 @@ results in an invalid opcode exception \#UD.
 
 ```
 MSR[ECX] ← EDX:EAX;
-
 ```
 
 ### Flags Affected

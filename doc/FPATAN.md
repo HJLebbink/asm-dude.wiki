@@ -2,7 +2,7 @@
 
 # FPATAN
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FPATAN - Partial Arctangent
 <table>
@@ -122,7 +122,6 @@ The source operands for this instruction are restricted for the 80287 math copro
 ```
 ST(1) ← arctan(ST(1) / ST(0));
 PopRegisterStack;
-
 ```
 
 ### FPU Flags Affected

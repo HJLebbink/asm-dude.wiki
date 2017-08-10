@@ -2,7 +2,7 @@
 
 # POPA / POPAD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 POPA / POPAD - Pop All General-Purpose Registers
 <table>
@@ -98,7 +98,6 @@ ELSE
         AX ← Pop();
     FI;
 FI;
-
 ```
 
 ### Flags Affected

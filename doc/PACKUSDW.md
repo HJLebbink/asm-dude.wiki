@@ -2,7 +2,7 @@
 
 # PACKUSDW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 PACKUSDW - Pack with Unsigned Saturation
 <table>
@@ -274,10 +274,10 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+15:i] remains unchanged*
-            ELSE *zeroing-masking*
+                THEN *DEST[i+15:i] remains unchanged*
+                ELSE *zeroing-masking*
                             ; zeroing-masking
-                DEST[i+15:i] ← 0
+                    DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
@@ -292,7 +292,6 @@ VPACKUSDW__m128i _mm_mask_packus_epi32( __m128i s, __mmask8 k, __m128i m1, __m12
 VPACKUSDW__m128i _mm_maskz_packus_epi32( __mmask8 k, __m128i m1, __m128i m2);
 PACKUSDW__m128i _mm_packus_epi32(__m128i m1, __m128i m2);
 VPACKUSDW__m256i _mm256_packus_epi32(__m256i m1, __m256i m2);
-
 ```
 
 ### SIMD Floating-Point Exceptions

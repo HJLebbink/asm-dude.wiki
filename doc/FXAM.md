@@ -2,7 +2,7 @@
 
 # FXAM
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXAM - Examine Floating-Point
 <table>
@@ -93,20 +93,19 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 C1 ← sign bit of ST; (* 0 for positive, 1 for negative *)
 CASE (class of value or number in ST(0)) OF
     Unsupported:C3, C2, C0 ← 000;
-            C3, C2, C0 ← 001;
+                C3, C2, C0 ← 001;
     NaN:
-            C3, C2, C0 ← 010;
+                C3, C2, C0 ← 010;
     Normal:
-            C3, C2, C0 ← 011;
+                C3, C2, C0 ← 011;
     Infinity:
-            C3, C2, C0 ← 100;
+                C3, C2, C0 ← 100;
     Zero:
-            C3, C2, C0 ← 101;
+                C3, C2, C0 ← 101;
     Empty:
-            C3, C2, C0 ← 110;
+                C3, C2, C0 ← 110;
     Denormal:
 ESAC;
-
 ```
 
 ### FPU Flags Affected

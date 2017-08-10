@@ -2,7 +2,7 @@
 
 # VPMASKMOV
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMASKMOV -  Conditional SIMD Integer Packed Loads and Stores
 <table>
@@ -183,7 +183,6 @@ IF (SRC1[255]) DEST[255:192] ← SRC2[255:192]
 VPMASKMOVQ - 128-bit store
 IF (SRC1[63]) DEST[63:0] ← SRC2[63:0] 
 IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -197,7 +196,6 @@ VPMASKMOVD: __m128i _mm_maskload_epi32(int const *a, __m128i mask)
 VPMASKMOVD: void    _mm_maskstore_epi32(int *a, __m128i mask, __m128 b)
 VPMASKMOVQ: __m128i _mm_maskload_epi64(__int cont *a, __m128i mask);
 VPMASKMOVQ: void    _mm_maskstore_epi64(__int64 *a, __m128i mask, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

@@ -2,7 +2,7 @@
 
 # KUNPCKBW / KUNPCKWD / KUNPCKDQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 KUNPCKBW / KUNPCKWD / KUNPCKDQ - Unpack for Mask Registers
 <table>
@@ -74,7 +74,6 @@ KUNPCKDQ
 DEST[31:0] ← SRC2[31:0]
 DEST[63:32] ← SRC1[31:0]
 DEST[MAX_KL-1:64] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -83,7 +82,6 @@ DEST[MAX_KL-1:64] ← 0
 KUNPCKBW __mmask16 _mm512_kunpackb(__mmask16 a, __mmask16 b);
 KUNPCKDQ __mmask64 _mm512_kunpackd(__mmask64 a, __mmask64 b);
 KUNPCKWD __mmask32 _mm512_kunpackw(__mmask32 a, __mmask32 b);
-
 ```
 
 ### Flags Affected

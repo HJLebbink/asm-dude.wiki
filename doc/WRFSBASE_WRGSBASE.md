@@ -2,7 +2,7 @@
 
 # WRFSBASE / WRGSBASE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 WRFSBASE / WRGSBASE - Write FS/GS Segment Base
 <table>
@@ -78,7 +78,6 @@ This instruction is supported only in 64-bit mode.
 
 ```
 FS/GS segment base address ← SRC;
-
 ```
 
 ### Flags Affected
@@ -98,7 +97,6 @@ WRGSBASE:
  void _writegsbase_u32( unsigned int );
 WRGSBASE:
  _writegsbase_u64( unsigned __int64 );
-
 ```
 
 ### Protected Mode Exceptions

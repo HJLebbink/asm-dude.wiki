@@ -2,7 +2,7 @@
 
 # XRSTOR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 XRSTOR - Restore Processor Extended States
 <table>
@@ -103,7 +103,7 @@ XRSTOR_INFO.
 
 ```
 RFBM ← XCR0 AND EDX:EAX;
-                        /* bitwise logical AND */
+                            /* bitwise logical AND */
 COMPMASK ← XCOMP_BV field from XSAVE header;
 1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory, 
 RSTORMASK ← XSTATE_BV field from XSAVE header;
@@ -114,43 +114,43 @@ IF COMPMASK[63] = 0
         TO_BE_INITIALIZED ← RFBM AND NOT RSTORMASK;
         IF TO_BE_RESTORED[0] = 1
             THEN
-            load x87 state from legacy region of XSAVE area;
-            XINUSE[0] ← 1;
+                load x87 state from legacy region of XSAVE area;
+                XINUSE[0] ← 1;
         ELSIF TO_BE_INITIALIZED[0] = 1
             THEN
-            initialize x87 state;
-            XINUSE[0] ← 0;
+                initialize x87 state;
+                XINUSE[0] ← 0;
         FI;
         IF RFBM[1] = 1 OR RFBM[2] = 1
             THEN load MXCSR from legacy region of XSAVE area;
         FI;
         IF TO_BE_RESTORED[1] = 1
             THEN
-            load XMM registers from legacy region of XSAVE area; // this step does not load MXCSR
-            XINUSE[1] ← 1;
+                load XMM registers from legacy region of XSAVE area; // this step does not load MXCSR
+                XINUSE[1] ← 1;
         ELSIF TO_BE_INITIALIZED[1] = 1
             THEN
-            set all XMM registers to 0; // this step does not initialize MXCSR
-            XINUSE[1] ← 0;
+                set all XMM registers to 0; // this step does not initialize MXCSR
+                XINUSE[1] ← 0;
         FI;
         FOR i ← 2 TO 62
             IF TO_BE_RESTORED[i] = 1
-            THEN
-                load XSAVE state component i at offset n from base of XSAVE area;
-                    // n enumerated by CPUID(EAX=0DH,ECX=i):EBX)
-                XINUSE[i] ← 1;
+                THEN
+                    load XSAVE state component i at offset n from base of XSAVE area;
+                        // n enumerated by CPUID(EAX=0DH,ECX=i):EBX)
+                    XINUSE[i] ← 1;
             ELSIF TO_BE_INITIALIZED[i] = 1
-            THEN
-                initialize XSAVE state component i;
-                XINUSE[i] ← 0;
+                THEN
+                    initialize XSAVE state component i;
+                    XINUSE[i] ← 0;
             FI;
         ENDFOR;
     ELSE
         /* Compacted form of XRSTOR */
         IF CPUID.(EAX=0DH,ECX=1):EAX.XSAVEC[bit 1] = 0
-                /* compacted form not supported */
+                    /* compacted form not supported */
             THEN
-            #GP(0);
+                #GP(0);
         FI;
         FORMAT = COMPMASK AND 7FFFFFFF_FFFFFFFFH;
         RESTORE_FEATURES = FORMAT AND RFBM;
@@ -159,39 +159,39 @@ IF COMPMASK[63] = 0
         TO_BE_INITIALIZED = (RFBM AND NOT RSTORMASK) OR FORCE_INIT;
         IF TO_BE_RESTORED[0] = 1
             THEN
-            load x87 state from legacy region of XSAVE area;
-            XINUSE[0] ← 1;
+                load x87 state from legacy region of XSAVE area;
+                XINUSE[0] ← 1;
         ELSIF TO_BE_INITIALIZED[0] = 1
             THEN
-            initialize x87 state;
-            XINUSE[0] ← 0;
+                initialize x87 state;
+                XINUSE[0] ← 0;
         FI;
         IF TO_BE_RESTORED[1] = 1
             THEN
-            load SSE state from legacy region of XSAVE area; // this step loads the XMM registers and MXCSR
-            XINUSE[1] ← 1;
+                load SSE state from legacy region of XSAVE area; // this step loads the XMM registers and MXCSR
+                XINUSE[1] ← 1;
         ELSIF TO_BE_INITIALIZED[1] = 1
             THEN
-            set all XMM registers to 0;
-            MXCSR ← 1F80H;
-            XINUSE[1] ← 0;
+                set all XMM registers to 0;
+                MXCSR ← 1F80H;
+                XINUSE[1] ← 0;
         FI;
         NEXT_FEATURE_OFFSET = 576;
                             // Legacy area and XSAVE header consume 576 bytes
         FOR i ← 2 TO 62
             IF FORMAT[i] = 1
-            THEN
-                IF TO_BE_RESTORED[i] = 1
-                    THEN
-                        load XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
-                        XINUSE[i] ← 1;
-                FI;
-                NEXT_FEATURE_OFFSET = NEXT_FEATURE_OFFSET + n (n enumerated by CPUID(EAX=0DH,ECX=i):EAX);
+                THEN
+                    IF TO_BE_RESTORED[i] = 1
+                        THEN
+                            load XSAVE state component i at offset NEXT_FEATURE_OFFSET from base of XSAVE area;
+                            XINUSE[i] ← 1;
+                    FI;
+                    NEXT_FEATURE_OFFSET = NEXT_FEATURE_OFFSET + n (n enumerated by CPUID(EAX=0DH,ECX=i):EAX);
             FI;
             IF TO_BE_INITIALIZED[i] = 1
-            THEN
-                initialize XSAVE state component i;
-                XINUSE[i] ← 0;
+                THEN
+                    initialize XSAVE state component i;
+                    XINUSE[i] ← 0;
             FI;
         ENDFOR;
 FI;
@@ -202,7 +202,6 @@ IF in VMX non-root operation
 FI;
 LAXA ← linear address of XSAVE area;
 XRSTOR_INFO ← CPL,VMXNR,LAXA,COMPMASK;
-
 ```
 
 ### Flags Affected
@@ -217,7 +216,6 @@ XRSTOR:
 void _xrstor( void * , unsigned __int64);
 XRSTOR:
 void _xrstor64( void * , unsigned __int64);
-
 ```
 
 ### Protected Mode Exceptions

@@ -2,7 +2,7 @@
 
 # BNDSTX
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 BNDSTX - Store Extended Bounds Using Address Translation
 <table>
@@ -91,14 +91,12 @@ A_DEST[63:0] ← (Zero_extend64(base[19:3] « 5) + (A_BT[63:3] « 3 ); // addres
 A_DEST[16][63:0] ← ptr_value; 
 A_DEST[0][63:0] ← BND.LB; 
 A_DEST[8][63:0] ← BND.UB; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val); 
-
 ```
 
 ### Flags Affected

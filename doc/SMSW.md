@@ -2,7 +2,7 @@
 
 # SMSW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SMSW - Store Machine Status Word
 <table>
@@ -92,7 +92,6 @@ VMX non-root operation.
 ```
 DEST ← CR0[15:0]; 
 (* Machine status word *)
-
 ```
 
 ### Flags Affected

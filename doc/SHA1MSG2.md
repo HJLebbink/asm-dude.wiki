@@ -2,7 +2,7 @@
 
 # SHA1MSG2
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SHA1MSG2 - Perform a Final Calculation for the Next Four SHA1 Message Dwords
 <table>
@@ -60,14 +60,12 @@ DEST[127:96] ← W16;
 DEST[95:64] ← W17; 
 DEST[63:32] ← W18; 
 DEST[31:0] ← W19; 
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 
 ```
 SHA1MSG2: __m128i _mm_sha1msg2_epu32(__m128i, __m128i);
-
 ```
 
 ### Flags Affected

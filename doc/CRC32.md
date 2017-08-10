@@ -2,7 +2,7 @@
 
 # CRC32
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 CRC32 -  Accumulate CRC32 Value
 <table>
@@ -146,7 +146,6 @@ CRC32 instruction for 8-bit source operand and 32-bit destination operand:
     TEMP5[39-0] ← TEMP3[39-0] XOR TEMP4[39-0]
     TEMP6[31-0] ← TEMP5[39-0] MOD2 11EDC6F41H
     DEST[31-0] ← BIT_REFLECT (TEMP6[31-0])
-
 ```
 
 ### Flags Affected
@@ -163,7 +162,6 @@ unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data )
 unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data )
 SIMD Floating Point Exceptions
 None
-
 ```
 
 ### Protected Mode Exceptions

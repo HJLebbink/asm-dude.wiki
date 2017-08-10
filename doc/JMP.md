@@ -2,7 +2,7 @@
 
 # JMP
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 JMP - Jump
 <table>
@@ -234,16 +234,16 @@ IF near jump
         THEN 
             IF near relative jump
              THEN
-            tempRIP ← RIP + DEST; (* RIP is instruction following JMP instruction*)
+                tempRIP ← RIP + DEST; (* RIP is instruction following JMP instruction*)
              ELSE (* Near absolute jump *)
-            tempRIP ← DEST;
+                tempRIP ← DEST;
             FI;
         ELSE
             IF near relative jump
              THEN
-            tempEIP ← EIP + DEST; (* EIP is instruction following JMP instruction*)
+                tempEIP ← EIP + DEST; (* EIP is instruction following JMP instruction*)
              ELSE (* Near absolute jump *)
-            tempEIP ← DEST;
+                tempEIP ← DEST;
             FI;
     FI;
     IF (IA32_EFER.LMA = 0 or target mode = Compatibility mode) 
@@ -257,11 +257,11 @@ IF near jump
             EIP ← tempEIP; 
          ELSE 
             IF OperandSize = 16
-            THEN (* OperandSize = 16 *)
-                EIP ← tempEIP AND 0000FFFFH;
-             ELSE (* OperandSize = 64)
-             
-                RIP ← tempRIP;
+                THEN (* OperandSize = 16 *)
+                    EIP ← tempEIP AND 0000FFFFH;
+                 ELSE (* OperandSize = 64)
+                 
+                    RIP ← tempRIP;
             FI;
      FI;
 FI;
@@ -273,9 +273,9 @@ IF far jump and (PE = 0 or (PE = 1 AND VM = 1)) (* Real-address or virtual-8086 
          CS ← DEST(segment selector); (* DEST is ptr16:32 or [m16:32] *)
          IF OperandSize = 32
              THEN
-            EIP ← tempEIP; (* DEST is ptr16:32 or [m16:32] *)
+                EIP ← tempEIP; (* DEST is ptr16:32 or [m16:32] *)
              ELSE (* OperandSize = 16 *)
-            EIP ← tempEIP AND 0000FFFFH; (* Clear upper 16 bits *)
+                EIP ← tempEIP AND 0000FFFFH; (* Clear upper 16 bits *)
          FI;
 FI;
 IF far jump and (PE = 1 and VM = 0) 
@@ -283,19 +283,19 @@ IF far jump and (PE = 1 and VM = 0)
      THEN
          IF effective address in the CS, DS, ES, FS, GS, or SS segment is illegal
         or segment selector in target operand NULL
-            THEN #GP(0); FI;
+                THEN #GP(0); FI;
          IF segment selector index not within descriptor table limits
             THEN #GP(new selector); FI;
         Read type and access rights of segment descriptor;
         IF (EFER.LMA = 0) 
             THEN
-            IF segment type is not a conforming or nonconforming code 
-            segment, call gate, task gate, or TSS 
-                THEN #GP(segment selector); FI; 
+                IF segment type is not a conforming or nonconforming code 
+                segment, call gate, task gate, or TSS 
+                    THEN #GP(segment selector); FI; 
             ELSE
-            IF segment type is not a conforming or nonconforming code segment
-            call gate
-                THEN #GP(segment selector); FI; 
+                IF segment type is not a conforming or nonconforming code segment
+                call gate
+                    THEN #GP(segment selector); FI; 
         FI;
         Depending on type and access rights:
             GO TO CONFORMING-CODE-SEGMENT;
@@ -402,7 +402,6 @@ TASK-STATE-SEGMENT:
     IF EIP not within code segment limit 
         THEN #GP(0); FI;
 END;
-
 ```
 
 ### Flags Affected

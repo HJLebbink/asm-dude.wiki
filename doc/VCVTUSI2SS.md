@@ -2,7 +2,7 @@
 
 # VCVTUSI2SS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VCVTUSI2SS - Convert Unsigned Integer to Scalar Single-Precision Floating-Point Value
 <table>
@@ -85,7 +85,6 @@ ELSE
 FI;
 DEST[127:32] ← SRC1[127:32]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -95,7 +94,6 @@ VCVTUSI2SS __m128 _mm_cvtu32_ss( __m128 s, unsigned a);
 VCVTUSI2SS __m128 _mm_cvt_roundu32_ss( __m128 s, unsigned a, int r);
 VCVTUSI2SS __m128 _mm_cvtu64_ss( __m128 s, unsigned __int64 a);
 VCVTUSI2SS __m128 _mm_cvt_roundu64_ss( __m128 s, unsigned __int64 a, int r);
-
 ```
 
 ### SIMD Floating-Point Exceptions

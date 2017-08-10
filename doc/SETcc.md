@@ -2,7 +2,7 @@
 
 # SETcc
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 SETcc - Set Byte on Condition
 <table>
@@ -559,7 +559,6 @@ IF condition
     THEN DEST ← 1; 
     ELSE DEST ← 0; 
 FI;
-
 ```
 
 ### Flags Affected

@@ -2,7 +2,7 @@
 
 # FYL2X
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FYL2X - Compute y ∗ log2x
 <table>
@@ -114,7 +114,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 ST(1) ← ST(1) ∗ log2ST(0);
 PopRegisterStack;
-
 ```
 
 ### FPU Flags Affected

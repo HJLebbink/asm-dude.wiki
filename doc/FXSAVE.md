@@ -2,7 +2,7 @@
 
 # FXSAVE
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FXSAVE - Save x87 FPU, MMX Technology, and SSE State
 <table>
@@ -603,15 +603,14 @@ IF 64-Bit Mode
     THEN
         IF REX.W = 1
             THEN
-            DEST ← Save64BitPromotedFxsave(x87 FPU, MMX, XMM15-XMM0,
-            MXCSR);
+                DEST ← Save64BitPromotedFxsave(x87 FPU, MMX, XMM15-XMM0,
+                MXCSR);
             ELSE
-            DEST ← Save64BitDefaultFxsave(x87 FPU, MMX, XMM15-XMM0, MXCSR);
+                DEST ← Save64BitDefaultFxsave(x87 FPU, MMX, XMM15-XMM0, MXCSR);
         FI;
     ELSE
         DEST ← SaveLegacyFxsave(x87 FPU, MMX, XMM7-XMM0, MXCSR);
 FI;
-
 ```
 
 ### Protected Mode Exceptions

@@ -2,7 +2,7 @@
 
 # VPMOVQW / VPMOVSQW / VPMOVUSQW
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPMOVQW / VPMOVSQW / VPMOVUSQW - Down Convert QWord to Word
 <table>
@@ -124,13 +124,13 @@ VPMOVQW instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← TruncateQuadWordToWord (SRC[m+63:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+15:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+15:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+15:i] ← 0
-            FI
+                        DEST[i+15:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -142,7 +142,7 @@ VPMOVQW instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← TruncateQuadWordToWord (SRC[m+63:m])
             ELSE 
-            *DEST[i+15:i] remains unchanged*
+                *DEST[i+15:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -154,13 +154,13 @@ VPMOVSQW instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← SaturateSignedQuadWordToWord (SRC[m+63:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+15:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+15:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+15:i] ← 0
-            FI
+                        DEST[i+15:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -172,7 +172,7 @@ VPMOVSQW instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← SaturateSignedQuadWordToWord (SRC[m+63:m])
             ELSE 
-            *DEST[i+15:i] remains unchanged*
+                *DEST[i+15:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -184,13 +184,13 @@ VPMOVUSQW instruction (EVEX encoded versions) when dest is a register
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← SaturateUnsignedQuadWordToWord (SRC[m+63:m])
             ELSE 
-            IF *merging-masking*
+                IF *merging-masking*
                             ; merging-masking
-                THEN *DEST[i+15:i] remains unchanged*
-                ELSE *zeroing-masking*
+                    THEN *DEST[i+15:i] remains unchanged*
+                    ELSE *zeroing-masking*
                             ; zeroing-masking
-                    DEST[i+15:i] ← 0
-            FI
+                        DEST[i+15:i] ← 0
+                FI
         FI;
     ENDFOR
     DEST[MAX_VL-1:VL/4] ← 0;
@@ -202,7 +202,7 @@ VPMOVUSQW instruction (EVEX encoded versions) when dest is memory
         IF k1[j] OR *no writemask*
             THEN DEST[i+15:i] ← SaturateUnsignedQuadWordToWord (SRC[m+63:m])
             ELSE 
-            *DEST[i+15:i] remains unchanged*
+                *DEST[i+15:i] remains unchanged*
                             ; merging-masking
         FI;
     ENDFOR
@@ -243,7 +243,6 @@ VPMOVQD __m128i _mm_cvtepi64_epi32(__m128i a);
 VPMOVQD __m128i _mm_mask_cvtepi64_epi32(__m128i a, __mmask8 k, __m128i b);
 VPMOVQD __m128i _mm_maskz_cvtepi64_epi32( __mmask8 k, __m128i b);
 VPMOVQD void _mm_mask_cvtepi64_storeu_epi32(void * , __mmask8 k, __m128i b);
-
 ```
 
 ### SIMD Floating-Point Exceptions

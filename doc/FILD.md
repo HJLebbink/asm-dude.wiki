@@ -2,7 +2,7 @@
 
 # FILD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FILD - Load Integer
 <table>
@@ -52,7 +52,6 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```
 TOP ← TOP − 1;
 ST(0) ← ConvertToDoubleExtendedPrecisionFP(SRC);
-
 ```
 
 ### FPU Flags Affected

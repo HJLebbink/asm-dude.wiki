@@ -2,7 +2,7 @@
 
 # VRNDSCALESD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VRNDSCALESD - Round Scalar Float64 Value To Include A Given Number Of Fraction Bits
 <table>
@@ -101,7 +101,7 @@ RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
                             ; get round control from imm8[1:0]
     FI
     M ← imm8[7:4]
-                    ; get the scaling factor
+                        ; get the scaling factor
     case (rounding_direction)
     00: TMP[63:0] ← round_to_nearest_even_integer(2M*SRC[63:0])
     01: TMP[63:0] ← round_to_equal_or_smaller_integer(2M*SRC[63:0])
@@ -129,12 +129,11 @@ IF k1[0] or *no writemask*
             THEN *DEST[63:0] remains unchanged*
             ELSE 
                             ; zeroing-masking
-            THEN DEST[63:0] ← 0
+                THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
 DEST[MAX_VL-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -146,7 +145,6 @@ VRNDSCALESD __m128d _mm_mask_roundscale_sd (__m128d s, __mmask8 k, __m128d a, __
 VRNDSCALESD __m128d _mm_mask_roundscale_round_sd (__m128d s, __mmask8 k, __m128d a, __m128d b, int imm, int sae);
 VRNDSCALESD __m128d _mm_maskz_roundscale_sd ( __mmask8 k, __m128d a, __m128d b, int imm);
 VRNDSCALESD __m128d _mm_maskz_roundscale_round_sd ( __mmask8 k, __m128d a, __m128d b, int imm, int sae);
-
 ```
 
 ### SIMD Floating-Point Exceptions

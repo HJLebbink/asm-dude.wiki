@@ -2,7 +2,7 @@
 
 # MOVUPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 MOVUPD - Move Unaligned Packed Double-Precision Floating-Point Values
 <table>
@@ -180,8 +180,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -206,8 +206,8 @@ FOR j ← 0 TO KL-1
         ELSE 
             IF *merging-masking*
                             ; merging-masking
-            THEN *DEST[i+63:i] remains unchanged*
-            ELSE  DEST[i+63:i] ← 0 
+                THEN *DEST[i+63:i] remains unchanged*
+                ELSE  DEST[i+63:i] ← 0 
                             ; zeroing-masking
             FI
     FI;
@@ -226,7 +226,6 @@ DEST[127:0] ← SRC[127:0]
 DEST[MAX_VL-1:128] (Unmodified)
 (V)MOVUPD (128-bit store-form version)
 DEST[127:0] ← SRC[127:0]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -247,7 +246,6 @@ MOVUPD __m256d _mm256_loadu_pd (double * p);
 MOVUPD void _mm256_storeu_pd( double *p, __m256d a);
 MOVUPD __m128d _mm_loadu_pd (double * p);
 MOVUPD void _mm_storeu_pd( double *p, __m128d a);
-
 ```
 
 ### SIMD Floating-Point Exceptions

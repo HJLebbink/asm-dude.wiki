@@ -2,7 +2,7 @@
 
 # FDIVR / FDIVRP / FIDIVR
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 FDIVR / FDIVRP / FIDIVR - Reverse Divide
 <table>
@@ -190,16 +190,15 @@ IF DEST = 0
     ELSE
         IF Instruction = FIDIVR
             THEN
-            DEST ← ConvertToDoubleExtendedPrecisionFP(SRC) / DEST;
+                DEST ← ConvertToDoubleExtendedPrecisionFP(SRC) / DEST;
             ELSE (* Source operand is floating-point value *)
-            DEST ← SRC / DEST;
+                DEST ← SRC / DEST;
         FI;
 FI;
 IF Instruction = FDIVRP 
     THEN 
         PopRegisterStack;
 FI;
-
 ```
 
 ### FPU Flags Affected

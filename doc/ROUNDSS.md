@@ -2,7 +2,7 @@
 
 # ROUNDSS
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 ROUNDSS -  Round Scalar Single Precision Floating-Point Values
 <table>
@@ -97,7 +97,6 @@ VROUNDSS (VEX.128 encoded version)
 DEST[31:0] ← RoundToInteger(SRC2[31:0], ROUND_CONTROL)
 DEST[127:32] ← SRC1[127:32]
 DEST[VLMAX-1:128] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -107,7 +106,6 @@ ROUNDSS:
 __m128 mm_round_ss(__m128 dst, __m128 s1, int iRoundMode);
 __m128 mm_floor_ss(__m128 dst, __m128 s1);
 __m128 mm_ceil_ss(__m128 dst, __m128 s1);
-
 ```
 
 ### SIMD Floating-Point Exceptions

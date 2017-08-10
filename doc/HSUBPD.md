@@ -2,7 +2,7 @@
 
 # HSUBPD
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 HSUBPD - Packed Double-FP Horizontal Subtract
 <table>
@@ -154,7 +154,6 @@ DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
 DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
 DEST[191:128] ← SRC1[191:128] - SRC1[255:192]
 DEST[255:192] ← SRC2[191:128] - SRC2[255:192]
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -169,7 +168,6 @@ When the source operand is a memory operand, the operand must be aligned on a 16
 protection exception (#GP) will be generated.
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
-
 ```
 
 ### Other Exceptions

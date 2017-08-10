@@ -2,7 +2,7 @@
 
 # VPSCATTERDD / VPSCATTERDQ / VPSCATTERQD / VPSCATTERQQ
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 VPSCATTERDD / VPSCATTERDQ / VPSCATTERQD / VPSCATTERQQ - Scatter Packed Dword, Packed
 Qword with Signed Dword, Signed Qword Indices
@@ -227,7 +227,6 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-
 ```
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -257,7 +256,6 @@ VPSCATTERQQ void _mm_i64scatter_epi64(void * base, __m128i vdx, __m128i a, int s
 VPSCATTERQQ void _mm512_mask_i64scatter_epi64(void * base, __mmask8 k, __m512i vdx, __m512i a, int scale);
 VPSCATTERQQ void _mm256_mask_i64scatter_epi64(void * base, __mmask8 k, __m256i vdx, __m256i a, int scale);
 VPSCATTERQQ void _mm_mask_i64scatter_epi64(void * base, __mmask8 k, __m128i vdx, __m128i a, int scale);
-
 ```
 
 ### SIMD Floating-Point Exceptions

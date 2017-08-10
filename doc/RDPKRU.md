@@ -2,7 +2,7 @@
 
 # RDPKRU
 
-<p align=/"right/">Intel Architecture Software Developer's Manual (July 2017)</p>
+<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
 
 RDPKRU - Read Protection Key Rights for User Pages
 <table>
@@ -64,7 +64,6 @@ IF (ECX = 0)
         EDX ← 0;
     ELSE #GP(0); 
 FI;
-
 ```
 
 ### Flags Affected
@@ -78,7 +77,6 @@ None.
 ```
 RDPKRU:
 uint32_t _rdpkru_u32(void);
-
 ```
 
 ### Protected Mode Exceptions
