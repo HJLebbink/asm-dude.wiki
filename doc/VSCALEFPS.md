@@ -1,10 +1,4 @@
-
-
-# VSCALEFPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VSCALEFPS - Scale Packed Float32 Values With Float32 Values
+<b>VSCALEFPS</b> — Scale Packed Float32 Values With Float32 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VSCALEFPS - Scale Packed Float32 Values With Float32 Values
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 2C /r VSCALEFPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Scale the packed single-precision floating-point values in xmm2 using values from xmm3/m128/m32bcst. Under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 2C /r VSCALEFPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Scale the packed single-precision values in ymm2 using floating point values from ymm3/m256/m32bcst. Under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 2C /r VSCALEFPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst{er}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Scale the packed single-precision floating-point values in zmm2 using floating-point values from zmm3/m512/m32bcst. Under writemask k1.</td>
@@ -39,13 +33,15 @@ VSCALEFPS - Scale Packed Float32 Values With Float32 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -54,14 +50,12 @@ VSCALEFPS - Scale Packed Float32 Values With Float32 Values
 </table>
 
 
-
 ### Description
-
 Performs a floating-point scale of the packed single-precision floating-point values in the first source operand by
 multiplying it by 2 power of the float32 values in second source operand.
 
 The equation of this operation is given by:
-zmm1 := zmm2*2floor(zmm3).
+zmm1 := zmm2\*2floor(zmm3).
 Floor(zmm3) means maximum integer value ≤ zmm3.
 
 If the result cannot be represented in single precision, then the proper overflow response (for positive scaling
@@ -81,9 +75,9 @@ EVEX.128 encoded version: The first source operand is an XMM register. The secon
 register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destina-
 tion operand is a XMM register, conditionally updated using writemask k1.
 
-Handling of special-case input values are listed in Table 5-31 and Table 5-33.
+Handling of special-case input values are listed in Table 5-40 and Table 5-42.
 
-Table 5-33. Additional VSCALEFPS/SS Special Cases
+Table 5-42. Additional VSCALEFPS/SS Special Cases
 <table>
 	<tr>
 		<td><b>Special Case</b></td>
@@ -103,7 +97,6 @@ Table 5-33. Additional VSCALEFPS/SS Special Cases
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -114,10 +107,12 @@ TMP_SRC2 ← SRC2
 TMP_SRC1 ← SRC1
 IF (SRC2 is denormal AND MXCSR.DAZ) THEN TMP_SRC2=0
 IF (SRC1 is denormal AND MXCSR.DAZ) THEN TMP_SRC1=0
-    /* SRC2 is a 32 bits floating-point value */
-    DEST[31:0] ← TMP_SRC1[31:0] * POW(2, Floor(TMP_SRC2[31:0]))
+/* SRC2 is a 32 bits floating-point value */
+DEST[31:0] ← TMP_SRC1[31:0] * POW(2, Floor(TMP_SRC2[31:0]))
 }
-VSCALEFPS (EVEX encoded versions)
+```
+#### VSCALEFPS (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND (SRC2 *is register*)
     THEN
@@ -142,11 +137,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0;
+DEST[MAXVL-1:VL] ← 0;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VSCALEFPS __m512 _mm512_scalef_round_ps(__m512 a, __m512 b, int);
 VSCALEFPS __m512 _mm512_mask_scalef_round_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int);
@@ -158,14 +151,13 @@ VSCALEFPS __m128 _mm_scalef_round_ps(__m128 a, __m128 b, int);
 VSCALEFPS __m128 _mm_mask_scalef_round_ps(__m128 s, __mmask8 k, __m128 a, __m128 b, int);
 VSCALEFPS __m128 _mm_maskz_scalef_round_ps(__mmask8 k, __m128 a, __m128 b, int);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Overflow, Underflow, Invalid, Precision, Denormal (for Src1).
 Denormal is not reported for Src2.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

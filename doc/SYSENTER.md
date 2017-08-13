@@ -1,10 +1,4 @@
-
-
-# SYSENTER
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SYSENTER - Fast System Call
+<b>SYSENTER</b> — Fast System Call
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ SYSENTER - Fast System Call
 </table>
 
 
-
 ### Description
-
 Executes a fast call to a level 0 system procedure or routine. SYSENTER is a companion instruction to SYSEXIT. The
 instruction is optimized to provide the maximum performance for system calls from user code running at privilege
 level 3 to operating system or executive procedures running at privilege level 0.
@@ -113,7 +105,6 @@ FI;
 When the CPUID instruction is executed on the Pentium Pro processor (model 1), the processor returns a the SEP
 flag as set, but does not support the SYSENTER/SYSEXIT instructions.
 
-
 ### Operation
 
 ```java
@@ -173,43 +164,34 @@ SS.B ← 1;
 SS.G ← 1;
                             (* 4-KByte granularity *)
 ```
-
 ### Flags Affected
-
 VM, IF (see Operation above)
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If IA32_SYSENTER_CS[15:2] = 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 The SYSENTER instruction is not recognized in real-address mode.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

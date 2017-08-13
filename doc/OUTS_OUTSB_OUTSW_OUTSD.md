@@ -1,10 +1,4 @@
-
-
-# OUTS / OUTSB / OUTSW / OUTSD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-OUTS / OUTSB / OUTSW / OUTSD - Output String to Port
+<b>OUTS / OUTSB / OUTSW / OUTSD</b> — Output String to Port
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -64,8 +58,8 @@ OUTS / OUTSB / OUTSW / OUTSD - Output String to Port
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-** In 64-bit mode, only 64-bit (RSI) and 32-bit (ESI) address sizes are supported. In non-64-bit mode, only 32-bit (ESI) and 16-bit (SI)
+\* See IA-32 Architecture Compatibility section below.
+\*\* In 64-bit mode, only 64-bit (RSI) and 32-bit (ESI) address sizes are supported. In non-64-bit mode, only 32-bit (ESI) and 16-bit (SI)
 address sizes are supported.
 <table>
 	<tr>
@@ -85,9 +79,7 @@ address sizes are supported.
 </table>
 
 
-
 ### Description
-
 Copies data from the source operand (second operand) to the I/O port specified with the destination operand (first
 operand). The source operand is a memory location, the address of which is read from either the DS:SI, DS:ESI or
 the RSI registers (depending on the address-size attribute of the instruction, 16, 32 or 64, respectively). (The DS
@@ -132,7 +124,6 @@ prefetched if EWBE\# is not active, but it will not be executed until the EWBE\#
 Pentium processor family has the EWBE\# pin.
 For the Pentium 4, Intel® Xeon®, and P6 processor family, upon execution of an OUTS, OUTSB, OUTSW, or OUTSD
 instruction, the processor will not execute the next instruction until the data phase of the transaction is complete.
-
 
 ### Operation
 
@@ -221,72 +212,63 @@ Doubleword transfer:
             FI;
     FI;
 ```
-
 ### Flags Affected
-
 None
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If a memory operand effective address is outside the limit of the CS, DS, ES, FS, or GS
 segment.
 If the segment register contains a NULL segment selector.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If any of the I/O permission bits in the TSS for the I/O port being accessed is 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same as for protected mode exceptions.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

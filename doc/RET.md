@@ -1,10 +1,4 @@
-
-
-# RET
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RET - Return from Procedure
+<b>RET</b> — Return from Procedure
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -73,9 +67,7 @@ RET - Return from Procedure
 </table>
 
 
-
 ### Description
-
 Transfers program control to a return address located on the top of the stack. The address is usually placed on the
 stack by a CALL instruction, and the return is made to the instruction that follows the CALL instruction.
 
@@ -119,7 +111,6 @@ both from the called procedure’s stack and the calling procedure’s stack (th
 
 In 64-bit mode, the default operation size of this instruction is the stack-address size, i.e. 64 bits. This applies to
 near returns, not far returns; the default operation size of far returns is 32 bits.
-
 
 ### Operation
 
@@ -297,11 +288,12 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             ESP ← tempESP;
             SS ← tempSS;
     FI;
-    FOR each of segment register (ES, FS, GS, and DS)
+    FOR each SegReg in (ES, FS, GS, and DS)
         DO
-            IF segment register points to data or non-conforming code segment 
-            and CPL > segment descriptor DPL (* DPL in hidden part of segment register *)
-                THEN SegmentSelector ← 0; (* Segment selector invalid *)
+            tempDesc ← descriptor cache for SegReg (* hidden part of segment register *)
+            IF (SegmentSelector == NULL) OR (tempDesc(DPL) < CPL AND tempDesc(Type) is (data or non-conforming code)))
+                THEN (* Segment register invalid *)
+                    SegmentSelector ← 0; (*Segment selector becomes null*)
             FI;
         OD;
     IF instruction has immediate operand
@@ -510,19 +502,15 @@ IF instruction has immediate operand
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the return code or stack segment selector is NULL.
 If the return instruction pointer is not within the return code segment limit
-\#GP(selector)
+<p>\#GP(selector)
 If the RPL of the return code segment selector is less then the CPL.
 If the return code or stack segment selector index is not within its descriptor table limits.
 If the return code segment descriptor does not indicate a code segment.
@@ -534,48 +522,40 @@ If the stack segment is not a writable data segment.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
 If the stack segment descriptor DPL is not equal to the RPL of the return code segment
 selector.
-\#SS(0)
+<p>\#SS(0)
 If the top bytes of stack are not within stack limits.
 If the return stack segment is not present.
-\#NP(selector)
+<p>\#NP(selector)
 If the return code segment is not present.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory access occurs when the CPL is 3 and alignment checking is enabled.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the return instruction pointer is not within the return code segment limit
-\#SS
+<p>\#SS
 If the top bytes of stack are not within stack limits.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the return instruction pointer is not within the return code segment limit
-\#SS(0)
+<p>\#SS(0)
 If the top bytes of stack are not within stack limits.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory access occurs when alignment checking is enabled.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same as 64-bit mode exceptions.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the return instruction pointer is non-canonical.
 If the return instruction pointer is not within the return code segment limit.
 If the stack segment selector is NULL going back to compatibility mode.
@@ -583,7 +563,7 @@ If the stack segment selector is NULL going back to CPL3 64-bit mode.
 If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 64-bit mode.
 If the return code segment selector is NULL.
 If the proposed segment descriptor for a code segment does not indicate it is a code segment.
-\#GP(selector)
+<p>\#GP(selector)
 If the proposed new code segment descriptor has both the D-bit and L-bit set.
 If the DPL for a nonconforming-code segment is not equal to the RPL of the code segment
 selector.
@@ -597,12 +577,15 @@ If the stack segment descriptor DPL is not equal to the RPL of the return code s
 selector.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
 If an attempt to pop a value off the stack violates the SS limit.
-\#SS(0)
+<p>\#SS(0)
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
 If the return code or stack segment is not present.
-\#NP(selector)
+<p>\#NP(selector)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

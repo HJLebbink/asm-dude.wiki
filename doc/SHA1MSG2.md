@@ -1,10 +1,4 @@
-
-
-# SHA1MSG2
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA1MSG2 - Perform a Final Calculation for the Next Four SHA1 Message Dwords
+<b>SHA1MSG2</b> — Perform a Final Calculation for the Next Four SHA1 Message Dwords
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,17 +32,15 @@ SHA1MSG2 - Perform a Final Calculation for the Next Four SHA1 Message Dwords
 </table>
 
 
-
 ### Description
-
 The SHA1MSG2 instruction is one of two SHA1 message scheduling instructions. The instruction performs the final
 calculation to derive the next four SHA1 message dwords.
 
-
 ### Operation
 
+
+#### SHA1MSG2
 ```java
-SHA1MSG2 
 W13 ← SRC2[95:64] ; 
 W14 ← SRC2[63: 32] ; 
 W15 ← SRC2[31: 0] ; 
@@ -61,26 +53,21 @@ DEST[95:64] ← W17;
 DEST[63:32] ← W18; 
 DEST[31:0] ← W19; 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA1MSG2: __m128i _mm_sha1msg2_epu32(__m128i, __m128i);
 ```
-
 ### Flags Affected
 
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

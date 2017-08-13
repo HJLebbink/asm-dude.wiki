@@ -1,10 +1,4 @@
-
-
-# VRNDSCALEPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction Bits
+<b>VRNDSCALEPD</b> — Round Packed Float64 Values To Include A Given Number Of Fraction Bits
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction 
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 09 /r ib VRNDSCALEPD xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rounds packed double-precision floating point values in xmm2/m128/m64bcst to a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 09 /r ib VRNDSCALEPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rounds packed double-precision floating point values in ymm2/m256/m64bcst to a number of fraction bits specified by the imm8 field. Stores the result in ymm1 register. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 09 /r ib VRNDSCALEPD zmm1 {k1}{z}, zmm2/m512/m64bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rounds packed double-precision floating-point values in zmm2/m512/m64bcst to a number of fraction bits specified by the imm8 field. Stores the result in zmm1 register using writemask k1.</td>
@@ -39,13 +33,15 @@ VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -54,9 +50,7 @@ VRNDSCALEPD - Round Packed Float64 Values To Include A Given Number Of Fraction 
 </table>
 
 
-
 ### Description
-
 Round the double-precision floating-point values in the source operand by the rounding mode specified in the
 immediate operand (see Figure 5-29) and places the result in the destination operand.
 
@@ -82,12 +76,12 @@ rounding.
 The sign of the result of this instruction is preserved, including the sign of zero.
 
 The formula of the operation on each data element for VRNDSCALEPD is
-ROUND(x) = 2-M*Round_to_INT(x*2M, round_ctrl),
+ROUND(x) = 2-M\*Round_to_INT(x\*2M, round_ctrl),
 
 round_ctrl = imm[3:0];
 
 M=imm[7:4];
-The operation of x*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
+The operation of x\*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
 VRNDSCALEPD is a more general form of the VEX-encoded VROUNDPD instruction. In VROUNDPD, the formula of
 the operation on each element is
 
@@ -112,9 +106,9 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 Figure 5-29.  Imm8 Controls for VRNDSCALEPD/SD/PS/SS
 
-Handling of special case of input values are listed in Table 5-22.
+Handling of special case of input values are listed in Table 5-31.
 
-Table 5-22. VRNDSCALEPD/SD/PS/SS Special Cases
+Table 5-31. VRNDSCALEPD/SD/PS/SS Special Cases
 <table>
 	<tr>
 		<td><b></b></td>
@@ -133,7 +127,6 @@ Table 5-22. VRNDSCALEPD/SD/PS/SS Special Cases
 		<td>Src1</td>
 	</tr>
 </table>
-
 
 
 ### Operation
@@ -166,7 +159,9 @@ RoundToIntegerDP(SRC[63:0], imm8[7:0]) {
     FI;
     return(Dest[63:0])
 }
-VRNDSCALEPD (EVEX encoded versions) 
+```
+#### VRNDSCALEPD (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF *src is a memory operand*
     THEN TMP_SRC ← BROADCAST64(SRC, VL, k1)
@@ -186,11 +181,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRNDSCALEPD __m512d _mm512_roundscale_pd( __m512d a, int imm);
 VRNDSCALEPD __m512d _mm512_roundscale_round_pd( __m512d a, int imm, int sae);
@@ -205,15 +198,14 @@ VRNDSCALEPD __m128d _mm_roundscale_pd( __m128d a, int imm);
 VRNDSCALEPD __m128d _mm_mask_roundscale_pd(__m128d s, __mmask8 k, __m128d a, int imm);
 VRNDSCALEPD __m128d _mm_maskz_roundscale_pd( __mmask8 k, __m128d a, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
 
 If SPE is enabled, precision exception is not reported (regardless of MXCSR exception mask).
 
-
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

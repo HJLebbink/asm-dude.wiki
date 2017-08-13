@@ -1,10 +1,4 @@
-
-
-# XORPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XORPD - Bitwise Logical XOR of Packed Double Precision Floating-Point Values
+<b>XORPD</b> — Bitwise Logical XOR of Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ XORPD - Bitwise Logical XOR of Packed Double Precision Floating-Point Values
 	</tr>
 	<tr>
 		<td>66 0F 57/r XORPD xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm1 and xmm2/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 57 /r VXORPD xmm1,xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 57 /r VXORPD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in ymm2 and ymm3/mem.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 57 /r VXORPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm2 and xmm3/m128/m64bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 57 /r VXORPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in ymm2 and ymm3/m256/m64bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 57 /r VXORPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Return the bitwise logical XOR of packed double- precision floating-point values in zmm2 and zmm3/m512/m64bcst subject to writemask k1.</td>
@@ -60,27 +54,31 @@ XORPD - Bitwise Logical XOR of Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,9 +87,7 @@ XORPD - Bitwise Logical XOR of Packed Double Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Performs a bitwise logical XOR of the two, four or eight packed double-precision floating-point values from the first
 source operand and the second source operand, and stores the result in the destination operand
 
@@ -101,23 +97,23 @@ writemask k1.
 
 VEX.256 and EVEX.256 encoded versions: The first source operand is a YMM register. The second source operand
 is a YMM register or a 256-bit memory location. The destination operand is a YMM register (conditionally updated
-with writemask k1 in case of EVEX). The upper bits (MAX_VL-1:256) of the corresponding ZMM register destination
+with writemask k1 in case of EVEX). The upper bits (MAXVL-1:256) of the corresponding ZMM register destination
 are zeroed.
 
 VEX.128 and EVEX.128 encoded versions: The first source operand is an XMM register. The second source operand
 is an XMM register or 128-bit memory location. The destination operand is an XMM register (conditionally updated
-with writemask k1 in case of EVEX). The upper bits (MAX_VL-1:128) of the corresponding ZMM register destination
+with writemask k1 in case of EVEX). The upper bits (MAXVL-1:128) of the corresponding ZMM register destination
 are zeroed.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAX_VL-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 register destination are unmodified.
-
 
 ### Operation
 
+
+#### VXORPD (EVEX encoded versions)
 ```java
-VXORPD (EVEX encoded versions)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -136,25 +132,29 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VXORPD (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VXORPD (VEX.256 encoded version)
+```java
 DEST[63:0] ← SRC1[63:0] BITWISE XOR SRC2[63:0]
 DEST[127:64] ← SRC1[127:64] BITWISE XOR SRC2[127:64]
 DEST[191:128] ← SRC1[191:128] BITWISE XOR SRC2[191:128]
 DEST[255:192] ← SRC1[255:192] BITWISE XOR SRC2[255:192]
-DEST[MAX_VL-1:256] ← 0
-VXORPD (VEX.128 encoded version)
+DEST[MAXVL-1:256] ← 0
+```
+#### VXORPD (VEX.128 encoded version)
+```java
 DEST[63:0] ← SRC1[63:0] BITWISE XOR SRC2[63:0]
 DEST[127:64] ← SRC1[127:64] BITWISE XOR SRC2[127:64]
-DEST[MAX_VL-1:128] ← 0
-XORPD (128-bit Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### XORPD (128-bit Legacy SSE version)
+```java
 DEST[63:0] ← DEST[63:0] BITWISE XOR SRC[63:0]
 DEST[127:64] ← DEST[127:64] BITWISE XOR SRC[127:64]
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VXORPD __m512d _mm512_xor_pd (__m512d a, __m512d b);
 VXORPD __m512d _mm512_mask_xor_pd (__m512d a, __mmask8 m, __m512d b);
@@ -166,13 +166,12 @@ XORPD __m128d _mm_xor_pd (__m128d a, __m128d b);
 VXORPD __m128d _mm_mask_xor_pd (__m128d a, __mmask8 m, __m128d b);
 VXORPD __m128d _mm_maskz_xor_pd (__mmask8 m, __m128d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 Non-EVEX-encoded instructions, see Exceptions Type 4.
 EVEX-encoded instructions, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

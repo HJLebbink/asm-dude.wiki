@@ -1,10 +1,4 @@
-
-
-# PREFETCHW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PREFETCHW - Prefetch Data into Caches in Anticipation of a Write
+<b>PREFETCHW</b> — Prefetch Data into Caches in Anticipation of a Write
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,9 +34,7 @@ PREFETCHW - Prefetch Data into Caches in Anticipation of a Write
 </table>
 
 
-
 ### Description
-
 Fetches the cache line of data from memory that contains the byte specified with the source operand to a location
 in the 1st or 2nd level cache and invalidates other cached instances of the line.
 
@@ -70,54 +62,42 @@ It is ordered with respect to serializing instructions such as CPUID, WRMSR, OUT
 
 This instruction's operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 FETCH_WITH_EXCLUSIVE_OWNERSHIP (m8);
 ```
-
 ### Flags Affected
-
 
 All flags are affected
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _m_prefetchw( void * );
 ```
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

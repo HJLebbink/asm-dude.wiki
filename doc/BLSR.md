@@ -1,10 +1,4 @@
-
-
-# BLSR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BLSR -  Reset Lowest Set Bit
+<b>BLSR</b> —  Reset Lowest Set Bit
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -47,9 +41,7 @@ BLSR -  Reset Lowest Set Bit
 </table>
 
 
-
 ### Description
-
 Copies all bits from the source operand to the destination operand and resets (=0) the bit position in the destina-
 tion operand that corresponds to the lowest set bit of the source operand. If the source operand is zero BLSR sets
 CF.
@@ -57,7 +49,6 @@ CF.
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
 to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -72,32 +63,27 @@ ELSE
 FI
 DEST ← temp;
 ```
-
 ### Flags Affected
-
 
 ZF and SF flags are updated based on the result. CF is set if the source is zero. OF flag is cleared. AF and PF flags
 are undefined.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BLSR:
 unsigned __int32 _blsr_u32(unsigned __int32 src);
 BLSR:
 unsigned __int64 _blsr_u64(unsigned __int64 src);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

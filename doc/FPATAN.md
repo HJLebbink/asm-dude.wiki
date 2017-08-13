@@ -1,10 +1,4 @@
-
-
-# FPATAN
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FPATAN - Partial Arctangent
+<b>FPATAN</b> — Partial Arctangent
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -22,11 +16,9 @@ FPATAN - Partial Arctangent
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Computes the arctangent of the source operand in register ST(1) divided by the source operand in register ST(0),
 stores the result in ST(1), and pops the FPU register stack. The result in register ST(0) has the same sign as the
 source operand ST(1) and a magnitude less than +π.
@@ -97,7 +89,7 @@ Table 3-30.  FPATAN Results
 
 NOTES:
 F Means finite floating-point value.
-* Table 8-10 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, specifies that the ratios 0/0 and ∞/∞
+\* Table 8-10 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, specifies that the ratios 0/0 and ∞/∞
 
 generate the floating-point invalid arithmetic-operation exception and, if this exception is masked, the floating-point QNaN indefi-
 nite value is returned. With the FPATAN instruction, the 0/0 or ∞/∞ value is actually not calculated using division. Instead, the arc-
@@ -116,68 +108,56 @@ The source operands for this instruction are restricted for the 80287 math copro
 
 0 ≤ |ST(1)| < |ST(0)| < +∞
 
-
 ### Operation
 
 ```java
 ST(1) ← arctan(ST(1) / ST(0));
 PopRegisterStack;
 ```
-
 ### FPU Flags Affected
-
 C1
 Set to 0 if stack underflow occurred.
 Set if result was rounded up; cleared otherwise.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value or unsupported format.
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#U
+<p>\#U
 Result is too small for destination format.
-\#P
+<p>\#P
 Value cannot be represented exactly in destination format.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

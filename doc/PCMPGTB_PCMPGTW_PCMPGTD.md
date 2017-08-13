@@ -1,10 +1,4 @@
-
-
-# PCMPGTB / PCMPGTW / PCMPGTD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PCMPGTB / PCMPGTW / PCMPGTD - Compare Packed Signed Integers for Greater Than
+<b>PCMPGTB / PCMPGTW / PCMPGTD</b> — Compare Packed Signed Integers for Greater Than
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,120 +9,120 @@ PCMPGTB / PCMPGTW / PCMPGTD - Compare Packed Signed Integers for Greater Than
 	</tr>
 	<tr>
 		<td>NP 0F 64 /r1 PCMPGTB mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed signed byte integers in mm and mm/m64 for greater than.</td>
 	</tr>
 	<tr>
 		<td>66 0F 64 /r PCMPGTB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed signed byte integers in xmm1 and xmm2/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 65 /r1 PCMPGTW mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed signed word integers in mm and mm/m64 for greater than.</td>
 	</tr>
 	<tr>
 		<td>66 0F 65 /r PCMPGTW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed signed word integers in xmm1 and xmm2/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 66 /r1 PCMPGTD mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed signed doubleword integers in mm and mm/m64 for greater than.</td>
 	</tr>
 	<tr>
 		<td>66 0F 66 /r PCMPGTD xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed signed doubleword integers in xmm1 and xmm2/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 64 /r VPCMPGTB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed byte integers in xmm2 and xmm3/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 65 /r VPCMPGTW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed word integers in xmm2 and xmm3/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 66 /r VPCMPGTD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed doubleword integers in xmm2 and xmm3/m128 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 64 /r VPCMPGTB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed byte integers in ymm2 and ymm3/m256 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 65 /r VPCMPGTW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed word integers in ymm2 and ymm3/m256 for greater than.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 66 /r VPCMPGTD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed doubleword integers in ymm2 and ymm3/m256 for greater than.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 66 /r VPCMPGTD k1 {k2}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.128.66.0F.W0 66 /r VPCMPGTD k1 {k2}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Greater between int32 vector xmm2 and int32 vector xmm3/m128/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 66 /r VPCMPGTD k1 {k2}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.256.66.0F.W0 66 /r VPCMPGTD k1 {k2}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Greater between int32 vector ymm2 and int32 vector ymm3/m256/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 66 /r VPCMPGTD k1 {k2}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W0 66 /r VPCMPGTD k1 {k2}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare Greater between int32 elements in zmm2 and zmm3/m512/m32bcst, and set destination k1 according to the comparison results under writemask. k2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>D</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed byte integers in xmm2 and xmm3/m128 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>D</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed byte integers in ymm2 and ymm3/m256 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
@@ -137,29 +131,29 @@ PCMPGTB / PCMPGTW / PCMPGTD - Compare Packed Signed Integers for Greater Than
 <table>
 	<tr>
 		<td><b>EVEX.NDS.512.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, zmm2, zmm3/m512</b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>D</b></td>
+		<td><b>V/V</b></td>
 		<td><b></b></td>
 		<td><b>zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>D</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed word integers in xmm2 and xmm3/m128 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>D</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed word integers in ymm2 and ymm3/m256 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>D</td>
+		<td>V/V</td>
 		<td></td>
 		<td>and zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
@@ -171,34 +165,39 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>D</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -207,9 +206,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs an SIMD signed compare for the greater value of the packed byte, word, or doubleword integers in the
 destination operand (first operand) and the source operand (second operand). If a data element in the destination
 operand is greater than the corresponding date element in the source operand, the corresponding data element in
@@ -227,11 +224,11 @@ Legacy SSE instructions: The source operand can be an MMX technology register or
 destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source operand and destination operand are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM
+first source operand and destination operand are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM
 destination register remain unchanged.
 
 VEX.128 encoded version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source operand and destination operand are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM
+first source operand and destination operand are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM
 register are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
@@ -245,11 +242,11 @@ EVEX encoded VPCMPGTB/W: The first source operand (second operand) is a ZMM/YMM/
 source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination operand
 (first operand) is a mask register updated according to the writemask k2.
 
-
 ### Operation
 
+
+#### PCMPGTB (with 64-bit operands)
 ```java
-PCMPGTB (with 64-bit operands)
     IF DEST[7:0] > SRC[7:0]
         THEN DEST[7:0) ← FFH; 
         ELSE DEST[7:0] ← 0; FI;
@@ -257,7 +254,9 @@ PCMPGTB (with 64-bit operands)
     IF DEST[63:56] > SRC[63:56]
         THEN DEST[63:56] ← FFH;
         ELSE DEST[63:56] ← 0; FI;
-COMPARE_BYTES_GREATER (SRC1, SRC2)
+```
+#### COMPARE_BYTES_GREATER (SRC1, SRC2)
+```java
     IF SRC1[7:0] > SRC2[7:0]
     THEN DEST[7:0] ←FFH;
     ELSE DEST[7:0] ←0; FI;
@@ -265,7 +264,9 @@ COMPARE_BYTES_GREATER (SRC1, SRC2)
     IF SRC1[127:120] > SRC2[127:120]
     THEN DEST[127:120] ←FFH;
     ELSE DEST[127:120] ←0; FI;
-COMPARE_WORDS_GREATER (SRC1, SRC2)
+```
+#### COMPARE_WORDS_GREATER (SRC1, SRC2)
+```java
     IF SRC1[15:0] > SRC2[15:0]
     THEN DEST[15:0] ←FFFFH;
     ELSE DEST[15:0] ←0; FI;
@@ -273,7 +274,9 @@ COMPARE_WORDS_GREATER (SRC1, SRC2)
     IF SRC1[127:112] > SRC2[127:112]
     THEN DEST[127:112] ←FFFFH;
     ELSE DEST[127:112] ←0; FI;
-COMPARE_DWORDS_GREATER (SRC1, SRC2)
+```
+#### COMPARE_DWORDS_GREATER (SRC1, SRC2)
+```java
     IF SRC1[31:0] > SRC2[31:0]
     THEN DEST[31:0] ←FFFFFFFFH;
     ELSE DEST[31:0] ←0; FI;
@@ -281,17 +284,25 @@ COMPARE_DWORDS_GREATER (SRC1, SRC2)
     IF SRC1[127:96] > SRC2[127:96]
     THEN DEST[127:96] ←FFFFFFFFH;
     ELSE DEST[127:96] ←0; FI;
-PCMPGTB (with 128-bit operands)
+```
+#### PCMPGTB (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_BYTES_GREATER(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPGTB (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPGTB (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_BYTES_GREATER(SRC1,SRC2)
-DEST[VLMAX-1:128] ← 0
-VPCMPGTB (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPGTB (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_BYTES_GREATER(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_BYTES_GREATER(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPGTB (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPGTB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -308,7 +319,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-PCMPGTW (with 64-bit operands)
+```
+#### PCMPGTW (with 64-bit operands)
+```java
     IF DEST[15:0] > SRC[15:0] 
         THEN DEST[15:0] ← FFFFH;
         ELSE DEST[15:0] ← 0; FI;
@@ -316,17 +329,25 @@ PCMPGTW (with 64-bit operands)
     IF DEST[63:48] > SRC[63:48]
         THEN DEST[63:48] ← FFFFH;
         ELSE DEST[63:48] ← 0; FI;
-PCMPGTW (with 128-bit operands)
+```
+#### PCMPGTW (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_WORDS_GREATER(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPGTW (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPGTW (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_WORDS_GREATER(SRC1,SRC2)
-DEST[VLMAX-1:128] ← 0
-VPCMPGTW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPGTW (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_WORDS_GREATER(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_WORDS_GREATER(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPGTW (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPGTW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -343,24 +364,34 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-PCMPGTD (with 64-bit operands)
+```
+#### PCMPGTD (with 64-bit operands)
+```java
     IF DEST[31:0] > SRC[31:0]
         THEN DEST[31:0] ← FFFFFFFFH; 
         ELSE DEST[31:0] ← 0; FI;
     IF DEST[63:32] > SRC[63:32]
         THEN DEST[63:32] ← FFFFFFFFH;
         ELSE DEST[63:32] ← 0; FI;
-PCMPGTD (with 128-bit operands)
+```
+#### PCMPGTD (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_DWORDS_GREATER(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPGTD (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPGTD (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_DWORDS_GREATER(SRC1,SRC2)
-DEST[VLMAX-1:128] ← 0
-VPCMPGTD (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPGTD (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_DWORDS_GREATER(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_DWORDS_GREATER(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPGTD (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPGTD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -380,7 +411,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPCMPGTB __mmask64 _mm512_cmpgt_epi8_mask(__m512i a, __m512i b);
 VPCMPGTB __mmask64 _mm512_mask_cmpgt_epi8_mask(__mmask64 k, __m512i a, __m512i b);
 VPCMPGTB __mmask32 _mm256_cmpgt_epi8_mask(__m256i a, __m256i b);
@@ -412,19 +445,18 @@ VPCMPGTW:
 VPCMPGTD:
                 __m256i _mm256_cmpgt_epi32 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded VPCMPGTD, see Exceptions Type E4.
 EVEX-encoded VPCMPGTB/W, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

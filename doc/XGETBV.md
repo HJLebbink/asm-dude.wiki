@@ -1,10 +1,4 @@
-
-
-# XGETBV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XGETBV - Get Value of Extended Control Register
+<b>XGETBV</b> — Get Value of Extended Control Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ XGETBV - Get Value of Extended Control Register
 </table>
 
 
-
 ### Description
-
 Reads the contents of the extended control register (XCR) specified in the ECX register into registers EDX:EAX. (On
 processors that support the Intel 64 architecture, the high-order 32 bits of RCX are ignored.) The EDX register is
 loaded with the high-order 32 bits of the XCR and the EAX register is loaded with the low-order 32 bits. (On proces-
@@ -60,62 +52,50 @@ Feature Set‚” in Intel® 64 and IA-32 Architectures Software Developer’s M
 
 Use of any other value for ECX results in a general-protection (\#GP) exception.
 
-
 ### Operation
 
 ```java
 EDX:EAX ← XCR[ECX];
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 XGETBV:
 unsigned __int64 _xgetbv( unsigned int);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If an invalid XCR is specified in ECX (includes ECX = 1 if
 CPUID.(EAX=0DH,ECX=1):EAX.XG1[bit 2] = 0).
 If CPUID.01H:ECX.XSAVE[bit 26] = 0.
-\#UD
+<p>\#UD
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 If an invalid XCR is specified in ECX (includes ECX = 1 if
-\#GP(0)
+<p>\#GP(0)
 CPUID.(EAX=0DH,ECX=1):EAX.XG1[bit 2] = 0).
 If CPUID.01H:ECX.XSAVE[bit 26] = 0.
-\#UD
+<p>\#UD
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
-
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

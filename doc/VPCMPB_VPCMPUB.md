@@ -1,10 +1,4 @@
-
-
-# VPCMPB / VPCMPUB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
+<b>VPCMPB / VPCMPUB</b> — Compare Packed Byte Values Into Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, xmm2, xmm3/m128, imm8</td>
-		<td>FVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed byte values in xmm3/m128 and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, ymm2, ymm3/m256, imm8</td>
-		<td>FVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed byte values in ymm3/m256 and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, zmm2, zmm3/m512, imm8</td>
-		<td>FVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td></td>
 		<td>zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>VPCMPUB k1 {k2}, xmm2, xmm3/m128, imm8 EVEX.NDS.128.66.0F3A.W0 3E /r ib</td>
-		<td>FVM</td>
+		<td>EVEX.NDS.128.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, xmm2, xmm3/m128, imm8</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed unsigned byte values in xmm3/m128 and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, ymm2, ymm3/m256, imm8</td>
-		<td>FVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed unsigned byte values in ymm3/m256 and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, zmm2, zmm3/m512, imm8</td>
-		<td>FVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td></td>
 		<td>and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
@@ -60,13 +54,15 @@ VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>A</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -75,9 +71,7 @@ VPCMPB / VPCMPUB - Compare Packed Byte Values Into Mask
 </table>
 
 
-
 ### Description
-
 Performs a SIMD compare of the packed byte values in the second source operand and the first source operand and
 returns the results of the comparison to the mask destination operand. The comparison predicate operand (imme-
 diate byte) specifies the type of comparison performed on each pair of packed values in the two source operands.
@@ -93,10 +87,10 @@ register k1. Up to 64/32/16 comparisons are performed with results written to th
 writemask k2.
 The comparison predicate operand is an 8-bit immediate: bits 2:0 define the type of comparison to be performed.
 Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseudo-op mnemonic listed in Table
-5-10.
+5-19.
 
 :
-Table 5-10. Pseudo-Op and VPCMP* Implementation
+Table 5-19. Pseudo-Op and VPCMP\* Implementation
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
@@ -129,7 +123,6 @@ Table 5-10. Pseudo-Op and VPCMP* Implementation
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -143,23 +136,9 @@ CASE (COMPARISON PREDICATE) OF
     6: OP ← NLE; 
     7: OP ← TRUE;
 ESAC;
-VPCMPB (EVEX encoded versions) 
-(KL, VL) = (16, 128), (32, 256), (64, 512)
-FOR j ← 0 TO KL-1
-    i ← j * 8
-    IF k2[j] OR *no writemask*
-        THEN 
-            CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
-            IF CMP = TRUE
-                THEN DEST[j] ← 1;
-                ELSE DEST[j] ← 0; FI;
-                DEST[j] = 0
-        ELSE 
-                            ; zeroing-masking onlyFI;
-    FI;
-ENDFOR
-DEST[MAX_KL-1:KL] ← 0
-VPCMPUB (EVEX encoded versions) 
+```
+#### VPCMPB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -176,9 +155,25 @@ FOR j ← 0 TO KL-1
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 ```
-
+#### VPCMPUB (EVEX encoded versions)
+```java
+(KL, VL) = (16, 128), (32, 256), (64, 512)
+FOR j ← 0 TO KL-1
+    i ← j * 8
+    IF k2[j] OR *no writemask*
+        THEN 
+            CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
+            IF CMP = TRUE
+                THEN DEST[j] ← 1;
+                ELSE DEST[j] ← 0; FI;
+                DEST[j] = 0
+        ELSE 
+                            ; zeroing-masking onlyFI;
+    FI;
+ENDFOR
+DEST[MAX_KL-1:KL] ← 0
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPCMPB __mmask64 _mm512_cmp_epi8_mask( __m512i a, __m512i b, int cmp);
 VPCMPB __mmask64 _mm512_mask_cmp_epi8_mask( __mmask64 m, __m512i a, __m512i b, int cmp);
@@ -205,13 +200,12 @@ VPCMPUB __mmask32 _mm256_mask_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __mmask32 m, __
 VPCMPUB __mmask16 _mm_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __m128i a, __m128i b, int cmp);
 VPCMPUB __mmask16 _mm_mask_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __mmask16 m, __m128i a, __m128i b, int cmp);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

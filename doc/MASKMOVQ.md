@@ -1,10 +1,4 @@
-
-
-# MASKMOVQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MASKMOVQ - Store Selected Bytes of Quadword
+<b>MASKMOVQ</b> — Store Selected Bytes of Quadword
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,9 +34,7 @@ MASKMOVQ - Store Selected Bytes of Quadword
 </table>
 
 
-
 ### Description
-
 Stores selected bytes from the source operand (first operand) into a 64-bit memory location. The mask operand
 (second operand) selects which bytes from the source operand are written to memory. The source and mask oper-
 ands are MMX technology registers. The memory location specified by the effective address in the DI/EDI/RDI
@@ -85,7 +77,6 @@ by-byte basis. It should not cause a read for ownership; doing so generates unne
 to be written directly using the byte-mask without allocating old data prior to the store.
 In 64-bit mode, the memory address is specified by DS:RDI.
 
-
 ### Operation
 
 ```java
@@ -97,14 +88,13 @@ IF (MASK[15] = 1)
 IF (MASK[63] = 1) 
     THEN DEST[DI/EDI +15] ← SRC[63:56] ELSE (* Memory location unchanged *); FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_maskmove_si64(__m64d, __m64n, char * p)
 ```
-
 ### Other Exceptions
-
 See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without FP Exception,” in the Intel® 64
 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

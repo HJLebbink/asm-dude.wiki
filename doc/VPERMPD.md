@@ -1,10 +1,4 @@
-
-
-# VPERMPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPERMPD - Permute Double-Precision Floating-Point Elements
+<b>VPERMPD</b> — Permute Double-Precision Floating-Point Elements
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,35 +9,35 @@ VPERMPD - Permute Double-Precision Floating-Point Elements
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W1 01 /r ib VPERMPD ymm1, ymm2/m256, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Permute double-precision floating-point elements in ymm2/m256 using indices in imm8 and store the result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 01 /r ib VPERMPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point elements in ymm2/m256/m64bcst using indexes in imm8 and store the result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 01 /r ib VPERMPD zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
-		<td>FV-RMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-precision floating-point elements in zmm2/m512/m64bcst using indices in imm8 and store the result in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 16 /r VPERMPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV-RVM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point elements in ymm3/m256/m64bcst using indexes in ymm2 and store the result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 16 /r VPERMPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV-RVM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-precision floating-point elements in zmm3/m512/m64bcst using indices in zmm2 and store the result in zmm1 subject to writemask k1.</td>
@@ -53,27 +47,31 @@ VPERMPD - Permute Double-Precision Floating-Point Elements
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RMI</td>
+		<td>B</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RVM</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -82,15 +80,13 @@ VPERMPD - Permute Double-Precision Floating-Point Elements
 </table>
 
 
-
 ### Description
-
 The imm8 version: Copies quadword elements of double-precision floating-point values from the source operand
 (the second operand) to the destination operand (the first operand) according to the indices specified by the imme-
 diate operand (the third operand). Each two-bit value in the immediate byte selects a qword element in the source
 operand.
 
-VEX version: The source operand can be a YMM register or a memory location. Bits (MAX_VL-1:256) of the corre-
+VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corre-
 sponding destination register are zeroed.
 
 In EVEX.512 encoded version, The elements in the destination are updated using the writemask k1 and the imm8
@@ -113,11 +109,11 @@ operand.
 If VPERMPD is encoded with VEX.L= 0, an attempt to execute the instruction encoded with VEX.L= 0 will cause an
 \#UD exception.
 
-
 ### Operation
 
+
+#### VPERMPD (EVEX - imm8 control forms)
 ```java
-VPERMPD (EVEX - imm8 control forms)
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -151,8 +147,10 @@ FOR j ← 0 TO KL-1
             FI;
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
-VPERMPD (EVEX - vector control forms)
+DEST[MAXVL-1:VL] ←0
+```
+#### VPERMPD (EVEX - vector control forms)
+```java
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -192,17 +190,17 @@ FOR j ← 0 TO KL-1
             FI;
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
-VPERMPD (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ←0
+```
+#### VPERMPD (VEX.256 encoded version)
+```java
 DEST[63:0] ←(SRC[255:0] >> (IMM8[1:0] * 64))[63:0];
 DEST[127:64] ←(SRC[255:0] >> (IMM8[3:2] * 64))[63:0];
 DEST[191:128] ←(SRC[255:0] >> (IMM8[5:4] * 64))[63:0];
 DEST[255:192] ←(SRC[255:0] >> (IMM8[7:6] * 64))[63:0];
-DEST[MAX_VL-1:256] ←0
+DEST[MAXVL-1:256] ←0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPERMPD __m512d _mm512_permutex_pd( __m512d a, int imm);
 VPERMPD __m512d _mm512_mask_permutex_pd(__m512d s, __mmask16 k, __m512d a, int imm);
@@ -217,20 +215,19 @@ VPERMPD __m256d _mm256_permutexvar_epi64( __m256i i, __m256d a);
 VPERMPD __m256d _mm256_mask_permutexvar_epi64(__m256i s, __mmask8 k, __m256i i, __m256d a);
 VPERMPD __m256d _mm256_maskz_permutexvar_epi64( __mmask8 k, __m256i i, __m256d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.L = 0.
 If VEX.vvvv != 1111B.
 EVEX-encoded instruction, see Exceptions Type E4NF.
-\#UD
+<p>\#UD
 If encoded with EVEX.128.
 If EVEX.vvvv != 1111B and with imm8.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

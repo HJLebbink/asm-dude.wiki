@@ -1,10 +1,4 @@
-
-
-# PACKSSWB / PACKSSDW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PACKSSWB / PACKSSDW - Pack with Signed Saturation
+<b>PACKSSWB / PACKSSDW</b> — Pack with Signed Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,84 +9,84 @@ PACKSSWB / PACKSSDW - Pack with Signed Saturation
 	</tr>
 	<tr>
 		<td>NP 0F 63 /r1 PACKSSWB mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Converts 4 packed signed word integers from mm1 and from mm2/m64 into 8 packed signed byte integers in mm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>66 0F 63 /r PACKSSWB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Converts 8 packed signed word integers from xmm1 and from xxm2/m128 into 16 packed signed byte integers in xxm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 6B /r1 PACKSSDW mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Converts 2 packed signed doubleword integers from mm1 and from mm2/m64 into 4 packed signed word integers in mm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>66 0F 6B /r PACKSSDW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Converts 4 packed signed doubleword integers from xmm1 and from xxm2/m128 into 8 packed signed word integers in xxm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 63 /r VPACKSSWB xmm1,xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Converts 8 packed signed word integers from xmm2 and from xmm3/m128 into 16 packed signed byte integers in xmm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 6B /r VPACKSSDW xmm1,xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Converts 4 packed signed doubleword integers from xmm2 and from xmm3/m128 into 8 packed signed word integers in xmm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 63 /r VPACKSSWB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Converts 16 packed signed word integers from ymm2 and from ymm3/m256 into 32 packed signed byte integers in ymm1 using signed saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 6B /r VPACKSSDW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Converts 8 packed signed doubleword integers from ymm2 and from ymm3/m256 into 16 packed signed word integers in ymm1using signed saturation.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 63 /r VPACKSSWB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG 63 /r VPACKSSWB xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts packed signed word integers from xmm2 and from xmm3/m128 into packed signed byte integers in xmm1 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG 63 /r VPACKSSWB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG 63 /r VPACKSSWB ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts packed signed word integers from ymm2 and from ymm3/m256 into packed signed byte integers in ymm1 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 63 /r VPACKSSWB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG 63 /r VPACKSSWB zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2 and from zmm3/m512 into packed signed byte integers in zmm1 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 6B /r VPACKSSDW xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts packed signed doubleword integers from xmm2 and from xmm3/m128/m32bcst into packed signed word integers in xmm1 using signed saturation under writemask k1.</td>
@@ -102,14 +96,14 @@ PACKSSWB / PACKSSDW - Pack with Signed Saturation
 <table>
 	<tr>
 		<td><b>EVEX.NDS.256.66.0F.W0 6B /r VPACKSSDW ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</b></td>
-		<td><b>FV</b></td>
+		<td><b>D</b></td>
 		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Converts packed signed doubleword integers from ymm2 and from ymm3/m256/m32bcst into packed signed word integers in ymm1 using signed saturation under writemask k1.</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W0 6B /r VPACKSSDW zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td></td>
 		<td>from zmm2 and from zmm3/m512/m32bcst into packed signed word integers in zmm1 using signed saturation under writemask k1.</td>
@@ -122,34 +116,39 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>D</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -158,9 +157,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Converts packed signed word integers into packed signed byte integers (PACKSSWB) or converts packed signed
 doubleword integers into packed signed word integers (PACKSSDW), using saturation to handle overflow condi-
 tions. See Figure 4-6 for an example of the packing operation.
@@ -204,22 +201,22 @@ ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit ve
 bit memory location. The destination operand is a ZMM/YMM/XMM register, updated conditional under the
 writemask k1.
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
-or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAX_VL-1:256) of the
+or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAXVL-1:256) of the
 corresponding ZMM register destination are zeroed.
 
 VEX.128 encoded version: The first source operand is an XMM register. The second source operand is an XMM
-register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed.
+register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding ZMM destination register destination are unmodified.
-
+upper bits (MAXVL-1:128) of the corresponding ZMM destination register destination are unmodified.
 
 ### Operation
 
+
+#### PACKSSWB instruction (128-bit Legacy SSE version)
 ```java
-PACKSSWB instruction (128-bit Legacy SSE version)
     DEST[7:0] ← SaturateSignedWordToSignedByte (DEST[15:0]);
     DEST[15:8] ← SaturateSignedWordToSignedByte (DEST[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (DEST[47:32]);
@@ -236,8 +233,10 @@ PACKSSWB instruction (128-bit Legacy SSE version)
     DEST[111:104] ← SaturateSignedWordToSignedByte (SRC[95:80]);
     DEST[119:112] ← SaturateSignedWordToSignedByte (SRC[111:96]);
     DEST[127:120] ← SaturateSignedWordToSignedByte (SRC[127:112]);
-    DEST[MAX_VL-1:128] (Unmodified)
-PACKSSDW instruction (128-bit Legacy SSE version)
+    DEST[MAXVL-1:128] (Unmodified)
+```
+#### PACKSSDW instruction (128-bit Legacy SSE version)
+```java
     DEST[15:0] ← SaturateSignedDwordToSignedWord (DEST[31:0]);
     DEST[31:16] ← SaturateSignedDwordToSignedWord (DEST[63:32]);
     DEST[47:32] ← SaturateSignedDwordToSignedWord (DEST[95:64]);
@@ -246,8 +245,10 @@ PACKSSDW instruction (128-bit Legacy SSE version)
     DEST[95:80] ← SaturateSignedDwordToSignedWord (SRC[63:32]);
     DEST[111:96] ← SaturateSignedDwordToSignedWord (SRC[95:64]);
     DEST[127:112] ← SaturateSignedDwordToSignedWord (SRC[127:96]);
-    DEST[MAX_VL-1:128] (Unmodified)
-VPACKSSWB instruction (VEX.128 encoded version)
+    DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPACKSSWB instruction (VEX.128 encoded version)
+```java
     DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
     DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (SRC1[47:32]);
@@ -264,8 +265,10 @@ VPACKSSWB instruction (VEX.128 encoded version)
     DEST[111:104] ← SaturateSignedWordToSignedByte (SRC2[95:80]);
     DEST[119:112] ← SaturateSignedWordToSignedByte (SRC2[111:96]);
     DEST[127:120] ← SaturateSignedWordToSignedByte (SRC2[127:112]);
-    DEST[MAX_VL-1:128] ← 0;
-VPACKSSDW instruction (VEX.128 encoded version)
+    DEST[MAXVL-1:128] ← 0;
+```
+#### VPACKSSDW instruction (VEX.128 encoded version)
+```java
     DEST[15:0] ← SaturateSignedDwordToSignedWord (SRC1[31:0]);
     DEST[31:16] ← SaturateSignedDwordToSignedWord (SRC1[63:32]);
     DEST[47:32] ← SaturateSignedDwordToSignedWord (SRC1[95:64]);
@@ -274,8 +277,10 @@ VPACKSSDW instruction (VEX.128 encoded version)
     DEST[95:80] ← SaturateSignedDwordToSignedWord (SRC2[63:32]);
     DEST[111:96] ← SaturateSignedDwordToSignedWord (SRC2[95:64]);
     DEST[127:112] ← SaturateSignedDwordToSignedWord (SRC2[127:96]);
-    DEST[MAX_VL-1:128] ← 0;
-VPACKSSWB instruction (VEX.256 encoded version)
+    DEST[MAXVL-1:128] ← 0;
+```
+#### VPACKSSWB instruction (VEX.256 encoded version)
+```java
     DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
     DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
     DEST[23:16] ← SaturateSignedWordToSignedByte (SRC1[47:32]);
@@ -308,8 +313,10 @@ VPACKSSWB instruction (VEX.256 encoded version)
     DEST[239:232] ← SaturateSignedWordToSignedByte (SRC2[223:208]);
     DEST[247:240] ← SaturateSignedWordToSignedByte (SRC2[239:224]);
     DEST[255:248] ← SaturateSignedWordToSignedByte (SRC2[255:240]);
-    DEST[MAX_VL-1:256] ← 0;
-VPACKSSDW instruction (VEX.256 encoded version)
+    DEST[MAXVL-1:256] ← 0;
+```
+#### VPACKSSDW instruction (VEX.256 encoded version)
+```java
     DEST[15:0] ← SaturateSignedDwordToSignedWord (SRC1[31:0]);
     DEST[31:16] ← SaturateSignedDwordToSignedWord (SRC1[63:32]);
     DEST[47:32] ← SaturateSignedDwordToSignedWord (SRC1[95:64]);
@@ -326,8 +333,10 @@ VPACKSSDW instruction (VEX.256 encoded version)
     DEST[223:208] ← SaturateSignedDwordToSignedWord (SRC2[191:160]);
     DEST[239:224] ← SaturateSignedDwordToSignedWord (SRC2[223:192]);
     DEST[255:240] ← SaturateSignedDwordToSignedWord (SRC2[255:224]);
-    DEST[MAX_VL-1:256] ← 0;
-VPACKSSWB (EVEX encoded versions)
+    DEST[MAXVL-1:256] ← 0;
+```
+#### VPACKSSWB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 TMP_DEST[7:0] ← SaturateSignedWordToSignedByte (SRC1[15:0]);
 TMP_DEST[15:8] ← SaturateSignedWordToSignedByte (SRC1[31:16]); 
@@ -412,8 +421,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VPACKSSDW (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPACKSSDW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO ((KL/2) - 1)
     i ← j * 32
@@ -474,8 +485,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPACKSSDW__m512i _mm512_packs_epi32(__m512i m1, __m512i m2);
 VPACKSSDW__m512i _mm512_mask_packs_epi32(__m512i s, __mmask32 k, __m512i m1, __m512i m2);
 VPACKSSDW__m512i _mm512_maskz_packs_epi32( __mmask32 k, __m512i m1, __m512i m2);
@@ -495,17 +508,16 @@ PACKSSDW __m128i _mm_packs_epi32(__m128i m1, __m128i m2)
 VPACKSSWB __m256i _mm256_packs_epi16(__m256i m1, __m256i m2)
 VPACKSSDW __m256i _mm256_packs_epi32(__m256i m1, __m256i m2)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded VPACKSSDW, see Exceptions Type E4NF.
 
 EVEX-encoded VPACKSSWB, see Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

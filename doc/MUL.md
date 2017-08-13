@@ -1,10 +1,4 @@
-
-
-# MUL
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MUL - Unsigned Multiply
+<b>MUL</b> — Unsigned Multiply
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -56,7 +50,7 @@ MUL - Unsigned Multiply
 	</tr>
 </table>
 
-* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -75,9 +69,7 @@ MUL - Unsigned Multiply
 </table>
 
 
-
 ### Description
-
 Performs an unsigned multiplication of the first operand (destination operand) and the second operand (source
 operand) and stores the result in the destination operand. The destination operand is an implied operand located in
 register AL, AX or EAX (depending on the size of the operand); the source operand is located in a general-purpose
@@ -128,7 +120,6 @@ Table 4-9.  MUL Results
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -146,71 +137,62 @@ IF (Byte operation)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 The OF and CF flags are set to 0 if the upper half of the result is 0; otherwise, they are set to 1. The SF, ZF, AF, and
 PF flags are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

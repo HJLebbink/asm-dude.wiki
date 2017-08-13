@@ -1,10 +1,4 @@
-
-
-# ROUNDSD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ROUNDSD -  Round Scalar Double Precision Floating-Point Values
+<b>ROUNDSD</b> —  Round Scalar Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode*/ Instruction</b></td>
@@ -54,9 +48,7 @@ ROUNDSD -  Round Scalar Double Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Round the DP FP value in the lower qword of the source operand (second operand) using the rounding mode spec-
 ified in the immediate operand (third operand) and place the result in the destination operand (first operand). The
 rounding process rounds a double-precision floating-point input to an integer value and returns the integer result
@@ -72,11 +64,10 @@ The Precision Floating-Point Exception is signaled according to the immediate op
 SNaN then it will be converted to a QNaN. If DAZ is set to ‘1 then denormals will be converted to zero before
 rounding.
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (VLMAX-
+128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-
 1:64) of the corresponding YMM destination register remain unchanged.
 
-VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are zeroed.
-
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination YMM register are zeroed.
 
 ### Operation
 
@@ -90,26 +81,26 @@ IF (imm[2] = ‘1)
         DEST[63:0] ← ConvertDPFPToInteger_Imm(SRC[63:0]);
 FI;
 DEST[127:63] remains unchanged ;
-ROUNDSD (128-bit Legacy SSE version)
+```
+#### ROUNDSD (128-bit Legacy SSE version)
+```java
 DEST[63:0] ← RoundToInteger(SRC[63:0], ROUND_CONTROL)
-DEST[VLMAX-1:64] (Unmodified)
-VROUNDSD (VEX.128 encoded version)
+DEST[MAXVL-1:64] (Unmodified)
+```
+#### VROUNDSD (VEX.128 encoded version)
+```java
 DEST[63:0] ← RoundToInteger(SRC2[63:0], ROUND_CONTROL)
 DEST[127:64] ← SRC1[127:64]
-DEST[VLMAX-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 ROUNDSD:
 __m128d mm_round_sd(__m128d dst, __m128d s1, int iRoundMode);
 __m128d mm_floor_sd(__m128d dst, __m128d s1);
 __m128d mm_ceil_sd(__m128d dst, __m128d s1);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (signaled only if SRC = SNaN)
 
 Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and preci-
@@ -117,8 +108,9 @@ sion exception is not signaled.)
 
 Note that Denormal is not signaled by ROUNDSD.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

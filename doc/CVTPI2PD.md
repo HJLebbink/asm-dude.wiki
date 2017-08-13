@@ -1,10 +1,4 @@
-
-
-# CVTPI2PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTPI2PD - Convert Packed Dword Integers to Packed Double-Precision FP Values
+<b>CVTPI2PD</b> — Convert Packed Dword Integers to Packed Double-Precision FP Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -22,7 +16,7 @@ CVTPI2PD - Convert Packed Dword Integers to Packed Double-Precision FP Values
 	</tr>
 </table>
 
-*Operation is different for different operand sets; see the Description section.
+\*Operation is different for different operand sets; see the Description section.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -41,9 +35,7 @@ CVTPI2PD - Convert Packed Dword Integers to Packed Double-Precision FP Values
 </table>
 
 
-
 ### Description
-
 Converts two packed signed doubleword integers in the source operand (second operand) to two packed double-
 precision floating-point values in the destination operand (first operand).
 
@@ -62,29 +54,25 @@ x87 FPU exceptions.
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-
 ### Operation
 
 ```java
 DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0]);
 DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32]);
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 CVTPI2PD:
 __m128d _mm_cvtpi32_pd(__m64 a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
-
 
 See Table 22-6, “Exception Conditions for Legacy SIMD/MMX Instructions with XMM and without FP Exception,” in
 the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

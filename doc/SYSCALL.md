@@ -1,10 +1,4 @@
-
-
-# SYSCALL
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SYSCALL - Fast System Call
+<b>SYSCALL</b> — Fast System Call
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ SYSCALL - Fast System Call
 </table>
 
 
-
 ### Description
-
 SYSCALL invokes an OS system-call handler at privilege level 0. It does so by loading RIP from the IA32_LSTAR
 MSR (after saving the address of the instruction following SYSCALL into RCX). (The WRMSR instruction ensures
 that the IA32_LSTAR MSR always contain a canonical address.)
@@ -65,7 +57,6 @@ pointer, it is the responsibility of software to save the previous value of the 
 to executing SYSCALL, with software restoring the stack pointer with the instruction following SYSCALL (which will
 be executed after SYSRET). Alternatively, the OS system-call handler may save the stack pointer and restore it
 before executing SYSRET.
-
 
 ### Operation
 
@@ -114,43 +105,34 @@ SS.B ← 1;
 SS.G ← 1;
                             (* 4-KByte granularity *)
 ```
-
 ### Flags Affected
-
 All.
-
 
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSCALL instruction is not recognized in protected mode.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSCALL instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSCALL instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSCALL instruction is not recognized in compatibility mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

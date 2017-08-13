@@ -1,10 +1,4 @@
-
-
-# VPERM2I128
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPERM2I128 -  Permute Integer Values
+<b>VPERM2I128</b> —  Permute Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,9 +34,7 @@ VPERM2I128 -  Permute Integer Values
 </table>
 
 
-
 ### Description
-
 Permute 128 bit integer data from the first source operand (second operand) and second source operand (third
 operand) using bits in the 8-bit immediate and store results in the destination operand (first operand). The first
 source operand is a YMM register, the second source operand is a YMM register or a 256-bit memory location, and
@@ -75,11 +67,11 @@ destination field. If imm8[3] is set, the low 128-bit field is zeroed. If imm8[7
 
 VEX.L must be 1, otherwise the instruction will \#UD.
 
-
 ### Operation
 
+
+#### VPERM2I128
 ```java
-VPERM2I128
 CASE IMM8[1:0] of 
 0: DEST[127:0] ← SRC1[127:0]
 1: DEST[127:0] ← SRC1[255:128]
@@ -99,22 +91,19 @@ IF (imm8[7])
 DEST[255:128] ← 0
 FI
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPERM2I128: __m256i _mm256_permute2x128_si256 (__m256i a, __m256i b, int control)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 6; additionally
-\#UD
+<p>\#UD
 If VEX.L = 0,
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# VPCMPD / VPCMPUD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPCMPD / VPCMPUD - Compare Packed Integer Values into Mask
+<b>VPCMPD / VPCMPUD</b> — Compare Packed Integer Values into Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VPCMPD / VPCMPUD - Compare Packed Integer Values into Mask
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 1F /r ib VPCMPD k1 {k2}, xmm2, xmm3/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed signed doubleword integer values in xmm3/m128/m32bcst and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 1F /r ib VPCMPD k1 {k2}, ymm2, ymm3/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed signed doubleword integer values in ymm3/m256/m32bcst and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 1F /r ib VPCMPD k1 {k2}, zmm2, zmm3/m512/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare packed signed doubleword integer values in zmm2 and zmm3/m512/m32bcst using bits 2:0 of imm8 as a comparison predicate. The comparison results are written to the destination k1 under writemask k2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 1E /r ib VPCMPUD k1 {k2}, xmm2, xmm3/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed unsigned doubleword integer values in xmm3/m128/m32bcst and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 1E /r ib VPCMPUD k1 {k2}, ymm2, ymm3/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed unsigned doubleword integer values in ymm3/m256/m32bcst and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 1E /r ib VPCMPUD k1 {k2}, zmm2, zmm3/m512/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare packed unsigned doubleword integer values in zmm2 and zmm3/m512/m32bcst using bits 2:0 of imm8 as a comparison predicate. The comparison results are written to the destination k1 under writemask k2.</td>
@@ -60,13 +54,15 @@ VPCMPD / VPCMPUD - Compare Packed Integer Values into Mask
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -75,9 +71,7 @@ VPCMPD / VPCMPUD - Compare Packed Integer Values into Mask
 </table>
 
 
-
 ### Description
-
 Performs a SIMD compare of the packed integer values in the second source operand and the first source operand
 and returns the results of the comparison to the mask destination operand. The comparison predicate operand
 (immediate byte) specifies the type of comparison performed on each pair of packed values in the two source oper-
@@ -92,8 +86,7 @@ performed with results written to the destination operand under the writemask k2
 
 The comparison predicate operand is an 8-bit immediate: bits 2:0 define the type of comparison to be performed.
 Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseudo-op mnemonic listed in Table
-5-10.
-
+5-19.
 
 ### Operation
 
@@ -108,7 +101,9 @@ CASE (COMPARISON PREDICATE) OF
     6: OP ← NLE; 
     7: OP ← TRUE;
 ESAC;
-VPCMPD (EVEX encoded versions) 
+```
+#### VPCMPD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -127,7 +122,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPCMPUD (EVEX encoded versions) 
+```
+#### VPCMPUD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -147,9 +144,7 @@ FOR j ← 0 TO KL-1
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPCMPD __mmask16 _mm512_cmp_epi32_mask( __m512i a, __m512i b, int imm);
 VPCMPD __mmask16 _mm512_mask_cmp_epi32_mask(__mmask16 k, __m512i a, __m512i b, int imm);
@@ -176,13 +171,12 @@ VPCMPUD __mmask8 _mm_mask_cmp_epu32_mask(__mmask8 k, __m128i a, __m128i b, int i
 VPCMPUD __mmask8 _mm_cmp[eq|ge|gt|le|lt|neq]_epu32_mask( __m128i a, __m128i b);
 VPCMPUD __mmask8 _mm_mask_cmp[eq|ge|gt|le|lt|neq]_epu32_mask(__mmask8 k, __m128i a, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

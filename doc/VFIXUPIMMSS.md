@@ -1,10 +1,4 @@
-
-
-# VFIXUPIMMSS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
+<b>VFIXUPIMMSS</b> — Fix Up Special Scalar Float32 Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +9,7 @@ VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F3A.W0 55 /r ib VFIXUPIMMSS xmm1 {k1}{z}, xmm2, xmm3/m32{sae}, imm8</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Fix up a float32 number in the low doubleword element in xmm2 using scalar int32 table in xmm3/m32 and store the result in xmm1.</td>
@@ -25,13 +19,15 @@ VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -40,9 +36,7 @@ VFIXUPIMMSS - Fix Up Special Scalar Float32 Value
 </table>
 
 
-
 ### Description
-
 Perform a fix-up of the low doubleword element encoded in single-precision floating-point format in the first source
 operand (the second operand) using a 32-bit, two-level look-up table specified in the low doubleword element of
 the second source operand (the third operand) with exception reporting specifier imm8. The element that is fixed-
@@ -73,7 +67,6 @@ MXCSR.DAZ is used and refer to zmm2 only (i.e. zmm1 is not considered as zero in
 
 MXCSR mask bits are ignored and are treated as if all mask bits are set to masked response). If any of the imm8
 bits is set and the condition met for fault reporting, MXCSR.IE or MXCSR.ZE might be updated.
-
 
 ### Operation
 
@@ -140,7 +133,9 @@ FIXUPIMM_SP (dest[31:0], src1[31:0],tbl3[31:0], imm8 [7:0]){
     return dest[31:0];
 } 
         ; end of FIXUPIMM_SP()
-VFIXUPIMMSS (EVEX encoded version)
+```
+#### VFIXUPIMMSS (EVEX encoded version)
+```java
 IF k1[0] OR *no writemask*
     THEN DEST[31:0] ← FIXUPIMM_SP(DEST[31:0], SRC1[31:0], SRC2[31:0], imm8 [7:0])
     ELSE 
@@ -152,7 +147,7 @@ IF k1[0] OR *no writemask*
         FI
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAX_VL-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 Immediate Control Description:
 <table>
 	<tr>
@@ -160,11 +155,11 @@ Immediate Control Description:
 	</tr>
 </table>
 
-                            Figure 5-12.  VFIXUPIMMSS Immediate Control Description
 ```
-
+#### Figure 5-12.  VFIXUPIMMSS Immediate Control Description
+```java
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFIXUPIMMSS __m128 _mm_fixupimm_ss( __m128 a, __m128i tbl, int imm);
 VFIXUPIMMSS __m128 _mm_mask_fixupimm_ss(__m128 s, __mmask8 k, __m128 a, __m128i tbl, int imm);
@@ -173,13 +168,12 @@ VFIXUPIMMSS __m128 _mm_fixupimm_round_ss( __m128 a, __m128i tbl, int imm, int sa
 VFIXUPIMMSS __m128 _mm_mask_fixupimm_round_ss(__m128 s, __mmask8 k, __m128 a, __m128i tbl, int imm, int sae);
 VFIXUPIMMSS __m128 _mm_maskz_fixupimm_round_ss( __mmask8 k, __m128 a, __m128i tbl, int imm, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Zero, Invalid
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

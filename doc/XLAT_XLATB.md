@@ -1,10 +1,4 @@
-
-
-# XLAT / XLATB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XLAT / XLATB - Table Look-up Translation
+<b>XLAT / XLATB</b> — Table Look-up Translation
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,14 +52,12 @@ XLAT / XLATB - Table Look-up Translation
 </table>
 
 
-
 ### Description
-
 Locates a byte entry in a table in memory, using the contents of the AL register as a table index, then copies the
 contents of the table entry back into the AL register. The index in the AL register is treated as an unsigned integer.
 The XLAT and XLATB instructions get the base address of the table in memory from either the DS:EBX or the DS:BX
-registers (depending on the address-size attribute of the instruction, 32 or 16, respectively). (The DS segment may
-be overridden with a segment override prefix.)
+registers (depending on the address-size attribute of the instruction, 32 or 16, respectively). (The DS segment
+may be overridden with a segment override prefix.)
 
 At the assembly-code level, two forms of this instruction are allowed: the “explicit-operand” form and the “no-
 operand” form. The explicit-operand form (specified with the XLAT mnemonic) allows the base address of the table
@@ -81,7 +73,6 @@ In 64-bit mode, operation is similar to that in legacy or compatibility mode. AL
 (the operand size is fixed at 8 bits). RBX, however, is used to specify the table’s base address. See the summary
 chart at the beginning of this section for encoding data and limits.
 
-
 ### Operation
 
 ```java
@@ -94,65 +85,56 @@ IF AddressSize = 16
         AL ← (RBX + ZeroExtend(AL));
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

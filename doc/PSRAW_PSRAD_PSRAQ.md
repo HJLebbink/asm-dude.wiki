@@ -1,10 +1,4 @@
-
-
-# PSRAW / PSRAD / PSRAQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PSRAW / PSRAD / PSRAQ - Shift Packed Data Right Arithmetic
+<b>PSRAW / PSRAD / PSRAQ</b> — Shift Packed Data Right Arithmetic
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,134 +9,134 @@ PSRAW / PSRAD / PSRAQ - Shift Packed Data Right Arithmetic
 	</tr>
 	<tr>
 		<td>NP 0F E1 /r1 PSRAW mm, mm/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Shift words in mm right by mm/m64 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>66 0F E1 /r PSRAW xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Shift words in xmm1 right by xmm2/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 71 /4 ib1 PSRAW mm, imm8</td>
-		<td>MI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Shift words in mm right by imm8 while shifting in sign bits</td>
 	</tr>
 	<tr>
 		<td>66 0F 71 /4 ib PSRAW xmm1, imm8</td>
-		<td>MI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Shift words in xmm1 right by imm8 while shifting in sign bits</td>
 	</tr>
 	<tr>
 		<td>NP 0F E2 /r1 PSRAD mm, mm/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Shift doublewords in mm right by mm/m64 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>66 0F E2 /r PSRAD xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Shift doubleword in xmm1 right by xmm2 /m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 72 /4 ib1 PSRAD mm, imm8</td>
-		<td>MI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Shift doublewords in mm right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>66 0F 72 /4 ib PSRAD xmm1, imm8</td>
-		<td>MI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Shift doublewords in xmm1 right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG E1 /r VPSRAW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>VEX.NDS.128.66.0F.WIG E1 /r VPSRAW xmm1, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shift words in xmm2 right by amount specified in xmm3/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDD.128.66.0F.WIG 71 /4 ib VPSRAW xmm1, xmm2, imm8</td>
-		<td>VMI</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shift words in xmm2 right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG E2 /r VPSRAD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>VEX.NDS.128.66.0F.WIG E2 /r VPSRAD xmm1, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shift doublewords in xmm2 right by amount specified in xmm3/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDD.128.66.0F.WIG 72 /4 ib VPSRAD xmm1, xmm2, imm8</td>
-		<td>VMI</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shift doublewords in xmm2 right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG E1 /r VPSRAW ymm1, ymm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>VEX.NDS.256.66.0F.WIG E1 /r VPSRAW ymm1, ymm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift words in ymm2 right by amount specified in xmm3/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDD.256.66.0F.WIG 71 /4 ib VPSRAW ymm1, ymm2, imm8</td>
-		<td>VMI</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift words in ymm2 right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG E2 /r VPSRAD ymm1, ymm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>VEX.NDS.256.66.0F.WIG E2 /r VPSRAD ymm1, ymm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in ymm2 right by amount specified in xmm3/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDD.256.66.0F.WIG 72 /4 ib VPSRAD ymm1, ymm2, imm8</td>
-		<td>VMI</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in ymm2 right by imm8 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG E1 /r VPSRAW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in xmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG E1 /r VPSRAW ymm1 {k1}{z}, ymm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in ymm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG E1 /r VPSRAW zmm1 {k1}{z}, zmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td></td>
 		<td>xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
@@ -150,106 +144,106 @@ PSRAW / PSRAD / PSRAQ - Shift Packed Data Right Arithmetic
 
 <table>
 	<tr>
-		<td><b>EVEX.NDD.128.66.0F.WIG 71 /4 ib VPSRAW xmm1 {k1}{z}, xmm2/m128, imm8</b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>EVEX.NDD.128.66.0F.WIG 71 /4 ib VPSRAW xmm1 {k1}{z}, xmm2/m128, imm8 E</b></td>
+		<td><b>E</b></td>
+		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Shift words in xmm2/m128 right by imm8 while shifting in sign bits using writemask k1.</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.WIG 71 /4 ib VPSRAW ymm1 {k1}{z}, ymm2/m256, imm8</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDD.256.66.0F.WIG 71 /4 ib VPSRAW ymm1 {k1}{z}, ymm2/m256, imm8 E</td>
+		<td>E</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in ymm2/m256 right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.WIG 71 /4 ib VPSRAW zmm1 {k1}{z}, zmm2/m512, imm8</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDD.512.66.0F.WIG 71 /4 ib VPSRAW zmm1 {k1}{z}, zmm2/m512, imm8 E</td>
+		<td>E</td>
+		<td>V/V</td>
 		<td></td>
 		<td>shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 E2 /r VPSRAD xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in xmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W0 E2 /r VPSRAD ymm1 {k1}{z}, ymm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in ymm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W0 E2 /r VPSRAD zmm1 {k1}{z}, zmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift doublewords in zmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.128.66.0F.W0 72 /4 ib VPSRAD xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FVI</td>
+		<td>EVEX.NDD.128.66.0F.W0 72 /4 ib VPSRAD xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8 F</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in xmm2/m128/m32bcst right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.W0 72 /4 ib VPSRAD ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FVI</td>
+		<td>EVEX.NDD.256.66.0F.W0 72 /4 ib VPSRAD ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8 F</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in ymm2/m256/m32bcst right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.W0 72 /4 ib VPSRAD zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8</td>
-		<td>FVI</td>
+		<td>EVEX.NDD.512.66.0F.W0 72 /4 ib VPSRAD zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8 F</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift doublewords in zmm2/m512/m32bcst right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 E2 /r VPSRAQ xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in xmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 E2 /r VPSRAQ ymm1 {k1}{z}, ymm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in ymm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 E2 /r VPSRAQ zmm1 {k1}{z}, zmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>G</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift quadwords in zmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.128.66.0F.W1 72 /4 ib VPSRAQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
-		<td>FVI</td>
+		<td>F EVEX.NDD.128.66.0F.W1 72 /4 ib VPSRAQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in xmm2/m128/m64bcst right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.W1 72 /4 ib VPSRAQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
-		<td>FVI</td>
+		<td>F EVEX.NDD.256.66.0F.W1 72 /4 ib VPSRAQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in ymm2/m256/m64bcst right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.W1 72 /4 ib VPSRAQ zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
-		<td>FVI</td>
+		<td>F EVEX.NDD.512.66.0F.W1 72 /4 ib VPSRAQ zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
+		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift quadwords in zmm2/m512/m64bcst right by imm8 while shifting in sign bits using writemask k1.</td>
@@ -262,55 +256,63 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>MI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>C</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>VMI</td>
+		<td>D</td>
+		<td>NA</td>
 		<td>VEX.vvvv (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVMI</td>
+		<td>E</td>
+		<td>Full Vector Mem</td>
 		<td>EVEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVI</td>
+		<td>F</td>
+		<td>Full Vector</td>
 		<td>EVEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>M128</td>
+		<td>G</td>
+		<td>Mem128</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -319,9 +321,7 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 </table>
 
 
-
 ### Description
-
 Shifts the bits in the individual data elements (words, doublewords or quadwords) in the destination operand (first
 operand) to the right by the number of bits specified in the count operand (second operand). As the bits in the data
 elements are shifted right, the empty high-order bits are filled with the initial value of the sign bit of the data
@@ -371,19 +371,19 @@ access additional registers (XMM8-XMM15).
 Legacy SSE instructions 64-bit operand: The destination operand is an MMX technology register; the count
 operand can be either an MMX technology register or an 64-bit memory location.
 
-128-bit Legacy SSE version: The destination and first source operands are XMM registers. Bits (VLMAX-1:128) of
+128-bit Legacy SSE version: The destination and first source operands are XMM registers. Bits (MAXVL-1:128) of
 the corresponding YMM destination register remain unchanged. The count operand can be either an XMM register
 or a 128-bit memory location or an 8-bit immediate. If the count operand is a memory address, 128 bits are loaded
 but the upper 64 bits are ignored.
 
-VEX.128 encoded version: The destination and first source operands are XMM registers. Bits (VLMAX-1:128) of the
+VEX.128 encoded version: The destination and first source operands are XMM registers. Bits (MAXVL-1:128) of the
 destination YMM register are zeroed. The count operand can be either an XMM register or a 128-bit memory loca-
 tion or an 8-bit immediate. If the count operand is a memory address, 128 bits are loaded but the upper 64 bits are
 ignored.
 
 VEX.256 encoded version: The destination operand is a YMM register. The source operand is a YMM register or a
 memory location. The count operand can come either from an XMM register or a memory location or an 8-bit
-immediate. Bits (MAX_VL-1:256) of the corresponding ZMM register are zeroed.
+immediate. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 EVEX encoded versions: The destination operand is a ZMM register updated according to the writemask. The count
 operand is either an 8-bit immediate (the immediate count version) or an 8-bit value from an XMM register or a
 memory location (the variable count version). For the immediate count version, the source operand (the second
@@ -397,18 +397,20 @@ register, and VEX.B/EVEX.B + ModRM.r/m encodes the source register.
 Note: For shifts with an immediate count (VEX.128.66.0F 71-73 /4, EVEX.128.66.0F 71-73 /4),
 VEX.vvvv/EVEX.vvvv encodes the destination register.
 
-
 ### Operation
 
+
+#### PSRAW (with 64-bit operand)
 ```java
-PSRAW (with 64-bit operand)
     IF (COUNT > 15)
         THEN COUNT ← 16;
     FI;
     DEST[15:0] ← SignExtend(DEST[15:0] >> COUNT);
     (* Repeat shift operation for 2nd and 3rd words *)
     DEST[63:48] ← SignExtend(DEST[63:48] >> COUNT);
-PSRAD (with 64-bit operand)
+```
+#### PSRAD (with 64-bit operand)
+```java
     IF (COUNT > 31)
         THEN COUNT ← 32;
     FI;
@@ -476,7 +478,9 @@ FI;
 DEST[31:0] ← SignExtend(SRC[31:0] >> COUNT);
     (* Repeat shift operation for 2nd through 3rd words *)
 DEST[127:96] ← SignExtend(SRC[127:96] >> COUNT);
-VPSRAW (EVEX versions, xmm/m128)
+```
+#### VPSRAW (EVEX versions, xmm/m128)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
     TMP_DEST[127:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS_128b(SRC1[127:0], SRC2)
@@ -502,8 +506,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSRAW (EVEX versions, imm8)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSRAW (EVEX versions, imm8)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
     TMP_DEST[127:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS_128b(SRC1[127:0], imm8)
@@ -529,26 +535,40 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSRAW (ymm, ymm, xmm/m128) - VEX
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSRAW (ymm, ymm, xmm/m128) - VEX
+```java
 DEST[255:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ← 0
-VPSRAW (ymm, imm8) - VEX
+DEST[MAXVL-1:256] ← 0
+```
+#### VPSRAW (ymm, imm8) - VEX
+```java
 DEST[255:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS_256b(SRC1, imm8)
-DEST[MAX_VL-1:256] ← 0
-VPSRAW (xmm, xmm, xmm/m128) - VEX
+DEST[MAXVL-1:256] ← 0
+```
+#### VPSRAW (xmm, xmm, xmm/m128) - VEX
+```java
 DEST[127:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS(SRC1, SRC2)
-DEST[MAX_VL-1:128] ← 0
-VPSRAW (xmm, imm8) - VEX
+DEST[MAXVL-1:128] ← 0
+```
+#### VPSRAW (xmm, imm8) - VEX
+```java
 DEST[127:0] ← ARITHMETIC_RIGHT_SHIFT_WORDS(SRC1, imm8)
-DEST[MAX_VL-1:128] ← 0
-PSRAW (xmm, xmm, xmm/m128)
+DEST[MAXVL-1:128] ← 0
+```
+#### PSRAW (xmm, xmm, xmm/m128)
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_WORDS(DEST, SRC)
-DEST[MAX_VL-1:128] (Unmodified)
-PSRAW (xmm, imm8)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### PSRAW (xmm, imm8)
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_WORDS(DEST, imm8)
-DEST[MAX_VL-1:128] (Unmodified)
-VPSRAD (EVEX versions, imm8)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPSRAD (EVEX versions, imm8)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -567,8 +587,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSRAD (EVEX versions, xmm/m128)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSRAD (EVEX versions, xmm/m128)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF VL = 128
     TMP_DEST[127:0] ← ARITHMETIC_RIGHT_SHIFT_DWORDS_128b(SRC1[127:0], SRC2)
@@ -594,26 +616,40 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSRAD (ymm, ymm, xmm/m128) - VEX
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSRAD (ymm, ymm, xmm/m128) - VEX
+```java
 DEST[255:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ← 0
-VPSRAD (ymm, imm8) - VEX
+DEST[MAXVL-1:256] ← 0
+```
+#### VPSRAD (ymm, imm8) - VEX
+```java
 DEST[255:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS_256b(SRC1, imm8)
-DEST[MAX_VL-1:256] ← 0
-VPSRAD (xmm, xmm, xmm/m128) - VEX
+DEST[MAXVL-1:256] ← 0
+```
+#### VPSRAD (xmm, xmm, xmm/m128) - VEX
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS(SRC1, SRC2)
-DEST[MAX_VL-1:128] ←0
-VPSRAD (xmm, imm8) - VEX
+DEST[MAXVL-1:128] ←0
+```
+#### VPSRAD (xmm, imm8) - VEX
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS(SRC1, imm8)
-DEST[MAX_VL-1:128] ←0
-PSRAD (xmm, xmm, xmm/m128)
+DEST[MAXVL-1:128] ←0
+```
+#### PSRAD (xmm, xmm, xmm/m128)
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS(DEST, SRC)
-DEST[MAX_VL-1:128] (Unmodified)
-PSRAD (xmm, imm8)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### PSRAD (xmm, imm8)
+```java
 DEST[127:0] ←ARITHMETIC_RIGHT_SHIFT_DWORDS(DEST, imm8)
-DEST[MAX_VL-1:128] (Unmodified)
-VPSRAQ (EVEX versions, imm8)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPSRAQ (EVEX versions, imm8)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -632,8 +668,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSRAQ (EVEX versions, xmm/m128)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSRAQ (EVEX versions, xmm/m128)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 TMP_DEST[VL-1:0] ← ARITHMETIC_RIGHT_SHIFT_QWORDS(SRC1[VL-1:0], SRC2, VL)
 FOR j ← 0 TO 7
@@ -650,8 +688,10 @@ FOR j ← 0 TO 7
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPSRAD __m512i _mm512_srai_epi32(__m512i a, unsigned int imm);
 VPSRAD __m512i _mm512_mask_srai_epi32(__m512i s, __mmask16 k, __m512i a, unsigned int imm);
 VPSRAD __m512i _mm512_maskz_srai_epi32( __mmask16 k, __m512i a, unsigned int imm);
@@ -707,18 +747,14 @@ PSRAD:__m64 _mm_sra_pi32 (__m64 m, __m64 count)
 VPSRAD:__m256i _mm256_srai_epi32 (__m256i m, int count)
 VPSRAD:__m256i _mm256_sra_epi32 (__m256i m, __m128i count)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 VEX-encoded instructions:
 
@@ -733,3 +769,6 @@ EVEX-encoded VPSRAD/Q:
 Syntax with M128 operand encoding, see Exceptions Type E4NF.nb.
 
 Syntax with FVI operand encoding, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

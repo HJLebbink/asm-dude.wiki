@@ -1,10 +1,4 @@
-
-
-# KMOVW / KMOVB / KMOVQ / KMOVD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-KMOVW / KMOVB / KMOVQ / KMOVD - Move from and to Mask Registers
+<b>KMOVW / KMOVB / KMOVQ / KMOVD</b> — Move from and to Mask Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -151,9 +145,7 @@ KMOVW / KMOVB / KMOVQ / KMOVD - Move from and to Mask Registers
 </table>
 
 
-
 ### Description
-
 Copies values from the source operand (second operand) to the destination operand (first operand). The source
 and destination operands can be mask registers, memory location or general purpose. The instruction cannot be
 used to transfer data between general purpose registers and or memory locations.
@@ -163,51 +155,52 @@ to a general-purpose register (GPR), the result is zero-extended to the size of 
 default GPR destination’s size is 32 bits. In 64-bit mode, the default GPR destination’s size is 64 bits. Note that
 REX.W cannot be used to modify the size of the general-purpose destination.
 
-
 ### Operation
 
+
+#### KMOVW
 ```java
-KMOVW
 IF *destination is a memory location*
     DEST[15:0] ← SRC[15:0]
 IF *destination is a mask register or a GPR *
     DEST ← ZeroExtension(SRC[15:0])
-KMOVB
+```
+#### KMOVB
+```java
 IF *destination is a memory location*
     DEST[7:0] ← SRC[7:0]
 IF *destination is a mask register or a GPR *
     DEST ← ZeroExtension(SRC[7:0])
-KMOVQ
+```
+#### KMOVQ
+```java
 IF *destination is a memory location or a GPR*
     DEST[63:0] ← SRC[63:0]
 IF *destination is a mask register*
     DEST ← ZeroExtension(SRC[63:0])
-KMOVD
+```
+#### KMOVD
+```java
 IF *destination is a memory location*
     DEST[31:0] ← SRC[31:0]
 IF *destination is a mask register or a GPR *
     DEST ← ZeroExtension(SRC[31:0])
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 KMOVW __mmask16 _mm512_kmov(__mmask16 a);
 ```
-
 ### Flags Affected
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 Instructions with RR operand encoding See Exceptions Type K20.
 Instructions with RM or MR operand encoding See Exceptions Type K21.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

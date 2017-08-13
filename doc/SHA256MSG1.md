@@ -1,10 +1,4 @@
-
-
-# SHA256MSG1
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA256MSG1 - Perform an Intermediate Calculation for the Next Four SHA256 Message
+<b>SHA256MSG1</b> — Perform an Intermediate Calculation for the Next Four SHA256 Message
 Dwords
 <table>
 	<tr>
@@ -39,17 +33,15 @@ Dwords
 </table>
 
 
-
 ### Description
-
 The SHA256MSG1 instruction is one of two SHA256 message scheduling instructions. The instruction performs an
 intermediate calculation for the next four SHA256 message dwords.
 
-
 ### Operation
 
+
+#### SHA256MSG1
 ```java
-SHA256MSG1 
 W4 ← SRC2[31: 0] ; 
 W3 ← SRC1[127:96] ; 
 W2 ← SRC1[95:64] ; 
@@ -60,26 +52,21 @@ DEST[95:64] ← W2 + σ0( W3);
 DEST[63:32] ← W1 + σ0( W2); 
 DEST[31:0] ← W0 + σ0( W1); 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA256MSG1: __m128i _mm_sha256msg1_epu32(__m128i, __m128i);
 ```
-
 ### Flags Affected
 
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

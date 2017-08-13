@@ -1,10 +1,4 @@
-
-
-# VPGATHERDD / VPGATHERQD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPGATHERDD / VPGATHERQD -  Gather Packed Dword Values Using Signed Dword/Qword
+<b>VPGATHERDD / VPGATHERQD</b> —  Gather Packed Dword Values Using Signed Dword/Qword
 Indices
 <table>
 	<tr>
@@ -62,9 +56,7 @@ Indices
 </table>
 
 
-
 ### Description
-
 The instruction conditionally loads up to 4 or 8 dword values from memory addresses specified by the memory
 operand (the second operand) and using dword indices. The memory operand uses the VSIB form of the SIB byte
 to specify a general purpose register operand as the common base, a vector register for an array of indices relative
@@ -138,7 +130,6 @@ The scaled index may require more bits to represent than the address bits used b
 bit mode, if the scale is greater than one).  In this case, the most significant bits beyond the number of address
 bits are ignored.
 
-
 ### Operation
 
 ```java
@@ -148,7 +139,9 @@ VINDEX: the vector index register encoded by VSIB addressing;
 SCALE: scale factor encoded by SIB:[7:6];
 DISP: optional 1, 4 byte displacement;
 MASK ← SRC3;
-VPGATHERDD (VEX.128 version)
+```
+#### VPGATHERDD (VEX.128 version)
+```java
 FOR j← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -157,7 +150,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
 FOR j← 0 to 3 
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX[i+31:i])*SCALE + DISP;
@@ -166,9 +159,11 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-DEST[VLMAX-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VPGATHERQD (VEX.128 version)
+```
+#### VPGATHERQD (VEX.128 version)
+```java
 FOR j← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -177,7 +172,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
 FOR j← 0 to 1 
     k ← j * 64;
     i ← j * 32;
@@ -188,9 +183,11 @@ FOR j← 0 to 1
     MASK[i +31:i] ← 0;
 ENDFOR
 MASK[127:64] ← 0;
-DEST[VLMAX-1:64] ← 0;
+DEST[MAXVL-1:64] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VPGATHERDD (VEX.256 version)
+```
+#### VPGATHERDD (VEX.256 version)
+```java
 FOR j← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -208,7 +205,9 @@ FOR j← 0 to 7
     MASK[i +31:i] ← 0;
 ENDFOR
 (non-masked elements of the mask register have the content of respective element cleared)
-VPGATHERQD (VEX.256 version)
+```
+#### VPGATHERQD (VEX.256 version)
+```java
 FOR j← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -226,13 +225,11 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
-DEST[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPGATHERDD: __m128i _mm_i32gather_epi32 (int const * base, __m128i index, const int scale);
 VPGATHERDD: __m128i _mm_mask_i32gather_epi32 (__m128i src, int const * base, __m128i index, __m128i mask, const int scale);
@@ -245,13 +242,12 @@ VPGATHERQD: __m128i _mm256_i64gather_epi32 (int const * base, __m256i index, con
 VPGATHERQD: __m128i _mm256_mask_i64gather_epi32 (__m128i src, int const * base, __m256i index, __m128i mask, const int 
 scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 12.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

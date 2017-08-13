@@ -1,10 +1,4 @@
-
-
-# FXTRACT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FXTRACT - Extract Exponent and Significand
+<b>FXTRACT</b> — Extract Exponent and Significand
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -21,9 +15,7 @@ FXTRACT - Extract Exponent and Significand
 </table>
 
 
-
 ### Description
-
 Separates the source value in the ST(0) register into its exponent and significand, stores the exponent in ST(0),
 and pushes the significand onto the register stack. Following this operation, the new top-of-stack register ST(0)
 contains the value of the original significand expressed as a floating-point value. The sign and significand of this
@@ -41,7 +33,6 @@ If the floating-point zero-divide exception (\#Z) is masked and the source opera
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -50,59 +41,48 @@ ST(0) ← Exponent(ST(0));
 TOP← TOP − 1;
 ST(0) ← TEMP;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred; set to 1 if stack overflow occurred.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow or overflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value or unsupported format.
-\#Z
+<p>\#Z
 ST(0) operand is ±0.
 
-\#D
+<p>\#D
 Source operand is a denormal value.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

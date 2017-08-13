@@ -1,10 +1,4 @@
-
-
-# VRSQRT28SD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRSQRT28SD - Approximation to the Reciprocal Square Root of Scalar Double-Precision
+<b>VRSQRT28SD</b> — Approximation to the Reciprocal Square Root of Scalar Double-Precision
 Floating-Point Value with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -16,7 +10,7 @@ Floating-Point Value with Less Than 2^-28 Relative Error
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F38.W1 CD /r VRSQRT28SD xmm1 {k1}{z}, xmm2, xmm3/m64 {sae}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
 		<td>Computes approximate reciprocal square root (<2^-28 relative error) of the scalar double-precision floating-point value from xmm3/m64 and stores result in xmm1with writemask k1. Also, upper double-precision floating-point value (bits[127:64]) from xmm2 is copied to xmm1[127:64].</td>
@@ -26,13 +20,15 @@ Floating-Point Value with Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -41,9 +37,7 @@ Floating-Point Value with Less Than 2^-28 Relative Error
 </table>
 
 
-
 ### Description
-
 Computes the reciprocal square root of the low float64 value in the second source operand (the third operand) and
 store the result to the destination operand (the first operand). The approximate reciprocal square root is evaluated
 with less than 2^-28 of maximum relative error. The result is written into the low float64 element of xmm1
@@ -62,11 +56,11 @@ location. The destination operand is a XMM register.
 A numerically exact implementation of VRSQRT28xx can be found at https://software.intel.com/en-us/arti-
 cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRSQRT28SD (EVEX encoded versions)
 ```java
-VRSQRT28SD (EVEX encoded versions) 
     IF k1[0] OR *no writemask* THEN
              DEST[63: 0] ← (1.0/ SQRT(SRC[63: 0]));
     ELSE 
@@ -80,8 +74,10 @@ VRSQRT28SD (EVEX encoded versions)
     FI;
 ENDFOR;
 DEST[127:64] ← SRC1[127: 64]
-DEST[MAX_VL-1:128] ← 0
-                            Table 5-28. VRSQRT28SD Special Cases
+DEST[MAXVL-1:128] ← 0
+```
+#### Table 5-37. VRSQRT28SD Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -121,21 +117,18 @@ DEST[MAX_VL-1:128] ← 0
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRSQRT28SD __m128d _mm_rsqrt28_round_sd(__m128d a, __m128b b, int sae);
 VRSQRT28SD __m128d _mm_mask_rsqrt28_round_pd(__m128d s, __mmask8 m,__m128d a, __m128d b, int sae);
 VRSQRT28SD __m128d _mm_maskz_rsqrt28_round_pd( __mmask8 m,__m128d a, __m128d b, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN input), Divide-by-zero
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

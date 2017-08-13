@@ -1,10 +1,4 @@
-
-
-# INS / INSB / INSW / INSD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-INS / INSB / INSW / INSD - Input from Port to String
+<b>INS / INSB / INSW / INSD</b> — Input from Port to String
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -64,7 +58,7 @@ INS / INSB / INSW / INSD - Input from Port to String
 	</tr>
 </table>
 
-* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
+\* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
 address sizes are supported.
 <table>
 	<tr>
@@ -84,9 +78,7 @@ address sizes are supported.
 </table>
 
 
-
 ### Description
-
 Copies the data from the I/O port specified with the source operand (second operand) to the destination operand
 (first operand). The source operand is an I/O port address (from 0 to 65,535) that is read from the DX register. The
 destination operand is a memory location, the address of which is read from either the ES:DI, ES:EDI or the RDI
@@ -129,7 +121,6 @@ operand size is not promoted.
 These instructions may read from the I/O port without writing to the memory location if an exception or VM exit
 occurs due to the write (e.g. \#PF). If this would be problematic, for example because the I/O port read has side-
 effects, software should ensure the write to the memory location does not cause an exception or VM exit.
-
 
 ### Operation
 
@@ -176,72 +167,63 @@ IF (Byte transfer)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the destination is located in a non-writable segment.
 If an illegal memory operand effective address in the ES segments is given.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If any of the I/O permission bits in the TSS for the I/O port being accessed is 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

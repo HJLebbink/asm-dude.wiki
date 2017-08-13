@@ -1,10 +1,4 @@
-
-
-# SLDT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SLDT - Store Local Descriptor Table Register
+<b>SLDT</b> — Store Local Descriptor Table Register
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -50,9 +44,7 @@ SLDT - Store Local Descriptor Table Register
 </table>
 
 
-
 ### Description
-
 Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The desti-
 nation operand can be a general-purpose register or a memory location. The segment selector stored with this
 instruction points to the segment descriptor (located in the GDT) for the current LDT. This instruction can only be
@@ -74,68 +66,58 @@ behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector an
 nation is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
 regardless of the operand size.
 
-
 ### Operation
 
 ```java
 DEST ← LDTR(SegmentSelector);
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If CR4.UMIP = 1 and CPL > 0.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
-\#AC(0)
+<p>\#AC(0)
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
-
-\#UD
+<p>\#UD
 The SLDT instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SLDT instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If CR4.UMIP = 1 and CPL > 0.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

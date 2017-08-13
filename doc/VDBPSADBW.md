@@ -1,10 +1,4 @@
-
-
-# VDBPSADBW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VDBPSADBW - Double Block Packed Sum-Absolute-Differences (SAD) on Unsigned Bytes
+<b>VDBPSADBW</b> — Double Block Packed Sum-Absolute-Differences (SAD) on Unsigned Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -39,14 +33,23 @@ VDBPSADBW - Double Block Packed Sum-Absolute-Differences (SAD) on Unsigned Bytes
 Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En FVM Operand 1 ModRM:reg (w) Operand 2 EVEX.vvvv Operand 3 ModRM:r/m (r) Operand 4 Imm8</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>FVM</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv</td>
+		<td>ModRM:r/m (r)</td>
+		<td>Imm8</td>
 	</tr>
 </table>
 
 
-
 ### Description
-
 Compute packed SAD (sum of absolute differences) word results of unsigned bytes from two 32-bit dword
 elements. Packed SAD word results are calculated in multiples of qword superblocks, producing 4 SAD word results
 in each 64-bit superblock of the destination register.
@@ -171,7 +174,7 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td colspan=3 rowspan=2>55</td>
 		<td colspan=3 rowspan=2>55 47</td>
 		<td colspan=2 rowspan=2>39</td>
-		<td colspan=19 rowspan=10>Src1 stationary dword 1 39 32 _ abs 31 31 15</td>
+		<td colspan=19 rowspan=10>Src1 stationary dword 1 32 _ abs 31 31 15</td>
 	</tr>
 	<tr>
 		<td colspan=4 rowspan=2>23</td>
@@ -226,11 +229,11 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 
 Figure 5-8.  64-bit Super Block of SAD Operation in VDBPSADBW
 
-
 ### Operation
 
+
+#### VDBPSADBW (EVEX encoded versions)
 ```java
-VDBPSADBW (EVEX encoded versions)
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 Selection of quadruplets:
 FOR I = 0 to VL step 128
@@ -272,11 +275,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VDBPSADBW __m512i _mm512_dbsad_epu8(__m512i a, __m512i b);
 VDBPSADBW __m512i _mm512_mask_dbsad_epu8(__m512i s, __mmask32 m, __m512i a, __m512i b);
@@ -288,13 +289,12 @@ VDBPSADBW __m128i _mm_dbsad_epu8(__m128i a, __m128i b);
 VDBPSADBW __m128i _mm_mask_dbsad_epu8(__m128i s, __mmask8 m, __m128i a, __m128i b);
 VDBPSADBW __m128i _mm_maskz_dbsad_epu8(__mmask8 m, __m128i a, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

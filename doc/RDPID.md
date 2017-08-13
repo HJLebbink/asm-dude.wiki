@@ -1,10 +1,4 @@
-
-
-# RDPID
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDPID - Read Processor ID
+<b>RDPID</b> — Read Processor ID
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,55 +41,42 @@ RDPID - Read Processor ID
 </table>
 
 
-
 ### Description
-
 Reads the value of the IA32_TSC_AUX MSR (address C0000103H) into the destination register. The value of CS.D
 and operand-size prefixes (66H and REX.W) do not affect the behavior of the RDPID instruction.
-
 
 ### Operation
 
 ```java
 DEST ← IA32_TSC_AUX 
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-If the F2 prefix is used.
 If CPUID.7H.0:ECX.RDPID[bit 22] = 0.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
 
 Same exceptions as in protected mode.
 
 1.ModRM.MOD = 011B required
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

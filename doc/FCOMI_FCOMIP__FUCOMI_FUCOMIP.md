@@ -1,10 +1,4 @@
-
-
-# FCOMI / FCOMIP /  FUCOMI / FUCOMIP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FCOMI / FCOMIP /  FUCOMI / FUCOMIP - Compare Floating Point Values and Set EFLAGS
+<b>FCOMI / FCOMIP /  FUCOMI / FUCOMIP</b> — Compare Floating Point Values and Set EFLAGS
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -44,9 +38,7 @@ FCOMI / FCOMIP /  FUCOMI / FUCOMIP - Compare Floating Point Values and Set EFLAG
 </table>
 
 
-
 ### Description
-
 Performs an unordered comparison of the contents of registers ST(0) and ST(i) and sets the status flags ZF, PF, and
 CF in the EFLAGS register according to the results (see the table below). The sign of zero is ignored for compari-
 sons, so that –0.0 is equal to +0.0.
@@ -85,8 +77,8 @@ Table 3-22.  FCOMI/FCOMIP/ FUCOMI/FUCOMIP Results
 	</tr>
 </table>
 
-* See the IA-32 Architecture Compatibility section below.
-** Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
+\* See the IA-32 Architecture Compatibility section below.
+\*\* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
 
 in this chapter). The FUCOMI/FUCOMIP instructions perform the same operations as the FCOMI/FCOMIP instruc-
 tions. The only difference is that the FUCOMI/FUCOMIP instructions raise the invalid-arithmetic-operand exception
@@ -110,7 +102,6 @@ IA-32 Architecture Compatibility
 
 The FCOMI/FCOMIP/FUCOMI/FUCOMIP instructions were introduced to the IA-32 Architecture in the P6 family
 processors and are not available in earlier IA-32 processors.
-
 
 ### Operation
 
@@ -152,57 +143,46 @@ IF Instruction is FCOMIP or FUCOMIP
         PopRegisterStack;
 FI;
 ```
-
 ### FPU Flags Affected
-
 C1
 Set to 0.
 C0, C2, C3
 Not affected.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 (FCOMI or FCOMIP instruction) One or both operands are NaN values or have unsupported
 formats.
 (FUCOMI or FUCOMIP instruction) One or both operands are SNaN values (but not QNaNs) or
 have undefined formats. Detection of a QNaN value does not raise an invalid-operand excep-
 tion.
 
-
 ### Protected Mode Exceptions
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

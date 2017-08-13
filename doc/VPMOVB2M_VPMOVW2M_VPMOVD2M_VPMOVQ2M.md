@@ -1,10 +1,4 @@
-
-
-# VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M - Convert a Vector Register to a Mask
+<b>VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M</b> — Convert a Vector Register to a Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -117,9 +111,7 @@ VPMOVB2M / VPMOVW2M / VPMOVD2M / VPMOVQ2M - Convert a Vector Register to a Mask
 </table>
 
 
-
 ### Description
-
 Converts a vector register to a mask register. Each element in the destination register is set to 1 or 0 depending on
 the value of most significant bit of the corresponding element in the source register.
 
@@ -127,11 +119,11 @@ The source operand is a ZMM/YMM/XMM register. The destination operand is a mask 
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPMOVB2M (EVEX encoded versions)
 ```java
-VPMOVB2M (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -143,7 +135,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVW2M (EVEX encoded versions) 
+```
+#### VPMOVW2M (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -155,7 +149,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVD2M (EVEX encoded versions) 
+```
+#### VPMOVD2M (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -167,7 +163,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPMOVQ2M (EVEX encoded versions) 
+```
+#### VPMOVQ2M (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -179,7 +177,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPMPOVB2M __mmask64 _mm512_movepi8_mask( __m512i );
 VPMPOVD2M __mmask16 _mm512_movepi32_mask( __m512i );
 VPMPOVQ2M __mmask8 _mm512_movepi64_mask( __m512i );
@@ -193,15 +193,14 @@ VPMPOVD2M __mmask8 _mm_movepi32_mask( __m128i );
 VPMPOVQ2M __mmask8 _mm_movepi64_mask( __m128i );
 VPMPOVW2M __mmask8 _mm_movepi16_mask( __m128i );
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E7NM
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# STMXCSR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-STMXCSR - Store MXCSR Register State
+<b>STMXCSR</b> — Store MXCSR Register State
 <table>
 	<tr>
 		<td><b>Opcode*/ Instruction</b></td>
@@ -47,9 +41,7 @@ STMXCSR - Store MXCSR Register State
 </table>
 
 
-
 ### Description
-
 Stores the contents of the MXCSR control and status register to the destination operand. The destination operand
 is a 32-bit memory location. The reserved bits in the MXCSR register are stored as 0s.
 
@@ -59,29 +51,25 @@ VEX.L must be 0, otherwise instructions will \#UD.
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-
 ### Operation
 
 ```java
 m32 ← MXCSR;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 _mm_getcsr(void)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 5; additionally
-\#UD
+<p>\#UD
 If VEX.L= 1,
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# FSUBR / FSUBRP / FISUBR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FSUBR / FSUBRP / FISUBR - Reverse Subtract
+<b>FSUBR / FSUBRP / FISUBR</b> — Reverse Subtract
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -72,9 +66,7 @@ FSUBR / FSUBRP / FISUBR - Reverse Subtract
 </table>
 
 
-
 ### Description
-
 Subtracts the destination operand from the source operand and stores the difference in the destination location.
 The destination operand is always an FPU register; the source operand can be a register or a memory location.
 Source operands in memory can be in single-precision or double-precision floating-point format or in word or
@@ -164,10 +156,9 @@ Table 3-39.  FSUBR/FSUBRP/FISUBR Results
 NOTES:
 F Means finite floating-point value.
 I Means integer.
-* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
+\* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
@@ -181,9 +172,7 @@ IF Instruction = FSUBRP
     THEN 
         PopRegisterStack; FI;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
@@ -191,95 +180,86 @@ Set if result was rounded up; cleared otherwise.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Operand is an SNaN value or unsupported format.
 Operands are infinities of like sign.
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#U
+<p>\#U
 Result is too small for destination format.
-\#O
+<p>\#O
 Result is too large for destination format.
-\#P
+<p>\#P
 Value cannot be represented exactly in destination format.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#NM
+<p>\#NM
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

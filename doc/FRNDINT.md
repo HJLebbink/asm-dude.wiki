@@ -1,10 +1,4 @@
-
-
-# FRNDINT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FRNDINT - Round to Integer
+<b>FRNDINT</b> — Round to Integer
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FRNDINT - Round to Integer
 </table>
 
 
-
 ### Description
-
 Rounds the source value in the ST(0) register to the nearest integral value, depending on the current rounding
 mode (setting of the RC field of the FPU control word), and stores the result in ST(0).
 If the source value is ∞, the value is not changed. If the source value is not an integral value, the floating-point
@@ -33,15 +25,12 @@ inexact-result exception (\#P) is generated.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 ST(0) ← RoundToIntegralValue(ST(0));
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
@@ -49,50 +38,41 @@ Set if result was rounded up; cleared otherwise.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value or unsupported format.
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#P
+<p>\#P
 Source operand is not an integral value.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

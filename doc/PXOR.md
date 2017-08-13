@@ -1,10 +1,4 @@
-
-
-# PXOR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PXOR - Logical Exclusive OR
+<b>PXOR</b> — Logical Exclusive OR
 <table>
 	<tr>
 		<td><b>Opcode*/ Instruction</b></td>
@@ -15,70 +9,70 @@ PXOR - Logical Exclusive OR
 	</tr>
 	<tr>
 		<td>NP 0F EF /r1 PXOR mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Bitwise XOR of mm/m64 and mm.</td>
 	</tr>
 	<tr>
 		<td>66 0F EF /r PXOR xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Bitwise XOR of xmm2/m128 and xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG EF /r VPXOR xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Bitwise XOR of xmm3/m128 and xmm2.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG EF /r VPXOR ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Bitwise XOR of ymm3/m256 and ymm2.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 EF /r VPXORD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.128.66.0F.W0 EF /r VPXORD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise XOR of packed doubleword integers in xmm2 and xmm3/m128 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 EF /r VPXORD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.256.66.0F.W0 EF /r VPXORD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise XOR of packed doubleword integers in ymm2 and ymm3/m256 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 EF /r VPXORD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W0 EF /r VPXORD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise XOR of packed doubleword integers in zmm2 and zmm3/m512/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W1 EF /r VPXORQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.128.66.0F.W1 EF /r VPXORQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise XOR of packed quadword integers in xmm2 and xmm3/m128 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W1 EF /r VPXORQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.256.66.0F.W1 EF /r VPXORQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise XOR of packed quadword integers in ymm2 and ymm3/m256 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W1 EF /r VPXORQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W1 EF /r VPXORQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise XOR of packed quadword integers in zmm2 and zmm3/m512/m64bcst using writemask k1.</td>
@@ -91,27 +85,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -120,9 +118,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a bitwise logical exclusive-OR (XOR) operation on the source operand (second operand) and the destina-
 tion operand (first operand) and stores the result in the destination operand. Each bit of the result is 1 if the corre-
 sponding bits of the two operands are different; each bit is 0 if the corresponding bits of the operands are the same.
@@ -133,15 +129,15 @@ access additional registers (XMM8-XMM15).
 Legacy SSE instructions 64-bit operand: The source operand can be an MMX technology register or a 64-bit
 memory location. The destination operand is an MMX technology register.
 128-bit Legacy SSE version: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM desti-
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM desti-
 nation register remain unchanged.
 
 VEX.128 encoded version: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (VLMAX-1:128) of the destination YMM register
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the destination YMM register
 are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
-or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAX_VL-1:256) of the
+or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAXVL-1:256) of the
 corresponding register destination are zeroed.
 
 EVEX encoded versions: The first source operand is a ZMM/YMM/XMM register. The second source operand can be
@@ -149,22 +145,30 @@ a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit v
 32/64-bit memory location. The destination operand is a ZMM/YMM/XMM register conditionally updated with
 writemask k1.
 
-
 ### Operation
 
+
+#### PXOR (64-bit operand)
 ```java
-PXOR (64-bit operand)
 DEST ← DEST XOR SRC
-PXOR (128-bit Legacy SSE version)
+```
+#### PXOR (128-bit Legacy SSE version)
+```java
 DEST ← DEST XOR SRC
-DEST[VLMAX-1:128] (Unmodified)
-VPXOR (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPXOR (VEX.128 encoded version)
+```java
 DEST ← SRC1 XOR SRC2
-DEST[VLMAX-1:128] ← 0
-VPXOR (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPXOR (VEX.256 encoded version)
+```java
 DEST ← SRC1 XOR SRC2
-DEST[VLMAX-1:256] ← 0
-VPXORD (EVEX encoded versions) 
+DEST[MAXVL-1:256] ← 0
+```
+#### VPXORD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -183,8 +187,10 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VPXORQ (EVEX encoded versions) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPXORQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -203,11 +209,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPXORD __m512i _mm512_xor_epi32(__m512i a, __m512i b)
 VPXORD __m512i _mm512_mask_xor_epi32(__m512i s, __mmask16 m, __m512i a, __m512i b)
@@ -231,18 +235,17 @@ PXOR:__m64 _mm_xor_si64 (__m64 m1, __m64 m2)
 (V)PXOR:__m128i _mm_xor_si128 ( __m128i a, __m128i b)
 VPXOR:__m256i _mm256_xor_si256 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

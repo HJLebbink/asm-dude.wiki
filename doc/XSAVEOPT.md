@@ -1,10 +1,4 @@
-
-
-# XSAVEOPT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XSAVEOPT - Save Processor Extended States Optimized
+<b>XSAVEOPT</b> — Save Processor Extended States Optimized
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ XSAVEOPT - Save Processor Extended States Optimized
 </table>
 
 
-
 ### Description
-
 Performs a full or partial save of processor state components to the XSAVE area located at the memory address
 specified by the destination operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask. The
 specific state components saved correspond to the bits set in the requested-feature bitmap (RFBM), which is the
@@ -90,7 +82,6 @@ general-protection (\#GP) exception. In 64-bit mode, the upper 32 bits of RDX an
 See Section 13.6, “Processor Tracking of XSAVE-Managed State,” of Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 1 for discussion of the bitmap XMODIFIED and of the quantity XRSTOR_INFO.
 
-
 ### Operation
 
 ```java
@@ -123,80 +114,69 @@ FOR i ← 2 TO 62
 ENDFOR;
 XSTATE_BV field in XSAVE header ← (OLD_BV AND NOT RFBM) OR (XINUSE AND RFBM);
 ```
-
 ### Flags Affected
-
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 XSAVEOPT:
 void _xsaveopt( void * , unsigned __int64);
 XSAVEOPT:
 void _xsaveopt64( void * , unsigned __int64);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
-
-\#GP
+<p>\#GP
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

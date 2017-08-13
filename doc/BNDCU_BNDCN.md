@@ -1,10 +1,4 @@
-
-
-# BNDCU / BNDCN
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BNDCU / BNDCN - Check Upper Bound
+<b>BNDCU / BNDCN</b> — Check Upper Bound
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -59,9 +53,7 @@ BNDCU / BNDCN - Check Upper Bound
 </table>
 
 
-
 ### Description
-
 Compare the address in the second operand with the upper bound in bnd. The second operand can be either a
 register or a memory operand. If the address is higher than the upper bound in bnd.UB, it will set BNDSTATUS to
 01H and signal a \#BR exception.
@@ -74,88 +66,83 @@ This instruction does not cause any memory access, and does not read or write an
 
 Effective address computation of m32/64 has identical behavior to LEA
 
-
 ### Operation
 
+
+#### BNDCU BND, reg
 ```java
-BNDCU BND, reg
 IF reg > NOT(BND.UB) Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
-BNDCU BND, mem
+```
+#### BNDCU BND, mem
+```java
 TEMP ← LEA(mem); 
 IF TEMP > NOT(BND.UB) Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
-BNDCN BND, reg
+```
+#### BNDCN BND, reg
+```java
 IF reg > BND.UB Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
-BNDCN BND, mem
+```
+#### BNDCN BND, mem
+```java
 TEMP ← LEA(mem); 
 IF TEMP > BND.UB Then
     BNDSTATUS ← 01H; 
     #BR; 
 FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BNDCU .void   _bnd_chk_ptr_ubounds(const void *q)
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#BR
+<p>\#BR
 If upper bound check fails.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 67H prefix is not used and CS.D=0.
 If 67H prefix is used and CS.D=1.
 
-
 ### Real-Address Mode Exceptions
 
-
-\#BR
+<p>\#BR
 If upper bound check fails.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#BR
+<p>\#BR
 If upper bound check fails.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
 
-
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If ModRM.r/m and REX encodes BND4-BND15 when Intel MPX is enabled.
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

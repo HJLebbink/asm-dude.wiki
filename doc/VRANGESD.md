@@ -1,10 +1,4 @@
-
-
-# VRANGESD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
+<b>VRANGESD</b> — Range Restriction Calculation From a pair of Scalar Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +9,7 @@ VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F3A.W1 51 /r VRANGESD xmm1 {k1}{z}, xmm2, xmm3/m64{sae}, imm8</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Calculate a RANGE operation output value from 2 double- precision floating-point values in xmm2 and xmm3/m64, store the output to xmm1 under writemask. Imm8 specifies the comparison and sign of the range operation.</td>
@@ -25,13 +19,15 @@ VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -40,9 +36,7 @@ VRANGESD - Range Restriction Calculation From a pair of Scalar Float64 Values
 </table>
 
 
-
 ### Description
-
 This instruction calculates a range operation output from two input double-precision FP values in the low qword
 element of the first source operand (the second operand) and second source operand (the third operand). The
 range output is written to the low qword element of the destination operand (the first operand) under the
@@ -65,24 +59,23 @@ The encodings of Imm8[1:0] and Imm8[3:2] are shown in Figure 5-27.
 Bits 128:63 of the destination operand are copied from the respective element of the first source operand.
 
 When one or more of the input value is a NAN, the comparison operation may signal invalid exception (IE). Details
-with one of more input value is NAN is listed in Table 5-12. If the comparison raises an IE, the sign select control
-(Imm8[3:2] has no effect to the range operation output, this is indicated also in Table 5-12.
+with one of more input value is NAN is listed in Table 5-21. If the comparison raises an IE, the sign select control
+(Imm8[3:2] has no effect to the range operation output, this is indicated also in Table 5-21.
 
 When both input values are zeros of opposite signs, the comparison operation of MIN/MAX in the range compare
 operation is slightly different from the conceptually similar FP MIN/MAX operation that are found in the instructions
 VMAXPD/VMINPD. The details of MIN/MAX/MIN_ABS/MAX_ABS operation for VRANGEPD/PS/SD/SS for magni-
-tude-0, opposite-signed input cases are listed in Table 5-13.
+tude-0, opposite-signed input cases are listed in Table 5-22.
 
 Additionally, non-zero, equal-magnitude with opposite-sign input values perform MIN_ABS or MAX_ABS compar-
-ison operation with result listed in Table 5-14.
-
+ison operation with result listed in Table 5-23.
 
 ### Operation
 
 ```java
 RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 {
-    // Check if SNAN and report IE, see also Table 5-12
+    // Check if SNAN and report IE, see also Table 5-21
     IF (SRC1 = SNAN) THEN RETURN (QNAN(SRC1), set IE);
     IF (SRC2 = SNAN) THEN RETURN (QNAN(SRC2), set IE);
     Src1.exp ← SRC1[62:52];
@@ -100,8 +93,8 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
         (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
     IF 
     ELSE IF(SRC1 = QNAN) THEN{TMP[63:0] ← SRC2[63:0]}
-    ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-13
-    ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-14
+    ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-22
+    ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-23
     ELSE 
         Case(CmpOpCtl[1:0])
         00: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC1[63:0] : SRC2[63:0];
@@ -120,7 +113,9 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 }
 CmpOpCtl[1:0]= imm8[1:0];
 SignSelCtl[1:0]=imm8[3:2];
-VRANGESD 
+```
+#### VRANGESD
+```java
 IF k1[0] OR *no writemask*
         THEN DEST[63:0] ← RangeDP (SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0]);
     ELSE 
@@ -133,7 +128,7 @@ IF k1[0] OR *no writemask*
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
-DEST[MAX_VL-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 The following example describes a common usage of this instruction for checking that the input operand is
 bounded between ±1023.
 VRANGESD xmm_dst, xmm_src, xmm_1023, 02h;
@@ -149,9 +144,7 @@ in the case of |xmm_src| ≥ 1023, the selected sign of SRC1 is kept.
 Thus, if xmm_src < -1023, the result of VRANGEPD will be the minimal value of -1023while if xmm_src > +1023,
 the result of VRANGE will be the maximal value of +1023.
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRANGESD __m128d _mm_range_sd ( __m128d a, __m128d b, int imm);
 VRANGESD __m128d _mm_range_round_sd ( __m128d a, __m128d b, int imm, int sae);
@@ -160,13 +153,12 @@ VRANGESD __m128d _mm_mask_range_round_sd (__m128d s, __mmask8 k, __m128d a, __m1
 VRANGESD __m128d _mm_maskz_range_sd ( __mmask8 k, __m128d a, __m128d b, int imm);
 VRANGESD __m128d _mm_maskz_range_round_sd ( __mmask8 k, __m128d a, __m128d b, int imm, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Denormal
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

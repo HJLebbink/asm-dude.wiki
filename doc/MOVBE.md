@@ -1,10 +1,4 @@
-
-
-# MOVBE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVBE - Move Data After Swapping Bytes
+<b>MOVBE</b> — Move Data After Swapping Bytes
 <table>
 	<tr>
 		<td><b>Instruction 64-Bit Op/ Opcode En Mode RM Valid RM Valid RM Valid Valid MR MR Valid Valid MR 0F 38 F0 /r 0F 38 F0 /r REX.W + 0F 38 F0 /r 0F 38 F1 /r 0F 38 F1 /r REX.W + 0F 38 F1 /r MOVBE r16, m16 MOVBE r32, m32 MOVBE r64, m64 MOVBE m16, r16 MOVBE m32, r32 MOVBE m64, r64 Compat/ Leg Mode Valid Valid N.E. Valid Valid N.E. Description Reverse byte order in m16 and move to r16. Reverse byte order in m32 and move to r32. Reverse byte order in m64 and move to r64. Reverse byte order in r16 and move to m16. Reverse byte order in r32 and move to m32. Reverse byte order in r64 and move to m64.</b></td>
@@ -36,9 +30,7 @@ MOVBE - Move Data After Swapping Bytes
 </table>
 
 
-
 ### Description
-
 Performs a byte swap operation on the data copied from the second operand (source operand) and store the result
 in the first operand (destination operand). The source operand can be a general-purpose register, or memory loca-
 tion; the destination register can be a general-purpose register, or a memory location; however, both operands can
@@ -51,7 +43,6 @@ providing support for converting little-endian values to big-endian format and v
 In 64-bit mode, the instruction's default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
 tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -77,83 +68,74 @@ IF ( OperandSize = 16)
         DEST[63:56] ← TEMP[7:0];
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination operand is in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.MOVBE[bit 22] = 0.
 If the LOCK prefix is used.
 If REP (F3H) prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.MOVBE[bit 22] = 0.
 If the LOCK prefix is used.
 If REP (F3H) prefix is used.
 
-
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.MOVBE[bit 22] = 0.
 If the LOCK prefix is used.
 If REP (F3H) prefix is used.
 If REPNE (F2H) prefix is used and CPUID.01H:ECX.SSE4_2[bit 20] = 0.
 
-
 ### Compatibility Mode Exceptions
-
 
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.MOVBE[bit 22] = 0.
 If the LOCK prefix is used.
 If REP (F3H) prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

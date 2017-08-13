@@ -1,10 +1,4 @@
-
-
-# VFIXUPIMMPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFIXUPIMMPD - Fix Up Special Packed Float64 Values
+<b>VFIXUPIMMPD</b> — Fix Up Special Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VFIXUPIMMPD - Fix Up Special Packed Float64 Values
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W1 54 /r ib VFIXUPIMMPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Fix up special numbers in float64 vector xmm1, float64 vector xmm2 and int64 vector xmm3/m128/m64bcst and store the result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W1 54 /r ib VFIXUPIMMPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Fix up special numbers in float64 vector ymm1, float64 vector ymm2 and int64 vector ymm3/m256/m64bcst and store the result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W1 54 /r ib VFIXUPIMMPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Fix up elements of float64 vector in zmm2 using int64 vector table in zmm3/m512/m64bcst, combine with preserved elements from zmm1, and store the result in zmm1.</td>
@@ -39,13 +33,15 @@ VFIXUPIMMPD - Fix Up Special Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -54,9 +50,7 @@ VFIXUPIMMPD - Fix Up Special Packed Float64 Values
 </table>
 
 
-
 ### Description
-
 Perform fix-up of quad-word elements encoded in double-precision floating-point format in the first source operand
 (the second operand) using a 32-bit, two-level look-up table specified in the corresponding quadword element of
 the second source operand (the third operand) with exception reporting specifier imm8. The elements that are
@@ -91,7 +85,6 @@ bits is set and the condition met for fault reporting, MXCSR.IE or MXCSR.ZE migh
 This instruction is writemasked, so only those elements with the corresponding bit set in vector mask register k1
 are computed and stored into zmm1. Elements in the destination with the corresponding bit clear in k1 retain their
 previous values or are set to 0.
-
 
 ### Operation
 
@@ -158,7 +151,9 @@ FIXUPIMM_DP (dest[63:0], src1[63:0],tbl3[63:0], imm8 [7:0]){
     return dest[63:0];
 } 
         ; end of FIXUPIMM_DP()
-VFIXUPIMMPD 
+```
+#### VFIXUPIMMPD
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -179,7 +174,7 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 Immediate Control Description:
 <table>
 	<tr>
@@ -187,11 +182,11 @@ Immediate Control Description:
 	</tr>
 </table>
 
-                            Figure 5-9.  VFIXUPIMMPD Immediate Control Description
 ```
-
+#### Figure 5-9.  VFIXUPIMMPD Immediate Control Description
+```java
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFIXUPIMMPD __m512d _mm512_fixupimm_pd( __m512d a, __m512i tbl, int imm);
 VFIXUPIMMPD __m512d _mm512_mask_fixupimm_pd(__m512d s, __mmask8 k, __m512d a, __m512i tbl, int imm);
@@ -206,13 +201,12 @@ VFIXUPIMMPD __m128d _mm_fixupimm_pd( __m128d a, __m128i tbl, int imm);
 VFIXUPIMMPD __m128d _mm_mask_fixupimm_pd(__m128d s, __mmask8 k, __m128d a, __m128i tbl, int imm);
 VFIXUPIMMPD __m128d _mm_maskz_fixupimm_pd( __mmask8 k, __m128d a, __m128i tbl, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Zero, Invalid
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# PCLMULQDQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PCLMULQDQ -  Carry-Less Multiplication Quadword
+<b>PCLMULQDQ</b> —  Carry-Less Multiplication Quadword
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ PCLMULQDQ -  Carry-Less Multiplication Quadword
 </table>
 
 
-
 ### Description
-
 Performs a carry-less multiplication of two quadwords, selected from the first source and second source operand
 according to the value of the immediate byte. Bits 4 and 0 are used to select which 64-bit half of each operand to
 use according to Table 4-13, other bits of the immediate byte are ignored.
@@ -95,7 +87,7 @@ NOTES:
 and.
 
 The first source operand and the destination operand are the same and must be an XMM register. The second
-source operand can be an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the corresponding
+source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding
 YMM destination register remain unchanged.
 
 Compilers and assemblers may implement the following pseudo-op syntax to simply programming and emit the
@@ -126,11 +118,11 @@ Table 4-14.  Pseudo-Op and PCLMULQDQ Implementation
 </table>
 
 
-
 ### Operation
 
+
+#### PCLMULQDQ
 ```java
-PCLMULQDQ
 IF (Imm8[0] = 0 ) 
     THEN
         TEMP1 ← SRC1 [63:0];
@@ -158,8 +150,10 @@ For i = 64 to 126 {
     DEST[ i ] ← TmpB[ i ];
 }
 DEST[127] ← 0;
-DEST[VLMAX-1:128] (Unmodified)
-VPCLMULQDQ 
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCLMULQDQ
+```java
 IF (Imm8[0] = 0 ) 
     THEN
         TEMP1 ← SRC1 [63:0];
@@ -186,24 +180,21 @@ For i = 64 to 126 {
     }
     DEST[i] ← TmpB[i];
 }
-DEST[VLMAX-1:127] ← 0;
+DEST[MAXVL-1:127] ← 0;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)PCLMULQDQ:
  __m128i  _mm_clmulepi64_si128 (__m128i, __m128i, const int)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4, additionally
-\#UD
+<p>\#UD
 If VEX.L = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

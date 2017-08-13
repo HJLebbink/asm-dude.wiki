@@ -1,10 +1,4 @@
-
-
-# MOVNTPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint
+<b>MOVNTPS</b> — Store Packed Single-Precision Floating-Point Values Using Non-Temporal Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,43 +9,43 @@ MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal
 	</tr>
 	<tr>
 		<td>NP 0F 2B /r MOVNTPS m128, xmm1</td>
-		<td>MR</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
 		<td>Move packed single-precision values xmm1 to mem using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.0F.WIG 2B /r VMOVNTPS m128, xmm1</td>
-		<td>MR</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move packed single-precision values xmm1 to mem using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.0F.WIG 2B /r VMOVNTPS m256, ymm1</td>
-		<td>MR</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move packed single-precision values ymm1 to mem using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.0F.W0 2B /r VMOVNTPS m128, xmm1</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move packed single-precision values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.0F.W0 2B /r VMOVNTPS m256, ymm1</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move packed single-precision values in ymm1 to m256 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.0F.W0 2B /r VMOVNTPS m512, zmm1</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move packed single-precision values in zmm1 to m512 using non-temporal hint.</td>
 	</tr>
@@ -60,20 +54,23 @@ MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>MR</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -82,9 +79,7 @@ MOVNTPS - Store Packed Single-Precision Floating-Point Values Using Non-Temporal
 </table>
 
 
-
 ### Description
-
 Moves the packed single-precision floating-point values in the source operand (second operand) to the destination
 operand (first operand) using a non-temporal hint to prevent caching of the data during the write to memory. The
 source operand is an XMM register, YMM register or ZMM register, which is assumed to contain packed single-preci-
@@ -106,36 +101,35 @@ might use different memory types to read/write the destination memory locations.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VMOVNTPS (EVEX encoded versions)
 ```java
-VMOVNTPS (EVEX encoded versions) 
 VL = 128, 256, 512
 DEST[VL-1:0] ← SRC[VL-1:0]
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 1. ModRM.MOD = 011B required
-MOVNTPS
+```
+#### MOVNTPS
+```java
 DEST ← SRC
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VMOVNTPS void _mm512_stream_ps(float * p, __m512d a);
 MOVNTPS void _mm_stream_ps (float * p, __m128d a);
 VMOVNTPS void _mm256_stream_ps (float * p, __m256 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type1.SSE; additionally
 EVEX-encoded instruction, see Exceptions Type E1NF.
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

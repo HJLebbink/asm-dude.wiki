@@ -1,10 +1,4 @@
-
-
-# CVTTPS2PI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTTPS2PI - Convert with Truncation Packed Single-Precision FP Values to Packed Dword
+<b>CVTTPS2PI</b> — Convert with Truncation Packed Single-Precision FP Values to Packed Dword
 Integers
 <table>
 	<tr>
@@ -41,9 +35,7 @@ Integers
 </table>
 
 
-
 ### Description
-
 Converts two packed single-precision floating-point values in the source operand (second operand) to two packed
 signed doubleword integers in the destination operand (first operand). The source operand can be an XMM register
 or a 64-bit memory location. The destination operand is an MMX technology register. When the source operand is
@@ -59,29 +51,25 @@ floating-point exception is pending, the exception is handled before the CVTTPS2
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-
 ### Operation
 
 ```java
 DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[31:0]);
 DEST[63:32] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[63:32]);
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 CVTTPS2PI:
 __m64 _mm_cvttps_pi32(__m128 a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 Invalid, Precision
 
-
 ### Other Exceptions
-
 
 See Table 22-5, “Exception Conditions for Legacy SIMD/MMX Instructions with XMM and FP Exception,” in the
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

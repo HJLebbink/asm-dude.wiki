@@ -1,10 +1,4 @@
-
-
-# PUSHA / PUSHAD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PUSHA / PUSHAD - Push All General-Purpose Registers
+<b>PUSHA / PUSHAD</b> — Push All General-Purpose Registers
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ PUSHA / PUSHAD - Push All General-Purpose Registers
 </table>
 
 
-
 ### Description
-
 Pushes the contents of the general-purpose registers onto the stack. The registers are stored on the stack in the
 following order: EAX, ECX, EDX, EBX, ESP (original value), EBP, ESI, and EDI (if the current operand-size attribute
 is 32) and AX, CX, DX, BX, SP (original value), BP, SI, and DI (if the operand-size attribute is 16). These instruc-
@@ -72,7 +64,6 @@ is generated but not delivered (the stack error reported prevents \#SS delivery)
 IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -103,56 +94,47 @@ IF OperandSize = 32 (* PUSHAD instruction *)
         Push(DI);
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the starting or ending stack address is outside the stack segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while the current privilege level is 3 and alignment
 checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the ESP or SP register contains 7, 9, 11, 13, or 15.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the ESP or SP register contains 7, 9, 11, 13, or 15.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

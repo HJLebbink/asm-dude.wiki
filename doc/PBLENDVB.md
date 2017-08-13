@@ -1,10 +1,4 @@
-
-
-# PBLENDVB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PBLENDVB -  Variable Blend Packed Bytes
+<b>PBLENDVB</b> —  Variable Blend Packed Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ PBLENDVB -  Variable Blend Packed Bytes
 </table>
 
 
-
 ### Description
-
 Conditionally copies byte elements from the source operand (second operand) to the destination operand (first
 operand) depending on mask bits defined in the implicit third register argument, XMM0. The mask bits are the most
 significant bit in each byte element of the XMM0 register.
@@ -73,14 +65,14 @@ the byte element in the destination operand is left unchanged.
 
 The register assignment of the implicit third operand is defined to be the architectural register XMM0.
 
-128-bit Legacy SSE version: The first source operand and the destination operand is the same. Bits (VLMAX-1:128)
+128-bit Legacy SSE version: The first source operand and the destination operand is the same. Bits (MAXVL-1:128)
 of the corresponding YMM destination register remain unchanged. The mask register operand is implicitly defined
 to be the architectural register XMM0. An attempt to execute PBLENDVB with a VEX prefix will cause \#UD.
 
 VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
 source operand is an XMM register or 128-bit memory location. The mask operand is the third source register, and
 encoded in bits[7:4] of the immediate byte(imm8). The bits[3:0] of imm8 are ignored. In 32-bit mode, imm8[7] is
-ignored. The upper bits (VLMAX-1:128) of the corresponding YMM register (destination register) are zeroed. VEX.L
+ignored. The upper bits (MAXVL-1:128) of the corresponding YMM register (destination register) are zeroed. VEX.L
 must be 0, otherwise the instruction will \#UD. VEX.W must be 0, otherwise, the instruction will \#UD.
 
 VEX.256 encoded version: The first source operand and the destination operand are YMM registers. The second
@@ -92,11 +84,11 @@ VPBLENDVB permits the mask to be any XMM or YMM register. In contrast, PBLENDVB 
 mask and do not support non-destructive destination operation. An attempt to execute PBLENDVB encoded with a
 VEX prefix will cause a \#UD exception.
 
-
 ### Operation
 
+
+#### PBLENDVB (128-bit Legacy SSE version)
 ```java
-PBLENDVB (128-bit Legacy SSE version)
 MASK ← XMM0
 IF (MASK[7] = 1) THEN DEST[7:0] ← SRC[7:0];
 ELSE DEST[7:0] ← DEST[7:0];
@@ -130,8 +122,10 @@ IF (MASK[119] = 1) THEN DEST[119:112] ← SRC[119:112]
 ELSE DEST[119:112] ← DEST[119:112];
 IF (MASK[127] = 1) THEN DEST[127:120] ← SRC[127:120]
 ELSE DEST[127:120] ← DEST[127:120])
-DEST[VLMAX-1:128] (Unmodified)
-VPBLENDVB (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPBLENDVB (VEX.128 encoded version)
+```java
 MASK ← SRC3
 IF (MASK[7] = 1) THEN DEST[7:0] ← SRC2[7:0];
 ELSE DEST[7:0] ← SRC1[7:0];
@@ -165,8 +159,10 @@ IF (MASK[119] = 1) THEN DEST[119:112] ← SRC2[119:112]
 ELSE DEST[119:112] ← SRC1[119:112];
 IF (MASK[127] = 1) THEN DEST[127:120] ← SRC2[127:120]
 ELSE DEST[127:120] ← SRC1[127:120])
-DEST[VLMAX-1:128] ← 0
-VPBLENDVB (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPBLENDVB (VEX.256 encoded version)
+```java
 MASK ← SRC3
 IF (MASK[7] == 1) THEN DEST[7:0] ← SRC2[7:0];
 ELSE DEST[7:0] ← SRC1[7:0];
@@ -233,30 +229,25 @@ ELSE DEST[247:240] ← SRC1[247:240];
 IF (MASK[255] == 1) THEN DEST[255:248] ← SRC2[255:248]
 ELSE DEST[255:248] ← SRC1[255:248]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)PBLENDVB: 
 __m128i _mm_blendv_epi8 (__m128i v1, __m128i v2, __m128i mask);
 VPBLENDVB:
 __m256i _mm256_blendv_epi8 (__m256i v1, __m256i v2, __m256i mask);
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

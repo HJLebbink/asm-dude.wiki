@@ -1,10 +1,4 @@
-
-
-# FYL2X
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FYL2X - Compute y ∗ log2x
+<b>FYL2X</b> — Compute y ∗ log2x
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FYL2X - Compute y ∗ log2x
 </table>
 
 
-
 ### Description
-
 Computes (ST(1) ∗ log2 (ST(0))), stores the result in resister ST(1), and pops the FPU register stack. The source
 operand in ST(0) must be a non-zero positive number.
 
@@ -95,8 +87,8 @@ Table 3-48.  FYL2X Results
 
 NOTES:
 F Means finite floating-point value.
-* Indicates floating-point invalid-operation (\#IA) exception.
-** Indicates floating-point zero-divide (\#Z) exception.
+\* Indicates floating-point invalid-operation (\#IA) exception.
+\*\* Indicates floating-point zero-divide (\#Z) exception.
 
 If the divide-by-zero exception is masked and register ST(0) contains ±0, the instruction returns ∞ with a sign that
 is the opposite of the sign of the source operand in register ST(1).
@@ -108,16 +100,13 @@ logbx ← (log2b)–1 ∗ log2x
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 ST(1) ← ST(1) ∗ log2ST(0);
 PopRegisterStack;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
@@ -125,57 +114,48 @@ Set if result was rounded up; cleared otherwise.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Either operand is an SNaN or unsupported format.
 Source operand in register ST(0) is a negative finite value
 (not -0).
 Source operand in register ST(0) is ±0.
-\#Z
+<p>\#Z
 Source operand is a denormal value.
-\#D
+<p>\#D
 Result is too small for destination format.
-\#U
+<p>\#U
 Result is too large for destination format.
-\#O
+<p>\#O
 Value cannot be represented exactly in destination format.
-\#P
-
+<p>\#P
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

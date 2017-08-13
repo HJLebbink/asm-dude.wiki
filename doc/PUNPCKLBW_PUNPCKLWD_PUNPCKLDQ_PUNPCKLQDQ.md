@@ -1,10 +1,4 @@
-
-
-# PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ - Unpack Low Data
+<b>PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ</b> — Unpack Low Data
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,133 +9,133 @@ PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ - Unpack Low Data
 	</tr>
 	<tr>
 		<td>NP 0F 60 /r1 PUNPCKLBW mm, mm/m32</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Interleave low-order bytes from mm and mm/m32 into mm.</td>
 	</tr>
 	<tr>
 		<td>66 0F 60 /r PUNPCKLBW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Interleave low-order bytes from xmm1 and xmm2/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 61 /r1 PUNPCKLWD mm, mm/m32</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Interleave low-order words from mm and mm/m32 into mm.</td>
 	</tr>
 	<tr>
 		<td>66 0F 61 /r PUNPCKLWD xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Interleave low-order words from xmm1 and xmm2/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 62 /r1 PUNPCKLDQ mm, mm/m32</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Interleave low-order doublewords from mm and mm/m32 into mm.</td>
 	</tr>
 	<tr>
 		<td>66 0F 62 /r PUNPCKLDQ xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Interleave low-order doublewords from xmm1 and xmm2/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 6C /r PUNPCKLQDQ xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Interleave low-order quadword from xmm1 and xmm2/m128 into xmm1 register.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 60/r VPUNPCKLBW xmm1,xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Interleave low-order bytes from xmm2 and xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 61/r VPUNPCKLWD xmm1,xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Interleave low-order words from xmm2 and xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 62/r VPUNPCKLDQ xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Interleave low-order doublewords from xmm2 and xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 6C/r VPUNPCKLQDQ xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Interleave low-order quadword from xmm2 and xmm3/m128 into xmm1 register.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 60 /r VPUNPCKLBW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Interleave low-order bytes from ymm2 and ymm3/m256 into ymm1 register.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 61 /r VPUNPCKLWD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Interleave low-order words from ymm2 and ymm3/m256 into ymm1 register.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 62 /r VPUNPCKLDQ ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Interleave low-order doublewords from ymm2 and ymm3/m256 into ymm1 register.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 6C /r VPUNPCKLQDQ ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Interleave low-order quadword from ymm2 and ymm3/m256 into ymm1 register.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 60 /r VPUNPCKLBW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG 60 /r VPUNPCKLBW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Interleave low-order bytes from xmm2 and xmm3/m128 into xmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 61 /r VPUNPCKLWD xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG 61 /r VPUNPCKLWD xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Interleave low-order words from xmm2 and xmm3/m128 into xmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 62 /r VPUNPCKLDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Interleave low-order doublewords from xmm2 and xmm3/m128/m32bcst into xmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 6C /r VPUNPCKLQDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Interleave low-order quadword from zmm2 and zmm3/m512/m64bcst into zmm1 register subject to write mask k1.</td>
@@ -150,57 +144,57 @@ PUNPCKLBW / PUNPCKLWD / PUNPCKLDQ / PUNPCKLQDQ - Unpack Low Data
 
 <table>
 	<tr>
-		<td><b>EVEX.NDS.256.66.0F.WIG 60 /r VPUNPCKLBW ymm1 {k1}{z}, ymm2, ymm3/m256</b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>EVEX.NDS.256.66.0F.WIG 60 /r VPUNPCKLBW ymm1 {k1}{z}, ymm2, ymm3/m256 C</b></td>
+		<td><b>C</b></td>
+		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Interleave low-order bytes from ymm2 and ymm3/m256 into ymm1 register subject to write mask k1.</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG 61 /r VPUNPCKLWD ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG 61 /r VPUNPCKLWD ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Interleave low-order words from ymm2 and ymm3/m256 into ymm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W0 62 /r VPUNPCKLDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Interleave low-order doublewords from ymm2 and ymm3/m256/m32bcst into ymm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 6C /r VPUNPCKLQDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Interleave low-order quadword from ymm2 and ymm3/m256/m64bcst into ymm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 60/r VPUNPCKLBW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG 60/r VPUNPCKLBW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 into zmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 61/r VPUNPCKLWD zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG 61/r VPUNPCKLWD zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 into zmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W0 62 /r VPUNPCKLDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Interleave low-order doublewords from zmm2 and zmm3/m512/m32bcst into zmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 6C /r VPUNPCKLQDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Interleave low-order quadword from zmm2 and zmm3/m512/m64bcst into zmm1 register subject to write mask k1.</td>
@@ -213,34 +207,39 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>D</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -249,9 +248,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Unpacks and interleaves the low-order data elements (bytes, words, doublewords, and quadwords) of the destina-
 tion operand (first operand) and source operand (second operand) into the destination operand. (Figure 4-22
 shows the unpack operation for bytes in 64-bit operands.). The high-order data elements are ignored.
@@ -363,15 +360,15 @@ Legacy SSE versions 64-bit operand: The source operand can be an MMX technology 
 location. The destination operand is an MMX technology register.
 
 128-bit Legacy SSE versions: The second source operand is an XMM register or a 128-bit memory location. The
-first source operand and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM
+first source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM
 destination register remain unchanged.
 
 VEX.128 encoded versions: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (VLMAX-1:128) of the destination YMM register
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the destination YMM register
 are zeroed.
 
 VEX.256 encoded version: The second source operand is an YMM register or an 256-bit memory location. The first
-source operand and destination operands are YMM registers. Bits (MAX_VL-1:256) of the corresponding ZMM
+source operand and destination operands are YMM registers. Bits (MAXVL-1:256) of the corresponding ZMM
 register are zeroed.
 EVEX encoded VPUNPCKLDQ/QDQ: The second source operand is a ZMM/YMM/XMM register, a 512/256/128-bit
 memory location or a 512/256/128-bit vector broadcasted from a 32/64-bit memory location. The first source
@@ -382,11 +379,11 @@ EVEX encoded VPUNPCKLWD/BW: The second source operand is a ZMM/YMM/XMM register,
 memory location. The first source operand and destination operands are ZMM/YMM/XMM registers. The destination
 is conditionally updated with writemask k1.
 
-
 ### Operation
 
+
+#### PUNPCKLBW instruction with 64-bit operands:
 ```java
-PUNPCKLBW instruction with 64-bit operands:
     DEST[63:56] ← SRC[31:24];
     DEST[55:48] ← DEST[31:24];
     DEST[47:40] ← SRC[23:16];
@@ -395,12 +392,16 @@ PUNPCKLBW instruction with 64-bit operands:
     DEST[23:16] ← DEST[15:8];
     DEST[15:8] ← SRC[7:0];
     DEST[7:0] ← DEST[7:0];
-PUNPCKLWD instruction with 64-bit operands:
+```
+#### PUNPCKLWD instruction with 64-bit operands:
+```java
     DEST[63:48] ← SRC[31:16];
     DEST[47:32] ← DEST[31:16];
     DEST[31:16] ← SRC[15:0];
     DEST[15:0] ← DEST[15:0];
-PUNPCKLDQ instruction with 64-bit operands:
+```
+#### PUNPCKLDQ instruction with 64-bit operands:
+```java
     DEST[63:32] ← SRC[31:0];
     DEST[31:0] ← DEST[31:0];
 INTERLEAVE_BYTES_512b (SRC1, SRC2)
@@ -513,16 +514,24 @@ DEST[255:192] ← SRC2[191:128]
 INTERLEAVE_QWORDS(SRC1, SRC2)
 DEST[63:0] ← SRC1[63:0]
 DEST[127:64] ← SRC2[63:0]
-PUNPCKLBW
+```
+#### PUNPCKLBW
+```java
 DEST[127:0] ←INTERLEAVE_BYTES(DEST, SRC)
 DEST[255:127] (Unmodified)
-VPUNPCKLBW (VEX.128 encoded instruction)
+```
+#### VPUNPCKLBW (VEX.128 encoded instruction)
+```java
 DEST[127:0] ←INTERLEAVE_BYTES(SRC1, SRC2)
-DEST[511:127] ←0
-VPUNPCKLBW (VEX.256 encoded instruction)
+DEST[MAXVL-1:127] ←0
+```
+#### VPUNPCKLBW (VEX.256 encoded instruction)
+```java
 DEST[255:0] ←INTERLEAVE_BYTES_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ←0
-VPUNPCKLBW (EVEX.512 encoded instruction)
+DEST[MAXVL-1:256] ←0
+```
+#### VPUNPCKLBW (EVEX.512 encoded instruction)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 IF VL = 128
     TMP_DEST[VL-1:0] ← INTERLEAVE_BYTES(SRC1[VL-1:0], SRC2[VL-1:0])
@@ -547,18 +556,26 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 DEST[511:0] ← INTERLEAVE_BYTES_512b(SRC1, SRC2)
-PUNPCKLWD
+```
+#### PUNPCKLWD
+```java
 DEST[127:0] ←INTERLEAVE_WORDS(DEST, SRC)
 DEST[255:127] (Unmodified)
-VPUNPCKLWD (VEX.128 encoded instruction)
+```
+#### VPUNPCKLWD (VEX.128 encoded instruction)
+```java
 DEST[127:0] ←INTERLEAVE_WORDS(SRC1, SRC2)
-DEST[511:127] ←0
-VPUNPCKLWD (VEX.256 encoded instruction)
+DEST[MAXVL-1:127] ←0
+```
+#### VPUNPCKLWD (VEX.256 encoded instruction)
+```java
 DEST[255:0] ←INTERLEAVE_WORDS_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ←0
-VPUNPCKLWD (EVEX.512 encoded instruction)
+DEST[MAXVL-1:256] ←0
+```
+#### VPUNPCKLWD (EVEX.512 encoded instruction)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
     TMP_DEST[VL-1:0] ← INTERLEAVE_WORDS(SRC1[VL-1:0], SRC2[VL-1:0])
@@ -583,18 +600,26 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 DEST[511:0] ← INTERLEAVE_WORDS_512b(SRC1, SRC2)
-PUNPCKLDQ
+```
+#### PUNPCKLDQ
+```java
 DEST[127:0] ←INTERLEAVE_DWORDS(DEST, SRC)
-DEST[MAX_VL-1:128] (Unmodified)
-VPUNPCKLDQ (VEX.128 encoded instruction)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPUNPCKLDQ (VEX.128 encoded instruction)
+```java
 DEST[127:0] ←INTERLEAVE_DWORDS(SRC1, SRC2)
-DEST[MAX_VL-1:128] ←0
-VPUNPCKLDQ (VEX.256 encoded instruction)
+DEST[MAXVL-1:128] ←0
+```
+#### VPUNPCKLDQ (VEX.256 encoded instruction)
+```java
 DEST[255:0] ←INTERLEAVE_DWORDS_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ←0
-VPUNPCKLDQ (EVEX encoded instructions)
+DEST[MAXVL-1:256] ←0
+```
+#### VPUNPCKLDQ (EVEX encoded instructions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -627,17 +652,25 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST511:0] ←INTERLEAVE_DWORDS_512b(SRC1, SRC2)
-DEST[MAX_VL-1:VL] ← 0
-PUNPCKLQDQ
+DEST[MAXVL-1:VL] ← 0
+```
+#### PUNPCKLQDQ
+```java
 DEST[127:0] ←INTERLEAVE_QWORDS(DEST, SRC)
-DEST[MAX_VL-1:128] (Unmodified)
-VPUNPCKLQDQ (VEX.128 encoded instruction)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPUNPCKLQDQ (VEX.128 encoded instruction)
+```java
 DEST[127:0] ←INTERLEAVE_QWORDS(SRC1, SRC2)
-DEST[MAX_VL-1:128] ←0
-VPUNPCKLQDQ (VEX.256 encoded instruction)
+DEST[MAXVL-1:128] ←0
+```
+#### VPUNPCKLQDQ (VEX.256 encoded instruction)
+```java
 DEST[255:0] ←INTERLEAVE_QWORDS_256b(SRC1, SRC2)
-DEST[MAX_VL-1:256] ←0
-VPUNPCKLQDQ (EVEX encoded instructions)
+DEST[MAXVL-1:256] ←0
+```
+#### VPUNPCKLQDQ (EVEX encoded instructions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -669,8 +702,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPUNPCKLBW __m512i _mm512_unpacklo_epi8(__m512i a, __m512i b);
 VPUNPCKLBW __m512i _mm512_mask_unpacklo_epi8(__m512i s, __mmask64 k, __m512i a, __m512i b);
 VPUNPCKLBW __m512i _mm512_maskz_unpacklo_epi8( __mmask64 k, __m512i a, __m512i b);
@@ -711,19 +746,18 @@ VPUNPCKLDQ:__m256i _mm256_unpacklo_epi32 (__m256i m1, __m256i m2)
 (V)PUNPCKLQDQ:__m128i _mm_unpacklo_epi64 (__m128i m1, __m128i m2)
 VPUNPCKLQDQ:__m256i _mm256_unpacklo_epi64 (__m256i m1, __m256i m2)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded VPUNPCKLDQ/QDQ, see Exceptions Type E4NF.
 EVEX-encoded VPUNPCKLBW/WD, see Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

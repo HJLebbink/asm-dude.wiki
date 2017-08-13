@@ -1,10 +1,4 @@
-
-
-# VRNDSCALEPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRNDSCALEPS - Round Packed Float32 Values To Include A Given Number Of Fraction Bits
+<b>VRNDSCALEPS</b> — Round Packed Float32 Values To Include A Given Number Of Fraction Bits
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VRNDSCALEPS - Round Packed Float32 Values To Include A Given Number Of Fraction 
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 08 /r ib VRNDSCALEPS xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rounds packed single-precision floating point values in xmm2/m128/m32bcst to a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 08 /r ib VRNDSCALEPS ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rounds packed single-precision floating point values in ymm2/m256/m32bcst to a number of fraction bits specified by the imm8 field. Stores the result in ymm1 register. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 08 /r ib VRNDSCALEPS zmm1 {k1}{z}, zmm2/m512/m32bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rounds packed single-precision floating-point values in zmm2/m512/m32bcst to a number of fraction bits specified by the imm8 field. Stores the result in zmm1 register using writemask.</td>
@@ -39,13 +33,15 @@ VRNDSCALEPS - Round Packed Float32 Values To Include A Given Number Of Fraction 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -54,9 +50,7 @@ VRNDSCALEPS - Round Packed Float32 Values To Include A Given Number Of Fraction 
 </table>
 
 
-
 ### Description
-
 Round the single-precision floating-point values in the source operand by the rounding mode specified in the imme-
 diate operand (see Figure 5-29) and places the result in the destination operand.
 
@@ -82,12 +76,12 @@ rounding.
 The sign of the result of this instruction is preserved, including the sign of zero.
 
 The formula of the operation on each data element for VRNDSCALEPS is
-ROUND(x) = 2-M*Round_to_INT(x*2M, round_ctrl),
+ROUND(x) = 2-M\*Round_to_INT(x\*2M, round_ctrl),
 
 round_ctrl = imm[3:0];
 
 M=imm[7:4];
-The operation of x*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
+The operation of x\*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
 
 VRNDSCALEPS is a more general form of the VEX-encoded VROUNDPS instruction. In VROUNDPS, the formula of
 the operation on each element is
@@ -97,8 +91,7 @@ ROUND(x) = Round_to_INT(x, round_ctrl),
 round_ctrl = imm[3:0];
 Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-Handling of special case of input values are listed in Table 5-22.
-
+Handling of special case of input values are listed in Table 5-31.
 
 ### Operation
 
@@ -151,11 +144,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRNDSCALEPS __m512 _mm512_roundscale_ps( __m512 a, int imm);
 VRNDSCALEPS __m512 _mm512_roundscale_round_ps( __m512 a, int imm, int sae);
@@ -170,15 +161,14 @@ VRNDSCALEPS __m128 _mm_roundscale_ps( __m256 a, int imm);
 VRNDSCALEPS __m128 _mm_mask_roundscale_ps(__m128 s, __mmask8 k, __m128 a, int imm);
 VRNDSCALEPS __m128 _mm_maskz_roundscale_ps( __mmask8 k, __m128 a, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
 
 If SPE is enabled, precision exception is not reported (regardless of MXCSR exception mask).
 
-
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

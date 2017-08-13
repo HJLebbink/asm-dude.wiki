@@ -1,10 +1,4 @@
-
-
-# DAA
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-DAA - Decimal Adjust AL after Addition
+<b>DAA</b> — Decimal Adjust AL after Addition
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ DAA - Decimal Adjust AL after Addition
 </table>
 
 
-
 ### Description
-
 Adjusts the sum of two packed BCD values to create a packed BCD result. The AL register is the implied source and
 destination operand. The DAA instruction is only useful when it follows an ADD instruction that adds (binary addi-
 tion) two 2-digit, packed BCD values and stores a byte result in the AL register. The DAA instruction then adjusts
@@ -52,7 +44,6 @@ the contents of the AL register to contain the correct 2-digit, packed BCD resul
 CF and AF flags are set accordingly.
 
 This instruction executes as described above in compatibility mode and legacy mode. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -84,7 +75,9 @@ IF 64-Bit Mode
                  CF ← 0;
         FI;
 FI;
-Example
+```
+#### Example
+```java
 ADD 
         AL, BL  Before: AL=79H BL=35H EFLAGS(OSZAPC)=XXXXXX
                 After: AL=AEH BL=35H EFLAGS(0SZAPC)=110000
@@ -95,43 +88,34 @@ DAA
                 Before: AL=2EH BL=35H EFLAGS(OSZAPC)=110000
                 After: AL=34H BL=35H EFLAGS(0SZAPC)=X00101
 ```
-
 ### Flags Affected
-
 The CF and AF flags are set if the adjustment of the value results in a decimal carry in either digit of the result (see
 the “Operation” section above). The SF, ZF, and PF flags are set according to the result. The OF flag is undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

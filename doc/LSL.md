@@ -1,10 +1,4 @@
-
-
-# LSL
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LSL - Load Segment Limit
+<b>LSL</b> — Load Segment Limit
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -40,7 +34,7 @@ LSL - Load Segment Limit
 	</tr>
 </table>
 
-* For all loads (regardless of destination sizing), only bits 16-0 are used. Other bits are ignored.
+\* For all loads (regardless of destination sizing), only bits 16-0 are used. Other bits are ignored.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -59,9 +53,7 @@ LSL - Load Segment Limit
 </table>
 
 
-
 ### Description
-
 Loads the unscrambled segment limit from the segment descriptor specified with the second operand (source
 operand) into the first operand (destination operand) and sets the ZF flag in the EFLAGS register. The source
 operand (which can be a register or a memory location) contains the segment selector for the segment descriptor
@@ -121,7 +113,6 @@ Table 3-55.  Segment and Gate Descriptor Types
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -146,61 +137,52 @@ or Segment type is not valid for instruction
             FI;
 FI;
 ```
-
 ### Flags Affected
-
 The ZF flag is set to 1 if the segment limit is loaded successfully; otherwise, it is set to 0.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and the memory operand effective address is unaligned while
-\#AC(0)
+<p>\#AC(0)
 the current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LSL instruction cannot be executed in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LSL instruction cannot be executed in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the memory operand effective address referencing the SS segment is in a non-canonical
 form.
-\#GP(0)
+<p>\#GP(0)
 If the memory operand effective address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and the memory operand effective address is unaligned while
 the current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

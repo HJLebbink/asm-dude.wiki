@@ -1,10 +1,4 @@
-
-
-# FCLEX / FNCLEX
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FCLEX / FNCLEX - Clear Exceptions
+<b>FCLEX / FNCLEX</b> — Clear Exceptions
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -29,11 +23,9 @@ FCLEX / FNCLEX - Clear Exceptions
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Clears the floating-point exception flags (PE, UE, OE, ZE, DE, and IE), the exception summary status flag (ES), the
 stack fault flag (SF), and the busy flag (B) in the FPU status word. The FCLEX instruction checks for and handles
 any pending unmasked floating-point exceptions before clearing the exception flags; the FNCLEX instruction does
@@ -45,7 +37,7 @@ either of these instructions, the save EIP points to the instruction that caused
 
 IA-32 Architecture Compatibility
 
-When operating a Pentium or Intel486 processor in MS-DOS* compatibility mode, it is possible (under unusual
+When operating a Pentium or Intel486 processor in MS-DOS\* compatibility mode, it is possible (under unusual
 circumstances) for an FNCLEX instruction to be interrupted prior to being executed to handle a pending FPU excep-
 tion. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel®
 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of these circumstances. An
@@ -57,54 +49,42 @@ exception flags in the MXCRS register.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 FPUStatusWord[0:7] ← 0;
 FPUStatusWord[15] ← 0;
 ```
-
 ### FPU Flags Affected
-
 
 The PE, UE, OE, ZE, DE, IE, ES, SF, and B flags in the FPU status word are cleared. The C0, C1, C2, and C3 flags are
 undefined.
 
-
 ### Floating-Point Exceptions
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

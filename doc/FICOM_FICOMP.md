@@ -1,10 +1,4 @@
-
-
-# FICOM / FICOMP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FICOM / FICOMP - Compare Integer
+<b>FICOM / FICOMP</b> — Compare Integer
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -44,9 +38,7 @@ FICOM / FICOMP - Compare Integer
 </table>
 
 
-
 ### Description
-
 Compares the value in ST(0) with an integer source operand and sets the condition code flags C0, C2, and C3 in
 the FPU status word according to the results (see table below). The integer value is converted to double extended-
 precision floating-point format before the comparison is made.
@@ -95,7 +87,6 @@ marks the ST(0) register empty and increments the stack pointer (TOP) by 1.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -114,96 +105,85 @@ IF Instruction = FICOMP
         PopRegisterStack; 
 FI;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0.
 C0, C2, C3
 See table on previous page.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 One or both operands are NaN values or have unsupported formats.
-\#D
+<p>\#D
 One or both operands are denormal values.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

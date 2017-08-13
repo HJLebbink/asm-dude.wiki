@@ -1,10 +1,4 @@
-
-
-# INSERTPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-INSERTPS - Insert Scalar Single-Precision Floating-Point Value
+<b>INSERTPS</b> — Insert Scalar Single-Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ INSERTPS - Insert Scalar Single-Precision Floating-Point Value
 	</tr>
 	<tr>
 		<td>66 0F 3A 21 /r ib INSERTPS xmm1, xmm2/m32, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
 		<td>Insert a single-precision floating-point value selected by imm8 from xmm2/m32 into xmm1 at the specified destination element specified by imm8 and zero out destination elements in xmm1 as indicated in imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 21 /r ib VINSERTPS xmm1, xmm2, xmm3/m32, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Insert a single-precision floating-point value selected by imm8 from xmm3/m32 and merge with values in xmm2 at the specified destination element specified by imm8 and write out the result and zero out destination elements in xmm1 as indicated in imm8.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 21 /r ib VINSERTPS xmm1, xmm2, xmm3/m32, imm8</td>
-		<td>T1S</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Insert a single-precision floating-point value selected by imm8 from xmm3/m32 and merge with values in xmm2 at the specified destination element specified by imm8 and write out the result and zero out destination elements in xmm1 as indicated in imm8.</td>
@@ -39,27 +33,31 @@ INSERTPS - Insert Scalar Single-Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVMI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>C</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -68,15 +66,14 @@ INSERTPS - Insert Scalar Single-Precision Floating-Point Value
 </table>
 
 
-
 ### Description
-
 (register source form)
 
-Select a single-precision floating-point element from second source as indicated by Count_S bits of the immediate
-operand and destination operand it into the first source at the location indicated by the Count_D bits of the imme-
-diate operand. Store in the destination and zero out destination elements based on the ZMask bits of the immediate
-operand.
+Copy a single-precision scalar floating-point element into a 128-bit vector register. The immediate operand has
+three fields, where the ZMask bits specify which elements of the destination will be set to zero, the Count_D bits
+specify which element of the destination will be overwritten with the scalar value, and for vector register sources
+the Count_S bits specify which element of the source will be copied. When the scalar source is a memory operand
+the Count_S bits are ignored.
 
 (memory source form)
 
@@ -86,20 +83,20 @@ elements based on the ZMask bits of the immediate operand.
 
 128-bit Legacy SSE version: The first source register is an XMM register. The second source operand is either an
 XMM register or a 32-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding register destination are unmodified.
+upper bits (MAXVL-1:128) of the corresponding register destination are unmodified.
 
 VEX.128 and EVEX encoded version: The destination and first source register is an XMM register. The second
-source operand is either an XMM register or a 32-bit memory location. The upper bits (MAX_VL-1:128) of the corre-
+source operand is either an XMM register or a 32-bit memory location. The upper bits (MAXVL-1:128) of the corre-
 sponding register destination are zeroed.
 
 If VINSERTPS is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause
 an \#UD exception.
 
-
 ### Operation
 
+
+#### VINSERTPS (VEX.128 and EVEX encoded version)
 ```java
-VINSERTPS (VEX.128 and EVEX encoded version)
 IF (SRC = REG) THEN COUNT_S ← imm8[7:6]
     ELSE COUNT_S ← 0
 COUNT_D ← imm8[5:4]
@@ -130,8 +127,10 @@ IF (ZMASK[2] = 1) THEN DEST[95:64] ← 00000000H
     ELSE DEST[95:64] ← TMP2[95:64]
 IF (ZMASK[3] = 1) THEN DEST[127:96] ← 00000000H
     ELSE DEST[127:96] ← TMP2[127:96]
-DEST[MAX_VL-1:128] ← 0
-INSERTPS (128-bit Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### INSERTPS (128-bit Legacy SSE version)
+```java
 IF (SRC = REG) THEN COUNT_S ←imm8[7:6]
     ELSE COUNT_S ←0
 COUNT_D ←imm8[5:4]
@@ -162,25 +161,22 @@ IF (ZMASK[2] = 1) THEN DEST[95:64] ←00000000H
     ELSE DEST[95:64] ←TMP2[95:64]
 IF (ZMASK[3] = 1) THEN DEST[127:96] ←00000000H
     ELSE DEST[127:96] ←TMP2[127:96]
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VINSERTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
 INSETRTPS __m128 _mm_insert_ps(__m128 dst, __m128 src, const int nidx);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 5; additionally
-\#UD
+<p>\#UD
 If VEX.L = 0.
 EVEX-encoded instruction, see Exceptions Type E9NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

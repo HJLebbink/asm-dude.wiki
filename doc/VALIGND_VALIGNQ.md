@@ -1,10 +1,4 @@
-
-
-# VALIGND / VALIGNQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VALIGND / VALIGNQ - Align Doubleword/Quadword Vectors
+<b>VALIGND / VALIGNQ</b> — Align Doubleword/Quadword Vectors
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VALIGND / VALIGNQ - Align Doubleword/Quadword Vectors
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 03 /r ib VALIGND xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift right and merge vectors xmm2 and xmm3/m128/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W1 03 /r ib VALIGNQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift right and merge vectors xmm2 and xmm3/m128/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 03 /r ib VALIGND ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift right and merge vectors ymm2 and ymm3/m256/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W1 03 /r ib VALIGNQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift right and merge vectors ymm2 and ymm3/m256/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 03 /r ib VALIGND zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift right and merge vectors zmm2 and zmm3/m512/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in zmm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W1 03 /r ib VALIGNQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift right and merge vectors zmm2 and zmm3/m512/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in zmm1, under writemask.</td>
@@ -60,13 +54,15 @@ VALIGND / VALIGNQ - Align Doubleword/Quadword Vectors
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -75,9 +71,7 @@ VALIGND / VALIGNQ - Align Doubleword/Quadword Vectors
 </table>
 
 
-
 ### Description
-
 Concatenates and shifts right doubleword/quadword elements of the first source operand (the second operand)
 and the second source operand (the third operand) into a 1024/512/256-bit intermediate vector. The low
 512/256/128-bit of the intermediate vector is written to the destination operand (the first operand) using the
@@ -89,11 +83,11 @@ This instruction is writemasked, so only those elements with the corresponding b
 are computed and stored into zmm1. Elements in zmm1 with the corresponding bit clear in k1 retain their previous
 values (merging-masking) or are set to 0 (zeroing-masking).
 
-
 ### Operation
 
+
+#### VALIGND (EVEX encoded versions)
 ```java
-VALIGND (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
     THEN 
@@ -131,8 +125,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VALIGNQ (EVEX encoded versions) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VALIGNQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256),(8, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
     THEN 
@@ -170,11 +166,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VALIGND __m512i _mm512_alignr_epi32( __m512i a, __m512i b, int cnt);
 VALIGND __m512i _mm512_mask_alignr_epi32(__m512i s, __mmask16 k, __m512i a, __m512i b, int cnt);
@@ -191,7 +185,8 @@ VALIGNQ __m256i _mm256_maskz_alignr_epi64( __mmask8 k, __m256i a, __m256i b, int
 VALIGNQ __m128i _mm_mask_alignr_epi64(__m128i s, __mmask8 k, __m128i a, __m128i b, int cnt);
 VALIGNQ __m128i _mm_maskz_alignr_epi64( __mmask8 k, __m128i a, __m128i b, int cnt);
 ```
-
 ### Exceptions
-
 See Exceptions Type E4NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

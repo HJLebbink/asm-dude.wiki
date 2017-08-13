@@ -1,10 +1,4 @@
-
-
-# SYSRET
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SYSRET - Return From Fast System Call
+<b>SYSRET</b> — Return From Fast System Call
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ SYSRET - Return From Fast System Call
 </table>
 
 
-
 ### Description
-
 SYSRET is a companion instruction to the SYSCALL instruction. It returns from an OS system-call handler to user
 code at privilege level 3. It does so by loading RIP from RCX and loading RFLAGS from R11.1 With a 64-bit operand
 size, SYSRET remains in 64-bit mode; otherwise, it enters compatibility mode and only the low 32 bits of the regis-
@@ -84,7 +76,6 @@ Stack Table,” in Intel® 64 and IA-32 Architectures Software Developer’s Man
 • General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
 
 canonical. The OS can address this possibility using one or more of the following approaches:
-
 
 ### Operation
 
@@ -151,46 +142,37 @@ SS.B ← 1;
 SS.G ← 1;
                             (* 4-KByte granularity *)
 ```
-
 ### Flags Affected
-
 All.
-
 
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSRET instruction is not recognized in protected mode.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSRET instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The SYSRET instruction is not recognized in virtual-8086 mode.
 
-
 ### Compatibility Mode Exceptions
-
-\#UD
+<p>\#UD
 The SYSRET instruction is not recognized in compatibility mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If CPL ≠ 0.
 
 If RCX contains a non-canonical address.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

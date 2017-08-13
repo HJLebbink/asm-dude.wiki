@@ -1,10 +1,4 @@
-
-
-# PACKUSDW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PACKUSDW - Pack with Unsigned Saturation
+<b>PACKUSDW</b> — Pack with Unsigned Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ PACKUSDW - Pack with Unsigned Saturation
 	</tr>
 	<tr>
 		<td>66 0F 38 2B /r PACKUSDW xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
 		<td>Convert 4 packed signed doubleword integers from xmm1 and 4 packed signed doubleword integers from xmm2/m128 into 8 packed unsigned word integers in xmm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38 2B /r VPACKUSDW xmm1,xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert 4 packed signed doubleword integers from xmm2 and 4 packed signed doubleword integers from xmm3/m128 into 8 packed unsigned word integers in xmm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38 2B /r VPACKUSDW ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Convert 8 packed signed doubleword integers from ymm2 and 8 packed signed doubleword integers from ymm3/m256 into 16 packed unsigned word integers in ymm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 2B /r VPACKUSDW xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Convert packed signed doubleword integers from xmm2 and packed signed doubleword integers from xmm3/m128/m32bcst into packed unsigned word integers in xmm1 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 2B /r</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Convert packed signed doubleword integers from ymm2 and packed signed doubleword integers from ymm3/m256/m32bcst into packed unsigned word integers in ymm1 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 2B /r VPACKUSDW zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512BW</td>
 		<td>Convert packed signed doubleword integers from zmm2 and packed signed doubleword integers from zmm3/m512/m32bcst into packed unsigned word integers in zmm1 using unsigned saturation under writemask k1.</td>
@@ -60,27 +54,31 @@ PACKUSDW - Pack with Unsigned Saturation
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,9 +87,7 @@ PACKUSDW - Pack with Unsigned Saturation
 </table>
 
 
-
 ### Description
-
 Converts packed signed doubleword integers in the first and second source operands into packed unsigned word
 integers using unsigned saturation to handle overflow conditions. If the signed doubleword value is beyond the
 range of an unsigned word (that is, greater than FFFFH or less than 0000H), the saturated unsigned word integer
@@ -102,22 +98,22 @@ ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit ve
 bit memory location. The destination operand is a ZMM register, updated conditionally under the writemask k1.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
-or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAX_VL-1:256) of the
+or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAXVL-1:256) of the
 corresponding ZMM register destination are zeroed.
 
 VEX.128 encoded version: The first source operand is an XMM register. The second source operand is an XMM
-register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed.
+register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding destination register destination are unmodified.
-
+upper bits (MAXVL-1:128) of the corresponding destination register destination are unmodified.
 
 ### Operation
 
+
+#### PACKUSDW (Legacy SSE instruction)
 ```java
-PACKUSDW (Legacy SSE instruction)
 TMP[15:0] ← (DEST[31:0] < 0) ? 0 : DEST[15:0];
 DEST[15:0] ← (DEST[31:0] > FFFFH) ? FFFFH : TMP[15:0] ;
 TMP[31:16] ← (DEST[63:32] < 0) ? 0 : DEST[47:32];
@@ -134,8 +130,10 @@ TMP[111:96] ← (SRC[95:64] < 0) ? 0 : SRC[79:64];
 DEST[111:96] ← (SRC[95:64] > FFFFH) ? FFFFH : TMP[111:96] ;
 TMP[127:112] ← (SRC[127:96] < 0) ? 0 : SRC[111:96];
 DEST[127:112] ← (SRC[127:96] > FFFFH) ? FFFFH : TMP[127:112] ;
-DEST[MAX_VL-1:128] (Unmodified)
-PACKUSDW (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### PACKUSDW (VEX.128 encoded version)
+```java
 TMP[15:0] ← (SRC1[31:0] < 0) ? 0 : SRC1[15:0];
 DEST[15:0] ← (SRC1[31:0] > FFFFH) ? FFFFH : TMP[15:0] ;
 TMP[31:16] ← (SRC1[63:32] < 0) ? 0 : SRC1[47:32];
@@ -152,8 +150,10 @@ TMP[111:96] ← (SRC2[95:64] < 0) ? 0 : SRC2[79:64];
 DEST[111:96] ← (SRC2[95:64] > FFFFH) ? FFFFH : TMP[111:96] ;
 TMP[127:112] ← (SRC2[127:96] < 0) ? 0 : SRC2[111:96];
 DEST[127:112] ← (SRC2[127:96] > FFFFH) ? FFFFH : TMP[127:112];
-DEST[MAX_VL-1:128] ← 0;
-VPACKUSDW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0;
+```
+#### VPACKUSDW (VEX.256 encoded version)
+```java
 TMP[15:0] ← (SRC1[31:0] < 0) ? 0 : SRC1[15:0];
 DEST[15:0] ← (SRC1[31:0] > FFFFH) ? FFFFH : TMP[15:0] ;
 TMP[31:16] ← (SRC1[63:32] < 0) ? 0 : SRC1[47:32];
@@ -186,8 +186,10 @@ TMP[239:224] ← (SRC2[223:192] < 0) ? 0 : SRC2[207:192];
 DEST[239:224] ← (SRC2[223:192] > FFFFH) ? FFFFH : TMP[239:224] ;
 TMP[255:240] ← (SRC2[255:224] < 0) ? 0 : SRC2[239:224];
 DEST[255:240] ← (SRC2[255:224] > FFFFH) ? FFFFH : TMP[255:240] ;
-DEST[MAX_VL-1:256] ← 0;
-VPACKUSDW (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0;
+```
+#### VPACKUSDW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO ((KL/2) - 1)
     i ← j * 32
@@ -281,8 +283,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPACKUSDW__m512i _mm512_packus_epi32(__m512i m1, __m512i m2);
 VPACKUSDW__m512i _mm512_mask_packus_epi32(__m512i s, __mmask32 k, __m512i m1, __m512i m2);
 VPACKUSDW__m512i _mm512_maskz_packus_epi32( __mmask32 k, __m512i m1, __m512i m2);
@@ -293,15 +297,14 @@ VPACKUSDW__m128i _mm_maskz_packus_epi32( __mmask8 k, __m128i m1, __m128i m2);
 PACKUSDW__m128i _mm_packus_epi32(__m128i m1, __m128i m2);
 VPACKUSDW__m256i _mm256_packus_epi32(__m256i m1, __m256i m2);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded instruction, see Exceptions Type E4NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

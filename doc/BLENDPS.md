@@ -1,10 +1,4 @@
-
-
-# BLENDPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BLENDPS -  Blend Packed Single Precision Floating-Point Values
+<b>BLENDPS</b> —  Blend Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ BLENDPS -  Blend Packed Single Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Packed single-precision floating-point values from the second source operand (third operand) are conditionally
 merged with values from the first source operand (second operand) and written to the destination operand (first
 operand). The immediate bits [7:0] determine whether the corresponding single precision floating-point value in
@@ -72,21 +64,21 @@ the destination is copied from the second source or first source. If a bit in th
 source operand is copied.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: The first source operand an XMM register. The second source operand is an XMM register
-or 128-bit memory location. The destination operand is an XMM register. The upper bits (VLMAX-1:128) of the
+or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-1:128) of the
 corresponding YMM register destination are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
 register or a 256-bit memory location. The destination operand is a YMM register.
 
-
 ### Operation
 
+
+#### BLENDPS (128-bit Legacy SSE version)
 ```java
-BLENDPS (128-bit Legacy SSE version)
 IF (IMM8[0] = 0) THEN DEST[31:0] ←DEST[31:0]
         ELSE DEST [31:0] ← SRC[31:0] FI
 IF (IMM8[1] = 0) THEN DEST[63:32] ← DEST[63:32]
@@ -95,8 +87,10 @@ IF (IMM8[2] = 0) THEN DEST[95:64] ← DEST[95:64]
         ELSE DEST [95:64] ← SRC[95:64] FI
 IF (IMM8[3] = 0) THEN DEST[127:96] ← DEST[127:96]
         ELSE DEST [127:96] ← SRC[127:96] FI
-DEST[VLMAX-1:128] (Unmodified)
-VBLENDPS (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VBLENDPS (VEX.128 encoded version)
+```java
 IF (IMM8[0] = 0) THEN DEST[31:0] ←SRC1[31:0]
         ELSE DEST [31:0] ← SRC2[31:0] FI
 IF (IMM8[1] = 0) THEN DEST[63:32] ← SRC1[63:32]
@@ -105,8 +99,10 @@ IF (IMM8[2] = 0) THEN DEST[95:64] ← SRC1[95:64]
         ELSE DEST [95:64] ← SRC2[95:64] FI
 IF (IMM8[3] = 0) THEN DEST[127:96] ← SRC1[127:96]
         ELSE DEST [127:96] ← SRC2[127:96] FI
-DEST[VLMAX-1:128] ← 0
-VBLENDPS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VBLENDPS (VEX.256 encoded version)
+```java
 IF (IMM8[0] = 0) THEN DEST[31:0] ←SRC1[31:0]
         ELSE DEST [31:0] ← SRC2[31:0] FI
 IF (IMM8[1] = 0) THEN DEST[63:32] ← SRC1[63:32]
@@ -124,22 +120,19 @@ IF (IMM8[6] = 0) THEN DEST[223:192] ← SRC1[223:192]
 IF (IMM8[7] = 0) THEN DEST[255:224] ← SRC1[255:224]
         ELSE DEST [255:224] ← SRC2[255:224] FI.
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BLENDPS:
 __m128 _mm_blend_ps (__m128 v1, __m128 v2, const int mask);
 VBLENDPS:
 __m256 _mm256_blend_ps (__m256 a, __m256 b, const int mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# MPSADBW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MPSADBW -  Compute Multiple Packed Sums of Absolute Difference
+<b>MPSADBW</b> —  Compute Multiple Packed Sums of Absolute Difference
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ MPSADBW -  Compute Multiple Packed Sums of Absolute Difference
 </table>
 
 
-
 ### Description
-
 (V)MPSADBW calculates packed word results of sum-absolute-difference (SAD) of unsigned bytes from two blocks
 of 32-bit dword elements, using two select fields in the immediate byte to select the offsets of the two blocks within
 the first source operand and the second operand. Packed SAD word results are calculated within each 128-bit lane.
@@ -72,14 +64,14 @@ is selected by a two bit select control, multiplied by 32 bits) and a sliding bl
 tion within the first source operand. The offset of the first 32-bit block of block_1 is selectable using a one bit select
 control, multiplied by 32 bits.
 
-128-bit Legacy SSE version: Imm8[1:0]*32 specifies the bit offset of block_2 within the second source operand.
-Imm[2]*32 specifies the initial bit offset of the block_1 within the first source operand. The first source operand
+128-bit Legacy SSE version: Imm8[1:0]\*32 specifies the bit offset of block_2 within the second source operand.
+Imm[2]\*32 specifies the initial bit offset of the block_1 within the first source operand. The first source operand
 and destination operand are the same. The first source and destination operands are XMM registers. The second
-source operand is either an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the corresponding
+source operand is either an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding
 YMM destination register remain unchanged. Bits 7:3 of the immediate byte are ignored.
 
-VEX.128 encoded version: Imm8[1:0]*32 specifies the bit offset of block_2 within the second source operand.
-Imm[2]*32 specifies the initial bit offset of the block_1 within the first source operand. The first source and desti-
+VEX.128 encoded version: Imm8[1:0]\*32 specifies the bit offset of block_2 within the second source operand.
+Imm[2]\*32 specifies the initial bit offset of the block_1 within the first source operand. The first source and desti-
 nation operands are XMM registers. The second source operand is either an XMM register or a 128-bit memory
 location. Bits (127:128) of the corresponding YMM register are zeroed. Bits 7:3 of the immediate byte are ignored.
 
@@ -89,8 +81,8 @@ for each SAD operation) in the first source operand. Each 16-bit result of eight
 and block_1 is written to the respective word in the lower 128 bits of the destination operand.
 
 Additionally, VMPSADBW performs another eight SAD operations on block_4 of the second source operand and
-block_3 of the first source operand. (Imm8[4:3]*32 + 128) specifies the bit offset of block_4 within the second
-source operand. (Imm[5]*32+128) specifies the initial bit offset of the block_3 within the first source operand.
+block_3 of the first source operand. (Imm8[4:3]\*32 + 128) specifies the bit offset of block_4 within the second
+source operand. (Imm[5]\*32+128) specifies the initial bit offset of the block_3 within the first source operand.
 Each 16-bit result of eight SAD operations between block_4 and block_3 is written to the respective word in the
 upper 128 bits of the destination operand.
 The first source operand is a YMM register. The second source register can be a YMM register or a 256-bit memory
@@ -279,11 +271,11 @@ cause an \#UD exception.
 
 Figure 4-5.  256-bit VMPSADBW Operation
 
-
 ### Operation
 
+
+#### VMPSADBW (VEX.256 encoded version)
 ```java
-VMPSADBW (VEX.256 encoded version)
 BLK2_OFFSET ← imm8[1:0]*32
 BLK1_OFFSET ← imm8[2]*32
 SRC1_BYTE0 ← SRC1[BLK1_OFFSET+7:BLK1_OFFSET]
@@ -398,7 +390,9 @@ TEMP1 ← ABS(SRC1_BYTE8 - SRC2_BYTE1)
 TEMP2 ← ABS(SRC1_BYTE9 - SRC2_BYTE2)
 TEMP3 ← ABS(SRC1_BYTE10 - SRC2_BYTE3)
 DEST[255:240] ← TEMP0 + TEMP1 + TEMP2 + TEMP3
-VMPSADBW (VEX.128 encoded version)
+```
+#### VMPSADBW (VEX.128 encoded version)
+```java
 BLK2_OFFSET ← imm8[1:0]*32
 BLK1_OFFSET ← imm8[2]*32
 SRC1_BYTE0 ← SRC1[BLK1_OFFSET+7:BLK1_OFFSET]
@@ -456,8 +450,10 @@ TEMP1 ← ABS(SRC1_BYTE8 - SRC2_BYTE1)
 TEMP2 ← ABS(SRC1_BYTE9 - SRC2_BYTE2)
 TEMP3 ← ABS(SRC1_BYTE10 - SRC2_BYTE3)
 DEST[127:112] ← TEMP0 + TEMP1 + TEMP2 + TEMP3
-DEST[VLMAX-1:128] ← 0
-MPSADBW (128-bit Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### MPSADBW (128-bit Legacy SSE version)
+```java
 SRC_OFFSET ← imm8[1:0]*32
 DEST_OFFSET ← imm8[2]*32
 DEST_BYTE0 ← DEST[DEST_OFFSET+7:DEST_OFFSET]
@@ -515,26 +511,23 @@ TEMP1 ← ABS( DEST_BYTE8 - SRC_BYTE1)
 TEMP2 ← ABS( DEST_BYTE9 - SRC_BYTE2) 
 TEMP3 ← ABS( DEST_BYTE10 - SRC_BYTE3) 
 DEST[127:112] ← TEMP0 + TEMP1 + TEMP2 + TEMP3
-DEST[VLMAX-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)MPSADBW:
  __m128i _mm_mpsadbw_epu8 (__m128i s1, __m128i s2, const int mask);
 VMPSADBW:
  __m256i _mm256_mpsadbw_epu8 (__m256i s1, __m256i s2, const int mask);
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.L = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

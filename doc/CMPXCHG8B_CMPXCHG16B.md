@@ -1,10 +1,4 @@
-
-
-# CMPXCHG8B / CMPXCHG16B
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMPXCHG8B / CMPXCHG16B - Compare and Exchange Bytes
+<b>CMPXCHG8B / CMPXCHG16B</b> — Compare and Exchange Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -29,7 +23,7 @@ CMPXCHG8B / CMPXCHG16B - Compare and Exchange Bytes
 	</tr>
 </table>
 
-*See IA-32 Architecture Compatibility section below.
+\*See IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -48,9 +42,7 @@ CMPXCHG8B / CMPXCHG16B - Compare and Exchange Bytes
 </table>
 
 
-
 ### Description
-
 Compares the 64-bit value in EDX:EAX (or 128-bit value in RDX:RAX if operand size is 128 bits) with the operand
 (destination operand). If the values are equal, the 64-bit value in ECX:EBX (or 128-bit value in RCX:RBX) is stored
 in the destination operand. Otherwise, the value in the destination operand is loaded into EDX:EAX (or RDX:RAX).
@@ -67,12 +59,11 @@ written into the destination. (The processor never produces a locked read withou
 In 64-bit mode, default operation size is 64 bits. Use of the REX.W prefix promotes operation to 128 bits. Note that
 CMPXCHG16B requires that the destination (memory) operand be 16-byte aligned. See the summary chart at the
 beginning of this section for encoding data and limits. For information on the CPUID flag that indicates
-CMPXCHG16B, see page 3-207.
+CMPXCHG16B, see page 3-208.
 
 IA-32 Architecture Compatibility
 
 This instruction encoding is not supported on Intel processors earlier than the Pentium processors.
-
 
 ### Operation
 
@@ -104,75 +95,66 @@ IF (64-Bit Mode and OperandSize = 64)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 The ZF flag is set if the destination operand and EDX:EAX are equal; otherwise it is cleared. The CF, PF, AF, SF, and
 OF flags are unaffected.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the destination is not a memory operand.
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the destination operand is not a memory location.
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#UD
+<p>\#UD
 If the destination operand is not a memory location.
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If memory operand for CMPXCHG16B is not aligned on a 16-byte boundary.
 If CPUID.01H:ECX.CMPXCHG16B[bit 13] = 0.
-\#UD
+<p>\#UD
 If the destination operand is not a memory location.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

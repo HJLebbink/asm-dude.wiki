@@ -1,10 +1,4 @@
-
-
-# PROLD / PROLVD / PROLQ / PROLVQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PROLD / PROLVD / PROLQ / PROLVQ - Bit Rotate Left
+<b>VPROLD / VPROLVD / VPROLQ / VPROLVQ</b> — Bit Rotate Left
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,84 +9,84 @@ PROLD / PROLVD / PROLQ / PROLVQ - Bit Rotate Left
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 15 /r VPROLVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate doublewords in xmm2 left by count in the corresponding element of xmm3/m128/m32bcst. Result written to xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.128.66.0F.W0 72 /1 ib VPROLD xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate doublewords in xmm2/m128/m32bcst left by imm8. Result written to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 15 /r VPROLVQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate quadwords in xmm2 left by count in the corresponding element of xmm3/m128/m64bcst. Result written to xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.128.66.0F.W1 72 /1 ib VPROLQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate quadwords in xmm2/m128/m64bcst left by imm8. Result written to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 15 /r VPROLVD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate doublewords in ymm2 left by count in the corresponding element of ymm3/m256/m32bcst. Result written to ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.256.66.0F.W0 72 /1 ib VPROLD ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate doublewords in ymm2/m256/m32bcst left by imm8. Result written to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 15 /r VPROLVQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate quadwords in ymm2 left by count in the corresponding element of ymm3/m256/m64bcst. Result written to ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.256.66.0F.W1 72 /1 ib VPROLQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Rotate quadwords in ymm2/m256/m64bcst left by imm8. Result written to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 15 /r VPROLVD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rotate left of doublewords in zmm2 by count in the corresponding element of zmm3/m512/m32bcst. Result written to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.512.66.0F.W0 72 /1 ib VPROLD zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rotate left of doublewords in zmm3/m512/m32bcst by imm8. Result written to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 15 /r VPROLVQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV-RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rotate quadwords in zmm2 left by count in the corresponding element of zmm3/m512/m64bcst. Result written to zmm1under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.512.66.0F.W1 72 /1 ib VPROLQ zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
-		<td>FV-VMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rotate quadwords in zmm2/m512/m64bcst left by imm8. Result written to zmm1 using writemask k1.</td>
@@ -102,20 +96,23 @@ PROLD / PROLVD / PROLQ / PROLVQ - Bit Rotate Left
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV-VMI</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>VEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RVM</td>
+		<td>B</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -124,20 +121,18 @@ PROLD / PROLVD / PROLQ / PROLVQ - Bit Rotate Left
 </table>
 
 
-
 ### Description
-
 Rotates the bits in the individual data elements (doublewords, or quadword) in the first source operand to the left
 by the number of bits specified in the count operand. If the value specified by the count operand is greater than 31
 (for doublewords), or 63 (for a quadword), then the count operand modulo the data size (32 or 64) is used.
 
 EVEX.128 encoded version: The destination operand is a XMM register. The source operand is a XMM register or a
 memory location (for immediate form). The count operand can come either from an XMM register or a memory
-location or an 8-bit immediate. Bits (MAX_VL-1:128) of the corresponding ZMM register are zeroed.
+location or an 8-bit immediate. Bits (MAXVL-1:128) of the corresponding ZMM register are zeroed.
 
 EVEX.256 encoded version: The destination operand is a YMM register. The source operand is a YMM register or a
 memory location (for immediate form). The count operand can come either from an XMM register or a memory
-location or an 8-bit immediate. Bits (MAX_VL-1:256) of the corresponding ZMM register are zeroed.
+location or an 8-bit immediate. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 
 EVEX.512 encoded version: The destination operand is a ZMM register updated according to the writemask. For the
 count operand in immediate form, the source operand can be a ZMM register, a 512-bit memory location or a 512-
@@ -145,7 +140,6 @@ bit vector broadcasted from a 32/64-bit memory location, the count operand is an
 operand in variable form, the first source operand (the second operand) is a ZMM register and the counter operand
 (the third operand) is a ZMM register, a 512-bit memory location or a 512-bit vector broadcasted from a 32/64-bit
 memory location.
-
 
 ### Operation
 
@@ -156,7 +150,9 @@ DEST[31:0] ← (SRC << COUNT) | (SRC >> (32 - COUNT));
 LEFT_ROTATE_QWORDS(SRC, COUNT_SRC)
 COUNT ←COUNT_SRC modulo 64;
 DEST[63:0] ← (SRC << COUNT) | (SRC >> (64 - COUNT));
-VPROLD (EVEX encoded versions)
+```
+#### VPROLD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -175,8 +171,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPROLVD (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPROLVD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -195,8 +193,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPROLQ (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPROLQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -215,8 +215,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPROLVQ (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPROLVQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -235,11 +237,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPROLD __m512i _mm512_rol_epi32(__m512i a, int imm);
 VPROLD __m512i _mm512_mask_rol_epi32(__m512i a, __mmask16 k, __m512i b, int imm);
@@ -278,13 +278,12 @@ VPROLVQ __m128i _mm_rolv_epi64(__m128i a, __m128i cnt);
 VPROLVQ __m128i _mm_mask_rolv_epi64(__m128i a, __mmask8 k, __m128i b, __m128i cnt);
 VPROLVQ __m128i _mm_maskz_rolv_epi64(__mmask8 k, __m128i a, __m128i cnt);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

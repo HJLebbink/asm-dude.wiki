@@ -1,10 +1,4 @@
-
-
-# PSHUFB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PSHUFB -  Packed Shuffle Bytes
+<b>PSHUFB</b> —  Packed Shuffle Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,50 +9,50 @@ PSHUFB -  Packed Shuffle Bytes
 	</tr>
 	<tr>
 		<td>NP 0F 38 00 /r1 PSHUFB mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Shuffle bytes in mm1 according to contents of mm2/m64.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 00 /r PSHUFB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Shuffle bytes in xmm1 according to contents of xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 00 /r VPSHUFB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shuffle bytes in xmm2 according to contents of xmm3/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 00 /r VPSHUFB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shuffle bytes in ymm2 according to contents of ymm3/m256.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.WIG 00 /r VPSHUFB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F38.WIG 00 /r VPSHUFB xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shuffle bytes in xmm2 according to contents of xmm3/m128 under write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.WIG 00 /r VPSHUFB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F38.WIG 00 /r VPSHUFB ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shuffle bytes in ymm2 according to contents of ymm3/m256 under write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.WIG 00 /r VPSHUFB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F38.WIG 00 /r VPSHUFB zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 under write mask k1.</td>
 	</tr>
@@ -70,27 +64,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -99,9 +97,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 PSHUFB performs in-place shuffles of bytes in the destination operand (the first operand) according to the shuffle
 control mask in the source operand (the second operand). The instruction permutes the data in the destination
 operand, leaving the shuffle mask unaffected. If the most significant bit (bit[7]) of each byte of the shuffle control
@@ -115,11 +111,11 @@ In 64-bit mode and not encoded with VEX/EVEX, use the REX prefix to access XMM8-
 
 Legacy SSE version 64-bit operand: Both operands can be MMX registers.
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (VLMAX-
+128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-
 1:128) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The destination operand is the first operand, the first source operand is the second
-operand, the second source operand is the third operand. Bits (VLMAX-1:128) of the destination YMM register are
+operand, the second source operand is the third operand. Bits (MAXVL-1:128) of the destination YMM register are
 zeroed.
 
 VEX.256 encoded version: Bits (255:128) of the destination YMM register stores the 16-byte shuffle result of the
@@ -133,11 +129,11 @@ tionally updated with writemask k1.
 
 EVEX and VEX encoded version: Four/two in-lane 128-bit shuffles.
 
-
 ### Operation
 
+
+#### PSHUFB (with 64 bit operands)
 ```java
-PSHUFB (with 64 bit operands)
 TEMP ← DEST
 for i = 0 to 7 { 
     if (SRC[(i * 8)+7] = 1 ) then
@@ -147,7 +143,9 @@ for i = 0 to 7 {
         DEST[(i*8)+7...(i*8)+0] ← TEMP[(index*8+7)..(index*8+0)];
     endif;
 }
-PSHUFB (with 128 bit operands)
+```
+#### PSHUFB (with 128 bit operands)
+```java
 TEMP ← DEST
 for i = 0 to 15 { 
     if (SRC[(i * 8)+7] = 1 ) then
@@ -157,7 +155,9 @@ for i = 0 to 15 {
         DEST[(i*8)+7..(i*8)+0] ← TEMP[(index*8+7)..(index*8+0)];
     endif
 }
-VPSHUFB (VEX.128 encoded version)
+```
+#### VPSHUFB (VEX.128 encoded version)
+```java
 for i = 0 to 15 {
     if (SRC2[(i * 8)+7] = 1) then
         DEST[(i*8)+7..(i*8)+0] ← 0;
@@ -166,8 +166,10 @@ for i = 0 to 15 {
         DEST[(i*8)+7..(i*8)+0] ← SRC1[(index*8+7)..(index*8+0)];
     endif
 }
-DEST[VLMAX-1:128] ← 0
-VPSHUFB (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPSHUFB (VEX.256 encoded version)
+```java
 for i = 0 to 15 {
     if (SRC2[(i * 8)+7] == 1 ) then
         DEST[(i*8)+7..(i*8)+0] ← 0;
@@ -182,7 +184,9 @@ for i = 0 to 15 {
         DEST[128 + (i*8)+7..(i*8)+0] ← SRC1[128 + (index*8+7)..(index*8+0)];
     endif
 }
-VPSHUFB (EVEX encoded versions)
+```
+#### VPSHUFB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 jmask ← (KL-1) & ~0xF 
                             // 0x00, 0x10, 0x30 depending on the VL
@@ -198,18 +202,18 @@ FOR j = 0 TO KL-1
             Dest.byte[ j ] ← src.byte[ index ];
     ELSE if zeroing
         Dest.byte[ j ] ← 0;
-DEST[MAX_VL-1:VL] ← 0;
+DEST[MAXVL-1:VL] ← 0;
 <table>
 	<tr>
 		<td><b>07H         07H              FFH               80H               01H           00H               00H            00H MM2 04H         01H              07H               03H               02H           02H               FFH            01H MM1 04H         04H              00H               00H               FFH           01H               01H            01H MM1</b></td>
 	</tr>
 </table>
 
-                            Figure 4-15.  PSHUFB with 64-Bit Operands
 ```
-
+#### Figure 4-15.  PSHUFB with 64-Bit Operands
+```java
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPSHUFB __m512i _mm512_shuffle_epi8(__m512i a, __m512i b);
 VPSHUFB __m512i _mm512_mask_shuffle_epi8(__m512i s, __mmask64 k, __m512i a, __m512i b);
@@ -222,13 +226,12 @@ PSHUFB: __m64 _mm_shuffle_pi8 (__m64 a, __m64 b)
 (V)PSHUFB: __m128i _mm_shuffle_epi8 (__m128i a, __m128i b)
 VPSHUFB:__m256i _mm256_shuffle_epi8(__m256i a, __m256i b)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
 
-
 ### Other Exceptions
-
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

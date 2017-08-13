@@ -1,10 +1,4 @@
-
-
-# SHA1MSG1
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA1MSG1 - Perform an Intermediate Calculation for the Next Four SHA1 Message Dwords
+<b>SHA1MSG1</b> — Perform an Intermediate Calculation for the Next Four SHA1 Message Dwords
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,17 +32,15 @@ SHA1MSG1 - Perform an Intermediate Calculation for the Next Four SHA1 Message Dw
 </table>
 
 
-
 ### Description
-
 The SHA1MSG1 instruction is one of two SHA1 message scheduling instructions. The instruction performs an inter-
 mediate calculation for the next four SHA1 message dwords.
 
-
 ### Operation
 
+
+#### SHA1MSG1
 ```java
-SHA1MSG1 
 W0 ← SRC1[127:96] ; 
 W1 ← SRC1[95:64] ; 
 W2 ← SRC1[63: 32] ; 
@@ -60,26 +52,21 @@ DEST[95:64] ← W3 XOR W1;
 DEST[63:32] ← W4 XOR W2; 
 DEST[31:0] ← W5 XOR W3; 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA1MSG1: __m128i _mm_sha1msg1_epu32(__m128i, __m128i);
 ```
-
 ### Flags Affected
 
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

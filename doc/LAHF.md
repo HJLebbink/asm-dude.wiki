@@ -1,10 +1,4 @@
-
-
-# LAHF
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LAHF - Load Status Flags into AH Register
+<b>LAHF</b> — Load Status Flags into AH Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -24,7 +18,7 @@ LAHF - Load Status Flags into AH Register
 	</tr>
 </table>
 
-*Valid in specific steppings. See Description section.
+\*Valid in specific steppings. See Description section.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -43,12 +37,9 @@ LAHF - Load Status Flags into AH Register
 </table>
 
 
-
 ### Description
-
 This instruction executes as described above in compatibility mode and legacy mode. It is valid in 64-bit mode only
 if CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 1.
-
 
 ### Operation
 
@@ -63,41 +54,32 @@ IF 64-Bit Mode
         AH ← EFLAGS(SF:ZF:0:AF:0:PF:1:CF);
 FI;
 ```
-
 ### Flags Affected
-
 
 None. The state of the flags in the EFLAGS register is not affected.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 0.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

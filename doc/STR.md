@@ -1,10 +1,4 @@
-
-
-# STR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-STR - Store Task Register
+<b>STR</b> — Store Task Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ STR - Store Task Register
 </table>
 
 
-
 ### Description
-
 Stores the segment selector from the task register (TR) in the destination operand. The destination operand can be
 a general-purpose register or a memory location. The segment selector stored with this instruction points to the
 task state segment (TSS) for the currently running task.
@@ -58,70 +50,60 @@ byte TR is zero extended if stored to a 64-bit register.
 
 The STR instruction is useful only in operating-system software. It can only be executed in protected mode.
 
-
 ### Operation
 
 ```java
 DEST ← TR(SegmentSelector);
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is a memory operand that is located in a non-writable segment or if the
 effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If CR4.UMIP = 1 and CPL > 0.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The STR instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The STR instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If CR4.UMIP = 1 and CPL > 0.
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

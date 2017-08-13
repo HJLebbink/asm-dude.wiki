@@ -1,10 +1,4 @@
-
-
-# UCOMISD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-UCOMISD - Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS
+<b>UCOMISD</b> — Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ UCOMISD - Unordered Compare Scalar Double-Precision Floating-Point Values and Se
 	</tr>
 	<tr>
 		<td>66 0F 2E /r UCOMISD xmm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare low double-precision floating-point values in xmm1 and xmm2/mem64 and set the EFLAGS flags accordingly.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.66.0F.WIG 2E /r VUCOMISD xmm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare low double-precision floating-point values in xmm1 and xmm2/mem64 and set the EFLAGS flags accordingly.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.66.0F.W1 2E /r VUCOMISD xmm1, xmm2/m64{sae}</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare low double-precision floating-point values in xmm1 and xmm2/m64 and set the EFLAGS flags accordingly.</td>
@@ -39,20 +33,23 @@ UCOMISD - Unordered Compare Scalar Double-Precision Floating-Point Values and Se
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>B</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -61,9 +58,7 @@ UCOMISD - Unordered Compare Scalar Double-Precision Floating-Point Values and Se
 </table>
 
 
-
 ### Description
-
 Performs an unordered compare of the double-precision floating-point values in the low quadwords of operand 1
 (first operand) and operand 2 (second operand), and sets the ZF, PF, and CF flags in the EFLAGS register according
 to the result (unordered, greater than, less than, or equal). The OF, SF and AF flags in the EFLAGS register are set
@@ -84,11 +79,11 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructi
 Software should ensure VCOMISD is encoded with VEX.L=0. Encoding VCOMISD with VEX.L=1 may encounter
 unpredictable behavior across different processor generations.
 
-
 ### Operation
 
+
+#### (V)UCOMISD (all versions)
 ```java
-(V)UCOMISD (all versions)
 RESULT ←UnorderedCompare(DEST[63:0] <> SRC[63:0]) {
 (* Set EFLAGS *) CASE (RESULT) OF
     UNORDERED: ZF,PF,CF ← 111;
@@ -98,9 +93,7 @@ RESULT ←UnorderedCompare(DEST[63:0] <> SRC[63:0]) {
 ESAC;
 OF, AF, SF ← 0; }
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VUCOMISD int _mm_comi_round_sd(__m128d a, __m128d b, int imm, int sae); 
 UCOMISD int _mm_ucomieq_sd(__m128d a, __m128d b)
@@ -110,16 +103,15 @@ UCOMISD int _mm_ucomigt_sd(__m128d a, __m128d b)
 UCOMISD int _mm_ucomige_sd(__m128d a, __m128d b)
 UCOMISD int _mm_ucomineq_sd(__m128d a, __m128d b)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN operands), Denormal
-
 
 ### Other Exceptions
 
-
 VEX-encoded instructions, see Exceptions Type 3; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# RDPKRU
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDPKRU - Read Protection Key Rights for User Pages
+<b>RDPKRU</b> — Read Protection Key Rights for User Pages
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ RDPKRU - Read Protection Key Rights for User Pages
 </table>
 
 
-
 ### Description
-
 Reads the value of PKRU into EAX and clears EDX. ECX must be 0 when RDPKRU is executed; otherwise, a general-
 protection exception (\#GP) occurs.
 
@@ -53,7 +45,6 @@ discover the value of CR4.PKE by examining CPUID.(EAX=07H,ECX=0H):ECX.OSPKE [bit
 
 On processors that support the Intel 64 Architecture, the high-order 32-bits of RCX are ignored and the high-order
 32-bits of RDX and RAX are cleared.
-
 
 ### Operation
 
@@ -65,49 +56,38 @@ IF (ECX = 0)
     ELSE #GP(0); 
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 RDPKRU:
 uint32_t _rdpkru_u32(void);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If ECX ≠ 0
 
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CR4.PKE = 0.
 
-
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

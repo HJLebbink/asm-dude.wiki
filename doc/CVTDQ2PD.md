@@ -1,10 +1,4 @@
-
-
-# CVTDQ2PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTDQ2PD - Convert Packed Doubleword Integers to Packed Double-Precision Floating-Point
+<b>CVTDQ2PD</b> — Convert Packed Doubleword Integers to Packed Double-Precision Floating-Point
 Values
 <table>
 	<tr>
@@ -16,42 +10,42 @@ Values
 	</tr>
 	<tr>
 		<td>F3 0F E6 /r CVTDQ2PD xmm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Convert two packed signed doubleword integers from xmm2/mem to two packed double-precision floating- point values in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.F3.0F.WIG E6 /r VCVTDQ2PD xmm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert two packed signed doubleword integers from xmm2/mem to two packed double-precision floating- point values in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.F3.0F.WIG E6 /r VCVTDQ2PD ymm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert four packed signed doubleword integers from xmm2/mem to four packed double-precision floating- point values in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W0 E6 /r VCVTDQ2PD xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>HV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Convert 2 packed signed doubleword integers from xmm2/m128/m32bcst to eight packed double-precision floating-point values in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W0 E6 /r VCVTDQ2PD ymm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>HV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Convert 4 packed signed doubleword integers from xmm2/m128/m32bcst to 4 packed double-precision floating-point values in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W0 E6 /r VCVTDQ2PD zmm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>HV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Convert eight packed signed doubleword integers from ymm2/m256/m32bcst to eight packed double-precision floating-point values in zmm1 with writemask k1.</td>
@@ -61,20 +55,23 @@ Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>HV</td>
+		<td>B</td>
+		<td>Half Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -83,9 +80,7 @@ Values
 </table>
 
 
-
 ### Description
-
 Converts two, four or eight packed signed doubleword integers in the source operand (the second operand) to two,
 four or eight packed double-precision floating-point values in the destination operand (the first operand).
 
@@ -98,11 +93,11 @@ VEX.256 encoded version: The source operand is an XMM register or 128- bit memor
 operand is a YMM register.
 
 VEX.128 encoded version: The source operand is an XMM register or 64- bit memory location. The destination
-operand is a XMM register. The upper Bits (MAX_VL-1:128) of the corresponding ZMM register destination are
+operand is a XMM register. The upper Bits (MAXVL-1:128) of the corresponding ZMM register destination are
 zeroed.
 
 128-bit Legacy SSE version: The source operand is an XMM register or 64- bit memory location. The destination
-operand is an XMM register. The upper Bits (MAX_VL-1:128) of the corresponding ZMM register destination are
+operand is an XMM register. The upper Bits (MAXVL-1:128) of the corresponding ZMM register destination are
 unmodified.
 
 VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions will \#UD.
@@ -130,11 +125,11 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions wi
 
 Figure 3-11.  CVTDQ2PD (VEX.256 encoded version)
 
-
 ### Operation
 
+
+#### VCVTDQ2PD (EVEX encoded versions) when src operand is a register
 ```java
-VCVTDQ2PD (EVEX encoded versions) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -152,8 +147,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VCVTDQ2PD (EVEX encoded versions) when src operand is a memory source
+DEST[MAXVL-1:VL] ← 0
+```
+#### VCVTDQ2PD (EVEX encoded versions) when src operand is a memory source
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -178,25 +175,29 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VCVTDQ2PD (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VCVTDQ2PD (VEX.256 encoded version)
+```java
 DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0])
 DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32])
 DEST[191:128] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[95:64])
 DEST[255:192] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[127:96)
-DEST[MAX_VL-1:256] ← 0
-VCVTDQ2PD (VEX.128 encoded version)
-DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0])
-DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32])
-DEST[MAX_VL-1:128] ← 0
-CVTDQ2PD (128-bit Legacy SSE version)
-DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0])
-DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32])
-DEST[MAX_VL-1:128] (unmodified)
+DEST[MAXVL-1:256] ← 0
 ```
-
+#### VCVTDQ2PD (VEX.128 encoded version)
+```java
+DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0])
+DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32])
+DEST[MAXVL-1:128] ← 0
+```
+#### CVTDQ2PD (128-bit Legacy SSE version)
+```java
+DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0])
+DEST[127:64] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:32])
+DEST[MAXVL-1:128] (unmodified)
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCVTDQ2PD __m512d _mm512_cvtepi32_pd( __m256i a);
 VCVTDQ2PD __m512d _mm512_mask_cvtepi32_pd( __m512d s, __mmask8 k, __m256i a);
@@ -208,11 +209,12 @@ VCVTDQ2PD __m128d _mm_mask_cvtepi32_pd( __m128d s, __mmask8 k, __m128i a);
 VCVTDQ2PD __m128d _mm_maskz_cvtepi32_pd( __mmask8 k, __m128i a);
 CVTDQ2PD __m128d _mm_cvtepi32_pd (__m128i src)
 ```
-
 ### Other Exceptions
-
 VEX-encoded instructions, see Exceptions Type 5;
 
 EVEX-encoded instructions, see Exceptions Type E5.
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

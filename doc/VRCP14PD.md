@@ -1,10 +1,4 @@
-
-
-# VRCP14PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
+<b>VRCP14PD</b> — Compute Approximate Reciprocals of Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 4C /r VRCP14PD xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Computes the approximate reciprocals of the packed double- precision floating-point values in xmm2/m128/m64bcst and stores the results in xmm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 4C /r VRCP14PD ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Computes the approximate reciprocals of the packed double- precision floating-point values in ymm2/m256/m64bcst and stores the results in ymm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 4C /r VRCP14PD zmm1 {k1}{z}, zmm2/m512/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Computes the approximate reciprocals of the packed double- precision floating-point values in zmm2/m512/m64bcst and stores the results in zmm1. Under writemask.</td>
@@ -39,13 +33,15 @@ VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VRCP14PD - Compute Approximate Reciprocals of Packed Float64 Values
 </table>
 
 
-
 ### Description
-
 This instruction performs a SIMD computation of the approximate reciprocals of eight/four/two packed double-
 precision floating-point values in the source operand (the second operand) and stores the packed double-precision
 floating-point results in the destination operand. The maximum relative error for this approximation is less than 2-
@@ -76,7 +70,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 MXCSR exception flags are not affected by this instruction and floating-point exceptions are not reported.
 
-Table 5-15. VRCP14PD/VRCP14SD Special Cases
+Table 5-24. VRCP14PD/VRCP14SD Special Cases
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -115,16 +109,16 @@ Table 5-15. VRCP14PD/VRCP14SD Special Cases
 	</tr>
 </table>
 
-* in this case the mantissa is shifted right by one or two bits
+\* in this case the mantissa is shifted right by one or two bits
 
 A numerically exact implementation of VRCP14xx can be found at https://software.intel.com/en-us/articles/refer-
 ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRCP14PD ((EVEX encoded versions)
 ```java
-VRCP14PD ((EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -143,23 +137,20 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRCP14PD __m512d _mm512_rcp14_pd( __m512d a);
 VRCP14PD __m512d _mm512_mask_rcp14_pd(__m512d s, __mmask8 k, __m512d a);
 VRCP14PD __m512d _mm512_maskz_rcp14_pd( __mmask8 k, __m512d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# MULX
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MULX -  Unsigned Multiply Without Affecting Flags
+<b>MULX</b> —  Unsigned Multiply Without Affecting Flags
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ MULX -  Unsigned Multiply Without Affecting Flags
 </table>
 
 
-
 ### Description
-
 Performs an unsigned multiplication of the implicit source operand (EDX/RDX) and the specified source operand
 (the third operand) and stores the low half of the result in the second destination (second operand), the high half
 of the result in the first destination operand (first operand), without reading or writing the arithmetic flags. This
@@ -60,7 +52,6 @@ If the first and second operand are identical, it will contain the high half of 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
 to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -77,29 +68,24 @@ ELSE IF (OperandSize = 64)
         DEST1 ← (SRC1*SRC2)[127:64];
 FI
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 Auto-generated from high-level language when possible.
 unsigned int mulx_u32(unsigned int a, unsigned int b, unsigned int * hi);
 unsigned __int64 mulx_u64(unsigned __int64 a, unsigned __int64 b, unsigned __int64 * hi);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

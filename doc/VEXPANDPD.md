@@ -1,10 +1,4 @@
-
-
-# VEXPANDPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VEXPANDPD - Load Sparse Packed Double-Precision Floating-Point Values from Dense Memory
+<b>VEXPANDPD</b> — Load Sparse Packed Double-Precision Floating-Point Values from Dense Memory
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VEXPANDPD - Load Sparse Packed Double-Precision Floating-Point Values from Dense
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 88 /r VEXPANDPD xmm1 {k1}{z}, xmm2/m128</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Expand packed double-precision floating-point values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 88 /r VEXPANDPD ymm1 {k1}{z}, ymm2/m256</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Expand packed double-precision floating-point values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 88 /r VEXPANDPD zmm1 {k1}{z}, zmm2/m512</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Expand packed double-precision floating-point values from zmm2/m512 to zmm1 using writemask k1.</td>
@@ -40,13 +34,15 @@ Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -55,9 +51,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 Expand (load) up to 8/4/2, contiguous, double-precision floating-point values of the input vector in the source
 operand (the second operand) to sparse elements in the destination operand (the first operand) selected by the
 writemask k1.
@@ -75,11 +69,11 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 Note that the compressed displacement assumes a pre-scaling (N) corresponding to the size of one single element
 instead of the size of the full vector.
 
-
 ### Operation
 
+
+#### VEXPANDPD (EVEX encoded versions)
 ```java
-VEXPANDPD (EVEX encoded versions) 
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 k ← 0
 FOR j ← 0 TO KL-1
@@ -98,11 +92,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
+DEST[MAXVL-1:VL] ←0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VEXPANDPD __m512d _mm512_mask_expand_pd( __m512d s, __mmask8 k, __m512d a);
 VEXPANDPD __m512d _mm512_maskz_expand_pd( __mmask8 k, __m512d a);
@@ -117,15 +109,14 @@ VEXPANDPD __m128d _mm_maskz_expand_pd( __mmask8 k, __m128d a);
 VEXPANDPD __m128d _mm_mask_expandloadu_pd( __m128d s, __mmask8 k, void * a);
 VEXPANDPD __m128d _mm_maskz_expandloadu_pd( __mmask8 k, void * a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E4.nb.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

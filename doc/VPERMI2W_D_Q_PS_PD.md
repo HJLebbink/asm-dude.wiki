@@ -1,10 +1,4 @@
-
-
-# VPERMI2W / D / Q / PS / PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
+<b>VPERMI2W / D / Q / PS / PD</b> — Full Permute From Two Tables Overwriting the Index
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,84 +9,84 @@ VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W1 75 /r VPERMI2W xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Permute word integers from two tables in xmm3/m128 and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W1 75 /r VPERMI2W ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Permute word integers from two tables in ymm3/m256 and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W1 75 /r VPERMI2W zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 and zmm2 using indexes in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W0 76 /r VPERMI2D xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-words from two tables in xmm3/m128/m32bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 76 /r VPERMI2D ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-words from two tables in ymm3/m256/m32bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 76 /r VPERMI2D zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-words from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W1 76 /r VPERMI2Q xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute quad-words from two tables in xmm3/m128/m64bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W1 76 /r VPERMI2Q ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute quad-words from two tables in ymm3/m256/m64bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W1 76 /r VPERMI2Q zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute quad-words from two tables in zmm3/m512/m64bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W0 77 /r VPERMI2PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision FP values from two tables in xmm3/m128/m32bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 77 /r VPERMI2PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision FP values from two tables in ymm3/m256/m32bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 77 /r VPERMI2PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute single-precision FP values from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
@@ -109,21 +103,21 @@ VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W1 77 /r VPERMI2PD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision FP values from two tables in xmm3/m128/m64bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W1 77 /r VPERMI2PD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision FP values from two tables in ymm3/m256/m64bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W1 77 /r VPERMI2PD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-precision FP values from two tables in zmm3/m512/m64bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
@@ -133,20 +127,23 @@ VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>A</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (r,w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>B</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -155,9 +152,7 @@ VPERMI2W / D / Q / PS / PD - Full Permute From Two Tables Overwriting the Index
 </table>
 
 
-
 ### Description
-
 Permutes 16-bit/32-bit/64-bit values in the second operand (the first source operand) and the third operand (the
 second source operand) using indices in the first operand to select elements from the second and third operands.
 The selected elements are written to the destination operand (the first operand) according to the writemask k1.
@@ -185,13 +180,13 @@ Note that these instructions permit a 16-bit/32-bit/64-bit value in the source o
 one location in the destination operand. Note also that in this case, the same table can be reused for example for a
 second iteration, while the index elements are overwritten.
 
-Bits (MAX_VL-1:256/128) of the destination are zeroed for VL=256,128.
-
+Bits (MAXVL-1:256/128) of the destination are zeroed for VL=256,128.
 
 ### Operation
 
+
+#### VPERMI2W (EVEX encoded versions)
 ```java
-VPERMI2W (EVEX encoded versions)
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
     id ← 2
@@ -220,8 +215,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPERMI2D/VPERMI2PS (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPERMI2D/VPERMI2PS (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF VL = 128
     id ← 1
@@ -256,8 +253,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPERMI2Q/VPERMI2PD (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPERMI2Q/VPERMI2PD (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8 512)
 IF VL = 128
     id ← 0
@@ -292,11 +291,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPERMI2D __m512i _mm512_permutex2var_epi32(__m512i a, __m512i idx, __m512i b);
 VPERMI2D __m512i _mm512_mask_permutex2var_epi32(__m512i a, __mmask16 k, __m512i idx, __m512i b);
@@ -359,14 +356,13 @@ VPERMI2W __m128i _mm_mask_permutex2var_epi16(__m128i a, __mmask8 k, __m128i idx,
 VPERMI2W __m128i _mm_mask2_permutex2var_epi16(__m128i a, __m128i idx, __mmask8 k, __m128i b);
 VPERMI2W __m128i _mm_maskz_permutex2var_epi16(__mmask8 k, __m128i a, __m128i idx, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 VPERMI2D/Q/PS/PD: See Exceptions Type E4NF.
 VPERMI2W: See Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

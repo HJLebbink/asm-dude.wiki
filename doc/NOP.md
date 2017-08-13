@@ -1,10 +1,4 @@
-
-
-# NOP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-NOP - No Operation
+<b>NOP</b> — No Operation
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -65,9 +59,7 @@ NOP - No Operation
 </table>
 
 
-
 ### Description
-
 This instruction performs no operation. It is a one-byte or multi-byte NOP that takes up space in the instruction
 stream but does not impact machine context, except for the EIP register.
 
@@ -76,7 +68,6 @@ The multi-byte form of NOP is available on processors with model encoding:
 
 The multi-byte NOP instruction does not alter the content of a register and will not issue a memory operation. The
 instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
@@ -87,7 +78,9 @@ exception on processors that do not support the multi-byte NOP instruction.
 The memory operand form of the instruction allows software to create a byte sequence of “no operation” as one 
 instruction. For situations where multiple-byte NOPs are needed, the recommended operations (32-bit mode and 
 64-bit mode) are: 
-                        Table 4-12.  Recommended Multi-Byte Sequence of NOP Instruction
+```
+#### Table 4-12.  Recommended Multi-Byte Sequence of NOP Instruction
+```java
 <table>
 	<tr>
 		<td><b>Length</b></td>
@@ -102,14 +95,13 @@ instruction. For situations where multiple-byte NOPs are needed, the recommended
 </table>
 
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

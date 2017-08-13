@@ -1,10 +1,4 @@
-
-
-# BLENDVPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BLENDVPS -  Variable Blend Packed Single Precision Floating-Point Values
+<b>BLENDVPS</b> —  Variable Blend Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ BLENDVPS -  Variable Blend Packed Single Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Conditionally copy each dword data element of single-precision floating-point value from the second source
 operand and the first source operand depending on mask bits defined in the mask register operand. The mask bits
 are the most significant bit in each dword element of the mask register.
@@ -78,14 +70,14 @@ the corresponding dword element in the first source operand, if a mask bit is �
 The register assignment of the implicit mask operand for BLENDVPS is defined to be the architectural register
 XMM0.
 
-128-bit Legacy SSE version: The first source operand and the destination operand is the same. Bits (VLMAX-1:128)
+128-bit Legacy SSE version: The first source operand and the destination operand is the same. Bits (MAXVL-1:128)
 of the corresponding YMM destination register remain unchanged. The mask register operand is implicitly defined
 to be the architectural register XMM0. An attempt to execute BLENDVPS with a VEX prefix will cause \#UD.
 
 VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
 source operand is an XMM register or 128-bit memory location. The mask operand is the third source register, and
 encoded in bits[7:4] of the immediate byte(imm8). The bits[3:0] of imm8 are ignored. In 32-bit mode, imm8[7] is
-ignored. The upper bits (VLMAX-1:128) of the corresponding YMM register (destination register) are zeroed.
+ignored. The upper bits (MAXVL-1:128) of the corresponding YMM register (destination register) are zeroed.
 VEX.W must be 0, otherwise, the instruction will \#UD.
 
 VEX.256 encoded version: The first source operand and destination operand are YMM registers. The second source
@@ -96,11 +88,11 @@ ignored. VEX.W must be 0, otherwise, the instruction will \#UD.
 VBLENDVPS permits the mask to be any XMM or YMM register. In contrast, BLENDVPS treats XMM0 implicitly as the
 mask and do not support non-destructive destination operation.
 
-
 ### Operation
 
+
+#### BLENDVPS (128-bit Legacy SSE version)
 ```java
-BLENDVPS (128-bit Legacy SSE version)
 MASK ← XMM0
 IF (MASK[31] = 0) THEN DEST[31:0] ← DEST[31:0]
         ELSE DEST [31:0] ← SRC[31:0] FI
@@ -110,8 +102,10 @@ IF (MASK[95] = 0) THEN DEST[95:64] ← DEST[95:64]
         ELSE DEST [95:64] ← SRC[95:64] FI
 IF (MASK[127] = 0) THEN DEST[127:96] ← DEST[127:96]
         ELSE DEST [127:96] ← SRC[127:96] FI
-DEST[VLMAX-1:128] (Unmodified)
-VBLENDVPS (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VBLENDVPS (VEX.128 encoded version)
+```java
 MASK ← SRC3
 IF (MASK[31] = 0) THEN DEST[31:0] ← SRC1[31:0]
         ELSE DEST [31:0] ← SRC2[31:0] FI
@@ -121,8 +115,10 @@ IF (MASK[95] = 0) THEN DEST[95:64] ← SRC1[95:64]
         ELSE DEST [95:64] ← SRC2[95:64] FI
 IF (MASK[127] = 0) THEN DEST[127:96] ← SRC1[127:96]
         ELSE DEST [127:96] ← SRC2[127:96] FI
-DEST[VLMAX-1:128] ← 0
-VBLENDVPS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VBLENDVPS (VEX.256 encoded version)
+```java
 MASK ← SRC3
 IF (MASK[31] = 0) THEN DEST[31:0] ← SRC1[31:0]
         ELSE DEST [31:0] ← SRC2[31:0] FI
@@ -141,9 +137,7 @@ IF (MASK[223] = 0) THEN DEST[223:192] ← SRC1[223:192]
 IF (MASK[255] = 0) THEN DEST[255:224] ← SRC1[255:224]
         ELSE DEST [255:224] ← SRC2[255:224] FI
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BLENDVPS:
 __m128 _mm_blendv_ps(__m128 v1, __m128 v2, __m128 v3);
@@ -152,14 +146,13 @@ __m128 _mm_blendv_ps (__m128 a, __m128 b, __m128 mask);
 VBLENDVPS:
 __m256 _mm256_blendv_ps (__m256 a, __m256 b, __m256 mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

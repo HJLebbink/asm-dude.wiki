@@ -1,10 +1,4 @@
-
-
-# FSCALE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FSCALE - Scale
+<b>FSCALE</b> — Scale
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FSCALE - Scale
 </table>
 
 
-
 ### Description
-
 Truncates the value in the source operand (toward 0) to an integral value and adds that value to the exponent of
 the destination operand. The destination and source operands are floating-point values located in registers ST(0)
 and ST(1), respectively. This instruction provides rapid multiplication or division by integral powers of 2. The
@@ -96,15 +88,12 @@ inal state with only one register [ST(0)] occupied.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 ST(0) ← ST(0) ∗ 2RoundTowardZero(ST(1));
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
@@ -112,53 +101,44 @@ Set if result was rounded up; cleared otherwise.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value or unsupported format.
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#U
+<p>\#U
 Result is too small for destination format.
-\#O
+<p>\#O
 Result is too large for destination format.
-\#P
+<p>\#P
 Value cannot be represented exactly in destination format.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

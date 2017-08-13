@@ -1,10 +1,4 @@
-
-
-# HLT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-HLT - Halt
+<b>HLT</b> — Halt
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ HLT - Halt
 </table>
 
 
-
 ### Description
-
 Stops instruction execution and places the processor in a HALT state. An enabled interrupt (including NMI and
 SMI), a debug exception, the BINIT\# signal, the INIT\# signal, or the RESET\# signal will resume execution. If an
 interrupt (including NMI) is used to resume execution after a HLT instruction, the saved instruction pointer
@@ -59,47 +51,37 @@ the privilege level of a program or procedure must be 0 to execute the HLT instr
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 Enter Halt state;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 None.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

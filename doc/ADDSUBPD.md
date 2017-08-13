@@ -1,10 +1,4 @@
-
-
-# ADDSUBPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ADDSUBPD - Packed Double-FP Add/Subtract
+<b>ADDSUBPD</b> — Packed Double-FP Add/Subtract
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ ADDSUBPD - Packed Double-FP Add/Subtract
 </table>
 
 
-
 ### Description
-
 Adds odd-numbered double-precision floating-point values of the first source operand (second operand) with the
 corresponding double-precision floating-point values from the second source operand (third operand); stores the
 result in the odd-numbered values of the destination operand (first operand). Subtracts the even-numbered
@@ -75,11 +67,11 @@ In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction
 (XMM8-XMM15).
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified. See Figure 3-3.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
@@ -98,48 +90,47 @@ xmm1
 [127:64]
 [63:0]
 
-
 ### Operation
 
+
+#### ADDSUBPD (128-bit Legacy SSE version)
 ```java
-ADDSUBPD (128-bit Legacy SSE version)
 DEST[63:0] ← DEST[63:0] - SRC[63:0]
 DEST[127:64] ← DEST[127:64] + SRC[127:64]
-DEST[VLMAX-1:128] (Unmodified)
-VADDSUBPD (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VADDSUBPD (VEX.128 encoded version)
+```java
 DEST[63:0] ← SRC1[63:0] - SRC2[63:0]
 DEST[127:64] ← SRC1[127:64] + SRC2[127:64]
-DEST[VLMAX-1:128] ← 0
-VADDSUBPD (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VADDSUBPD (VEX.256 encoded version)
+```java
 DEST[63:0] ← SRC1[63:0] - SRC2[63:0]
 DEST[127:64] ← SRC1[127:64] + SRC2[127:64]
 DEST[191:128] ← SRC1[191:128] - SRC2[191:128]
 DEST[255:192] ← SRC1[255:192] + SRC2[255:192]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 ADDSUBPD:
 __m128d _mm_addsub_pd(__m128d a, __m128d b)
 VADDSUBPD:
 __m256d _mm256_addsub_pd (__m256d a, __m256d b)
 ```
-
 ### Exceptions
 
-
 When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection
-exception (\#GP) will be generated.
-
+exception (<p>\#GP) will be generated.
 
 ### SIMD Floating-Point Exceptions
 
-
 Overflow, Underflow, Invalid, Precision, Denormal.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# STAC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-STAC - Set AC Flag in EFLAGS Register
+<b>STAC</b> — Set AC Flag in EFLAGS Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,65 +34,53 @@ STAC - Set AC Flag in EFLAGS Register
 </table>
 
 
-
 ### Description
-
 Sets the AC flag bit in EFLAGS register. This may enable alignment checking of user-mode data accesses. This
 allows explicit supervisor-mode data accesses to user-mode pages even if the SMAP bit is set in the CR4 register.
 
 This instruction's operation is the same in non-64-bit modes and 64-bit mode. Attempts to execute STAC when
 CPL > 0 cause \#UD.
 
-
 ### Operation
 
 ```java
 EFLAGS.AC ← 1;
 ```
-
 ### Flags Affected
-
 
 AC set. Other flags are unaffected.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The STAC instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

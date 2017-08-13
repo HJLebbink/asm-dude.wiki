@@ -1,10 +1,4 @@
-
-
-# VGATHERQPS / VGATHERQPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VGATHERQPS / VGATHERQPD - Gather Packed Single, Packed Double with Signed Qword Indices
+<b>VGATHERQPS / VGATHERQPD</b> — Gather Packed Single, Packed Double with Signed Qword Indices
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VGATHERQPS / VGATHERQPD - Gather Packed Single, Packed Double with Signed Qword 
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 93 /vsib VGATHERQPS xmm1 {k1}, vm64x</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather single-precision floating-point values from memory using k1 as completion mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 93 /vsib VGATHERQPS xmm1 {k1}, vm64y</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather single-precision floating-point values from memory using k1 as completion mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 93 /vsib VGATHERQPS ymm1 {k1}, vm64z</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, gather single-precision floating-point values from memory using k1 as completion mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 93 /vsib VGATHERQPD xmm1 {k1}, vm64x</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather float64 vector into float64 vector xmm1 using k1 as completion mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 93 /vsib VGATHERQPD ymm1 {k1}, vm64y</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather float64 vector into float64 vector ymm1 using k1 as completion mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 93 /vsib VGATHERQPD zmm1 {k1}, vm64z</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, gather float64 vector into float64 vector zmm1 using k1 as completion mask.</td>
@@ -61,13 +55,15 @@ Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>NA</td>
@@ -76,9 +72,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 A set of 8 single-precision/double-precision faulting-point memory locations pointed by base address BASE_ADDR
 and index vector V_INDEX with scale SCALE are gathered. The result is written into vector a register. The elements
 are specified via the VSIB (i.e., the index register is a vector register, holding packed indices). Elements will only be
@@ -122,7 +116,7 @@ This instruction does not perform AC checks, and so will never deliver an AC fau
 Note that the presence of VSIB byte is enforced in this instruction. Hence, the instruction will \#UD fault if
 ModRM.rm is different than 100b.
 
-This instruction has special disp8*N and alignment rules. N is considered to be the size of a single vector element.
+This instruction has special disp8\*N and alignment rules. N is considered to be the size of a single vector element.
 
 The scaled index may require more bits to represent than the address bits used by the processor (e.g., in 32-bit
 mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address bits are
@@ -131,7 +125,6 @@ ignored.
 The instruction will \#UD fault if the destination vector zmm1 is the same as index vector VINDEX. The instruction
 will \#UD fault if the k0 mask register is specified.
 
-
 ### Operation
 
 ```java
@@ -139,7 +132,9 @@ BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
 DISP is the optional 1, 2 or 4 byte displacement
-VGATHERQPS (EVEX encoded version)
+```
+#### VGATHERQPS (EVEX encoded version)
+```java
 (KL, VL) = (2, 64), (4, 128), (8, 256)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -152,8 +147,10 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAX_VL-1:VL/2] ← 0
-VGATHERQPD (EVEX encoded version)
+DEST[MAXVL-1:VL/2] ← 0
+```
+#### VGATHERQPD (EVEX encoded version)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -164,11 +161,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VGATHERQPD __m512d _mm512_i64gather_pd( __m512i vdx, void * base, int scale);
 VGATHERQPD __m512d _mm512_mask_i64gather_pd(__m512d s, __mmask8 k, __m512i vdx, void * base, int scale);
@@ -179,13 +174,12 @@ VGATHERQPS __m256 _mm512_mask_i64gather_ps(__m256 s, __mmask16 k, __m512i vdx, v
 VGATHERQPS __m128 _mm256_mask_i64gather_ps(__m128 s, __mmask8 k, __m256i vdx, void * base, int scale);
 VGATHERQPS __m128 _mm_mask_i64gather_ps(__m128 s, __mmask8 k, __m128i vdx, void * base, int scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E12.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

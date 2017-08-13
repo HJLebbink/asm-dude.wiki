@@ -1,10 +1,4 @@
-
-
-# UNPCKLPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-UNPCKLPS - Unpack and Interleave Low Packed Single-Precision Floating-Point Values
+<b>UNPCKLPS</b> — Unpack and Interleave Low Packed Single-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ UNPCKLPS - Unpack and Interleave Low Packed Single-Precision Floating-Point Valu
 	</tr>
 	<tr>
 		<td>NP 0F 14 /r UNPCKLPS xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of xmm1 and xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.0F.WIG 14 /r VUNPCKLPS xmm1,xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of xmm2 and xmm3/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.0F.WIG 14 /r VUNPCKLPS ymm1,ymm2,ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of ymm2 and ymm3/m256.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.0F.W0 14 /r VUNPCKLPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of xmm2 and xmm3/mem and write result to xmm1 subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.0F.W0 14 /r VUNPCKLPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of ymm2 and ymm3/mem and write result to ymm1 subject to write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.0F.W0 14 /r VUNPCKLPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Unpacks and Interleaves single-precision floating-point values from low quadwords of zmm2 and zmm3/m512/m32bcst and write result to zmm1 subject to write mask k1.</td>
@@ -60,27 +54,31 @@ UNPCKLPS - Unpack and Interleave Low Packed Single-Precision Floating-Point Valu
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,21 +87,19 @@ UNPCKLPS - Unpack and Interleave Low Packed Single-Precision Floating-Point Valu
 </table>
 
 
-
 ### Description
-
 Performs an interleaved unpack of the low single-precision floating-point values from the first source operand and
 the second source operand.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAX_VL-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified. When unpacking from a memory operand, an implementation may fetch
 only the appropriate 64 bits; however, alignment to 16-byte boundary and normal segment checking will still be
 enforced.
 
 VEX.128 encoded version: The first source operand is a XMM register. The second source operand can be a XMM
-register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed.
+register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
 register or a 256-bit memory location. The destination operand is a YMM register.
@@ -163,11 +159,11 @@ EVEX.128 encoded version: The first source operand is an XMM register. The secon
 register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destina-
 tion operand is a XMM register, conditionally updated using writemask k1.
 
-
 ### Operation
 
+
+#### VUNPCKLPS (EVEX encoded version when SRC2 is a ZMM register)
 ```java
-VUNPCKLPS (EVEX encoded version when SRC2 is a ZMM register)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF VL >= 128
     TMP_DEST[31:0] ← SRC1[31:0]
@@ -205,8 +201,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VUNPCKLPS (EVEX encoded version when SRC2 is memory)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VUNPCKLPS (EVEX encoded version when SRC2 is memory)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 31
@@ -251,8 +249,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-UNPCKLPS (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### UNPCKLPS (VEX.256 encoded version)
+```java
 DEST[31:0] ←SRC1[31:0]
 DEST[63:32] ←SRC2[31:0]
 DEST[95:64] ←SRC1[63:32]
@@ -261,23 +261,25 @@ DEST[159:128] ←SRC1[159:128]
 DEST[191:160] ←SRC2[159:128]
 DEST[223:192] ←SRC1[191:160]
 DEST[255:224] ←SRC2[191:160]
-DEST[MAX_VL-1:256] ← 0
-VUNPCKLPS (VEX.128 encoded version)
-DEST[31:0] ←SRC1[31:0]
-DEST[63:32] ←SRC2[31:0]
-DEST[95:64] ←SRC1[63:32]
-DEST[127:96] ←SRC2[63:32]
-DEST[MAX_VL-1:128] ←0
-UNPCKLPS (128-bit Legacy SSE version)
-DEST[31:0] ←SRC1[31:0]
-DEST[63:32] ←SRC2[31:0]
-DEST[95:64] ←SRC1[63:32]
-DEST[127:96] ←SRC2[63:32]
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:256] ← 0
 ```
-
+#### VUNPCKLPS (VEX.128 encoded version)
+```java
+DEST[31:0] ←SRC1[31:0]
+DEST[63:32] ←SRC2[31:0]
+DEST[95:64] ←SRC1[63:32]
+DEST[127:96] ←SRC2[63:32]
+DEST[MAXVL-1:128] ←0
+```
+#### UNPCKLPS (128-bit Legacy SSE version)
+```java
+DEST[31:0] ←SRC1[31:0]
+DEST[63:32] ←SRC2[31:0]
+DEST[95:64] ←SRC1[63:32]
+DEST[127:96] ←SRC2[63:32]
+DEST[MAXVL-1:128] (Unmodified)
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VUNPCKLPS __m512 _mm512_unpacklo_ps(__m512 a, __m512 b);
 VUNPCKLPS __m512 _mm512_mask_unpacklo_ps(__m512 s, __mmask16 k, __m512 a, __m512 b);
@@ -289,14 +291,13 @@ UNPCKLPS __m128 _mm_unpacklo_ps (__m128 a, __m128 b);
 VUNPCKLPS __m128 _mm_mask_unpacklo_ps(__m128 s, __mmask8 k, __m128 a, __m128 b);
 VUNPCKLPS __m128 _mm_maskz_unpacklo_ps(__mmask8 k, __m128 a, __m128 b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instructions, see Exceptions Type 4.
 EVEX-encoded instructions, see Exceptions Type E4NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

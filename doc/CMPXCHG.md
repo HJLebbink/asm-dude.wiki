@@ -1,10 +1,4 @@
-
-
-# CMPXCHG
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMPXCHG - Compare and Exchange
+<b>CMPXCHG</b> — Compare and Exchange
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -50,8 +44,8 @@ CMPXCHG - Compare and Exchange
 	</tr>
 </table>
 
-* See the IA-32 Architecture Compatibility section below.
-** In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+\* See the IA-32 Architecture Compatibility section below.
+\*\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -70,9 +64,7 @@ CMPXCHG - Compare and Exchange
 </table>
 
 
-
 ### Description
-
 Compares the value in the AL, AX, EAX, or RAX register with the first operand (destination operand). If the two
 values are equal, the second operand (source operand) is loaded into the destination operand. Otherwise, the
 destination operand is loaded into the AL, AX, EAX or RAX register. RAX register is available only in 64-bit mode.
@@ -90,7 +82,6 @@ IA-32 Architecture Compatibility
 
 This instruction is not supported on Intel processors earlier than the Intel486 processors.
 
-
 ### Operation
 
 ```java
@@ -106,74 +97,65 @@ IF accumulator = TEMP
         DEST ← TEMP;
 FI;
 ```
-
 ### Flags Affected
-
 The ZF flag is set if the values in the destination operand and register AL, AX, or EAX are equal; otherwise it is
 cleared. The CF, PF, AF, SF, and OF flags are set according to the results of the comparison operation.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

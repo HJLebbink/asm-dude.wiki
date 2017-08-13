@@ -1,10 +1,4 @@
-
-
-# SWAPGS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SWAPGS - Swap GS Base Register
+<b>SWAPGS</b> — Swap GS Base Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ SWAPGS - Swap GS Base Register
 </table>
 
 
-
 ### Description
-
 SWAPGS exchanges the current GS base register value with the value contained in MSR address C0000102H
 (IA32_KERNEL_GS_BASE). The SWAPGS instruction is a privileged instruction intended for use by system soft-
 ware.
@@ -63,7 +55,6 @@ The IA32_KERNEL_GS_BASE MSR itself is only accessible using RDMSR/WRMSR instruct
 are only accessible at privilege level 0. The WRMSR instruction ensures that the IA32_KERNEL_GS_BASE MSR
 contains a canonical address.
 
-
 ### Operation
 
 ```java
@@ -76,44 +67,35 @@ tmp ← GS.base;
 GS.base ← IA32_KERNEL_GS_BASE;
 IA32_KERNEL_GS_BASE ← tmp;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If Mode ≠ 64-Bit.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If Mode ≠ 64-Bit.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If Mode ≠ 64-Bit.
-
 
 ### Compatibility Mode Exceptions
-
-\#UD
+<p>\#UD
 If Mode ≠ 64-Bit.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If CPL ≠ 0.
 
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

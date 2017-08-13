@@ -1,10 +1,4 @@
-
-
-# AAM
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AAM - ASCII Adjust AX After Multiply
+<b>AAM</b> — ASCII Adjust AX After Multiply
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ AAM - ASCII Adjust AX After Multiply
 </table>
 
 
-
 ### Description
-
 Adjusts the result of the multiplication of two unpacked BCD values to create a pair of unpacked (base 10) BCD
 values. The AX register is the implied source and destination operand for this instruction. The AAM instruction is
 only useful when it follows an MUL instruction that multiplies (binary multiplication) two unpacked BCD values and
@@ -67,7 +59,6 @@ instruction must be hand coded in machine code (D4 imm8).
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -81,42 +72,33 @@ IF 64-Bit Mode
 FI;
 The immediate value (imm8) is taken from the second byte of the instruction.
 ```
-
 ### Flags Affected
-
 
 The SF, ZF, and PF flags are set according to the resulting binary value in the AL register. The OF, AF, and CF flags
 are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#DE
+<p>\#DE
 If an immediate value of 0 is used.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### Compatibility Mode Exceptions
-
 Same exceptions as protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

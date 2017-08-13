@@ -1,10 +1,4 @@
-
-
-# VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
+<b>VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ</b> — Logical AND and Set Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,84 +9,84 @@ VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 26 /r VPTESTMB k2 {k1}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Bitwise AND of packed byte integers in xmm2 and xmm3/m128 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 26 /r VPTESTMB k2 {k1}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Bitwise AND of packed byte integers in ymm2 and ymm3/m256 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 26 /r VPTESTMB k2 {k1}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 26 /r VPTESTMW k2 {k1}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Bitwise AND of packed word integers in xmm2 and xmm3/m128 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 26 /r VPTESTMW k2 {k1}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Bitwise AND of packed word integers in ymm2 and ymm3/m256 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 26 /r VPTESTMW k2 {k1}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm3/m512 and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 27 /r VPTESTMD k2 {k1}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in xmm2 and xmm3/m128/m32bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 27 /r VPTESTMD k2 {k1}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in ymm2 and ymm3/m256/m32bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 27 /r VPTESTMD k2 {k1}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in zmm2 and zmm3/m512/m32bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 27 /r VPTESTMQ k2 {k1}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in xmm2 and xmm3/m128/m64bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 27 /r VPTESTMQ k2 {k1}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in ymm2 and ymm3/m256/m64bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 27 /r VPTESTMQ k2 {k1}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in zmm2 and zmm3/m512/m64bcst and set mask k2 to reflect the zero/non-zero status of each element of the result, under writemask k1.</td>
@@ -102,20 +96,23 @@ VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>A</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>B</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -124,9 +121,7 @@ VPTESTMB / VPTESTMW / VPTESTMD / VPTESTMQ - Logical AND and Set Mask
 </table>
 
 
-
 ### Description
-
 Performs a bitwise logical AND operation on the first source operand (the second operand) and second source
 operand (the third operand) and stores the result in the destination operand (the first operand) under the
 writemask. Each bit of the result is set to 1 if the bitwise AND of the corresponding elements of the first and second
@@ -140,11 +135,11 @@ VPTESTMB/VPTESTMW: The first source operand is a ZMM/YMM/XMM register. The secon
 ZMM/YMM/XMM register or a 512/256/128-bit memory location. The destination operand is a mask register
 updated under the writemask.
 
-
 ### Operation
 
+
+#### VPTESTMB (EVEX encoded versions)
 ```java
-VPTESTMB (EVEX encoded versions) 
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -157,7 +152,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMW (EVEX encoded versions) 
+```
+#### VPTESTMW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -170,7 +167,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMD (EVEX encoded versions) 
+```
+#### VPTESTMD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -186,7 +185,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VPTESTMQ (EVEX encoded versions) 
+```
+#### VPTESTMQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -202,7 +203,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPTESTMB __mmask64 _mm512_test_epi8_mask( __m512i a, __m512i b);
 VPTESTMB __mmask64 _mm512_mask_test_epi8_mask(__mmask64, __m512i a, __m512i b);
 VPTESTMW __mmask32 _mm512_test_epi16_mask( __m512i a, __m512i b);
@@ -212,14 +215,13 @@ VPTESTMD __mmask16 _mm512_mask_test_epi32_mask(__mmask16, __m512i a, __m512i b);
 VPTESTMQ __mmask8 _mm512_test_epi64_mask(__m512i a, __m512i b);
 VPTESTMQ __mmask8 _mm512_mask_test_epi64_mask(__mmask8, __m512i a, __m512i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 VPTESTMD/Q: See Exceptions Type E4.
 VPTESTMB/W: See Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# LGDT / LIDT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LGDT / LIDT - Load Global/Interrupt Descriptor Table Register
+<b>LGDT / LIDT</b> — Load Global/Interrupt Descriptor Table Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -66,9 +60,7 @@ LGDT / LIDT - Load Global/Interrupt Descriptor Table Register
 </table>
 
 
-
 ### Description
-
 Loads the values in the source operand into the global descriptor table register (GDTR) or the interrupt descriptor
 table register (IDTR). The source operand specifies a 6-byte memory location that contains the base address (a
 linear address) and the limit (size of table in bytes) of the global descriptor table (GDT) or the interrupt descriptor
@@ -88,10 +80,8 @@ summary chart at the beginning of this section for encoding data and limits.
 
 Developer’s Manual, Volume 2B, for information on storing the contents of the GDTR and IDTR.
 
-
 ### Operation
 
-```java
 IF Instruction is LIDT
     THEN
         IF OperandSize = 16
@@ -127,62 +117,53 @@ IF Instruction is LIDT
         FI; 
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
 
-
 ### Real-Address Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-\#GP
+<p>\#GP
 If the current privilege level is not 0.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

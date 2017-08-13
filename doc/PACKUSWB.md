@@ -1,10 +1,4 @@
-
-
-# PACKUSWB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PACKUSWB - Pack with Unsigned Saturation
+<b>PACKUSWB</b> — Pack with Unsigned Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,50 +9,50 @@ PACKUSWB - Pack with Unsigned Saturation
 	</tr>
 	<tr>
 		<td>NP 0F 67 /r1 PACKUSWB mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Converts 4 signed word integers from mm and 4 signed word integers from mm/m64 into 8 unsigned byte integers in mm using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>66 0F 67 /r PACKUSWB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Converts 8 signed word integers from xmm1 and 8 signed word integers from xmm2/m128 into 16 unsigned byte integers in xmm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 67 /r VPACKUSWB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Converts 8 signed word integers from xmm2 and 8 signed word integers from xmm3/m128 into 16 unsigned byte integers in xmm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 67 /r VPACKUSWB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Converts 16 signed word integers from ymm2 and 16signed word integers from ymm3/m256 into 32 unsigned byte integers in ymm1 using unsigned saturation.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 67 /r VPACKUSWB xmm1{k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG 67 /r VPACKUSWB xmm1{k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts signed word integers from xmm2 and signed word integers from xmm3/m128 into unsigned byte integers in xmm1 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG 67 /r VPACKUSWB ymm1{k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG 67 /r VPACKUSWB ymm1{k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts signed word integers from ymm2 and signed word integers from ymm3/m256 into unsigned byte integers in ymm1 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 67 /r VPACKUSWB zmm1{k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG 67 /r VPACKUSWB zmm1{k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>and signed word integers from zmm3/m512 into unsigned byte integers in zmm1 using unsigned saturation under writemask k1.</td>
 	</tr>
@@ -70,27 +64,31 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -99,9 +97,7 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 </table>
 
 
-
 ### Description
-
 Converts 4, 8, 16 or 32 signed word integers from the destination operand (first operand) and 4, 8, 16 or 32 signed
 word integers from the source operand (second operand) into 8, 16, 32 or 64 unsigned byte integers and stores the
 result in the destination operand. (See Figure 4-6 for an example of the packing operation.) If a signed word
@@ -111,22 +107,22 @@ rated unsigned byte integer value of FFH or 00H, respectively, is stored in the 
 EVEX.512 encoded version: The first source operand is a ZMM register. The second source operand is a ZMM
 register or a 512-bit memory location. The destination operand is a ZMM register.
 VEX.256 and EVEX.256 encoded versions: The first source operand is a YMM register. The second source operand
-is a YMM register or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAX_VL-
+is a YMM register or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAXVL-
 1:256) of the corresponding ZMM register destination are zeroed.
 
 VEX.128 and EVEX.128 encoded versions: The first source operand is an XMM register. The second source operand
-is an XMM register or 128-bit memory location. The destination operand is an XMM register. The upper bits
-(MAX_VL-1:128) of the corresponding register destination are zeroed.
+is an XMM register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-
+1:128) of the corresponding register destination are zeroed.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding register destination are unmodified.
-
+upper bits (MAXVL-1:128) of the corresponding register destination are unmodified.
 
 ### Operation
 
+
+#### PACKUSWB (with 64-bit operands)
 ```java
-PACKUSWB (with 64-bit operands)
     DEST[7:0] ← SaturateSignedWordToUnsignedByte DEST[15:0]; 
     DEST[15:8] ← SaturateSignedWordToUnsignedByte DEST[31:16];
     DEST[23:16] ← SaturateSignedWordToUnsignedByte DEST[47:32];
@@ -135,7 +131,9 @@ PACKUSWB (with 64-bit operands)
     DEST[47:40] ← SaturateSignedWordToUnsignedByte SRC[31:16];
     DEST[55:48] ← SaturateSignedWordToUnsignedByte SRC[47:32];
     DEST[63:56] ← SaturateSignedWordToUnsignedByte SRC[63:48];
-PACKUSWB (Legacy SSE instruction)
+```
+#### PACKUSWB (Legacy SSE instruction)
+```java
     DEST[7:0]←SaturateSignedWordToUnsignedByte (DEST[15:0]);
     DEST[15:8] ←SaturateSignedWordToUnsignedByte (DEST[31:16]);
     DEST[23:16] ←SaturateSignedWordToUnsignedByte (DEST[47:32]);
@@ -152,7 +150,9 @@ PACKUSWB (Legacy SSE instruction)
     DEST[111:104] ← SaturateSignedWordToUnsignedByte (SRC[95:80]);
     DEST[119:112] ← SaturateSignedWordToUnsignedByte (SRC[111:96]);
     DEST[127:120] ← SaturateSignedWordToUnsignedByte (SRC[127:112]);
-PACKUSWB (VEX.128 encoded version)
+```
+#### PACKUSWB (VEX.128 encoded version)
+```java
     DEST[7:0]← SaturateSignedWordToUnsignedByte (SRC1[15:0]);
     DEST[15:8] ←SaturateSignedWordToUnsignedByte (SRC1[31:16]);
     DEST[23:16] ←SaturateSignedWordToUnsignedByte (SRC1[47:32]);
@@ -169,8 +169,10 @@ PACKUSWB (VEX.128 encoded version)
     DEST[111:104] ← SaturateSignedWordToUnsignedByte (SRC2[95:80]);
     DEST[119:112] ← SaturateSignedWordToUnsignedByte (SRC2[111:96]);
     DEST[127:120] ← SaturateSignedWordToUnsignedByte (SRC2[127:112]);
-    DEST[VLMAX-1:128] ← 0;
-VPACKUSWB (VEX.256 encoded version)
+    DEST[MAXVL-1:128] ← 0;
+```
+#### VPACKUSWB (VEX.256 encoded version)
+```java
     DEST[7:0]← SaturateSignedWordToUnsignedByte (SRC1[15:0]);
     DEST[15:8] ←SaturateSignedWordToUnsignedByte (SRC1[31:16]);
     DEST[23:16] ←SaturateSignedWordToUnsignedByte (SRC1[47:32]);
@@ -203,7 +205,9 @@ VPACKUSWB (VEX.256 encoded version)
     DEST[239:232] ← SaturateSignedWordToUnsignedByte (SRC2[223:208]);
     DEST[247:240] ← SaturateSignedWordToUnsignedByte (SRC2[239:224]);
     DEST[255:248] ← SaturateSignedWordToUnsignedByte (SRC2[255:240]);
-VPACKUSWB (EVEX encoded versions)
+```
+#### VPACKUSWB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 TMP_DEST[7:0] ← SaturateSignedWordToUnsignedByte (SRC1[15:0]);
 TMP_DEST[15:8] ← SaturateSignedWordToUnsignedByte (SRC1[31:16]); 
@@ -288,8 +292,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPACKUSWB__m512i _mm512_packus_epi16(__m512i m1, __m512i m2);
 VPACKUSWB__m512i _mm512_mask_packus_epi16(__m512i s, __mmask64 k, __m512i m1, __m512i m2);
 VPACKUSWB__m512i _mm512_maskz_packus_epi16(__mmask64 k, __m512i m1, __m512i m2);
@@ -303,21 +309,18 @@ PACKUSWB:
 VPACKUSWB:
                 __m256i _mm256_packus_epi16(__m256i m1, __m256i m2);
 ```
-
 ### Flags Affected
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

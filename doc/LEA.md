@@ -1,10 +1,4 @@
-
-
-# LEA
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LEA - Load Effective Address
+<b>LEA</b> — Load Effective Address
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ LEA - Load Effective Address
 </table>
 
 
-
 ### Description
-
 Computes the effective address of the second operand (the source operand) and stores it in the first operand
 (destination operand). The source operand is a memory address (offset part) specified with one of the processors
 addressing modes; the destination operand is a general-purpose register. The address-size and operand-size attri-
@@ -144,7 +136,6 @@ Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -181,39 +172,30 @@ IF OperandSize = 16 and AddressSize = 16
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If source operand is not a memory location.
 If the LOCK prefix is used.
 
-
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

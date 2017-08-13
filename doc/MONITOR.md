@@ -1,10 +1,4 @@
-
-
-# MONITOR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MONITOR - Set Up Monitor Address
+<b>MONITOR</b> — Set Up Monitor Address
 <table>
 	<tr>
 		<td><b>Opcode Instruction 0F 01 C8 MONITOR Op/ En ZO 64-Bit Mode Valid Compat/ Leg Mode Valid Description Sets up a linear address range to be monitored by hardware and activates the monitor. The address range should be a write- back memory caching type. The address is DS:RAX/EAX/AX.</b></td>
@@ -19,9 +13,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 The MONITOR instruction arms address monitoring hardware using an address specified in EAX (the address range
 that the monitoring hardware checks for store operations can be determined by using CPUID). A store to an
 address within the specified address range triggers the monitoring hardware. The state of monitor hardware is
@@ -53,7 +45,6 @@ tion.
 
 The instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -62,68 +53,63 @@ effective address and puts the monitor hardware in armed state. Always use memor
 type. A store to the specified address range will trigger the monitor hardware. The content of ECX and EDX are 
 used to communicate other information to the monitor hardware.
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 MONITOR:
 void _mm_monitor(void const *p, unsigned extensions,unsigned hints)
 Numeric Exceptions
 None
 ```
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the value in EAX is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If ECX ≠ 0.
 
 If the value in EAX is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 For a page fault.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
-\#UD
+<p>\#UD
 If current privilege level is not 0.
 
 Real Address Mode Exceptions
-\#GP
+<p>\#GP
 If the CS, DS, ES, FS, or GS register is used to access memory and the value in EAX is outside
 of the effective address space from 0 to FFFFH.
 If ECX ≠ 0.
 
 If the SS register is used to access memory and the value in EAX is outside of the effective
-\#SS
+<p>\#SS
 address space from 0 to FFFFH.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
-\#UD
+<p>\#UD
 
 Virtual 8086 Mode Exceptions
-\#UD
+<p>\#UD
 The MONITOR instruction is not recognized in virtual-8086 mode (even if
 CPUID.01H:ECX.MONITOR[bit 3] = 1).
 
-
 ### Compatibility Mode Exceptions
-
 
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the linear address of the operand in the CS, DS, ES, FS, or GS segment is in a non-canonical
 form.
 If RCX ≠ 0.
 
-\#SS(0)
+<p>\#SS(0)
 If the SS register is used to access memory and the value in EAX is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#UD
+<p>\#UD
 If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

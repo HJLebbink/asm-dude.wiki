@@ -1,10 +1,4 @@
-
-
-# SHRD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHRD - Double Precision Shift Right
+<b>SHRD</b> — Double Precision Shift Right
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -89,9 +83,7 @@ SHRD - Double Precision Shift Right
 </table>
 
 
-
 ### Description
-
 The SHRD instruction is useful for multi-precision shifts of 64 bits or more.
 
 The instruction shifts the first operand (destination operand) to the right the number of bits specified by the third
@@ -112,7 +104,6 @@ In 64-bit mode, the instruction’s default operation size is 32 bits. Using a R
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits
 (upgrading the count mask to 6 bits). See the summary chart at the beginning of this section for encoding data and
 limits.
-
 
 ### Operation
 
@@ -143,76 +134,67 @@ IF COUNT = 0
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 If the count is 1 or greater, the CF flag is filled with the last bit shifted out of the destination operand and the SF,
 ZF, and PF flags are set according to the value of the result. For a 1-bit shift, the OF flag is set if a sign change
 occurred; otherwise, it is cleared. For shifts greater than 1 bit, the OF flag is undefined. If a shift occurs, the AF flag
 is undefined. If the count operand is 0, the flags are not affected. If the count is greater than the operand size, the
 flags are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

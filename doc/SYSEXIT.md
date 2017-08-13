@@ -1,10 +1,4 @@
-
-
-# SYSEXIT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SYSEXIT - Fast Return from Fast System Call
+<b>SYSEXIT</b> — Fast Return from Fast System Call
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ SYSEXIT - Fast Return from Fast System Call
 </table>
 
 
-
 ### Description
-
 Executes a fast return to privilege level 3 user code. SYSEXIT is a companion instruction to the SYSENTER instruc-
 tion. The instruction is optimized to provide the maximum performance for returns from system procedures
 executing at protections levels 0 to user procedures executing at protection level 3. It must be executed from code
@@ -99,7 +91,6 @@ SYSENTER/SYSEXIT_Supported; FI;
 FI;
 When the CPUID instruction is executed on the Pentium Pro processor (model 1), the processor returns a the SEP
 flag as set, but does not support the SYSENTER/SYSEXIT instructions.
-
 
 ### Operation
 
@@ -165,51 +156,42 @@ SS.B ← 1;
                             (* 4-KByte granularity *)
 SS.G ← 1;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If IA32_SYSENTER_CS[15:2] = 0.
 If CPL ≠ 0.
 
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
-
-\#GP
+<p>\#GP
 The SYSEXIT instruction is not recognized in real-address mode.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 The SYSEXIT instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If IA32_SYSENTER_CS = 0.
 If CPL ≠ 0.
 
 If RCX or RDX contains a non-canonical address.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

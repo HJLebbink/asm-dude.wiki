@@ -1,10 +1,4 @@
-
-
-# RDPMC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDPMC - Read Performance-Monitoring Counters
+<b>RDPMC</b> — Read Performance-Monitoring Counters
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ RDPMC - Read Performance-Monitoring Counters
 </table>
 
 
-
 ### Description
-
 The EAX register is loaded with the low-order 32 bits. The EDX register is loaded with the supported high-order bits
 of the counter. The number of high-order bits loaded into EDX is implementation specific on processors that do no
 support architectural performance monitoring. The width of fixed-function and general-purpose performance coun-
@@ -225,7 +217,6 @@ RDPMC instruction was introduced into the IA-32 Architecture in the Pentium Pro 
 processor with MMX technology. The earlier Pentium processors have performance-monitoring counters, but they
 must be read with the RDMSR instruction.
 
-
 ### Operation
 
 ```java
@@ -287,52 +278,43 @@ ELSE (* CR4.PCE = 0 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)
     #GP(0); 
 FI; 
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0 and the PCE flag in the CR4 register is clear.
 If an invalid performance counter index is specified (see Table 4-16).
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If an invalid performance counter index is specified (see Table 4-16).
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the PCE flag in the CR4 register is clear.
 If an invalid performance counter index is specified (see Table 4-16).
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0 and the PCE flag in the CR4 register is clear.
 If an invalid performance counter index is specified (see Table 4-16).
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

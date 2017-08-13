@@ -1,10 +1,4 @@
-
-
-# CVTSD2SI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTSD2SI - Convert Scalar Double-Precision Floating-Point Value to Doubleword Integer
+<b>CVTSD2SI</b> — Convert Scalar Double-Precision Floating-Point Value to Doubleword Integer
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ CVTSD2SI - Convert Scalar Double-Precision Floating-Point Value to Doubleword In
 	</tr>
 	<tr>
 		<td>F2 0F 2D /r CVTSD2SI r32, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer r32.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 2D /r CVTSD2SI r64, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/N.E.</td>
 		<td>SSE2</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer sign- extended into r64.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F2.0F.W0 2D /r 1 VCVTSD2SI r32, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer r32.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F2.0F.W1 2D /r 1 VCVTSD2SI r64, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/N.E.2</td>
 		<td>AVX</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer sign- extended into r64.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F2.0F.W0 2D /r VCVTSD2SI r32, xmm1/m64{er}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer r32.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F2.0F.W1 2D /r VCVTSD2SI r64, xmm1/m64{er}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/N.E.2</td>
 		<td>AVX512F</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer sign- extended into r64.</td>
@@ -64,20 +58,23 @@ encounter unpredictable behavior across different processor generations.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1F</td>
+		<td>B</td>
+		<td>Tuple1 Fixed</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -86,9 +83,7 @@ encounter unpredictable behavior across different processor generations.
 </table>
 
 
-
 ### Description
-
 Converts a double-precision floating-point value in the source operand (the second operand) to a signed double-
 word integer in the destination operand (first operand). The source operand can be an XMM register or a 64-bit
 memory location. The destination operand is a general-purpose register. When the source operand is an XMM
@@ -113,11 +108,11 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructi
 Software should ensure VCVTSD2SI is encoded with VEX.L=0. Encoding VCVTSD2SI with VEX.L=1 may encounter
 unpredictable behavior across different processor generations.
 
-
 ### Operation
 
+
+#### VCVTSD2SI (EVEX encoded version)
 ```java
-VCVTSD2SI (EVEX encoded version)
 IF SRC *is register* AND (EVEX.b = 1) 
     THEN
         SET_RM(EVEX.RC);
@@ -130,7 +125,9 @@ IF 64-Bit Mode and OperandSize = 64
     ELSE
             DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0]);
 FI
-(V)CVTSD2SI 
+```
+#### (V)CVTSD2SI
+```java
 IF 64-Bit Mode and OperandSize = 64
 THEN
     DEST[63:0] ←Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0]);
@@ -138,9 +135,7 @@ ELSE
     DEST[31:0] ←Convert_Double_Precision_Floating_Point_To_Integer(SRC[63:0]);
 FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCVTSD2SI int _mm_cvtsd_i32(__m128d);
 VCVTSD2SI int _mm_cvt_roundsd_i32(__m128d, int r);
@@ -149,17 +144,16 @@ VCVTSD2SI __int64 _mm_cvt_roundsd_i64(__m128d, int r);
 CVTSD2SI __int64 _mm_cvtsd_si64(__m128d);
 CVTSD2SI int _mm_cvtsd_si32(__m128d a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
 
-
 ### Other Exceptions
-
 
 VEX-encoded instructions, see Exceptions Type 3;
 
 EVEX-encoded instructions, see Exceptions Type E3NF.
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

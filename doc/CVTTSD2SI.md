@@ -1,10 +1,4 @@
-
-
-# CVTTSD2SI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTTSD2SI - Convert with Truncation Scalar Double-Precision Floating-Point Value to Signed
+<b>CVTTSD2SI</b> — Convert with Truncation Scalar Double-Precision Floating-Point Value to Signed
 Integer
 <table>
 	<tr>
@@ -16,42 +10,42 @@ Integer
 	</tr>
 	<tr>
 		<td>F2 0F 2C /r CVTTSD2SI r32, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 2C /r CVTTSD2SI r64, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/N.E.</td>
 		<td>SSE2</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F2.0F.W0 2C /r 1 VCVTTSD2SI r32, xmm1/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F2.0F.W1 2C /r 1 VCVTTSD2SI r64, xmm1/m64</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/N.E.2</td>
 		<td>AVX</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F2.0F.W0 2C /r VCVTTSD2SI r32, xmm1/m64{sae}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F2.0F.W1 2C /r VCVTTSD2SI r64, xmm1/m64{sae}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/N.E.2</td>
 		<td>AVX512F</td>
 		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
@@ -66,20 +60,23 @@ sion is used.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1F</td>
+		<td>B</td>
+		<td>Tuple1 Fixed</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -88,9 +85,7 @@ sion is used.
 </table>
 
 
-
 ### Description
-
 Converts a double-precision floating-point value in the source operand (the second operand) to a signed double-
 word integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand).
 The source operand can be an XMM register or a 64-bit memory location. The destination operand is a general
@@ -117,11 +112,11 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructi
 Software should ensure VCVTTSD2SI is encoded with VEX.L=0. Encoding VCVTTSD2SI with VEX.L=1 may
 encounter unpredictable behavior across different processor generations.
 
-
 ### Operation
 
+
+#### (V)CVTTSD2SI (All versions)
 ```java
-(V)CVTTSD2SI (All versions)
 IF 64-Bit Mode and OperandSize = 64
 THEN
     DEST[63:0] ← Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0]);
@@ -129,9 +124,7 @@ ELSE
     DEST[31:0] ← Convert_Double_Precision_Floating_Point_To_Integer_Truncate(SRC[63:0]);
 FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCVTTSD2SI int _mm_cvttsd_i32( __m128d a);
 VCVTTSD2SI int _mm_cvtt_roundsd_i32( __m128d a, int sae);
@@ -140,17 +133,16 @@ VCVTTSD2SI __int64 _mm_cvtt_roundsd_i64( __m128d a, int sae);
 CVTTSD2SI int _mm_cvttsd_si32( __m128d a);
 CVTTSD2SI __int64 _mm_cvttsd_si64( __m128d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 Invalid, Precision
 
-
 ### Other Exceptions
 
-
 VEX-encoded instructions, see Exceptions Type 3; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

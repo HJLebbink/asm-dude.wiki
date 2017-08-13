@@ -1,10 +1,4 @@
-
-
-# CPUID
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CPUID - CPU Identification
+<b>CPUID</b> — CPU Identification
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ CPUID - CPU Identification
 </table>
 
 
-
 ### Description
-
 The ID flag (bit 21) in the EFLAGS register indicates support for the CPUID instruction. If a software procedure can
 set and clear this flag, the processor executing the procedure supports the CPUID instruction. This instruction oper-
 ates the same in non-64-bit modes and 64-bit mode.
@@ -61,12 +53,12 @@ Two types of information are returned: basic and extended function information. 
 is higher than the maximum input value for basic or extended function for that processor then the data for the
 highest basic information leaf is returned. For example, using the Intel Core i7 processor, the following is true:
 
-CPUID.EAX = 05H (* Returns MONITOR/MWAIT leaf. *)
-CPUID.EAX = 0AH (* Returns Architectural Performance Monitoring leaf. *)
-CPUID.EAX = 0BH (* Returns Extended Topology Enumeration leaf. *)
-CPUID.EAX = 0CH (* INVALID: Returns the same information as CPUID.EAX = 0BH. *)
-CPUID.EAX = 80000008H (* Returns linear/physical address size data. *)
-CPUID.EAX = 8000000AH (* INVALID: Returns same information as CPUID.EAX = 0BH. *)
+CPUID.EAX = 05H (\* Returns MONITOR/MWAIT leaf. \*)
+CPUID.EAX = 0AH (\* Returns Architectural Performance Monitoring leaf. \*)
+CPUID.EAX = 0BH (\* Returns Extended Topology Enumeration leaf. \*)
+CPUID.EAX = 0CH (\* INVALID: Returns the same information as CPUID.EAX = 0BH. \*)
+CPUID.EAX = 80000008H (\* Returns linear/physical address size data. \*)
+CPUID.EAX = 8000000AH (\* INVALID: Returns same information as CPUID.EAX = 0BH. \*)
 If a value entered for CPUID.EAX is less than or equal to the maximum input value and the leaf is not supported on
 that processor then 0 is returned in all the registers.
 
@@ -119,7 +111,7 @@ Table 3-8.  Information Returned by CPUID Instruction
 	</tr>
 	<tr>
 		<td>04H</td>
-		<td>NOTES: Leaf 04H output depends on the initial value in ECX.* See also: “INPUT EAX = 04H: Returns Deterministic Cache Parameters for Each Level” on page 214. EAX Bits 04 - 00: Cache Type Field. 0 = Null - No more caches. 1 = Data Cache. 2 = Instruction Cache. 3 = Unified Cache. 4-31 = Reserved.</td>
+		<td>NOTES: Leaf 04H output depends on the initial value in ECX.* See also: “INPUT EAX = 04H: Returns Deterministic Cache Parameters for Each Level” on page 216. EAX Bits 04 - 00: Cache Type Field. 0 = Null - No more caches. 1 = Data Cache. 2 = Instruction Cache. 3 = Unified Cache. 4-31 = Reserved.</td>
 	</tr>
 </table>
 
@@ -158,7 +150,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td>06H</td>
-		<td>EAX Bit 00: Digital temperature sensor is supported if set. Bit 01: Intel Turbo Boost Technology Available (see description of IA32_MISC_ENABLE[38]). Bit 02: ARAT. APIC-Timer-always-running feature is supported if set. Bit 03: Reserved. Bit 04: PLN. Power limit notification controls are supported if set. Bit 05: ECMD. Clock modulation duty cycle extension is supported if set. Bit 06: PTM. Package thermal management is supported if set. Bit 07: HWP. HWP base registers (IA32_PM_ENABLE[bit 0], IA32_HWP_CAPABILITIES, IA32_HWP_REQUEST, IA32_HWP_STATUS) are supported if set. Bit 08: HWP_Notification. IA32_HWP_INTERRUPT MSR is supported if set. Bit 09: HWP_Activity_Window. IA32_HWP_REQUEST[bits 41:32] is supported if set. Bit 10: HWP_Energy_Performance_Preference. IA32_HWP_REQUEST[bits 31:24] is supported if set. Bit 11: HWP_Package_Level_Request. IA32_HWP_REQUEST_PKG MSR is supported if set. Bit 12: Reserved. Bit 13: HDC. HDC base registers IA32_PKG_HDC_CTL, IA32_PM_CTL1, IA32_THREAD_STALL MSRs are supported if set. Bits 31 - 15: Reserved. Bits 03 - 00: Number of Interrupt Thresholds in Digital Thermal Sensor. Bits 31 - 04: Reserved. Bit 00: Hardware Coordination Feedback Capability (Presence of IA32_MPERF and IA32_APERF). The capability to provide a measure of delivered processor performance (since last reset of the counters), as a percentage of the expected processor performance when running at the TSC frequency. Bits 02 - 01: Reserved = 0. Bit 03: The processor supports performance-energy bias preference if CPUID.06H:ECX.SETBH[bit 3] is set and it also implies the presence of a new architectural MSR called IA32_ENERGY_PERF_BIAS (1B0H). Bits 31 - 04: Reserved = 0. Reserved = 0. EBX ECX EDX</td>
+		<td>EAX Bit 00: Digital temperature sensor is supported if set. Bit 01: Intel Turbo Boost Technology available (see description of IA32_MISC_ENABLE[38]). Bit 02: ARAT. APIC-Timer-always-running feature is supported if set. Bit 03: Reserved. Bit 04: PLN. Power limit notification controls are supported if set. Bit 05: ECMD. Clock modulation duty cycle extension is supported if set. Bit 06: PTM. Package thermal management is supported if set. Bit 07: HWP. HWP base registers (IA32_PM_ENABLE[bit 0], IA32_HWP_CAPABILITIES, IA32_HWP_REQUEST, IA32_HWP_STATUS) are supported if set. Bit 08: HWP_Notification. IA32_HWP_INTERRUPT MSR is supported if set. Bit 09: HWP_Activity_Window. IA32_HWP_REQUEST[bits 41:32] is supported if set. Bit 10: HWP_Energy_Performance_Preference. IA32_HWP_REQUEST[bits 31:24] is supported if set. Bit 11: HWP_Package_Level_Request. IA32_HWP_REQUEST_PKG MSR is supported if set. Bit 12: Reserved. Bit 13: HDC. HDC base registers IA32_PKG_HDC_CTL, IA32_PM_CTL1, IA32_THREAD_STALL MSRs are supported if set. Bit 14: Intel® Turbo Boost Max Technology 3.0 available. Bits 31 - 15: Reserved. Bits 03 - 00: Number of Interrupt Thresholds in Digital Thermal Sensor. Bits 31 - 04: Reserved. Bit 00: Hardware Coordination Feedback Capability (Presence of IA32_MPERF and IA32_APERF). The capability to provide a measure of delivered processor performance (since last reset of the counters), as a percentage of the expected processor performance when running at the TSC frequency. Bits 02 - 01: Reserved = 0. Bit 03: The processor supports performance-energy bias preference if CPUID.06H:ECX.SETBH[bit 3] is set and it also implies the presence of a new architectural MSR called IA32_ENERGY_PERF_BIAS (1B0H). Bits 31 - 04: Reserved = 0. Reserved = 0. EBX ECX EDX</td>
 	</tr>
 </table>
 
@@ -193,7 +185,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td colspan=2>Architectural Performance Monitoring Leaf</td>
 	</tr>
 	<tr>
-		<td colspan=2>0AH EAX Bits 07 - 00: Version ID of architectural performance monitoring. Bits 15 - 08: Number of general-purpose performance monitoring counter per logical processor. Bits 23 - 16: Bit width of general-purpose, performance monitoring counter. Bits 31 - 24: Length of EBX bit vector to enumerate architectural performance monitoring events. Bit 00: Core cycle event not available if 1. Bit 01: Instruction retired event not available if 1. Bit 02: Reference cycles event not available if 1. Bit 03: Last-level cache reference event not available if 1. Bit 04: Last-level cache misses event not available if 1. Bit 05: Branch instruction retired event not available if 1. Bit 06: Branch mispredict retired event not available if 1. Bits 31 - 07: Reserved = 0. Reserved = 0. Bits 04 - 00: Number of fixed-function performance counters (if Version ID > 1). Bits 12 - 05: Bit width of fixed-function performance counters (if Version ID > 1). Reserved = 0. EBX ECX EDX</td>
+		<td colspan=2>0AH EAX EBX Bits 07 - 00: Version ID of architectural performance monitoring. Bits 15 - 08: Number of general-purpose performance monitoring counter per logical processor. Bits 23 - 16: Bit width of general-purpose, performance monitoring counter. Bits 31 - 24: Length of EBX bit vector to enumerate architectural performance monitoring events. Bit 00: Core cycle event not available if 1. Bit 01: Instruction retired event not available if 1. Bit 02: Reference cycles event not available if 1. Bit 03: Last-level cache reference event not available if 1. Bit 04: Last-level cache misses event not available if 1. Bit 05: Branch instruction retired event not available if 1. Bit 06: Branch mispredict retired event not available if 1. Bits 31 - 07: Reserved = 0. Reserved = 0. Bits 04 - 00: Number of fixed-function performance counters (if Version ID > 1). Bits 12 - 05: Bit width of fixed-function performance counters (if Version ID > 1). Bits 14 - 13: Reserved = 0. Bit 15: AnyThread deprecation. Bits 31 - 16: Reserved = 0. ECX EDX</td>
 	</tr>
 	<tr>
 		<td colspan=2>Extended Topology Enumeration Leaf</td>
@@ -400,25 +392,14 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td>17H</td>
-		<td>NOTES: Leaf 17H output depends on the initial value in ECX. Bits 31 - 00: Reserved = 0. EAX Bits 31 - 00: Reserved = 0. EBX Bits 31 - 00: Reserved = 0. ECX Bits 31 - 00: Reserved = 0. EDX</td>
+		<td>NOTES: Leaf 17H output depends on the initial value in ECX. Bits 31 - 00: Reserved = 0. Bits 31 - 00: Reserved = 0. Bits 31 - 00: Reserved = 0. Bits 31 - 00: Reserved = 0. EAX EBX ECX EDX</td>
 	</tr>
 	<tr>
-		<td colspan=2>Unimplemented CPUID Leaf Functions</td>
+		<td colspan=2>Deterministic Address Translation Parameters Main Leaf (EAX = 18H, ECX = 0)</td>
 	</tr>
 	<tr>
-		<td>40000000H - 4FFFFFFFH</td>
-		<td>Invalid. No existing or future CPU will return processor identification or feature information if the initial EAX value is in the range 40000000H to 4FFFFFFFH.</td>
-	</tr>
-	<tr>
-		<td colspan=2>Extended Function CPUID Information</td>
-	</tr>
-	<tr>
-		<td></td>
-		<td>EBX ECX EDX Maximum Input Value for Extended Function CPUID Information. Reserved. Reserved. Reserved.</td>
-	</tr>
-	<tr>
-		<td></td>
-		<td>EBX ECX Extended Processor Signature and Feature Bits. Reserved. Bit 00: LAHF/SAHF available in 64-bit mode. Bits 04 - 01: Reserved. Bit 05: LZCNT. Bits 07 - 06: Reserved. Bit 08: PREFETCHW. Bits 31 - 09: Reserved.</td>
+		<td>18H</td>
+		<td>NOTES: Each sub-leaf enumerates a different address translation structure. If ECX contains an invalid sub-leaf index, EAX/EBX/ECX/EDX return 0. Sub-leaf index n is invalid if n exceeds the value that sub-leaf 0 returns in EAX. A sub-leaf index is also invalid if EDX[4:0] returns 0. Valid sub-leaves do not need to be contiguous or in any particular order. A valid sub-leaf may be in a higher input ECX value than an invalid sub-leaf or than a valid sub-leaf of a higher or lower-level struc- ture. * Some unified TLBs will allow a single TLB entry to satisfy data read/write and instruction fetches. Others will require separate entries (e.g., one loaded on data read/write and another loaded on an instruction fetch) . Please see the Intel® 64 and IA-32 Architectures Optimization Reference Manual for details of a particular product. ** Add one to the return value to get the result. EAX EBX ECX Bits 31 - 00: Reports the maximum input value of supported sub-leaf in leaf 18H. Bit 00: 4K page size entries supported by this structure. Bit 01: 2MB page size entries supported by this structure. Bit 02: 4MB page size entries supported by this structure. Bit 03: 1 GB page size entries supported by this structure. Bits 07 - 04: Reserved. Bits 10 - 08: Partitioning (0: Soft partitioning between the logical processors sharing this structure). Bits 15 - 11: Reserved. Bits 31 - 16: W = Ways of associativity. Bits 31 - 00: S = Number of Sets.</td>
 	</tr>
 </table>
 
@@ -430,7 +411,40 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td></td>
-		<td>EDX Bits 10 - 00: Reserved. Bit 11: SYSCALL/SYSRET available in 64-bit mode. Bits 19 - 12: Reserved = 0. Bit 20: Execute Disable Bit available. Bits 25 - 21: Reserved = 0. Bit 26: 1-GByte pages are available if 1. Bit 27: RDTSCP and IA32_TSC_AUX are available if 1. Bit 28: Reserved = 0. Bit 29: Intel® 64 Architecture available if 1. Bits 31 - 30: Reserved = 0.</td>
+		<td>EDX Bits 04 - 00: Translation cache type field. 00000b: Null (indicates this sub-leaf is not valid). 00001b: Data TLB. 00010b: Instruction TLB. 00011b: Unified TLB*. All other encodings are reserved. Bits 07 - 05: Translation cache level (starts at 1). Bit 08: Fully associative structure. Bits 13 - 09: Reserved. Bits 25- 14: Maximum number of addressable IDs for logical processors sharing this translation cache** Bits 31 - 26: Reserved.</td>
+	</tr>
+	<tr>
+		<td colspan=2>Deterministic Address Translation Parameters Sub-leaf (EAX = 18H, ECX ≥ 1)</td>
+	</tr>
+	<tr>
+		<td>18H</td>
+		<td>NOTES: Each sub-leaf enumerates a different address translation structure. If ECX contains an invalid sub-leaf index, EAX/EBX/ECX/EDX return 0. Sub-leaf index n is invalid if n exceeds the value that sub-leaf 0 returns in EAX. A sub-leaf index is also invalid if EDX[4:0] returns 0. Valid sub-leaves do not need to be contiguous or in any particular order. A valid sub-leaf may be in a higher input ECX value than an invalid sub-leaf or than a valid sub-leaf of a higher or lower-level struc- ture. * Some unified TLBs will allow a single TLB entry to satisfy data read/write and instruction fetches. Others will require separate entries (e.g., one loaded on data read/write and another loaded on an instruction fetch) . Please see the Intel® 64 and IA-32 Architectures Optimization Reference Manual for details of a particular product. ** Add one to the return value to get the result. EAX EBX ECX EDX Bits 31 - 00: Reserved. Bit 00: 4K page size entries supported by this structure. Bit 01: 2MB page size entries supported by this structure. Bit 02: 4MB page size entries supported by this structure. Bit 03: 1 GB page size entries supported by this structure. Bits 07 - 04: Reserved. Bits 10 - 08: Partitioning (0: Soft partitioning between the logical processors sharing this structure). Bits 15 - 11: Reserved. Bits 31 - 16: W = Ways of associativity. Bits 31 - 00: S = Number of Sets. Bits 04 - 00: Translation cache type field. 0000b: Null (indicates this sub-leaf is not valid). 0001b: Data TLB. 0010b: Instruction TLB. 0011b: Unified TLB*. All other encodings are reserved. Bits 07 - 05: Translation cache level (starts at 1). Bit 08: Fully associative structure. Bits 13 - 09: Reserved. Bits 25- 14: Maximum number of addressable IDs for logical processors sharing this translation cache** Bits 31 - 26: Reserved.</td>
+	</tr>
+	<tr>
+		<td colspan=2>Unimplemented CPUID Leaf Functions</td>
+	</tr>
+	<tr>
+		<td>40000000H - 4FFFFFFFH</td>
+		<td>Invalid. No existing or future CPU will return processor identification or feature information if the initial EAX value is in the range 40000000H to 4FFFFFFFH.</td>
+	</tr>
+</table>
+
+Table 3-8.  Information Returned by CPUID Instruction (Contd.)
+<table>
+	<tr>
+		<td><b>Initial EAX Value</b></td>
+		<td><b>Information Provided about the Processor</b></td>
+	</tr>
+	<tr>
+		<td colspan=2>Extended Function CPUID Information</td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>EBX ECX EDX Maximum Input Value for Extended Function CPUID Information. Reserved. Reserved. Reserved.</td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>EBX ECX EDX Extended Processor Signature and Feature Bits. Reserved. Bit 00: LAHF/SAHF available in 64-bit mode. Bits 04 - 01: Reserved. Bit 05: LZCNT. Bits 07 - 06: Reserved. Bit 08: PREFETCHW. Bits 31 - 09: Reserved. Bits 10 - 00: Reserved. Bit 11: SYSCALL/SYSRET available in 64-bit mode. Bits 19 - 12: Reserved = 0. Bit 20: Execute Disable Bit available. Bits 25 - 21: Reserved = 0. Bit 26: 1-GByte pages are available if 1. Bit 27: RDTSCP and IA32_TSC_AUX are available if 1. Bit 28: Reserved = 0. Bit 29: Intel® 64 Architecture available if 1. Bits 31 - 30: Reserved = 0.</td>
 	</tr>
 	<tr>
 		<td></td>
@@ -450,11 +464,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td></td>
-		<td>EBX ECX EDX Reserved = 0. Reserved = 0. Bits 07 - 00: Cache Line size in bytes. Bits 11 - 08: Reserved. Bits 15 - 12: L2 Associativity field *. Bits 31 - 16: Cache size in 1K units. Reserved = 0. NOTES: * L2 associativity field encodings: 00H - Disabled. 01H - Direct mapped. 02H - 2-way. 04H - 4-way. 06H - 8-way. 08H - 16-way. 0FH - Fully associative.</td>
-	</tr>
-	<tr>
-		<td></td>
-		<td>EBX ECX EDX Reserved = 0. Reserved = 0. Reserved = 0. Bits 07 - 00: Reserved = 0. Bit 08: Invariant TSC available if 1. Bits 31 - 09: Reserved = 0.</td>
+		<td>EBX ECX EDX Reserved = 0. Reserved = 0. Bits 07 - 00: Cache Line size in bytes. Bits 11 - 08: Reserved. Bits 15 - 12: L2 Associativity field *. Bits 31 - 16: Cache size in 1K units. Reserved = 0.</td>
 	</tr>
 </table>
 
@@ -466,20 +476,27 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td></td>
-		<td>EBX ECX EDX Linear/Physical Address size. Bits 07 - 00: #Physical Address Bits*. Bits 15 - 08: #Linear Address Bits. Bits 31 - 16: Reserved = 0. Reserved = 0. Reserved = 0. Reserved = 0. NOTES: *  If CPUID.80000008H:EAX[7:0] is supported, the maximum physical address number supported should come from this field.</td>
+		<td>NOTES: * L2 associativity field encodings: 00H - Disabled. 01H - Direct mapped. 02H - 2-way. 04H - 4-way. 06H - 8-way. 08H - 16-way. 0FH - Fully associative.</td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>Reserved = 0. Reserved = 0. Reserved = 0. Bits 07 - 00: Reserved = 0. Bit 08: Invariant TSC available if 1. Bits 31 - 09: Reserved = 0. EBX ECX EDX</td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>Linear/Physical Address size. Bits 07 - 00: #Physical Address Bits*. Bits 15 - 08: #Linear Address Bits. Bits 31 - 16: Reserved = 0. Reserved = 0. Reserved = 0. Reserved = 0. EBX ECX EDX NOTES: *  If CPUID.80000008H:EAX[7:0] is supported, the maximum physical address number supported should come from this field.</td>
 	</tr>
 </table>
 
 INPUT EAX = 0: Returns CPUID’s Highest Value for Basic Processor Information and the Vendor Identification String
-
 When CPUID executes with EAX set to 0, the processor returns the highest value the CPUID recognizes for
 returning basic processor information. The value is returned in the EAX register and is processor specific.
 
 A vendor identification string is also returned in EBX, EDX, and ECX. For Intel processors, the string is “Genuin-
 eIntel” and is expressed:
-EBX ← 756e6547h (* “Genu”, with G in the low eight bits of BL *)
-EDX ← 49656e69h (* “ineI”, with i in the low eight bits of DL *)
-ECX ← 6c65746eh (* “ntel”, with n in the low eight bits of CL *)
+EBX ← 756e6547h (\* “Genu”, with G in the low eight bits of BL \*)
+EDX ← 49656e69h (\* “ineI”, with i in the low eight bits of DL \*)
+ECX ← 6c65746eh (\* “ntel”, with n in the low eight bits of CL \*)
 
 INPUT EAX = 80000000H: Returns CPUID’s Highest Value for Extended Processor Information
 
@@ -488,12 +505,11 @@ nizes for returning extended processor information. The value is returned in the
 specific.
 
 IA32_BIOS_SIGN_ID Returns Microcode Update Signature
+
 For processors that support the microcode update facility, the IA32_BIOS_SIGN_ID MSR is loaded with the update
 signature whenever CPUID executes. The signature is returned in the upper DWORD. For details, see Chapter 9 in
 the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
-
 INPUT EAX = 01H: Returns Model, Family, Stepping Information
-
 When CPUID executes with EAX set to 01H, version information is returned in EAX (see Figure 3-6). For example:
 model, family, and processor type for the Intel Xeon processor 5100 series is as follows:
 
@@ -537,7 +553,6 @@ NOTE
 
 See Chapter 19 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1,
 for information on identifying earlier IA-32 processors.
-
 The Extended Family ID needs to be examined only when the Family ID is 0FH. Integrate the fields into a display
 using the following rule:
 
@@ -545,19 +560,21 @@ IF Family_ID ≠ 0FH
 
 THEN DisplayFamily = Family_ID;
 ELSE DisplayFamily = Extended_Family_ID + Family_ID;
-(* Right justify and zero-extend 4-bit field. *)
+(\* Right justify and zero-extend 4-bit field. \*)
 FI;
-(* Show DisplayFamily as HEX field. *)
+(\* Show DisplayFamily as HEX field. \*)
 The Extended Model ID needs to be examined only when the Family ID is 06H or 0FH. Integrate the field into a
 display using the following rule:
 
 IF (Family_ID = 06H or Family_ID = 0FH)
 THEN DisplayModel = (Extended_Model_ID « 4) + Model_ID;
-(* Right justify and zero-extend 4-bit field; display Model_ID as HEX field.*)
+(\* Right justify and zero-extend 4-bit field; display Model_ID as HEX field.\*)
 ELSE DisplayModel = Model_ID;
 FI;
-(* Show DisplayModel as HEX field. *)
+(\* Show DisplayModel as HEX field. \*)
+
 INPUT EAX = 01H: Returns Additional Information in EBX
+
 When CPUID executes with EAX set to 01H, additional information is returned to the EBX register:
 
 strings for IA-32 processors. More information about this field is provided later in this section.
@@ -569,7 +586,6 @@ Pentium 4 processor.
 processor during power up. This field was introduced in the Pentium 4 processor.
 
 INPUT EAX = 01H: Returns Feature Information in ECX and EDX
-
 When CPUID executes with EAX set to 01H, feature information is returned in ECX and EDX.
 Figure 3-7 and Table 3-10 show encodings for ECX.
 •
@@ -590,6 +606,7 @@ prior to using the feature. Software should not depend on future offerings retai
 </table>
 
 Figure 3-7.  Feature Information Returned in the ECX Register
+
 Table 3-10.  Feature Information Returned in the ECX Register
 <table>
 	<tr>
@@ -646,6 +663,15 @@ Table 3-10.  Feature Information Returned in the ECX Register
 		<td>9</td>
 		<td>SSSE3</td>
 		<td>A value of 1 indicates the presence of the Supplemental Streaming SIMD Extensions 3 (SSSE3). A value of 0 indicates the instruction extensions are not present in the processor.</td>
+	</tr>
+</table>
+
+Table 3-10.  Feature Information Returned in the ECX Register  (Contd.)
+<table>
+	<tr>
+		<td><b>Bit #</b></td>
+		<td><b>Mnemonic</b></td>
+		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>10</td>
@@ -741,15 +767,6 @@ Table 3-10.  Feature Information Returned in the ECX Register
 		<td>28</td>
 		<td>AVX</td>
 		<td>A value of 1 indicates the processor supports the AVX instruction extensions.</td>
-	</tr>
-</table>
-
-Table 3-10.  Feature Information Returned in the ECX Register  (Contd.)
-<table>
-	<tr>
-		<td><b>Bit #</b></td>
-		<td><b>Mnemonic</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>29</td>
@@ -900,7 +917,7 @@ Table 3-11.  More on Feature Information Returned in the EDX Register (Contd.)
 	<tr>
 		<td>21</td>
 		<td>DS</td>
-		<td>Debug Store. The processor supports the ability to write debug information into a memory resident buffer. This feature is used by the branch trace store (BTS) and precise event-based sampling (PEBS) facilities (see Chapter 23, “Introduction to Virtual-Machine Extensions,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C).</td>
+		<td>Debug Store. The processor supports the ability to write debug information into a memory resident buffer. This feature is used by the branch trace store (BTS) and processor event-based sampling (PEBS) facilities (see Chapter 23, “Introduction to Virtual-Machine Extensions,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C).</td>
 	</tr>
 	<tr>
 		<td>22</td>
@@ -1556,6 +1573,11 @@ Table 3-12.  Encoding of CPUID Leaf 2 Descriptors  (Contd.)
 		<td></td>
 	</tr>
 	<tr>
+		<td>FEH</td>
+		<td>General</td>
+		<td>CPUID leaf 2 does not report TLB descriptor information; use CPUID leaf 18H to query TLB and other address translation parameters.</td>
+	</tr>
+	<tr>
 		<td>FFH</td>
 		<td>General</td>
 		<td>CPUID leaf 2 does not report cache descriptor information, use CPUID leaf 4 to query cache parameters</td>
@@ -1601,9 +1623,9 @@ defined fields reported by deterministic cache parameters are documented in Tabl
 
 This Cache Size in Bytes
 
-= (Ways + 1) * (Partitions + 1) * (Line_Size + 1) * (Sets + 1)
+= (Ways + 1) \* (Partitions + 1) \* (Line_Size + 1) \* (Sets + 1)
 
-= (EBX[31:22] + 1) * (EBX[21:12] + 1) * (EBX[11:0] + 1) * (ECX + 1)
+= (EBX[31:22] + 1) \* (EBX[21:12] + 1) \* (EBX[11:0] + 1) \* (ECX + 1)
 
 The CPUID leaf 04H also reports data that can be used to derive the topology of processor cores in a physical
 package. This information is constant for all valid index values. Software can query the raw data reported by
@@ -1612,17 +1634,14 @@ Chapter 8, “Multiple-Processor Management,” in the Intel® 64 and IA-32 Arch
 Manual, Volume 3A.
 
 INPUT EAX = 05H: Returns MONITOR and MWAIT Features
-
 When CPUID executes with EAX set to 05H, the processor returns information about features available to
 MONITOR/MWAIT instructions. The MONITOR instruction is used for address-range monitoring in conjunction with
 MWAIT instruction. The MWAIT instruction optionally provides additional extensions for advanced power manage-
 ment. See Table 3-8.
 
 INPUT EAX = 06H: Returns Thermal and Power Management Features
-
 When CPUID executes with EAX set to 06H, the processor returns information about thermal and power manage-
 ment features. See Table 3-8.
-
 INPUT EAX = 07H: Returns Structured Extended Feature Enumeration Information
 When CPUID executes with EAX set to 07H and ECX = 0, the processor returns information about the maximum
 input value for sub-leaves that contain extended feature flags. See Table 3-8.
@@ -1630,12 +1649,12 @@ input value for sub-leaves that contain extended feature flags. See Table 3-8.
 When CPUID executes with EAX set to 07H and the input value of ECX is invalid (see leaf 07H entry in Table 3-8),
 the processor returns 0 in EAX/EBX/ECX/EDX. In subleaf 0, EAX returns the maximum input value of the highest
 leaf 7 sub-leaf, and EBX, ECX & EDX contain information of extended feature flags.
+
 INPUT EAX = 09H: Returns Direct Cache Access Information
 When CPUID executes with EAX set to 09H, the processor returns information about Direct Cache Access capabili-
 ties. See Table 3-8.
 
 INPUT EAX = 0AH: Returns Architectural Performance Monitoring Features
-
 When CPUID executes with EAX set to 0AH, the processor returns information about support for architectural
 performance monitoring capabilities. Architectural performance monitoring is supported if the version ID (see
 Table 3-8) is greater than Pn 0. See Table 3-8.
@@ -1646,6 +1665,7 @@ described in Chapter 23, “Introduction to Virtual-Machine Extensions,” in th
 Software Developer’s Manual, Volume 3C.
 
 INPUT EAX = 0BH: Returns Extended Topology Information
+
 When CPUID executes with EAX set to 0BH, the processor returns information about extended topology enumera-
 tion data. Software must detect the presence of CPUID leaf 0BH by verifying (a) the highest leaf index supported
 by CPUID is >= 0BH, and (b) CPUID.0BH:EBX[15:0] reports a non-zero value. See Table 3-8.
@@ -1667,7 +1687,6 @@ Execute CPUID.(EAX=0DH, ECX = i) to examine size and offset for sub-leaf i;
 FI;
 
 INPUT EAX = 0FH: Returns Intel Resource Director Technology (Intel RDT) Monitoring Enumeration Information
-
 When CPUID executes with EAX set to 0FH and ECX = 0, the processor returns information about the bit-vector
 representation of QoS monitoring resource types that are supported in the processor and maximum range of RMID
 values the processor can use to monitor of any supported resource types. Each bit, starting from bit 1, corresponds
@@ -1687,6 +1706,7 @@ ResID) that software must use to query QoS enforcement capability available for 
 When CPUID executes with EAX set to 10H and ECX = n (n >= 1, and is a valid ResID), the processor returns infor-
 mation about available classes of service and range of QoS mask MSRs that software can use to configure each
 class of services using capability bit masks in the QoS Mask registers, IA32_resourceType_Mask_n.
+
 INPUT EAX = 12H: Returns Intel SGX Enumeration Information
 When CPUID executes with EAX set to 12H and ECX = 0H, the processor returns information about Intel SGX capa-
 bilities. See Table 3-8.
@@ -1720,6 +1740,11 @@ INPUT EAX = 17H: Returns System-On-Chip Information
 When CPUID executes with EAX set to 17H, the processor returns information about the System-On-Chip Vendor
 Attribute Enumeration. See Table 3-8.
 
+INPUT EAX = 18H: Returns Deterministic Address Translation Parameters Information
+
+When CPUID executes with EAX set to 18H, the processor returns information about the Deterministic Address
+Translation Parameters. See Table 3-8.
+
 METHODS FOR RETURNING BRANDING INFORMATION
 
 Use the following techniques to access branding information:
@@ -1733,6 +1758,7 @@ Section: “Identification of Earlier IA-32 Processors” in Chapter 19 of the I
 ware Developer’s Manual, Volume 1.
 
 The Processor Brand String Method
+
 Figure 3-9 describes the algorithm used for detection of the brand string. Processor brand identification software
 should execute this algorithm on all Intel 64 and IA-32 processors.
 
@@ -1904,7 +1930,6 @@ IA-32 Architecture Compatibility
 CPUID is not supported in early models of the Intel486 processor or in any IA-32 processor earlier than the
 Intel486 processor.
 
-
 ### Operation
 
 ```java
@@ -2061,10 +2086,10 @@ CASE (EAX) OF
     BREAK;
     EAX = 14H:
         EAX ← Intel Processor Trace Enumeration Leaf; (* See Table 3-8. *)
+ 
         EBX ← Intel Processor Trace Enumeration Leaf; 
  
         ECX ← Intel Processor Trace Enumeration Leaf; 
- 
         EDX ← Intel Processor Trace Enumeration Leaf; 
     BREAK;
     EAX = 15H:
@@ -2077,19 +2102,27 @@ CASE (EAX) OF
     BREAK;
     EAX = 16H:
         EAX ← Processor Frequency Information Enumeration Leaf; (* See Table 3-8. *)
+ 
         EBX ← Processor Frequency Information Enumeration Leaf; 
  
         ECX ← Processor Frequency Information Enumeration Leaf; 
- 
         EDX ← Processor Frequency Information Enumeration Leaf; 
     BREAK;
     EAX = 17H:
         EAX ← System-On-Chip Vendor Attribute Enumeration Leaf; (* See Table 3-8. *)
+ 
         EBX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
  
         ECX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
- 
         EDX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
+    BREAK;
+        EAX = 18H:
+        EAX ← Deterministic Address Translation Parameters Enumeration Leaf; (* See Table 3-8. *)
+ 
+        EBX ← Deterministic Address Translation Parameters Enumeration Leaf; 
+ 
+        ECX ←Deterministic Address Translation Parameters Enumeration Leaf; 
+        EDX ← Deterministic Address Translation Parameters Enumeration Leaf; 
     BREAK;
     EAX = 80000000H:
         EAX ← Highest extended function input value understood by CPUID;
@@ -2155,15 +2188,15 @@ CASE (EAX) OF
     BREAK;
 ESAC;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Exceptions (All Operating Modes)
 
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 In earlier IA-32 processors that do not support the CPUID instruction, execution of the instruc-
-tion results in an invalid opcode (\#UD) exception being generated.
+tion results in an invalid opcode (<p>\#UD) exception being generated.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

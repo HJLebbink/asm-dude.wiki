@@ -1,10 +1,4 @@
-
-
-# MOVDQ2Q
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVDQ2Q - Move Quadword from XMM to MMX Technology Register
+<b>MOVDQ2Q</b> — Move Quadword from XMM to MMX Technology Register
 <table>
 	<tr>
 		<td><b>Opcode Instruction Description 64-Bit Op/ En Mode RM Valid Compat/ Leg Mode Valid F2 0F D6 /r MOVDQ2Q mm, xmm Move low quadword from xmm to mmx register.</b></td>
@@ -19,9 +13,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 Moves the low quadword from the source operand (second operand) to the destination operand (first operand). The
 source operand is an XMM register and the destination operand is an MMX technology register.
 
@@ -31,59 +23,47 @@ floating-point exception is pending, the exception is handled before the MOVDQ2Q
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-
 ### Operation
 
 ```java
 DEST ← SRC[63:0];
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 MOVDQ2Q:
 __m64 _mm_movepi64_pi64 ( __m128i a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CR0.EM[bit 2] = 1.
 If CR4.OSFXSR[bit 9] = 0.
 If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.
 If there is a pending x87 FPU exception.
-\#MF
-
+<p>\#MF
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

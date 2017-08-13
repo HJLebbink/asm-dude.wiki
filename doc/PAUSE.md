@@ -1,10 +1,4 @@
-
-
-# PAUSE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PAUSE - Spin Loop Hint
+<b>PAUSE</b> — Spin Loop Hint
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ PAUSE - Spin Loop Hint
 </table>
 
 
-
 ### Description
-
 Improves the performance of spin-wait loops. When executing a “spin-wait loop,” processors will suffer a severe
 performance penalty when exiting the loop because it detects a possible memory order violation. The PAUSE
 instruction provides a hint to the processor that the code sequence is a spin-wait loop. The processor uses this hint
@@ -64,17 +56,19 @@ no-op operation).
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 Execute_Next_Instruction(DELAY);
-Numeric Exceptions
+```
+#### Numeric Exceptions
+```java
 None.
 ```
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

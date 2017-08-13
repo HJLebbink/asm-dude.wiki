@@ -1,10 +1,4 @@
-
-
-# FINIT / FNINIT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FINIT / FNINIT - Initialize Floating-Point Unit
+<b>FINIT / FNINIT</b> — Initialize Floating-Point Unit
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -29,11 +23,9 @@ FINIT / FNINIT - Initialize Floating-Point Unit
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Sets the FPU control, status, tag, instruction pointer, and data pointer registers to their default states. The FPU
 control word is set to 037FH (round to nearest, all exceptions masked, 64-bit precision). The status word is cleared
 (no exception flags set, TOP is set to 0). The data registers in the register stack are left unchanged, but they are all
@@ -60,7 +52,6 @@ In the Intel387 math coprocessor, the FINIT/FNINIT instruction does not clear th
 
 This instruction affects only the x87 FPU. It does not affect the XMM and MXCSR registers.
 
-
 ### Operation
 
 ```java
@@ -71,48 +62,37 @@ FPUDataPointer ← 0;
 FPUInstructionPointer ← 0;
 FPULastInstructionOpcode ← 0;
 ```
-
 ### FPU Flags Affected
-
 
 C0, C1, C2, C3 set to 0.
 
-
 ### Floating-Point Exceptions
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

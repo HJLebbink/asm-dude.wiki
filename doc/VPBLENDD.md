@@ -1,10 +1,4 @@
-
-
-# VPBLENDD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPBLENDD -  Blend Packed Dwords
+<b>VPBLENDD</b> —  Blend Packed Dwords
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,26 +41,24 @@ VPBLENDD -  Blend Packed Dwords
 </table>
 
 
-
 ### Description
-
 Dword elements from the source operand (second operand) are conditionally written to the destination operand
 (first operand) depending on bits in the immediate operand (third operand). The immediate bits (bits 7:0) form a
 mask that determines whether the corresponding word in the destination is copied from the source. If a bit in the
 mask, corresponding to a word, is “1", then the word is copied, else the word is unchanged.
 
 VEX.128 encoded version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM register
+first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM register
 are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
 or a 256-bit memory location. The destination operand is a YMM register.
 
-
 ### Operation
 
+
+#### VPBLENDD (VEX.256 encoded version)
 ```java
-VPBLENDD (VEX.256 encoded version)
 IF (imm8[0] == 1) THEN DEST[31:0] ← SRC2[31:0]
 ELSE DEST[31:0] ← SRC1[31:0]
 IF (imm8[1] == 1) THEN DEST[63:32] ← SRC2[63:32]
@@ -83,7 +75,9 @@ IF (imm8[6] == 1) THEN DEST[223:192] ← SRC2[223:192]
 ELSE DEST[223:192] ← SRC1[223:192]
 IF (imm8[7] == 1) THEN DEST[255:224] ← SRC2[255:224]
 ELSE DEST[255:224] ← SRC1[255:224]
-VPBLENDD (VEX.128 encoded version)
+```
+#### VPBLENDD (VEX.128 encoded version)
+```java
 IF (imm8[0] == 1) THEN DEST[31:0] ← SRC2[31:0]
 ELSE DEST[31:0] ← SRC1[31:0]
 IF (imm8[1] == 1) THEN DEST[63:32] ← SRC2[63:32]
@@ -92,26 +86,23 @@ IF (imm8[2] == 1) THEN DEST[95:64] ← SRC2[95:64]
 ELSE DEST[95:64] ← SRC1[95:64]
 IF (imm8[3] == 1) THEN DEST[127:96] ← SRC2[127:96]
 ELSE DEST[127:96] ← SRC1[127:96]
-DEST[VLMAX-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPBLENDD:
 __m128i _mm_blend_epi32 (__m128i v1, __m128i v2, const int mask)
 VPBLENDD:
 __m256i _mm256_blend_epi32 (__m256i v1, __m256i v2, const int mask)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

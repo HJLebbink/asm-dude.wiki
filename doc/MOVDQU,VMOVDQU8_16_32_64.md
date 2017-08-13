@@ -1,10 +1,4 @@
-
-
-# MOVDQU,VMOVDQU8 / 16 / 32 / 64
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
+<b>MOVDQU,VMOVDQU8 / 16 / 32 / 64</b> — Move Unaligned Packed Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,133 +9,133 @@ MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
 	</tr>
 	<tr>
 		<td>F3 0F 6F /r MOVDQU xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Move unaligned packed integer values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>F3 0F 7F /r MOVDQU xmm2/m128, xmm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Move unaligned packed integer values from xmm1 to xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.F3.0F.WIG 6F /r VMOVDQU xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed integer values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.F3.0F.WIG 7F /r VMOVDQU xmm2/m128, xmm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed integer values from xmm1 to xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.F3.0F.WIG 6F /r VMOVDQU ymm1, ymm2/m256</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed integer values from ymm2/m256 to ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.F3.0F.WIG 7F /r VMOVDQU ymm2/m256, ymm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed integer values from ymm1 to ymm2/m256.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W0 6F /r VMOVDQU8 xmm1 {k1}{z}, xmm2/m128</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed byte integer values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F2.0F.W0 6F /r VMOVDQU8 ymm1 {k1}{z}, ymm2/m256</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed byte integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F2.0F.W0 6F /r VMOVDQU8 zmm1 {k1}{z}, zmm2/m512</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td></td>
 		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W0 7F /r VMOVDQU8 xmm2/m128 {k1}{z}, xmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed byte integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F2.0F.W0 7F /r VMOVDQU8 ymm2/m256 {k1}{z}, ymm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed byte integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F2.0F.W0 7F /r VMOVDQU8 zmm2/m512 {k1}{z}, zmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td></td>
 		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W1 6F /r VMOVDQU16 xmm1 {k1}{z}, xmm2/m128</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed word integer values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F2.0F.W1 6F /r VMOVDQU16 ymm1 {k1}{z}, ymm2/m256</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed word integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F2.0F.W1 6F /r VMOVDQU16 zmm1 {k1}{z}, zmm2/m512</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td></td>
 		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W1 7F /r VMOVDQU16 xmm2/m128 {k1}{z}, xmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed word integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F2.0F.W1 7F /r VMOVDQU16 ymm2/m256 {k1}{z}, ymm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Move unaligned packed word integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F2.0F.W1 7F /r VMOVDQU16 zmm2/m512 {k1}{z}, zmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td></td>
 		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W0 6F /r VMOVDQU32 xmm1 {k1}{z}, xmm2/mm128</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
@@ -158,77 +152,77 @@ MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W0 6F /r VMOVDQU32 ymm1 {k1}{z}, ymm2/m256</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W0 6F /r VMOVDQU32 zmm1 {k1}{z}, zmm2/m512</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W0 7F /r VMOVDQU32 xmm2/m128 {k1}{z}, xmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W0 7F /r VMOVDQU32 ymm2/m256 {k1}{z}, ymm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W0 7F /r VMOVDQU32 zmm2/m512 {k1}{z}, zmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W1 6F /r VMOVDQU64 xmm1 {k1}{z}, xmm2/m128</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed quadword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W1 6F /r VMOVDQU64 ymm1 {k1}{z}, ymm2/m256</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed quadword integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W1 6F /r VMOVDQU64 zmm1 {k1}{z}, zmm2/m512</td>
-		<td>FVM-RM</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move unaligned packed quadword integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W1 7F /r VMOVDQU64 xmm2/m128 {k1}{z}, xmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed quadword integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W1 7F /r VMOVDQU64 ymm2/m256 {k1}{z}, ymm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed quadword integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W1 7F /r VMOVDQU64 zmm2/m512 {k1}{z}, zmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move unaligned packed quadword integer values from zmm1 to zmm2/m512 using writemask k1.</td>
@@ -238,34 +232,39 @@ MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>MR</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM-RM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM-MR</td>
+		<td>D</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -274,9 +273,7 @@ MOVDQU,VMOVDQU8 / 16 / 32 / 64 - Move Unaligned Packed Integer Values
 </table>
 
 
-
 ### Description
-
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 EVEX encoded versions:
 
@@ -292,24 +289,24 @@ Moves 256 bits of packed integer values from the source operand (second operand)
 (first operand). This instruction can be used to load a YMM register from a 256-bit memory location, to store the
 contents of a YMM register into a 256-bit memory location, or to move data between two YMM registers.
 
-Bits (MAX_VL-1:256) of the destination register are zeroed.
+Bits (MAXVL-1:256) of the destination register are zeroed.
 
 128-bit versions:
 
 Moves 128 bits of packed integer values from the source operand (second operand) to the destination operand
 (first operand). This instruction can be used to load an XMM register from a 128-bit memory location, to store the
 contents of an XMM register into a 128-bit memory location, or to move data between two XMM registers.
-128-bit Legacy SSE version: Bits (MAX_VL-1:128) of the corresponding destination register remain unchanged.
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding destination register remain unchanged.
 
 When the source or destination operand is a memory operand, the operand may be unaligned to any alignment
 without causing a general-protection exception (\#GP) to be generated
-VEX.128 encoded version: Bits (MAX_VL-1:128) of the destination register are zeroed.
-
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination register are zeroed.
 
 ### Operation
 
+
+#### VMOVDQU8 (EVEX encoded versions, register-copy form)
 ```java
-VMOVDQU8 (EVEX encoded versions, register-copy form)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -324,8 +321,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU8 (EVEX encoded versions, store-form) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU8 (EVEX encoded versions, store-form)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -336,7 +335,9 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQU8 (EVEX encoded versions, load-form) 
+```
+#### VMOVDQU8 (EVEX encoded versions, load-form)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -351,8 +352,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU16 (EVEX encoded versions, register-copy form)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU16 (EVEX encoded versions, register-copy form)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -367,8 +370,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU16 (EVEX encoded versions, store-form) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU16 (EVEX encoded versions, store-form)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -379,7 +384,9 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQU16 (EVEX encoded versions, load-form) 
+```
+#### VMOVDQU16 (EVEX encoded versions, load-form)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -394,8 +401,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU32 (EVEX encoded versions, register-copy form)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU32 (EVEX encoded versions, register-copy form)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -410,8 +419,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU32 (EVEX encoded versions, store-form) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU32 (EVEX encoded versions, store-form)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -422,7 +433,9 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQU32 (EVEX encoded versions, load-form) 
+```
+#### VMOVDQU32 (EVEX encoded versions, load-form)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -437,8 +450,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU64 (EVEX encoded versions, register-copy form)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU64 (EVEX encoded versions, register-copy form)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -453,8 +468,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU64 (EVEX encoded versions, store-form) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU64 (EVEX encoded versions, store-form)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -464,7 +481,9 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVDQU64 (EVEX encoded versions, load-form) 
+```
+#### VMOVDQU64 (EVEX encoded versions, load-form)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -479,24 +498,30 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVDQU (VEX.256 encoded version, load - and register copy)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVDQU (VEX.256 encoded version, load - and register copy)
+```java
 DEST[255:0] ← SRC[255:0]
-DEST[MAX_VL-1:256] ← 0
-VMOVDQU (VEX.256 encoded version, store-form)
+DEST[MAXVL-1:256] ← 0
+```
+#### VMOVDQU (VEX.256 encoded version, store-form)
+```java
 DEST[255:0] ← SRC[255:0]
 VMOVDQU (VEX.128 encoded version)
 DEST[127:0] ← SRC[127:0]
-DEST[MAX_VL-1:128] ← 0
-VMOVDQU (128-bit load- and register-copy- form Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VMOVDQU (128-bit load- and register-copy- form Legacy SSE version)
+```java
 DEST[127:0] ← SRC[127:0]
-DEST[MAX_VL-1:128] (Unmodified)
-(V)MOVDQU (128-bit store-form version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### (V)MOVDQU (128-bit store-form version)
+```java
 DEST[127:0] ← SRC[127:0]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VMOVDQU16 __m512i _mm512_mask_loadu_epi16(__m512i s, __mmask32 k, void * sa); 
 VMOVDQU16 __m512i _mm512_maskz_loadu_epi16( __mmask32 k, void * sa); 
@@ -549,16 +574,15 @@ MOVDQU _mm256_storeu_si256(_m256i *p, __m256i a);
 MOVDQU __m128i _mm_loadu_si128 (__m128i * p);
 MOVDQU _mm_storeu_si128(__m128i *p, __m128i a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4;
 EVEX-encoded instruction, see Exceptions Type E4.nb.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

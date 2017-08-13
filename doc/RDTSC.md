@@ -1,10 +1,4 @@
-
-
-# RDTSC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDTSC - Read Time-Stamp Counter
+<b>RDTSC</b> — Read Time-Stamp Counter
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ RDTSC - Read Time-Stamp Counter
 </table>
 
 
-
 ### Description
-
 Reads the current value of the processor’s time-stamp counter (a 64-bit MSR) into the EDX:EAX registers. The EDX
 register is loaded with the high-order 32 bits of the MSR and the EAX register is loaded with the low-order 32 bits.
 (On processors that support the Intel 64 architecture, the high-order 32 bits of each of RAX and RDX are cleared.)
@@ -71,7 +63,6 @@ See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 2
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
-
 ### Operation
 
 ```java
@@ -81,44 +72,35 @@ IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0)
         #GP(0);
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the TSD flag in register CR4 is set.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

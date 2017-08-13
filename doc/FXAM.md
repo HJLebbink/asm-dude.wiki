@@ -1,10 +1,4 @@
-
-
-# FXAM
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FXAM - Examine Floating-Point
+<b>FXAM</b> — Examine Floating-Point
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FXAM - Examine Floating-Point
 </table>
 
 
-
 ### Description
-
 Examines the contents of the ST(0) register and sets the condition code flags C0, C2, and C3 in the FPU status word
 to indicate the class of value or number in the register (see the table below).
 
@@ -86,7 +78,6 @@ The C1 flag is set to the sign of the value in ST(0), regardless of whether the 
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -107,51 +98,40 @@ CASE (class of value or number in ST(0)) OF
     Denormal:
 ESAC;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Sign of value in ST(0).
 C0, C2, C3
 See Table 3-42.
 
-
 ### Floating-Point Exceptions
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

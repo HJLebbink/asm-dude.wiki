@@ -1,10 +1,4 @@
-
-
-# CLFLUSH
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CLFLUSH - Flush Cache Line
+<b>CLFLUSH</b> — Flush Cache Line
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ CLFLUSH - Flush Cache Line
 </table>
 
 
-
 ### Description
-
 Invalidates from every level of the cache hierarchy in the cache coherence domain the cache line that contains the
 linear address specified with the memory operand. If that cache line contains modified data at any level of the
 cache hierarchy, that data is written back to memory. The source operand is a byte memory location.
@@ -82,64 +74,58 @@ mented in the processor.
 
 CLFLUSH operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 Flush_Cache_Line(SRC);
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 CLFLUSH:
             void _mm_clflush(void const *p)
 1. Earlier versions of this manual specified that executions of the CLFLUSH instruction were ordered only by the MFENCE instruction. 
     All processors implementing the CLFLUSH instruction also order it relative to the other operations enumerated above.
 ```
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
-\#SS(0)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.CLFSH[bit 19] = 0.
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.CLFSH[bit 19] = 0.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in real address mode.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.CLFSH[bit 19] = 0.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# CMC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMC - Complement Carry Flag
+<b>CMC</b> — Complement Carry Flag
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,26 +36,22 @@ CMC - Complement Carry Flag
 </table>
 
 
-
 ### Description
-
 Complements the CF flag in the EFLAGS register. CMC operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
 ```java
 EFLAGS.CF[bit 0]← NOT EFLAGS.CF[bit 0];
 ```
-
 ### Flags Affected
-
 
 The CF flag contains the complement of its original value. The OF, ZF, SF, AF, and PF flags are unaffected.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

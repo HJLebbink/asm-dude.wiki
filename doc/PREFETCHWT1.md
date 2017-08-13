@@ -1,10 +1,4 @@
-
-
-# PREFETCHWT1
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PREFETCHWT1 - Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
+<b>PREFETCHWT1</b> — Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,9 +34,7 @@ PREFETCHWT1 - Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
 </table>
 
 
-
 ### Description
-
 Fetches the line of data from memory that contains the byte specified with the source operand to a location in the
 cache hierarchy specified by an intent to write hint (so that data is brought into ‘Exclusive’ state via a request for
 ownership) and a locality hint:
@@ -71,7 +63,6 @@ general instruction. It is ordered with respect to serializing instructions such
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -80,48 +71,37 @@ for exclusive/ownership is done if ‘State’ is 1. Note that the memory locati
 hint for the processor and may be skipped depending on implementation.
 Prefetch (m8, Level = 1, EXCLUSIVE=1);
 ```
-
 ### Flags Affected
-
 
 All flags are affected
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_prefetch( char const *, int hint= _MM_HINT_ET1);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

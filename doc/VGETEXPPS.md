@@ -1,10 +1,4 @@
-
-
-# VGETEXPPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VGETEXPPS - Convert Exponents of Packed SP FP Values to SP FP Values
+<b>VGETEXPPS</b> — Convert Exponents of Packed SP FP Values to SP FP Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VGETEXPPS - Convert Exponents of Packed SP FP Values to SP FP Values
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 42 /r VGETEXPPS xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Convert the exponent of packed single-precision floating-point values in the source operand to SP FP results representing unbiased integer exponents and stores the results in the destination register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 42 /r VGETEXPPS ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Convert the exponent of packed single-precision floating-point values in the source operand to SP FP results representing unbiased integer exponents and stores the results in the destination register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 42 /r VGETEXPPS zmm1 {k1}{z}, zmm2/m512/m32bcst{sae}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Convert the exponent of packed single-precision floating-point values in the source operand to SP FP results representing unbiased integer exponents and stores the results in the destination register.</td>
@@ -39,13 +33,15 @@ VGETEXPPS - Convert Exponents of Packed SP FP Values to SP FP Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VGETEXPPS - Convert Exponents of Packed SP FP Values to SP FP Values
 </table>
 
 
-
 ### Description
-
 Extracts the biased exponents from the normalized SP FP representation of each dword element of the source
 operand (the second operand) as unbiased signed integer value, or convert the denormal representation of input
 data to unbiased negative integer values. Each integer value of the unbiased exponent is converted to single-preci-
@@ -70,7 +64,7 @@ a 32-bit memory location.
 EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal repre-
-sentation). Special cases of input values are listed in Table 5-8.
+sentation). Special cases of input values are listed in Table 5-17.
 
 The formula is:
 GETEXP(x) = floor(log2(|x|))
@@ -80,7 +74,7 @@ Software usage of VGETEXPxx and VGETMANTxx instructions generally involve a comb
 and GETMANT operation (see VGETMANTPD). Thus VGETEXPxx instruction do not require software to handle SIMD
 FP exceptions.
 
-Table 5-8. VGETEXPPS/SS Special Cases
+Table 5-17. VGETEXPPS/SS Special Cases
 <table>
 	<tr>
 		<td><b></b></td>
@@ -441,7 +435,6 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 
 Figure 5-14.  VGETEXPPS Functionality On Normal Input values
 
-
 ### Operation
 
 ```java
@@ -496,8 +489,6 @@ ConvertExpSPFP(SRC[31:0])
         ELSE
                     // exponent value is correct
         {
-            Dst.fraction ← 0;
-                            // zero out fraction bits
             TMP[31:0] ← (Src.sign << 31) OR (Src.exp << 23) OR (Src.fraction) ;
         }
         TMP ← SAR(TMP, 23) ;
@@ -508,7 +499,9 @@ ConvertExpSPFP(SRC[31:0])
                             // Convert INT to Single-Precision FP number
     }
 }
-VGETEXPPS (EVEX encoded versions)
+```
+#### VGETEXPPS (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -532,11 +525,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VGETEXPPS __m512 _mm512_getexp_ps( __m512 a);
 VGETEXPPS __m512 _mm512_mask_getexp_ps(__m512 s, __mmask16 k, __m512 a);
@@ -551,15 +542,14 @@ VGETEXPPS __m128 _mm_getexp_ps(__m128 a);
 VGETEXPPS __m128 _mm_mask_getexp_ps(__m128 s, __mmask8 k, __m128 a);
 VGETEXPPS __m128 _mm_maskz_getexp_ps( __mmask8 k, __m128 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Denormal
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

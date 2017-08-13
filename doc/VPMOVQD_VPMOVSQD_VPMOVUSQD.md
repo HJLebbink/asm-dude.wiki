@@ -1,10 +1,4 @@
-
-
-# VPMOVQD / VPMOVSQD / VPMOVUSQD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
+<b>VPMOVQD / VPMOVSQD / VPMOVUSQD</b> — Down Convert QWord to DWord
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -57,22 +51,22 @@ VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 35 /r VPMOVQD ymm1/m256 {k1}{z}, zmm2</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 8 packed quad-word integers from zmm2 into 8 packed double-word integers in ymm1/m256 with truncation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 25 /r VPMOVSQD ymm1/m256 {k1}{z}, zmm2</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 8 packed signed quad-word integers from zmm2 into 8 packed signed double-word integers in ymm1/m256 using signed saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 15 /r VPMOVUSQD ymm1/m256 {k1}{z}, zmm2</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 8 packed unsigned quad-word integers from zmm2 into 8 packed unsigned double-word integers in ymm1/m256 using unsigned saturation subject to writemask k1.</td>
 	</tr>
@@ -81,13 +75,15 @@ VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>HVM</td>
+		<td>A</td>
+		<td>Half Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -96,9 +92,7 @@ VPMOVQD / VPMOVSQD / VPMOVUSQD - Down Convert QWord to DWord
 </table>
 
 
-
 ### Description
-
 VPMOVQW down converts 64-bit integer elements in the source operand (the second operand) into packed double-
 words using truncation. VPMOVSQW converts signed 64-bit integers into packed signed doublewords using signed
 saturation. VPMOVUSQW convert unsigned quad-word values into unsigned double-word values using unsigned
@@ -109,15 +103,15 @@ The source operand is a ZMM/YMM/XMM register. The destination operand is a YMM/X
 
 Down-converted doubleword elements are written to the destination operand (the first operand) from the least-
 significant doubleword. Doubleword elements of the destination operand are updated according to the writemask.
-Bits (MAX_VL-1:256/128/64) of the register destination are zeroed.
+Bits (MAXVL-1:256/128/64) of the register destination are zeroed.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPMOVQD instruction (EVEX encoded version) reg-reg form
 ```java
-VPMOVQD instruction (EVEX encoded version) reg-reg form
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -130,8 +124,10 @@ VPMOVQD instruction (EVEX encoded version) reg-reg form
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVQD instruction (EVEX encoded version) memory form
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVQD instruction (EVEX encoded version) memory form
+```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -142,7 +138,9 @@ VPMOVQD instruction (EVEX encoded version) memory form
             ELSE *DEST[i+31:i] remains unchanged*
         FI;
     ENDFOR
-VPMOVSQD instruction (EVEX encoded version) reg-reg form
+```
+#### VPMOVSQD instruction (EVEX encoded version) reg-reg form
+```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -159,8 +157,10 @@ VPMOVSQD instruction (EVEX encoded version) reg-reg form
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVSQD instruction (EVEX encoded version) memory form
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVSQD instruction (EVEX encoded version) memory form
+```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -171,7 +171,9 @@ VPMOVSQD instruction (EVEX encoded version) memory form
                             ; merging-masking
         FI;
     ENDFOR
-VPMOVUSQD instruction (EVEX encoded version) reg-reg form
+```
+#### VPMOVUSQD instruction (EVEX encoded version) reg-reg form
+```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -188,8 +190,10 @@ VPMOVUSQD instruction (EVEX encoded version) reg-reg form
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVUSQD instruction (EVEX encoded version) memory form
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVUSQD instruction (EVEX encoded version) memory form
+```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
         i ← j * 32
@@ -200,7 +204,9 @@ VPMOVUSQD instruction (EVEX encoded version) memory form
                             ; merging-masking
         FI;
     ENDFOR
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPMOVQD __m256i _mm512_cvtepi64_epi32( __m512i a);
 VPMOVQD __m256i _mm512_mask_cvtepi64_epi32(__m256i s, __mmask8 k, __m512i a);
 VPMOVQD __m256i _mm512_maskz_cvtepi64_epi32( __mmask8 k, __m512i a);
@@ -238,15 +244,14 @@ VPMOVQD __m128i _mm_mask_cvtepi64_epi32(__m128i a, __mmask8 k, __m128i b);
 VPMOVQD __m128i _mm_maskz_cvtepi64_epi32( __mmask8 k, __m128i b);
 VPMOVQD void _mm_mask_cvtepi64_storeu_epi32(void * , __mmask8 k, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E6.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# Jcc
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-Jcc - Jump if Condition Is Met
+<b>Jcc</b> — Jump if Condition Is Met
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -827,9 +821,7 @@ Jcc - Jump if Condition Is Met
 </table>
 
 
-
 ### Description
-
 Checks the state of one or more of the status flags in the EFLAGS register (CF, OF, PF, SF, and ZF) and, if the flags
 are in the specified state (condition), performs a jump to the target instruction specified by the destination
 operand. A condition code (cc) is associated with each instruction to indicate the condition being tested for. If the
@@ -864,15 +856,14 @@ BEYOND:
 The JRCXZ, JECXZ and JCXZ instructions differ from other Jcc instructions because they do not check status flags.
 Instead, they check RCX, ECX or CX for 0. The register checked is determined by the address-size attribute. These
 instructions are useful when used at the beginning of a loop that terminates with a conditional loop instruction
-(such as LOOPNE). They can be used to prevent an instruction sequence from entering a loop when RCX, ECX or CX
-is 0. This would cause the loop to execute 264, 232 or 64K times (not zero times).
+(such as LOOPNE). They can be used to prevent an instruction sequence from entering a loop when RCX, ECX or
+CX is 0. This would cause the loop to execute 264, 232 or 64K times (not zero times).
 
 All conditional jumps are converted to code fetches of one or two cache lines, regardless of jump address or cache-
 ability.
 
 In 64-bit mode, operand size is fixed at 64 bits. JMP Short is RIP = RIP + 8-bit offset sign extended to 64 bits. JMP
 Near is RIP = RIP + 32-bit offset sign extended to 64-bits.
-
 
 ### Operation
 
@@ -894,48 +885,39 @@ IF condition
     FI;
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the offset being jumped to is beyond the limits of the CS segment.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
 tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in real address mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

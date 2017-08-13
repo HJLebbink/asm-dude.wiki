@@ -1,10 +1,4 @@
-
-
-# FPREM1
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FPREM1 - Partial Remainder
+<b>FPREM1</b> — Partial Remainder
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FPREM1 - Partial Remainder
 </table>
 
 
-
 ### Description
-
 Computes the IEEE remainder obtained from dividing the value in the ST(0) register (the dividend) by the value in
 the ST(1) register (the divisor or modulus), and stores the result in ST(0). The remainder represents the following
 value:
@@ -96,8 +88,8 @@ Table 3-32.  FPREM1 Results
 
 NOTES:
 F Means finite floating-point value.
-* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
-** Indicates floating-point zero-divide (\#Z) exception.
+\* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
+\*\* Indicates floating-point zero-divide (\#Z) exception.
 
 When the result is 0, its sign is the same as that of the dividend. When the modulus is ∞, the result is equal to the
 value in ST(0).
@@ -122,7 +114,6 @@ because it locates the original angle in the correct one of eight sectors of the
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -140,9 +131,7 @@ IF D < 64
         ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2(D − N)); 
 FI;
 ```
-
 ### FPU Flags Affected
-
 
 C0
 Set to bit 2 (Q2) of the quotient.
@@ -153,51 +142,42 @@ Set to 0 if reduction complete; set to 1 if incomplete.
 C3
 Set to bit 1 (Q1) of the quotient.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value, modulus (divisor) is 0, dividend is ∞, or unsupported
 format.
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#U
+<p>\#U
 Result is too small for destination format.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

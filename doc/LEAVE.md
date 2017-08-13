@@ -1,10 +1,4 @@
-
-
-# LEAVE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LEAVE - High Level Procedure Exit
+<b>LEAVE</b> — High Level Procedure Exit
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ LEAVE - High Level Procedure Exit
 </table>
 
 
-
 ### Description
-
 Releases the stack frame set up by an earlier ENTER instruction. The LEAVE instruction copies the frame pointer (in
 the EBP register) into the stack pointer register (ESP), which releases the stack space allocated to the stack frame.
 The old frame pointer (the frame pointer for the calling procedure that was saved by the ENTER instruction) is then
@@ -74,7 +66,6 @@ ware Developer’s Manual, Volume 1, for detailed information on the use of the 
 
 In 64-bit mode, the instruction’s default operation size is 64 bits; 32-bit operation cannot be encoded. See the
 summary chart at the beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -95,62 +86,53 @@ IF OperandSize = 32
         THEN BP ← Pop(); FI;
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#SS(0)
+<p>\#SS(0)
 If the EBP register points to a location that is not within the limits of the current stack
 segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the EBP register points to a location outside of the effective address space from 0 to FFFFH.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the EBP register points to a location outside of the effective address space from 0 to FFFFH.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

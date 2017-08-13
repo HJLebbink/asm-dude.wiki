@@ -1,10 +1,4 @@
-
-
-# FCHS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FCHS - Change Sign
+<b>FCHS</b> — Change Sign
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FCHS - Change Sign
 </table>
 
 
-
 ### Description
-
 Complements the sign bit of ST(0). This operation changes a positive value into a negative value of equal magni-
 tude or vice versa. The following table shows the results obtained when changing the sign of various classes of
 numbers.
@@ -66,60 +58,48 @@ Table 3-20.  FCHS Results
 	</tr>
 </table>
 
-* F means finite floating-point value.
+\* F means finite floating-point value.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
 ```java
 SignBit(ST(0)) ← NOT (SignBit(ST(0)));
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

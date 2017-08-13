@@ -1,10 +1,4 @@
-
-
-# WBINVD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-WBINVD - Write Back and Invalidate Cache
+<b>WBINVD</b> — Write Back and Invalidate Cache
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ WBINVD - Write Back and Invalidate Cache
 </table>
 
 
-
 ### Description
-
 Writes back all modified cache lines in the processor’s internal cache to main memory and invalidates (flushes) the
 internal caches. The instruction then issues a special-function bus cycle that directs external caches to also write
 back modified data and another bus cycle to indicate that the external caches should be invalidated.
@@ -72,7 +64,6 @@ The WBINVD instruction is implementation dependent, and its function may be impl
 Intel 64 and IA-32 processors. The instruction is not supported on IA-32 processors earlier than the Intel486
 processor.
 
-
 ### Operation
 
 ```java
@@ -82,42 +73,33 @@ SignalWriteBack(ExternalCaches);
 SignalFlush(ExternalCaches);
 Continue; (* Continue execution *)
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 WBINVD cannot be executed at the virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

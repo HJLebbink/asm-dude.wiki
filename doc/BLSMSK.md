@@ -1,10 +1,4 @@
-
-
-# BLSMSK
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BLSMSK -  Get Mask Up to Lowest Set Bit
+<b>BLSMSK</b> —  Get Mask Up to Lowest Set Bit
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -47,16 +41,13 @@ BLSMSK -  Get Mask Up to Lowest Set Bit
 </table>
 
 
-
 ### Description
-
 Sets all the lower bits of the destination operand to “1” up to and including lowest set bit (=1) in the source
 operand. If source operand is zero, BLSMSK sets all bits of the destination operand to 1 and also sets CF to 1.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
 attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -71,32 +62,27 @@ ELSE
 FI
 DEST ← temp;
 ```
-
 ### Flags Affected
-
 
 SF is updated based on the result. CF is set if the source if zero. ZF and OF flags are cleared. AF and PF flag are
 undefined.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BLSMSK:
 unsigned __int32 _blsmsk_u32(unsigned __int32 src);
 BLSMSK:
 unsigned __int64 _blsmsk_u64(unsigned __int64 src);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

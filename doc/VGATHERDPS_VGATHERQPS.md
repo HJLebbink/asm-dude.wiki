@@ -1,10 +1,4 @@
-
-
-# VGATHERDPS / VGATHERQPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VGATHERDPS / VGATHERQPS -  Gather Packed SP FP values Using Signed Dword/Qword Indices
+<b>VGATHERDPS / VGATHERQPS</b> —  Gather Packed SP FP values Using Signed Dword/Qword Indices
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,28 +9,28 @@ VGATHERDPS / VGATHERQPS -  Gather Packed SP FP values Using Signed Dword/Qword I
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W0 92 /r VGATHERDPS xmm1, vm32x, xmm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using dword indices specified in vm32x, gather single-preci- sion FP values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W0 93 /r VGATHERQPS xmm1, vm64x, xmm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using qword indices specified in vm64x, gather single-preci- sion FP values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W0 92 /r VGATHERDPS ymm1, vm32y, ymm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using dword indices specified in vm32y, gather single-preci- sion FP values from memory conditioned on mask specified by ymm2. Conditionally gathered elements are merged into ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W0 93 /r VGATHERQPS xmm1, vm64y, xmm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using qword indices specified in vm64y, gather single-preci- sion FP values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
@@ -61,9 +55,7 @@ VGATHERDPS / VGATHERQPS -  Gather Packed SP FP values Using Signed Dword/Qword I
 </table>
 
 
-
 ### Description
-
 The instruction conditionally loads up to 4 or 8 single-precision floating-point values from memory addresses spec-
 ified by the memory operand (the second operand) and using dword indices. The memory operand uses the VSIB
 form of the SIB byte to specify a general purpose register operand as the common base, a vector register for an
@@ -137,7 +129,6 @@ The scaled index may require more bits to represent than the address bits used b
 bit mode, if the scale is greater than one).  In this case, the most significant bits beyond the number of address
 bits are ignored.
 
-
 ### Operation
 
 ```java
@@ -147,7 +138,9 @@ VINDEX: the vector index register encoded by VSIB addressing;
 SCALE: scale factor encoded by SIB:[7:6];
 DISP: optional 1, 4 byte displacement;
 MASK ← SRC3;
-VGATHERDPS (VEX.128 version)
+```
+#### VGATHERDPS (VEX.128 version)
+```java
 FOR j← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -156,7 +149,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
 FOR j← 0 to 3 
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX[i+31:i])*SCALE + DISP;
@@ -165,9 +158,11 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-DEST[VLMAX-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VGATHERQPS (VEX.128 version)
+```
+#### VGATHERQPS (VEX.128 version)
+```java
 FOR j← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -176,7 +171,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
 FOR j← 0 to 1 
     k ← j * 64;
     i ← j * 32;
@@ -187,9 +182,11 @@ FOR j← 0 to 1
     MASK[i +31:i] ← 0;
 ENDFOR
 MASK[127:64] ← 0;
-DEST[VLMAX-1:64] ← 0;
+DEST[MAXVL-1:64] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VGATHERDPS (VEX.256 version)
+```
+#### VGATHERDPS (VEX.256 version)
+```java
 FOR j← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -207,7 +204,9 @@ FOR j← 0 to 7
     MASK[i +31:i] ← 0;
 ENDFOR
 (non-masked elements of the mask register have the content of respective element  cleared)
-VGATHERQPS (VEX.256 version)
+```
+#### VGATHERQPS (VEX.256 version)
+```java
 FOR j← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
@@ -225,13 +224,11 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
-DEST[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VGATHERDPS:
 __m128 _mm_i32gather_ps (float const * base, __m128i index, const int scale);
@@ -252,13 +249,12 @@ VGATHERQPS:
 __m128 _mm256_mask_i64gather_ps (__m128 src, float const * base, __m256i index, __m128 mask, const int 
 scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
+See Exceptions Type 12.
 
-See Exceptions Type 12
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

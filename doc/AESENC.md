@@ -1,10 +1,4 @@
-
-
-# AESENC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AESENC - Perform One Round of an AES Encryption Flow
+<b>AESENC</b> — Perform One Round of an AES Encryption Flow
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ AESENC - Perform One Round of an AES Encryption Flow
 </table>
 
 
-
 ### Description
-
 This instruction performs a single round of an AES encryption flow using a round key from the second source
 operand, operating on 128-bit data (state) from the first source operand, and store the result in the destination
 operand.
@@ -65,48 +57,47 @@ Use the AESENC instruction for all but the last encryption rounds. For the last 
 CLAST instruction.
 
 128-bit Legacy SSE version: The first source operand and the destination operand are the same and must be an
-XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (VLMAX-
+XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-
 1:128) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
-source operand can be an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the destination YMM
+source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM
 register are zeroed.
-
 
 ### Operation
 
+
+#### AESENC
 ```java
-AESENC 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← ShiftRows( STATE );
 STATE ← SubBytes( STATE );
 STATE ← MixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
-DEST[VLMAX-1:128] (Unmodified)
-VAESENC 
-STATE ← SRC1;
-RoundKey ← SRC2;
-STATE ← ShiftRows( STATE );
-STATE ← SubBytes( STATE );
-STATE ← MixColumns( STATE );
-DEST[127:0] ← STATE XOR RoundKey;
-DEST[VLMAX-1:128] ← 0
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
+#### VAESENC
+```java
+STATE ← SRC1;
+RoundKey ← SRC2;
+STATE ← ShiftRows( STATE );
+STATE ← SubBytes( STATE );
+STATE ← MixColumns( STATE );
+DEST[127:0] ← STATE XOR RoundKey;
+DEST[MAXVL-1:128] ← 0
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)AESENC:
 __m128i _mm_aesenc (__m128i, __m128i)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

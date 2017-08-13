@@ -1,10 +1,4 @@
-
-
-# PCMPISTRM
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PCMPISTRM -  Packed Compare Implicit Length Strings, Return Mask
+<b>PCMPISTRM</b> —  Packed Compare Implicit Length Strings, Return Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ PCMPISTRM -  Packed Compare Implicit Length Strings, Return Mask
 </table>
 
 
-
 ### Description
-
 The instruction compares data from two strings based on the encoded value in the imm8 byte (see Section 4.1,
 “Imm8 Control Byte Operation for PCMPESTRI / PCMPESTRM / PCMPISTRI / PCMPISTRM”) generating a mask
 stored to XMM0.
@@ -72,7 +64,7 @@ SFlag – Set if any byte/word of xmm1 is null, reset otherwise
 OFlag – IntRes2[0]
 AFlag – Reset
 PFlag – Reset
-Note: In VEX.128 encoded versions, bits (VLMAX-1:128) of XMM0 are zeroed. VEX.vvvv is reserved and must be
+Note: In VEX.128 encoded versions, bits (MAXVL-1:128) of XMM0 are zeroed. VEX.vvvv is reserved and must be
 1111b, VEX.L must be 0, otherwise the instruction will \#UD.
 
 Effective Operand Size
@@ -118,18 +110,17 @@ int     _mm_cmpistrs (__m128i a, __m128i b, const int mode);
 
 int     _mm_cmpistrz (__m128i a, __m128i b, const int mode);
 
-
 ### SIMD Floating-Point Exceptions
-
 
 None.
 
-
 ### Other Exceptions
 
-
-See Exceptions Type 4; additionally, this instruction does not cause \#GP if the memory operand is not aligned to 16
+See Exceptions Type 4; additionally, this instruction does not cause <p>\#GP if the memory operand is not aligned to 16
 Byte boundary, and
-\#UD
+<p>\#UD
 If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

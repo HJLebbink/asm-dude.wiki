@@ -1,10 +1,4 @@
-
-
-# VSCATTERDPS / VSCATTERDPD / VSCATTERQPS / VSCATTERQPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VSCATTERDPS / VSCATTERDPD / VSCATTERQPS / VSCATTERQPD - Scatter Packed Single, Packed
+<b>VSCATTERDPS / VSCATTERDPD / VSCATTERQPS / VSCATTERQPD</b> — Scatter Packed Single, Packed
 Double with Signed Dword and Qword Indices
 <table>
 	<tr>
@@ -16,84 +10,84 @@ Double with Signed Dword and Qword Indices
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 A2 /vsib VSCATTERDPS vm32x {k1}, xmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed dword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 A2 /vsib VSCATTERDPS vm32y {k1}, ymm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed dword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 A2 /vsib VSCATTERDPS vm32z {k1}, zmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed dword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 A2 /vsib VSCATTERDPD vm32x {k1}, xmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed dword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 A2 /vsib VSCATTERDPD vm32x {k1}, ymm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed dword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 A2 /vsib VSCATTERDPD vm32y {k1}, zmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed dword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 A3 /vsib VSCATTERQPS vm64x {k1}, xmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 A3 /vsib VSCATTERQPS vm64y {k1}, xmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 A3 /vsib VSCATTERQPS vm64z {k1}, ymm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, scatter single-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 A3 /vsib VSCATTERQPD vm64x {k1}, xmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 A3 /vsib VSCATTERQPD vm64y {k1}, ymm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 A3 /vsib VSCATTERQPD vm64z {k1}, zmm1</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, scatter double-precision floating-point values to memory using writemask k1.</td>
@@ -103,13 +97,15 @@ Double with Signed Dword and Qword Indices
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -118,9 +114,7 @@ Double with Signed Dword and Qword Indices
 </table>
 
 
-
 ### Description
-
 Stores up to 16 elements (or 8 elements) in doubleword/quadword vector zmm1 to the memory locations pointed
 by base address BASE_ADDR and index vector VINDEX, with scale SCALE. The elements are specified via the VSIB
 (i.e., the index register is a vector register, holding packed indices). Elements will only be stored if their corre-
@@ -168,14 +162,13 @@ instruction, the new instruction will be executed, and the scatter will not comp
 Note that the presence of VSIB byte is enforced in this instruction. Hence, the instruction will \#UD fault if
 ModRM.rm is different than 100b.
 
-This instruction has special disp8*N and alignment rules. N is considered to be the size of a single vector element.
+This instruction has special disp8\*N and alignment rules. N is considered to be the size of a single vector element.
 
 The scaled index may require more bits to represent than the address bits used by the processor (e.g., in 32-bit
 mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address bits are
 ignored.
 
-The instruction will \#UD fault if the k0 mask register is specified
-
+The instruction will \#UD fault if the k0 mask register is specified.
 
 ### Operation
 
@@ -184,7 +177,9 @@ BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
 DISP is the optional 1, 2 or 4 byte displacement
-VSCATTERDPS (EVEX encoded versions)
+```
+#### VSCATTERDPS (EVEX encoded versions)
+```java
 (KL, VL)= (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -195,7 +190,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-VSCATTERDPD (EVEX encoded versions)
+```
+#### VSCATTERDPD (EVEX encoded versions)
+```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -207,7 +204,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-VSCATTERQPS (EVEX encoded versions)
+```
+#### VSCATTERQPS (EVEX encoded versions)
+```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -219,7 +218,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-VSCATTERQPD (EVEX encoded versions)
+```
+#### VSCATTERQPD (EVEX encoded versions)
+```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -231,9 +232,7 @@ FOR j ← 0 TO KL-1
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VSCATTERDPD void _mm512_i32scatter_pd(void * base, __m256i vdx, __m512d a, int scale);
 VSCATTERDPD void _mm512_mask_i32scatter_pd(void * base, __mmask8 k, __m256i vdx, __m512d a, int scale);
@@ -260,13 +259,12 @@ VSCATTERQPD void _mm_mask_i64scatter_pd(void * base, __mmask8 k, __m128i vdx, __
 VSCATTERQPS void _mm_i64scatter_ps(void * base, __m128i vdx, __m128 a, int scale);
 VSCATTERQPS void _mm_mask_i64scatter_ps(void * base, __mmask8 k, __m128i vdx, __m128 a, int scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Overflow, Underflow, Precision, Denormal
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E12.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# RSM
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RSM - Resume from System Management Mode
+<b>RSM</b> — Resume from System Management Mode
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ RSM - Resume from System Management Mode
 </table>
 
 
-
 ### Description
-
 Returns program control from system management mode (SMM) to the application program or operating-system
 procedure that was interrupted when the processor received an SMM interrupt. The processor’s state is restored
 from the dump created upon entering SMM. If the processor detects invalid state information during state restora-
@@ -64,7 +56,6 @@ The SMM state map used by RSM supports resuming processor context for non-64-bit
 See Chapter 34, “System Management Mode,” in the Intel® 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 3C, for more information about SMM and the behavior of the RSM instruction.
 
-
 ### Operation
 
 ```java
@@ -76,39 +67,30 @@ IF (IA-32e mode supported) or (CPUID DisplayFamily_DisplayModel = 06H_0CH )
         ProcessorState ← Restore(SMMDump(Non-32-Bit-Mode SMM STATE MAP));
 FI
 ```
-
 ### Flags Affected
-
 
 All.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If an attempt is made to execute this instruction when the processor is not in SMM.
 If the LOCK prefix is used.
 
-
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

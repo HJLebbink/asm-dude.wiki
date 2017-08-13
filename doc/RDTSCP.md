@@ -1,10 +1,4 @@
-
-
-# RDTSCP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDTSCP - Read Time-Stamp Counter and Processor ID
+<b>RDTSCP</b> — Read Time-Stamp Counter and Processor ID
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ RDTSCP - Read Time-Stamp Counter and Processor ID
 </table>
 
 
-
 ### Description
-
 Reads the current value of the processor’s time-stamp counter (a 64-bit MSR) into the EDX:EAX registers and also
 reads the value of the IA32_TSC_AUX MSR (address C0000103H) into the ECX register. The EDX register is loaded
 with the high-order 32 bits of the IA32_TSC MSR; the EAX register is loaded with the low-order 32 bits of the
@@ -66,7 +58,6 @@ See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 2
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
-
 ### Operation
 
 ```java
@@ -78,47 +69,38 @@ IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0)
         #GP(0);
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the TSD flag in register CR4 is set.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

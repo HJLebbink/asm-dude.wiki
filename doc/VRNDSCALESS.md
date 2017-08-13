@@ -1,10 +1,4 @@
-
-
-# VRNDSCALESS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction Bits
+<b>VRNDSCALESS</b> — Round Scalar Float32 Value To Include A Given Number Of Fraction Bits
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +9,7 @@ VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction B
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F3A.W0 0A /r ib VRNDSCALESS xmm1 {k1}{z}, xmm2, xmm3/m32{sae}, imm8</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Rounds scalar single-precision floating-point value in xmm3/m32 to a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register under writemask.</td>
@@ -25,13 +19,15 @@ VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction B
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -40,16 +36,14 @@ VRNDSCALESS - Round Scalar Float32 Value To Include A Given Number Of Fraction B
 </table>
 
 
-
 ### Description
-
 Rounds the single-precision floating-point value in the low doubleword element of the second source operand (the
 third operand) by the rounding mode specified in the immediate operand (see Figure 5-29) and places the result in
 the corresponding element of the destination operand (the first operand) according to the writemask. The double-
 word elements at bits 127:32 of the destination are copied from the first source operand (the second operand).
 
 The destination and first source operands are XMM registers, the 2nd source operand can be an XMM register or
-memory location. Bits MAX_VL-1:128 of the destination register are cleared.
+memory location. Bits MAXVL-1:128 of the destination register are cleared.
 
 The rounding process rounds the input to an integral value, plus number bits of fraction that are specified by
 imm8[7:4] (to be included in the result) and returns the result as a single-precision floating-point value.
@@ -69,12 +63,12 @@ rounding.
 The sign of the result of this instruction is preserved, including the sign of zero.
 
 The formula of the operation for VRNDSCALESS is
-ROUND(x) = 2-M*Round_to_INT(x*2M, round_ctrl),
+ROUND(x) = 2-M\*Round_to_INT(x\*2M, round_ctrl),
 
 round_ctrl = imm[3:0];
 
 M=imm[7:4];
-The operation of x*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
+The operation of x\*2M is computed as if the exponent range is unlimited (i.e. no overflow ever occurs).
 
 VRNDSCALESS is a more general form of the VEX-encoded VROUNDSS instruction. In VROUNDSS, the formula of
 the operation on each element is
@@ -86,8 +80,7 @@ round_ctrl = imm[3:0];
 EVEX encoded version: The source operand is a XMM register or a 32-bit memory location. The destination operand
 is a XMM register.
 
-Handling of special case of input values are listed in Table 5-22.
-
+Handling of special case of input values are listed in Table 5-31.
 
 ### Operation
 
@@ -134,11 +127,9 @@ IF k1[0] or *no writemask*
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAX_VL-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRNDSCALESS __m128 _mm_roundscale_ss ( __m128 a, __m128 b, int imm);
 VRNDSCALESS __m128 _mm_roundscale_round_ss ( __m128 a, __m128 b, int imm, int sae);
@@ -147,15 +138,14 @@ VRNDSCALESS __m128 _mm_mask_roundscale_round_ss (__m128 s, __mmask8 k, __m128 a,
 VRNDSCALESS __m128 _mm_maskz_roundscale_ss ( __mmask8 k, __m128 a, __m128 b, int imm);
 VRNDSCALESS __m128 _mm_maskz_roundscale_round_ss ( __mmask8 k, __m128 a, __m128 b, int imm, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
 
 If SPE is enabled, precision exception is not reported (regardless of MXCSR exception mask).
 
-
 ### Other Exceptions
 
-
 See Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

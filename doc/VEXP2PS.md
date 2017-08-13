@@ -1,10 +1,4 @@
-
-
-# VEXP2PS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VEXP2PS - Approximation to the Exponential 2^x of Packed Single-Precision Floating-Point
+<b>VEXP2PS</b> — Approximation to the Exponential 2^x of Packed Single-Precision Floating-Point
 Values with Less Than 2^-23 Relative Error
 <table>
 	<tr>
@@ -16,7 +10,7 @@ Values with Less Than 2^-23 Relative Error
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C8 /r VEXP2PS zmm1 {k1}{z}, zmm2/m512/m32bcst {sae}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
 		<td>Computes approximations to the exponential 2^x (with less than 2^-23 of maximum relative error) of the packed single- precision floating-point values from zmm2/m512/m32bcst and stores the floating-point result in zmm1with writemask k1.</td>
@@ -26,13 +20,15 @@ Values with Less Than 2^-23 Relative Error
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -41,11 +37,9 @@ Values with Less Than 2^-23 Relative Error
 </table>
 
 
-
 ### Description
-
-Computes the approximate base-2 exponential evaluation of the single-precision floating-point values in the
-source operand (the second operand) and store the results in the destination operand (the first operand) using the
+Computes the approximate base-2 exponential evaluation of the single-precision floating-point values in the source
+operand (the second operand) and store the results in the destination operand (the first operand) using the
 writemask k1. The approximate base-2 exponential is evaluated with less than 2^-23 of relative error.
 
 Denormal input values are treated as zeros and do not signal \#DE, irrespective of MXCSR.DAZ. Denormal results
@@ -59,11 +53,11 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 A numerically exact implementation of VEXP2xx can be found at https://software.intel.com/en-us/articles/refer-
 ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VEXP2PS
 ```java
-VEXP2PS 
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -82,7 +76,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-                            Table 5-5. Special Values Behavior
+```
+#### Table 5-14. Special Values Behavior
+```java
 <table>
 	<tr>
 		<td><b>Source Input</b></td>
@@ -117,21 +113,18 @@ ENDFOR;
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VEXP2PS __m512 _mm512_exp2a23_round_ps (__m512 a, int sae);
 VEXP2PS __m512 _mm512_mask_exp2a23_round_ps (__m512 a, __mmask16 m, __m512 b, int sae);
 VEXP2PS __m512 _mm512_maskz_exp2a23_round_ps (__mmask16 m, __m512 b, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN input), Overflow
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

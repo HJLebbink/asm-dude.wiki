@@ -1,10 +1,4 @@
-
-
-# BSWAP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BSWAP - Byte Swap
+<b>BSWAP</b> — Byte Swap
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -32,7 +26,7 @@ BSWAP - Byte Swap
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
+\* See IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -51,9 +45,7 @@ BSWAP - Byte Swap
 </table>
 
 
-
 ### Description
-
 Reverses the byte order of a 32-bit or 64-bit (destination) register. This instruction is provided for converting little-
 endian values to big-endian format and vice versa. To swap bytes in a word value (16-bit register), use the XCHG
 instruction. When the BSWAP instruction references a 16-bit register, the result is undefined.
@@ -67,7 +59,6 @@ IA-32 Architecture Legacy Compatibility
 The BSWAP instruction is not supported on IA-32 processors earlier than the Intel486™ processor family. For
 compatibility with this instruction, software should include functionally equivalent code for execution on Intel
 processors earlier than the Intel486 processor family.
-
 
 ### Operation
 
@@ -90,15 +81,14 @@ IF 64-bit mode AND OperandSize = 64
         DEST[31:24] ← TEMP[7:0];
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

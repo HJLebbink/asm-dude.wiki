@@ -1,10 +1,4 @@
-
-
-# VRCP28PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRCP28PD - Approximation to the Reciprocal of Packed Double-Precision Floating-Point Values
+<b>VRCP28PD</b> — Approximation to the Reciprocal of Packed Double-Precision Floating-Point Values
 with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -16,7 +10,7 @@ with Less Than 2^-28 Relative Error
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 CA /r VRCP28PD zmm1 {k1}{z}, zmm2/m512/m64bcst {sae}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
 		<td>Computes the approximate reciprocals ( < 2^-28 relative error) of the packed double-precision floating-point values in zmm2/m512/m64bcst and stores the results in zmm1. Under writemask.</td>
@@ -26,13 +20,15 @@ with Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -41,9 +37,7 @@ with Less Than 2^-28 Relative Error
 </table>
 
 
-
 ### Description
-
 Computes the reciprocal approximation of the float64 values in the source operand (the second operand) and store
 the results to the destination operand (the first operand). The approximate reciprocal is evaluated with less than
 2^-28 of maximum relative error.
@@ -62,11 +56,11 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/refer-
 ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRCP28PD (EVEX encoded versions)
 ```java
-VRCP28PD (EVEX encoded versions) 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -85,7 +79,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-                            Table 5-17. VRCP28PD Special Cases
+```
+#### Table 5-26. VRCP28PD Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -140,21 +136,18 @@ ENDFOR;
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRCP28PD __m512d _mm512_rcp28_round_pd ( __m512d a, int sae);
 VRCP28PD __m512d _mm512_mask_rcp28_round_pd(__m512d a, __mmask8 m, __m512d b, int sae);
 VRCP28PD __m512d _mm512_maskz_rcp28_round_pd( __mmask8 m, __m512d b, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN input), Divide-by-zero
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

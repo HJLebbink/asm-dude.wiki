@@ -1,10 +1,4 @@
-
-
-# BOUND
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BOUND - Check Array Index Against Bounds
+<b>BOUND</b> — Check Array Index Against Bounds
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ BOUND - Check Array Index Against Bounds
 </table>
 
 
-
 ### Description
-
 BOUND determines if the first operand (array index) is within the bounds of an array specified the second operand
 (bounds operand). The array index is a signed integer located in a register. The bounds operand is a memory loca-
 tion that contains a pair of signed doubleword-integers (when the operand-size attribute is 32) or a pair of signed
@@ -69,7 +61,6 @@ to obtain the effective address of the array bounds.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -84,72 +75,63 @@ IF 64bit Mode
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
-
-\#BR
+<p>\#BR
 If the bounds test fails.
-\#UD
+<p>\#UD
 If second operand is not a memory location.
 If the LOCK prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
-
 ### Real-Address Mode Exceptions
 
-
 If the bounds test fails.
-\#BR
+<p>\#BR
 If second operand is not a memory location.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the SS segment limit.
-\#SS
-
+<p>\#SS
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#BR
+<p>\#BR
 If the bounds test fails.
-\#UD
+<p>\#UD
 If second operand is not a memory location.
 If the LOCK prefix is used.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#AC(0)
-
+<p>\#AC(0)
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

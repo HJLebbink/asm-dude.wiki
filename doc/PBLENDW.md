@@ -1,10 +1,4 @@
-
-
-# PBLENDW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PBLENDW -  Blend Packed Words
+<b>PBLENDW</b> —  Blend Packed Words
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ PBLENDW -  Blend Packed Words
 </table>
 
 
-
 ### Description
-
 Words from the source operand (second operand) are conditionally written to the destination operand (first
 operand) depending on bits in the immediate operand (third operand). The immediate bits (bits 7:0) form a mask
 that determines whether the corresponding word in the destination is copied from the source. If a bit in the mask,
@@ -71,21 +63,21 @@ corresponding to a word, is “1", then the word is copied, else the word elemen
 unchanged.
 
 128-bit Legacy SSE version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM destination
+first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination
 register remain unchanged.
 
 VEX.128 encoded version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM register
+first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM register
 are zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
 or a 256-bit memory location. The destination operand is a YMM register.
 
-
 ### Operation
 
+
+#### PBLENDW (128-bit Legacy SSE version)
 ```java
-PBLENDW (128-bit Legacy SSE version)
 IF (imm8[0] = 1) THEN DEST[15:0] ← SRC[15:0]
 ELSE DEST[15:0] ← DEST[15:0]
 IF (imm8[1] = 1) THEN DEST[31:16] ← SRC[31:16]
@@ -102,7 +94,9 @@ IF (imm8[6] = 1) THEN DEST[111:96] ← SRC[111:96]
 ELSE DEST[111:96] ← DEST[111:96]
 IF (imm8[7] = 1) THEN DEST[127:112] ← SRC[127:112]
 ELSE DEST[127:112] ← DEST[127:112]
-VPBLENDW (VEX.128 encoded version)
+```
+#### VPBLENDW (VEX.128 encoded version)
+```java
 IF (imm8[0] = 1) THEN DEST[15:0] ← SRC2[15:0]
 ELSE DEST[15:0] ← SRC1[15:0]
 IF (imm8[1] = 1) THEN DEST[31:16] ← SRC2[31:16]
@@ -119,8 +113,10 @@ IF (imm8[6] = 1) THEN DEST[111:96] ← SRC2[111:96]
 ELSE DEST[111:96] ← SRC1[111:96]
 IF (imm8[7] = 1) THEN DEST[127:112] ← SRC2[127:112]
 ELSE DEST[127:112] ← SRC1[127:112]
-DEST[VLMAX-1:128] ← 0
-VPBLENDW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPBLENDW (VEX.256 encoded version)
+```java
 IF (imm8[0] == 1) THEN DEST[15:0] ← SRC2[15:0]
 ELSE DEST[15:0] ← SRC1[15:0]
 IF (imm8[1] == 1) THEN DEST[31:16] ← SRC2[31:16]
@@ -154,30 +150,25 @@ ELSE DEST[239:224] ← SRC1[239:224]
 IF (imm8[7] == 1) THEN DEST[255:240] ← SRC2[255:240]
 ELSE DEST[255:240] ← SRC1[255:240]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)PBLENDW:
  __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
 VPBLENDW:
 __m256i _mm256_blend_epi16 (__m256i v1, __m256i v2, const int mask)
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.L = 1 and AVX2 = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

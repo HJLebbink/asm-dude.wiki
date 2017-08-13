@@ -1,10 +1,4 @@
-
-
-# VPMOVDW / VPMOVSDW / VPMOVUSDW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPMOVDW / VPMOVSDW / VPMOVUSDW - Down Convert DWord to Word
+<b>VPMOVDW / VPMOVSDW / VPMOVUSDW</b> — Down Convert DWord to Word
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,63 +9,63 @@ VPMOVDW / VPMOVSDW / VPMOVUSDW - Down Convert DWord to Word
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 33 /r VPMOVDW xmm1/m64 {k1}{z}, xmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed double-word integers from xmm2 into 4 packed word integers in xmm1/m64 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 23 /r VPMOVSDW xmm1/m64 {k1}{z}, xmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed signed double-word integers from xmm2 into 4 packed signed word integers in ymm1/m64 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 13 /r VPMOVUSDW xmm1/m64 {k1}{z}, xmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed unsigned double-word integers from xmm2 into 4 packed unsigned word integers in xmm1/m64 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 33 /r VPMOVDW xmm1/m128 {k1}{z}, ymm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed double-word integers from ymm2 into 8 packed word integers in xmm1/m128 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 23 /r VPMOVSDW xmm1/m128 {k1}{z}, ymm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed signed double-word integers from ymm2 into 8 packed signed word integers in xmm1/m128 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 13 /r VPMOVUSDW xmm1/m128 {k1}{z}, ymm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed unsigned double-word integers from ymm2 into 8 packed unsigned word integers in xmm1/m128 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 33 /r VPMOVDW ymm1/m256 {k1}{z}, zmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed double-word integers from zmm2 into 16 packed word integers in ymm1/m256 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 23 /r VPMOVSDW ymm1/m256 {k1}{z}, zmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed signed double-word integers from zmm2 into 16 packed signed word integers in ymm1/m256 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 13 /r VPMOVUSDW ymm1/m256 {k1}{z}, zmm2</td>
-		<td>HVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed unsigned double-word integers from zmm2 into 16 packed unsigned word integers in ymm1/m256 using unsigned saturation under writemask k1.</td>
@@ -81,13 +75,15 @@ VPMOVDW / VPMOVSDW / VPMOVUSDW - Down Convert DWord to Word
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>HVM</td>
+		<td>A</td>
+		<td>Half Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -96,9 +92,7 @@ VPMOVDW / VPMOVSDW / VPMOVUSDW - Down Convert DWord to Word
 </table>
 
 
-
 ### Description
-
 VPMOVDW down converts 32-bit integer elements in the source operand (the second operand) into packed words
 using truncation. VPMOVSDW converts signed 32-bit integers into packed signed words using signed saturation.
 VPMOVUSDW convert unsigned double-word values into unsigned word values using unsigned saturation.
@@ -107,16 +101,16 @@ The source operand is a ZMM/YMM/XMM register. The destination operand is a YMM/X
 256/128/64-bit memory location.
 
 Down-converted word elements are written to the destination operand (the first operand) from the least-significant
-word. Word elements of the destination operand are updated according to the writemask. Bits (MAX_VL-
+word. Word elements of the destination operand are updated according to the writemask. Bits (MAXVL-
 1:256/128/64) of the register destination are zeroed.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPMOVDW instruction (EVEX encoded versions) when dest is a register
 ```java
-VPMOVDW instruction (EVEX encoded versions) when dest is a register
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -133,8 +127,10 @@ VPMOVDW instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVDW instruction (EVEX encoded versions) when dest is memory
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVDW instruction (EVEX encoded versions) when dest is memory
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -146,7 +142,9 @@ VPMOVDW instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-VPMOVSDW instruction (EVEX encoded versions) when dest is a register
+```
+#### VPMOVSDW instruction (EVEX encoded versions) when dest is a register
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -163,8 +161,10 @@ VPMOVSDW instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVSDW instruction (EVEX encoded versions) when dest is memory
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVSDW instruction (EVEX encoded versions) when dest is memory
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -176,7 +176,9 @@ VPMOVSDW instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-VPMOVUSDW instruction (EVEX encoded versions) when dest is a register
+```
+#### VPMOVUSDW instruction (EVEX encoded versions) when dest is a register
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -193,8 +195,10 @@ VPMOVUSDW instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/2] ← 0;
-VPMOVUSDW instruction (EVEX encoded versions) when dest is memory
+    DEST[MAXVL-1:VL/2] ← 0;
+```
+#### VPMOVUSDW instruction (EVEX encoded versions) when dest is memory
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 16
@@ -206,7 +210,9 @@ VPMOVUSDW instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPMOVDW __m256i _mm512_cvtepi32_epi16( __m512i a);
 VPMOVDW __m256i _mm512_mask_cvtepi32_epi16(__m256i s, __mmask16 k, __m512i a);
 VPMOVDW __m256i _mm512_maskz_cvtepi32_epi16( __mmask16 k, __m512i a);
@@ -244,15 +250,14 @@ VPMOVDW __m128i _mm_mask_cvtepi32_epi16(__m128i a, __mmask8 k, __m128i b);
 VPMOVDW __m128i _mm_maskz_cvtepi32_epi16( __mmask8 k, __m128i b);
 VPMOVDW void _mm_mask_cvtepi32_storeu_epi16(void * , __mmask8 k, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E6.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

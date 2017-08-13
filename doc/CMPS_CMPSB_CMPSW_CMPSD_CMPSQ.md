@@ -1,10 +1,4 @@
-
-
-# CMPS / CMPSB / CMPSW / CMPSD / CMPSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMPS / CMPSB / CMPSW / CMPSD / CMPSQ - Compare String Operands
+<b>CMPS / CMPSB / CMPSW / CMPSD / CMPSQ</b> — Compare String Operands
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -98,9 +92,7 @@ CMPS / CMPSB / CMPSW / CMPSD / CMPSQ - Compare String Operands
 </table>
 
 
-
 ### Description
-
 Compares the byte, word, doubleword, or quadword specified with the first source operand with the byte, word,
 doubleword, or quadword specified with the second source operand and sets the status flags in the EFLAGS register
 according to the results.
@@ -141,7 +133,6 @@ Volume 2B, for a description of the REP prefix.
 In 64-bit mode, the instruction’s default address size is 64 bits, 32 bit address size is supported using the prefix
 67H. Use of the REX.W prefix promotes doubleword operation to 64 bits (see CMPSQ). See the summary chart at
 the beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -215,71 +206,62 @@ IF (64-Bit Mode)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 The CF, OF, SF, ZF, AF, and PF flags are set according to the temporary result of the comparison.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

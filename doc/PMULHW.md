@@ -1,10 +1,4 @@
-
-
-# PMULHW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PMULHW - Multiply Packed Signed Integers and Store High Result
+<b>PMULHW</b> — Multiply Packed Signed Integers and Store High Result
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,50 +9,50 @@ PMULHW - Multiply Packed Signed Integers and Store High Result
 	</tr>
 	<tr>
 		<td>NP 0F E5 /r1 PMULHW mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Multiply the packed signed word integers in mm1 register and mm2/m64, and store the high 16 bits of the results in mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F E5 /r PMULHW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Multiply the packed signed word integers in xmm1 and xmm2/m128, and store the high 16 bits of the results in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG E5 /r VPMULHW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Multiply the packed signed word integers in xmm2 and xmm3/m128, and store the high 16 bits of the results in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG E5 /r VPMULHW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Multiply the packed signed word integers in ymm2 and ymm3/m256, and store the high 16 bits of the results in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E5 /r VPMULHW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG E5 /r VPMULHW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply the packed signed word integers in xmm2 and xmm3/m128, and store the high 16 bits of the results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E5 /r VPMULHW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG E5 /r VPMULHW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply the packed signed word integers in ymm2 and ymm3/m256, and store the high 16 bits of the results in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E5 /r VPMULHW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG E5 /r VPMULHW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2 and zmm3/m512, and store the high 16 bits of the results in zmm1 under writemask k1.</td>
 	</tr>
@@ -70,27 +64,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -99,9 +97,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a SIMD signed multiply of the packed signed word integers in the destination operand (first operand) and
 the source operand (second operand), and stores the high 16 bits of each intermediate 32-bit result in the destina-
 tion operand. (Figure 4-12 shows this operation when using 64-bit operands.)
@@ -113,11 +109,11 @@ Legacy SSE version 64-bit operand: The source operand can be an MMX technology r
 location. The destination operand is an MMX technology register.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the corresponding YMM destina-
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
 tion register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the destination YMM register are
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are
 zeroed. VEX.L must be 0, otherwise the instruction will \#UD.
 VEX.256 encoded version: The second source operand can be an YMM register or a 256-bit memory location. The
 first source and destination operands are YMM registers.
@@ -126,11 +122,11 @@ EVEX encoded versions: The first source operand is a ZMM/YMM/XMM register. The s
 a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination operand is a ZMM/YMM/XMM
 register conditionally updated with writemask k1.
 
-
 ### Operation
 
+
+#### PMULHW (with 64-bit operands)
 ```java
-PMULHW (with 64-bit operands)
     TEMP0[31:0] ←  DEST[15:0] ∗ SRC[15:0]; (* Signed multiplication *)
     TEMP1[31:0] ←  DEST[31:16] ∗ SRC[31:16];
     TEMP2[31:0] ←  DEST[47:32] ∗ SRC[47:32];
@@ -140,7 +136,9 @@ PMULHW (with 64-bit operands)
     DEST[31:16] ←  TEMP1[31:16];
     DEST[47:32] ←  TEMP2[31:16];
     DEST[63:48] ←  TEMP3[31:16];
-PMULHW (with 128-bit operands)
+```
+#### PMULHW (with 128-bit operands)
+```java
     TEMP0[31:0] ←  DEST[15:0] ∗ SRC[15:0]; (* Signed multiplication *)
     TEMP1[31:0] ← DEST[31:16] ∗ SRC[31:16];
     TEMP2[31:0] ←  DEST[47:32] ∗ SRC[47:32];
@@ -158,7 +156,9 @@ PMULHW (with 128-bit operands)
     DEST[95:80] ←  TEMP5[31:16];
     DEST[111:96] ←  TEMP6[31:16];
     DEST[127:112] ← TEMP7[31:16];
-VPMULHW (VEX.128 encoded version)
+```
+#### VPMULHW (VEX.128 encoded version)
+```java
 TEMP0[31:0] ← SRC1[15:0] * SRC2[15:0] (*Signed Multiplication*)
 TEMP1[31:0] ← SRC1[31:16] * SRC2[31:16]
 TEMP2[31:0] ← SRC1[47:32] * SRC2[47:32]
@@ -175,8 +175,10 @@ DEST[79:64] ← TEMP4[31:16]
 DEST[95:80] ← TEMP5[31:16]
 DEST[111:96] ← TEMP6[31:16]
 DEST[127:112] ← TEMP7[31:16]
-DEST[VLMAX-1:128] ← 0
-PMULHW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### PMULHW (VEX.256 encoded version)
+```java
 TEMP0[31:0] ← SRC1[15:0] * SRC2[15:0] (*Signed Multiplication*)
 TEMP1[31:0] ← SRC1[31:16] * SRC2[31:16]
 TEMP2[31:0] ← SRC1[47:32] * SRC2[47:32]
@@ -209,8 +211,10 @@ DEST[207:192] ← TEMP12[31:16]
 DEST[223:208] ← TEMP13[31:16]
 DEST[239:224] ← TEMP14[31:16]
 DEST[255:240] ← TEMP15[31:16]
-DEST[VLMAX-1:256] ← 0
-PMULHW (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### PMULHW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -228,11 +232,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPMULHW __m512i _mm512_mulhi_epi16(__m512i a, __m512i b);
 VPMULHW __m512i _mm512_mask_mulhi_epi16(__m512i s, __mmask32 k, __m512i a, __m512i b);
@@ -245,21 +247,18 @@ PMULHW:__m64 _mm_mulhi_pi16 (__m64 m1, __m64 m2)
 (V)PMULHW:__m128i _mm_mulhi_epi16 ( __m128i a, __m128i b)
 VPMULHW:__m256i _mm256_mulhi_epi16 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded instruction, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

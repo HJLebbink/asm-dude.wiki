@@ -1,10 +1,4 @@
-
-
-# ROUNDPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ROUNDPD -  Round Packed Double Precision Floating-Point Values
+<b>ROUNDPD</b> —  Round Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode*/ Instruction</b></td>
@@ -54,9 +48,7 @@ ROUNDPD -  Round Packed Double Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Round the 2 double-precision floating-point values in the source operand (second operand) using the rounding
 mode specified in the immediate operand (third operand) and place the results in the destination operand (first
 operand). The rounding process rounds each input floating-point value to an integer value and returns the integer
@@ -72,11 +64,11 @@ SNaN then it will be converted to a QNaN. If DAZ is set to ‘1 then denormals w
 rounding.
 
 128-bit Legacy SSE version: The second source can be an XMM register or 128-bit memory location. The destina-
-tion is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding YMM
+tion is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding YMM
 register destination are unmodified.
 
 VEX.128 encoded version: the source operand second source operand or a 128-bit memory location. The destina-
-tion operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+tion operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The source operand is a YMM register or a 256-bit memory location. The destination
@@ -138,7 +130,6 @@ Table 4-18.  Rounding Modes and Encoding of Rounding Control (RC) Field
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -152,23 +143,27 @@ IF (imm[2] = ‘1)
         DEST[63:0] ← ConvertDPFPToInteger_Imm(SRC[63:0]);
         DEST[127:64] ← ConvertDPFPToInteger_Imm(SRC[127:64]);
 FI
-ROUNDPD (128-bit Legacy SSE version)
+```
+#### ROUNDPD (128-bit Legacy SSE version)
+```java
 DEST[63:0] ← RoundToInteger(SRC[63:0]], ROUND_CONTROL)
 DEST[127:64] ← RoundToInteger(SRC[127:64]], ROUND_CONTROL)
-DEST[VLMAX-1:128] (Unmodified)
-VROUNDPD (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VROUNDPD (VEX.128 encoded version)
+```java
 DEST[63:0] ← RoundToInteger(SRC[63:0]], ROUND_CONTROL)
 DEST[127:64] ← RoundToInteger(SRC[127:64]], ROUND_CONTROL)
-DEST[VLMAX-1:128] ← 0
-VROUNDPD (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VROUNDPD (VEX.256 encoded version)
+```java
 DEST[63:0] ← RoundToInteger(SRC[63:0], ROUND_CONTROL)
 DEST[127:64] ← RoundToInteger(SRC[127:64]], ROUND_CONTROL)
 DEST[191:128] ← RoundToInteger(SRC[191:128]], ROUND_CONTROL)
 DEST[255:192] ← RoundToInteger(SRC[255:192] ], ROUND_CONTROL)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 __m128 _mm_round_pd(__m128d s1, int iRoundMode);
 __m128 _mm_floor_pd(__m128d s1);
@@ -177,9 +172,7 @@ __m256 _mm256_round_pd(__m256d s1, int iRoundMode);
 __m256 _mm256_floor_pd(__m256d s1);
 __m256 _mm256_ceil_pd(__m256d s1)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (signaled only if SRC = SNaN)
 
 Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and preci-
@@ -187,10 +180,11 @@ sion exception is not signaled.)
 
 Note that Denormal is not signaled by ROUNDPD.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 2; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

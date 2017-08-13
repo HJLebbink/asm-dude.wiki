@@ -1,10 +1,4 @@
-
-
-# VZEROALL
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VZEROALL - Zero All YMM Registers
+<b>VZEROALL</b> — Zero All YMM Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,62 +34,41 @@ VZEROALL - Zero All YMM Registers
 </table>
 
 
-
 ### Description
-
 The instruction zeros contents of all XMM or YMM registers.
 
 Note: VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD. In Compatibility and legacy 32-bit
 mode only the lower 8 registers are modified.
 
-
 ### Operation
 
 ```java
-VZEROALL (VEX.256 encoded version)
-IF (64-bit mode)
-    YMM0[VLMAX-1:0] ← 0
-    YMM1[VLMAX-1:0] ← 0
-    YMM2[VLMAX-1:0] ← 0
-    YMM3[VLMAX-1:0] ← 0
-    YMM4[VLMAX-1:0] ← 0
-    YMM5[VLMAX-1:0] ← 0
-    YMM6[VLMAX-1:0] ← 0
-    YMM7[VLMAX-1:0] ← 0
-    YMM8[VLMAX-1:0] ← 0
-    YMM9[VLMAX-1:0] ← 0
-    YMM10[VLMAX-1:0] ← 0
-    YMM11[VLMAX-1:0] ← 0
-    YMM12[VLMAX-1:0] ← 0
-    YMM13[VLMAX-1:0] ← 0
-    YMM14[VLMAX-1:0] ← 0
-    YMM15[VLMAX-1:0] ← 0
-ELSE
-    YMM0[VLMAX-1:0] ← 0
-    YMM1[VLMAX-1:0] ← 0
-    YMM2[VLMAX-1:0] ← 0
-    YMM3[VLMAX-1:0] ← 0
-    YMM4[VLMAX-1:0] ← 0
-    YMM5[VLMAX-1:0] ← 0
-    YMM6[VLMAX-1:0] ← 0
-    YMM7[VLMAX-1:0] ← 0
-    YMM8-15: Unmodified
-FI
+simd_reg_file[][] is a two dimensional array representing the SIMD register file containing all the overlapping xmm, ymm and zmm 
+registers present in that implementation. The major dimension is the register number: 0 for xmm0, ymm0 and zmm0; 1 for xmm1, 
+ymm1, and zmm1; etc. The minor dimension size is the width of the implemented SIMD state measured in bits. On a machine 
+supporting Intel AVX-512, the width is 512. On a machine supporting Intel AVX but not Intel AVX-512, the width is “MAXVL”.
 ```
-
+#### VZEROALL (VEX.256 encoded version)
+```java
+IF (64-bit mode)
+    limit ←15
+ELSE
+    limit ← 7
+FOR i in 0 .. limit:
+    simd_reg_file[i][MAXVL-1:0] ← 0
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VZEROALL:
  _mm256_zeroall()
 ```
-
 ### SIMD Floating-Point Exceptions
 
 None.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 8.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

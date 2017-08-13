@@ -1,10 +1,4 @@
-
-
-# CVTTSS2SI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTTSS2SI - Convert with Truncation Scalar Single-Precision Floating-Point Value to Integer
+<b>CVTTSS2SI</b> — Convert with Truncation Scalar Single-Precision Floating-Point Value to Integer
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ CVTTSS2SI - Convert with Truncation Scalar Single-Precision Floating-Point Value
 	</tr>
 	<tr>
 		<td>F3 0F 2C /r CVTTSS2SI r32, xmm1/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>F3 REX.W 0F 2C /r CVTTSS2SI r64, xmm1/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/N.E.</td>
 		<td>SSE</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F3.0F.W0 2C /r 1 VCVTTSS2SI r32, xmm1/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>VEX.LIG.F3.0F.W1 2C /r 1 VCVTTSS2SI r64, xmm1/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/N.E.2</td>
 		<td>AVX</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F3.0F.W0 2C /r VCVTTSS2SI r32, xmm1/m32{sae}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
 		<td>EVEX.LIG.F3.0F.W1 2C /r VCVTTSS2SI r64, xmm1/m32{sae}</td>
-		<td>T1F</td>
+		<td>B</td>
 		<td>V/N.E.2</td>
 		<td>AVX512F</td>
 		<td>Convert one single-precision floating-point value from xmm1/m32 to one signed quadword integer in r64 using truncation.</td>
@@ -65,20 +59,23 @@ sion is used.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1F</td>
+		<td>B</td>
+		<td>Tuple1 Fixed</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -87,9 +84,7 @@ sion is used.
 </table>
 
 
-
 ### Description
-
 Converts a single-precision floating-point value in the source operand (the second operand) to a signed doubleword
 integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand). The
 source operand can be an XMM register or a 32-bit memory location. The destination operand is a general purpose
@@ -110,11 +105,11 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructi
 Software should ensure VCVTTSS2SI is encoded with VEX.L=0. Encoding VCVTTSS2SI with VEX.L=1 may
 encounter unpredictable behavior across different processor generations.
 
-
 ### Operation
 
+
+#### (V)CVTTSS2SI (All versions)
 ```java
-(V)CVTTSS2SI (All versions)
 IF 64-Bit Mode and OperandSize = 64
 THEN
     DEST[63:0] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[31:0]);
@@ -122,9 +117,7 @@ ELSE
     DEST[31:0] ← Convert_Single_Precision_Floating_Point_To_Integer_Truncate(SRC[31:0]);
 FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCVTTSS2SI int _mm_cvttss_i32( __m128 a);
 VCVTTSS2SI int _mm_cvtt_roundss_i32( __m128 a, int sae);
@@ -133,16 +126,15 @@ VCVTTSS2SI __int64 _mm_cvtt_roundss_i64( __m128 a, int sae);
 CVTTSS2SI int _mm_cvttss_si32( __m128 a);
 CVTTSS2SI __int64 _mm_cvttss_si64( __m128 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 3; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

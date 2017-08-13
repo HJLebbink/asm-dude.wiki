@@ -1,10 +1,4 @@
-
-
-# FSINCOS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FSINCOS - Sine and Cosine
+<b>FSINCOS</b> — Sine and Cosine
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FSINCOS - Sine and Cosine
 </table>
 
 
-
 ### Description
-
 Computes both the approximate sine and the cosine of the source operand in register ST(0), stores the sine in
 ST(0), and pushes the cosine onto the top of the FPU register stack. (This instruction is faster than executing the
 FSIN and FCOS instructions in succession.)
@@ -54,7 +46,7 @@ ST(0) Sine
 </table>
 
 F Means finite floating-point value.
-* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
+\* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 
 If the source operand is outside the acceptable range, the C2 flag in the FPU status word is set, and the value in
 register ST(0) remains unchanged. The instruction does not raise an exception when the source operand is out of
@@ -68,7 +60,6 @@ IA-32 Architectures Software Developer’s Manual, Volume 1, for a discussion of
 performing such reductions.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
@@ -84,9 +75,7 @@ IF ST(0) < 263
         C2 ← 1;
 FI;
 ```
-
 ### FPU Flags Affected
-
 C1
 Set to 0 if stack underflow occurred; set to 1 of stack overflow occurs.
 Set if result was rounded up; cleared otherwise.
@@ -96,53 +85,44 @@ Set to 1 if outside range (−263 < source operand < +263); otherwise, set to 0.
 C0, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow or overflow occurred.
-\#IA
+<p>\#IA
 Source operand is an SNaN value, ∞, or unsupported format.
 
-\#D
+<p>\#D
 Source operand is a denormal value.
-\#U
+<p>\#U
 Result is too small for destination format.
-\#P
+<p>\#P
 Value cannot be represented exactly in destination format.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

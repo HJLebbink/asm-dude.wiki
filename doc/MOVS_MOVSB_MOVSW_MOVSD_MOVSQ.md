@@ -1,10 +1,4 @@
-
-
-# MOVS / MOVSB / MOVSW / MOVSD / MOVSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVS / MOVSB / MOVSW / MOVSD / MOVSQ - Move Data from String to String
+<b>MOVS / MOVSB / MOVSW / MOVSD / MOVSQ</b> — Move Data from String to String
 \
 <table>
 	<tr>
@@ -99,9 +93,7 @@ MOVS / MOVSB / MOVSW / MOVSD / MOVSQ - Move Data from String to String
 </table>
 
 
-
 ### Description
-
 Moves the byte, word, or doubleword specified with the second operand (source operand) to the location specified
 with the first operand (destination operand). Both the source and destination operands are located in memory. The
 address of the source operand is read from the DS:ESI or the DS:SI registers (depending on the address-size attri-
@@ -144,7 +136,6 @@ In 64-bit mode, the instruction’s default address size is 64 bits, 32-bit addr
 67H. The 64-bit addresses are specified by RSI and RDI; 32-bit address are specified by ESI and EDI. Use of the
 REX.W prefix promotes doubleword operation to 64 bits. See the summary chart at the beginning of this section for
 encoding data and limits.
-
 
 ### Operation
 
@@ -218,72 +209,63 @@ IF (Byte move)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

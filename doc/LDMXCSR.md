@@ -1,10 +1,4 @@
-
-
-# LDMXCSR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LDMXCSR - Load MXCSR Register
+<b>LDMXCSR</b> — Load MXCSR Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ LDMXCSR - Load MXCSR Register
 </table>
 
 
-
 ### Description
-
 Loads the source operand into the MXCSR control/status register. The source operand is a 32-bit memory location.
 See “MXCSR Control and Status Register” in Chapter 10, of the Intel® 64 and IA-32 Architectures Software Devel-
 oper’s Manual, Volume 1, for a description of the MXCSR register and its contents.
@@ -70,31 +62,29 @@ the instruction causes that particular SIMD floating-point exception to be repor
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-If VLDMXCSR is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause an
-\#UD exception.
+If VLDMXCSR is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause
+an \#UD exception.
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
-
 
 ### Operation
 
 ```java
 MXCSR ← m32;
 ```
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 _mm_setcsr(unsigned int i)
 Numeric Exceptions
 None
 ```
-
 ### Other Exceptions
 
-
 See Exceptions Type 5; additionally
-\#GP
+<p>\#GP
 For an attempt to set reserved bits in MXCSR.
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

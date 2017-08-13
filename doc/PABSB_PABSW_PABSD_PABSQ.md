@@ -1,10 +1,4 @@
-
-
-# PABSB / PABSW / PABSD / PABSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PABSB / PABSW / PABSD / PABSQ -  Packed Absolute Value
+<b>PABSB / PABSW / PABSD / PABSQ</b> —  Packed Absolute Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,113 +9,113 @@ PABSB / PABSW / PABSD / PABSQ -  Packed Absolute Value
 	</tr>
 	<tr>
 		<td>NP 0F 38 1C /r1 PABSB mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of bytes in mm2/m64 and store UNSIGNED result in mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 1C /r PABSB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of bytes in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 1D /r1 PABSW mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of 16-bit integers in mm2/m64 and store UNSIGNED result in mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 1D /r PABSW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of 16-bit integers in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 1E /r1 PABSD mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of 32-bit integers in mm2/m64 and store UNSIGNED result in mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 1E /r PABSD xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Compute the absolute value of 32-bit integers in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 1C /r VPABSB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compute the absolute value of bytes in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 1D /r VPABSW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compute the absolute value of 16- bit integers in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 1E /r VPABSD xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compute the absolute value of 32- bit integers in xmm2/m128 and store UNSIGNED result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.WIG 1C /r VPABSB ymm1, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compute the absolute value of bytes in ymm2/m256 and store UNSIGNED result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.WIG 1D /r VPABSW ymm1, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compute the absolute value of 16-bit integers in ymm2/m256 and store UNSIGNED result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.WIG 1E /r VPABSD ymm1, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compute the absolute value of 32-bit integers in ymm2/m256 and store UNSIGNED result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 1C /r VPABSB xmm1 {k1}{z}, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute the absolute value of bytes in xmm2/m128 and store UNSIGNED result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 1C /r VPABSB ymm1 {k1}{z}, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute the absolute value of bytes in ymm2/m256 and store UNSIGNED result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 1C /r VPABSB zmm1 {k1}{z}, zmm2/m512</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 1D /r VPABSW xmm1 {k1}{z}, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute the absolute value of 16-bit integers in xmm2/m128 and store UNSIGNED result in xmm1 using writemask k1.</td>
 	</tr>
@@ -130,56 +124,56 @@ PABSB / PABSW / PABSD / PABSQ -  Packed Absolute Value
 <table>
 	<tr>
 		<td><b>EVEX.256.66.0F38.WIG 1D /r VPABSW ymm1 {k1}{z}, ymm2/m256</b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>B</b></td>
+		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Compute the absolute value of 16-bit integers in ymm2/m256 and store UNSIGNED result in ymm1 using writemask k1.</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 1D /r VPABSW zmm1 {k1}{z}, zmm2/m512</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td></td>
 		<td>in zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.128.66.0F38.W0 1E /r VPABSD xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.128.66.0F38.W0 1E /r VPABSD xmm1 {k1}{z}, xmm2/m128/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compute the absolute value of 32-bit integers in xmm2/m128/m32bcst and store UNSIGNED result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W0 1E /r VPABSD ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.256.66.0F38.W0 1E /r VPABSD ymm1 {k1}{z}, ymm2/m256/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compute the absolute value of 32-bit integers in ymm2/m256/m32bcst and store UNSIGNED result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>VPABSD zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
-		<td>FV</td>
+		<td>VPABSD zmm1 {k1}{z}, zmm2/m512/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compute the absolute value of 32-bit integers in zmm2/m512/m32bcst and store UNSIGNED result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.128.66.0F38.W1 1F /r VPABSQ xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.128.66.0F38.W1 1F /r VPABSQ xmm1 {k1}{z}, xmm2/m128/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compute the absolute value of 64-bit integers in xmm2/m128/m64bcst and store UNSIGNED result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W1 1F /r VPABSQ ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.256.66.0F38.W1 1F /r VPABSQ ymm1 {k1}{z}, ymm2/m256/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compute the absolute value of 64-bit integers in ymm2/m256/m64bcst and store UNSIGNED result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W1 1F /r VPABSQ zmm1 {k1}{z}, zmm2/m512/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.512.66.0F38.W1 1F /r VPABSQ zmm1 {k1}{z}, zmm2/m512/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compute the absolute value of 64-bit integers in zmm2/m512/m64bcst and store UNSIGNED result in zmm1 using writemask k1.</td>
@@ -192,27 +186,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -221,9 +219,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 PABSB/W/D computes the absolute value of each data element of the source operand (the second operand) and
 stores the UNSIGNED results in the destination operand (the first operand). PABSB operates on signed bytes,
 PABSW operates on signed 16-bit words, and PABSD operates on signed 32-bit integers.
@@ -236,33 +232,39 @@ EVEX encoded VPABSB/W: The source operand is a ZMM/YMM/XMM register, or a 512/25
 tion. The destination operand is a ZMM/YMM/XMM register updated according to the writemask.
 
 VEX.256 encoded versions: The source operand is a YMM register or a 256-bit memory location. The destination
-operand is a YMM register. The upper bits (MAX_VL-1:256) of the corresponding register destination are zeroed.
+operand is a YMM register. The upper bits (MAXVL-1:256) of the corresponding register destination are zeroed.
 
 VEX.128 encoded versions: The source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (MAX_VL-1:128) of the corresponding register destination are zeroed.
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding register destination are zeroed.
 128-bit Legacy SSE version: The source operand can be an XMM register or an 128-bit memory location. The desti-
 nation is an XMM register. The upper bits (VL_MAX-1:128) of the corresponding register destination are unmodi-
 fied.
 
 VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### PABSB with 128 bit operands:
 ```java
-PABSB with 128 bit operands:
     Unsigned DEST[7:0] ←ABS(SRC[7: 0]) 
     Repeat operation for 2nd through 15th bytes 
     Unsigned DEST[127:120] ←ABS(SRC[127:120])
-VPABSB with 128 bit operands:
+```
+#### VPABSB with 128 bit operands:
+```java
     Unsigned DEST[7:0] ←ABS(SRC[7: 0]) 
     Repeat operation for 2nd through 15th bytes 
     Unsigned DEST[127:120]←ABS(SRC[127:120])
-VPABSB with 256 bit operands:
+```
+#### VPABSB with 256 bit operands:
+```java
     Unsigned DEST[7:0]←ABS(SRC[7: 0]) 
     Repeat operation for 2nd through 31st bytes 
     Unsigned DEST[255:248]←ABS(SRC[255:248]) 
-VPABSB (EVEX encoded versions)
+```
+#### VPABSB (EVEX encoded versions)
+```java
     (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -279,20 +281,28 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-PABSW with 128 bit operands:
+DEST[MAXVL-1:VL] ← 0
+```
+#### PABSW with 128 bit operands:
+```java
     Unsigned DEST[15:0]←ABS(SRC[15:0]) 
     Repeat operation for 2nd through 7th 16-bit words 
     Unsigned DEST[127:112]←ABS(SRC[127:112]) 
-VPABSW with 128 bit operands:
+```
+#### VPABSW with 128 bit operands:
+```java
     Unsigned DEST[15:0] ←ABS(SRC[15:0]) 
     Repeat operation for 2nd through 7th 16-bit words 
     Unsigned DEST[127:112]←ABS(SRC[127:112]) 
-VPABSW with 256 bit operands:
+```
+#### VPABSW with 256 bit operands:
+```java
     Unsigned DEST[15:0]←ABS(SRC[15:0]) 
     Repeat operation for 2nd through 15th 16-bit words 
     Unsigned DEST[255:240] ←ABS(SRC[255:240]) 
-VPABSW (EVEX encoded versions)
+```
+#### VPABSW (EVEX encoded versions)
+```java
     (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -309,20 +319,28 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-PABSD with 128 bit operands:
+DEST[MAXVL-1:VL] ← 0
+```
+#### PABSD with 128 bit operands:
+```java
     Unsigned DEST[31:0]←ABS(SRC[31:0]) 
     Repeat operation for 2nd through 3rd 32-bit double words 
     Unsigned DEST[127:96]←ABS(SRC[127:96]) 
-VPABSD with 128 bit operands:
+```
+#### VPABSD with 128 bit operands:
+```java
     Unsigned DEST[31:0]←ABS(SRC[31:0]) 
     Repeat operation for 2nd through 3rd 32-bit double words 
     Unsigned DEST[127:96]←ABS(SRC[127:96]) 
-VPABSD with 256 bit operands:
+```
+#### VPABSD with 256 bit operands:
+```java
     Unsigned DEST[31:0] ←ABS(SRC[31:0]) 
     Repeat operation for 2nd through 7th 32-bit double words 
     Unsigned DEST[255:224] ←ABS(SRC[255:224]) 
-VPABSD (EVEX encoded versions)
+```
+#### VPABSD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -344,8 +362,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VPABSQ (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPABSQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -367,8 +387,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPABSB__m512i _mm512_abs_epi8 ( __m512i a)
 VPABSW__m512i _mm512_abs_epi16 ( __m512i a)
 VPABSB__m512i _mm512_mask_abs_epi8 ( __m512i s, __mmask64 m, __m512i a)
@@ -407,15 +429,14 @@ PABSD __m128i _mm_abs_epi32 (__m128i a)
 VPABSD __m128i _mm_abs_epi32 (__m128i a)
 VPABSD __m256i _mm256_abs_epi32 (__m256i a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded VPABSD/Q, see Exceptions Type E4.
 EVEX-encoded VPABSB/W, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

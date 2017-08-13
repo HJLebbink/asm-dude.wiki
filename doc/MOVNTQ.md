@@ -1,10 +1,4 @@
-
-
-# MOVNTQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVNTQ - Store of Quadword Using Non-Temporal Hint
+<b>MOVNTQ</b> — Store of Quadword Using Non-Temporal Hint
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ MOVNTQ - Store of Quadword Using Non-Temporal Hint
 </table>
 
 
-
 ### Description
-
 Moves the quadword in the source operand (second operand) to the destination operand (first operand) using a
 non-temporal hint to minimize cache pollution during the write to memory. The source operand is an MMX tech-
 nology register, which is assumed to contain packed integer data (packed bytes, words, or doublewords). The
@@ -64,28 +56,24 @@ might use different memory types to read/write the destination memory locations.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 DEST ← SRC;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 MOVNTQ:
 void _mm_stream_pi(__m64 * p, __m64 a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None.
 
-
 ### Other Exceptions
-
 
 See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without FP Exception,” in the Intel® 64
 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

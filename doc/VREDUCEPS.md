@@ -1,10 +1,4 @@
-
-
-# VREDUCEPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VREDUCEPS - Perform Reduction Transformation on Packed Float32 Values
+<b>VREDUCEPS</b> — Perform Reduction Transformation on Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VREDUCEPS - Perform Reduction Transformation on Packed Float32 Values
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 56 /r ib VREDUCEPS xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Perform reduction transformation on packed single-precision floating point values in xmm2/m128/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 56 /r ib VREDUCEPS ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Perform reduction transformation on packed single-precision floating point values in ymm2/m256/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in ymm1 register under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 56 /r ib VREDUCEPS zmm1 {k1}{z}, zmm2/m512/m32bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Perform reduction transformation on packed single-precision floating point values in zmm2/m512/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in zmm1 register under writemask k1.</td>
@@ -39,13 +33,15 @@ VREDUCEPS - Perform Reduction Transformation on Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -54,9 +50,7 @@ VREDUCEPS - Perform Reduction Transformation on Packed Float32 Values
 </table>
 
 
-
 ### Description
-
 Perform reduction transformation of the packed binary encoded single-precision FP values in the source operand
 (the second operand) and store the reduced results in binary FP format to the destination operand (the first
 operand) under the writemask k1.
@@ -64,11 +58,11 @@ operand) under the writemask k1.
 The reduction transformation subtracts the integer part and the leading M fractional bits from the binary FP source
 value, where M is a unsigned integer specified by imm8[7:4], see Figure 5-28. Specifically, the reduction transfor-
 mation can be expressed as:
-dest = src – (ROUND(2M*src))*2-M;
+dest = src – (ROUND(2M\*src))\*2-M;
 
 where “Round()” treats “src”, “2M”, and their product as binary FP numbers with normalized significand and bi-
 ased exponents.
-The magnitude of the reduced result can be expressed by considering src= 2p*man2,
+The magnitude of the reduced result can be expressed by considering src= 2p\*man2,
 where ‘man2’ is the normalized significand and ‘p’ is the unbiased exponent
 Then if RC = RNE: 0<=|Reduced Result|<=2p-M-1
 
@@ -79,8 +73,7 @@ Exception, which is imm8[3]=1), no precision exception is reported.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-Handling of special case of input values are listed in Table 5-21.
-
+Handling of special case of input values are listed in Table 5-30.
 
 ### Operation
 
@@ -98,7 +91,9 @@ ReduceArgumentSP(SRC[31:0], imm8[7:0])
     TMP[31:0] ← SRC[31:0] – TMP[31:0]; // subtraction under the same RC,SPE controls
 RETURN TMP[31:0]; // binary encoded FP with biased exponent and normalized significand
 }
-VREDUCEPS 
+```
+#### VREDUCEPS
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -117,11 +112,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VREDUCEPS __m512 _mm512_mask_reduce_ps( __m512 a, int imm, int sae)
 VREDUCEPS __m512 _mm512_mask_reduce_ps(__m512 s, __mmask16 k, __m512 a, int imm, int sae)
@@ -133,17 +126,16 @@ VREDUCEPS __m128 _mm_mask_reduce_ps( __m128 a, int imm)
 VREDUCEPS __m128 _mm_mask_reduce_ps(__m128 s, __mmask8 k, __m128 a, int imm)
 VREDUCEPS __m128 _mm_maskz_reduce_ps(__mmask8 k, __m128 a, int imm)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
 
 If SPE is enabled, precision exception is not reported (regardless of MXCSR exception mask).
 
-
 ### Other Exceptions
 
-
 See Exceptions Type E2, additionally
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

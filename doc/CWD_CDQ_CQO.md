@@ -1,10 +1,4 @@
-
-
-# CWD / CDQ / CQO
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CWD / CDQ / CQO - Convert Word to Doubleword/Convert Doubleword to Quadword
+<b>CWD / CDQ / CQO</b> — Convert Word to Doubleword/Convert Doubleword to Quadword
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ CWD / CDQ / CQO - Convert Word to Doubleword/Convert Doubleword to Quadword
 </table>
 
 
-
 ### Description
-
 Doubles the size of the operand in register AX, EAX, or RAX (depending on the operand size) by means of sign
 extension and stores the result in registers DX:AX, EDX:EAX, or RDX:RAX, respectively. The CWD instruction
 copies the sign (bit 15) of the value in the AX register into every bit position in the DX register. The CDQ instruction
@@ -81,7 +73,6 @@ size of values to be converted, regardless of the mnemonic used.
 In 64-bit mode, use of the REX.W prefix promotes operation to 64 bits. The CQO mnemonics reference the same
 opcode as CWD/CDQ. See the summary chart at the beginning of this section for encoding data and limits.
 
-
 ### Operation
 
 ```java
@@ -94,15 +85,14 @@ IF OperandSize = 16 (* CWD instruction *)
         RDX ← SignExtend(RAX); FI;
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

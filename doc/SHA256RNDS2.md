@@ -1,10 +1,4 @@
-
-
-# SHA256RNDS2
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA256RNDS2 - Perform Two Rounds of SHA256 Operation
+<b>SHA256RNDS2</b> — Perform Two Rounds of SHA256 Operation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,9 +32,7 @@ SHA256RNDS2 - Perform Two Rounds of SHA256 Operation
 </table>
 
 
-
 ### Description
-
 The SHA256RNDS2 instruction performs 2 rounds of SHA256 operation using an initial SHA256 state (C,D,G,H)
 from the first operand, an initial SHA256 state (A,B,E,F) from the second operand, and a pre-computed sum of the
 next 2 round message dwords and the corresponding round constants from the implicit operand xmm0. Note that
@@ -49,11 +41,11 @@ only the two lower dwords of XMM0 are used by the instruction.
 The updated SHA256 state (A,B,E,F) is written to the first operand, and the second operand can be used as the
 updated state (C,D,G,H) in later rounds.
 
-
 ### Operation
 
+
+#### SHA256RNDS2
 ```java
-SHA256RNDS2 
 A_0 ← SRC2[127:96]; 
 B_0 ← SRC2[95:64]; 
 C_0 ← SRC1[127:96]; 
@@ -79,25 +71,20 @@ DEST[95:64] ← B_2;
 DEST[63:32] ← E_2; 
 DEST[31:0] ← F_2; 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA256RNDS2: __m128i _mm_sha256rnds2_epu32(__m128i, __m128i, __m128i);
 ```
-
 ### Flags Affected
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

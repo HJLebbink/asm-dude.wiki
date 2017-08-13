@@ -1,10 +1,4 @@
-
-
-# PMOVMSKB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PMOVMSKB - Move Byte Mask
+<b>PMOVMSKB</b> — Move Byte Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -64,9 +58,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Creates a mask made up of the most significant bit of each byte of the source operand (second operand) and stores
 the result in the low byte or word of the destination operand (first operand).
 
@@ -86,11 +78,11 @@ VEX.256 encoded version: The source operand is a YMM register.
 
 Note: VEX.vvvv is reserved and must be 1111b.
 
-
 ### Operation
 
+
+#### PMOVMSKB (with 64-bit source operand and r32)
 ```java
-PMOVMSKB (with 64-bit source operand and r32)
     r32[0] ← SRC[7];
     r32[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 6 *)
@@ -102,33 +94,39 @@ PMOVMSKB (with 64-bit source operand and r32)
     (* Repeat operation for bytes 2 through 14 *)
     r32[15] ← SRC[127]; 
     r32[31:16] ← ZERO_FILL;
-VPMOVMSKB (with 256-bit source operand and r32)
+```
+#### VPMOVMSKB (with 256-bit source operand and r32)
+```java
 r32[0] ← SRC[7];
 r32[1] ← SRC[15];
 (* Repeat operation for bytes 3rd through 31*)
 r32[31] ← SRC[255];
-PMOVMSKB (with 64-bit source operand and r64)
+```
+#### PMOVMSKB (with 64-bit source operand and r64)
+```java
     r64[0] ← SRC[7];
     r64[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 6 *)
     r64[7] ← SRC[63]; 
     r64[63:8] ← ZERO_FILL;
-(V)PMOVMSKB (with 128-bit source operand and r64)
+```
+#### (V)PMOVMSKB (with 128-bit source operand and r64)
+```java
     r64[0] ← SRC[7];
     r64[1] ← SRC[15];
     (* Repeat operation for bytes 2 through 14 *)
     r64[15] ← SRC[127]; 
     r64[63:16] ← ZERO_FILL;
-VPMOVMSKB (with 256-bit source operand and r64)
+```
+#### VPMOVMSKB (with 256-bit source operand and r64)
+```java
 r64[0] ← SRC[7];
 r64[1] ← SRC[15];
 (* Repeat operation for bytes 2 through 31*)
 r64[31] ← SRC[255];
 r64[63:32] ← ZERO_FILL;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 PMOVMSKB:
 int _mm_movemask_pi8(__m64 a)
@@ -137,19 +135,18 @@ int _mm_movemask_epi8 ( __m128i a)
 VPMOVMSKB:
 int _mm256_movemask_epi8 ( __m256i a)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 7; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

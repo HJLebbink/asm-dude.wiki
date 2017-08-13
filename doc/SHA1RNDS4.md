@@ -1,10 +1,4 @@
-
-
-# SHA1RNDS4
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA1RNDS4 - Perform Four Rounds of SHA1 Operation
+<b>SHA1RNDS4</b> — Perform Four Rounds of SHA1 Operation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,19 +32,17 @@ SHA1RNDS4 - Perform Four Rounds of SHA1 Operation
 </table>
 
 
-
 ### Description
-
 The SHA1RNDS4 instruction performs four rounds of SHA1 operation using an initial SHA1 state (A,B,C,D) from the
 first operand (which is a source operand and the destination operand) and some pre-computed sum of the next 4
 round message dwords, and state variable E from the second operand (a source operand). The updated SHA1 state
 (A,B,C,D) after four rounds of processing is stored in the destination operand.
 
-
 ### Operation
 
+
+#### SHA1RNDS4
 ```java
-SHA1RNDS4 
 The function f() and Constant K are dependent on the value of the immediate.
 IF ( imm8[1:0] = 0 )
     THEN f() ← f0(), K ← K0; 
@@ -87,25 +79,20 @@ DEST[95:64] ← B_4;
 DEST[63:32] ← C_4; 
 DEST[31:0] ← D_4; 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA1RNDS4: __m128i _mm_sha1rnds4_epu32(__m128i, __m128i, const int);
 ```
-
 ### Flags Affected
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

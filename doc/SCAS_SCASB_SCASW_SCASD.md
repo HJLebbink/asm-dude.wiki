@@ -1,10 +1,4 @@
-
-
-# SCAS / SCASB / SCASW / SCASD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SCAS / SCASB / SCASW / SCASD - Scan String
+<b>SCAS / SCASB / SCASW / SCASD</b> — Scan String
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -80,7 +74,7 @@ SCAS / SCASB / SCASW / SCASD - Scan String
 	</tr>
 </table>
 
-* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
+\* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
 address sizes are supported.
 <table>
 	<tr>
@@ -100,9 +94,7 @@ address sizes are supported.
 </table>
 
 
-
 ### Description
-
 In non-64-bit modes and in default 64-bit mode: this instruction compares a byte, word, doubleword or quadword
 specified using a memory operand with the value in AL, AX, or EAX. It then sets status flags in EFLAGS recording
 the results. The memory operand address is read from ES:(E)DI register (depending on the address-size attribute
@@ -137,7 +129,6 @@ operand mnemonic is SCASQ. Address of the memory operand is specified in either 
 AL/AX/EAX/RAX may be used as the register operand. After a comparison, the destination register is incremented
 or decremented by the current operand size (depending on the value of the DF flag). See the summary chart at the
 beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -202,68 +193,59 @@ IF (Byte cmparison)
     FI;
 F
 ```
-
 ### Flags Affected
-
 The OF, SF, ZF, AF, PF, and CF flags are set according to the temporary result of the comparison.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the limit of the ES segment.
 If the ES register contains a NULL segment selector.
 If an illegal memory operand effective address in the ES segment is given.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

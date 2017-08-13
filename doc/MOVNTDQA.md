@@ -1,10 +1,4 @@
-
-
-# MOVNTDQA
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
+<b>MOVNTDQA</b> — Load Double Quadword Non-Temporal Aligned Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
 	</tr>
 	<tr>
 		<td>66 0F 38 2A /r MOVNTDQA xmm1, m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
 		<td>Move double quadword from m128 to xmm1 using non- temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 2A /r VMOVNTDQA xmm1, m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move double quadword from m128 to xmm using non- temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.WIG 2A /r VMOVNTDQA ymm1, m256</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Move 256-bit data from m256 to ymm using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 2A /r VMOVNTDQA xmm1, m128</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move 128-bit data from m128 to xmm using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 2A /r VMOVNTDQA ymm1, m256</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move 256-bit data from m256 to ymm using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 2A /r VMOVNTDQA zmm1, m512</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move 512-bit data from m512 to zmm using non-temporal hint if WC memory type.</td>
@@ -60,20 +54,23 @@ MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -82,9 +79,7 @@ MOVNTDQA - Load Double Quadword Non-Temporal Aligned Hint
 </table>
 
 
-
 ### Description
-
 MOVNTDQA loads a double quadword from the source operand (second operand) to the destination operand (first
 operand) using a non-temporal hint if the memory source is WC (write combining) memory type. For WC memory
 type, the nontemporal hint may be implemented by loading a temporary internal buffer with the equivalent of an
@@ -132,41 +127,45 @@ The 256-bit VMOVNTDQA addresses must be 32-byte aligned or the instruction will 
 
 The 512-bit VMOVNTDQA addresses must be 64-byte aligned or the instruction will cause a \#GP.
 
-
 ### Operation
 
+
+#### MOVNTDQA (128bit- Legacy SSE form)
 ```java
-MOVNTDQA (128bit- Legacy SSE form)
 DEST ←SRC
-DEST[MAX_VL-1:128] (Unmodified)
-VMOVNTDQA (VEX.128 and EVEX.128 encoded form)
-DEST ← SRC
-DEST[MAX_VL-1:128] ← 0 
-VMOVNTDQA (VEX.256 and EVEX.256 encoded forms)
-DEST[255:0] ← SRC[255:0]
-DEST[MAX_VL-1:256] ← 0
-VMOVNTDQA (EVEX.512 encoded form)
-DEST[511:0] ← SRC[511:0]
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
+#### VMOVNTDQA (VEX.128 and EVEX.128 encoded form)
+```java
+DEST ← SRC
+DEST[MAXVL-1:128] ← 0 
+```
+#### VMOVNTDQA (VEX.256 and EVEX.256 encoded forms)
+```java
+DEST[255:0] ← SRC[255:0]
+DEST[MAXVL-1:256] ← 0
+```
+#### VMOVNTDQA (EVEX.512 encoded form)
+```java
+DEST[511:0] ← SRC[511:0]
+DEST[MAXVL-1:512] ← 0
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VMOVNTDQA __m512i _mm512_stream_load_si512(void * p);
 MOVNTDQA __m128i _mm_stream_load_si128 (__m128i *p);
 VMOVNTDQA __m256i _mm_stream_load_si256 (__m256i *p);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type1;
 EVEX-encoded instruction, see Exceptions Type E1NF.
-\#UD
+<p>\#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

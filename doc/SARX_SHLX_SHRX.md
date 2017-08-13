@@ -1,10 +1,4 @@
-
-
-# SARX / SHLX / SHRX
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SARX / SHLX / SHRX -  Shift Without Affecting Flags
+<b>SARX / SHLX / SHRX</b> —  Shift Without Affecting Flags
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -75,9 +69,7 @@ SARX / SHLX / SHRX -  Shift Without Affecting Flags
 </table>
 
 
-
 ### Description
-
 Shifts the bits of the first source operand (the second operand) to the left or right by a COUNT value specified in the
 second source operand (the third operand). The result is written to the destination operand (the first operand).
 
@@ -95,7 +87,6 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 If the value specified in the first source operand exceeds OperandSize -1, the COUNT value is masked.
 
 SARX,SHRX, and SHLX instructions do not update flags.
-
 
 ### Operation
 
@@ -123,27 +114,22 @@ DO WHILE (COUNT ≠ 0)
     COUNT ← COUNT - 1;
 OD
 ```
-
 ### Flags Affected
-
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 Auto-generated from high-level language.
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

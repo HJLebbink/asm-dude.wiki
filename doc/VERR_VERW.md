@@ -1,10 +1,4 @@
-
-
-# VERR / VERW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VERR / VERW - Verify a Segment for Reading or Writing
+<b>VERR / VERW</b> — Verify a Segment for Reading or Writing
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,14 +44,12 @@ VERR / VERW - Verify a Segment for Reading or Writing
 </table>
 
 
-
 ### Description
-
-Verifies whether the code or data segment specified with the source operand is readable (VERR) or writable
-(VERW) from the current privilege level (CPL). The source operand is a 16-bit register or a memory location that
-contains the segment selector for the segment to be verified. If the segment is accessible and readable (VERR) or
-writable (VERW), the ZF flag is set; otherwise, the ZF flag is cleared. Code segments are never verified as writable.
-This check cannot be performed on system segments.
+Verifies whether the code or data segment specified with the source operand is readable (VERR) or writable (VERW)
+from the current privilege level (CPL). The source operand is a 16-bit register or a memory location that contains
+the segment selector for the segment to be verified. If the segment is accessible and readable (VERR) or writable
+(VERW), the ZF flag is set; otherwise, the ZF flag is cleared. Code segments are never verified as writable. This
+check cannot be performed on system segments.
 
 To set the ZF flag, the following conditions must be met:
 The segment selector is not NULL.
@@ -86,7 +78,6 @@ protection exception, enabling the software to anticipate possible segment acces
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode. The operand size is fixed at 16 bits.
 
-
 ### Operation
 
 ```java
@@ -106,64 +97,55 @@ and (CPL > DPL) or (RPL > DPL)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 The ZF flag is set to 1 if the segment is accessible and readable (VERR) or writable (VERW); otherwise, it is set to 0.
-
 
 ### Protected Mode Exceptions
 
-
 The only exceptions generated for these instructions are those related to illegal addressing of the source operand.
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The VERR and VERW instructions are not recognized in real-address mode.
 If the LOCK prefix is used.
 
-
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The VERR and VERW instructions are not recognized in virtual-8086 mode.
 If the LOCK prefix is used.
 
-
 ### Compatibility Mode Exceptions
-
 
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

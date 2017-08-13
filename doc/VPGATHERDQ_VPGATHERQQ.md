@@ -1,10 +1,4 @@
-
-
-# VPGATHERDQ / VPGATHERQQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPGATHERDQ / VPGATHERQQ -  Gather Packed Qword Values Using Signed Dword/Qword
+<b>VPGATHERDQ / VPGATHERQQ</b> —  Gather Packed Qword Values Using Signed Dword/Qword
 Indices
 <table>
 	<tr>
@@ -16,28 +10,28 @@ Indices
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W1 90 /r VPGATHERDQ xmm1, vm32x, xmm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using dword indices specified in vm32x, gather qword val- ues from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W1 91 /r VPGATHERQQ xmm1, vm64x, xmm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using qword indices specified in vm64x, gather qword val- ues from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W1 90 /r VPGATHERDQ ymm1, vm32x, ymm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using dword indices specified in vm32x, gather qword val- ues from memory conditioned on mask specified by ymm2. Conditionally gathered elements are merged into ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W1 91 /r VPGATHERQQ ymm1, vm64y, ymm2</td>
-		<td>RMV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using qword indices specified in vm64y, gather qword val- ues from memory conditioned on mask specified by ymm2. Conditionally gathered elements are merged into ymm1.</td>
@@ -62,9 +56,7 @@ Indices
 </table>
 
 
-
 ### Description
-
 The instruction conditionally loads up to 2 or 4 qword values from memory addresses specified by the memory
 operand (the second operand) and using qword indices. The memory operand uses the VSIB form of the SIB byte
 to specify a general purpose register operand as the common base, a vector register for an array of indices relative
@@ -137,7 +129,6 @@ The scaled index may require more bits to represent than the address bits used b
 bit mode, if the scale is greater than one).  In this case, the most significant bits beyond the number of address
 bits are ignored.
 
-
 ### Operation
 
 ```java
@@ -147,7 +138,9 @@ VINDEX: the vector index register encoded by VSIB addressing;
 SCALE: scale factor encoded by SIB:[7:6];
 DISP: optional 1, 4 byte displacement;
 MASK ← SRC3;
-VPGATHERDQ (VEX.128 version)
+```
+#### VPGATHERDQ (VEX.128 version)
+```java
 FOR j← 0 to 1
     i ← j * 64;
     IF MASK[63+i] THEN
@@ -165,10 +158,12 @@ FOR j← 0 to 1
     FI;
     MASK[i +63:i] ← 0;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
-DEST[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VPGATHERQQ (VEX.128 version)
+```
+#### VPGATHERQQ (VEX.128 version)
+```java
 FOR j← 0 to 1
     i ← j * 64;
     IF MASK[63+i] THEN
@@ -185,10 +180,12 @@ FOR j← 0 to 1
     FI;
     MASK[i +63:i] ← 0;
 ENDFOR
-MASK[VLMAX-1:128] ← 0;
-DEST[VLMAX-1:128] ← 0;
+MASK[MAXVL-1:128] ← 0;
+DEST[MAXVL-1:128] ← 0;
 (non-masked elements of the mask register have the content of respective element  cleared)
-VPGATHERQQ (VEX.256 version)
+```
+#### VPGATHERQQ (VEX.256 version)
+```java
 FOR j← 0 to 3
     i ← j * 64;
     IF MASK[63+i] THEN
@@ -206,7 +203,9 @@ FOR j← 0 to 3
     MASK[i +63:i] ← 0;
 ENDFOR
 (non-masked elements of the mask register have the content of respective element  cleared)
-VPGATHERDQ (VEX.256 version)
+```
+#### VPGATHERDQ (VEX.256 version)
+```java
 FOR j← 0 to 3
     i ← j * 64;
     IF MASK[63+i] THEN
@@ -224,11 +223,9 @@ FOR j← 0 to 3
     FI;
     MASK[i +63:i] ← 0;
 ENDFOR
-(non-masked elements of the mask register have the content of respective element  cleared)
+(non-masked elements of the mask register have the content of respective element cleared)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPGATHERDQ: __m128i _mm_i32gather_epi64 (__int64 const * base, __m128i index, const int scale);
 VPGATHERDQ: __m128i _mm_mask_i32gather_epi64 (__m128i src, __int64 const * base, __m128i index, __m128i mask, const int 
@@ -243,13 +240,12 @@ VPGATHERQQ: __m256i _mm256_i64gather_epi64 __(int64 const * base, __m256i index,
 VPGATHERQQ: __m256i _mm256_mask_i64gather_epi64 (__m256i src, __int64 const * base, __m256i index, __m256i mask, const 
 int scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 12.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

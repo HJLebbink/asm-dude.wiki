@@ -1,10 +1,4 @@
-
-
-# PAVGB / PAVGW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PAVGB / PAVGW - Average Packed Integers
+<b>PAVGB / PAVGW</b> — Average Packed Integers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,99 +9,99 @@ PAVGB / PAVGW - Average Packed Integers
 	</tr>
 	<tr>
 		<td>NP 0F E0 /r1 PAVGB mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE</td>
 		<td>Average packed unsigned byte integers from mm2/m64 and mm1 with rounding.</td>
 	</tr>
 	<tr>
 		<td>66 0F E0, /r PAVGB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Average packed unsigned byte integers from xmm2/m128 and xmm1 with rounding.</td>
 	</tr>
 	<tr>
 		<td>NP 0F E3 /r1 PAVGW mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE</td>
 		<td>Average packed unsigned word integers from mm2/m64 and mm1 with rounding.</td>
 	</tr>
 	<tr>
 		<td>66 0F E3 /r PAVGW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Average packed unsigned word integers from xmm2/m128 and xmm1 with rounding.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG E0 /r VPAVGB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Average packed unsigned byte integers from xmm3/m128 and xmm2 with rounding.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG E3 /r VPAVGW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Average packed unsigned word integers from xmm3/m128 and xmm2 with rounding.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG E0 /r VPAVGB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Average packed unsigned byte integers from ymm2, and ymm3/m256 with rounding and store to ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG E3 /r VPAVGW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Average packed unsigned word integers from ymm2, ymm3/m256 with rounding to ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E0 /r VPAVGB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG E0 /r VPAVGB xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Average packed unsigned byte integers from xmm2, and xmm3/m128 with rounding and store to xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E0 /r VPAVGB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG E0 /r VPAVGB ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Average packed unsigned byte integers from ymm2, and ymm3/m256 with rounding and store to ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E0 /r VPAVGB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG E0 /r VPAVGB zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2, and zmm3/m512 with rounding and store to zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E3 /r VPAVGW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG E3 /r VPAVGW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Average packed unsigned word integers from xmm2, xmm3/m128 with rounding to xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E3 /r VPAVGW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG E3 /r VPAVGW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Average packed unsigned word integers from ymm2, ymm3/m256 with rounding to ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E3 /r VPAVGW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG E3 /r VPAVGW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2, zmm3/m512 with rounding to zmm1 under writemask k1.</td>
 	</tr>
@@ -119,27 +113,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -148,9 +146,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a SIMD average of the packed unsigned integers from the source operand (second operand) and the
 destination operand (first operand), and stores the results in the destination operand. For each corresponding pair
 of data elements in the first and second operands, the elements are added together, a 1 is added to the temporary
@@ -167,7 +163,7 @@ destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding register destination are unmodified.
+upper bits (MAXVL-1:128) of the corresponding register destination are unmodified.
 
 EVEX.512 encoded version: The first source operand is a ZMM register. The second source operand is a ZMM
 register or a 512-bit memory location. The destination operand is a ZMM register.
@@ -176,44 +172,58 @@ VEX.256 and EVEX.256 encoded versions: The first source operand is a YMM registe
 is a YMM register or a 256-bit memory location. The destination operand is a YMM register.
 
 VEX.128 and EVEX.128 encoded versions: The first source operand is an XMM register. The second source operand
-is an XMM register or 128-bit memory location. The destination operand is an XMM register. The upper bits
-(MAX_VL-1:128) of the corresponding register destination are zeroed.
-
+is an XMM register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-
+1:128) of the corresponding register destination are zeroed.
 
 ### Operation
 
+
+#### PAVGB (with 64-bit operands)
 ```java
-PAVGB (with 64-bit operands)
     DEST[7:0] ← (SRC[7:0] + DEST[7:0] + 1) >> 1; (* Temp sum before shifting is 9 bits *)
     (* Repeat operation performed for bytes 2 through 6 *)
     DEST[63:56] ← (SRC[63:56] + DEST[63:56] + 1) >> 1;
-PAVGW (with 64-bit operands)
+```
+#### PAVGW (with 64-bit operands)
+```java
     DEST[15:0] ← (SRC[15:0] + DEST[15:0] + 1) >> 1; (* Temp sum before shifting is 17 bits *)
     (* Repeat operation performed for words 2 and 3 *)
     DEST[63:48] ← (SRC[63:48] + DEST[63:48] + 1) >> 1;
-PAVGB (with 128-bit operands)
+```
+#### PAVGB (with 128-bit operands)
+```java
     DEST[7:0] ← (SRC[7:0] + DEST[7:0] + 1) >> 1; (* Temp sum before shifting is 9 bits *)
     (* Repeat operation performed for bytes 2 through 14 *)
     DEST[127:120] ← (SRC[127:120] + DEST[127:120] + 1) >> 1;
-PAVGW (with 128-bit operands)
+```
+#### PAVGW (with 128-bit operands)
+```java
     DEST[15:0] ← (SRC[15:0] + DEST[15:0] + 1) >> 1; (* Temp sum before shifting is 17 bits *)
     (* Repeat operation performed for words 2 through 6 *)
     DEST[127:112] ← (SRC[127:112] + DEST[127:112] + 1) >> 1;
-VPAVGB (VEX.128 encoded version)
+```
+#### VPAVGB (VEX.128 encoded version)
+```java
     DEST[7:0] ← (SRC1[7:0] + SRC2[7:0] + 1) >> 1; 
     (* Repeat operation performed for bytes 2 through 15 *)
     DEST[127:120] ← (SRC1[127:120] + SRC2[127:120] + 1) >> 1
-    DEST[VLMAX-1:128] ← 0
-VPAVGW (VEX.128 encoded version)
+    DEST[MAXVL-1:128] ← 0
+```
+#### VPAVGW (VEX.128 encoded version)
+```java
     DEST[15:0] ← (SRC1[15:0] + SRC2[15:0] + 1) >> 1; 
     (* Repeat operation performed for 16-bit words 2 through 7 *)
     DEST[127:112] ← (SRC1[127:112] + SRC2[127:112] + 1) >> 1
-    DEST[VLMAX-1:128] ← 0
-VPAVGB (VEX.256 encoded instruction)
+    DEST[MAXVL-1:128] ← 0
+```
+#### VPAVGB (VEX.256 encoded instruction)
+```java
     DEST[7:0] ← (SRC1[7:0] + SRC2[7:0] + 1) >> 1; (* Temp sum before shifting is 9 bits *)
     (* Repeat operation performed for bytes 2 through 31)
     DEST[255:248] ← (SRC1[255:248] + SRC2[255:248] + 1) >> 1;
-VPAVGW (VEX.256 encoded instruction)
+```
+#### VPAVGW (VEX.256 encoded instruction)
+```java
     DEST[15:0] ← (SRC1[15:0] + SRC2[15:0] + 1) >> 1; (* Temp sum before shifting is 17 bits *)
     (* Repeat operation performed for words 2 through 15)
     DEST[255:14]) ← (SRC1[255:240] + SRC2[255:240] + 1) >> 1;
@@ -233,8 +243,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VPAVGW (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPAVGW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -251,8 +263,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPAVGB __m512i _mm512_avg_epu8( __m512i a, __m512i b);
 VPAVGW __m512i _mm512_avg_epu16( __m512i a, __m512i b);
 VPAVGB __m512i _mm512_mask_avg_epu8(__m512i s, __mmask64 m, __m512i a, __m512i b);
@@ -276,18 +290,17 @@ VPAVGB:
 VPAVGW:
                 __m256i _mm256_avg_epu16 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

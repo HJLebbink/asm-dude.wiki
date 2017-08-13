@@ -1,10 +1,4 @@
-
-
-# FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ - Load Constant
+<b>FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ</b> — Load Constant
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -64,11 +58,9 @@ FLD1 / FLDL2T / FLDL2E / FLDPI / FLDLG2 / FLDLN2 / FLDZ - Load Constant
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Push one of seven commonly used constants (in double extended-precision floating-point format) onto the FPU
 register stack. The constants that can be loaded with these instructions include +1.0, +0.0, log210, log2e, π, log102,
 and loge2. For each constant, an internal 66-bit constant is rounded (as specified by the RC field in the FPU control
@@ -85,65 +77,51 @@ IA-32 Architecture Compatibility
 When the RC field is set to round-to-nearest, the FPU produces the same constants that is produced by the Intel
 8087 and Intel 287 math coprocessors.
 
-
 ### Operation
 
 ```java
 TOP ← TOP − 1;
 ST(0) ← CONSTANT;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 1 if stack overflow occurred; otherwise, set to 0.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack overflow occurred.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
-
-### Virtual-8086 Mode Exceptions
-
-
-Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
 Same exceptions as in protected mode.
 
+### Virtual-8086 Mode Exceptions
+Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

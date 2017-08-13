@@ -1,10 +1,4 @@
-
-
-# VRSQRT28PD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRSQRT28PD - Approximation to the Reciprocal Square Root of Packed Double-Precision
+<b>VRSQRT28PD</b> — Approximation to the Reciprocal Square Root of Packed Double-Precision
 Floating-Point Values with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -16,7 +10,7 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 CC /r VRSQRT28PD zmm1 {k1}{z}, zmm2/m512/m64bcst {sae}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
 		<td>Computes approximations to the Reciprocal square root (<2^- 28 relative error) of the packed double-precision floating-point values from zmm2/m512/m64bcst and stores result in zmm1with writemask k1.</td>
@@ -26,13 +20,15 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -41,9 +37,7 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 </table>
 
 
-
 ### Description
-
 Computes the reciprocal square root of the float64 values in the source operand (the second operand) and store
 the results to the destination operand (the first operand). The approximate reciprocal is evaluated with less than
 2^-28 of maximum relative error.
@@ -63,11 +57,11 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 A numerically exact implementation of VRSQRT28xx can be found at https://software.intel.com/en-us/arti-
 cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRSQRT28PD (EVEX encoded versions)
 ```java
-VRSQRT28PD (EVEX encoded versions) 
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -86,7 +80,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-                            Table 5-27. VRSQRT28PD Special Cases
+```
+#### Table 5-36. VRSQRT28PD Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -126,21 +122,18 @@ ENDFOR;
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRSQRT28PD __m512d _mm512_rsqrt28_round_pd(__m512d a, int sae);
 VRSQRT28PD __m512d _mm512_mask_rsqrt28_round_pd(__m512d s, __mmask8 m,__m512d a, int sae);
 VRSQRT28PD __m512d _mm512_maskz_rsqrt28_round_pd(__mmask8 m,__m512d a, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN input), Divide-by-zero
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

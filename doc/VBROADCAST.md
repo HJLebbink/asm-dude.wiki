@@ -1,10 +1,4 @@
-
-
-# VBROADCAST
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VBROADCAST - Load with Broadcast Floating-Point Data
+<b>VBROADCAST</b> — Load with Broadcast Floating-Point Data
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,119 +9,150 @@ VBROADCAST - Load with Broadcast Floating-Point Data
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 18 /r VBROADCASTSS xmm1, m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Broadcast single-precision floating-point element in mem to four locations in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 18 /r VBROADCASTSS ymm1, m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Broadcast single-precision floating-point element in mem to eight locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 19 /r VBROADCASTSD ymm1, m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Broadcast double-precision floating-point element in mem to four locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 1A /r VBROADCASTF128 ymm1, m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Broadcast 128 bits of floating-point data in mem to low and high 128-bits in ymm1.</td>
 	</tr>
 	<tr>
+		<td>VEX.128.66.0F38.W0 18/r VBROADCASTSS xmm1, xmm2</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX2</td>
+		<td>Broadcast the low single-precision floating-point element in the source operand to four locations in xmm1.</td>
+	</tr>
+	<tr>
+		<td>VEX.256.66.0F38.W0 18 /r VBROADCASTSS ymm1, xmm2</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX2</td>
+		<td>Broadcast low single-precision floating-point element in the source operand to eight locations in ymm1.</td>
+	</tr>
+	<tr>
+		<td>VEX.256.66.0F38.W0 19 /r VBROADCASTSD ymm1, xmm2</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX2</td>
+		<td>Broadcast low double-precision floating-point element in the source operand to four locations in ymm1.</td>
+	</tr>
+	<tr>
 		<td>EVEX.256.66.0F38.W1 19 /r VBROADCASTSD ymm1 {k1}{z}, xmm2/m64</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast low double-precision floating-point element in xmm2/m64 to four locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 19 /r VBROADCASTSD zmm1 {k1}{z}, xmm2/m64</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast low double-precision floating-point element in xmm2/m64 to eight locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 19 /r VBROADCASTF32X2 ymm1 {k1}{z}, xmm2/m64</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast two single-precision floating-point elements in xmm2/m64 to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 19 /r VBROADCASTF32X2 zmm1 {k1}{z}, xmm2/m64</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast two single-precision floating-point elements in xmm2/m64 to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 18 /r VBROADCASTSS xmm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast low single-precision floating-point element in xmm2/m32 to all locations in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 18 /r VBROADCASTSS ymm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast low single-precision floating-point element in xmm2/m32 to all locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 18 /r VBROADCASTSS zmm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast low single-precision floating-point element in xmm2/m32 to all locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 1A /r VBROADCASTF32X4 ymm1 {k1}{z}, m128</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast 128 bits of 4 single-precision floating-point data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 1A /r VBROADCASTF32X4 zmm1 {k1}{z}, m128</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 128 bits of 4 single-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 1A /r VBROADCASTF64X2 ymm1 {k1}{z}, m128</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 double-precision floating-point data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 1A /r VBROADCASTF64X2 zmm1 {k1}{z}, m128</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 double-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 1B /r VBROADCASTF32X8 zmm1 {k1}{z}, m256</td>
-		<td>T8</td>
+		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 256 bits of 8 single-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 1B /r VBROADCASTF64X4 zmm1 {k1}{z}, m256</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 256 bits of 4 double-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
@@ -137,20 +162,47 @@ VBROADCAST - Load with Broadcast Floating-Point Data
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1S, T2, T4, T8</td>
+		<td>B</td>
+		<td>Tuple1 Scalar</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>C</td>
+		<td>Tuple2</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>D</td>
+		<td>Tuple4</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>E</td>
+		<td>Tuple8</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -159,21 +211,18 @@ VBROADCAST - Load with Broadcast Floating-Point Data
 </table>
 
 
-
 ### Description
-
 VBROADCASTSD/VBROADCASTSS/VBROADCASTF128 load floating-point values as one tuple from the source
 operand (second operand) in memory and broadcast to all elements of the destination operand (first operand).
 
-VEX256-encoded versions: The destination operand is a YMM register. The source operand is either a 32-bit,
-64-bit,  or  128-bit  memory  location.  Register  source  encodings  are  reserved  and  will  \#UD.  Bits  (MAX_VL-
-1:256) of the destination register are zeroed.
+VEX256-encoded versions: The destination operand is a YMM register. The source operand is either a 32-bit, 64-
+bit, or 128-bit memory location. Register source encodings are reserved and will \#UD. Bits (MAXVL-1:256) of the
+destination register are zeroed.
+
 EVEX-encoded versions: The destination operand is a ZMM/YMM/XMM register and updated according to the
-writemask  k1.  The  source  operand
-low
-is  either  a  32-bit,  64-bit  memory
-location  or  the
-doubleword/quadword element of an XMM register.
+writemask k1. The source operand is either a 32-bit, 64-bit memory location or the low doubleword/quadword
+element of an XMM register.
+
 VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64X2/VBROADCASTF32X8/VBROADCASTF64X4 load
 floating-point values as tuples from the source operand (the second operand) in memory or register and broadcast
 to all elements of the destination operand (the first operand). The destination operand is a YMM/ZMM register
@@ -296,18 +345,20 @@ Figure 5-4.  VBROADCASTF128 Operation (VEX.256-bit version)
 
 Figure 5-5.  VBROADCASTF64X4 Operation (512-bit version with writemask all 1s)
 
-
 ### Operation
 
+
+#### VBROADCASTSS (128 bit version VEX and legacy)
 ```java
-VBROADCASTSS (128 bit version VEX and legacy)
 temp ← SRC[31:0]
 DEST[31:0] ← temp
 DEST[63:32] ← temp
 DEST[95:64] ← temp
 DEST[127:96] ← temp
-DEST[MAX_VL-1:128] ← 0
-VBROADCASTSS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VBROADCASTSS (VEX.256 encoded version)
+```java
 temp ← SRC[31:0]
 DEST[31:0] ← temp
 DEST[63:32] ← temp
@@ -317,8 +368,10 @@ DEST[159:128] ← temp
 DEST[191:160] ← temp
 DEST[223:192] ← temp
 DEST[255:224] ← temp
-DEST[MAX_VL-1:256] ← 0
-VBROADCASTSS (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VBROADCASTSS (EVEX encoded versions)
+```java
 (KL, VL) (4, 128), (8, 256),= (16, 512)
 FOR j ← 0 TO KL-1
     i ←j * 32
@@ -334,15 +387,19 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTSD (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTSD (VEX.256 encoded version)
+```java
 temp ← SRC[63:0]
 DEST[63:0] ← temp
 DEST[127:64] ← temp
 DEST[191:128] ← temp
 DEST[255:192] ← temp
-DEST[MAX_VL-1:256] ← 0
-VBROADCASTSD (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VBROADCASTSD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ←j * 64
@@ -358,8 +415,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTF32x2 (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTF32x2 (EVEX encoded versions)
+```java
 (KL, VL) = (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ←j * 32
@@ -376,13 +435,17 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTF128 (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTF128 (VEX.256 encoded version)
+```java
 temp ← SRC[127:0]
 DEST[127:0] ← temp
 DEST[255:128] ← temp
-DEST[MAX_VL-1:256] ← 0
-VBROADCASTF32X4 (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VBROADCASTF32X4 (EVEX encoded versions)
+```java
 (KL, VL) = (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ←j* 32
@@ -399,8 +462,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTF64X2 (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTF64X2 (EVEX encoded versions)
+```java
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -417,7 +482,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-VBROADCASTF32X8 (EVEX.U1.512 encoded version)
+```
+#### VBROADCASTF32X8 (EVEX.U1.512 encoded version)
+```java
 FOR j ← 0 TO 15
     i ← j * 32
     n ←(j modulo 8) * 32
@@ -433,8 +500,10 @@ FOR j ← 0 TO 15
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTF64X4 (EVEX.512 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTF64X4 (EVEX.512 encoded version)
+```java
 FOR j ← 0 TO 7
     i ← j * 64
     n ←(j modulo 4) * 64
@@ -450,11 +519,9 @@ FOR j ← 0 TO 7
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VBROADCASTF32x2 __m512 _mm512_broadcast_f32x2( __m128 a);
 VBROADCASTF32x2 __m512 _mm512_mask_broadcast_f32x2(__m512 s, __mmask16 k, __m128 a);
@@ -501,14 +568,15 @@ VBROADCASTSS __m256 _mm256_broadcast_ss(float *a);
 VBROADCASTF128 __m256 _mm256_broadcast_ps(__m128 * a);
 VBROADCASTF128 __m256d _mm256_broadcast_pd(__m128d * a);
 ```
-
 ### Exceptions
-
 VEX-encoded instructions, see Exceptions Type 6;
 EVEX-encoded instructions, see Exceptions Type E6.
-\#UD
+<p>\#UD
 If VEX.L = 0 for VBROADCASTSD or VBROADCASTF128.
 
 If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64X2.
 
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

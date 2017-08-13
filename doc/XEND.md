@@ -1,10 +1,4 @@
-
-
-# XEND
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XEND -  Transactional End
+<b>XEND</b> —  Transactional End
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -40,23 +34,21 @@ XEND -  Transactional End
 </table>
 
 
-
 ### Description
-
 The instruction marks the end of an RTM code region. If this corresponds to the outermost scope (that is, including
 this XEND instruction, the number of XBEGIN instructions is the same as number of XEND instructions), the logical
-processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor will
-rollback all architectural register and memory updates performed during the RTM execution. The logical processor
-will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX register
-is updated to reflect RTM abort information.
+processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor
+will rollback all architectural register and memory updates performed during the RTM execution. The logical
+processor will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX
+register is updated to reflect RTM abort information.
 
 XEND executed outside a transactional region will cause a \#GP (General Protection Fault).
 
-
 ### Operation
 
+
+#### XEND
 ```java
-XEND
 IF (RTM_ACTIVE = 0) THEN
     SIGNAL #GP
 ELSE
@@ -86,30 +78,25 @@ RTM_ABORT_PROCESSING:
     FI;
 END
 ```
-
 ### Flags Affected
-
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 XEND:
 void _xend( void );
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
-\#UD
+<p>\#UD
 CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11] = 0.
 If LOCK or 66H or F2H or F3H prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If RTM_ACTIVE = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

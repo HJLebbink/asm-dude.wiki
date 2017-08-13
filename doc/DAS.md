@@ -1,10 +1,4 @@
-
-
-# DAS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-DAS - Decimal Adjust AL after Subtraction
+<b>DAS</b> — Decimal Adjust AL after Subtraction
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ DAS - Decimal Adjust AL after Subtraction
 </table>
 
 
-
 ### Description
-
 Adjusts the result of the subtraction of two packed BCD values to create a packed BCD result. The AL register is the
 implied source and destination operand. The DAS instruction is only useful when it follows a SUB instruction that
 subtracts (binary subtraction) one 2-digit, packed BCD value from another and stores a byte result in the AL
@@ -52,7 +44,6 @@ register. The DAS instruction then adjusts the contents of the AL register to co
 result. If a decimal borrow is detected, the CF and AF flags are set accordingly.
 
 This instruction executes as described above in compatibility mode and legacy mode. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -80,7 +71,9 @@ IF 64-Bit Mode
                 CF ← 1;
         FI;
 FI;
-Example
+```
+#### Example
+```java
 SUB 
         AL, BL  Before: AL = 35H, BL = 47H, EFLAGS(OSZAPC) = XXXXXX
                 After: AL = EEH, BL = 47H, EFLAGS(0SZAPC) = 010111
@@ -88,44 +81,35 @@ DAA
                 Before: AL = EEH, BL = 47H, EFLAGS(OSZAPC) = 010111
                 After: AL = 88H, BL = 47H, EFLAGS(0SZAPC) = X10111
 ```
-
 ### Flags Affected
-
 
 The CF and AF flags are set if the adjustment of the value results in a decimal borrow in either digit of the result
 (see the “Operation” section above). The SF, ZF, and PF flags are set according to the result. The OF flag is unde-
 fined.
 
-
 ### Protected Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

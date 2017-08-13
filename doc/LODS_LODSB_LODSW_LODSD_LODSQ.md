@@ -1,10 +1,4 @@
-
-
-# LODS / LODSB / LODSW / LODSD / LODSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LODS / LODSB / LODSW / LODSD / LODSQ - Load String
+<b>LODS / LODSB / LODSW / LODSD / LODSQ</b> — Load String
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -98,9 +92,7 @@ LODS / LODSB / LODSW / LODSD / LODSQ - Load String
 </table>
 
 
-
 ### Description
-
 Loads a byte, word, or doubleword from the source operand into the AL, AX, or EAX register, respectively. The
 source operand is a memory location, the address of which is read from the DS:ESI or the DS:SI registers
 (depending on the address-size attribute of the instruction, 32 or 16, respectively). The DS segment may be over-
@@ -130,12 +122,11 @@ In 64-bit mode, use of the REX.W prefix promotes operation to 64 bits. LODS/LODS
 (R)SI into RAX. The (R)SI register is then incremented or decremented automatically according to the setting of
 the DF flag in the EFLAGS register.
 
-The LODS, LODSB, LODSW, and LODSD instructions can be preceded by the REP prefix for block loads of ECX bytes,
-words, or doublewords. More often, however, these instructions are used within a LOOP construct because further
-processing of the data moved into the register is  usually necessary before the next transfer can be made. See
+The LODS, LODSB, LODSW, and LODSD instructions can be preceded by the REP prefix for block loads of ECX
+bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
+further processing of the data moved into the register is  usually necessary before the next transfer can be made.
 
-tectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
-
+Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 ### Operation
 
@@ -166,72 +157,63 @@ ELSE IF RAX ← SRC; (* Quadword load *)
     FI;
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

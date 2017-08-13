@@ -1,10 +1,4 @@
-
-
-# CMPPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMPPD - Compare Packed Double-Precision Floating-Point Values
+<b>CMPPD</b> — Compare Packed Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ CMPPD - Compare Packed Double-Precision Floating-Point Values
 	</tr>
 	<tr>
 		<td>66 0F C2 /r ib CMPPD xmm1, xmm2/m128, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed double-precision floating-point values in xmm2/m128 and xmm1 using bits 2:0 of imm8 as a comparison predicate.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG C2 /r ib VCMPPD xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed double-precision floating-point values in xmm3/m128 and xmm2 using bits 4:0 of imm8 as a comparison predicate.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG C2 /r ib VCMPPD ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed double-precision floating-point values in ymm3/m256 and ymm2 using bits 4:0 of imm8 as a comparison predicate.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 C2 /r ib VCMPPD k1 {k2}, xmm2, xmm3/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed double-precision floating-point values in xmm3/m128/m64bcst and xmm2 using bits 4:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 C2 /r ib VCMPPD k1 {k2}, ymm2, ymm3/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed double-precision floating-point values in ymm3/m256/m64bcst and ymm2 using bits 4:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 C2 /r ib VCMPPD k1 {k2}, zmm2, zmm3/m512/m64bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare packed double-precision floating-point values in zmm3/m512/m64bcst and zmm2 using bits 4:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
@@ -60,27 +54,31 @@ CMPPD - Compare Packed Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVMI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,9 +87,7 @@ CMPPD - Compare Packed Double-Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Performs a SIMD compare of the packed double-precision floating-point values in the second source operand and
 the first source operand and returns the results of the comparison to the destination operand. The comparison
 predicate operand (immediate byte) specifies the type of comparison performed on each pair of packed values in
@@ -109,14 +105,14 @@ operand) is a YMM register. Four comparisons are performed with results written 
 result of each comparison is a quadword mask of all 1s (comparison true) or all 0s (comparison false).
 
 128-bit Legacy SSE version: The first source and destination operand (first operand) is an XMM register. The
-second source operand (second operand) can be an XMM register or 128-bit memory location. Bits (MAX_VL-
-1:128) of the corresponding ZMM destination register remain unchanged. Two comparisons are performed with
-results written to bits 127:0 of the destination operand. The result of each comparison is a quadword mask of all
-1s (comparison true) or all 0s (comparison false).
+second source operand (second operand) can be an XMM register or 128-bit memory location. Bits (MAXVL-1:128)
+of the corresponding ZMM destination register remain unchanged. Two comparisons are performed with results
+written to bits 127:0 of the destination operand. The result of each comparison is a quadword mask of all 1s
+(comparison true) or all 0s (comparison false).
 VEX.128 encoded version: The first source operand (second operand) is an XMM register. The second source
-operand (third operand) can be an XMM register or a 128-bit memory location. Bits (MAX_VL-1:128) of the desti-
-nation ZMM register are zeroed. Two comparisons are performed with results written to bits 127:0 of the destina-
-tion operand.
+operand (third operand) can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destina-
+tion ZMM register are zeroed. Two comparisons are performed with results written to bits 127:0 of the destination
+operand.
 
 The comparison predicate operand is an 8-bit immediate:
 For instructions encoded using the VEX or EVEX prefix, bits 4:0 define the type of comparison to be performed
@@ -684,7 +680,6 @@ Table 3-3. Pseudo-Op and VCMPPD Implementation
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -723,7 +718,9 @@ CASE (COMPARISON PREDICATE) OF
     31: OP5 ← TRUE_US;
     DEFAULT: Reserved;
 ESAC;
-VCMPPD (EVEX encoded versions)
+```
+#### VCMPPD (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -744,7 +741,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-VCMPPD (VEX.256 encoded version)
+```
+#### VCMPPD (VEX.256 encoded version)
+```java
 CMP0 ← SRC1[63:0] OP5 SRC2[63:0];
 CMP1 ← SRC1[127:64] OP5 SRC2[127:64];
 CMP2 ← SRC1[191:128] OP5 SRC2[191:128];
@@ -761,8 +760,10 @@ IF CMP2 = TRUE
 IF CMP3 = TRUE
     THEN DEST[255:192] ← FFFFFFFFFFFFFFFFH;
     ELSE DEST[255:192] ← 0000000000000000H; FI;
-DEST[MAX_VL-1:256] ← 0
-VCMPPD (VEX.128 encoded version)
+DEST[MAXVL-1:256] ← 0
+```
+#### VCMPPD (VEX.128 encoded version)
+```java
 CMP0 ← SRC1[63:0] OP5 SRC2[63:0];
 CMP1 ← SRC1[127:64] OP5 SRC2[127:64];
 IF CMP0 = TRUE
@@ -771,8 +772,10 @@ IF CMP0 = TRUE
 IF CMP1 = TRUE
     THEN DEST[127:64] ← FFFFFFFFFFFFFFFFH;
     ELSE DEST[127:64] ← 0000000000000000H; FI;
-DEST[MAX_VL-1:128] ← 0
-CMPPD (128-bit Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### CMPPD (128-bit Legacy SSE version)
+```java
 CMP0 ← SRC1[63:0] OP3 SRC2[63:0];
 CMP1 ← SRC1[127:64] OP3 SRC2[127:64];
 IF CMP0 = TRUE
@@ -781,11 +784,9 @@ IF CMP0 = TRUE
 IF CMP1 = TRUE
     THEN DEST[127:64] ← FFFFFFFFFFFFFFFFH;
     ELSE DEST[127:64] ← 0000000000000000H; FI;
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCMPPD __mmask8 _mm512_cmp_pd_mask( __m512d a, __m512d b, int imm);
 VCMPPD __mmask8 _mm512_cmp_round_pd_mask( __m512d a, __m512d b, int imm, int sae);
@@ -798,16 +799,15 @@ VCMPPD __mmask8 _mm_mask_cmp_pd_mask( __mmask8 k1, __m128d a, __m128d b, int imm
 VCMPPD __m256 _mm256_cmp_pd(__m256d a, __m256d b, int imm)
 (V)CMPPD __m128 _mm_cmp_pd(__m128d a, __m128d b, int imm)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid if SNaN operand and invalid if QNaN and predicate as listed in Table 3-1.
 
 Denormal
 
-
 ### Other Exceptions
-
 
 VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

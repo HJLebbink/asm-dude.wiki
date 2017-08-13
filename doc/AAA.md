@@ -1,10 +1,4 @@
-
-
-# AAA
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AAA - ASCII Adjust After Addition
+<b>AAA</b> — ASCII Adjust After Addition
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ AAA - ASCII Adjust After Addition
 </table>
 
 
-
 ### Description
-
 Adjusts the sum of two unpacked BCD values to create an unpacked BCD result. The AL register is the implied
 source and destination operand for this instruction. The AAA instruction is only useful when it follows an ADD
 instruction that adds (binary addition) two unpacked BCD values and stores a byte result in the AL register. The
@@ -55,7 +47,6 @@ was no decimal carry, the CF and AF flags are cleared and the AH register is unc
 through 7 of the AL register are set to 0.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -76,40 +67,31 @@ IF 64-Bit Mode
         AL ← AL AND 0FH;
 FI;
 ```
-
 ### Flags Affected
-
 
 The AF and CF flags are set to 1 if the adjustment results in a decimal carry; otherwise they are set to 0. The OF,
 SF, ZF, and PF flags are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### Compatibility Mode Exceptions
-
 Same exceptions as protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

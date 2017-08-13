@@ -1,10 +1,4 @@
-
-
-# VRCP28SS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRCP28SS - Approximation to the Reciprocal of Scalar Single-Precision Floating-Point Value
+<b>VRCP28SS</b> — Approximation to the Reciprocal of Scalar Single-Precision Floating-Point Value
 with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -16,7 +10,7 @@ with Less Than 2^-28 Relative Error
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F38.W0 CB /r VRCP28SS xmm1 {k1}{z}, xmm2, xmm3/m32 {sae}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
 		<td>Computes the approximate reciprocal ( < 2^-28 relative error) of the scalar single-precision floating-point value in xmm3/m32 and stores the results in xmm1. Under writemask. Also, upper 3 single-precision floating-point values (bits[127:32]) from xmm2 is copied to xmm1[127:32].</td>
@@ -26,13 +20,15 @@ with Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -41,9 +37,7 @@ with Less Than 2^-28 Relative Error
 </table>
 
 
-
 ### Description
-
 Computes the reciprocal approximation of the low float32 value in the second source operand (the third operand)
 and store the result to the destination operand (the first operand). The approximate reciprocal is evaluated with
 less than 2^-28 of maximum relative error prior to final rounding. The final result is rounded to < 2^-23 relative
@@ -61,11 +55,11 @@ location. The destination operand is a XMM register, conditionally updated using
 A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/refer-
 ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRCP28SS ((EVEX encoded versions)
 ```java
-VRCP28SS ((EVEX encoded versions) 
 IF k1[0] OR *no writemask* THEN
             DEST[31: 0] ← RCP_28_SP(1.0/SRC2[31: 0]);
 ELSE 
@@ -79,8 +73,10 @@ ELSE
 FI;
 ENDFOR;
 DEST[127:32] ← SRC1[127: 32]
-DEST[MAX_VL-1:128] ← 0
-                            Table 5-20. VRCP28SS Special Cases
+DEST[MAXVL-1:128] ← 0
+```
+#### Table 5-29. VRCP28SS Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -135,21 +131,18 @@ DEST[MAX_VL-1:128] ← 0
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRCP28SS __m128 _mm_rcp28_round_ss ( __m128 a, __m128 b, int sae);
 VRCP28SS __m128 _mm_mask_rcp28_round_ss(__m128 s, __mmask8 m, __m128 a, __m128 b, int sae);
 VRCP28SS __m128 _mm_maskz_rcp28_round_ss(__mmask8 m, __m128 a, __m128 b, int sae);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid (if SNaN input), Divide-by-zero
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

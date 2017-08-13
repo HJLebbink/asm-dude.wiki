@@ -1,10 +1,4 @@
-
-
-# MASKMOVDQU
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MASKMOVDQU - Store Selected Bytes of Double Quadword
+<b>MASKMOVDQU</b> — Store Selected Bytes of Double Quadword
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ MASKMOVDQU - Store Selected Bytes of Double Quadword
 </table>
 
 
-
 ### Description
-
 Stores selected bytes from the source operand (first operand) into an 128-bit memory location. The mask operand
 (second operand) selects which bytes from the source operand are written to memory. The source and mask oper-
 ands are XMM registers. The memory location specified by the effective address in the DI/EDI/RDI register (the
@@ -95,7 +87,6 @@ cause an \#UD exception.
 
 1.ModRM.MOD = 011B required
 
-
 ### Operation
 
 ```java
@@ -107,16 +98,15 @@ IF (MASK[15] = 1)
 IF (MASK[127] = 1) 
     THEN DEST[DI/EDI +15] ← SRC[127:120] ELSE (* Memory location unchanged *); FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_maskmoveu_si128(__m128i d, __m128i n, char * p)
 ```
-
 ### Other Exceptions
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.L= 1
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

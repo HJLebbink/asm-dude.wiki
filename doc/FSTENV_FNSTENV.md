@@ -1,10 +1,4 @@
-
-
-# FSTENV / FNSTENV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FSTENV / FNSTENV - Store x87 FPU Environment
+<b>FSTENV / FNSTENV</b> — Store x87 FPU Environment
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -29,11 +23,9 @@ FSTENV / FNSTENV - Store x87 FPU Environment
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Saves the current FPU operating environment at the memory location specified with the destination operand, and
 then masks all floating-point exceptions. The FPU operating environment consists of the FPU control word, status
 word, tag word, instruction pointer, data pointer, and last opcode. Figures 8-9 through 8-12 in the Intel® 64 and
@@ -65,7 +57,6 @@ Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for 
 stances. An FNSTENV instruction cannot be interrupted in this way on later Intel processors, except for the Intel
 QuarkTM X1000 processor.
 
-
 ### Operation
 
 ```java
@@ -76,90 +67,79 @@ DEST[FPUDataPointer] ← FPUDataPointer;
 DEST[FPUInstructionPointer] ← FPUInstructionPointer;
 DEST[FPULastInstructionOpcode] ← FPULastInstructionOpcode;
 ```
-
 ### FPU Flags Affected
-
 
 The C0, C1, C2, and C3 are undefined.
 
-
 ### Floating-Point Exceptions
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#NM
+<p>\#NM
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

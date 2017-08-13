@@ -1,10 +1,4 @@
-
-
-# CVTPI2PS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CVTPI2PS - Convert Packed Dword Integers to Packed Single-Precision FP Values
+<b>CVTPI2PS</b> — Convert Packed Dword Integers to Packed Single-Precision FP Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -40,9 +34,7 @@ CVTPI2PS - Convert Packed Dword Integers to Packed Single-Precision FP Values
 </table>
 
 
-
 ### Description
-
 Converts two packed signed doubleword integers in the source operand (second operand) to two packed single-
 precision floating-point values in the destination operand (first operand).
 
@@ -57,7 +49,6 @@ floating-point exception is pending, the exception is handled before the CVTPI2P
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-
 ### Operation
 
 ```java
@@ -65,22 +56,19 @@ DEST[31:0] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[31:0]);
 DEST[63:32] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[63:32]);
 (* High quadword of destination unchanged *)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 CVTPI2PS:
 __m128 _mm_cvtpi32_ps(__m128 a, __m64 b)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 Precision
 
-
 ### Other Exceptions
-
 
 See Table 22-5, “Exception Conditions for Legacy SIMD/MMX Instructions with XMM and FP Exception,” in the
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

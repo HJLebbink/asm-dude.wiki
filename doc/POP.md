@@ -1,10 +1,4 @@
-
-
-# POP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-POP - Pop a Value from the Stack
+<b>POP</b> — Pop a Value from the Stack
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -168,9 +162,7 @@ POP - Pop a Value from the Stack
 </table>
 
 
-
 ### Description
-
 Loads the value from the top of the stack to the location specified with the destination operand (or explicit opcode)
 and then increments the stack pointer. The destination operand can be a general-purpose register, memory loca-
 tion, or segment register.
@@ -222,9 +214,8 @@ invalid stack during an interrupt1. However, use of the LSS instruction is the p
 and ESP registers.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). When in
-64-bit mode, POPs using 32-bit operands are not encodable and POPs to DS, ES, SS are not valid. See the summary
-chart at the beginning of this section for encoding data and limits.
-
+64-bit mode, POPs using 32-bit operands are not encodable and POPs to DS, ES, SS are not valid. See the
+summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
@@ -331,22 +322,18 @@ IF DS, ES, FS, or GS is loaded with a NULL selector
         SegmentRegister ← segment descriptor;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If attempt is made to load SS register with NULL segment selector.
 If the destination operand is in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-\#GP(selector)
+<p>\#GP(selector)
 If segment selector index is outside descriptor table limits.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
@@ -357,68 +344,63 @@ readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
 If the current top of stack is not within the stack segment.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
 If the SS register is being loaded and the segment pointed to is marked not present.
-\#SS(selector)
+<p>\#SS(selector)
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
-\#NP
+<p>\#NP
 present.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If an unaligned memory reference is made while the current privilege level is 3 and alignment
-\#AC(0)
+<p>\#AC(0)
 checking is enabled.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same as for protected mode exceptions.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#GP(selector)
+<p>\#GP(selector)
 If the descriptor is outside the descriptor table limit.
 If the FS or GS register is being loaded and the segment pointed to is not a data or readable
 code segment.
 If the FS or GS register is being loaded and the segment pointed to is a data or nonconforming
 code segment, but both the RPL and the CPL are greater than the DPL.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#NP
+<p>\#NP
 If the FS or GS register is being loaded and the segment pointed to is marked not present.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

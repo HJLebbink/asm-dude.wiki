@@ -1,10 +1,4 @@
-
-
-# XACQUIRE / XRELEASE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XACQUIRE / XRELEASE -  Hardware Lock Elision Prefix Hints
+<b>XACQUIRE / XRELEASE</b> —  Hardware Lock Elision Prefix Hints
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -30,9 +24,7 @@ NOTES:
 1. Software is not required to check the HLE feature flag to use XACQUIRE or XRELEASE, as they are treated as regular prefix if HLE
 feature flag reports 0.
 
-
 ### Description
-
 The XACQUIRE prefix is a hint to start lock elision on the memory address specified by the instruction and the
 XRELEASE prefix is a hint to end lock elision on the memory address specified by the instruction.
 
@@ -80,19 +72,19 @@ prior hardware, according to
 • Cause \#UD if prepending the VEX prefix.
 • Undefined for non-string instructions or other situations.
 
-For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as in
-prior hardware, according to
+For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as
+in prior hardware, according to
 • REP/REPE/REPZ semantics for string instructions,
 • Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
 • Cause \#UD if prepending the VEX prefix.
 
 • Undefined for non-string instructions or other situations.
 
-
 ### Operation
 
+
+#### XACQUIRE
 ```java
-XACQUIRE
 IF XACQUIRE-enabled instruction
     THEN
         IF (HLE_NEST_COUNT < MAX_HLE_NEST_COUNT) THEN
@@ -121,7 +113,9 @@ IF XACQUIRE-enabled instruction
     ELSE
         Treat instruction as non-XACQUIRE F2H prefixed legacy instruction
 FI;
-XRELEASE
+```
+#### XRELEASE
+```java
 IF XRELEASE-enabled instruction 
     THEN
         IF (HLE_NEST_COUNT > 0) 
@@ -169,14 +163,13 @@ HLE_ABORT_PROCESSING:
     Execute and retire instruction at RIP (or EIP) and ignore any HLE hint
 END
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the use of prefix causes instruction length to exceed 15 bytes.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

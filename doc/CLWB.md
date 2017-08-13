@@ -1,10 +1,4 @@
-
-
-# CLWB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CLWB - Cache Line Write Back
+<b>CLWB</b> — Cache Line Write Back
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -33,9 +27,7 @@ Instruction Operand Encoding1
 </table>
 
 
-
 ### Description
-
 Writes back to memory the cache line (if modified) that contains the linear address specified with the memory
 operand from any level of the cache hierarchy in the cache coherence domain. The line may be retained in the
 cache hierarchy in non-modified state. Retaining the line in the cache hierarchy is a performance optimization
@@ -74,73 +66,61 @@ nization Extensions (TSX). CLWB instruction is not expected to be commonly used 
 regions. However, programmers must not rely on CLWB instruction to force a transactional abort, since whether
 they cause transactional abort is implementation dependent.
 
-
 ### Operation
 
 ```java
 Cache_Line_Write_Back(m8);
 ```
-
 ### Flags Affected
-
 
 None.
 
 1. ModRM.MOD != 011B
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 CLWB void _mm_clwb(void const *p);
 ```
-
 ### Protected Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.CLWB[bit 24] = 0.
-\#GP(0)
+<p>\#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
-\#SS(0)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.CLWB[bit 24] = 0.
-\#GP
+<p>\#GP
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in real address mode.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.CLWB[bit 24] = 0.
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

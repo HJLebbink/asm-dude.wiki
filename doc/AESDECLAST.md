@@ -1,10 +1,4 @@
-
-
-# AESDECLAST
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AESDECLAST - Perform Last Round of an AES Decryption Flow
+<b>AESDECLAST</b> — Perform Last Round of an AES Decryption Flow
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,54 +48,51 @@ AESDECLAST - Perform Last Round of an AES Decryption Flow
 </table>
 
 
-
 ### Description
-
 This instruction performs the last round of the AES decryption flow using the Equivalent Inverse Cipher, with the
 round key from the second source operand, operating on a 128-bit data (state) from the first source operand, and
 store the result in the destination operand.
 
 128-bit Legacy SSE version: The first source operand and the destination operand are the same and must be an
-XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (VLMAX-
+XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-
 1:128) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
-source operand can be an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the destination YMM
+source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM
 register are zeroed.
-
 
 ### Operation
 
+
+#### AESDECLAST
 ```java
-AESDECLAST 
 STATE ← SRC1;
 RoundKey ← SRC2;
 STATE ← InvShiftRows( STATE );
 STATE ← InvSubBytes( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
-DEST[VLMAX-1:128] (Unmodified)
-VAESDECLAST 
-STATE ← SRC1;
-RoundKey ← SRC2;
-STATE ← InvShiftRows( STATE );
-STATE ← InvSubBytes( STATE );
-DEST[127:0] ← STATE XOR RoundKey;
-DEST[VLMAX-1:128] ← 0
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
+#### VAESDECLAST
+```java
+STATE ← SRC1;
+RoundKey ← SRC2;
+STATE ← InvShiftRows( STATE );
+STATE ← InvSubBytes( STATE );
+DEST[127:0] ← STATE XOR RoundKey;
+DEST[MAXVL-1:128] ← 0
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)AESDECLAST:
 __m128i _mm_aesdeclast (__m128i, __m128i)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

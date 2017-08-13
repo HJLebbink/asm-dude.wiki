@@ -1,10 +1,4 @@
-
-
-# WRFSBASE / WRGSBASE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-WRFSBASE / WRGSBASE - Write FS/GS Segment Base
+<b>WRFSBASE / WRGSBASE</b> — Write FS/GS Segment Base
 <table>
 	<tr>
 		<td colspan=2><b>Opcode/ Instruction</b></td>
@@ -62,9 +56,7 @@ WRFSBASE / WRGSBASE - Write FS/GS Segment Base
 </table>
 
 
-
 ### Description
-
 Loads the FS or GS segment base address with the general-purpose register indicated by the modR/M:r/m field.
 
 The source operand may be either a 32-bit or a 64-bit general-purpose register. The REX.W prefix indicates the
@@ -73,21 +65,16 @@ register are ignored and upper 32 bits of the base address (for FS or GS) are cl
 
 This instruction is supported only in 64-bit mode.
 
-
 ### Operation
 
 ```java
 FS/GS segment base address ← SRC;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 WRFSBASE:
  void _writefsbase_u32( unsigned int );
@@ -98,40 +85,33 @@ WRGSBASE:
 WRGSBASE:
  _writegsbase_u64( unsigned __int64 );
 ```
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The WRFSBASE and WRGSBASE instructions are not recognized in protected mode.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The WRFSBASE and WRGSBASE instructions are not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The WRFSBASE and WRGSBASE instructions are not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The WRFSBASE and WRGSBASE instructions are not recognized in compatibility mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CR4.FSGSBASE[bit 16] = 0.
 If CPUID.07H.0H:EBX.FSGSBASE[bit 0] = 0
-\#GP(0)
 If the source register contains a non-canonical address.
+<p>\#GP(0)
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

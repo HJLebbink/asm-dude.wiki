@@ -1,10 +1,4 @@
-
-
-# FST / FSTP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FST / FSTP - Store Floating Point Value
+<b>FST / FSTP</b> — Store Floating Point Value
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -65,9 +59,7 @@ FST / FSTP - Store Floating Point Value
 </table>
 
 
-
 ### Description
-
 The FST instruction copies the value in the ST(0) register to the destination operand, which can be a memory loca-
 tion or another register in the FPU register stack. When storing the value in memory, the value is converted to
 single-precision or double-precision floating-point format.
@@ -93,7 +85,6 @@ If the destination operand is a non-empty register, the invalid-operation except
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -103,9 +94,7 @@ IF Instruction = FSTP
         PopRegisterStack; 
 FI;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
@@ -115,94 +104,85 @@ not roundup; 1 ← roundup.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 If destination result is an SNaN value or unsupported format, except when the destination
 format is in double extended-precision floating-point format.
-\#U
+<p>\#U
 Result is too small for the destination format.
-\#O
+<p>\#O
 Result is too large for the destination format.
-\#P
+<p>\#P
 Value cannot be represented exactly in destination format.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#NM
+<p>\#NM
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

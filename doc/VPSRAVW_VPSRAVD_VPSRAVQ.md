@@ -1,10 +1,4 @@
-
-
-# VPSRAVW / VPSRAVD / VPSRAVQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
+<b>VPSRAVW / VPSRAVD / VPSRAVQ</b> — Variable Bit Shift Right Arithmetic
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,77 +9,77 @@ VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 46 /r VPSRAVD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in xmm2 right by amount specified in the corresponding element of xmm3/m128 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 46 /r VPSRAVD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in ymm2 right by amount specified in the corresponding element of ymm3/m256 while shifting in sign bits.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 11 /r VPSRAVW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in xmm2 right by amount specified in the corresponding element of xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 11 /r VPSRAVW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in ymm2 right by amount specified in the corresponding element of ymm3/m256 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 11 /r VPSRAVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td></td>
 		<td>corresponding element of zmm3/m512 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 46 /r VPSRAVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in xmm2 right by amount specified in the corresponding element of xmm3/m128/m32bcst while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 46 /r VPSRAVD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in ymm2 right by amount specified in the corresponding element of ymm3/m256/m32bcst while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 46 /r VPSRAVD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift doublewords in zmm2 right by amount specified in the corresponding element of zmm3/m512/m32bcst while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 46 /r VPSRAVQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in xmm2 right by amount specified in the corresponding element of xmm3/m128/m64bcst while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 46 /r VPSRAVQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in ymm2 right by amount specified in the corresponding element of ymm3/m256/m64bcst while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 46 /r VPSRAVQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift quadwords in zmm2 right by amount specified in the corresponding element of zmm3/m512/m64bcst while shifting in sign bits using writemask k1.</td>
@@ -95,27 +89,31 @@ VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -124,9 +122,7 @@ VPSRAVW / VPSRAVD / VPSRAVQ - Variable Bit Shift Right Arithmetic
 </table>
 
 
-
 ### Description
-
 Shifts the bits in the individual data elements (word/doublewords/quadword) in the first source operand (the
 second operand) to the right by the number of bits specified in the count value of respective data elements in the
 second source operand (the third operand). As the bits in the data elements are shifted right, the empty high-order
@@ -142,11 +138,11 @@ integer value specified in the respective data element of the second source oper
 31 (for doublewords), or 63 (for a quadword), then the destination data element are written with 0.
 
 VEX.128 encoded version: The destination and first source operands are XMM registers. The count operand can be
-either an XMM register or a 128-bit memory location. Bits (MAX_VL-1:128) of the corresponding destination
-register are zeroed.
+either an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination register
+are zeroed.
 
 VEX.256 encoded version: The destination and first source operands are YMM registers. The count operand can be
-either an YMM register or a 256-bit memory. Bits (MAX_VL-1:256) of the corresponding destination register are
+either an YMM register or a 256-bit memory. Bits (MAXVL-1:256) of the corresponding destination register are
 zeroed.
 
 EVEX.512/256/128 encoded VPSRAVD/W: The destination and first source operands are ZMM/YMM/XMM registers.
@@ -158,11 +154,11 @@ EVEX.512/256/128 encoded VPSRAVQ: The destination and first source operands are 
 The count operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination
 is conditionally updated with writemask k1.
 
-
 ### Operation
 
+
+#### VPSRAVW (EVEX encoded version)
 ```java
-VPSRAVW (EVEX encoded version) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -187,24 +183,30 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
-VPSRAVD (VEX.128 version)
+DEST[MAXVL-1:VL] ← 0;
+```
+#### VPSRAVD (VEX.128 version)
+```java
 COUNT_0 ← SRC2[31 : 0]
     (* Repeat Each COUNT_i for the 2nd through 4th dwords of SRC2*)
 COUNT_3 ← SRC2[100 : 96];
 DEST[31:0] ← SignExtend(SRC1[31:0] >> COUNT_0);
     (* Repeat shift operation for 2nd through 4th dwords *)
 DEST[127:96] ← SignExtend(SRC1[127:96] >> COUNT_3);
-DEST[MAX_VL-1:128] ← 0;
-VPSRAVD (VEX.256 version)
+DEST[MAXVL-1:128] ← 0;
+```
+#### VPSRAVD (VEX.256 version)
+```java
 COUNT_0 ← SRC2[31 : 0];
     (* Repeat Each COUNT_i for the 2nd through 8th dwords of SRC2*)
 COUNT_7 ← SRC2[228 : 224];
 DEST[31:0] ← SignExtend(SRC1[31:0] >> COUNT_0);
     (* Repeat shift operation for 2nd through 7th dwords *)
 DEST[255:224] ← SignExtend(SRC1[255:224] >> COUNT_7);
-DEST[MAX_VL-1:256] ← 0;
-VPSRAVD (EVEX encoded version) 
+DEST[MAXVL-1:256] ← 0;
+```
+#### VPSRAVD (EVEX encoded version)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -241,8 +243,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
-VPSRAVQ (EVEX encoded version) 
+DEST[MAXVL-1:VL] ← 0;
+```
+#### VPSRAVQ (EVEX encoded version)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -279,11 +283,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
+DEST[MAXVL-1:VL] ← 0;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPSRAVD __m512i _mm512_srav_epi32(__m512i a, __m512i cnt);
 VPSRAVD __m512i _mm512_mask_srav_epi32(__m512i s, __mmask16 m, __m512i a, __m512i cnt);
@@ -314,14 +316,13 @@ VPSRAVW __m128i _mm_mask_srav_epi16(__m128i s, __mmask8 m, __m128i a, __m128i cn
 VPSRAVW __m128i _mm_maskz_srav_epi32(__mmask8 m, __m128i a, __m128i cnt);
 VPSRAVD __m256i _mm256_srav_epi32 (__m256i m, __m256i count)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

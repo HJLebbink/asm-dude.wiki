@@ -1,10 +1,4 @@
-
-
-# PCMPISTRI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PCMPISTRI -  Packed Compare Implicit Length Strings, Return Index
+<b>PCMPISTRI</b> —  Packed Compare Implicit Length Strings, Return Index
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ PCMPISTRI -  Packed Compare Implicit Length Strings, Return Index
 </table>
 
 
-
 ### Description
-
 The instruction compares data from two strings based on the encoded value in the Imm8 Control Byte (see Section
 4.1, “Imm8 Control Byte Operation for PCMPESTRI / PCMPESTRM / PCMPISTRI / PCMPISTRM”), and generates an
 index stored to ECX.
@@ -118,18 +110,17 @@ int     _mm_cmpistrs (__m128i a, __m128i b, const int mode);
 
 int     _mm_cmpistrz (__m128i a, __m128i b, const int mode);
 
-
 ### SIMD Floating-Point Exceptions
-
 
 None.
 
-
 ### Other Exceptions
 
-
-See Exceptions Type 4; additionally, this instruction does not cause \#GP if the memory operand is not aligned to 16
+See Exceptions Type 4; additionally, this instruction does not cause <p>\#GP if the memory operand is not aligned to 16
 Byte boundary, and
-\#UD
+<p>\#UD
 If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

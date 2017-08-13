@@ -1,10 +1,4 @@
-
-
-# VFMSUBADD132PS / VFMSUBADD213PS / VFMSUBADD231PS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFMSUBADD132PS / VFMSUBADD213PS / VFMSUBADD231PS - Fused Multiply-Alternating
+<b>VFMSUBADD132PS / VFMSUBADD213PS / VFMSUBADD231PS</b> — Fused Multiply-Alternating
 Subtract/Add of Packed Single-Precision Floating-Point Values
 <table>
 	<tr>
@@ -16,105 +10,105 @@ Subtract/Add of Packed Single-Precision Floating-Point Values
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W0 97 /r VFMSUBADD132PS xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from xmm1 and xmm3/mem, subtract/add elements in xmm2 and put result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W0 A7 /r VFMSUBADD213PS xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from xmm1 and xmm2, subtract/add elements in xmm3/mem and put result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.128.66.0F38.W0 B7 /r VFMSUBADD231PS xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from xmm2 and xmm3/mem, subtract/add elements in xmm1 and put result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W0 97 /r VFMSUBADD132PS ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from ymm1 and ymm3/mem, subtract/add elements in ymm2 and put result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W0 A7 /r VFMSUBADD213PS ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from ymm1 and ymm2, subtract/add elements in ymm3/mem and put result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.DDS.256.66.0F38.W0 B7 /r VFMSUBADD231PS ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>FMA</td>
 		<td>Multiply packed single-precision floating-point values from ymm2 and ymm3/mem, subtract/add elements in ymm1 and put result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W0 97 /r VFMSUBADD132PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from xmm1 and xmm3/m128/m32bcst, subtract/add elements in xmm2 and put result in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W0 A7 /r VFMSUBADD213PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from xmm1 and xmm2, subtract/add elements in xmm3/m128/m32bcst and put result in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W0 B7 /r VFMSUBADD231PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from xmm2 and xmm3/m128/m32bcst, subtract/add elements in xmm1 and put result in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 97 /r VFMSUBADD132PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from ymm1 and ymm3/m256/m32bcst, subtract/add elements in ymm2 and put result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 A7 /r VFMSUBADD213PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from ymm1 and ymm2, subtract/add elements in ymm3/m256/m32bcst and put result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 B7 /r VFMSUBADD231PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from ymm2 and ymm3/m256/m32bcst, subtract/add elements in ymm1 and put result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 97 /r VFMSUBADD132PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst{er}</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from zmm1 and zmm3/m512/m32bcst, subtract/add elements in zmm2 and put result in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 A7 /r VFMSUBADD213PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst{er}</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from zmm1 and zmm2, subtract/add elements in zmm3/m512/m32bcst and put result in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 B7 /r VFMSUBADD231PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst{er}</td>
-		<td>FV</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Multiply packed single-precision floating-point values from zmm2 and zmm3/m512/m32bcst, subtract/add elements in zmm1 and put result in zmm1 subject to writemask k1.</td>
@@ -124,20 +118,23 @@ Subtract/Add of Packed Single-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>B</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -146,9 +143,7 @@ Subtract/Add of Packed Single-Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 VFMSUBADD132PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the first
 source operand to the corresponding packed single-precision floating-point values in the third source operand.
 From the infinite precision intermediate result, subtracts the odd single-precision floating-point elements and adds
@@ -186,13 +181,14 @@ opcode/instruction column of the summary table. The behavior of the complementar
 involving NANs are governed by the definition of the instruction mnemonic defined in the opcode/instruction
 column.
 
-
 ### Operation
 
 ```java
 In the operations below, “*” and “+” symbols represent multiplication and addition with infinite precision inputs and outputs (no 
 rounding).
-VFMSUBADD132PS DEST, SRC2, SRC3 
+```
+#### VFMSUBADD132PS DEST, SRC2, SRC3
+```java
 IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
@@ -204,11 +200,13 @@ For i = 0 to MAXNUM -1{
     DEST[n+63:n+32] ←RoundFPControl_MXCSR(DEST[n+63:n+32]*SRC3[n+63:n+32] -SRC2[n+63:n+32])
 }
 IF (VEX.128) THEN
-    DEST[MAX_VL-1:128] ←0
+    DEST[MAXVL-1:128] ←0
 ELSEIF (VEX.256)
-    DEST[MAX_VL-1:256] ← 0
+    DEST[MAXVL-1:256] ← 0
 FI
-VFMSUBADD213PS DEST, SRC2, SRC3 
+```
+#### VFMSUBADD213PS DEST, SRC2, SRC3
+```java
 IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
@@ -220,11 +218,13 @@ For i = 0 to MAXNUM -1{
     DEST[n+63:n+32] ←RoundFPControl_MXCSR(SRC2[n+63:n+32]*DEST[n+63:n+32] -SRC3[n+63:n+32])
 }
 IF (VEX.128) THEN
-    DEST[MAX_VL-1:128] ←0
+    DEST[MAXVL-1:128] ←0
 ELSEIF (VEX.256)
-    DEST[MAX_VL-1:256] ← 0
+    DEST[MAXVL-1:256] ← 0
 FI
-VFMSUBADD231PS DEST, SRC2, SRC3 
+```
+#### VFMSUBADD231PS DEST, SRC2, SRC3
+```java
 IF (VEX.128) THEN 
     MAXNUM ←2
 ELSEIF (VEX.256)
@@ -236,11 +236,13 @@ For i = 0 to MAXNUM -1{
     DEST[n+63:n+32] ←RoundFPControl_MXCSR(SRC2[n+63:n+32]*SRC3[n+63:n+32] -DEST[n+63:n+32])
 }
 IF (VEX.128) THEN
-    DEST[MAX_VL-1:128] ←0
+    DEST[MAXVL-1:128] ←0
 ELSEIF (VEX.256)
-    DEST[MAX_VL-1:256] ← 0
+    DEST[MAXVL-1:256] ← 0
 FI
-VFMSUBADD132PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+```
+#### VFMSUBADD132PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
@@ -268,8 +270,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VFMSUBADD132PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VFMSUBADD132PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -305,8 +309,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VFMSUBADD213PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VFMSUBADD213PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
@@ -334,8 +340,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VFMSUBADD213PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VFMSUBADD213PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -371,8 +379,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VFMSUBADD231PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VFMSUBADD231PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a register)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1)
     THEN
@@ -400,8 +410,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VFMSUBADD231PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VFMSUBADD231PS DEST, SRC2, SRC3 (EVEX encoded version, when src3 operand is a memory source)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -437,11 +449,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFMSUBADDxxxPS __m512 _mm512_fmsubadd_ps(__m512 a, __m512 b, __m512 c);
 VFMSUBADDxxxPS __m512 _mm512_fmsubadd_round_ps(__m512 a, __m512 b, __m512 c, int r);
@@ -460,14 +470,13 @@ VFMSUBADDxxxPS __m128 _mm_mask3_fmsubadd_ps(__m128 a, __m128 b, __m128 c, __mmas
 VFMSUBADDxxxPS __m128 _mm_fmsubadd_ps (__m128 a, __m128 b, __m128 c);
 VFMSUBADDxxxPS __m256 _mm256_fmsubadd_ps (__m256 a, __m256 b, __m256 c);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Overflow, Underflow, Invalid, Precision, Denormal
-
 
 ### Other Exceptions
 
-
 VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

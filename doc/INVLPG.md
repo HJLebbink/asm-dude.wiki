@@ -1,10 +1,4 @@
-
-
-# INVLPG
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-INVLPG - Invalidate TLB Entries
+<b>INVLPG</b> — Invalidate TLB Entries
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -24,7 +18,7 @@ INVLPG - Invalidate TLB Entries
 	</tr>
 </table>
 
-* See the IA-32 Architecture Compatibility section below.
+\* See the IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -43,9 +37,7 @@ INVLPG - Invalidate TLB Entries
 </table>
 
 
-
 ### Description
-
 Invalidates any translation lookaside buffer (TLB) entries specified with the source operand. The source operand is
 a memory address. The processor determines the page that contains that address and flushes all TLB entries for
 that page.1
@@ -71,26 +63,21 @@ The INVLPG instruction is implementation dependent, and its function may be impl
 families of Intel 64 or IA-32 processors. This instruction is not supported on IA-32 processors earlier than the
 Intel486 processor.
 
-
 ### Operation
 
 ```java
 Invalidate(RelevantTLBEntries);
 Continue; (* Continue execution *)
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 Operand is a register.
 If the LOCK prefix is used.
 
@@ -99,26 +86,23 @@ If the paging structures map the linear address using a page larger than 4 KByte
 (see Section 4.10.2.3, “Details of TLB Use,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A), the
 instruction invalidates all of them.
 
-
 ### Real-Address Mode Exceptions
-
-\#UD
+<p>\#UD
 Operand is a register.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 The INVLPG instruction cannot be executed at the virtual-8086 mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 Operand is a register.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

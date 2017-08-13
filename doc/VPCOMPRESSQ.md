@@ -1,10 +1,4 @@
-
-
-# VPCOMPRESSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPCOMPRESSQ - Store Sparse Packed Quadword Integer Values into Dense Memory/Register
+<b>VPCOMPRESSQ</b> — Store Sparse Packed Quadword Integer Values into Dense Memory/Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VPCOMPRESSQ - Store Sparse Packed Quadword Integer Values into Dense Memory/Regi
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 8B /r VPCOMPRESSQ xmm1/m128 {k1}{z}, xmm2</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compress packed quadword integer values from xmm2 to xmm1/m128 using controlmask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 8B /r VPCOMPRESSQ ymm1/m256 {k1}{z}, ymm2</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compress packed quadword integer values from ymm2 to ymm1/m256 using controlmask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 8B /r VPCOMPRESSQ zmm1/m512 {k1}{z}, zmm2</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compress packed quadword integer values from zmm2 to zmm1/m512 using controlmask k1.</td>
@@ -39,13 +33,15 @@ VPCOMPRESSQ - Store Sparse Packed Quadword Integer Values into Dense Memory/Regi
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VPCOMPRESSQ - Store Sparse Packed Quadword Integer Values into Dense Memory/Regi
 </table>
 
 
-
 ### Description
-
 Compress (stores) up to 8/4/2 quadword integer values from the source operand (second operand) to the destina-
 tion operand (first operand). The source operand is a ZMM/YMM/XMM register, the destination operand can be a
 ZMM/YMM/XMM register or a 512/256/128-bit memory location.
@@ -77,11 +71,11 @@ Note: EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 Note that the compressed displacement assumes a pre-scaling (N) corresponding to the size of one single element
 instead of the size of the full vector.
 
-
 ### Operation
 
+
+#### VPCOMPRESSQ (EVEX encoded versions) store form
 ```java
-VPCOMPRESSQ (EVEX encoded versions) store form
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 SIZE ←64
 k ← 0
@@ -93,7 +87,9 @@ FOR j ← 0 TO KL-1
             k ← k + SIZE
     FI;
 ENFOR
-VPCOMPRESSQ (EVEX encoded versions) reg-reg form
+```
+#### VPCOMPRESSQ (EVEX encoded versions) reg-reg form
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 SIZE ←64
 k ← 0
@@ -109,11 +105,9 @@ IF *merging-masking*
         THEN *DEST[VL-1:k] remains unchanged*
         ELSE DEST[VL-1:k] ← 0
 FI
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPCOMPRESSQ __m512i _mm512_mask_compress_epi64(__m512i s, __mmask8 c, __m512i a);
 VPCOMPRESSQ __m512i _mm512_maskz_compress_epi64( __mmask8 c, __m512i a);
@@ -125,13 +119,12 @@ VPCOMPRESSQ __m128i _mm_mask_compress_epi64(__m128i s, __mmask8 c, __m128i a);
 VPCOMPRESSQ __m128i _mm_maskz_compress_epi64( __mmask8 c, __m128i a);
 VPCOMPRESSQ void _mm_mask_compressstoreu_epi64(void * a, __mmask8 c, __m128i s);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

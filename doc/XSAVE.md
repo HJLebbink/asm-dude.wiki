@@ -1,10 +1,4 @@
-
-
-# XSAVE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XSAVE - Save Processor Extended States
+<b>XSAVE</b> — Save Processor Extended States
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ XSAVE - Save Processor Extended States
 </table>
 
 
-
 ### Description
-
 Performs a full or partial save of processor state components to the XSAVE area located at the memory address
 specified by the destination operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask. The
 specific state components saved correspond to the bits set in the requested-feature bitmap (RFBM), which is the
@@ -82,7 +74,6 @@ header other than the XSTATE_BV field.
 Use of a destination operand not aligned to 64-byte boundary (in either 64-bit or 32-bit modes) results in a
 general-protection (\#GP) exception. In 64-bit mode, the upper 32 bits of RDX and RAX are ignored.
 
-
 ### Operation
 
 ```java
@@ -106,97 +97,86 @@ FOR i ← 2 TO 62
 ENDFOR;
 XSTATE_BV field in XSAVE header ← (OLD_BV AND NOT RFBM) OR (XINUSE AND RFBM);
 ```
-
 ### Flags Affected
-
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 XSAVE:
 void _xsave( void * , unsigned __int64);
 XSAVE:
 void _xsave64( void * , unsigned __int64);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-\#AC
-If this exception is disabled a general protection exception (\#GP) is signaled if the memory
+<p>\#AC
+If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
-vary with implementation, as follows. In all implementations where \#AC is not signaled, a
+exception (<p>\#AC) is enabled (and the CPL is 3), signaling of <p>\#AC is not guaranteed and may
+vary with implementation, as follows. In all implementations where <p>\#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
 check may also vary with implementation. For instance, for a given implementation, an align-
 ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
 tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-\#AC
-If this exception is disabled a general protection exception (\#GP) is signaled if the memory
+<p>\#AC
+If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
-vary with implementation, as follows. In all implementations where \#AC is not signaled, a
+exception (<p>\#AC) is enabled (and the CPL is 3), signaling of <p>\#AC is not guaranteed and may
+vary with implementation, as follows. In all implementations where <p>\#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
 check may also vary with implementation. For instance, for a given implementation, an align-
 ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
 tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

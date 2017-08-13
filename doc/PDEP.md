@@ -1,10 +1,4 @@
-
-
-# PDEP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PDEP -  Parallel Bits Deposit
+<b>PDEP</b> —  Parallel Bits Deposit
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ PDEP -  Parallel Bits Deposit
 </table>
 
 
-
 ### Description
-
 PDEP uses a mask in the second source operand (the third operand) to transfer/scatter contiguous low order bits in
 the first source operand (the second operand) into the destination (the first operand). PDEP takes the low bits from
 the first source operand and deposit them in the destination operand at the corresponding bit locations that are set
@@ -128,7 +120,6 @@ This instruction is not supported in real mode and virtual-8086 mode. The operan
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
 to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
-
 ### Operation
 
 ```java
@@ -148,30 +139,25 @@ OD
 </table>
 
 ```
-
 ### Flags Affected
-
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 PDEP:
 unsigned __int32 _pdep_u32(unsigned __int32 src, unsigned __int32 mask);
 PDEP:
 unsigned __int64 _pdep_u64(unsigned __int64 src, unsigned __int32 mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

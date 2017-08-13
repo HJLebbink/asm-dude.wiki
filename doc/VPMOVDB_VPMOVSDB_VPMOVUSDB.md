@@ -1,10 +1,4 @@
-
-
-# VPMOVDB / VPMOVSDB / VPMOVUSDB
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
+<b>VPMOVDB / VPMOVSDB / VPMOVUSDB</b> — Down Convert DWord to Byte
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,63 +9,63 @@ VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 31 /r VPMOVDB xmm1/m32 {k1}{z}, xmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed double-word integers from xmm2 into 4 packed byte integers in xmm1/m32 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 21 /r VPMOVSDB xmm1/m32 {k1}{z}, xmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed signed double-word integers from xmm2 into 4 packed signed byte integers in xmm1/m32 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m32 {k1}{z}, xmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 4 packed unsigned double-word integers from xmm2 into 4 packed unsigned byte integers in xmm1/m32 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 31 /r VPMOVDB xmm1/m64 {k1}{z}, ymm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed double-word integers from ymm2 into 8 packed byte integers in xmm1/m64 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 21 /r VPMOVSDB xmm1/m64 {k1}{z}, ymm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed signed double-word integers from ymm2 into 8 packed signed byte integers in xmm1/m64 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m64 {k1}{z}, ymm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Converts 8 packed unsigned double-word integers from ymm2 into 8 packed unsigned byte integers in xmm1/m64 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 31 /r VPMOVDB xmm1/m128 {k1}{z}, zmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed double-word integers from zmm2 into 16 packed byte integers in xmm1/m128 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 21 /r VPMOVSDB xmm1/m128 {k1}{z}, zmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed signed double-word integers from zmm2 into 16 packed signed byte integers in xmm1/m128 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m128 {k1}{z}, zmm2</td>
-		<td>QVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Converts 16 packed unsigned double-word integers from zmm2 into 16 packed unsigned byte integers in xmm1/m128 using unsigned saturation under writemask k1.</td>
@@ -81,13 +75,15 @@ VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>QVM</td>
+		<td>A</td>
+		<td>Quarter Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -96,9 +92,7 @@ VPMOVDB / VPMOVSDB / VPMOVUSDB - Down Convert DWord to Byte
 </table>
 
 
-
 ### Description
-
 VPMOVDB down converts 32-bit integer elements in the source operand (the second operand) into packed bytes
 using truncation. VPMOVSDB converts signed 32-bit integers into packed signed bytes using signed saturation.
 VPMOVUSDB convert unsigned double-word values into unsigned byte values using unsigned saturation.
@@ -107,16 +101,16 @@ The source operand is a ZMM/YMM/XMM register. The destination operand is a XMM r
 memory location.
 
 Down-converted byte elements are written to the destination operand (the first operand) from the least-significant
-byte. Byte elements of the destination operand are updated according to the writemask. Bits (MAX_VL-
-1:128/64/32) of the register destination are zeroed.
+byte. Byte elements of the destination operand are updated according to the writemask. Bits (MAXVL-1:128/64/32)
+of the register destination are zeroed.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPMOVDB instruction (EVEX encoded versions) when dest is a register
 ```java
-VPMOVDB instruction (EVEX encoded versions) when dest is a register
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -133,8 +127,10 @@ VPMOVDB instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/4] ← 0;
-VPMOVDB instruction (EVEX encoded versions) when dest is memory
+    DEST[MAXVL-1:VL/4] ← 0;
+```
+#### VPMOVDB instruction (EVEX encoded versions) when dest is memory
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -145,7 +141,9 @@ VPMOVDB instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-VPMOVSDB instruction (EVEX encoded versions) when dest is a register
+```
+#### VPMOVSDB instruction (EVEX encoded versions) when dest is a register
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -162,8 +160,10 @@ VPMOVSDB instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/4] ← 0;
-VPMOVSDB instruction (EVEX encoded versions) when dest is memory
+    DEST[MAXVL-1:VL/4] ← 0;
+```
+#### VPMOVSDB instruction (EVEX encoded versions) when dest is memory
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -174,7 +174,9 @@ VPMOVSDB instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
+```
+#### VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -191,7 +193,7 @@ VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
                 FI
         FI;
     ENDFOR
-    DEST[MAX_VL-1:VL/4] ← 0;
+    DEST[MAXVL-1:VL/4] ← 0;
 VPMOVUSDB instruction (EVEX encoded versions) when dest is memory
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -203,7 +205,9 @@ VPMOVUSDB instruction (EVEX encoded versions) when dest is memory
                             ; merging-masking
         FI;
     ENDFOR
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPMOVDB __m128i _mm512_cvtepi32_epi8( __m512i a);
 VPMOVDB __m128i _mm512_mask_cvtepi32_epi8(__m128i s, __mmask16 k, __m512i a);
 VPMOVDB __m128i _mm512_maskz_cvtepi32_epi8( __mmask16 k, __m512i a);
@@ -241,15 +245,14 @@ VPMOVDB __m128i _mm_mask_cvtepi32_epi8(__m128i a, __mmask8 k, __m128i b);
 VPMOVDB __m128i _mm_maskz_cvtepi32_epi8( __mmask8 k, __m128i b);
 VPMOVDB void _mm_mask_cvtepi32_storeu_epi8(void * , __mmask8 k, __m128i b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E6.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

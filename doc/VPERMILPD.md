@@ -1,10 +1,4 @@
-
-
-# VPERMILPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
+<b>VPERMILPD</b> — Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,70 +9,70 @@ VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 0D /r VPERMILPD xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute double-precision floating-point values in xmm2 using controls from xmm3/m128 and store result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 0D /r VPERMILPD ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute double-precision floating-point values in ymm2 using controls from ymm3/m256 and store result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 0D /r VPERMILPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point values in xmm2 using control from xmm3/m128/m64bcst and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 0D /r VPERMILPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point values in ymm2 using control from ymm3/m256/m64bcst and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 0D /r VPERMILPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-precision floating-point values in zmm2 using control from zmm3/m512/m64bcst and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 05 /r ib VPERMILPD xmm1, xmm2/m128, imm8</td>
-		<td>RM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute double-precision floating-point values in xmm2/m128 using controls from imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W0 05 /r ib VPERMILPD ymm1, ymm2/m256, imm8</td>
-		<td>RM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute double-precision floating-point values in ymm2/m256 using controls from imm8.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 05 /r ib VPERMILPD xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point values in xmm2/m128/m64bcst using controls from imm8 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 05 /r ib VPERMILPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute double-precision floating-point values in ymm2/m256/m64bcst using controls from imm8 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 05 /r ib VPERMILPD zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute double-precision floating-point values in zmm2/m512/m64bcst using controls from imm8 and store the result in zmm1 using writemask k1.</td>
@@ -88,34 +82,39 @@ VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RVM</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RM</td>
+		<td>D</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -124,9 +123,7 @@ VPERMILPD - Permute In-Lane of Pairs of Double-Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 (variable control version)
 
 Permute pairs of double-precision floating-point values in the first source operand (second operand), each using a
@@ -164,7 +161,7 @@ written to the destination under the writemask.
 
 Figure 5-23.  VPERMILPD Operation
 
-VEX.256 encoded version: Bits (MAX_VL-1:256) of the corresponding ZMM register are zeroed.
+VEX.256 encoded version: Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 <table>
 	<tr>
 		<td colspan=7 rowspan=3><b>255 194 193 127 66 65 63 2 ignored sel d e r o n g i . . . ignored sel d e r o n g i ignored 1 sel Bit d e r o n g i Control Field 4 Control Field 2 Control Field1</b></td>
@@ -196,11 +193,11 @@ the destination under the writemask. Imm8 byte provides the lower 8/4/2 bit as p
 Note: For the imm8 versions, VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instruction will
 \#UD.
 
-
 ### Operation
 
+
+#### VPERMILPD (EVEX immediate versions)
 ```java
-VPERMILPD (EVEX immediate versions)
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -243,8 +240,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0 
-VPERMILPD (256-bit immediate version)
+DEST[MAXVL-1:VL] ←0 
+```
+#### VPERMILPD (256-bit immediate version)
+```java
 IF (imm8[0] = 0) THEN DEST[63:0]←SRC1[63:0]
 IF (imm8[0] = 1) THEN DEST[63:0]←SRC1[127:64]
 IF (imm8[1] = 0) THEN DEST[127:64]←SRC1[63:0]
@@ -253,14 +252,18 @@ IF (imm8[2] = 0) THEN DEST[191:128]←SRC1[191:128]
 IF (imm8[2] = 1) THEN DEST[191:128]←SRC1[255:192]
 IF (imm8[3] = 0) THEN DEST[255:192]←SRC1[191:128]
 IF (imm8[3] = 1) THEN DEST[255:192]←SRC1[255:192]
-DEST[MAX_VL-1:256]←0
-VPERMILPD (128-bit immediate version)
+DEST[MAXVL-1:256]←0
+```
+#### VPERMILPD (128-bit immediate version)
+```java
 IF (imm8[0] = 0) THEN DEST[63:0]←SRC1[63:0]
 IF (imm8[0] = 1) THEN DEST[63:0]←SRC1[127:64]
 IF (imm8[1] = 0) THEN DEST[127:64]←SRC1[63:0]
 IF (imm8[1] = 1) THEN DEST[127:64]←SRC1[127:64]
-DEST[MAX_VL-1:128]←0
-VPERMILPD (EVEX variable versions)
+DEST[MAXVL-1:128]←0
+```
+#### VPERMILPD (EVEX variable versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -303,8 +306,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
-VPERMILPD (256-bit variable version)
+DEST[MAXVL-1:VL] ←0
+```
+#### VPERMILPD (256-bit variable version)
+```java
 IF (SRC2[1] = 0) THEN DEST[63:0]←SRC1[63:0]
 IF (SRC2[1] = 1) THEN DEST[63:0]←SRC1[127:64]
 IF (SRC2[65] = 0) THEN DEST[127:64]←SRC1[63:0]
@@ -313,17 +318,17 @@ IF (SRC2[129] = 0) THEN DEST[191:128]←SRC1[191:128]
 IF (SRC2[129] = 1) THEN DEST[191:128]←SRC1[255:192]
 IF (SRC2[193] = 0) THEN DEST[255:192]←SRC1[191:128]
 IF (SRC2[193] = 1) THEN DEST[255:192]←SRC1[255:192]
-DEST[MAX_VL-1:256]←0
-VPERMILPD (128-bit variable version)
+DEST[MAXVL-1:256]←0
+```
+#### VPERMILPD (128-bit variable version)
+```java
 IF (SRC2[1] = 0) THEN DEST[63:0]←SRC1[63:0]
 IF (SRC2[1] = 1) THEN DEST[63:0]←SRC1[127:64]
 IF (SRC2[65] = 0) THEN DEST[127:64]←SRC1[63:0]
 IF (SRC2[65] = 1) THEN DEST[127:64]←SRC1[127:64]
-DEST[MAX_VL-1:128]←0
+DEST[MAXVL-1:128]←0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPERMILPD __m512d _mm512_permute_pd( __m512d a, int imm);
 VPERMILPD __m512d _mm512_mask_permute_pd(__m512d s, __mmask8 k, __m512d a, int imm);
@@ -344,18 +349,17 @@ VPERMILPD __m256d _mm256_permute_pd (__m256d a, int control)
 VPERMILPD __m128d _mm_permutevar_pd (__m128d a, __m128i control);
 VPERMILPD __m256d _mm256_permutevar_pd (__m256d a, __m256i control);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
 EVEX-encoded instruction, see Exceptions Type E4NF.
-\#UD
+<p>\#UD
 If either (E)VEX.vvvv != 1111B and with imm8.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

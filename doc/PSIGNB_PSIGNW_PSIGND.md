@@ -1,10 +1,4 @@
-
-
-# PSIGNB / PSIGNW / PSIGND
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PSIGNB / PSIGNW / PSIGND -  Packed SIGN
+<b>PSIGNB / PSIGNW / PSIGND</b> —  Packed SIGN
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -127,9 +121,7 @@ PSIGNB / PSIGNW / PSIGND -  Packed SIGN
 </table>
 
 
-
 ### Description
-
 (V)PSIGNB/(V)PSIGNW/(V)PSIGND negates each data element of the destination operand (the first operand) if the
 signed integer value of the corresponding data element in the source operand (the second operand) is less than
 zero. If the signed integer value of a data element in the source operand is positive, the corresponding data
@@ -144,21 +136,21 @@ Legacy SSE instructions: Both operands can be MMX registers. In 64-bit mode, use
 tional registers.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the corresponding YMM destina-
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
 tion register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (VLMAX-1:128) of the destination YMM register are
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are
 zeroed. VEX.L must be 0, otherwise instructions will \#UD.
 
 VEX.256 encoded version: The first source and destination operands are YMM registers. The second source
 operand is an YMM register or a 256-bit memory location.
 
-
 ### Operation
 
+
+#### PSIGNB (with 64 bit operands)
 ```java
-PSIGNB (with 64 bit operands)
     IF (SRC[7:0] < 0 ) 
         DEST[7:0] ← Neg(DEST[7:0]) 
     ELSEIF (SRC[7:0] = 0 ) 
@@ -172,7 +164,9 @@ PSIGNB (with 64 bit operands)
         DEST[63:56] ← 0 
     ELSEIF (SRC[63:56] > 0 ) 
         DEST[63:56] ← DEST[63:56] 
-PSIGNB (with 128 bit operands)
+```
+#### PSIGNB (with 128 bit operands)
+```java
     IF (SRC[7:0] < 0 ) 
         DEST[7:0] ← Neg(DEST[7:0]) 
     ELSEIF (SRC[7:0] = 0 )
@@ -186,12 +180,18 @@ PSIGNB (with 128 bit operands)
         DEST[127:120] ← 0 
     ELSEIF (SRC[127:120] > 0 ) 
         DEST[127:120] ← DEST[127:120] 
-VPSIGNB (VEX.128 encoded version)
+```
+#### VPSIGNB (VEX.128 encoded version)
+```java
 DEST[127:0] ←BYTE_SIGN(SRC1, SRC2)
-DEST[VLMAX-1:128] ← 0
-VPSIGNB (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPSIGNB (VEX.256 encoded version)
+```java
 DEST[255:0] ←BYTE_SIGN_256b(SRC1, SRC2)
-PSIGNW (with 64 bit operands)
+```
+#### PSIGNW (with 64 bit operands)
+```java
     IF (SRC[15:0] < 0 ) 
         DEST[15:0] ← Neg(DEST[15:0]) 
     ELSEIF (SRC[15:0] = 0 ) 
@@ -205,7 +205,9 @@ Repeat operation for 2nd through 3rd words
         DEST[63:48] ← 0 
     ELSEIF (SRC[63:48] > 0 ) 
         DEST[63:48] ← DEST[63:48] 
-PSIGNW (with 128 bit operands)
+```
+#### PSIGNW (with 128 bit operands)
+```java
     IF (SRC[15:0] < 0 ) 
         DEST[15:0] ← Neg(DEST[15:0])
     ELSEIF (SRC[15:0] = 0 ) 
@@ -219,12 +221,18 @@ PSIGNW (with 128 bit operands)
         DEST[127:112] ← 0 
     ELSEIF (SRC[127:112] > 0 ) 
         DEST[127:112] ← DEST[127:112] 
-VPSIGNW (VEX.128 encoded version)
+```
+#### VPSIGNW (VEX.128 encoded version)
+```java
 DEST[127:0] ←WORD_SIGN(SRC1, SRC2)
-DEST[VLMAX-1:128] ← 0
-VPSIGNW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPSIGNW (VEX.256 encoded version)
+```java
 DEST[255:0] ←WORD_SIGN(SRC1, SRC2)
-PSIGND (with 64 bit operands)
+```
+#### PSIGND (with 64 bit operands)
+```java
     IF (SRC[31:0] < 0 ) 
         DEST[31:0] ← Neg(DEST[31:0]) 
     ELSEIF (SRC[31:0] = 0 ) 
@@ -237,7 +245,9 @@ PSIGND (with 64 bit operands)
         DEST[63:32] ← 0 
     ELSEIF (SRC[63:32] > 0 ) 
         DEST[63:32] ← DEST[63:32] 
-PSIGND (with 128 bit operands)
+```
+#### PSIGND (with 128 bit operands)
+```java
     IF (SRC[31:0] < 0 ) 
         DEST[31:0] ← Neg(DEST[31:0]) 
     ELSEIF (SRC[31:0] = 0 ) 
@@ -251,15 +261,17 @@ PSIGND (with 128 bit operands)
         DEST[127:96] ← 0 
     ELSEIF (SRC[127:96] > 0 ) 
         DEST[127:96] ← DEST[127:96] 
-VPSIGND (VEX.128 encoded version)
+```
+#### VPSIGND (VEX.128 encoded version)
+```java
 DEST[127:0] ←DWORD_SIGN(SRC1, SRC2)
-DEST[VLMAX-1:128] ← 0
-VPSIGND (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPSIGND (VEX.256 encoded version)
+```java
 DEST[255:0] ←DWORD_SIGN(SRC1, SRC2)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 PSIGNB:
  __m64 _mm_sign_pi8 (__m64 a, __m64 b)
@@ -280,15 +292,14 @@ PSIGND:
 VPSIGND:
 __m256i _mm256_sign_epi32 (__m256i a, __m256i b)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.L = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

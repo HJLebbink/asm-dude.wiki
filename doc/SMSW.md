@@ -1,10 +1,4 @@
-
-
-# SMSW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SMSW - Store Machine Status Word
+<b>SMSW</b> — Store Machine Status Word
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -58,9 +52,7 @@ SMSW - Store Machine Status Word
 </table>
 
 
-
 ### Description
-
 Stores the machine status word (bits 0 through 15 of control register CR0) into the destination operand. The desti-
 nation operand can be a general-purpose register or a memory location.
 
@@ -86,82 +78,72 @@ See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 2
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
-
 ### Operation
 
 ```java
 DEST ← CR0[15:0]; 
 (* Machine status word *)
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If CR4.UMIP = 1 and CPL > 0.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
-\#AC(0)
+<p>\#AC(0)
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If CR4.UMIP = 1.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If CR4.UMIP = 1 and CPL > 0.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# VCVTTPD2QQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VCVTTPD2QQ - Convert with Truncation Packed Double-Precision Floating-Point Values to
+<b>VCVTTPD2QQ</b> — Convert with Truncation Packed Double-Precision Floating-Point Values to
 Packed Quadword Integers
 <table>
 	<tr>
@@ -16,38 +10,48 @@ Packed Quadword Integers
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 7A /r VCVTTPD2QQ xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Convert two packed double-precision floating-point values from zmm2/m128/m64bcst to two packed quadword integers in zmm1 using truncation with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 7A /r VCVTTPD2QQ ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Convert four packed double-precision floating-point values from ymm2/m256/m64bcst to four packed quadword integers in ymm1 using truncation with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 7A /r VCVTTPD2QQ zmm1 {k1}{z}, zmm2/m512/m64bcst{sae}</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Convert eight packed double-precision floating-point values from zmm2/m512 to eight packed quadword integers in zmm1 using truncation with writemask k1.</td>
 	</tr>
 </table>
 
-Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En FV Operand 1 ModRM:reg (w) Operand 2 ModRM:r/m (r) Operand 3 NA Operand 4 NA</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>A</td>
+		<td>Full Vector</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 </table>
 
 
-
 ### Description
-
 Converts with truncation packed double-precision floating-point values in the source operand (second operand) to
 packed quadword integers in the destination operand (first operand).
 
@@ -61,11 +65,11 @@ in the destination format) is returned.
 
 Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VCVTTPD2QQ (EVEX encoded version) when src operand is a register
 ```java
-VCVTTPD2QQ (EVEX encoded version) when src operand is a register
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -82,8 +86,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VCVTTPD2QQ (EVEX encoded version) when src operand is a memory source
+DEST[MAXVL-1:VL] ← 0
+```
+#### VCVTTPD2QQ (EVEX encoded version) when src operand is a memory source
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -106,11 +112,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCVTTPD2QQ __m512i _mm512_cvttpd_epi64( __m512d a);
 VCVTTPD2QQ __m512i _mm512_mask_cvttpd_epi64( __m512i s, __mmask8 k, __m512d a);
@@ -123,15 +127,14 @@ VCVTTPD2QQ __m256i _mm256_maskz_cvttpd_epi64( __mmask8 k, __m256d a);
 VCVTTPD2QQ __m128i _mm_mask_cvttpd_epi64( __m128i s, __mmask8 k, __m128d a);
 VCVTTPD2QQ __m128i _mm_maskz_cvttpd_epi64( __mmask8 k, __m128d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid, Precision
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instructions, see Exceptions Type E2.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

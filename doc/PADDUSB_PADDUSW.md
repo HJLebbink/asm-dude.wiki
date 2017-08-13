@@ -1,10 +1,4 @@
-
-
-# PADDUSB / PADDUSW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PADDUSB / PADDUSW - Add Packed Unsigned Integers with Unsigned Saturation
+<b>PADDUSB / PADDUSW</b> — Add Packed Unsigned Integers with Unsigned Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,92 +9,92 @@ PADDUSB / PADDUSW - Add Packed Unsigned Integers with Unsigned Saturation
 	</tr>
 	<tr>
 		<td>NP 0F DC /r1 PADDUSB mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Add packed unsigned byte integers from mm/m64 and mm and saturate the results.</td>
 	</tr>
 	<tr>
 		<td>66 0F DC /r PADDUSB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Add packed unsigned byte integers from xmm2/m128 and xmm1 saturate the results.</td>
 	</tr>
 	<tr>
 		<td>NP 0F DD /r1 PADDUSW mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Add packed unsigned word integers from mm/m64 and mm and saturate the results.</td>
 	</tr>
 	<tr>
 		<td>66 0F DD /r PADDUSW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Add packed unsigned word integers from xmm2/m128 to xmm1 and saturate the results.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.660F.WIG DC /r VPADDUSB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed unsigned byte integers from xmm3/m128 to xmm2 and saturate the results.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed unsigned word integers from xmm3/m128 to xmm2 and saturate the results.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG DC /r VPADDUSB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed unsigned byte integers from ymm2, and ymm3/m256 and store the saturated results in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG DD /r VPADDUSW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed unsigned word integers from ymm2, and ymm3/m256 and store the saturated results in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG DC /r VPADDUSB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG DC /r VPADDUSB xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned byte integers from xmm2, and xmm3/m128 and store the saturated results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG DC /r VPADDUSB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG DC /r VPADDUSB ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned byte integers from ymm2, and ymm3/m256 and store the saturated results in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG DC /r VPADDUSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F.WIG DC /r VPADDUSB zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned word integers from xmm2, and xmm3/m128 and store the saturated results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG DD /r VPADDUSW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F.WIG DD /r VPADDUSW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned word integers from ymm2, and ymm3/m256 and store the saturated results in ymm1 under writemask k1.</td>
 	</tr>
@@ -108,9 +102,9 @@ PADDUSB / PADDUSW - Add Packed Unsigned Integers with Unsigned Saturation
 
 <table>
 	<tr>
-		<td><b>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512</b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512 C</b></td>
+		<td><b>C</b></td>
+		<td><b>V/V</b></td>
 		<td><b></b></td>
 		<td><b>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</b></td>
 	</tr>
@@ -122,27 +116,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -151,9 +149,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a SIMD add of the packed unsigned integers from the source operand (second operand) and the destina-
 tion operand (first operand), and stores the packed integer results in the destination operand. See Figure 9-4 in the
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an illustration of a SIMD operation.
@@ -176,48 +172,62 @@ VEX.256 encoded version: The first source operand is a YMM register. The second 
 or a 256-bit memory location. The destination operand is a YMM register.
 
 VEX.128 encoded version: The first source operand is an XMM register. The second source operand is an XMM
-register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding destination register destination are zeroed.
+register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-1:128) of
+the corresponding destination register destination are zeroed.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding register destination are unmodified.
-
+upper bits (MAXVL-1:128) of the corresponding register destination are unmodified.
 
 ### Operation
 
+
+#### PADDUSB (with 64-bit operands)
 ```java
-PADDUSB (with 64-bit operands)
     DEST[7:0] ← SaturateToUnsignedByte(DEST[7:0] + SRC (7:0] );
     (* Repeat add operation for 2nd through 7th bytes *)
     DEST[63:56] ← SaturateToUnsignedByte(DEST[63:56] + SRC[63:56] 
-PADDUSB (with 128-bit operands)
+```
+#### PADDUSB (with 128-bit operands)
+```java
     DEST[7:0] ← SaturateToUnsignedByte (DEST[7:0] + SRC[7:0]);
     (* Repeat add operation for 2nd through 14th bytes *)
     DEST[127:120] ← SaturateToUnSignedByte (DEST[127:120] + SRC[127:120]);
-VPADDUSB (VEX.128 encoded version)
+```
+#### VPADDUSB (VEX.128 encoded version)
+```java
     DEST[7:0] ← SaturateToUnsignedByte (SRC1[7:0] + SRC2[7:0]);
     (* Repeat subtract operation for 2nd through 14th bytes *)
     DEST[127:120] ← SaturateToUnsignedByte (SRC1[111:120] + SRC2[127:120]);
-    DEST[VLMAX-1:128] ← 0
-VPADDUSB (VEX.256 encoded version)
+    DEST[MAXVL-1:128] ← 0
+```
+#### VPADDUSB (VEX.256 encoded version)
+```java
     DEST[7:0] ← SaturateToUnsignedByte (SRC1[7:0] + SRC2[7:0]);
     (* Repeat add operation for 2nd through 31st bytes *)
     DEST[255:248]← SaturateToUnsignedByte (SRC1[255:248] + SRC2[255:248]);
-PADDUSW (with 64-bit operands)
+```
+#### PADDUSW (with 64-bit operands)
+```java
     DEST[15:0] ← SaturateToUnsignedWord(DEST[15:0] + SRC[15:0] );
     (* Repeat add operation for 2nd and 3rd words *)
     DEST[63:48] ← SaturateToUnsignedWord(DEST[63:48] + SRC[63:48] );
-PADDUSW (with 128-bit operands)
+```
+#### PADDUSW (with 128-bit operands)
+```java
     DEST[15:0] ← SaturateToUnsignedWord (DEST[15:0] + SRC[15:0]);
     (* Repeat add operation for 2nd through 7th words *)
     DEST[127:112] ← SaturateToUnSignedWord (DEST[127:112] + SRC[127:112]);
-VPADDUSW (VEX.128 encoded version)
+```
+#### VPADDUSW (VEX.128 encoded version)
+```java
     DEST[15:0] ← SaturateToUnsignedWord (SRC1[15:0] + SRC2[15:0]);
     (* Repeat subtract operation for 2nd through 7th words *)
     DEST[127:112] ← SaturateToUnsignedWord (SRC1[127:112] + SRC2[127:112]);
-    DEST[VLMAX-1:128] ← 0
-VPADDUSW (VEX.256 encoded version)
+    DEST[MAXVL-1:128] ← 0
+```
+#### VPADDUSW (VEX.256 encoded version)
+```java
     DEST[15:0] ← SaturateToUnsignedWord (SRC1[15:0] + SRC2[15:0]);
     (* Repeat add operation for 2nd through 15th words *)
     DEST[255:240] ← SaturateToUnsignedWord (SRC1[255:240] + SRC2[255:240])
@@ -237,8 +247,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-VPADDUSW (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPADDUSW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -254,8 +266,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
                 __m64 _mm_adds_pu8(__m64 m1, __m64 m2)
 PADDUSB:
                 __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
@@ -283,19 +297,18 @@ VPADDUSW__m128i _mm_mask_adds_epu16 (__m128i s, __mmask8 m, __m128i a, __m128i b
 VPADDUSB__m128i _mm_maskz_adds_epu8 (__mmask16 m, __m128i a, __m128i b)
 VPADDUSW__m128i _mm_maskz_adds_epu16 (__mmask8 m, __m128i a, __m128i b)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded instruction, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# XBEGIN
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-XBEGIN -  Transactional Begin
+<b>XBEGIN</b> —  Transactional Begin
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -47,9 +41,7 @@ XBEGIN -  Transactional Begin
 </table>
 
 
-
 ### Description
-
 The XBEGIN instruction specifies the start of an RTM code region. If the logical processor was not already in trans-
 actional execution, then the XBEGIN instruction causes the logical processor to transition into transactional execu-
 tion. The XBEGIN instruction that transitions the logical processor into transactional execution is referred to as the
@@ -60,11 +52,11 @@ On an RTM abort, the logical processor discards all architectural register and m
 the RTM execution and restores architectural state to that corresponding to the outermost XBEGIN instruction. The
 fallback address following an abort is computed from the outermost XBEGIN instruction.
 
-
 ### Operation
 
+
+#### XBEGIN
 ```java
-XBEGIN
 IF RTM_NEST_COUNT < MAX_RTM_NEST_COUNT
     THEN
         RTM_NEST_COUNT++
@@ -106,62 +98,51 @@ RTM_ABORT_PROCESSING:
     FI;
 END
 ```
-
 ### Flags Affected
-
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 XBEGIN:
 unsigned int _xbegin( void );
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11]=0.
 If LOCK prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If the fallback address is outside the CS segment.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the fallback address is outside the address space 0000H and FFFFH.
-\#UD
+<p>\#UD
 CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11]=0.
 If LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the fallback address is outside the address space 0000H and FFFFH.
-\#UD
+<p>\#UD
 CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11]=0.
 If LOCK prefix is used.
 
-
 ### Compatibility Mode Exceptions
-
 
 Same exceptions as in protected mode.
 64-bit Mode Exceptions
-\#UD
+<p>\#UD
 CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11] = 0.
 If LOCK prefix is used.
-\#GP(0)
+<p>\#GP(0)
 If the fallback address is non-canonical.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

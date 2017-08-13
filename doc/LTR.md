@@ -1,10 +1,4 @@
-
-
-# LTR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LTR - Load Task Register
+<b>LTR</b> — Load Task Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ LTR - Load Task Register
 </table>
 
 
-
 ### Description
-
 Loads the source operand into the segment selector field of the task register. The source operand (a general-
 purpose register or a memory location) contains a segment selector that points to a task state segment (TSS).
 After the segment selector is loaded in the task register, the processor uses the segment selector to locate the
@@ -60,7 +52,6 @@ The operand-size attribute has no effect on this instruction.
 
 In 64-bit mode, the operand size is still fixed at 16 bits. The instruction references a 16-byte descriptor to load the
 64-bit base.
-
 
 ### Operation
 
@@ -79,72 +70,63 @@ TSSsegmentDescriptor(busy) ← 1;
 TaskRegister(SegmentSelector) ← SRC;
 TaskRegister(SegmentDescriptor) ← TSSSegmentDescriptor;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the source operand contains a NULL segment selector.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If the source selector points to a segment that is not a TSS or to one for a task that is already
-\#GP(selector)
+<p>\#GP(selector)
 busy.
 If the selector points to LDT or is beyond the GDT limit.
 If the TSS is marked not present.
-\#NP(selector)
+<p>\#NP(selector)
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LTR instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LTR instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
 If the source operand contains a NULL segment selector.
-\#GP(selector)
+<p>\#GP(selector)
 If the source selector points to a segment that is not a TSS or to one for a task that is already
 busy.
 If the selector points to LDT or is beyond the GDT limit.
 If the descriptor type of the upper 8-byte of the 16-byte descriptor is non-zero.
-\#NP(selector)
+<p>\#NP(selector)
 If the TSS is marked not present.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

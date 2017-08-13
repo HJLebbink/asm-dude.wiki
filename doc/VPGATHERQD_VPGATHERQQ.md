@@ -1,10 +1,4 @@
-
-
-# VPGATHERQD / VPGATHERQQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword Indices
+<b>VPGATHERQD / VPGATHERQQ</b> — Gather Packed Dword, Packed Qword with Signed Qword Indices
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword In
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 91 /vsib VPGATHERQD xmm1 {k1}, vm64x</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 91 /vsib VPGATHERQD xmm1 {k1}, vm64y</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 91 /vsib VPGATHERQD ymm1 {k1}, vm64z</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 91 /vsib VPGATHERQQ xmm1 {k1}, vm64x</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 91 /vsib VPGATHERQQ ymm1 {k1}, vm64y</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 91 /vsib VPGATHERQQ zmm1 {k1}, vm64z</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
@@ -60,13 +54,15 @@ VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword In
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>NA</td>
@@ -75,9 +71,7 @@ VPGATHERQD / VPGATHERQQ - Gather Packed Dword, Packed Qword with Signed Qword In
 </table>
 
 
-
 ### Description
-
 A set of 8 doubleword/quadword memory locations pointed to by base address BASE_ADDR and index vector
 VINDEX with scale SCALE are gathered. The result is written into a vector register. The elements are specified via
 the VSIB (i.e., the index register is a vector register, holding packed indices). Elements will only be loaded if their
@@ -124,7 +118,7 @@ These instructions do not accept zeroing-masking since the 0 values in k1 are us
 Note that the presence of VSIB byte is enforced in this instruction. Hence, the instruction will \#UD fault if
 ModRM.rm is different than 100b.
 
-This instruction has the same disp8*N and alignment rules as for scalar instructions (Tuple 1).
+This instruction has the same disp8\*N and alignment rules as for scalar instructions (Tuple 1).
 
 The instruction will \#UD fault if the destination vector zmm1 is the same as index vector VINDEX. The instruction
 will \#UD fault if the k0 mask register is specified.
@@ -133,7 +127,6 @@ The scaled index may require more bits to represent than the address bits used b
 mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address bits are
 ignored.
 
-
 ### Operation
 
 ```java
@@ -141,7 +134,9 @@ BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
 DISP is the optional 1, 2 or 4 byte displacement
-VPGATHERQD (EVEX encoded version)
+```
+#### VPGATHERQD (EVEX encoded version)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -154,8 +149,10 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAX_VL-1:VL/2] ← 0
-VPGATHERQQ (EVEX encoded version)
+DEST[MAXVL-1:VL/2] ← 0
+```
+#### VPGATHERQQ (EVEX encoded version)
+```java
 (KL, VL) = (2, 64), (4, 128), (8, 256)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -168,11 +165,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPGATHERQD __m256i _mm512_i64gather_epi32(__m512i vdx, void * base, int scale);
 VPGATHERQD __m256i _mm512_mask_i64gather_epi32lo(__m256i s, __mmask8 k, __m512i vdx, void * base, int scale);
@@ -183,13 +178,12 @@ VPGATHERQQ __m512i _mm512_mask_i64gather_epi64(__m512i s, __mmask8 k, __m512i vd
 VPGATHERQQ __m256i _mm256_mask_i64gather_epi64(__m256i s, __mmask8 k, __m256i vdx, void * base, int scale);
 VPGATHERQQ __m128i _mm_mask_i64gather_epi64(__m128i s, __mmask8 k, __m128i vdx, void * base, int scale);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E12.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

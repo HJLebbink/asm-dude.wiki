@@ -1,10 +1,4 @@
-
-
-# RDFSBASE / RDGSBASE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDFSBASE / RDGSBASE - Read FS/GS Segment Base
+<b>RDFSBASE / RDGSBASE</b> — Read FS/GS Segment Base
 <table>
 	<tr>
 		<td colspan=2><b>Opcode/ Instruction</b></td>
@@ -62,9 +56,7 @@ RDFSBASE / RDGSBASE - Read FS/GS Segment Base
 </table>
 
 
-
 ### Description
-
 Loads the general-purpose register indicated by the modR/M:r/m field with the FS or GS segment base address.
 
 The destination operand may be either a 32-bit or a 64-bit general-purpose register. The REX.W prefix indicates the
@@ -73,21 +65,16 @@ address (for FS or GS) are ignored and upper 32 bits of the destination register
 
 This instruction is supported only in 64-bit mode.
 
-
 ### Operation
 
 ```java
 DEST ← FS/GS segment base address;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 RDFSBASE:
 unsigned int _readfsbase_u32(void );
@@ -98,38 +85,31 @@ unsigned int _readgsbase_u32(void );
 RDGSBASE:
 unsigned __int64 _readgsbase_u64(void );
 ```
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in protected mode.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in compatibility mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CR4.FSGSBASE[bit 16] = 0.
 If CPUID.07H.0H:EBX.FSGSBASE[bit 0] = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

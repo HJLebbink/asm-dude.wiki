@@ -1,10 +1,4 @@
-
-
-# UD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-UD - Undefined Instruction
+<b>UD</b> — Undefined Instruction
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -65,9 +59,7 @@ UD - Undefined Instruction
 </table>
 
 
-
 ### Description
-
 Generates an invalid opcode exception. This instruction is provided for software testing to explicitly generate an
 invalid opcode exception. The opcodes for this instruction are reserved for this purpose.
 
@@ -78,21 +70,19 @@ pointer saved by delivery of the exception references the UD instruction (and no
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 #UD (* Generates invalid opcode exception *);
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 Raises an invalid opcode exception in all operating modes.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

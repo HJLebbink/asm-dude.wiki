@@ -1,10 +1,4 @@
-
-
-# VFIXUPIMMPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFIXUPIMMPS - Fix Up Special Packed Float32 Values
+<b>VFIXUPIMMPS</b> — Fix Up Special Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VFIXUPIMMPS - Fix Up Special Packed Float32 Values
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 54 /r VFIXUPIMMPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Fix up special numbers in float32 vector xmm1, float32 vector xmm2 and int32 vector xmm3/m128/m32bcst and store the result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 54 /r VFIXUPIMMPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Fix up special numbers in float32 vector ymm1, float32 vector ymm2 and int32 vector ymm3/m256/m32bcst and store the result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 54 /r ib VFIXUPIMMPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Fix up elements of float32 vector in zmm2 using int32 vector table in zmm3/m512/m32bcst, combine with preserved elements from zmm1, and store the result in zmm1.</td>
@@ -39,13 +33,15 @@ VFIXUPIMMPS - Fix Up Special Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -54,9 +50,7 @@ VFIXUPIMMPS - Fix Up Special Packed Float32 Values
 </table>
 
 
-
 ### Description
-
 Perform fix-up of doubleword elements encoded in single-precision floating-point format in the first source operand
 (the second operand) using a 32-bit, two-level look-up table specified in the corresponding doubleword element of
 the second source operand (the third operand) with exception reporting specifier imm8. The elements that are
@@ -90,7 +84,6 @@ MXCSR.DAZ is used and refer to zmm2 only (i.e. zmm1 is not considered as zero in
 MXCSR mask bits are ignored and are treated as if all mask bits are set to masked response). If any of the imm8
 bits is set and the condition met for fault reporting, MXCSR.IE or MXCSR.ZE might be updated.
 
-
 ### Operation
 
 ```java
@@ -107,7 +100,7 @@ enum TOKEN_TYPE
 }
 FIXUPIMM_SP ( dest[31:0], src1[31:0],tbl3[31:0], imm8 [7:0]){
     tsrc[31:0] ← ((src1[30:23] = 0) AND (MXCSR.DAZ =1)) ? 0.0 : src1[31:0]
-    CASE(tsrc[63:0] of TOKEN_TYPE) {
+    CASE(tsrc[31:0] of TOKEN_TYPE) {
         QNAN_TOKEN: j ← 0;
         SNAN_TOKEN: j ← 1;
         ZERO_VALUE_TOKEN: j ← 2;
@@ -156,7 +149,9 @@ FIXUPIMM_SP ( dest[31:0], src1[31:0],tbl3[31:0], imm8 [7:0]){
     return dest[31:0];
 } 
         ; end of FIXUPIMM_SP()
-VFIXUPIMMPS (EVEX)
+```
+#### VFIXUPIMMPS (EVEX)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -177,7 +172,7 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 Immediate Control Description:
 <table>
 	<tr>
@@ -185,11 +180,11 @@ Immediate Control Description:
 	</tr>
 </table>
 
-                            Figure 5-10.  VFIXUPIMMPS Immediate Control Description
 ```
-
+#### Figure 5-10.  VFIXUPIMMPS Immediate Control Description
+```java
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFIXUPIMMPS __m512 _mm512_fixupimm_ps( __m512 a, __m512i tbl, int imm);
 VFIXUPIMMPS __m512 _mm512_mask_fixupimm_ps(__m512 s, __mmask16 k, __m512 a, __m512i tbl, int imm);
@@ -204,13 +199,12 @@ VFIXUPIMMPS __m128 _mm_fixupimm_ps( __m128 a, __m128i tbl, int imm);
 VFIXUPIMMPS __m128 _mm_mask_fixupimm_ps(__m128 s, __mmask8 k, __m128 a, __m128i tbl, int imm);
 VFIXUPIMMPS __m128 _mm_maskz_fixupimm_ps( __mmask8 k, __m128 a, __m128i tbl, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Zero, Invalid
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

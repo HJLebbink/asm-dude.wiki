@@ -1,10 +1,4 @@
-
-
-# PEXT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PEXT -  Parallel Bits Extract
+<b>PEXT</b> —  Parallel Bits Extract
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ PEXT -  Parallel Bits Extract
 </table>
 
 
-
 ### Description
-
 PEXT uses a mask in the second source operand (the third operand) to transfer either contiguous or non-contig-
 uous bits in the first source operand (the second operand) to contiguous low order bit positions in the destination
 (the first operand). For each bit set in the MASK, PEXT extracts the corresponding bits from the first source operand
@@ -120,7 +112,6 @@ This instruction is not supported in real mode and virtual-8086 mode. The operan
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
 to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
-
 ### Operation
 
 ```java
@@ -140,30 +131,25 @@ DO WHILE m< OperandSize
         m ← m+ 1;
 OD
 ```
-
 ### Flags Affected
-
 None.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 PEXT:
 unsigned __int32 _pext_u32(unsigned __int32 src, unsigned __int32 mask);
 PEXT:
 unsigned __int64 _pext_u64(unsigned __int64 src, unsigned __int32 mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

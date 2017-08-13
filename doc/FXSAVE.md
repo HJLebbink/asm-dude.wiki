@@ -1,10 +1,4 @@
-
-
-# FXSAVE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FXSAVE - Save x87 FPU, MMX Technology, and SSE State
+<b>FXSAVE</b> — Save x87 FPU, MMX Technology, and SSE State
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ FXSAVE - Save x87 FPU, MMX Technology, and SSE State
 </table>
 
 
-
 ### Description
-
 Saves the current state of the x87 FPU, MMX technology, XMM, and MXCSR registers to a 512-byte memory loca-
 tion specified in the destination operand. The content layout of the 512 byte region depends on whether the
 processor is operating in non-64-bit operating modes or 64-bit sub-mode of IA-32e mode.
@@ -595,7 +587,6 @@ Table 3-47.  Layout of the 64-bit-mode FXSAVE Map (REX.W = 0)
 </table>
 
 
-
 ### Operation
 
 ```java
@@ -612,88 +603,78 @@ IF 64-Bit Mode
         DEST ← SaveLegacyFxsave(x87 FPU, MMX, XMM7-XMM0, MXCSR);
 FI;
 ```
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If a memory operand is not aligned on a 16-byte boundary, regardless of segment. (See the
-description of the alignment check exception [\#AC] below.)
-\#SS(0)
+description of the alignment check exception [<p>\#AC] below.)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.FXSR[bit 24] = 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-\#AC
-If this exception is disabled a general protection exception (\#GP) is signaled if the memory
+<p>\#AC
+If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
-vary with implementation, as follows. In all implementations where \#AC is not signaled, a
+exception (<p>\#AC) is enabled (and the CPL is 3), signaling of <p>\#AC is not guaranteed and may
+vary with implementation, as follows. In all implementations where <p>\#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
 check may also vary with implementation. For instance, for a given implementation, an align-
 ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
 tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
-
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand is not aligned on a 16-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.FXSR[bit 24] = 0.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in real address mode.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#AC
+<p>\#AC
 For unaligned memory reference.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If memory operand is not aligned on a 16-byte boundary, regardless of segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#NM
+<p>\#NM
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.FXSR[bit 24] = 0.
 If the LOCK prefix is used.
-\#AC
-If this exception is disabled a general protection exception (\#GP) is signaled if the memory
+<p>\#AC
+If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
-vary with implementation, as follows. In all implementations where \#AC is not signaled, a
+exception (<p>\#AC) is enabled (and the CPL is 3), signaling of <p>\#AC is not guaranteed and may
+vary with implementation, as follows. In all implementations where <p>\#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
 check may also vary with implementation. For instance, for a given implementation, an align-
 ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
@@ -701,6 +682,9 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
 Implementation Note
-The order in which the processor signals general-protection (\#GP) and page-fault (\#PF) exceptions when they both
+The order in which the processor signals general-protection (<p>\#GP) and page-fault (<p>\#PF) exceptions when they both
 occur on an instruction boundary is given in Table 5-2 in the Intel® 64 and IA-32 Architectures Software Devel-
 oper’s Manual, Volume 3B. This order vary for FXSAVE for different processor implementations.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

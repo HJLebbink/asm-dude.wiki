@@ -1,10 +1,4 @@
-
-
-# PUSH
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PUSH - Push Word, Doubleword or Quadword Onto the Stack
+<b>PUSH</b> — Push Word, Doubleword or Quadword Onto the Stack
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -136,7 +130,7 @@ PUSH - Push Word, Doubleword or Quadword Onto the Stack
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
+\* See IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -176,9 +170,7 @@ PUSH - Push Word, Doubleword or Quadword Onto the Stack
 </table>
 
 
-
 ### Description
-
 Decrements the stack pointer and then stores the source operand on the top of the stack. Address and operand
 sizes are determined and used as follows:
 • Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
@@ -225,7 +217,6 @@ For IA-32 processors from the Intel 286 on, the PUSH ESP instruction pushes the 
 existed before the instruction was executed. (This is also true for Intel 64 architecture, real-address and virtual-
 8086 modes of IA-32 architecture.) For the Intel® 8086 processor, the PUSH SP instruction pushes the new value
 of the SP register (that is the value after it has been decremented by 2).
-
 
 ### Operation
 
@@ -279,75 +270,66 @@ ELSE IF StackAddrSize = 32
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
 If the new value of the SP or ESP register is outside the stack segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the PUSH is of CS, SS, DS, or ES.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

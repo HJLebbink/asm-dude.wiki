@@ -1,10 +1,4 @@
-
-
-# CMPSS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CMPSS - Compare Scalar Single-Precision Floating-Point Value
+<b>CMPSS</b> — Compare Scalar Single-Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ CMPSS - Compare Scalar Single-Precision Floating-Point Value
 	</tr>
 	<tr>
 		<td>F3 0F C2 /r ib CMPSS xmm1, xmm2/m32, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
 		<td>Compare low single-precision floating-point value in xmm2/m32 and xmm1 using bits 2:0 of imm8 as comparison predicate.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.LIG.F3.0F.WIG C2 /r ib VCMPSS xmm1, xmm2, xmm3/m32, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare low single-precision floating-point value in xmm3/m32 and xmm2 using bits 4:0 of imm8 as comparison predicate.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.F3.0F.W0 C2 /r ib VCMPSS k1 {k2}, xmm2, xmm3/m32{sae}, imm8</td>
-		<td>T1S</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare low single-precision floating-point value in xmm3/m32 and xmm2 using bits 4:0 of imm8 as comparison predicate with writemask k2 and leave the result in mask register k1.</td>
@@ -39,27 +33,31 @@ CMPSS - Compare Scalar Single-Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVMI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>C</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -68,22 +66,20 @@ CMPSS - Compare Scalar Single-Precision Floating-Point Value
 </table>
 
 
-
 ### Description
-
 Compares the low single-precision floating-point values in the second source operand and the first source operand
 and returns the results of the comparison to the destination operand. The comparison predicate operand (imme-
 diate operand) specifies the type of comparison performed.
 
 128-bit Legacy SSE version: The first source and destination operand (first operand) is an XMM register. The
-second source operand (second operand) can be an XMM register or 32-bit memory location. Bits (MAX_VL-1:32)
-of the corresponding YMM destination register remain unchanged. The comparison result is a doubleword mask of
-all 1s (comparison true) or all 0s (comparison false).
+second source operand (second operand) can be an XMM register or 32-bit memory location. Bits (MAXVL-1:32) of
+the corresponding YMM destination register remain unchanged. The comparison result is a doubleword mask of all
+1s (comparison true) or all 0s (comparison false).
 
 VEX.128 encoded version: The first source operand (second operand) is an XMM register. The second source
 operand (third operand) can be an XMM register or a 32-bit memory location. The result is stored in the low 32 bits
 of the destination operand; bits 128:32 of the destination operand are copied from the first source operand. Bits
-(MAX_VL-1:128) of the destination ZMM register are zeroed. The comparison result is a doubleword mask of all 1s
+(MAXVL-1:128) of the destination ZMM register are zeroed. The comparison result is a doubleword mask of all 1s
 (comparison true) or all 0s (comparison false).
 
 EVEX encoded version: The first source operand (second operand) is an XMM register. The second source operand
@@ -310,7 +306,6 @@ Table 3-9. Pseudo-Op and VCMPSS Implementation
 Software should ensure VCMPSS is encoded with VEX.L=0. Encoding VCMPSS with VEX.L=1 may encounter unpre-
 dictable behavior across different processor generations.
 
-
 ### Operation
 
 ```java
@@ -349,7 +344,9 @@ CASE (COMPARISON PREDICATE) OF
     31: OP5 ←TRUE_US;
     DEFAULT: Reserved
 ESAC;
-VCMPSS (EVEX encoded version) 
+```
+#### VCMPSS (EVEX encoded version)
+```java
 CMP0 ← SRC1[31:0] OP5 SRC2[31:0];
 IF k2[0] or *no writemask*
     THEN
@@ -361,23 +358,25 @@ IF k2[0] or *no writemask*
                             ; zeroing-masking only
 FI;
 DEST[MAX_KL-1:1] ← 0
-CMPSS (128-bit Legacy SSE version)
+```
+#### CMPSS (128-bit Legacy SSE version)
+```java
 CMP0 ←DEST[31:0] OP3 SRC[31:0];
 IF CMP0 = TRUE
 THEN DEST[31:0] ←FFFFFFFFH;
 ELSE DEST[31:0] ←00000000H; FI;
-DEST[MAX_VL-1:32] (Unmodified)
-VCMPSS (VEX.128 encoded version)
+DEST[MAXVL-1:32] (Unmodified)
+```
+#### VCMPSS (VEX.128 encoded version)
+```java
 CMP0 ←SRC1[31:0] OP5 SRC2[31:0];
 IF CMP0 = TRUE
 THEN DEST[31:0] ←FFFFFFFFH;
 ELSE DEST[31:0] ←00000000H; FI;
 DEST[127:32] ←SRC1[127:32]
-DEST[MAX_VL-1:128] ←0
+DEST[MAXVL-1:128] ←0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VCMPSS __mmask8 _mm_cmp_ss_mask( __m128 a, __m128 b, int imm);
 VCMPSS __mmask8 _mm_cmp_round_ss_mask( __m128 a, __m128 b, int imm, int sae);
@@ -385,14 +384,13 @@ VCMPSS __mmask8 _mm_mask_cmp_ss_mask( __mmask8 k1, __m128 a, __m128 b, int imm);
 VCMPSS __mmask8 _mm_mask_cmp_round_ss_mask( __mmask8 k1, __m128 a, __m128 b, int imm, int sae);
 (V)CMPSS __m128 _mm_cmp_ss(__m128 a, __m128 b, const int imm)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Invalid if SNaN operand, Invalid if QNaN and predicate as listed in Table 3-1, Denormal.
-
 
 ### Other Exceptions
 
-
 VEX-encoded instructions, see Exceptions Type 3.
 EVEX-encoded instructions, see Exceptions Type E3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

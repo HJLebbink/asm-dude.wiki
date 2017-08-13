@@ -1,10 +1,4 @@
-
-
-# CLC
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CLC - Clear Carry Flag
+<b>CLC</b> — Clear Carry Flag
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,26 +36,22 @@ CLC - Clear Carry Flag
 </table>
 
 
-
 ### Description
-
 Clears the CF flag in the EFLAGS register. Operation is the same in all modes.
-
 
 ### Operation
 
 ```java
 CF ← 0;
 ```
-
 ### Flags Affected
-
 
 The CF flag is set to 0. The OF, ZF, SF, AF, and PF flags are unaffected.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

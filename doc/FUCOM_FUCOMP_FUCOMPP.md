@@ -1,10 +1,4 @@
-
-
-# FUCOM / FUCOMP / FUCOMPP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FUCOM / FUCOMP / FUCOMPP - Unordered Compare Floating Point Values
+<b>FUCOM / FUCOMP / FUCOMPP</b> — Unordered Compare Floating Point Values
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -51,9 +45,7 @@ FUCOM / FUCOMP / FUCOMPP - Unordered Compare Floating Point Values
 </table>
 
 
-
 ### Description
-
 Performs an unordered comparison of the contents of register ST(0) and ST(i) and sets condition code flags C0, C2,
 and C3 in the FPU status word according to the results (see the table below). If no operand is specified, the
 contents of registers ST(0) and ST(1) are compared. The sign of zero is ignored, so that –0.0 is equal to +0.0.
@@ -92,7 +84,7 @@ Table 3-41.  FUCOM/FUCOMP/FUCOMPP Results
 	</tr>
 </table>
 
-* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
+\* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
 
 in this chapter). The FUCOM/FUCOMP/FUCOMPP instructions perform the same operations as the
 FCOM/FCOMP/FCOMPP instructions. The only difference is that the FUCOM/FUCOMP/FUCOMPP instructions raise
@@ -109,7 +101,6 @@ pops the register stack twice following the comparison operation. To pop the reg
 the ST(0) register as empty and increments the stack pointer (TOP) by 1.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
 
 ### Operation
 
@@ -141,56 +132,45 @@ IF Instruction = FUCOMPP
         PopRegisterStack; 
 FI;
 ```
-
 ### FPU Flags Affected
-
 C1
 Set to 0 if stack underflow occurred.
 C0, C2, C3
 See Table 3-41.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 One or both operands are SNaN values or have unsupported formats. Detection of a QNaN
 value in and of itself does not raise an invalid-operand exception.
-\#D
+<p>\#D
 One or both operands are denormal values.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

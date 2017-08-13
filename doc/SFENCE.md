@@ -1,10 +1,4 @@
-
-
-# SFENCE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SFENCE - Store Fence
+<b>SFENCE</b> — Store Fence
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ SFENCE - Store Fence
 </table>
 
 
-
 ### Description
-
 Performs a serializing operation on all store-to-memory instructions that were issued prior the SFENCE instruction.
 This serializing operation guarantees that every store instruction that precedes the SFENCE instruction in program
 order becomes globally visible before any store instruction that follows the SFENCE instruction. The SFENCE
@@ -64,22 +56,20 @@ Specification of the instruction's opcode above indicates a ModR/M byte of F8. F
 ignores the r/m field of the ModR/M byte. Thus, SFENCE is encoded by any opcode of the form 0F AE Fx, where x
 is in the range 8-F.
 
-
 ### Operation
 
 ```java
 Wait_On_Following_Stores_Until(preceding_stores_globally_visible);
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_sfence(void)
 ```
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If CPUID.01H:EDX.SSE[bit 25] = 0.
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

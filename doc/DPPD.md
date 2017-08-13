@@ -1,10 +1,4 @@
-
-
-# DPPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-DPPD -  Dot Product of Packed Double Precision Floating-Point Values
+<b>DPPD</b> —  Dot Product of Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ DPPD -  Dot Product of Packed Double Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Conditionally multiplies the packed double-precision floating-point values in the destination operand (first operand)
 with the packed double-precision floating-point values in the source (second operand) depending on a mask
 extracted from bits [5:4] of the immediate operand (third operand). If a condition mask bit is zero, the corre-
@@ -75,21 +67,21 @@ those NaNs in the destination is implementation dependent. NaNs on the input sou
 ated NaNs will have at least one NaN propagated to the destination.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 If VDPPD is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause an
 \#UD exception.
 
-
 ### Operation
 
+
+#### DP_primitive (SRC1, SRC2)
 ```java
-DP_primitive (SRC1, SRC2)
 IF (imm8[4] = 1) 
     THEN Temp1[63:0] ← DEST[63:0] * SRC[63:0]; // update SIMD exception flags
     ELSE Temp1[63:0] ← +0.0; FI;
@@ -105,38 +97,37 @@ IF (imm8[0] = 1)
 IF (imm8[1] = 1) 
     THEN DEST[127:64] ← Temp2[63:0];
     ELSE DEST[127:64] ← +0.0; FI;
-DPPD (128-bit Legacy SSE version)
-DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
-DEST[VLMAX-1:128] (Unmodified)
-VDPPD (VEX.128 encoded version)
-DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
-DEST[VLMAX-1:128] ← 0
 ```
-
+#### DPPD (128-bit Legacy SSE version)
+```java
+DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VDPPD (VEX.128 encoded version)
+```java
+DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
+DEST[MAXVL-1:128] ← 0
+```
 ### Flags Affected
-
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 DPPD:
 __m128d _mm_dp_pd ( __m128d a, __m128d b, const int mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 Overflow, Underflow, Invalid, Precision, Denormal
 
 Exceptions are determined separately for each add and multiply operation. Unmasked exceptions will leave the
 destination untouched.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 2; additionally
-\#UD
+<p>\#UD
 If VEX.L= 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# MFENCE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MFENCE - Memory Fence
+<b>MFENCE</b> — Memory Fence
 <table>
 	<tr>
 		<td><b>Opcode Instruction NP 0F AE F0 MFENCE Op/ En ZO 64-Bit Mode Valid Compat/ Leg Mode Valid Description Serializes load and store operations.</b></td>
@@ -19,9 +13,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 Performs a serializing operation on all load-from-memory and store-to-memory instructions that were issued prior
 the MFENCE instruction. This serializing operation guarantees that every load and store instruction that precedes
 the MFENCE instruction in program order becomes globally visible before any load or store instruction that follows
@@ -46,15 +38,12 @@ Specification of the instruction's opcode above indicates a ModR/M byte of F0. F
 ignores the r/m field of the ModR/M byte. Thus, MFENCE is encoded by any opcode of the form 0F AE Fx, where x
 is in the range 0-7.
 
-
 ### Operation
 
 ```java
 Wait_On_Following_Loads_And_Stores_Until(preceding_loads_and_stores_globally_visible);
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_mfence(void)
 Exceptions (All Modes of Operation)
@@ -62,3 +51,6 @@ Exceptions (All Modes of Operation)
 If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.
 1. A load instruction is considered to become globally visible when the value to be loaded into its destination register is determined.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

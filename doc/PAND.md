@@ -1,10 +1,4 @@
-
-
-# PAND
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PAND - Logical AND
+<b>PAND</b> — Logical AND
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,70 +9,70 @@ PAND - Logical AND
 	</tr>
 	<tr>
 		<td>NP 0F DB /r1 PAND mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Bitwise AND mm/m64 and mm.</td>
 	</tr>
 	<tr>
 		<td>66 0F DB /r PAND xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Bitwise AND of xmm2/m128 and xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG DB /r VPAND xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Bitwise AND of xmm3/m128 and xmm.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG DB /r VPAND ymm1, ymm2, ymm3/.m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Bitwise AND of ymm2, and ymm3/m256 and store result in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 DB /r VPANDD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>C EVEX.NDS.128.66.0F.W0 DB /r VPANDD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in xmm2 and xmm3/m128/m32bcst and store result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 DB /r VPANDD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.256.66.0F.W0 DB /r VPANDD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in ymm2 and ymm3/m256/m32bcst and store result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 DB /r VPANDD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W0 DB /r VPANDD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise AND of packed doubleword integers in zmm2 and zmm3/m512/m32bcst and store result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W1 DB /r VPANDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.128.66.0F.W1 DB /r VPANDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in xmm2 and xmm3/m128/m64bcst and store result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W1 DB /r VPANDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.256.66.0F.W1 DB /r VPANDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in ymm2 and ymm3/m256/m64bcst and store result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W1 DB /r VPANDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W1 DB /r VPANDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise AND of packed quadword integers in zmm2 and zmm3/m512/m64bcst and store result in zmm1 using writemask k1.</td>
@@ -91,27 +85,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -120,9 +118,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a bitwise logical AND operation on the first source operand and second source operand and stores the
 result in the destination operand. Each bit of the result is set to 1 if the corresponding bits of the first and second
 operands are 1, otherwise it is set to 0.
@@ -134,7 +130,7 @@ destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The first source operand is an XMM register. The second operand can be an XMM
 register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the
-upper bits (MAX_VL-1:128) of the corresponding ZMM register destination are unmodified.
+upper bits (MAXVL-1:128) of the corresponding ZMM register destination are unmodified.
 
 EVEX encoded versions: The first source operand is a ZMM/YMM/XMM register. The second source operand can be
 a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a
@@ -142,29 +138,37 @@ a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit v
 writemask k1 at 32/64-bit granularity.
 
 VEX.256 encoded versions: The first source operand is a YMM register. The second source operand is a YMM
-register or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAX_VL-1:256)
-of the corresponding ZMM register destination are zeroed.
+register or a 256-bit memory location. The destination operand is a YMM register. The upper bits (MAXVL-1:256) of
+the corresponding ZMM register destination are zeroed.
 
 VEX.128 encoded versions: The first source operand is an XMM register. The second source operand is an XMM
-register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed.
-
+register or 128-bit memory location. The destination operand is an XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed.
 
 ### Operation
 
+
+#### PAND (64-bit operand)
 ```java
-PAND (64-bit operand)
 DEST ← DEST AND SRC
-PAND (128-bit Legacy SSE version)
+```
+#### PAND (128-bit Legacy SSE version)
+```java
 DEST ← DEST AND SRC
-DEST[VLMAX-1:128] (Unmodified)
-VPAND (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPAND (VEX.128 encoded version)
+```java
 DEST ← SRC1 AND SRC2
-DEST[VLMAX-1:128] ← 0
-VPAND (VEX.256 encoded instruction)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPAND (VEX.256 encoded instruction)
+```java
 DEST[255:0] ← (SRC1[255:0] AND SRC2[255:0])
-DEST[VLMAX-1:256] ← 0
-VPANDD (EVEX encoded versions) 
+DEST[MAXVL-1:256] ← 0
+```
+#### VPANDD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -184,8 +188,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPANDQ (EVEX encoded versions) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPANDQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -205,8 +211,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPANDD __m512i _mm512_and_epi32( __m512i a, __m512i b);
 VPANDD __m512i _mm512_mask_and_epi32(__m512i s, __mmask16 k, __m512i a, __m512i b);
 VPANDD __m512i _mm512_maskz_and_epi32( __mmask16 k, __m512i a, __m512i b);
@@ -226,19 +234,18 @@ PAND:  __m64 _mm_and_si64 (__m64 m1, __m64 m2)
 VPAND:
             __m256i _mm256_and_si256 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
 
 Numeric Exceptions
 
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

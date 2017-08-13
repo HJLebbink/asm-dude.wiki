@@ -1,10 +1,4 @@
-
-
-# IRET / IRETD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-IRET / IRETD - Interrupt Return
+<b>IRET / IRETD</b> — Interrupt Return
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ IRET / IRETD - Interrupt Return
 </table>
 
 
-
 ### Description
-
 Returns program control from an exception or interrupt handler to a program or procedure that was interrupted by
 an exception, an external interrupt, or a software-generated interrupt. These instructions are also used to perform
 a return from a nested task. (A nested task is created when a CALL instruction is used to initiate a task switch or
@@ -118,7 +110,6 @@ bits (IRETQ). See the summary chart at the beginning of this section for encodin
 See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 25 of the Intel® 64 and IA-32 Archi-
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
-
 
 ### Operation
 
@@ -247,9 +238,9 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     FOR each SegReg in (ES, FS, GS, and DS)
         DO
             tempDesc ← descriptor cache for SegReg (* hidden part of segment register *)
-            IF tempDesc(DPL) < CPL AND tempDesc(Type) is data or non-conforming code
+            IF (SegmentSelector == NULL) OR (tempDesc(DPL) < CPL AND tempDesc(Type) is (data or non-conforming code)))
                 THEN (* Segment register invalid *)
-                    SegReg ← NULL;
+                    SegmentSelector ← 0; (*Segment selector becomes null*)
             FI;
         OD;
 END;
@@ -317,20 +308,16 @@ IA-32e-MODE:
             GOTO RETURN-TO-SAME-PRIVILEGE-LEVEL; FI;
 END;
 ```
-
 ### Flags Affected
-
 All the flags and fields in the EFLAGS register are potentially modified, depending on the mode of operation of the
 processor. If performing a return from a nested task to a previous task, the EFLAGS register will be modified
 according to the EFLAGS image stored in the previous task’s TSS.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the return code or stack segment selector is NULL.
 If the return instruction pointer is not within the return code segment limit.
-\#GP(selector)
+<p>\#GP(selector)
 If a segment selector index is outside its descriptor table limits.
 If the return code segment selector RPL is less than the CPL.
 If the DPL of a conforming-code segment is greater than the return code segment selector
@@ -345,55 +332,47 @@ If the segment descriptor for a code segment does not indicate it is a code segm
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is not busy.
 If a TSS segment descriptor specifies that the TSS is not available.
-\#SS(0)
+<p>\#SS(0)
 If the top bytes of stack are not within stack limits.
-\#NP(selector)
+<p>\#NP(selector)
 If the return code or stack segment is not present.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
 enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the return instruction pointer is not within the return code segment limit.
-\#SS
+<p>\#SS
 If the top bytes of stack are not within stack limits.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the return instruction pointer is not within the return code segment limit.
 IF IOPL not equal to 3.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#SS(0)
+<p>\#SS(0)
 If the top bytes of stack are not within stack limits.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference occurs and alignment checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If EFLAGS.NT[bit 14] = 1.
 Other exceptions same as in Protected Mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If EFLAGS.NT[bit 14] = 1.
 If the return code segment selector is NULL.
 If the stack segment selector is NULL going back to compatibility mode.
@@ -402,7 +381,7 @@ If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 
 If the return instruction pointer is not within the return code segment limit.
 If the return instruction pointer is non-canonical.
 If a segment selector index is outside its descriptor table limits.
-\#GP(Selector)
+<p>\#GP(Selector)
 If a segment descriptor memory address is non-canonical.
 If the segment descriptor for a code segment does not indicate it is a code segment.
 If the proposed new code segment descriptor has both the D-bit and L-bit set.
@@ -416,14 +395,17 @@ If the stack segment descriptor DPL is not equal to the RPL of the return code s
 selector.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
 If an attempt to pop a value off the stack violates the SS limit.
-\#SS(0)
+<p>\#SS(0)
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
 If the return code or stack segment is not present.
-\#NP(selector)
+<p>\#NP(selector)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
-\#AC(0)
+<p>\#AC(0)
 enabled.
 If the LOCK prefix is used.
-\#UD
+<p>\#UD
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# FTST
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FTST - TEST
+<b>FTST</b> — TEST
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -23,9 +17,7 @@ FTST - TEST
 </table>
 
 
-
 ### Description
-
 Compares the value in the ST(0) register with 0.0 and sets the condition code flags C0, C2, and C3 in the FPU
 status word according to the results (see table below).
 
@@ -71,7 +63,6 @@ The sign of zero is ignored, so that (– 0.0 ← +0.0).
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -86,56 +77,45 @@ CASE (relation of operands) OF
                     C3, C2, C0 ← 100;
 ESAC;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0.
 C0, C2, C3
 See Table 3-40.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
-\#IA
+<p>\#IA
 The source operand is a NaN value or is in an unsupported format.
-\#D
+<p>\#D
 The source operand is a denormal value.
-
 
 ### Protected Mode Exceptions
 
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#MF
+<p>\#MF
 If there is a pending x87 FPU exception.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

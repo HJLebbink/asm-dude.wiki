@@ -1,10 +1,4 @@
-
-
-# ADOX
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ADOX -  Unsigned Integer Addition of Two Operands with Overflow Flag
+<b>ADOX</b> —  Unsigned Integer Addition of Two Operands with Overflow Flag
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ ADOX -  Unsigned Integer Addition of Two Operands with Overflow Flag
 </table>
 
 
-
 ### Description
-
 Performs an unsigned addition of the destination operand (first operand), the source operand (second operand)
 and the overflow-flag (OF) and stores the result in the destination operand. The destination operand is a general-
 purpose register, whereas the source operand can be a general-purpose register or memory location. The state of
@@ -69,7 +61,6 @@ ADOX executes normally either inside or outside a transaction region.
 Note: ADOX defines the CF and OF flags differently than the ADD/ADC instructions as defined in Intel® 64 and
 IA-32 Architectures Software Developer’s Manual, Volume 2A.
 
-
 ### Operation
 
 ```java
@@ -78,91 +69,78 @@ IF OperandSize is 64-bit
     ELSE OF:DEST[31:0] ← DEST[31:0] + SRC[31:0] + OF;
 FI;
 ```
-
 ### Flags Affected
-
 
 OF is updated based on result. CF, SF, ZF, AF and PF flags are unmodified.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 unsigned char _addcarryx_u32 (unsigned char c_in, unsigned int src1, unsigned int src2, unsigned int *sum_out);
 unsigned char _addcarryx_u64 (unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 *sum_out);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-\#SS(0)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#GP(0)
+<p>\#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If the DS, ES, FS, or GS register is used to access memory and it contains a null segment
 selector.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-\#SS(0)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#GP(0)
+<p>\#GP(0)
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-\#SS(0)
+<p>\#SS(0)
 For an illegal address in the SS segment.
-\#GP(0)
+<p>\#GP(0)
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# CRC32
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CRC32 -  Accumulate CRC32 Value
+<b>CRC32</b> —  Accumulate CRC32 Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -57,7 +51,7 @@ CRC32 -  Accumulate CRC32 Value
 	</tr>
 </table>
 
-*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+\*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -76,9 +70,7 @@ CRC32 -  Accumulate CRC32 Value
 </table>
 
 
-
 ### Description
-
 Starting with an initial value in the first operand (destination operand), accumulates a CRC32 (polynomial
 11EDC6F41H) value for the second operand (source operand) and stores the result in the destination operand. The
 source operand can be a register or a memory location. The destination operand must be an r32 or r64 register. If
@@ -94,11 +86,11 @@ so on, for all the bits of the source operand. Likewise, the result of the CRC o
 operand in reflected bit order. This means that the most significant bit of the resulting CRC (bit 31) is stored in the
 least significant bit of the destination operand (bit 0), and so on, for all the bits of the CRC.
 
-
 ### Operation
 
+
+#### Notes:
 ```java
-Notes:
     BIT_REFLECT64: DST[63-0] = SRC[0-63]
     BIT_REFLECT32: DST[31-0] = SRC[0-31]
     BIT_REFLECT16: DST[15-0] = SRC[0-15]
@@ -147,14 +139,10 @@ CRC32 instruction for 8-bit source operand and 32-bit destination operand:
     TEMP6[31-0] ← TEMP5[39-0] MOD2 11EDC6F41H
     DEST[31-0] ← BIT_REFLECT (TEMP6[31-0])
 ```
-
 ### Flags Affected
-
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data )
 unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data )
@@ -163,66 +151,61 @@ unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data )
 SIMD Floating Point Exceptions
 None
 ```
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS or GS segments.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF (fault-code)
+<p>\#PF (fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
 
-
 ### Real-Address Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
 
 Virtual 8086 Mode Exceptions
-\#GP(0)
+<p>\#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF (fault-code)
+<p>\#PF (fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in Protected Mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#PF (fault-code)
+<p>\#PF (fault-code)
 For a page fault.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

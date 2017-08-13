@@ -1,10 +1,4 @@
-
-
-# LOOP / LOOPcc
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LOOP / LOOPcc - Loop According to ECX Counter
+<b>LOOP / LOOPcc</b> — Loop According to ECX Counter
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ LOOP / LOOPcc - Loop According to ECX Counter
 </table>
 
 
-
 ### Description
-
 Performs a loop operation using the RCX, ECX or CX register as a counter (depending on whether address size is 64
 bits, 32 bits, or 16 bits). Note that the LOOP instruction ignores REX.W; but 64-bit address size can be over-ridden
 using a 67H prefix.
@@ -76,10 +68,9 @@ machine code level, it is encoded as a signed, 8-bit immediate value, which is a
 Offsets of –128 to +127 are allowed with this instruction.
 
 Some forms of the loop instruction (LOOPcc) also accept the ZF flag as a condition for terminating the loop before
-the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruction
-to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF flag;
-the ZF flag is changed by other instructions in the loop.
-
+the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruc-
+tion to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
+flag; the ZF flag is changed by other instructions in the loop.
 
 ### Operation
 
@@ -130,48 +121,39 @@ IF BranchCond = 1
         Terminate loop and continue program execution at (R/E)IP;
 FI;
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the offset being jumped to is beyond the limits of the CS segment.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
 tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in real address mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the offset being jumped to is in a non-canonical form.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

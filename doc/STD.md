@@ -1,10 +1,4 @@
-
-
-# STD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-STD - Set Direction Flag
+<b>STD</b> — Set Direction Flag
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,27 +36,23 @@ STD - Set Direction Flag
 </table>
 
 
-
 ### Description
-
 Sets the DF flag in the EFLAGS register. When the DF flag is set to 1, string operations decrement the index regis-
 ters (ESI and/or EDI). Operation is the same in all modes.
-
 
 ### Operation
 
 ```java
 DF ← 1;
 ```
-
 ### Flags Affected
-
 
 The DF flag is set. The CF, OF, ZF, SF, AF, and PF flags are unaffected.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

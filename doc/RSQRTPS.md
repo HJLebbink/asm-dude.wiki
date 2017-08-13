@@ -1,10 +1,4 @@
-
-
-# RSQRTPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RSQRTPS - Compute Reciprocals of Square Roots of Packed Single-Precision Floating-Point
+<b>RSQRTPS</b> — Compute Reciprocals of Square Roots of Packed Single-Precision Floating-Point
 Values
 <table>
 	<tr>
@@ -55,9 +49,7 @@ Values
 </table>
 
 
-
 ### Description
-
 Performs a SIMD computation of the approximate reciprocals of the square roots of the four packed single-preci-
 sion floating-point values in the source operand (second operand) and stores the packed single-precision floating-
 point results in the destination operand. The source operand can be an XMM register or a 128-bit memory location.
@@ -77,11 +69,11 @@ In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction
 (XMM8-XMM15).
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
@@ -89,23 +81,27 @@ register or a 256-bit memory location. The destination operand is a YMM register
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### RSQRTPS (128-bit Legacy SSE version)
 ```java
-RSQRTPS (128-bit Legacy SSE version)
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC[31:0]))
 DEST[63:32] ← APPROXIMATE(1/SQRT(SRC1[63:32]))
 DEST[95:64] ← APPROXIMATE(1/SQRT(SRC1[95:64]))
 DEST[127:96] ← APPROXIMATE(1/SQRT(SRC2[127:96]))
-DEST[VLMAX-1:128] (Unmodified)
-VRSQRTPS (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VRSQRTPS (VEX.128 encoded version)
+```java
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC[31:0]))
 DEST[63:32] ← APPROXIMATE(1/SQRT(SRC1[63:32]))
 DEST[95:64] ← APPROXIMATE(1/SQRT(SRC1[95:64]))
 DEST[127:96] ← APPROXIMATE(1/SQRT(SRC2[127:96]))
-DEST[VLMAX-1:128] ← 0
-VRSQRTPS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VRSQRTPS (VEX.256 encoded version)
+```java
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC[31:0]))
 DEST[63:32] ← APPROXIMATE(1/SQRT(SRC1[63:32]))
 DEST[95:64] ← APPROXIMATE(1/SQRT(SRC1[95:64]))
@@ -115,24 +111,21 @@ DEST[191:160] ← APPROXIMATE(1/SQRT(SRC2[191:160]))
 DEST[223:192] ← APPROXIMATE(1/SQRT(SRC2[223:192]))
 DEST[255:224] ← APPROXIMATE(1/SQRT(SRC2[255:224]))
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 RSQRTPS:
 __m128 _mm_rsqrt_ps(__m128 a)
 RSQRTPS:
  __m256 _mm256_rsqrt_ps (__m256 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# MOVMSKPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVMSKPS - Extract Packed Single-Precision Floating-Point Sign Mask
+<b>MOVMSKPS</b> — Extract Packed Single-Precision Floating-Point Sign Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ MOVMSKPS - Extract Packed Single-Precision Floating-Point Sign Mask
 </table>
 
 
-
 ### Description
-
 Extracts the sign bits from the packed single-precision floating-point values in the source operand (second
 operand), formats them into a 4- or 8-bit mask, and stores the mask in the destination operand (first operand). The
 source operand is an XMM or YMM register, and the destination operand is a general-purpose register. The mask is
@@ -73,7 +65,6 @@ register.
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-
 ### Operation
 
 ```java
@@ -86,7 +77,9 @@ IF DEST = r32
     ELSE DEST[63:4] ← ZeroExtend;
 FI;
 1. ModRM.MOD = 011B required
-(V)MOVMSKPS (128-bit version)
+```
+#### (V)MOVMSKPS (128-bit version)
+```java
 DEST[0] ← SRC[31]
 DEST[1] ← SRC[63]
 DEST[2] ← SRC[95]
@@ -95,7 +88,9 @@ IF DEST = r32
     THEN DEST[31:4] ← 0;
     ELSE DEST[63:4] ← 0;
 FI
-VMOVMSKPS (VEX.256 encoded version)
+```
+#### VMOVMSKPS (VEX.256 encoded version)
+```java
 DEST[0] ← SRC[31]
 DEST[1] ← SRC[63]
 DEST[2] ← SRC[95]
@@ -109,22 +104,19 @@ IF DEST = r32
     ELSE DEST[63:8] ← 0;
 FI
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 int _mm_movemask_ps(__m128 a)
 int _mm256_movemask_ps(__m256 a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 7; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

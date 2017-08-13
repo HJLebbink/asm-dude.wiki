@@ -1,10 +1,4 @@
-
-
-# LLDT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LLDT - Load Local Descriptor Table Register
+<b>LLDT</b> — Load Local Descriptor Table Register
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ LLDT - Load Local Descriptor Table Register
 </table>
 
 
-
 ### Description
-
 Loads the source operand into the segment selector field of the local descriptor table register (LDTR). The source
 operand (a general-purpose register or a memory location) contains a segment selector that points to a local
 descriptor table (LDT). After the segment selector is loaded in the LDTR, the processor uses the segment selector
@@ -64,7 +56,6 @@ programs. This instruction can only be executed in protected mode or 64-bit mode
 
 In 64-bit mode, the operand size is fixed at 16 bits.
 
-
 ### Operation
 
 ```java
@@ -81,68 +72,59 @@ IF segment selector is valid
 ELSE LDTR ← INVALID
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
 If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
-\#GP(selector)
+<p>\#GP(selector)
 is not a Local Descriptor Table.
 Segment selector is beyond GDT limit.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If the LDT descriptor is not present.
-\#NP(selector)
+<p>\#NP(selector)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LLDT instruction is not recognized in real-address mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 The LLDT instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
-\#GP(selector)
+<p>\#GP(selector)
 If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
 is not a Local Descriptor Table.
 Segment selector is beyond GDT limit.
-\#NP(selector)
+<p>\#NP(selector)
 If the LDT descriptor is not present.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

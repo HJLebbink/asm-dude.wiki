@@ -1,10 +1,4 @@
-
-
-# LDDQU
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-LDDQU - Load Unaligned Integer 128 Bits
+<b>LDDQU</b> — Load Unaligned Integer 128 Bits
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ LDDQU - Load Unaligned Integer 128 Bits
 </table>
 
 
-
 ### Description
-
 The instruction is functionally similar to (V)MOVDQU ymm/xmm, m256/m128 for loading from memory. That is:
 32/16 bytes of data starting at an address specified by the source memory operand (second operand) are fetched
 from memory and placed in a destination register (first operand). The source operand need not be aligned on a
@@ -95,22 +87,24 @@ In 64-bit mode, use of the REX.R prefix permits this instruction to access addit
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### LDDQU (128-bit Legacy SSE version)
 ```java
-LDDQU (128-bit Legacy SSE version)
 DEST[127:0] ← SRC[127:0]
-DEST[VLMAX-1:128] (Unmodified)
-VLDDQU (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VLDDQU (VEX.128 encoded version)
+```java
 DEST[127:0] ← SRC[127:0]
-DEST[VLMAX-1:128] ← 0
-VLDDQU (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VLDDQU (VEX.256 encoded version)
+```java
 DEST[255:0] ← SRC[255:0]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 LDDQU:
 __m128i _mm_lddqu_si128 (__m128i * p);
@@ -118,8 +112,9 @@ VLDDQU: __m256i _mm256_lddqu_si256 (__m256i * p);
 Numeric Exceptions
 None
 ```
-
 ### Other Exceptions
-
 See Exceptions Type 4;
-Note treatment of \#AC varies.
+Note treatment of <p>\#AC varies.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

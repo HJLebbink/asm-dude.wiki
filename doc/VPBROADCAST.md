@@ -1,10 +1,4 @@
-
-
-# VPBROADCAST
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPBROADCAST - Load Integer and Broadcast
+<b>VPBROADCAST</b> — Load Integer and Broadcast
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,147 +9,147 @@ VPBROADCAST - Load Integer and Broadcast
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 78 /r VPBROADCASTB xmm1, xmm2/m8</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a byte integer in the source operand to sixteen locations in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 78 /r VPBROADCASTB ymm1, xmm2/m8</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a byte integer in the source operand to thirty-two locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 78 /r VPBROADCASTB xmm1{k1}{z}, xmm2/m8</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Broadcast a byte integer in the source operand to locations in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 78 /r VPBROADCASTB ymm1{k1}{z}, xmm2/m8</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Broadcast a byte integer in the source operand to locations in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 78 /r VPBROADCASTB zmm1{k1}{z}, xmm2/m8</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td></td>
 		<td>to 64 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 79 /r VPBROADCASTW xmm1, xmm2/m16</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a word integer in the source operand to eight locations in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 79 /r VPBROADCASTW ymm1, xmm2/m16</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a word integer in the source operand to sixteen locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 79 /r VPBROADCASTW xmm1{k1}{z}, xmm2/m16</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Broadcast a word integer in the source operand to locations in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 79 /r VPBROADCASTW ymm1{k1}{z}, xmm2/m16</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Broadcast a word integer in the source operand to locations in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 79 /r VPBROADCASTW zmm1{k1}{z}, xmm2/m16</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td></td>
 		<td>operand to 32 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 58 /r VPBROADCASTD xmm1, xmm2/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a dword integer in the source operand to four locations in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 58 /r VPBROADCASTD ymm1, xmm2/m32</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a dword integer in the source operand to eight locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 58 /r VPBROADCASTD xmm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast a dword integer in the source operand to locations in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 58 /r VPBROADCASTD ymm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast a dword integer in the source operand to locations in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 58 /r VPBROADCASTD zmm1 {k1}{z}, xmm2/m32</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast a dword integer in the source operand to locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 59 /r VPBROADCASTQ xmm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a qword element in source operand to two locations in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 59 /r VPBROADCASTQ ymm1, xmm2/m64</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast a qword element in source operand to four locations in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 59 /r VPBROADCASTQ xmm1 {k1}{z}, xmm2/m64</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast a qword element in source operand to locations in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 59 /r VPBROADCASTQ ymm1 {k1}{z}, xmm2/m64</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast a qword element in source operand to locations in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 59 /r VPBROADCASTQ zmm1 {k1}{z}, xmm2/m64</td>
-		<td>T1S</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast a qword element in source operand to locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 59 /r VBROADCASTI32x2 xmm1 {k1}{z}, xmm2/m64</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast two dword elements in source operand to locations in xmm1 subject to writemask k1.</td>
@@ -172,63 +166,63 @@ VPBROADCAST - Load Integer and Broadcast
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 59 /r VBROADCASTI32x2 ymm1 {k1}{z}, xmm2/m64</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast two dword elements in source operand to locations in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 59 /r VBROADCASTI32x2 zmm1 {k1}{z}, xmm2/m64</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast two dword elements in source operand to locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 5A /r VBROADCASTI128 ymm1, m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Broadcast 128 bits of integer data in mem to low and high 128-bits in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 5A /r VBROADCASTI32X4 ymm1 {k1}{z}, m128</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast 128 bits of 4 doubleword integer data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 5A /r VBROADCASTI32X4 zmm1 {k1}{z}, m128</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 128 bits of 4 doubleword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 5A /r VBROADCASTI64X2 ymm1 {k1}{z}, m128</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 quadword integer data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 5A /r VBROADCASTI64X2 zmm1 {k1}{z}, m128</td>
-		<td>T2</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 quadword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 5B /r VBROADCASTI32X8 zmm1 {k1}{z}, m256</td>
-		<td>T8</td>
+		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 256 bits of 8 doubleword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 5B /r VBROADCASTI64X4 zmm1 {k1}{z}, m256</td>
-		<td>T4</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 256 bits of 4 quadword integer data in mem to locations in zmm1 using writemask k1.</td>
@@ -238,20 +232,47 @@ VPBROADCAST - Load Integer and Broadcast
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>T1S, T2, T4, T8</td>
+		<td>B</td>
+		<td>Tuple1 Scalar</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>C</td>
+		<td>Tuple2</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>D</td>
+		<td>Tuple4</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
+	</tr>
+	<tr>
+		<td>E</td>
+		<td>Tuple8</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -260,16 +281,14 @@ VPBROADCAST - Load Integer and Broadcast
 </table>
 
 
-
 ### Description
-
 Load integer data from the source operand (the second operand) and broadcast to all elements of the destination
 operand (the first operand).
 
 VEX256-encoded VPBROADCASTB/W/D/Q: The source operand is 8-bit, 16-bit, 32-bit, 64-bit memory location or
 the low 8-bit, 16-bit 32-bit, 64-bit data in an XMM register. The destination operand is a YMM register.
 VPBROADCASTI128 support the source operand of 128-bit memory location. Register source encodings for
-VPBROADCASTI128 is reserved and will \#UD. Bits (MAX_VL-1:256) of the destination register are zeroed.
+VPBROADCASTI128 is reserved and will \#UD. Bits (MAXVL-1:256) of the destination register are zeroed.
 
 EVEX-encoded VPBROADCASTD/Q: The source operand is a 32-bit, 64-bit memory location or the low 32-bit, 64-
 bit data in an XMM register. The destination operand is a ZMM/YMM/XMM register and updated according to the
@@ -278,7 +297,6 @@ writemask k1.
 VPBROADCASTI32X4 and VPBROADCASTI64X4: The destination operand is a ZMM register and updated according
 to the writemask k1. The source operand is 128-bit or 256-bit memory location. Register source encodings for
 VBROADCASTI32X4 and VBROADCASTI64X4 are reserved and will \#UD.
-
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
 If VPBROADCASTI128 is encoded with VEX.L= 0, an attempt to execute the instruction encoded with VEX.L= 0 will
@@ -353,17 +371,16 @@ Figure 5-17.  VPBROADCASTD Operation (128-bit version)
 Figure 5-18.  VPBROADCASTQ Operation (256-bit version)
 <table>
 	<tr>
-		<td colspan=6 rowspan=5><b>m128 X0 X0 DEST X0</b></td>
+		<td colspan=4 rowspan=5><b>m128 X0 X0 DEST X0</b></td>
 	</tr>
 	<tr>
-		<td colspan=2>X0</td>
-		<td colspan=2 rowspan=4></td>
+		<td>X0</td>
 	</tr>
 	<tr>
 	</tr>
 	<tr>
-		<td colspan=2>X0</td>
-		<td colspan=2>X0</td>
+		<td>X0</td>
+		<td>X0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -389,11 +406,11 @@ Figure 5-19.  VBROADCASTI128 Operation (256-bit version)
 
 Figure 5-20.  VBROADCASTI256 Operation (512-bit version)
 
-
 ### Operation
 
+
+#### VPBROADCASTB (EVEX encoded versions)
 ```java
-VPBROADCASTB (EVEX encoded versions)
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ←j * 8
@@ -409,8 +426,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPBROADCASTW (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPBROADCASTW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ←j * 16
@@ -426,15 +445,19 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPBROADCASTD (128 bit version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPBROADCASTD (128 bit version)
+```java
 temp ← SRC[31:0]
 DEST[31:0] ← temp
 DEST[63:32] ← temp
 DEST[95:64] ← temp
 DEST[127:96] ← temp
-DEST[MAX_VL-1:128] ← 0
-VPBROADCASTD (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPBROADCASTD (VEX.256 encoded version)
+```java
 temp ← SRC[31:0]
 DEST[31:0] ← temp
 DEST[63:32] ← temp
@@ -444,7 +467,7 @@ DEST[159:128] ← temp
 DEST[191:160] ← temp
 DEST[223:192] ← temp
 DEST[255:224] ← temp
-DEST[MAX_VL-1:256] ← 0
+DEST[MAXVL-1:256] ← 0
 VPBROADCASTD (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -461,15 +484,19 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPBROADCASTQ (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPBROADCASTQ (VEX.256 encoded version)
+```java
 temp ← SRC[63:0]
 DEST[63:0] ← temp
 DEST[127:64] ← temp
 DEST[191:128] ← temp
 DEST[255:192] ← temp
-DEST[MAX_VL-1:256] ← 0
-VPBROADCASTQ (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPBROADCASTQ (EVEX encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ←j * 64
@@ -485,7 +512,7 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 VBROADCASTI32x2 (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -503,13 +530,17 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTI128 (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTI128 (VEX.256 encoded version)
+```java
 temp ← SRC[127:0]
 DEST[127:0] ← temp
 DEST[255:128] ← temp
-DEST[MAX_VL-1:256] ← 0
-VBROADCASTI32X4 (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VBROADCASTI32X4 (EVEX encoded versions)
+```java
 (KL, VL) = (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ←j* 32
@@ -526,8 +557,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTI64X2 (EVEX encoded versions)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTI64X2 (EVEX encoded versions)
+```java
 (KL, VL) = (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -544,7 +577,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-VBROADCASTI32X8 (EVEX.U1.512 encoded version)
+```
+#### VBROADCASTI32X8 (EVEX.U1.512 encoded version)
+```java
 FOR j ← 0 TO 15
     i ← j * 32
     n ←(j modulo 8) * 32
@@ -560,8 +595,10 @@ FOR j ← 0 TO 15
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VBROADCASTI64X4 (EVEX.512 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VBROADCASTI64X4 (EVEX.512 encoded version)
+```java
 FOR j ← 0 TO 7
     i ← j * 64
     n ←(j modulo 4) * 64
@@ -577,11 +614,9 @@ FOR j ← 0 TO 7
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPBROADCASTB __m512i _mm512_broadcastb_epi8( __m128i a);
 VPBROADCASTB __m512i _mm512_mask_broadcastb_epi8(__m512i s, __mmask64 k, __m128i a);
@@ -647,20 +682,19 @@ VBROADCASTI64x4 __m512i _mm512_broadcast_i64x4( __m256i a);
 VBROADCASTI64x4 __m512i _mm512_mask_broadcast_i64x4(__m512i s, __mmask8 k, __m256i a);
 VBROADCASTI64x4 __m512i _mm512_maskz_broadcast_i64x4( __mmask8 k, __m256i a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instructions, see Exceptions Type 6;
 EVEX-encoded instructions, syntax with reg/mem operand, see Exceptions Type E6.
-\#UD
+<p>\#UD
 If VEX.L = 0 for VPBROADCASTQ, VPBROADCASTI128.
 
 If EVEX.L’L = 0 for VBROADCASTI32X4/VBROADCASTI64X2.
 
 If EVEX.L’L < 10b for VBROADCASTI32X8/VBROADCASTI64X4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

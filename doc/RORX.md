@@ -1,10 +1,4 @@
-
-
-# RORX
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RORX -  Rotate Right Logical Without Affecting Flags
+<b>RORX</b> —  Rotate Right Logical Without Affecting Flags
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,16 +41,13 @@ RORX -  Rotate Right Logical Without Affecting Flags
 </table>
 
 
-
 ### Description
-
 Rotates the bits of second operand right by the count value specified in imm8 without affecting arithmetic flags.
 The RORX instruction does not read or write the arithmetic flags.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
 attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -69,28 +60,23 @@ ELSEIF (OperandSize = 64 )
     DEST ← (SRC >> y) | (SRC << (64-y));
 ENDIF
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 Auto-generated from high-level language.
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

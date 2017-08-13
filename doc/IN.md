@@ -1,10 +1,4 @@
-
-
-# IN
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-IN - Input from Port
+<b>IN</b> — Input from Port
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -89,9 +83,7 @@ IN - Input from Port
 </table>
 
 
-
 ### Description
-
 Copies the value from the I/O port specified with the second operand (source operand) to the destination operand
 (first operand). The source operand can be a byte-immediate or the DX register; the destination operand can be
 register AL, AX, or EAX, depending on the size of the port being accessed (8, 16, or 32 bits, respectively). Using the
@@ -108,7 +100,6 @@ mation on accessing I/O ports in the I/O address space.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
@@ -124,51 +115,42 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
         DEST ← SRC; (* Read from selected I/O port *)
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If any of the I/O permission bits in the TSS for the I/O port being accessed is 1.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

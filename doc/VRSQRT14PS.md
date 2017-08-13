@@ -1,10 +1,4 @@
-
-
-# VRSQRT14PS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRSQRT14PS - Compute Approximate Reciprocals of Square Roots of Packed Float32 Values
+<b>VRSQRT14PS</b> — Compute Approximate Reciprocals of Square Roots of Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VRSQRT14PS - Compute Approximate Reciprocals of Square Roots of Packed Float32 V
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 4E /r VRSQRT14PS xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Computes the approximate reciprocal square roots of the packed single-precision floating-point values in xmm2/m128/m32bcst and stores the results in xmm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 4E /r VRSQRT14PS ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Computes the approximate reciprocal square roots of the packed single-precision floating-point values in ymm2/m256/m32bcst and stores the results in ymm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 4E /r VRSQRT14PS zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Computes the approximate reciprocal square roots of the packed single-precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
@@ -39,13 +33,15 @@ VRSQRT14PS - Compute Approximate Reciprocals of Square Roots of Packed Float32 V
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VRSQRT14PS - Compute Approximate Reciprocals of Square Roots of Packed Float32 V
 </table>
 
 
-
 ### Description
-
 This instruction performs a SIMD computation of the approximate reciprocals of the square roots of 16 packed
 single-precision floating-point values in the source operand (the second operand) and stores the packed single-
 precision floating-point results in the destination operand (the first operand) according to the writemask. The
@@ -88,11 +82,11 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-
 cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRSQRT14PS (EVEX encoded versions)
 ```java
-VRSQRT14PS (EVEX encoded versions) 
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -111,8 +105,10 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-                            Table 5-25. VRSQRT14PS Special Cases
+DEST[MAXVL-1:VL] ← 0
+```
+#### Table 5-34. VRSQRT14PS Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -152,9 +148,7 @@ DEST[MAX_VL-1:VL] ← 0
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRSQRT14PS __m512 _mm512_rsqrt14_ps( __m512 a);
 VRSQRT14PS __m512 _mm512_mask_rsqrt14_ps(__m512 s, __mmask16 k, __m512 a);
@@ -166,13 +160,12 @@ VRSQRT14PS __m128 _mm_rsqrt14_ps( __m128 a);
 VRSQRT14PS __m128 _mm_mask_rsqrt14_ps(__m128 s, __mmask8 k, __m128 a);
 VRSQRT14PS __m128 _mm_maskz_rsqrt14_ps( __mmask8 k, __m128 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

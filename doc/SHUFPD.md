@@ -1,10 +1,4 @@
-
-
-# SHUFPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHUFPD - Packed Interleave Shuffle of Pairs of Double-Precision Floating-Point Values
+<b>SHUFPD</b> — Packed Interleave Shuffle of Pairs of Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ SHUFPD - Packed Interleave Shuffle of Pairs of Double-Precision Floating-Point V
 	</tr>
 	<tr>
 		<td>66 0F C6 /r ib SHUFPD xmm1, xmm2/m128, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Shuffle two pairs of double-precision floating-point values from xmm1 and xmm2/m128 using imm8 to select from each pair, interleaved result is stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG C6 /r ib VSHUFPD xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shuffle two pairs of double-precision floating-point values from xmm2 and xmm3/m128 using imm8 to select from each pair, interleaved result is stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG C6 /r ib VSHUFPD ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Shuffle four pairs of double-precision floating-point values from ymm2 and ymm3/m256 using imm8 to select from each pair, interleaved result is stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 C6 /r ib VSHUFPD xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shuffle two paris of double-precision floating-point values from xmm2 and xmm3/m128/m64bcst using imm8 to select from each pair. store interleaved results in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 C6 /r ib VSHUFPD ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shuffle four paris of double-precision floating-point values from ymm2 and ymm3/m256/m64bcst using imm8 to select from each pair. store interleaved results in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 C6 /r ib VSHUFPD zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shuffle eight paris of double-precision floating-point values from zmm2 and zmm3/m512/m64bcst using imm8 to select from each pair. store interleaved results in zmm1 subject to writemask k1.</td>
@@ -60,27 +54,31 @@ SHUFPD - Packed Interleave Shuffle of Pairs of Double-Precision Floating-Point V
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVMI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,9 +87,7 @@ SHUFPD - Packed Interleave Shuffle of Pairs of Double-Precision Floating-Point V
 </table>
 
 
-
 ### Description
-
 Selects a double-precision floating-point value of an input pair using a bit control and move to a designated
 element of the destination operand. The low-to-high order of double-precision element of the destination operand
 is interleaved between the first source operand and the second source operand at the granularity of input pair of
@@ -108,11 +104,11 @@ register or a 256-bit memory location. The destination operand is a YMM register
 of the imm8 byte, imm8[7:4) are ignored.
 
 VEX.128 encoded version: The first source operand is a XMM register. The second source operand can be a XMM
-register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed. The select controls are the bit 1:0 of the imm8 byte,
+register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed. The select controls are the bit 1:0 of the imm8 byte,
 imm8[7:2) are ignored.
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation operand and the first source operand is the same and is an XMM register. The upper bits (MAX_VL-1:128) of
+nation operand and the first source operand is the same and is an XMM register. The upper bits (MAXVL-1:128) of
 the corresponding ZMM register destination are unmodified. The select controls are the bit 1:0 of the imm8 byte,
 imm8[7:2) are ignored.
 <table>
@@ -147,11 +143,11 @@ imm8[7:2) are ignored.
 
 Figure 4-25.  256-bit VSHUFPD Operation of Four Pairs of DP FP Values
 
-
 ### Operation
 
+
+#### VSHUFPD (EVEX encoded versions when SRC2 is a vector register)
 ```java
-VSHUFPD (EVEX encoded versions when SRC2 is a vector register)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF IMM0[0] = 0
     THEN TMP_DEST[63:0] ← SRC1[63:0]
@@ -195,8 +191,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VSHUFPD (EVEX encoded versions when SRC2 is memory)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VSHUFPD (EVEX encoded versions when SRC2 is memory)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -247,8 +245,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VSHUFPD (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VSHUFPD (VEX.256 encoded version)
+```java
 IF IMM0[0] = 0
     THEN DEST[63:0] ←SRC1[63:0]
     ELSE DEST[63:0] ←SRC1[127:64] FI;
@@ -261,27 +261,29 @@ IF IMM0[2] = 0
 IF IMM0[3] = 0
     THEN DEST[255:192] ←SRC2[191:128]
     ELSE DEST[255:192] ←SRC2[255:192] FI;
-DEST[MAX_VL-1:256] (Unmodified)
-VSHUFPD (VEX.128 encoded version)
-IF IMM0[0] = 0
-    THEN DEST[63:0] ←SRC1[63:0]
-    ELSE DEST[63:0] ←SRC1[127:64] FI;
-IF IMM0[1] = 0
-    THEN DEST[127:64] ←SRC2[63:0]
-    ELSE DEST[127:64] ←SRC2[127:64] FI;
-DEST[MAX_VL-1:128] ←0
-VSHUFPD (128-bit Legacy SSE version)
-IF IMM0[0] = 0
-    THEN DEST[63:0] ←SRC1[63:0]
-    ELSE DEST[63:0] ←SRC1[127:64] FI;
-IF IMM0[1] = 0
-    THEN DEST[127:64] ←SRC2[63:0]
-    ELSE DEST[127:64] ←SRC2[127:64] FI;
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:256] (Unmodified)
 ```
-
+#### VSHUFPD (VEX.128 encoded version)
+```java
+IF IMM0[0] = 0
+    THEN DEST[63:0] ←SRC1[63:0]
+    ELSE DEST[63:0] ←SRC1[127:64] FI;
+IF IMM0[1] = 0
+    THEN DEST[127:64] ←SRC2[63:0]
+    ELSE DEST[127:64] ←SRC2[127:64] FI;
+DEST[MAXVL-1:128] ←0
+```
+#### VSHUFPD (128-bit Legacy SSE version)
+```java
+IF IMM0[0] = 0
+    THEN DEST[63:0] ←SRC1[63:0]
+    ELSE DEST[63:0] ←SRC1[127:64] FI;
+IF IMM0[1] = 0
+    THEN DEST[127:64] ←SRC2[63:0]
+    ELSE DEST[127:64] ←SRC2[127:64] FI;
+DEST[MAXVL-1:128] (Unmodified)
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VSHUFPD __m512d _mm512_shuffle_pd(__m512d a, __m512d b, int imm);
 VSHUFPD __m512d _mm512_mask_shuffle_pd(__m512d s, __mmask8 k, __m512d a, __m512d b, int imm);
@@ -293,14 +295,13 @@ SHUFPD __m128d _mm_shuffle_pd (__m128d a, __m128d b, const int select);
 VSHUFPD __m128d _mm_mask_shuffle_pd(__m128d s, __mmask8 k, __m128d a, __m128d b, int imm);
 VSHUFPD __m128d _mm_maskz_shuffle_pd( __mmask8 k, __m128d a, __m128d b, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

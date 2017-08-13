@@ -1,10 +1,4 @@
-
-
-# VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD - Sparse Prefetch
+<b>VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD</b> — Sparse Prefetch
 Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent
 to Write
 <table>
@@ -17,28 +11,28 @@ to Write
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C6 /6 /vsib VSCATTERPF1DPS vm32z {k1}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
 		<td>Using signed dword indices, prefetch sparse byte memory locations containing single-precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C7 /6 /vsib VSCATTERPF1QPS vm64z {k1}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
 		<td>Using signed qword indices, prefetch sparse byte memory locations containing single-precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C6 /6 /vsib VSCATTERPF1DPD vm32y {k1}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
 		<td>Using signed dword indices, prefetch sparse byte memory locations containing double-precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C7 /6 /vsib VSCATTERPF1QPD vm64z {k1}</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
 		<td>Using signed qword indices, prefetch sparse byte memory locations containing double-precision data using writemask k1 and T1 hint with intent to write.</td>
@@ -49,13 +43,15 @@ Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>NA</td>
 		<td>NA</td>
@@ -64,9 +60,7 @@ Instruction Operand Encoding
 </table>
 
 
-
 ### Description
-
 The instruction conditionally prefetches up to sixteen 32-bit or eight 64-bit integer byte data elements. The
 elements are specified via the VSIB (i.e., the index register is an zmm, holding packed indices). Elements will only
 be prefetched if their corresponding mask bit is one.
@@ -92,7 +86,6 @@ Note that:
 
 (6) A \#UD is signaled if the memory operand is encoded without the SIB byte.
 
-
 ### Operation
 
 ```java
@@ -103,7 +96,9 @@ DISP is the optional 1, 2 or 4 byte displacement
 PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
 for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
-VSCATTERPF1DPS (EVEX encoded version)
+```
+#### VSCATTERPF1DPS (EVEX encoded version)
+```java
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -111,7 +106,9 @@ FOR j ← 0 TO KL-1
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+31:i]) * SCALE + DISP], Level=1, RFO = 1)
     FI;
 ENDFOR
-VSCATTERPF1DPD (EVEX encoded version)
+```
+#### VSCATTERPF1DPD (EVEX encoded version)
+```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -120,7 +117,9 @@ FOR j ← 0 TO KL-1
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+31:k]) * SCALE + DISP], Level=1, RFO = 1)
     FI;
 ENDFOR
-VSCATTERPF1QPS (EVEX encoded version)
+```
+#### VSCATTERPF1QPS (EVEX encoded version)
+```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -128,7 +127,9 @@ FOR j ← 0 TO KL-1
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+63:i]) * SCALE + DISP], Level=1, RFO = 1)
     FI;
 ENDFOR
-VSCATTERPF1QPD (EVEX encoded version)
+```
+#### VSCATTERPF1QPD (EVEX encoded version)
+```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -138,9 +139,7 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VSCATTERPF1DPD void _mm512_prefetch_i32scatter_pd(void *base, __m256i vdx, int scale, int hint);
 VSCATTERPF1DPD void _mm512_mask_prefetch_i32scatter_pd(void *base, __mmask8 m, __m256i vdx, int scale, int hint);
@@ -151,13 +150,12 @@ VSCATTERPF1QPD void _mm512_mask_prefetch_i64scatter_pd(void * base, __mmask8 m, 
 VSCATTERPF1QPS void _mm512_prefetch_i64scatter_ps(void *base, __m512i vdx, int scale, int hint);
 VSCATTERPF1QPS void _mm512_mask_prefetch_i64scatter_ps(void *base, __mmask8 m, __m512i vdx, int scale, int hint);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E12NP.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

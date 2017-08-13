@@ -1,10 +1,4 @@
-
-
-# VPLZCNTD / Q
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
+<b>VPLZCNTD / Q</b> — Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qw
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 44 /r VPLZCNTD xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Count the number of leading zero bits in each dword element of xmm2/m128/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 44 /r VPLZCNTD ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Count the number of leading zero bits in each dword element of ymm2/m256/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 44 /r VPLZCNTD zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512CD</td>
 		<td>Count the number of leading zero bits in each dword element of zmm2/m512/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 44 /r VPLZCNTQ xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Count the number of leading zero bits in each qword element of xmm2/m128/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 44 /r VPLZCNTQ ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Count the number of leading zero bits in each qword element of ymm2/m256/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 44 /r VPLZCNTQ zmm1 {k1}{z}, zmm2/m512/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512CD</td>
 		<td>Count the number of leading zero bits in each qword element of zmm2/m512/m64bcst using writemask k1.</td>
@@ -60,13 +54,15 @@ VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qw
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -75,9 +71,7 @@ VPLZCNTD / Q - Count the Number of Leading Zero Bits for Packed Dword, Packed Qw
 </table>
 
 
-
 ### Description
-
 Counts the number of leading most significant zero bits in each dword or qword element of the source operand (the
 second operand) and stores the results in the destination register (the first operand) according to the writemask.
 If an element is zero, the result for that element is the operand size of the element.
@@ -96,11 +90,11 @@ using writemask k1.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPLZCNTD
 ```java
-VPLZCNTD
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j*32
@@ -124,8 +118,10 @@ FOR j ← 0 TO KL-1
            FI
     FI
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPLZCNTQ
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPLZCNTQ
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j*64
@@ -149,11 +145,9 @@ FOR j ← 0 TO KL-1
            FI
     FI
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPLZCNTD __m512i _mm512_lzcnt_epi32(__m512i a);
 VPLZCNTD __m512i _mm512_mask_lzcnt_epi32(__m512i s, __mmask16 m, __m512i a);
@@ -174,13 +168,12 @@ VPLZCNTQ __m128i _mm_lzcnt_epi64(__m128i a);
 VPLZCNTQ __m128i _mm_mask_lzcnt_epi64(__m128i s, __mmask8 m, __m128i a);
 VPLZCNTQ __m128i _mm_maskz_lzcnt_epi64(__mmask8 m, __m128i a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

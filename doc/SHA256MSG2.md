@@ -1,10 +1,4 @@
-
-
-# SHA256MSG2
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHA256MSG2 - Perform a Final Calculation for the Next Four SHA256 Message Dwords
+<b>SHA256MSG2</b> — Perform a Final Calculation for the Next Four SHA256 Message Dwords
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,17 +32,15 @@ SHA256MSG2 - Perform a Final Calculation for the Next Four SHA256 Message Dwords
 </table>
 
 
-
 ### Description
-
 The SHA256MSG2 instruction is one of two SHA2 message scheduling instructions. The instruction performs the
 final calculation for the next four SHA256 message dwords.
 
-
 ### Operation
 
+
+#### SHA256MSG2
 ```java
-SHA256MSG2 
 W14 ← SRC2[95:64] ; 
 W15 ← SRC2[127:96] ; 
 W16 ← SRC1[31: 0] + σ1( W14) ; 
@@ -60,26 +52,21 @@ DEST[95:64] ← W18 ;
 DEST[63:32] ← W17 ; 
 DEST[31:0] ← W16; 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 SHA256MSG2 : __m128i _mm_sha256msg2_epu32(__m128i, __m128i);
 ```
-
 ### Flags Affected
 
-
 None
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

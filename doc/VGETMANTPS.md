@@ -1,10 +1,4 @@
-
-
-# VGETMANTPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VGETMANTPS - Extract Float32 Vector of Normalized Mantissas from Float32 Vector
+<b>VGETMANTPS</b> — Extract Float32 Vector of Normalized Mantissas from Float32 Vector
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VGETMANTPS - Extract Float32 Vector of Normalized Mantissas from Float32 Vector
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 26 /r ib VGETMANTPS xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Get normalized mantissa from float32 vector xmm2/m128/m32bcst and store the result in xmm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 26 /r ib VGETMANTPS ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Get normalized mantissa from float32 vector ymm2/m256/m32bcst and store the result in ymm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 26 /r ib VGETMANTPS zmm1 {k1}{z}, zmm2/m512/m32bcst{sae}, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Get normalized mantissa from float32 vector zmm2/m512/m32bcst and store the result in zmm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
@@ -39,13 +33,15 @@ VGETMANTPS - Extract Float32 Vector of Normalized Mantissas from Float32 Vector
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FVI</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -54,9 +50,7 @@ VGETMANTPS - Extract Float32 Vector of Normalized Mantissas from Float32 Vector
 </table>
 
 
-
 ### Description
-
 Convert single-precision floating values in the source operand (the second operand) to SP FP values with the
 mantissa normalization and sign control specified by the imm8 byte, see Figure 5-15. The converted results are
 written to the destination operand (the first operand) using writemask k1. The normalized mantissa is specified by
@@ -83,14 +77,13 @@ in Figure 5-15.
 Each converted SP FP result is encoded according to the sign control, the unbiased exponent k (adding bias) and a
 mantissa normalized to the range specified by interv.
 
-The GetMant() function follows Table 5-9 when dealing with floating-point special numbers.
+The GetMant() function follows Table 5-18 when dealing with floating-point special numbers.
 
 This instruction is writemasked, so only those elements with the corresponding bit set in vector mask register k1
 are computed and stored into the destination. Elements in zmm1 with the corresponding bit clear in k1 retain their
 previous values.
 
 Note: EVEX.vvvv is reserved and must be 1111b, VEX.L must be 0; otherwise instructions will \#UD.
-
 
 ### Operation
 
@@ -165,24 +158,26 @@ GetNormalizeMantissaSP(SRC[31:0] , SignCtrl[1:0], Interv[1:0])
                             // bias-1
         11: Dst.exp ← (SignalingBit) ? 07Eh : 07Fh;
                             // either bias-1, or bias
-    ESCA
+    ESAC
     // Form the final destination
     DEST[31:0] ← (Dst.sign << 31) OR (Dst.exp << 23) OR (Dst.fraction);
     Return (DEST);
 }
+```
+#### VGETMANTPS (EVEX encoded versions)
+```java
+(KL, VL) = (4, 128), (8, 256), (16, 512)
 SignCtrl[1:0] ← IMM8[3:2];
 Interv[1:0] ← IMM8[1:0];
-VGETMANTPS (EVEX encoded versions)
-(KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC *is memory*)
                 THEN
-                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[31:0], sc, interv)
+                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[31:0], SignCtrl, Interv)
                 ELSE 
-                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[i+31:i], sc, interv)
+                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[i+31:i], SignCtrl, Interv)
             FI;
         ELSE 
             IF *merging-masking*
@@ -194,11 +189,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VGETMANTPS __m512 _mm512_getmant_ps( __m512 a, enum intv, enum sgn);
 VGETMANTPS __m512 _mm512_mask_getmant_ps(__m512 s, __mmask16 k, __m512 a, enum intv, enum sgn;
@@ -213,15 +206,14 @@ VGETMANTPS __m128 _mm_getmant_ps( __m128 a, enum intv, enum sgn);
 VGETMANTPS __m128 _mm_mask_getmant_ps(__m128 s, __mmask8 k, __m128 a, enum intv, enum sgn);
 VGETMANTPS __m128 _mm_maskz_getmant_ps( __mmask8 k, __m128 a, enum intv, enum sgn);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Denormal, Invalid
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E2.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

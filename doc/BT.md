@@ -1,10 +1,4 @@
-
-
-# BT
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BT - Bit Test
+<b>BT</b> — Bit Test
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -89,9 +83,7 @@ BT - Bit Test
 </table>
 
 
-
 ### Description
-
 Selects the bit in a bit string (specified with the first operand, called the bit base) at the bit-position designated by
 the bit offset (specified by the second operand) and stores the value of the bit in the CF flag. The bit base operand
 can be a register or a memory location; the bit offset operand can be a register or an immediate value:
@@ -133,79 +125,69 @@ In 64-bit mode, the instruction’s default operation size is 32 bits. Using a R
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit oper-
 ands. See the summary chart at the beginning of this section for encoding data and limits.
 
-
 ### Operation
 
 ```java
 CF ← Bit(BitBase, BitOffset);
 ```
-
 ### Flags Affected
-
 The CF flag contains the value of the selected bit. The ZF flag is unaffected. The OF, SF, AF, and PF flags are
 undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

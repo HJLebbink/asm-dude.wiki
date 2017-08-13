@@ -1,10 +1,4 @@
-
-
-# POPA / POPAD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-POPA / POPAD - Pop All General-Purpose Registers
+<b>POPA / POPAD</b> — Pop All General-Purpose Registers
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -50,9 +44,7 @@ POPA / POPAD - Pop All General-Purpose Registers
 </table>
 
 
-
 ### Description
-
 Pops doublewords (POPAD) or words (POPA) from the stack into the general-purpose registers. The registers are
 loaded in the following order: EDI, ESI, EBP, EBX, EDX, ECX, and EAX (if the operand-size attribute is 32) and DI,
 SI, BP, BX, DX, CX, and AX (if the operand-size attribute is 16). (These instructions reverse the operation of the
@@ -68,7 +60,6 @@ popped from the stack, regardless of the mnemonic used. (The D flag in the curre
 descriptor determines the operand-size attribute.)
 
 This instruction executes as described in non-64-bit modes. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -99,56 +90,47 @@ ELSE
     FI;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the starting or ending stack address is not within the stack segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while the current privilege level is 3 and alignment
 checking is enabled.
-\#UD
 If the LOCK prefix is used.
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#SS
+<p>\#SS
 If the starting or ending stack address is not within the stack segment.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the starting or ending stack address is not within the stack segment.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same as for protected mode exceptions.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

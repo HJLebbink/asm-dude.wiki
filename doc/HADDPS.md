@@ -1,10 +1,4 @@
-
-
-# HADDPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-HADDPS - Packed Single-FP Horizontal Add
+<b>HADDPS</b> — Packed Single-FP Horizontal Add
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ HADDPS - Packed Single-FP Horizontal Add
 </table>
 
 
-
 ### Description
-
 Adds the single-precision floating-point values in the first and second dwords of the destination operand and stores
 the result in the first dword of the destination operand.
 
@@ -155,33 +147,37 @@ OM15994
 Figure 3-19.  VHADDPS operation
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
 register or a 256-bit memory location. The destination operand is a YMM register.
 
-
 ### Operation
 
+
+#### HADDPS (128-bit Legacy SSE version)
 ```java
-HADDPS (128-bit Legacy SSE version)
 DEST[31:0] ← SRC1[63:32] + SRC1[31:0]
 DEST[63:32] ← SRC1[127:96] + SRC1[95:64]
 DEST[95:64] ← SRC2[63:32] + SRC2[31:0]
 DEST[127:96] ← SRC2[127:96] + SRC2[95:64] 
-DEST[VLMAX-1:128] (Unmodified)
-VHADDPS (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VHADDPS (VEX.128 encoded version)
+```java
 DEST[31:0] ← SRC1[63:32] + SRC1[31:0]
 DEST[63:32] ← SRC1[127:96] + SRC1[95:64]
 DEST[95:64] ← SRC2[63:32] + SRC2[31:0]
 DEST[127:96] ← SRC2[127:96] + SRC2[95:64] 
-DEST[VLMAX-1:128] ← 0
-VHADDPS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VHADDPS (VEX.256 encoded version)
+```java
 DEST[31:0] ← SRC1[63:32] + SRC1[31:0]
 DEST[63:32] ← SRC1[127:96] + SRC1[95:64]
 DEST[95:64] ← SRC2[63:32] + SRC2[31:0]
@@ -191,26 +187,23 @@ DEST[191:160] ← SRC1[255:224] + SRC1[223:192]
 DEST[223:192] ← SRC2[191:160] + SRC2[159:128]
 DEST[255:224] ← SRC2[255:224] + SRC2[223:192]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 HADDPS: 
 __m128 _mm_hadd_ps (__m128 a, __m128 b);
 VHADDPS:
 __m256 _mm256_hadd_ps (__m256 a, __m256 b);
 ```
-
 ### Exceptions
-
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (\#GP) will be generated.
+protection exception (<p>\#GP) will be generated.
 
 Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# RSQRTSS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RSQRTSS - Compute Reciprocal of Square Root of Scalar Single-Precision Floating-Point Value
+<b>RSQRTSS</b> — Compute Reciprocal of Square Root of Scalar Single-Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode*/ Instruction</b></td>
@@ -54,9 +48,7 @@ RSQRTSS - Compute Reciprocal of Square Root of Scalar Single-Precision Floating-
 </table>
 
 
-
 ### Description
-
 Computes an approximate reciprocal of the square root of the low single-precision floating-point value in the
 source operand (second operand) stores the single-precision floating-point result in the destination operand. The
 source operand can be an XMM register or a 32-bit memory location. The destination operand is an XMM register.
@@ -76,37 +68,36 @@ source value is an SNaN or QNaN, the SNaN is converted to a QNaN or the source Q
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15).
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (VLMAX-
+128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-
 1:32) of the corresponding YMM destination register remain unchanged.
 
-VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are zeroed.
-
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination YMM register are zeroed.
 
 ### Operation
 
+
+#### RSQRTSS (128-bit Legacy SSE version)
 ```java
-RSQRTSS (128-bit Legacy SSE version)
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC2[31:0]))
-DEST[VLMAX-1:32] (Unmodified)
-VRSQRTSS (VEX.128 encoded version)
+DEST[MAXVL-1:32] (Unmodified)
+```
+#### VRSQRTSS (VEX.128 encoded version)
+```java
 DEST[31:0] ← APPROXIMATE(1/SQRT(SRC2[31:0]))
 DEST[127:32] ← SRC1[127:32]
-DEST[VLMAX-1:128] ← 0
+DEST[MAXVL-1:128] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 RSQRTSS:
 __m128 _mm_rsqrt_ss(__m128 a)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 5.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

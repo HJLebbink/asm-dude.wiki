@@ -1,10 +1,4 @@
-
-
-# RDMSR
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDMSR - Read from Model Specific Register
+<b>RDMSR</b> — Read from Model Specific Register
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -24,7 +18,7 @@ RDMSR - Read from Model Specific Register
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
+\* See IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -43,9 +37,7 @@ RDMSR - Read from Model Specific Register
 </table>
 
 
-
 ### Description
-
 Reads the contents of a 64-bit model specific register (MSR) specified in the ECX register into registers EDX:EAX.
 (On processors that support the Intel 64 architecture, the high-order 32 bits of RCX are ignored.) The EDX register
 is loaded with the high-order 32 bits of the MSR and the EAX register is loaded with the low-order 32 bits. (On
@@ -74,51 +66,41 @@ See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 2
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
-
 ### Operation
 
 ```java
 EDX:EAX ← MSR[ECX];
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If the value in ECX specifies a reserved or unimplemented MSR address.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
-
-\#GP
+<p>\#GP
 If the value in ECX specifies a reserved or unimplemented MSR address.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 The RDMSR instruction is not recognized in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

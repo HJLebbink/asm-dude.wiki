@@ -1,10 +1,4 @@
-
-
-# AESKEYGENASSIST
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AESKEYGENASSIST - AES Round Key Generation Assist
+<b>AESKEYGENASSIST</b> — AES Round Key Generation Assist
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -47,9 +41,7 @@ AESKEYGENASSIST - AES Round Key Generation Assist
 </table>
 
 
-
 ### Description
-
 Assist in expanding the AES cipher key, by computing steps towards generating a round key for encryption, using
 128-bit data specified in the source operand and an 8-bit round constant specified as an immediate, store the
 result in the destination operand.
@@ -57,18 +49,18 @@ result in the destination operand.
 The destination operand is an XMM register. The source operand can be an XMM register or a 128-bit memory loca-
 tion.
 
-128-bit Legacy SSE version: Bits (VLMAX-1:128) of the corresponding YMM destination register remain
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain
 unchanged.
 
-VEX.128 encoded version: Bits (VLMAX-1:128) of the destination YMM register are zeroed.
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination YMM register are zeroed.
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### AESKEYGENASSIST
 ```java
-AESKEYGENASSIST
 X3[31:0] ← SRC [127: 96];
 X2[31:0] ← SRC [95: 64];
 X1[31:0] ← SRC [63: 32];
@@ -78,35 +70,34 @@ DEST[31:0] ← SubWord(X1);
 DEST[63:32 ] ← RotWord( SubWord(X1) ) XOR RCON;
 DEST[95:64] ← SubWord(X3);
 DEST[127:96] ← RotWord( SubWord(X3) ) XOR RCON;
-DEST[VLMAX-1:128] (Unmodified)
-VAESKEYGENASSIST 
-X3[31:0] ← SRC [127: 96];
-X2[31:0] ← SRC [95: 64];
-X1[31:0] ← SRC [63: 32];
-X0[31:0] ← SRC [31: 0];
-RCON[31:0] ← ZeroExtend(Imm8[7:0]);
-DEST[31:0] ← SubWord(X1);
-DEST[63:32 ] ← RotWord( SubWord(X1) ) XOR RCON;
-DEST[95:64] ← SubWord(X3);
-DEST[127:96] ← RotWord( SubWord(X3) ) XOR RCON;
-DEST[VLMAX-1:128] ← 0;
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
+#### VAESKEYGENASSIST
+```java
+X3[31:0] ← SRC [127: 96];
+X2[31:0] ← SRC [95: 64];
+X1[31:0] ← SRC [63: 32];
+X0[31:0] ← SRC [31: 0];
+RCON[31:0] ← ZeroExtend(Imm8[7:0]);
+DEST[31:0] ← SubWord(X1);
+DEST[63:32 ] ← RotWord( SubWord(X1) ) XOR RCON;
+DEST[95:64] ← SubWord(X3);
+DEST[127:96] ← RotWord( SubWord(X3) ) XOR RCON;
+DEST[MAXVL-1:128] ← 0;
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)AESKEYGENASSIST:
 __m128i _mm_aeskeygenassist (__m128i, const int)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type 4; additionally
-\#UD
+<p>\#UD
 If VEX.vvvv ≠ 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

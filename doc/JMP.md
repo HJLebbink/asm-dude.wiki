@@ -1,10 +1,4 @@
-
-
-# JMP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-JMP - Jump
+<b>JMP</b> — Jump
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -129,9 +123,7 @@ JMP - Jump
 </table>
 
 
-
 ### Description
-
 Transfers program control to a different point in the instruction stream without recording return information. The
 destination (target) operand specifies the address of the instruction being jumped to. This operand can be an
 immediate value, a general-purpose register, or a memory location.
@@ -223,7 +215,6 @@ the 64-bit displacement taken from gate; else RIP equals the zero-extended offse
 in the instruction.
 
 See the summary chart at the beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -383,6 +374,7 @@ TASK-GATE:
     Read the TSS segment selector in the task-gate descriptor;
     IF TSS segment selector local/global bit is set to local
     or index not within GDT limits
+    or descriptor is not a TSS segment
     or TSS descriptor specifies that the TSS is busy
         THEN #GP(TSS selector); FI;
      IF TSS not present 
@@ -403,23 +395,19 @@ TASK-STATE-SEGMENT:
         THEN #GP(0); FI;
 END;
 ```
-
 ### Flags Affected
-
 All flags are affected if a task switch occurs; no flags are affected if a task switch does not occur.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If offset in target operand, call gate, or TSS is beyond the code segment limits.
 If the segment selector in the destination operand, call gate, task gate, or TSS is NULL.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-\#GP(selector)
 If the segment selector index is outside descriptor table limits.
+<p>\#GP(selector)
 If the segment descriptor pointed to by the segment selector in the destination operand is not
 for a conforming-code segment, nonconforming-code segment, call gate, task gate, or task
 state segment.
@@ -434,65 +422,57 @@ If the segment descriptor for the segment selector in a task gate does not indic
 TSS.
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is busy or not available.
-\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#NP (selector)
+<p>\#SS(0)
+<p>\#NP (selector)
 If the code segment being accessed is not present.
 If call gate, task gate, or TSS not present.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3. (Only occurs when fetching target from memory.)
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the target operand is beyond the code segment limits.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made. (Only occurs
 when fetching target from memory.)
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same as 64-bit mode exceptions.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory address is non-canonical.
 If target offset in destination operand is non-canonical.
 If target offset in destination operand is beyond the new code segment limit.
 If the segment selector in the destination operand is NULL.
 If the code segment selector in the 64-bit gate is NULL.
-\#GP(selector)
+<p>\#GP(selector)
 If the code segment or 64-bit call gate is outside descriptor table limits.
 If the code segment or 64-bit call gate overlaps non-canonical space.
 If the segment descriptor from a 64-bit call gate is in non-canonical space.
@@ -506,19 +486,22 @@ If the DPL for a conforming-code segment is greater than the CPL.
 If the DPL from a 64-bit call-gate is less than the CPL or than the RPL of the 64-bit call-gate.
 If the upper type field of a 64-bit call gate is not 0x0.
 If the segment selector from a 64-bit call gate is beyond the descriptor table limits.
-If the code segment descriptor pointed to by the selector in the 64-bit gate doesn't have the L-
-bit set and the D-bit clear.
+If the code segment descriptor pointed to by the selector in the 64-bit gate doesn't have the
+L-bit set and the D-bit clear.
 If the segment descriptor for a segment selector from the 64-bit call gate does not indicate it
 is a code segment.
 If the code segment is non-conforming and CPL ≠ DPL.
 If the code segment is confirming and CPL < DPL.
-\#NP(selector)
+<p>\#NP(selector)
 If a code segment or 64-bit call gate is not present.
-\#UD
+<p>\#UD
 (64-bit mode only) If a far jump is direct to an absolute address in memory.
 If the LOCK prefix is used.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

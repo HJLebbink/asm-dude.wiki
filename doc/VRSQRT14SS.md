@@ -1,10 +1,4 @@
-
-
-# VRSQRT14SS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VRSQRT14SS - Compute Approximate Reciprocal of Square Root of Scalar Float32 Value
+<b>VRSQRT14SS</b> — Compute Approximate Reciprocal of Square Root of Scalar Float32 Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +9,7 @@ VRSQRT14SS - Compute Approximate Reciprocal of Square Root of Scalar Float32 Val
 	</tr>
 	<tr>
 		<td>EVEX.NDS.LIG.66.0F38.W0 4F /r VRSQRT14SS xmm1 {k1}{z}, xmm2, xmm3/m32</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Computes the approximate reciprocal square root of the scalar single-precision floating-point value in xmm3/m32 and stores the result in the low doubleword element of xmm1 using writemask k1. Bits[127:32] of xmm2 is copied to xmm1[127:32].</td>
@@ -25,13 +19,15 @@ VRSQRT14SS - Compute Approximate Reciprocal of Square Root of Scalar Float32 Val
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -40,9 +36,7 @@ VRSQRT14SS - Compute Approximate Reciprocal of Square Root of Scalar Float32 Val
 </table>
 
 
-
 ### Description
-
 Computes of the approximate reciprocal of the square root of the scalar single-precision floating-point value in the
 low doubleword element of the source operand (the second operand) and stores the result in the low doubleword
 element of the destination operand (the first operand) according to the writemask. The maximum relative error for
@@ -50,7 +44,7 @@ this approximation is less than 2-14. The source operand can be an XMM register 
 destination operand is an XMM register.
 
 Bits (127:32) of the XMM register destination are copied from corresponding bits in the first source operand. Bits
-(MAX_VL-1:128) of the destination register are zeroed.
+(MAXVL-1:128) of the destination register are zeroed.
 
 The VRSQRT14SS instruction is not affected by the rounding control bits in the MXCSR register. When a source
 value is a 0.0, an ∞ with the sign of the source value is returned. When the source operand is an ∞, zero with the
@@ -64,11 +58,11 @@ MXCSR exception flags are not affected by this instruction and floating-point ex
 A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-
 cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
-
 ### Operation
 
+
+#### VRSQRT14SS (EVEX version)
 ```java
-VRSQRT14SS (EVEX version)
 IF k1[0] or *no writemask*
             DEST[31:0] ← APPROXIMATE(1.0/ SQRT(SRC2[31:0]))
     THEN
@@ -82,8 +76,10 @@ IF k1[0] or *no writemask*
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAX_VL-1:128] ← 0
-                            Table 5-26. VRSQRT14SS Special Cases
+DEST[MAXVL-1:128] ← 0
+```
+#### Table 5-35. VRSQRT14SS Special Cases
+```java
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -123,21 +119,18 @@ DEST[MAX_VL-1:128] ← 0
 </table>
 
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VRSQRT14SS __m128 _mm_rsqrt14_ss( __m128 a, __m128 b);
 VRSQRT14SS __m128 _mm_mask_rsqrt14_ss(__m128 s, __mmask8 k, __m128 a, __m128 b);
 VRSQRT14SS __m128 _mm_maskz_rsqrt14_ss( __mmask8 k, __m128 a, __m128 b);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E5.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

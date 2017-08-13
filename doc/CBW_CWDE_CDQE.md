@@ -1,10 +1,4 @@
-
-
-# CBW / CWDE / CDQE
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-CBW / CWDE / CDQE - Convert Byte to Word/Convert Word to Doubleword/Convert Doubleword to
+<b>CBW / CWDE / CDQE</b> — Convert Byte to Word/Convert Word to Doubleword/Convert Doubleword to
 Quadword
 <table>
 	<tr>
@@ -59,9 +53,7 @@ Quadword
 </table>
 
 
-
 ### Description
-
 Double the size of the source operand by means of sign extension. The CBW (convert byte to word) instruction
 copies the sign (bit 7) in the source operand into every bit in the AH register. The CWDE (convert word to double-
 word) instruction copies the sign (bit 15) of the word in the AX register into the high 16 bits of the EAX register.
@@ -75,7 +67,6 @@ In 64-bit mode, the default operation size is the size of the destination regist
 this instruction (CDQE when promoted) to operate on 64-bit operands. In which case, CDQE copies the sign (bit
 31) of the doubleword in the EAX register into the high 32 bits of RAX.
 
-
 ### Operation
 
 ```java
@@ -88,15 +79,14 @@ IF OperandSize = 16 (* Instruction = CBW *)
         RAX ← SignExtend(EAX);
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### Exceptions (All Operating Modes)
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

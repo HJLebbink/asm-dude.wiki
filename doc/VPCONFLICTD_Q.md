@@ -1,10 +1,4 @@
-
-
-# VPCONFLICTD / Q
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPCONFLICTD / Q - Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
+<b>VPCONFLICTD / Q</b> — Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
 Memory/ Register
 <table>
 	<tr>
@@ -16,42 +10,42 @@ Memory/ Register
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 C4 /r VPCONFLICTD xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Detect duplicate double-word values in xmm2/m128/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 C4 /r VPCONFLICTD ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Detect duplicate double-word values in ymm2/m256/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C4 /r VPCONFLICTD zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512CD</td>
 		<td>Detect duplicate double-word values in zmm2/m512/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 C4 /r VPCONFLICTQ xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Detect duplicate quad-word values in xmm2/m128/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 C4 /r VPCONFLICTQ ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512CD</td>
 		<td>Detect duplicate quad-word values in ymm2/m256/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C4 /r VPCONFLICTQ zmm1 {k1}{z}, zmm2/m512/m64bcst</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512CD</td>
 		<td>Detect duplicate quad-word values in zmm2/m512/m64bcst using writemask k1.</td>
@@ -61,13 +55,15 @@ Memory/ Register
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -76,9 +72,7 @@ Memory/ Register
 </table>
 
 
-
 ### Description
-
 Test each dword/qword element of the source operand (the second operand) for equality with all other elements in
 the source operand closer to the least significant element. Each element’s comparison results form a bit vector,
 which is then zero extended and written to the destination according to the writemask.
@@ -97,11 +91,11 @@ using writemask k1.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
+
+#### VPCONFLICTD
 ```java
-VPCONFLICTD
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j*32
@@ -123,8 +117,10 @@ FOR j ← 0 TO KL-1
         FI
     FI
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPCONFLICTQ
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPCONFLICTQ
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j*64
@@ -146,11 +142,9 @@ FOR j ← 0 TO KL-1
          FI
     FI
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPCONFLICTD __m512i _mm512_conflict_epi32( __m512i a);
 VPCONFLICTD __m512i _mm512_mask_conflict_epi32(__m512i s, __mmask16 m, __m512i a);
@@ -171,13 +165,12 @@ VPCONFLICTQ __m128i _mm_conflict_epi64( __m128i a);
 VPCONFLICTQ __m128i _mm_mask_conflict_epi64(__m128i s, __mmask8 m, __m128i a);
 VPCONFLICTQ __m128i _mm_maskz_conflict_epi64(__mmask8 m, __m128i a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 EVEX-encoded instruction, see Exceptions Type E4.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# INVD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-INVD - Invalidate Internal Caches
+<b>INVD</b> — Invalidate Internal Caches
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -24,7 +18,7 @@ INVD - Invalidate Internal Caches
 	</tr>
 </table>
 
-* See the IA-32 Architecture Compatibility section below.
+\* See the IA-32 Architecture Compatibility section below.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -43,9 +37,7 @@ INVD - Invalidate Internal Caches
 </table>
 
 
-
 ### Description
-
 Invalidates (flushes) the processor’s internal caches and issues a special-function bus cycle that directs external
 caches to also flush themselves. Data held in internal caches is not written back to main memory.
 
@@ -74,7 +66,6 @@ IA-32 Architecture Compatibility
 The INVD instruction is implementation dependent; it may be implemented differently on different families of Intel
 64 or IA-32 processors. This instruction is not supported on IA-32 processors earlier than the Intel486 processor.
 
-
 ### Operation
 
 ```java
@@ -82,42 +73,33 @@ Flush(InternalCaches);
 SignalFlush(ExternalCaches);
 Continue (* Continue execution *)
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 
-
 ### Virtual-8086 Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 The INVD instruction cannot be executed in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# BLSI
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BLSI -  Extract Lowest Set Isolated Bit
+<b>BLSI</b> —  Extract Lowest Set Isolated Bit
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -47,9 +41,7 @@ BLSI -  Extract Lowest Set Isolated Bit
 </table>
 
 
-
 ### Description
-
 Extracts the lowest set bit from the source operand and set the corresponding bit in the destination register. All
 other bits in the destination operand are zeroed. If no bits are set in the source operand, BLSI sets all the bits in the
 destination to 0 and sets ZF and CF.
@@ -57,7 +49,6 @@ destination to 0 and sets ZF and CF.
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
 to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -72,32 +63,27 @@ ELSE
 FI
 DEST ← temp;
 ```
-
 ### Flags Affected
-
 
 ZF and SF are updated based on the result. CF is set if the source is not zero. OF flags are cleared. AF and PF
 flags are undefined.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BLSI:
 unsigned __int32 _blsi_u32(unsigned __int32 src);
 BLSI:
 unsigned __int64 _blsi_u64(unsigned __int64 src);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

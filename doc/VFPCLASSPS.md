@@ -1,10 +1,4 @@
-
-
-# VFPCLASSPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFPCLASSPS - Tests Types Of a Packed Float32 Values
+<b>VFPCLASSPS</b> — Tests Types Of a Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VFPCLASSPS - Tests Types Of a Packed Float32 Values
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 66 /r ib VFPCLASSPS k2 {k1}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 66 /r ib VFPCLASSPS k2 {k1}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 66 /r ib VFPCLASSPS k2 {k1}, zmm2/m512/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
@@ -39,13 +33,15 @@ VFPCLASSPS - Tests Types Of a Packed Float32 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VFPCLASSPS - Tests Types Of a Packed Float32 Values
 </table>
 
 
-
 ### Description
-
 The FPCLASSPS instruction checks the packed single-precision floating point values for special categories, specified
 by the set bits in the imm8 byte. Each set bit in imm8 specifies a category of floating-point values that the input
 data element is classified against. The classified results of all specified categories of an input value are ORed
@@ -65,13 +59,12 @@ sponding bit in a mask register k2 according to the writemask k1. Bits [MAX_KL-1
 cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-6.
+is listed in Table 5-15.
 
 The source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector
 broadcasted from a 32-bit memory location.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
-
 
 ### Operation
 
@@ -102,7 +95,9 @@ CheckFPClassSP (tsrc[31:0], imm8[7:0]){
             ( imm8[6] AND FinNeg_res ) OR ( imm8[7] AND sNaN_res );
     Return bResult;
 } //* end of CheckSPClassSP() *//
-VFPCLASSPS (EVEX encoded versions)
+```
+#### VFPCLASSPS (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -120,9 +115,7 @@ FOR j ← 0 TO KL-1
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFPCLASSPS __mmask16 _mm512_fpclass_ps_mask( __m512 a, int c);
 VFPCLASSPS __mmask16 _mm512_mask_fpclass_ps_mask( __mmask16 m, __m512 a, int c)
@@ -131,15 +124,14 @@ VFPCLASSPS __mmask8 _mm256_mask_fpclass_ps_mask( __mmask8 m, __m256 a, int c)
 VFPCLASSPS __mmask8 _mm_fpclass_ps_mask( __m128 a, int c)
 VFPCLASSPS __mmask8 _mm_mask_fpclass_ps_mask( __mmask8 m, __m128 a, int c)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E4
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

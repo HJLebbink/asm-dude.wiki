@@ -1,10 +1,4 @@
-
-
-# FCMOVcc
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-FCMOVcc - Floating-Point Conditional Move
+<b>FCMOVcc</b> — Floating-Point Conditional Move
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -71,11 +65,9 @@ FCMOVcc - Floating-Point Conditional Move
 	</tr>
 </table>
 
-* See IA-32 Architecture Compatibility section below.
-
+\* See IA-32 Architecture Compatibility section below.
 
 ### Description
-
 Tests the status flags in the EFLAGS register and moves the source operand (second operand) to the destination
 operand (first operand) if the given test condition is true. The condition for each mnemonic os given in the Descrip-
 tion column above and in Chapter 8 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume
@@ -96,7 +88,6 @@ IA-32 Architecture Compatibility
 The FCMOVcc instructions were introduced to the IA-32 Architecture in the P6 family processors and are not avail-
 able in earlier IA-32 processors.
 
-
 ### Operation
 
 ```java
@@ -104,53 +95,42 @@ IF condition TRUE
     THEN ST(0) ← ST(i);
 FI;
 ```
-
 ### FPU Flags Affected
-
 
 C1
 Set to 0 if stack underflow occurred.
 C0, C2, C3
 Undefined.
 
-
 ### Floating-Point Exceptions
 
-
-\#IS
+<p>\#IS
 Stack underflow occurred.
 
 Integer Flags Affected
 None.
 
-
 ### Protected Mode Exceptions
-
-\#NM
+<p>\#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

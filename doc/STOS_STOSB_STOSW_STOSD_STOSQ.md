@@ -1,10 +1,4 @@
-
-
-# STOS / STOSB / STOSW / STOSD / STOSQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-STOS / STOSB / STOSW / STOSD / STOSQ - Store String
+<b>STOS / STOSB / STOSW / STOSD / STOSQ</b> — Store String
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -98,9 +92,7 @@ STOS / STOSB / STOSW / STOSD / STOSQ - Store String
 </table>
 
 
-
 ### Description
-
 In non-64-bit and default 64-bit mode; stores a byte, word, or doubleword from the AL, AX, or EAX register
 (respectively) into the destination operand. The destination operand is a memory location, the address of which is
 read from either the ES:EDI or ES:DI register (depending on the address-size attribute of the instruction and the
@@ -138,7 +130,6 @@ limits.
 The STOS, STOSB, STOSW, STOSD, STOSQ instructions can be preceded by the REP prefix for block loads of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
 data needs to be moved into the AL, AX, or EAX register before it can be stored. See “REP/REPE/REPZ
-
 
 ### Operation
 
@@ -202,65 +193,55 @@ IF (Byte store)
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the limit of the ES segment.
 If the ES register contains a NULL segment selector.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If the LOCK prefix is used.
-\#UD
-
+<p>\#UD
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the ES segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the ES segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

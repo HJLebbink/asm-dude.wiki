@@ -1,10 +1,4 @@
-
-
-# PREFETCHh
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PREFETCHh - Prefetch Data Into Caches
+<b>PREFETCHh</b> — Prefetch Data Into Caches
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -66,9 +60,7 @@ PREFETCHh - Prefetch Data Into Caches
 </table>
 
 
-
 ### Description
-
 Fetches the line of data from memory that contains the byte specified with the source operand to a location in the
 cache hierarchy specified by a locality hint:
 •
@@ -103,15 +95,12 @@ general instruction. It is ordered with respect to serializing instructions such
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-
 ### Operation
 
 ```java
 FETCH (m8);
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 void _mm_prefetch(char *p, int i)
 The argument “*p” gives the address of the byte (and corresponding cache line) to be prefetched. The value “i” 
@@ -120,8 +109,9 @@ prefetch operation to be performed.
 Numeric Exceptions
 None.
 ```
-
 ### Exceptions (All Operating Modes)
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

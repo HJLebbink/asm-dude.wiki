@@ -1,10 +1,4 @@
-
-
-# PUSHF / PUSHFD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PUSHF / PUSHFD - Push EFLAGS Register onto the Stack
+<b>PUSHF / PUSHFD / PUSHFQ</b> — Push EFLAGS Register onto the Stack
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -58,9 +52,7 @@ PUSHF / PUSHFD - Push EFLAGS Register onto the Stack
 </table>
 
 
-
 ### Description
-
 Decrements the stack pointer by 4 (if the current operand-size attribute is 32) and pushes the entire contents of
 the EFLAGS register onto the stack, or decrements the stack pointer by 2 (if the operand-size attribute is 16) and
 pushes the lower 16 bits of the EFLAGS register (that is, the FLAGS register) onto the stack. These instructions
@@ -82,14 +74,17 @@ on the stack. 16-bit operation is supported using the operand size override pref
 be encoded in this mode. When copying RFLAGS to the stack, the VM and RF flags (bits 16 and 17) are not copied;
 instead, values for these flags are cleared in the RFLAGS image stored on the stack.
 
-When in virtual-8086 mode and the I/O privilege level (IOPL) is less than 3, the PUSHF/PUSHFD instruction causes
-a general protection exception (\#GP).
+When operating in virtual-8086 mode (EFLAGS.VM = 1) without the virtual-8086 mode extensions (CR4.VME = 0),
+the PUSHF/PUSHFD instructions can be used only if IOPL = 3; otherwise, a general-protection exception (\#GP)
+occurs. If the virtual-8086 mode extensions are enabled (CR4.VME = 1), PUSHF (but not PUSHFD) can be executed
+in virtual-8086 mode with IOPL < 3.
+
+in the same manner as the virtual-8086 mode extensions. PUSHF, however, is not affected by CR4.PVI.)
 
 In the real-address mode, if the ESP or SP register is 1 when PUSHF/PUSHFD instruction executes: an \#SS excep-
 tion is generated but not delivered (the stack error reported prevents \#SS delivery). Next, the processor generates
 a \#DF exception and enters a shutdown state as described in the \#DF discussion in Chapter 6 of the Intel® 64 and
 IA-32 Architectures Software Developer’s Manual, Volume 3A.
-
 
 ### Operation
 
@@ -100,7 +95,7 @@ IF (PE = 0) or (PE = 1 and ((VM = 0) or (VM = 1 and IOPL = 3)))
         IF OperandSize = 32
             THEN 
                 push (EFLAGS AND 00FCFFFFH);
-                (* VM and RF EFLAG bits are cleared in image stored on the stack *)
+                (* VM and RF bits are cleared in image stored on the stack *)
             ELSE 
                 push (EFLAGS); (* Lower 16 bits only *)
         FI;
@@ -108,71 +103,68 @@ IF (PE = 0) or (PE = 1 and ((VM = 0) or (VM = 1 and IOPL = 3)))
         IF OperandSize = 64
             THEN 
                 push (RFLAGS AND 00000000_00FCFFFFH);
-                (* VM and RF RFLAG bits are cleared in image stored on the stack; *)
+                (* VM and RF bits are cleared in image stored on the stack; *)
             ELSE 
                 push (EFLAGS); (* Lower 16 bits only *)
         FI;
     ELSE (* In Virtual-8086 Mode with IOPL less than 3 *)
-        #GP(0); (* Trap to virtual-8086 monitor *)
+        IF (CR4.VME = 0) OR (OperandSize = 32)
+            THEN #GP(0); (* Trap to virtual-8086 monitor *)
+            ELSE
+                tempFLAGS = EFLAGS[15:0];
+                tempFLAGS[9] = tempFLAGS[19];
+                            (* VIF replaces IF *)
+                tempFlags[13:12] = 3;  (* IOPL is set to 3 in image stored on the stack *)
+                push (tempFLAGS);
+        FI;
 FI;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the new value of the ESP register is outside the stack segment boundary.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
-If an unaligned memory reference is made while the current privilege level is 3 and alignment
-checking is enabled.
-\#UD
+<p>\#AC(0)
+If an unaligned memory reference is made while CPL = 3 and alignment checking is enabled.
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the I/O privilege level is less than 3.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
-If an unaligned memory reference is made while the current privilege level is 3 and alignment
-checking is enabled.
-\#UD
+<p>\#AC(0)
+If an unaligned memory reference is made while CPL = 3 and alignment checking is enabled.
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

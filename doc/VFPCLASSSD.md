@@ -1,10 +1,4 @@
-
-
-# VFPCLASSSD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFPCLASSSD - Tests Types Of a Scalar Float64 Values
+<b>VFPCLASSSD</b> — Tests Types Of a Scalar Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +9,7 @@ VFPCLASSSD - Tests Types Of a Scalar Float64 Values
 	</tr>
 	<tr>
 		<td>EVEX.LIG.66.0F3A.W1 67 /r ib VFPCLASSSD k2 {k1}, xmm2/m64, imm8</td>
-		<td>T1S</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Tests the input for the following categories: NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative. The immediate field provides a mask bit for each of these category tests. The masked test results are OR-ed together to form a mask result.</td>
@@ -25,13 +19,15 @@ VFPCLASSSD - Tests Types Of a Scalar Float64 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>T1S</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -40,9 +36,7 @@ VFPCLASSSD - Tests Types Of a Scalar Float64 Values
 </table>
 
 
-
 ### Description
-
 The FPCLASSSD instruction checks the low double precision floating point value in the source operand for special
 categories, specified by the set bits in the imm8 byte. Each set bit in imm8 specifies a category of floating-point
 values that the input data element is classified against. The classified results of all specified categories of an input
@@ -50,10 +44,9 @@ value are ORed together to form the final boolean result for the input element. 
 in a mask register k2 according to the writemask k1. Bits MAX_KL-1: 1 of the destination are cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-6.
+is listed in Table 5-15.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
-
 
 ### Operation
 
@@ -83,7 +76,9 @@ CheckFPClassDP (tsrc[63:0], imm8[7:0]){
             ( imm8[6] AND FinNeg_res ) OR ( imm8[7] AND sNaN_res );
     Return bResult;
 } //* end of CheckFPClassDP() *//
-VFPCLASSSD (EVEX encoded version)
+```
+#### VFPCLASSSD (EVEX encoded version)
+```java
 IF k1[0] OR *no writemask*
     THEN DEST[0] ← 
             CheckFPClassDP(SRC1[63:0], imm8[7:0])
@@ -92,22 +87,19 @@ IF k1[0] OR *no writemask*
 FI;
 DEST[MAX_KL-1:1] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFPCLASSSD __mmask8 _mm_fpclass_sd_mask( __m128d a, int c)
 VFPCLASSSD __mmask8 _mm_mask_fpclass_sd_mask( __mmask8 m, __m128d a, int c)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E6
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

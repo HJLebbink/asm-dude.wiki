@@ -1,10 +1,4 @@
-
-
-# VFPCLASSPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VFPCLASSPD - Tests Types Of a Packed Float64 Values
+<b>VFPCLASSPD</b> — Tests Types Of a Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,21 +9,21 @@ VFPCLASSPD - Tests Types Of a Packed Float64 Values
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 66 /r ib VFPCLASSPD k2 {k1}, xmm2/m128/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 66 /r ib VFPCLASSPD k2 {k1}, ymm2/m256/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 66 /r ib VFPCLASSPD k2 {k1}, zmm2/m512/m64bcst, imm8</td>
-		<td>FV</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Tests the input for the following categories:  NaN, +0, -0, +Infinity, -Infinity, denormal, finite negative.  The immediate field provides a mask bit for each of these category tests.  The masked test results are OR-ed together to form a mask result.</td>
@@ -39,13 +33,15 @@ VFPCLASSPD - Tests Types Of a Packed Float64 Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>A</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -54,9 +50,7 @@ VFPCLASSPD - Tests Types Of a Packed Float64 Values
 </table>
 
 
-
 ### Description
-
 The FPCLASSPD instruction checks the packed double precision floating point values for special categories, speci-
 fied by the set bits in the imm8 byte. Each set bit in imm8 specifies a category of floating-point values that the input
 data element is classified against. The classified results of all specified categories of an input value are ORed
@@ -65,7 +59,7 @@ sponding bit in a mask register k2 according to the writemask k1. Bits [MAX_KL-1
 cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-6.
+is listed in Table 5-15.
 <table>
 	<tr>
 		<td colspan=10 rowspan=3><b>7 SNaN 6 5 4 3 2 1 Neg. Finite Denormal Neg. INF +INF Neg. 0 +0 0 QNaN</b></td>
@@ -86,7 +80,7 @@ is listed in Table 5-6.
 
 Figure 5-13.  Imm8 Byte Specifier of Special Case FP Values for VFPCLASSPD/SD/PS/SS
 
-Table 5-6. Classifier Operations for VFPCLASSPD/SD/PS/SS
+Table 5-15. Classifier Operations for VFPCLASSPD/SD/PS/SS
 <table>
 	<tr>
 		<td><b>Bits</b></td>
@@ -128,7 +122,6 @@ broadcasted from a 64-bit memory location.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-
 ### Operation
 
 ```java
@@ -158,7 +151,9 @@ CheckFPClassDP (tsrc[63:0], imm8[7:0]){
             ( imm8[6] AND FinNeg_res ) OR ( imm8[7] AND sNaN_res );
     Return bResult;
 } //* end of CheckFPClassDP() *//
-VFPCLASSPD (EVEX Encoded versions)
+```
+#### VFPCLASSPD (EVEX Encoded versions)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -176,9 +171,7 @@ FOR j ← 0 TO KL-1
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VFPCLASSPD __mmask8 _mm512_fpclass_pd_mask( __m512d a, int c);
 VFPCLASSPD __mmask8 _mm512_mask_fpclass_pd_mask( __mmask8 m, __m512d a, int c)
@@ -187,15 +180,14 @@ VFPCLASSPD __mmask8 _mm256_mask_fpclass_pd_mask( __mmask8 m, __m256d a, int c)
 VFPCLASSPD __mmask8 _mm_fpclass_pd_mask( __m128d a, int c)
 VFPCLASSPD __mmask8 _mm_mask_fpclass_pd_mask( __mmask8 m, __m128d a, int c)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 See Exceptions Type E4
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

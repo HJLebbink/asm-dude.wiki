@@ -1,10 +1,4 @@
-
-
-# MOV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOV - Move
+<b>MOV</b> — Move
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -289,12 +283,12 @@ MOV - Move
 </table>
 
 NOTES:
-* The moffs8, moffs16, moffs32 and moffs64 operands specify a simple offset relative to the segment base, where 8, 16, 32 and 64
+\* The moffs8, moffs16, moffs32 and moffs64 operands specify a simple offset relative to the segment base, where 8, 16, 32 and 64
 refer to the size of the data. The address-size attribute of the instruction determines the size of the offset, either 16, 32 or 64
 bits.
-** In 32-bit mode, the assembler may insert the 16-bit operand-size prefix with this instruction (see the following “Description” sec-
+\*\* In 32-bit mode, the assembler may insert the 16-bit operand-size prefix with this instruction (see the following “Description” sec-
 tion for further information).
-***In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+\*\*\*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -348,9 +342,7 @@ tion for further information).
 </table>
 
 
-
 ### Description
-
 Copies the second operand (source operand) to the first operand (destination operand). The source operand can be
 an immediate value, general-purpose register, segment register, or memory location; the destination register can
 be a general-purpose register, segment register, or memory location. Both operands must be the same size, which
@@ -393,7 +385,6 @@ In 64-bit mode, the instruction’s default operation size is 32 bits. Use of th
 tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
-
 ### Operation
 
 ```java
@@ -435,22 +426,18 @@ IF DS, ES, FS, or GS is loaded with NULL selector
         SegmentRegister ← segment descriptor;
 FI;
 ```
-
 ### Flags Affected
-
 
 None
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If attempt is made to load SS register with NULL segment selector.
 If the destination operand is in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
 If segment selector index is outside descriptor table limits.
-\#GP(selector)
+<p>\#GP(selector)
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
 If the SS register is being loaded and the segment pointed to is a
@@ -460,66 +447,58 @@ readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
 If a memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If the SS register is being loaded and the segment pointed to is marked not present.
-\#SS(selector)
+<p>\#SS(selector)
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
-\#NP
+<p>\#NP
 present.
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If attempt is made to load the CS register.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS
+<p>\#SS
 If a memory operand effective address is outside the SS segment limit.
-\#UD
+<p>\#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-\#UD
+<p>\#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
 
-
 ### Compatibility Mode Exceptions
-
 
 Same exceptions as in protected mode.
 
-
 ### 64-Bit Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
 If an attempt is made to load SS register with NULL segment selector when CPL = 3.
 If an attempt is made to load SS register with NULL segment selector when CPL < 3 and CPL
 ≠ RPL.
 
 If segment selector index is outside descriptor table limits.
-\#GP(selector)
+<p>\#GP(selector)
 If the memory access to the descriptor table is non-canonical.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
@@ -529,24 +508,18 @@ readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
 If the stack address is in a non-canonical form.
-\#SS(0)
+<p>\#SS(0)
 If the SS register is being loaded and the segment pointed to is marked not present.
-\#SS(selector)
+<p>\#SS(selector)
 If a page fault occurs.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If alignment checking is enabled and an unaligned memory reference is made while the
-\#AC(0)
+<p>\#AC(0)
 current privilege level is 3.
 If attempt is made to load the CS register.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
-
-# MOV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOV - Move to/from Control Registers
+<b>MOV</b> — Move to/from Control Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -599,7 +572,7 @@ MOV - Move to/from Control Registers
 	</tr>
 </table>
 
-1.  MOV CR* instructions, except for MOV CR8, are serializing instructions. MOV CR8 is not
+1.  MOV CR\* instructions, except for MOV CR8, are serializing instructions. MOV CR8 is not
 architecturally defined as a serializing instruction. For more information, see Chapter 8 in Intel® 64 and IA-32 Architectures Soft-
 ware Developer’s Manual, Volume 3A.
 <table>
@@ -627,9 +600,7 @@ ware Developer’s Manual, Volume 3A.
 </table>
 
 
-
 ### Description
-
 Moves the contents of a control register (CR0, CR2, CR3, CR4, or CR8) to a general-purpose register or the
 contents of a general purpose register to a control register. The operand size for these instructions is always 32 bits
 in non-64-bit modes, regardless of the operand-size attribute. (See “Control Registers” in Chapter 2 of the Intel®
@@ -668,23 +639,18 @@ See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 2
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
-
 ### Operation
 
 ```java
 DEST ← SRC;
 ```
-
 ### Flags Affected
-
 
 The OF, SF, ZF, AF, PF, and CF flags are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -692,35 +658,29 @@ If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write 1 to CR4.PCIDE.
 If any of the reserved bits are set in the page-directory pointers table (PDPT) and the loading
 of a control register causes the PDPT to be loaded into the processor.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
-
 ### Real-Address Mode Exceptions
 
-
-\#GP
+<p>\#GP
 If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write 1 to CR4.PCIDE.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0).
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
-
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 These instructions cannot be executed in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -730,13 +690,11 @@ If an attempt is made to clear CR0.PG[bit 31] while CR4.PCIDE = 1.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
 If the LOCK prefix is used.
-\#UD
+<p>\#UD
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
-
 ### 64-Bit Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -748,16 +706,10 @@ If an attempt is made to write a 1 to any reserved bit in CR8.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
 If the LOCK prefix is used.
-\#UD
+<p>\#UD
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 If the REX.R prefix is used to specify a register other than CR8.
-
-
-# MOV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOV - Move to/from Debug Registers
+<b>MOV</b> — Move to/from Debug Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -821,9 +773,7 @@ MOV - Move to/from Debug Registers
 </table>
 
 
-
 ### Description
-
 Moves the contents of a debug register (DR0, DR1, DR2, DR3, DR4, DR5, DR6, or DR7) to a general-purpose
 register or vice versa. The operand size for these instructions is always 32 bits in non-64-bit modes, regardless of
 the operand-size attribute. (See Section 17.2, “Debug Registers”, of the Intel® 64 and IA-32 Architectures Soft-
@@ -844,7 +794,6 @@ In 64-bit mode, the instruction’s default operation size is 64 bits. Use of th
 tional registers (R8–R15). Use of the REX.W or 66H prefix is ignored. Use of the REX.R prefix causes an invalid-
 opcode exception. See the summary chart at the beginning of this section for encoding data and limits.
 
-
 ### Operation
 
 ```java
@@ -855,60 +804,51 @@ IF ((DE = 1) and (SRC or DEST = DR4 or DR5))
         DEST ← SRC;
 FI;
 ```
-
 ### Flags Affected
-
 
 The OF, SF, ZF, AF, PF, and CF flags are undefined.
 
-
 ### Protected Mode Exceptions
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
-\#UD
+<p>\#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
-\#DB
-
+<p>\#DB
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
-\#DB
-
+<p>\#DB
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 The debug registers cannot be loaded or read when in virtual-8086 mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write a 1 to any of bits 63:32 in DR6.
 If an attempt is made to write a 1 to any of bits 63:32 in DR7.
-\#UD
+<p>\#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
 If the REX.R prefix is used.
-\#DB
+<p>\#DB
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

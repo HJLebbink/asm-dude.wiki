@@ -1,10 +1,4 @@
-
-
-# DPPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-DPPS -  Dot Product of Packed Single Precision Floating-Point Values
+<b>DPPS</b> —  Dot Product of Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -61,9 +55,7 @@ DPPS -  Dot Product of Packed Single Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Conditionally multiplies the packed single precision floating-point values in the destination operand (first operand)
 with the packed single-precision floats in the source (second operand) depending on a mask extracted from the
 high 4 bits of the immediate byte (third operand). If a condition mask bit in Imm8[7:4] is zero, the corresponding
@@ -82,21 +74,21 @@ those NaNs in the destination is implementation dependent. NaNs on the input sou
 ated NaNs will have at least one NaN propagated to the destination.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (VLMAX-1:128) of the corresponding
+nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
-operand is an XMM register. The upper bits (VLMAX-1:128) of the corresponding YMM register destination are
+operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
 register or a 256-bit memory location. The destination operand is a YMM register.
 
-
 ### Operation
 
+
+#### DP_primitive (SRC1, SRC2)
 ```java
-DP_primitive (SRC1, SRC2)
 IF (imm8[4] = 1) 
     THEN Temp1[31:0] ← DEST[31:0] * SRC[31:0]; // update SIMD exception flags
     ELSE Temp1[31:0] ← +0.0; FI;
@@ -127,40 +119,41 @@ IF (imm8[2] = 1)
 IF (imm8[3] = 1) 
     THEN DEST[127:96] ← Temp4[31:0];
     ELSE DEST[127:96] ← +0.0; FI;
-DPPS (128-bit Legacy SSE version)
+```
+#### DPPS (128-bit Legacy SSE version)
+```java
 DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
-DEST[VLMAX-1:128] (Unmodified)
-VDPPS (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VDPPS (VEX.128 encoded version)
+```java
 DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
-DEST[VLMAX-1:128] ← 0
-VDPPS (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VDPPS (VEX.256 encoded version)
+```java
 DEST[127:0]←DP_Primitive(SRC1[127:0], SRC2[127:0]);
 DEST[255:128]←DP_Primitive(SRC1[255:128], SRC2[255:128]);
 ```
-
 ### Flags Affected
-
 None
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 (V)DPPS:
 __m128 _mm_dp_ps ( __m128 a, __m128 b, const int mask);
 VDPPS:
 __m256 _mm256_dp_ps ( __m256 a, __m256 b, const int mask);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 Overflow, Underflow, Invalid, Precision, Denormal
 
 Exceptions are determined separately for each add and multiply operation, in the order of their execution.
 Unmasked exceptions will leave the destination operands unchanged.
 
-
 ### Other Exceptions
 
-
 See Exceptions Type 2.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

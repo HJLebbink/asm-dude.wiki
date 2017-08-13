@@ -1,10 +1,4 @@
-
-
-# MOVAPD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVAPD - Move Aligned Packed Double-Precision Floating-Point Values
+<b>MOVAPD</b> — Move Aligned Packed Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,84 +9,84 @@ MOVAPD - Move Aligned Packed Double-Precision Floating-Point Values
 	</tr>
 	<tr>
 		<td>66 0F 28 /r MOVAPD xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Move aligned packed double-precision floating- point values from xmm2/mem to xmm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 29 /r MOVAPD xmm2/m128, xmm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Move aligned packed double-precision floating- point values from xmm1 to xmm2/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG 28 /r VMOVAPD xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move aligned packed double-precision floating- point values from xmm2/mem to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG 29 /r VMOVAPD xmm2/m128, xmm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move aligned packed double-precision floating- point values from xmm1 to xmm2/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F.WIG 28 /r VMOVAPD ymm1, ymm2/m256</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move aligned packed double-precision floating- point values from ymm2/mem to ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F.WIG 29 /r VMOVAPD ymm2/m256, ymm1</td>
-		<td>MR</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move aligned packed double-precision floating- point values from ymm1 to ymm2/mem.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 28 /r VMOVAPD xmm1 {k1}{z}, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 28 /r VMOVAPD ymm1 {k1}{z}, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 28 /r VMOVAPD zmm1 {k1}{z}, zmm2/m512</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 29 /r VMOVAPD xmm2/m128 {k1}{z}, xmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 29 /r VMOVAPD ymm2/m256 {k1}{z}, ymm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 29 /r VMOVAPD zmm2/m512 {k1}{z}, zmm1</td>
-		<td>FVM-MR</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move aligned packed double-precision floating- point values from zmm1 to zmm2/m512 using writemask k1.</td>
@@ -102,34 +96,39 @@ MOVAPD - Move Aligned Packed Double-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>MR</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM-RM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM-MR</td>
+		<td>D</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -138,9 +137,7 @@ MOVAPD - Move Aligned Packed Double-Precision Floating-Point Values
 </table>
 
 
-
 ### Description
-
 Moves 2, 4 or 8 double-precision floating-point values from the source operand (second operand) to the destination
 operand (first operand). This instruction can be used to load an XMM, YMM or ZMM register from an 128-bit, 256-
 bit or 512-bit memory location, to store the contents of an XMM, YMM or ZMM register into a 128-bit, 256-bit or
@@ -181,16 +178,16 @@ XMM registers. When the source or destination operand is a memory operand, the o
 16-byte boundary or a general-protection exception (\#GP) will be generated. To move single-precision floating-
 point values to and from unaligned memory locations, use the VMOVUPD instruction.
 
-128-bit Legacy SSE version: Bits (MAX_VL-1:128) of the corresponding ZMM destination register remain
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding ZMM destination register remain
 unchanged.
 
-(E)VEX.128 encoded version: Bits (MAX_VL-1:128) of the destination ZMM register destination are zeroed.
-
+(E)VEX.128 encoded version: Bits (MAXVL-1:128) of the destination ZMM register destination are zeroed.
 
 ### Operation
 
+
+#### VMOVAPD (EVEX encoded versions, register-copy form)
 ```java
-VMOVAPD (EVEX encoded versions, register-copy form)
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -205,8 +202,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVAPD (EVEX encoded versions, store-form) 
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVAPD (EVEX encoded versions, store-form)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -217,7 +216,9 @@ FOR j ← 0 TO KL-1
                             ; merging-masking
     FI;
 ENDFOR;
-VMOVAPD (EVEX encoded versions, load-form) 
+```
+#### VMOVAPD (EVEX encoded versions, load-form)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -232,24 +233,32 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVAPD (VEX.256 encoded version, load - and register copy)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVAPD (VEX.256 encoded version, load - and register copy)
+```java
 DEST[255:0] ← SRC[255:0]
-DEST[MAX_VL-1:256] ← 0
-VMOVAPD (VEX.256 encoded version, store-form)
+DEST[MAXVL-1:256] ← 0
+```
+#### VMOVAPD (VEX.256 encoded version, store-form)
+```java
 DEST[255:0] ← SRC[255:0]
-VMOVAPD (VEX.128 encoded version, load - and register copy)
+```
+#### VMOVAPD (VEX.128 encoded version, load - and register copy)
+```java
 DEST[127:0] ← SRC[127:0]
-DEST[MAX_VL-1:128] ← 0
-MOVAPD (128-bit load- and register-copy- form Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### MOVAPD (128-bit load- and register-copy- form Legacy SSE version)
+```java
 DEST[127:0] ← SRC[127:0]
-DEST[MAX_VL-1:128] (Unmodified)
-(V)MOVAPD (128-bit store-form version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### (V)MOVAPD (128-bit store-form version)
+```java
 DEST[127:0] ← SRC[127:0]
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VMOVAPD __m512d _mm512_load_pd( void * m);
 VMOVAPD __m512d _mm512_mask_load_pd(__m512d s, __mmask8 k, void * m);
@@ -267,16 +276,15 @@ MOVAPD void _mm256_store_pd(double * p, __m256d a);
 MOVAPD __m128d _mm_load_pd (double * p);
 MOVAPD void _mm_store_pd(double * p, __m128d a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type1.SSE2;
 EVEX-encoded instruction, see Exceptions Type E1.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# PMADDUBSW
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PMADDUBSW -  Multiply and Add Packed Signed and Unsigned Bytes
+<b>PMADDUBSW</b> —  Multiply and Add Packed Signed and Unsigned Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,50 +9,50 @@ PMADDUBSW -  Multiply and Add Packed Signed and Unsigned Bytes
 	</tr>
 	<tr>
 		<td>NP 0F 38 04 /r1 PMADDUBSW mm1, mm2/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 04 /r PMADDUBSW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 04 /r VPMADDUBSW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 04 /r VPMADDUBSW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.WIG 04 /r VPMADDUBSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.128.66.0F38.WIG 04 /r VPMADDUBSW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.WIG 04 /r VPMADDUBSW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.256.66.0F38.WIG 04 /r VPMADDUBSW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.WIG 04 /r VPMADDUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td></td>
-		<td></td>
+		<td>EVEX.NDS.512.66.0F38.WIG 04 /r VPMADDUBSW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>C</td>
+		<td>V/V</td>
 		<td></td>
 		<td>horizontal pair of signed words, pack saturated signed-words to zmm1 under writemask k1.</td>
 	</tr>
@@ -70,27 +64,31 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>C</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -99,9 +97,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 (V)PMADDUBSW multiplies vertically each unsigned byte of the destination operand (first operand) with the corre-
 sponding signed byte of the source operand (second operand), producing intermediate signed 16-bit integers. Each
 adjacent pair of signed words is added and the saturated result is packed to the destination operand. For example,
@@ -114,44 +110,52 @@ general-protection exception (\#GP) will be generated.
 
 In 64-bit mode and not encoded with VEX/EVEX, use the REX prefix to access XMM8-XMM15.
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAX_VL-1:128) of the corresponding destination
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination
 register remain unchanged.
 
 VEX.128 and EVEX.128 encoded versions: The first source and destination operands are XMM registers. The
-second source operand is an XMM register or a 128-bit memory location. Bits (MAX_VL-1:128) of the corre-
-sponding destination register are zeroed.
+second source operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding
+destination register are zeroed.
 
 VEX.256 and EVEX.256 encoded versions: The second source operand can be an YMM register or a 256-bit memory
-location. The first source and destination operands are YMM registers. Bits (MAX_VL-1:256) of the corresponding
+location. The first source and destination operands are YMM registers. Bits (MAXVL-1:256) of the corresponding
 ZMM register are zeroed.
 
 EVEX.512 encoded version: The second source operand can be an ZMM register or a 512-bit memory location. The
 first source and destination operands are ZMM registers.
 
-
 ### Operation
 
+
+#### PMADDUBSW (with 64 bit operands)
 ```java
-PMADDUBSW (with 64 bit operands)
     DEST[15-0] = SaturateToSignedWord(SRC[15-8]*DEST[15-8]+SRC[7-0]*DEST[7-0]);
     DEST[31-16] = SaturateToSignedWord(SRC[31-24]*DEST[31-24]+SRC[23-16]*DEST[23-16]);
     DEST[47-32] = SaturateToSignedWord(SRC[47-40]*DEST[47-40]+SRC[39-32]*DEST[39-32]);
     DEST[63-48] = SaturateToSignedWord(SRC[63-56]*DEST[63-56]+SRC[55-48]*DEST[55-48]);
-PMADDUBSW (with 128 bit operands)
+```
+#### PMADDUBSW (with 128 bit operands)
+```java
     DEST[15-0] = SaturateToSignedWord(SRC[15-8]* DEST[15-8]+SRC[7-0]*DEST[7-0]);
     // Repeat operation for 2nd through 7th word 
     SRC1/DEST[127-112] = SaturateToSignedWord(SRC[127-120]*DEST[127-120]+ SRC[119-112]* DEST[119-112]);
-VPMADDUBSW (VEX.128 encoded version)
+```
+#### VPMADDUBSW (VEX.128 encoded version)
+```java
 DEST[15:0] ← SaturateToSignedWord(SRC2[15:8]* SRC1[15:8]+SRC2[7:0]*SRC1[7:0])
 // Repeat operation for 2nd through 7th word 
 DEST[127:112] ← SaturateToSignedWord(SRC2[127:120]*SRC1[127:120]+ SRC2[119:112]* SRC1[119:112])
-DEST[VLMAX-1:128] ← 0
-VPMADDUBSW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPMADDUBSW (VEX.256 encoded version)
+```java
 DEST[15:0] ← SaturateToSignedWord(SRC2[15:8]* SRC1[15:8]+SRC2[7:0]*SRC1[7:0])
 // Repeat operation for 2nd through 15th word 
 DEST[255:240] ← SaturateToSignedWord(SRC2[255:248]*SRC1[255:248]+ SRC2[247:240]* SRC1[247:240])
-DEST[VLMAX-1:256] ← 0
-VPMADDUBSW (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPMADDUBSW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -167,8 +171,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+DEST[MAXVL-1:VL] ← 0
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPMADDUBSW __m512i _mm512_mddubs_epi16( __m512i a, __m512i b);
 VPMADDUBSW __m512i _mm512_mask_mddubs_epi16(__m512i s, __mmask32 k, __m512i a, __m512i b);
 VPMADDUBSW __m512i _mm512_maskz_mddubs_epi16( __mmask32 k, __m512i a, __m512i b);
@@ -182,14 +188,13 @@ VPMADDUBSW:
                     __m256i _mm256_maddubs_epi16 (__m256i a, __m256i b)
                  
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None.
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# SHUFPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-SHUFPS - Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-Point Values
+<b>SHUFPS</b> — Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,42 +9,42 @@ SHUFPS - Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-P
 	</tr>
 	<tr>
 		<td>NP 0F C6 /r ib SHUFPS xmm1, xmm3/m128, imm8</td>
-		<td>RMI</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
 		<td>Select from quadruplet of single-precision floating- point values in xmm1 and xmm2/m128 using imm8, interleaved result pairs are stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.0F.WIG C6 /r ib VSHUFPS xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Select from quadruplet of single-precision floating- point values in xmm1 and xmm2/m128 using imm8, interleaved result pairs are stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.0F.WIG C6 /r ib VSHUFPS ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>RVMI</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Select from quadruplet of single-precision floating- point values in ymm2 and ymm3/m256 using imm8, interleaved result pairs are stored in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.0F.W0 C6 /r ib VSHUFPS xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Select from quadruplet of single-precision floating- point values in xmm1 and xmm2/m128 using imm8, interleaved result pairs are stored in xmm1, subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.0F.W0 C6 /r ib VSHUFPS ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Select from quadruplet of single-precision floating- point values in ymm2 and ymm3/m256 using imm8, interleaved result pairs are stored in ymm1, subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.0F.W0 C6 /r ib VSHUFPS zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Select from quadruplet of single-precision floating- point values in zmm2 and zmm3/m512 using imm8, interleaved result pairs are stored in zmm1, subject to writemask k1.</td>
@@ -60,27 +54,31 @@ SHUFPS - Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-P
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RMI</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVMI</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -89,9 +87,7 @@ SHUFPS - Packed Interleave Shuffle of Quadruplets of Single-Precision Floating-P
 </table>
 
 
-
 ### Description
-
 Selects a single-precision floating-point value of an input quadruplet using a two-bit control and move to a desig-
 nated element of the destination operand. Each 64-bit element-pair of a 128-bit lane of the destination operand is
 interleaved between the corresponding lane of the first source operand and the second source operand at the gran-
@@ -110,11 +106,11 @@ register or a 256-bit memory location. The destination operand is a YMM register
 controls for the high and low 128-bit of the destination.
 
 VEX.128 encoded version: The first source operand is a XMM register. The second source operand can be a XMM
-register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAX_VL-1:128)
-of the corresponding ZMM register destination are zeroed. Imm8[7:0] provides 4 select controls for each element
-of the destination.
+register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAXVL-1:128) of
+the corresponding ZMM register destination are zeroed. Imm8[7:0] provides 4 select controls for each element of
+the destination.
 128-bit Legacy SSE version: The source can be an XMM register or an 128-bit memory location. The destination is
-not distinct from the first source XMM register and the upper bits (MAX_VL-1:128) of the corresponding ZMM
+not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding ZMM
 register destination are unmodified. Imm8[7:0] provides 4 select controls for each element of the destination.
 <table>
 	<tr>
@@ -160,7 +156,6 @@ register destination are unmodified. Imm8[7:0] provides 4 select controls for ea
 
 Figure 4-26.  256-bit VSHUFPS Operation of Selection from Input Quadruplet and Pair-wise Interleaved Result
 
-
 ### Operation
 
 ```java
@@ -173,7 +168,9 @@ CASE (control[1:0]) OF
 ESAC;
 RETURN TMP
 }
-VPSHUFPS (EVEX encoded versions when SRC2 is a vector register)
+```
+#### VPSHUFPS (EVEX encoded versions when SRC2 is a vector register)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 TMP_DEST[31:0] ← Select4(SRC1[127:0], imm8[1:0]);
 TMP_DEST[63:32] ← Select4(SRC1[127:0], imm8[3:2]);
@@ -209,8 +206,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VPSHUFPS (EVEX encoded versions when SRC2 is memory)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VPSHUFPS (EVEX encoded versions when SRC2 is memory)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -253,8 +252,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VSHUFPS (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VSHUFPS (VEX.256 encoded version)
+```java
 DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
 DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
 DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
@@ -263,23 +264,25 @@ DEST[159:128] ←Select4(SRC1[255:128], imm8[1:0]);
 DEST[191:160] ←Select4(SRC1[255:128], imm8[3:2]);
 DEST[223:192] ←Select4(SRC2[255:128], imm8[5:4]);
 DEST[255:224] ←Select4(SRC2[255:128], imm8[7:6]);
-DEST[MAX_VL-1:256] ←0
-VSHUFPS (VEX.128 encoded version)
-DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
-DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
-DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
-DEST[127:96] ←Select4(SRC2[127:0], imm8[7:6]);
-DEST[MAX_VL-1:128] ←0
-SHUFPS (128-bit Legacy SSE version)
-DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
-DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
-DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
-DEST[127:96] ←Select4(SRC2[127:0], imm8[7:6]);
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:256] ←0
 ```
-
+#### VSHUFPS (VEX.128 encoded version)
+```java
+DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
+DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
+DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
+DEST[127:96] ←Select4(SRC2[127:0], imm8[7:6]);
+DEST[MAXVL-1:128] ←0
+```
+#### SHUFPS (128-bit Legacy SSE version)
+```java
+DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
+DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
+DEST[95:64] ←Select4(SRC2[127:0], imm8[5:4]);
+DEST[127:96] ←Select4(SRC2[127:0], imm8[7:6]);
+DEST[MAXVL-1:128] (Unmodified)
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VSHUFPS __m512 _mm512_shuffle_ps(__m512 a, __m512 b, int imm);
 VSHUFPS __m512 _mm512_mask_shuffle_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int imm);
@@ -291,14 +294,13 @@ SHUFPS __m128 _mm_shuffle_ps (__m128 a, __m128 b, const int select);
 VSHUFPS __m128 _mm_mask_shuffle_ps(__m128 s, __mmask8 k, __m128 a, __m128 b, int imm);
 VSHUFPS __m128 _mm_maskz_shuffle_ps(__mmask8 k, __m128 a, __m128 b, int imm);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

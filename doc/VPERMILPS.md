@@ -1,10 +1,4 @@
-
-
-# VPERMILPS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Values
+<b>VPERMILPS</b> — Permute In-Lane of Quadruples of Single-Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,70 +9,70 @@ VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Val
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 0C /r VPERMILPS xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute single-precision floating-point values in xmm2 using controls from xmm3/m128 and store result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 04 /r ib VPERMILPS xmm1, xmm2/m128, imm8</td>
-		<td>RM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute single-precision floating-point values in xmm2/m128 using controls from imm8 and store result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 0C /r VPERMILPS ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute single-precision floating-point values in ymm2 using controls from ymm3/m256 and store result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W0 04 /r ib VPERMILPS ymm1, ymm2/m256, imm8</td>
-		<td>RM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Permute single-precision floating-point values in ymm2/m256 using controls from imm8 and store result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 0C /r VPERMILPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision floating-point values xmm2 using control from xmm3/m128/m32bcst and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 0C /r VPERMILPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision floating-point values ymm2 using control from ymm3/m256/m32bcst and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 0C /r VPERMILPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td></td>
-		<td></td>
+		<td>C</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute single-precision floating-point values zmm2 using control from zmm3/m512/m32bcst and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 04 /r ib VPERMILPS xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision floating-point values xmm2/m128/m32bcst using controls from imm8 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 04 /r ib VPERMILPS ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Permute single-precision floating-point values ymm2/m256/m32bcst using controls from imm8 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 04 /r ibVPERMILPS zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8</td>
-		<td>FV-RM</td>
+		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute single-precision floating-point values zmm2/m512/m32bcst using controls from imm8 and store the result in zmm1 using writemask k1.</td>
@@ -88,34 +82,39 @@ VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Val
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RVM</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV-RM</td>
+		<td>D</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -124,9 +123,7 @@ VPERMILPS - Permute In-Lane of Quadruples of Single-Precision Floating-Point Val
 </table>
 
 
-
 ### Description
-
 (variable control version)
 
 Permute quadruples of single-precision floating-point values in the first source operand (second operand), each
@@ -202,7 +199,6 @@ the destination under the writemask.
 Note: For the imm8 version, VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instruction will
 \#UD.
 
-
 ### Operation
 
 ```java
@@ -215,7 +211,9 @@ CASE (control[1:0]) OF
 ESAC;
 RETURN TMP
 }
-VPERMILPS (EVEX immediate versions)
+```
+#### VPERMILPS (EVEX immediate versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -256,8 +254,10 @@ FOR j ← 0 TO KL-1
             FI;
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
-VPERMILPS (256-bit immediate version)
+DEST[MAXVL-1:VL] ←0
+```
+#### VPERMILPS (256-bit immediate version)
+```java
 DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
 DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
 DEST[95:64] ←Select4(SRC1[127:0], imm8[5:4]);
@@ -266,13 +266,17 @@ DEST[159:128] ←Select4(SRC1[255:128], imm8[1:0]);
 DEST[191:160] ←Select4(SRC1[255:128], imm8[3:2]);
 DEST[223:192] ←Select4(SRC1[255:128], imm8[5:4]);
 DEST[255:224] ←Select4(SRC1[255:128], imm8[7:6]);
-VPERMILPS (128-bit immediate version)
+```
+#### VPERMILPS (128-bit immediate version)
+```java
 DEST[31:0] ←Select4(SRC1[127:0], imm8[1:0]);
 DEST[63:32] ←Select4(SRC1[127:0], imm8[3:2]);
 DEST[95:64] ←Select4(SRC1[127:0], imm8[5:4]);
 DEST[127:96] ←Select4(SRC1[127:0], imm8[7:6]);
-DEST[MAX_VL-1:128]←0
-VPERMILPS (EVEX variable versions)
+DEST[MAXVL-1:128]←0
+```
+#### VPERMILPS (EVEX variable versions)
+```java
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -313,8 +317,10 @@ FOR j ← 0 TO KL-1
             FI;
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ←0
-VPERMILPS (256-bit variable version)
+DEST[MAXVL-1:VL] ←0
+```
+#### VPERMILPS (256-bit variable version)
+```java
 DEST[31:0] ←Select4(SRC1[127:0], SRC2[1:0]);
 DEST[63:32] ←Select4(SRC1[127:0], SRC2[33:32]);
 DEST[95:64] ←Select4(SRC1[127:0], SRC2[65:64]);
@@ -323,17 +329,17 @@ DEST[159:128] ←Select4(SRC1[255:128], SRC2[129:128]);
 DEST[191:160] ←Select4(SRC1[255:128], SRC2[161:160]);
 DEST[223:192] ←Select4(SRC1[255:128], SRC2[193:192]);
 DEST[255:224] ←Select4(SRC1[255:128], SRC2[225:224]);
-DEST[MAX_VL-1:256]←0
-VPERMILPS (128-bit variable version)
+DEST[MAXVL-1:256]←0
+```
+#### VPERMILPS (128-bit variable version)
+```java
 DEST[31:0] ←Select4(SRC1[127:0], SRC2[1:0]);
 DEST[63:32] ←Select4(SRC1[127:0], SRC2[33:32]);
 DEST[95:64] ←Select4(SRC1[127:0], SRC2[65:64]);
 DEST[127:96] ←Select4(SRC1[127:0], SRC2[97:96]);
-DEST[MAX_VL-1:128]←0
+DEST[MAXVL-1:128]←0
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPERMILPS __m512 _mm512_permute_ps( __m512 a, int imm);
 VPERMILPS __m512 _mm512_mask_permute_ps(__m512 s, __mmask16 k, __m512 a, int imm);
@@ -354,18 +360,17 @@ VPERMILPS __m256 _mm256_permute_ps (__m256 a, int control);
 VPERMILPS __m128 _mm_permutevar_ps (__m128 a, __m128i control);
 VPERMILPS __m256 _mm256_permutevar_ps (__m256 a, __m256i control);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4;
-\#UD
+<p>\#UD
 If VEX.W = 1.
 EVEX-encoded instruction, see Exceptions Type E4NF.
-\#UD
+<p>\#UD
 If either (E)VEX.vvvv != 1111B and with imm8.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

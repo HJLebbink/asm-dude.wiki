@@ -1,128 +1,122 @@
-
-
-# PCMPEQB / PCMPEQW / PCMPEQD
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
+<b>PCMPEQB / PCMPEQW / PCMPEQD</b> —  Compare Packed Data for Equal
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b></b></td>
+		<td><b>Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>NP 0F 74 /r1 PCMPEQB mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed bytes in mm/m64 and mm for equality.</td>
 	</tr>
 	<tr>
 		<td>66 0F 74 /r PCMPEQB xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed bytes in xmm2/m128 and xmm1 for equality.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 75 /r1 PCMPEQW mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed words in mm/m64 and mm for equality.</td>
 	</tr>
 	<tr>
 		<td>66 0F 75 /r PCMPEQW xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed words in xmm2/m128 and xmm1 for equality.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 76 /r1 PCMPEQD mm, mm/m64</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>MMX</td>
 		<td>Compare packed doublewords in mm/m64 and mm for equality.</td>
 	</tr>
 	<tr>
 		<td>66 0F 76 /r PCMPEQD xmm1, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Compare packed doublewords in xmm2/m128 and xmm1 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 74 /r VPCMPEQB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed bytes in xmm3/m128 and xmm2 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 75 /r VPCMPEQW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed words in xmm3/m128 and xmm2 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 76 /r VPCMPEQD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed doublewords in xmm3/m128 and xmm2 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 74 /r VPCMPEQB ymm1, ymm2, ymm3 /m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed bytes in ymm3/m256 and ymm2 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 75 /r VPCMPEQW ymm1, ymm2, ymm3 /m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed words in ymm3/m256 and ymm2 for equality.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 76 /r VPCMPEQD ymm1, ymm2, ymm3 /m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed doublewords in ymm3/m256 and ymm2 for equality.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 76 /r VPCMPEQD k1 {k2}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
-		<td>V/V L</td>
-		<td>AVX512V L AVX512F</td>
+		<td>EVEX.NDS.128.66.0F.W0 76 /r VPCMPEQD k1 {k2}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512F</td>
 		<td>Compare Equal between int32 vector xmm2 and int32 vector xmm3/m128/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 76 /r VPCMPEQD k1 {k2}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
-		<td>L V/V</td>
-		<td>AVX512V L AVX512F</td>
+		<td>EVEX.NDS.256.66.0F.W0 76 /r VPCMPEQD k1 {k2}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512F</td>
 		<td>Compare Equal between int32 vector ymm2 and int32 vector ymm3/m256/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 76 /r VPCMPEQD k1 {k2}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>EVEX.NDS.512.66.0F.W0 76 /r VPCMPEQD k1 {k2}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Compare Equal between int32 vectors in zmm2 and zmm3/m512/m32bcst, and set destination k1 according to the comparison results under writemask k2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, xmm2, xmm3 /m128</td>
-		<td></td>
-		<td>L</td>
-		<td>AVX512V L AVX512B W</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed bytes in xmm3/m128 and xmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
@@ -130,38 +124,38 @@ PCMPEQB / PCMPEQW / PCMPEQD -  Compare Packed Data for Equal
 <table>
 	<tr>
 		<td><b>EVEX.NDS.256.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, ymm2, ymm3 /m256</b></td>
-		<td><b></b></td>
-		<td><b>L</b></td>
-		<td><b>AVX512V L AVX512B W</b></td>
+		<td><b>D</b></td>
+		<td><b>V/V</b></td>
+		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Compare packed bytes in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, zmm2, zmm3 /m512</td>
+		<td>D</td>
+		<td>V/V</td>
 		<td></td>
-		<td></td>
-		<td>AVX512B W</td>
-		<td>Compare packed bytes in zmm3/m512 and zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
+		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, xmm2, xmm3 /m128</td>
-		<td></td>
-		<td>L</td>
-		<td>AVX512V L AVX512B W</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed words in xmm3/m128 and xmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, ymm2, ymm3 /m256</td>
-		<td></td>
-		<td>L</td>
-		<td>AVX512V L AVX512B W</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed words in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, zmm2, zmm3 /m512</td>
+		<td>D</td>
+		<td>V/V</td>
 		<td></td>
-		<td></td>
-		<td>AVX512B W</td>
-		<td>Compare packed words in zmm3/m512 and zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
+		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
 
@@ -171,34 +165,39 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>D</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -207,9 +206,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 </table>
 
 
-
 ### Description
-
 Performs a SIMD compare for equality of the packed bytes, words, or doublewords in the destination operand (first
 operand) and the source operand (second operand). If a pair of data elements is equal, the corresponding data
 element in the destination operand is set to all 1s; otherwise, it is set to all 0s.
@@ -225,11 +222,11 @@ Legacy SSE instructions: The source operand can be an MMX technology register or
 destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM destination
+first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination
 register remain unchanged.
 
 VEX.128 encoded version: The second source operand can be an XMM register or a 128-bit memory location. The
-first source and destination operands are XMM registers. Bits (VLMAX-1:128) of the corresponding YMM register
+first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM register
 are zeroed.
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM register
 or a 256-bit memory location. The destination operand is a YMM register.
@@ -243,11 +240,11 @@ EVEX encoded VPCMPEQB/W: The first source operand (second operand) is a ZMM/YMM/
 source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination operand
 (first operand) is a mask register updated according to the writemask k2.
 
-
 ### Operation
 
+
+#### PCMPEQB (with 64-bit operands)
 ```java
-PCMPEQB (with 64-bit operands)
     IF DEST[7:0] = SRC[7:0]
         THEN DEST[7:0) ← FFH; 
         ELSE DEST[7:0] ← 0; FI;
@@ -255,7 +252,9 @@ PCMPEQB (with 64-bit operands)
     IF DEST[63:56] = SRC[63:56]
         THEN DEST[63:56] ← FFH;
         ELSE DEST[63:56] ← 0; FI;
-COMPARE_BYTES_EQUAL (SRC1, SRC2)
+```
+#### COMPARE_BYTES_EQUAL (SRC1, SRC2)
+```java
     IF SRC1[7:0] = SRC2[7:0]
     THEN DEST[7:0] ←FFH;
     ELSE DEST[7:0] ←0; FI;
@@ -263,7 +262,9 @@ COMPARE_BYTES_EQUAL (SRC1, SRC2)
     IF SRC1[127:120] = SRC2[127:120]
     THEN DEST[127:120] ←FFH;
     ELSE DEST[127:120] ←0; FI;
-COMPARE_WORDS_EQUAL (SRC1, SRC2)
+```
+#### COMPARE_WORDS_EQUAL (SRC1, SRC2)
+```java
     IF SRC1[15:0] = SRC2[15:0]
     THEN DEST[15:0] ←FFFFH;
     ELSE DEST[15:0] ←0; FI;
@@ -271,7 +272,9 @@ COMPARE_WORDS_EQUAL (SRC1, SRC2)
     IF SRC1[127:112] = SRC2[127:112]
     THEN DEST[127:112] ←FFFFH;
     ELSE DEST[127:112] ←0; FI;
-COMPARE_DWORDS_EQUAL (SRC1, SRC2)
+```
+#### COMPARE_DWORDS_EQUAL (SRC1, SRC2)
+```java
     IF SRC1[31:0] = SRC2[31:0]
     THEN DEST[31:0] ←FFFFFFFFH;
     ELSE DEST[31:0] ←0; FI;
@@ -279,17 +282,25 @@ COMPARE_DWORDS_EQUAL (SRC1, SRC2)
     IF SRC1[127:96] = SRC2[127:96]
     THEN DEST[127:96] ←FFFFFFFFH;
     ELSE DEST[127:96] ←0; FI;
-PCMPEQB (with 128-bit operands)
+```
+#### PCMPEQB (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_BYTES_EQUAL(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPEQB (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPEQB (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_BYTES_EQUAL(SRC1[127:0],SRC2[127:0])
-DEST[VLMAX-1:128] ← 0
-VPCMPEQB (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPEQB (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_BYTES_EQUAL(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_BYTES_EQUAL(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPEQB (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPEQB (EVEX encoded versions)
+```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
@@ -306,7 +317,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-PCMPEQW (with 64-bit operands)
+```
+#### PCMPEQW (with 64-bit operands)
+```java
     IF DEST[15:0] = SRC[15:0] 
         THEN DEST[15:0] ← FFFFH;
         ELSE DEST[15:0] ← 0; FI;
@@ -314,17 +327,25 @@ PCMPEQW (with 64-bit operands)
     IF DEST[63:48] = SRC[63:48]
         THEN DEST[63:48] ← FFFFH;
         ELSE DEST[63:48] ← 0; FI;
-PCMPEQW (with 128-bit operands)
+```
+#### PCMPEQW (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_WORDS_EQUAL(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPEQW (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPEQW (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_WORDS_EQUAL(SRC1[127:0],SRC2[127:0])
-DEST[VLMAX-1:128] ← 0
-VPCMPEQW (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPEQW (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_WORDS_EQUAL(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_WORDS_EQUAL(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPEQW (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPEQW (EVEX encoded versions)
+```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -341,24 +362,34 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-PCMPEQD (with 64-bit operands)
+```
+#### PCMPEQD (with 64-bit operands)
+```java
     IF DEST[31:0] = SRC[31:0]
         THEN DEST[31:0] ← FFFFFFFFH; 
         ELSE DEST[31:0] ← 0; FI;
     IF DEST[63:32] = SRC[63:32]
         THEN DEST[63:32] ← FFFFFFFFH;
         ELSE DEST[63:32] ← 0; FI;
-PCMPEQD (with 128-bit operands)
+```
+#### PCMPEQD (with 128-bit operands)
+```java
 DEST[127:0] ←COMPARE_DWORDS_EQUAL(DEST[127:0],SRC[127:0])
-DEST[MAX_VL-1:128] (Unmodified)
-VPCMPEQD (VEX.128 encoded version)
+DEST[MAXVL-1:128] (Unmodified)
+```
+#### VPCMPEQD (VEX.128 encoded version)
+```java
 DEST[127:0] ←COMPARE_DWORDS_EQUAL(SRC1[127:0],SRC2[127:0])
-DEST[VLMAX-1:128] ← 0
-VPCMPEQD (VEX.256 encoded version)
+DEST[MAXVL-1:128] ← 0
+```
+#### VPCMPEQD (VEX.256 encoded version)
+```java
 DEST[127:0] ←COMPARE_DWORDS_EQUAL(SRC1[127:0],SRC2[127:0])
 DEST[255:128] ←COMPARE_DWORDS_EQUAL(SRC1[255:128],SRC2[255:128])
-DEST[VLMAX-1:256] ← 0
-VPCMPEQD (EVEX encoded versions)
+DEST[MAXVL-1:256] ← 0
+```
+#### VPCMPEQD (EVEX encoded versions)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -378,7 +409,9 @@ FOR j ← 0 TO KL-1
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
-Intel C/C++ Compiler Intrinsic Equivalents
+```
+#### Intel C/C++ Compiler Intrinsic Equivalents
+```java
 VPCMPEQB __mmask64 _mm512_cmpeq_epi8_mask(__m512i a, __m512i b);
 VPCMPEQB __mmask64 _mm512_mask_cmpeq_epi8_mask(__mmask64 k, __m512i a, __m512i b);
 VPCMPEQB __mmask32 _mm256_cmpeq_epi8_mask(__m256i a, __m256i b);
@@ -410,21 +443,18 @@ VPCMPEQW:
 VPCMPEQD:
                 __m256i _mm256_cmpeq_epi32 ( __m256i a, __m256i b)
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### SIMD Floating-Point Exceptions
 
-
 None.
 
-
 ### Other Exceptions
-
 
 Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded VPCMPEQD, see Exceptions Type E4.
 EVEX-encoded VPCMPEQB/W, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

@@ -1,10 +1,4 @@
-
-
-# MOVSLDUP
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-MOVSLDUP - Replicate Single FP Values
+<b>MOVSLDUP</b> — Replicate Single FP Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -22,36 +16,36 @@ MOVSLDUP - Replicate Single FP Values
 	</tr>
 	<tr>
 		<td>VEX.128.F3.0F.WIG 12 /r VMOVSLDUP xmm1, xmm2/m128</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move even index single-precision floating-point values from xmm2/mem and duplicate each element into xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.F3.0F.WIG 12 /r VMOVSLDUP ymm1, ymm2/m256</td>
-		<td>RM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move even index single-precision floating-point values from ymm2/mem and duplicate each element into ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W0 12 /r VMOVSLDUP xmm1 {k1}{z}, xmm2/m128</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move even index single-precision floating-point values from xmm2/m128 and duplicate each element into xmm1 under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W0 12 /r VMOVSLDUP ymm1 {k1}{z}, ymm2/m256</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move even index single-precision floating-point values from ymm2/m256 and duplicate each element into ymm1 under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F.W0 12 /r VMOVSLDUP zmm1 {k1}{z}, zmm2/m512</td>
-		<td></td>
-		<td></td>
+		<td>B</td>
+		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Move even index single-precision floating-point values from zmm2/m512 and duplicate each element into zmm1 under writemask.</td>
 	</tr>
@@ -60,20 +54,23 @@ MOVSLDUP - Replicate Single FP Values
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -82,18 +79,16 @@ MOVSLDUP - Replicate Single FP Values
 </table>
 
 
-
 ### Description
-
 Duplicates even-indexed single-precision floating-point values from the source operand (the second operand). See
 Figure 4-4. The source operand is an XMM, YMM or ZMM register or 128, 256 or 512-bit memory location and the
 destination operand is an XMM, YMM or ZMM register.
 
-128-bit Legacy SSE version: Bits (MAX_VL-1:128) of the corresponding destination register remain unchanged.
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding destination register remain unchanged.
 
-VEX.128 encoded version: Bits (MAX_VL-1:128) of the destination register are zeroed.
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination register are zeroed.
 
-VEX.256 encoded version: Bits (MAX_VL-1:256) of the destination register are zeroed.
+VEX.256 encoded version: Bits (MAXVL-1:256) of the destination register are zeroed.
 
 EVEX encoded version: The destination operand is updated at 32-bit granularity according to the writemask.
 
@@ -130,11 +125,11 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 
 Figure 4-4.  MOVSLDUP Operation
 
-
 ### Operation
 
+
+#### VMOVSLDUP (EVEX encoded versions)
 ```java
-VMOVSLDUP (EVEX encoded versions)
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 TMP_SRC[31:0] ← SRC[31:0]
 TMP_SRC[63:32] ← SRC[31:0]
@@ -170,8 +165,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAX_VL-1:VL] ← 0
-VMOVSLDUP (VEX.256 encoded version)
+DEST[MAXVL-1:VL] ← 0
+```
+#### VMOVSLDUP (VEX.256 encoded version)
+```java
 DEST[31:0] ← SRC[31:0]
 DEST[63:32] ← SRC[31:0]
 DEST[95:64] ← SRC[95:64]
@@ -180,23 +177,25 @@ DEST[159:128] ← SRC[159:128]
 DEST[191:160] ← SRC[159:128]
 DEST[223:192] ← SRC[223:192]
 DEST[255:224] ← SRC[223:192]
-DEST[MAX_VL-1:256] ← 0
-VMOVSLDUP (VEX.128 encoded version)
+DEST[MAXVL-1:256] ← 0
+```
+#### VMOVSLDUP (VEX.128 encoded version)
+```java
 DEST[31:0] ← SRC[31:0]
 DEST[63:32] ← SRC[31:0]
 DEST[95:64] ← SRC[95:64]
 DEST[127:96] ← SRC[95:64]
-DEST[MAX_VL-1:128] ← 0
-MOVSLDUP (128-bit Legacy SSE version)
+DEST[MAXVL-1:128] ← 0
+```
+#### MOVSLDUP (128-bit Legacy SSE version)
+```java
 DEST[31:0] ←SRC[31:0]
 DEST[63:32] ←SRC[31:0]
 DEST[95:64] ←SRC[95:64]
 DEST[127:96] ←SRC[95:64]
-DEST[MAX_VL-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VMOVSLDUP __m512 _mm512_moveldup_ps( __m512 a);
 VMOVSLDUP __m512 _mm512_mask_moveldup_ps(__m512 s, __mmask16 k, __m512 a);
@@ -208,16 +207,15 @@ VMOVSLDUP __m128 _mm_maskz_moveldup_ps( __mmask8 k, __m128 a);
 VMOVSLDUP __m256 _mm256_moveldup_ps (__m256 a);
 VMOVSLDUP __m128 _mm_moveldup_ps (__m128 a);
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
-
 
 ### Other Exceptions
 
-
 Non-EVEX-encoded instruction, see Exceptions Type 4;
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
-\#UD
+<p>\#UD
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

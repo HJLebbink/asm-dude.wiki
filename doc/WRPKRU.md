@@ -1,10 +1,4 @@
-
-
-# WRPKRU
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-WRPKRU - Write Data to User Page Key Register
+<b>WRPKRU</b> — Write Data to User Page Key Register
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -42,9 +36,7 @@ WRPKRU - Write Data to User Page Key Register
 </table>
 
 
-
 ### Description
-
 Writes the value of EAX into PKRU. ECX and EDX must be 0 when WRPKRU is executed; otherwise, a general-
 protection exception (\#GP) occurs.
 
@@ -52,7 +44,6 @@ WRPKRU can be executed only if CR4.PKE = 1; otherwise, an invalid-opcode excepti
 discover the value of CR4.PKE by examining CPUID.(EAX=07H,ECX=0H):ECX.OSPKE [bit 4].
 
 On processors that support the Intel 64 Architecture, the high-order 32-bits of RCX, RDX and RAX are ignored.
-
 
 ### Operation
 
@@ -62,51 +53,40 @@ IF (ECX = 0 AND EDX = 0)
     ELSE #GP(0); 
 FI;
 ```
-
 ### Flags Affected
-
 
 None.
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 WRPKRU:
 void _wrpkru(uint32_t);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#GP(0)
+<p>\#GP(0)
 If ECX ≠ 0.
 If EDX ≠ 0.
 
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If CR4.PKE = 0.
 
-
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
 Same exceptions as in protected mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

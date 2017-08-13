@@ -1,10 +1,4 @@
-
-
-# RDSEED
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-RDSEED - Read Random SEED
+<b>RDSEED</b> — Read Random SEED
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -54,9 +48,7 @@ RDSEED - Read Random SEED
 </table>
 
 
-
 ### Description
-
 Loads a hardware generated random value and store it in the destination register. The random value is generated
 from an Enhanced NRBG (Non Deterministic Random Bit Generator) that is compliant to NIST SP800-90B and NIST
 SP800-90C in the XOR construction mode. The size of the random value is determined by the destination register
@@ -72,7 +64,6 @@ or outside a transaction region.
 In 64-bit mode, the instruction's default operation size is 32 bits. Using a REX prefix in the form of REX.B permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit oper-
 ands. See the summary chart at the beginning of this section for encoding data and limits.
-
 
 ### Operation
 
@@ -95,61 +86,50 @@ IF HW_NRND_GEN.ready = 1
 FI;
 OF, SF, ZF, AF, PF ← 0;
 ```
-
 ### Flags Affected
-
 The CF flag is set according to the result (see the "Operation" section above). The OF, SF, ZF, AF, and PF flags
 are set to 0.
 
-
 ### C/C++ Compiler Intrinsic Equivalent
-
 ```c
 RDSEED int _rdseed16_step( unsigned short * );
 RDSEED int _rdseed32_step( unsigned int * );
 RDSEED int _rdseed64_step( unsigned __int64 *);
 ```
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the F2H or F3H prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.RDSEED[bit 18] = 0.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the F2H or F3H prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.RDSEED[bit 18] = 0.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the F2H or F3H prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.RDSEED[bit 18] = 0.
-
 
 ### Compatibility Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the F2H or F3H prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.RDSEED[bit 18] = 0.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
 If the F2H or F3H prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.RDSEED[bit 18] = 0.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

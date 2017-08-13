@@ -1,10 +1,4 @@
-
-
-# AAS
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-AAS - ASCII Adjust AL After Subtraction
+<b>AAS</b> — ASCII Adjust AL After Subtraction
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -42,9 +36,7 @@ AAS - ASCII Adjust AL After Subtraction
 </table>
 
 
-
 ### Description
-
 Adjusts the result of the subtraction of two unpacked BCD values to create a unpacked BCD result. The AL register
 is the implied source and destination operand for this instruction. The AAS instruction is only useful when it follows
 a SUB instruction that subtracts (binary subtraction) one unpacked BCD value from another and stores a byte
@@ -56,7 +48,6 @@ decimal carry occurred, the CF and AF flags are cleared, and the AH register is 
 register is left with its top four bits set to 0.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
-
 
 ### Operation
 
@@ -79,40 +70,31 @@ IF 64-bit mode
         FI;
 FI;
 ```
-
 ### Flags Affected
-
 
 The AF and CF flags are set to 1 if there is a decimal borrow; otherwise, they are cleared to 0. The OF, SF, ZF, and
 PF flags are undefined.
 
-
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### Virtual-8086 Mode Exceptions
-
 Same exceptions as protected mode.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If in 64-bit mode.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

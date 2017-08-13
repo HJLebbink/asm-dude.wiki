@@ -1,10 +1,4 @@
-
-
-# ANDN
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ANDN -  Logical AND NOT
+<b>ANDN</b> —  Logical AND NOT
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -47,15 +41,12 @@ ANDN -  Logical AND NOT
 </table>
 
 
-
 ### Description
-
 Performs a bitwise logical AND of inverted second operand (the first source operand) with the third operand (the
 second source operand). The result is stored in the first operand (destination operand).
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
 attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
-
 
 ### Operation
 
@@ -64,28 +55,23 @@ DEST ← (NOT SRC1) bitwiseAND SRC2;
 SF ← DEST[OperandSize -1];
 ZF ← (DEST = 0);
 ```
-
 ### Flags Affected
-
 
 SF and ZF are updated based on result. OF and CF flags are cleared. AF and PF flags are undefined.
 
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 Auto-generated from high-level language.
 ```
-
 ### SIMD Floating-Point Exceptions
-
 
 None
 
-
 ### Other Exceptions
 
-
 See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-\#UD
+<p>\#UD
 If VEX.W = 1.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

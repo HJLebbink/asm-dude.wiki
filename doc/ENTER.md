@@ -1,10 +1,4 @@
-
-
-# ENTER
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-ENTER - Make Stack Frame for Procedure Parameters
+<b>ENTER</b> — Make Stack Frame for Procedure Parameters
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -58,9 +52,7 @@ ENTER - Make Stack Frame for Procedure Parameters
 </table>
 
 
-
 ### Description
-
 Creates a stack frame (comprising of space for dynamic storage and 1-32 frame pointer storage) for a procedure.
 The first operand (imm16) specifies the size of the dynamic storage in the stack frame (that is, the number of bytes
 of dynamically allocated on the stack for the procedure). The second operand (imm8) gives the lexical nesting level
@@ -102,7 +94,6 @@ The value in the RBP/EBP register prior to executing “66H ENTER” must be wit
 
 the current stack pointer (RSP/ESP), such that the value of RBP/EBP after “66H ENTER” remains a valid address
 in the stack. This ensures “66H LEAVE” can restore 16-bits of data from the stack.
-
 
 ### Operation
 
@@ -177,58 +168,49 @@ IF 64-Bit Mode (StackSize = 64)
 FI;
 END;
 ```
-
 ### Flags Affected
-
 None.
-
 
 ### Protected Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the new value of the SP or ESP register is outside the stack segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Real-Address Mode Exceptions
 
-
-\#SS
+<p>\#SS
 If the new value of the SP or ESP register is outside the stack segment limit.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Virtual-8086 Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the new value of the SP or ESP register is outside the stack segment limit.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
-
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#SS(0)
+<p>\#SS(0)
 If the stack address is in a non-canonical form.
-\#PF(fault-code)
+<p>\#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-\#UD
+<p>\#UD
 If the LOCK prefix is used.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

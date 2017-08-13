@@ -1,10 +1,4 @@
-
-
-# BNDMOV
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-BNDMOV - Move Bounds
+<b>BNDMOV</b> — Move Bounds
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -65,9 +59,7 @@ BNDMOV - Move Bounds
 </table>
 
 
-
 ### Description
-
 BNDMOV moves a pair of lower and upper bound values from the source operand (the second operand) to the
 destination (the first operand). Each operation is 128-bit move. The exceptions are same as the MOV instruction.
 The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5.
@@ -107,14 +99,16 @@ Figure 3-5.  Memory Layout of BNDMOV to/from Memory
 
 This instruction does not change flags.
 
-
 ### Operation
 
+
+#### BNDMOV register to register
 ```java
-BNDMOV register to register
 DEST.LB ← SRC.LB; 
 DEST.UB ← SRC.UB; 
-BNDMOV from memory
+```
+#### BNDMOV from memory
+```java
 IF 64-bit mode THEN
         DEST.LB ← LOAD_QWORD(SRC); 
         DEST.UB ← LOAD_QWORD(SRC+8); 
@@ -122,7 +116,9 @@ IF 64-bit mode THEN
         DEST.LB ← LOAD_DWORD_ZERO_EXT(SRC); 
         DEST.UB ← LOAD_DWORD_ZERO_EXT(SRC+4); 
 FI;
-BNDMOV to memory
+```
+#### BNDMOV to memory
+```java
 IF 64-bit mode THEN
         DEST[63:0] ← SRC.LB; 
         DEST[127:64] ← SRC.UB; 
@@ -131,85 +127,74 @@ IF 64-bit mode THEN
         DEST[63:32] ← SRC.UB; 
 FI;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 BNDMOV 
 void * _bnd_copy_ptr_bounds(const void *q, const void *r)
 ```
-
 ### Flags Affected
-
 None
-
 
 ### Protected Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 67H prefix is not used and CS.D=0.
 If 67H prefix is used and CS.D=1.
 If the memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#GP(0)
+<p>\#GP(0)
 If the destination operand points to a non-writable segment
 If the DS, ES, FS, or GS segment register contains a NULL segment selector.
 If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
-\#AC(0)
+<p>\#AC(0)
 If a page fault occurs.
-\#PF(fault code)
-
+<p>\#PF(fault code)
 
 ### Real-Address Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
 If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#GP(0)
+<p>\#GP(0)
 If the memory operand effective address is outside the SS segment limit.
-\#SS
-
+<p>\#SS
 
 ### Virtual-8086 Mode Exceptions
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
 If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-\#GP(0)
+<p>\#GP(0)
 If the memory operand effective address is outside the SS segment limit.
-\#SS(0)
+<p>\#SS(0)
 If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
-\#AC(0)
+<p>\#AC(0)
 If a page fault occurs.
-\#PF(fault code)
-
+<p>\#PF(fault code)
 
 ### Compatibility Mode Exceptions
 
-
 Same exceptions as in protected mode.
-
 
 ### 64-Bit Mode Exceptions
 
-
-\#UD
+<p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m and REX encodes BND4-BND15 when Intel MPX is enabled.
-\#SS(0)
+<p>\#SS(0)
 If the memory address referencing the SS segment is in a non-canonical form.
-\#GP(0)
+<p>\#GP(0)
 If the memory address is in a non-canonical form.
-\#AC(0)
+<p>\#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
-\#PF(fault code)
+<p>\#PF(fault code)
 If a page fault occurs.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>

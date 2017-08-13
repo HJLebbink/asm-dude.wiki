@@ -1,10 +1,4 @@
-
-
-# VPSLLVW / VPSLLVD / VPSLLVQ
-
-<p align="right">Intel Architecture Software Developer's Manual (July 2017)</p>
-
-VPSLLVW / VPSLLVD / VPSLLVQ - Variable Bit Shift Left Logical
+<b>VPSLLVW / VPSLLVD / VPSLLVQ</b> — Variable Bit Shift Left Logical
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,91 +9,91 @@ VPSLLVW / VPSLLVD / VPSLLVQ - Variable Bit Shift Left Logical
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 47 /r VPSLLVD xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in xmm2 left by amount specified in the corresponding element of xmm3/m128 while shifting in 0s.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W1 47 /r VPSLLVQ xmm1, xmm2, xmm3/m128</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift quadwords in xmm2 left by amount specified in the corresponding element of xmm3/m128 while shifting in 0s.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 47 /r VPSLLVD ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in ymm2 left by amount specified in the corresponding element of ymm3/m256 while shifting in 0s.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W1 47 /r VPSLLVQ ymm1, ymm2, ymm3/m256</td>
-		<td>RVM</td>
+		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift quadwords in ymm2 left by amount specified in the corresponding element of ymm3/m256 while shifting in 0s.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 12 /r VPSLLVW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in xmm2 left by amount specified in the corresponding element of xmm3/m128 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 12 /r VPSLLVW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in ymm2 left by amount specified in the corresponding element of ymm3/m256 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 12 /r VPSLLVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td>FVM</td>
+		<td>B</td>
 		<td>V/V</td>
 		<td></td>
 		<td>corresponding element of zmm3/m512 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 47 /r VPSLLVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in xmm2 left by amount specified in the corresponding element of xmm3/m128/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 47 /r VPSLLVD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in ymm2 left by amount specified in the corresponding element of ymm3/m256/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 47 /r VPSLLVD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift doublewords in zmm2 left by amount specified in the corresponding element of zmm3/m512/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 47 /r VPSLLVQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in xmm2 left by amount specified in the corresponding element of xmm3/m128/m64bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 47 /r VPSLLVQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in ymm2 left by amount specified in the corresponding element of ymm3/m256/m64bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 47 /r VPSLLVQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>FV</td>
+		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Shift quadwords in zmm2 left by amount specified in the corresponding element of zmm3/m512/m64bcst while shifting in 0s using writemask k1.</td>
@@ -109,27 +103,31 @@ VPSLLVW / VPSLLVD / VPSLLVQ - Variable Bit Shift Left Logical
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>A</td>
+		<td>NA</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>B</td>
+		<td>Full Vector Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
 	</tr>
 	<tr>
-		<td>FV</td>
+		<td>C</td>
+		<td>Full Vector</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -138,9 +136,7 @@ VPSLLVW / VPSLLVD / VPSLLVQ - Variable Bit Shift Left Logical
 </table>
 
 
-
 ### Description
-
 Shifts the bits in the individual data elements (words, doublewords or quadword) in the first source operand to the
 left by the count value of respective data elements in the second source operand. As the bits in the data elements
 are shifted left, the empty low-order bits are cleared (set to 0).
@@ -150,11 +146,11 @@ integer value specified in the respective data element of the second source oper
 31 (for doublewords), or 63 (for a quadword), then the destination data element are written with 0.
 
 VEX.128 encoded version: The destination and first source operands are XMM registers. The count operand can be
-either an XMM register or a 128-bit memory location. Bits (MAX_VL-1:128) of the corresponding destination
-register are zeroed.
+either an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination register
+are zeroed.
 
 VEX.256 encoded version: The destination and first source operands are YMM registers. The count operand can be
-either an YMM register or a 256-bit memory. Bits (MAX_VL-1:256) of the corresponding ZMM register are zeroed.
+either an YMM register or a 256-bit memory. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 
 EVEX encoded VPSLLVD/Q: The destination and first source operands are ZMM/YMM/XMM registers. The count
 operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512-bit vector broad-
@@ -164,11 +160,11 @@ EVEX encoded VPSLLVW: The destination and first source operands are ZMM/YMM/XMM 
 operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination is condition-
 ally updated with writemask k1.
 
-
 ### Operation
 
+
+#### VPSLLVW (EVEX encoded version)
 ```java
-VPSLLVW (EVEX encoded version) 
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
@@ -184,8 +180,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
-VPSLLVD (VEX.128 version)
+DEST[MAXVL-1:VL] ← 0;
+```
+#### VPSLLVD (VEX.128 version)
+```java
 COUNT_0 ←SRC2[31 : 0]
     (* Repeat Each COUNT_i for the 2nd through 4th dwords of SRC2*)
 COUNT_3 ←SRC2[100 : 96];
@@ -198,8 +196,10 @@ IF COUNT_3 < 32 THEN
 DEST[127:96] ←ZeroExtend(SRC1[127:96] << COUNT_3);
 ELSE
 DEST[127:96] ←0;
-DEST[MAX_VL-1:128] ←0;
-VPSLLVD (VEX.256 version)
+DEST[MAXVL-1:128] ←0;
+```
+#### VPSLLVD (VEX.256 version)
+```java
 COUNT_0 ←SRC2[31 : 0];
     (* Repeat Each COUNT_i for the 2nd through 7th dwords of SRC2*)
 COUNT_7 ←SRC2[228 : 224];
@@ -212,8 +212,10 @@ IF COUNT_7 < 32 THEN
 DEST[255:224] ←ZeroExtend(SRC1[255:224] << COUNT_7);
 ELSE
 DEST[255:224] ←0;
-DEST[MAX_VL-1:256] ← 0;
-VPSLLVD (EVEX encoded version) 
+DEST[MAXVL-1:256] ← 0;
+```
+#### VPSLLVD (EVEX encoded version)
+```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -232,8 +234,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
-VPSLLVQ (VEX.128 version)
+DEST[MAXVL-1:VL] ← 0;
+```
+#### VPSLLVQ (VEX.128 version)
+```java
 COUNT_0 ←SRC2[63 : 0];
 COUNT_1 ←SRC2[127 : 64];
 IF COUNT_0 < 64THEN
@@ -244,8 +248,10 @@ IF COUNT_1 < 64 THEN
 DEST[127:64] ←ZeroExtend(SRC1[127:64] << COUNT_1);
 ELSE
 DEST[127:96] ←0;
-DEST[MAX_VL-1:128] ←0;
-VPSLLVQ (VEX.256 version)
+DEST[MAXVL-1:128] ←0;
+```
+#### VPSLLVQ (VEX.256 version)
+```java
 COUNT_0 ←SRC2[63 : 0];
     (* Repeat Each COUNT_i for the 2nd through 4th dwords of SRC2*)
 COUNT_3 ←SRC2[197 : 192];
@@ -258,8 +264,10 @@ IF COUNT_3 < 64 THEN
 DEST[255:192] ←ZeroExtend(SRC1[255:192] << COUNT_3);
 ELSE
 DEST[255:192] ←0;
-DEST[MAX_VL-1:256] ← 0;
-VPSLLVQ (EVEX encoded version) 
+DEST[MAXVL-1:256] ← 0;
+```
+#### VPSLLVQ (EVEX encoded version)
+```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -278,11 +286,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAX_VL-1:VL] ← 0;
+DEST[MAXVL-1:VL] ← 0;
 ```
-
 ### Intel C/C++ Compiler Intrinsic Equivalent
-
 ```c
 VPSLLVW __m512i _mm512_sllv_epi16(__m512i a, __m512i cnt);
 VPSLLVW __m512i _mm512_mask_sllv_epi16(__m512i s, __mmask32 k, __m512i a, __m512i cnt);
@@ -308,15 +314,14 @@ VPSLLVD __m128i _mm_maskz_sllv_epi64( __mmask8 k, __m128i a, __m128i cnt);
 VPSLLVD __m256i _mm256_sllv_epi32 (__m256i m, __m256i count)
 VPSLLVQ __m256i _mm256_sllv_epi64 (__m256i m, __m256i count)
 ```
-
 ### SIMD Floating-Point Exceptions
-
 None
 
-
 ### Other Exceptions
-
 
 VEX-encoded instructions, see Exceptions Type 4.
 EVEX-encoded VPSLLVD/VPSLLVQ, see Exceptions Type E4.
 EVEX-encoded VPSLLVW, see Exceptions Type E4.nb.
+
+ --- 
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
