@@ -64,35 +64,35 @@
 		<td>Add packed unsigned word integers from ymm2, and ymm3/m256 and store the saturated results in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG DC /r VPADDUSB xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG DC /r VPADDUSB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned byte integers from xmm2, and xmm3/m128 and store the saturated results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG DC /r VPADDUSB ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>EVEX.NDS.256.66.0F.WIG DC /r VPADDUSB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned byte integers from ymm2, and ymm3/m256 and store the saturated results in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG DC /r VPADDUSB zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>EVEX.NDS.512.66.0F.WIG DC /r VPADDUSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Add packed unsigned byte integers from</td>
 		<td>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned word integers from xmm2, and xmm3/m128 and store the saturated results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG DD /r VPADDUSW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>EVEX.NDS.256.66.0F.WIG DD /r VPADDUSW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
@@ -102,10 +102,10 @@
 
 <table>
 	<tr>
-		<td><b>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512 C</b></td>
+		<td><b>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512</b></td>
 		<td><b>C</b></td>
 		<td><b>V/V</b></td>
-		<td><b></b></td>
+		<td><b>AVX512BW Add packed unsigned word integers from</b></td>
 		<td><b>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</b></td>
 	</tr>
 </table>
@@ -113,6 +113,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -270,18 +272,18 @@ DEST[MAXVL-1:VL] ← 0
 ```
 #### Intel C/C++ Compiler Intrinsic Equivalents
 ```java
-                __m64 _mm_adds_pu8(__m64 m1, __m64 m2)
 PADDUSB:
-                __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
+                __m64 _mm_adds_pu8(__m64 m1, __m64 m2)
 PADDUSW:
-                __m128i _mm_adds_epu8 ( __m128i a, __m128i b)
+                __m64 _mm_adds_pu16(__m64 m1, __m64 m2)
 (V)PADDUSB: 
-                __m128i _mm_adds_epu16 ( __m128i a, __m128i b)
+                __m128i _mm_adds_epu8 ( __m128i a, __m128i b)
 (V)PADDUSW:
-                __m256i _mm256_adds_epu8 ( __m256i a, __m256i b)
+                __m128i _mm_adds_epu16 ( __m128i a, __m128i b)
 VPADDUSB:
-                __m256i _mm256_adds_epu16 ( __m256i a, __m256i b)
+                __m256i _mm256_adds_epu8 ( __m256i a, __m256i b)
 VPADDUSW:
+                __m256i _mm256_adds_epu16 ( __m256i a, __m256i b)
 VPADDUSB__m512i _mm512_adds_epu8 ( __m512i a, __m512i b)
 VPADDUSW__m512i _mm512_adds_epu16 ( __m512i a, __m512i b)
 VPADDUSB__m512i _mm512_mask_adds_epu8 ( __m512i s, __mmask64 m, __m512i a, __m512i b)
@@ -311,4 +313,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

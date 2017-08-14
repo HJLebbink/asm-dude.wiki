@@ -11,11 +11,13 @@
 		<td>0F 0D /2 PREFETCHWT1 m8</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td></td>
+		<td>PREFETCHWT1 Move data from m8 closer to the processor using T1 hint</td>
 		<td>with intent to write.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -104,4 +106,4 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

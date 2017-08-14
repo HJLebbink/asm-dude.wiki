@@ -26,6 +26,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -193,8 +195,8 @@ ments (4-, 8-, or 16-byte misalignments).
 
 ### Real-Address Mode Exceptions
 
-If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 <p>\#GP
+If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
 If bit 63 of the XCOMP_BV field of the XSAVE header is 0.
 If a bit in XCR0 is 0 and the corresponding bit in the XCOMP_BV field of the XSAVE header is 1.
@@ -202,10 +204,10 @@ If a bit in the XCOMP_BV field in the XSAVE header is 0 and the corresponding bi
 XSTATE_BV field is 1.
 If bytes 63:16 of the XSAVE header are not all zero.
 If attempting to write any reserved bits of the MXCSR register with 1.
-If CR0.TS[bit 3] = 1.
 <p>\#NM
-If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSS[bit 3] = 0.
+If CR0.TS[bit 3] = 1.
 <p>\#UD
+If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSS[bit 3] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
@@ -250,4 +252,4 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>

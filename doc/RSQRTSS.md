@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>F3 0F 52 /r RSQRTSS xmm1, xmm2/m32</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE</td>
 		<td>Computes the approximate reciprocal of the square root of the low single-precision floating-point value in xmm2/m32 and stores the results in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.LIG.F3.0F.WIG 52 /r VRSQRTSS xmm1, xmm2, xmm3/m32</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Computes the approximate reciprocal of the square root of the low single precision floating-point value in xmm3/m32 and stores the results in xmm1. Also, upper single precision floating-point values (bits[127:32]) from xmm2 are copied to xmm1[127:32].</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -100,4 +102,4 @@ None.
 See Exceptions Type 5.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

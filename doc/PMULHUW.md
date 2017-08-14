@@ -36,24 +36,24 @@
 		<td>Multiply the packed unsigned word integers in ymm2 and ymm3/m256, and store the high 16 bits of the results in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E4 /r VPMULHUW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG E4 /r VPMULHUW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply the packed unsigned word integers in xmm2 and xmm3/m128, and store the high 16 bits of the results in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E4 /r VPMULHUW ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>EVEX.NDS.256.66.0F.WIG E4 /r VPMULHUW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Multiply the packed unsigned word integers in ymm2 and ymm3/m256, and store the high 16 bits of the results in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E4 /r VPMULHUW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>EVEX.NDS.512.66.0F.WIG E4 /r VPMULHUW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Multiply the packed unsigned word integers in</td>
 		<td>zmm2 and zmm3/m512, and store the high 16 bits of the results in zmm1 under writemask k1.</td>
 	</tr>
 </table>
@@ -61,6 +61,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -123,7 +125,7 @@ a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination opera
 register conditionally updated with writemask k1.
 <table>
 	<tr>
-		<td colspan=9 rowspan=9><b>SRC DEST X3 X2 Y3 Y2 X1 Y1 X0 Y0 TEMP Z3 = X3 ∗ Y3 Z2 = X2 ∗ Y2 Z1 = X1 ∗ Y1 Z0 = X0 ∗ Y0 DEST Z3[31:16] Z2[31:16] Z1[31:16] Z0[31:16]</b></td>
+		<td colspan=9 rowspan=8><b>SRC DEST X3 X2 Y3 Y2 X1 Y1 X0 Y0 TEMP Z3 = X3 ∗ Y3 Z2 = X2 ∗ Y2 Z1 = X1 ∗ Y1 Z0 = X0 ∗ Y0 DEST Z3[31:16] Z2[31:16] Z1[31:16] Z0[31:16]</b></td>
 	</tr>
 	<tr>
 		<td>X3</td>
@@ -148,12 +150,6 @@ register conditionally updated with writemask k1.
 		<td>Z0 = X0 ∗ Y0</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td colspan=2></td>
-		<td></td>
-		<td></td>
-		<td></td>
 	</tr>
 	<tr>
 	</tr>
@@ -299,4 +295,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

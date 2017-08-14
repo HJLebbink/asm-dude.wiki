@@ -16,13 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 41 /r ib VDPPD xmm1,xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Selectively multiply packed DP floating-point values from xmm2 with packed DP floating- point values from xmm3, add and selectively store the packed DP floating-point values to xmm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -130,4 +132,4 @@ See Exceptions Type 2; additionally
 If VEX.L= 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:11</i></p>

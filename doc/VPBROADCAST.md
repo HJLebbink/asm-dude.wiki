@@ -39,7 +39,7 @@
 		<td>EVEX.512.66.0F38.W0 78 /r VPBROADCASTB zmm1{k1}{z}, xmm2/m8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Broadcast a byte integer in the source operand</td>
 		<td>to 64 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
@@ -74,7 +74,7 @@
 		<td>EVEX.512.66.0F38.W0 79 /r VPBROADCASTW zmm1{k1}{z}, xmm2/m16</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Broadcast a word integer in the source</td>
 		<td>operand to 32 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
@@ -229,6 +229,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -393,6 +395,7 @@ Figure 5-19.  VBROADCASTI128 Operation (256-bit version)
 	</tr>
 	<tr>
 		<td colspan=2>X0</td>
+		<td colspan=2 rowspan=4></td>
 	</tr>
 	<tr>
 	</tr>
@@ -697,4 +700,4 @@ If EVEX.L’L = 0 for VBROADCASTI32X4/VBROADCASTI64X2.
 If EVEX.L’L < 10b for VBROADCASTI32X8/VBROADCASTI64X4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

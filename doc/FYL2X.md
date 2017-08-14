@@ -121,16 +121,17 @@ Stack underflow occurred.
 Either operand is an SNaN or unsupported format.
 Source operand in register ST(0) is a negative finite value
 (not -0).
-Source operand in register ST(0) is ±0.
 <p>\#Z
-Source operand is a denormal value.
+Source operand in register ST(0) is ±0.
+
 <p>\#D
-Result is too small for destination format.
+Source operand is a denormal value.
 <p>\#U
-Result is too large for destination format.
+Result is too small for destination format.
 <p>\#O
-Value cannot be represented exactly in destination format.
+Result is too large for destination format.
 <p>\#P
+Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
 
@@ -158,4 +159,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

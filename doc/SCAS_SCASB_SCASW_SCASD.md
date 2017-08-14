@@ -76,6 +76,8 @@
 
 \* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
 address sizes are supported.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -202,13 +204,13 @@ The OF, SF, ZF, AF, PF, and CF flags are set according to the temporary result o
 If a memory operand effective address is outside the limit of the ES segment.
 If the ES register contains a NULL segment selector.
 If an illegal memory operand effective address in the ES segment is given.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -248,4 +250,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

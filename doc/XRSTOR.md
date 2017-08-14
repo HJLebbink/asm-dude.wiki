@@ -26,6 +26,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -139,8 +141,8 @@ IF COMPMASK[63] = 0
     ELSE
         /* Compacted form of XRSTOR */
         IF CPUID.(EAX=0DH,ECX=1):EAX.XSAVEC[bit 1] = 0
-                    /* compacted form not supported */
             THEN
+                    /* compacted form not supported */
                 #GP(0);
         FI;
         FORMAT = COMPMASK AND 7FFFFFFF_FFFFFFFFH;
@@ -220,18 +222,18 @@ If the compacted form is executed and a bit in the XCOMP_BV field in the XSAVE h
 and the corresponding bit in the XSTATE_BV field is 1.
 If the compacted form is executed and bytes 63:16 of the XSAVE header are not all zero.
 If attempting to write any reserved bits of the MXCSR register with 1.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If CR0.TS[bit 3] = 1.
+If a page fault occurs.
 <p>\#NM
-If CPUID.01H:ECX.XSAVE[bit 26] = 0.
+If CR0.TS[bit 3] = 1.
 <p>\#UD
+If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
-If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 <p>\#AC
+If this exception is disabled a general protection exception (<p>\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
 exception (<p>\#AC) is enabled (and the CPL is 3), signaling of <p>\#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>\#AC is not signaled, a
@@ -310,4 +312,4 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>

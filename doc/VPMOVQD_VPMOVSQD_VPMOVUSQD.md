@@ -72,6 +72,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -134,8 +136,8 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 64
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← TruncateQuadWordToDWord (SRC[m+63:m])
-                            ; merging-masking
             ELSE *DEST[i+31:i] remains unchanged*
+                            ; merging-masking
         FI;
     ENDFOR
 ```
@@ -254,4 +256,4 @@ EVEX-encoded instruction, see Exceptions Type E6.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

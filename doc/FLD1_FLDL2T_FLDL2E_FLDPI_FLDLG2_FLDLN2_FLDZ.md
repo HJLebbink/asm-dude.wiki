@@ -72,7 +72,7 @@ oper’s Manual, Volume 1, for a description of the π constant.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 When the RC field is set to round-to-nearest, the FPU produces the same constants that is produced by the Intel
 8087 and Intel 287 math coprocessors.
@@ -124,4 +124,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>A8 ib</td>
-		<td>TEST AL, imm8 I</td>
+		<td>TEST AL, imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
 		<td>A9 iw</td>
-		<td>TEST AX, imm16 I</td>
+		<td>TEST AX, imm16</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>A9 id</td>
-		<td>TEST EAX, imm32 I</td>
+		<td>TEST EAX, imm32</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + A9 id</td>
-		<td>TEST RAX, imm32 I</td>
+		<td>TEST RAX, imm32</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -123,6 +123,8 @@
 </table>
 
 \* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -237,4 +239,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

@@ -803,6 +803,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -879,8 +881,8 @@ IF condition
         FI;
     IF tempEIP is not within code segment limit
         THEN #GP(0);
-        ELSE EIP ← tempEIP
  
+        ELSE EIP ← tempEIP
  
     FI;
 FI;
@@ -901,8 +903,8 @@ If the LOCK prefix is used.
 If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
 tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
@@ -920,4 +922,4 @@ If the memory address is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

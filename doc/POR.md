@@ -36,42 +36,42 @@
 		<td>Bitwise OR of ymm2/m256 and ymm3.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 EB /r VPORD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>EVEX.NDS.128.66.0F.W0 EB /r VPORD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise OR of packed doubleword integers in xmm2 and xmm3/m128/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 EB /r VPORD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>EVEX.NDS.256.66.0F.W0 EB /r VPORD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise OR of packed doubleword integers in ymm2 and ymm3/m256/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 EB /r VPORD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>EVEX.NDS.512.66.0F.W0 EB /r VPORD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Bitwise OR of packed doubleword integers in zmm2 and zmm3/m512/m32bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W1 EB /r VPORQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst C</td>
+		<td>EVEX.NDS.128.66.0F.W1 EB /r VPORQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise OR of packed quadword integers in xmm2 and xmm3/m128/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W1 EB /r VPORQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst C</td>
+		<td>EVEX.NDS.256.66.0F.W1 EB /r VPORQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Bitwise OR of packed quadword integers in ymm2 and ymm3/m256/m64bcst using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W1 EB /r VPORQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst C</td>
+		<td>EVEX.NDS.512.66.0F.W1 EB /r VPORQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -82,6 +82,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -225,4 +227,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

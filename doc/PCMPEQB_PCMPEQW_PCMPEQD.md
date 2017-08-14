@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b></b></td>
+		<td><b>Op/ En 64/32 bit</b></td>
 		<td><b>Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
@@ -92,21 +92,21 @@
 		<td>Compare packed doublewords in ymm3/m256 and ymm2 for equality.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 76 /r VPCMPEQD k1 {k2}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>EVEX.NDS.128.66.0F.W0 76 /r VPCMPEQD k1 {k2}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Equal between int32 vector xmm2 and int32 vector xmm3/m128/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 76 /r VPCMPEQD k1 {k2}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>EVEX.NDS.256.66.0F.W0 76 /r VPCMPEQD k1 {k2}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Equal between int32 vector ymm2 and int32 vector ymm3/m256/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 76 /r VPCMPEQD k1 {k2}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>EVEX.NDS.512.66.0F.W0 76 /r VPCMPEQD k1 {k2}, zmm2, zmm3/m512/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -133,7 +133,7 @@
 		<td>EVEX.NDS.512.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, zmm2, zmm3 /m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed bytes in zmm3/m512 and</td>
 		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
@@ -154,7 +154,7 @@
 		<td>EVEX.NDS.512.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, zmm2, zmm3 /m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed words in zmm3/m512 and</td>
 		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
@@ -162,6 +162,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -311,8 +313,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
@@ -356,8 +358,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
@@ -403,8 +405,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -457,4 +459,4 @@ EVEX-encoded VPCMPEQD, see Exceptions Type E4.
 EVEX-encoded VPCMPEQB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

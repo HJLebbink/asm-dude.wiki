@@ -9,27 +9,29 @@
 	</tr>
 	<tr>
 		<td>F2 0F F0 /r LDDQU xmm1, mem</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE3</td>
 		<td>Load unaligned data from mem and return double quadword in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.F2.0F.WIG F0 /r VLDDQU xmm1, m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Load unaligned packed integer values from mem to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.F2.0F.WIG F0 /r VLDDQU ymm1, m256</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Load unaligned packed integer values from mem to ymm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -117,4 +119,4 @@ See Exceptions Type 4;
 Note treatment of <p>\#AC varies.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

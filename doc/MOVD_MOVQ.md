@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b></b></td>
+		<td><b>Op/ En 64/32-bit</b></td>
 		<td><b>Mode</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
@@ -92,31 +92,31 @@
 		<td>Move quadword from xmm1 register to r/m64.</td>
 	</tr>
 	<tr>
-		<td>EVEX.128.66.0F.W0 6E /r VMOVD xmm1, r32/m32 C</td>
+		<td>EVEX.128.66.0F.W0 6E /r VMOVD xmm1, r32/m32</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512F Move doubleword from r/m32 to xmm1.</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>EVEX.128.66.0F.W1 6E /r VMOVQ xmm1, r64/m64 C</td>
+		<td>EVEX.128.66.0F.W1 6E /r VMOVQ xmm1, r64/m64</td>
 		<td>C</td>
 		<td>V/N.E.1</td>
-		<td></td>
+		<td>AVX512F Move quadword from r/m64 to xmm1.</td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W0 7E /r VMOVD r32/m32, xmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512F Move doubleword from xmm1 register to r/m32.</td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 7E /r VMOVQ r64/m64, xmm1</td>
 		<td>D</td>
 		<td>V/N.E.1</td>
-		<td></td>
+		<td>AVX512F Move quadword from xmm1 register to r/m64.</td>
 		<td></td>
 	</tr>
 </table>
@@ -124,6 +124,8 @@
 NOTES:
 1. For this specific instruction, VEX.W/EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 ver-
 sion is used.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -302,4 +304,4 @@ If VEX.L = 1.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

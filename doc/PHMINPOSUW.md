@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F 38 41 /r PHMINPOSUW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE4_1</td>
 		<td>Find the minimum unsigned word in xmm2/m128 and place its value in the low word of xmm1 and its index in the second- lowest word of xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 41 /r VPHMINPOSUW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Find the minimum unsigned word in xmm2/m128 and place its value in the low word of xmm1 and its index in the second- lowest word of xmm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -102,4 +104,4 @@ If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

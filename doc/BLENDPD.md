@@ -16,20 +16,22 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 0D /r ib VBLENDPD xmm1, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Select packed double-precision floating-point Values from xmm2 and xmm3/m128 from mask in imm8 and store the values in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.WIG 0D /r ib VBLENDPD ymm1, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Select packed double-precision floating-point Values from ymm2 and ymm3/m256 from mask in imm8 and store the values in ymm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -119,4 +121,4 @@ None
 See Exceptions Type 4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:06</i></p>

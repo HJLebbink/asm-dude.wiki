@@ -34,6 +34,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -259,8 +261,8 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL: (* PE = 1, RPL = CPL *)
     IF CPL ≤ IOPL
         THEN EFLAGS(IF) ← tempEFLAGS; FI;
     IF CPL = 0 
-         THEN 
  
+         THEN 
              EFLAGS(IOPL) ← tempEFLAGS;
              IF OperandSize = 32 or OperandSize = 64
                 THEN EFLAGS(VIF, VIP) ← tempEFLAGS; FI;
@@ -380,8 +382,8 @@ If the stack segment selector is NULL going back to CPL3 64-bit mode.
 If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 64-bit mode.
 If the return instruction pointer is not within the return code segment limit.
 If the return instruction pointer is non-canonical.
-If a segment selector index is outside its descriptor table limits.
 <p>\#GP(Selector)
+If a segment selector index is outside its descriptor table limits.
 If a segment descriptor memory address is non-canonical.
 If the segment descriptor for a code segment does not indicate it is a code segment.
 If the proposed new code segment descriptor has both the D-bit and L-bit set.
@@ -394,18 +396,18 @@ If the stack segment is not a writable data segment.
 If the stack segment descriptor DPL is not equal to the RPL of the return code segment
 selector.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
-If an attempt to pop a value off the stack violates the SS limit.
 <p>\#SS(0)
+If an attempt to pop a value off the stack violates the SS limit.
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
-If the return code or stack segment is not present.
 <p>\#NP(selector)
-If a page fault occurs.
+If the return code or stack segment is not present.
 <p>\#PF(fault-code)
-If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
+If a page fault occurs.
 <p>\#AC(0)
+If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
 enabled.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

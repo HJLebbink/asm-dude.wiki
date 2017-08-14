@@ -11,7 +11,7 @@
 	<tr>
 		<td>0F 03 /r</td>
 		<td>LSL r16, r16/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load: r16 ← segment limit, selector r16/m16.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F 03 /r</td>
 		<td>LSL r32, r32/m16*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load: r32 ← segment limit, selector r32/m16.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>REX.W + 0F 03 /r</td>
 		<td>LSL r64, r32/m16*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load: r64 ← segment limit, selector r32/m16</td>
@@ -35,6 +35,8 @@
 </table>
 
 \* For all loads (regardless of destination sizing), only bits 16-0 are used. Other bits are ignored.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -145,15 +147,15 @@ The ZF flag is set to 1 if the segment limit is loaded successfully; otherwise, 
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and the memory operand effective address is unaligned while
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and the memory operand effective address is unaligned while
 the current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -185,4 +187,4 @@ the current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

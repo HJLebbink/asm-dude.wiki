@@ -16,20 +16,22 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 40 /r ib VDPPS xmm1,xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Multiply packed SP floating point values from xmm1 with packed SP floating point values from xmm2/mem selectively add and store to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.WIG 40 /r ib VDPPS ymm1, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Multiply packed single-precision floating-point values from ymm2 with packed SP floating point values from ymm3/mem, selectively add pairs of elements and store to ymm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -156,4 +158,4 @@ Unmasked exceptions will leave the destination operands unchanged.
 See Exceptions Type 2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

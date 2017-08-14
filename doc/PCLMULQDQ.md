@@ -16,13 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 44 /r ib VPCLMULQDQ xmm1, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>Both PCL- MULQDQ and AVX flags</td>
 		<td>Carry-less multiplication of one quadword of xmm2 by one quadword of xmm3/m128, stores the 128-bit result in xmm1. The imme- diate is used to determine which quadwords of xmm2 and xmm3/m128 should be used.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -197,4 +199,4 @@ See Exceptions Type 4, additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

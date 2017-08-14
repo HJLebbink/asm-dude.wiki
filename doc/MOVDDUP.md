@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -103,7 +105,7 @@ register or a 512-bit memory location.
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 <table>
 	<tr>
-		<td colspan=6 rowspan=5><b>SRC X3 DEST X2 X2 X2 X1 X0 X0 X0</b></td>
+		<td colspan=6 rowspan=4><b>SRC X3 DEST X2 X2 X2 X1 X0 X0 X0</b></td>
 	</tr>
 	<tr>
 		<td>X3</td>
@@ -112,12 +114,6 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 		<td>X0</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td>X2</td>
-		<td>X2</td>
-		<td>X0</td>
-		<td>X0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -153,8 +149,8 @@ FOR j ← 0 TO KL-1
                 THEN *DEST[i+63:i] remains unchanged*
                 ELSE 
                             ; zeroing-masking
-                            ; zeroing-masking
                     DEST[i+63:i] ← 0 
+                            ; zeroing-masking
             FI
     FI;
 ENDFOR
@@ -203,4 +199,4 @@ EVEX-encoded instruction, see Exceptions Type E5NF.
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

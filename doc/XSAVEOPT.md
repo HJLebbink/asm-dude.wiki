@@ -11,18 +11,20 @@
 		<td>NP 0F AE /6 XSAVEOPT mem</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td></td>
+		<td>XSAVEOPT Save state components specified by EDX:EAX</td>
 		<td>to mem, optimizing if possible.</td>
 	</tr>
 	<tr>
 		<td>NP REX.W + 0F AE /6 XSAVEOPT64 mem</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td></td>
+		<td>XSAVEOPT Save state components specified by EDX:EAX</td>
 		<td>to mem, optimizing if possible.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -179,4 +181,4 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>

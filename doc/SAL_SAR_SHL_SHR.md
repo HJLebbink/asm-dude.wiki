@@ -504,6 +504,8 @@
 \* Not the same form of division as IDIV; rounding is toward negative infinity.
 \*\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 \*\*\*See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -580,7 +582,7 @@ prefix in the form of REX.R permits access to additional registers (R8-R15). Usi
 promotes operation to 64-bits and sets the mask width for CL to 6 bits. See the summary chart at the beginning of
 this section for encoding data and limits.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The 8086 does not mask the shift count. However, all other IA-32 processors (starting with the Intel 286 processor)
 do mask the shift count to 5 bits, resulting in a maximum count of 31. This masking is done in all operating modes
@@ -652,15 +654,15 @@ according to the result. If the count is 0, the flags are not affected. For a no
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -702,4 +704,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

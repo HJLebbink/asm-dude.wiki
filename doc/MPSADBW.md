@@ -16,20 +16,22 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 42 /r ib VMPSADBW xmm1, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Sums absolute 8-bit integer difference of adjacent groups of 4 byte integers in xmm2 and xmm3/m128 and writes the results in xmm1. Starting offsets within xmm2 and xmm3/m128 are determined by imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.WIG 42 /r ib VMPSADBW ymm1, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Sums absolute 8-bit integer difference of adjacent groups of 4 byte integers in xmm2 and ymm3/m128 and writes the results in ymm1. Starting offsets within ymm2 and xmm3/m128 are determined by imm8.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -92,7 +94,7 @@ Note: If VMPSADBW is encoded with VEX.L= 1, an attempt to execute the instructio
 cause an \#UD exception.
 <table>
 	<tr>
-		<td colspan=66 rowspan=33><b>255 224 192 Imm[4:3]*32+128 128 Src2 Src1 255 Destination Abs. Diff. Imm[5]*32+128 Sum 144 128 127 96 64 Imm[1:0]*32 0 Src2 Src1 127 Destination Abs. Diff. Imm[2]*32 Sum 16 0</b></td>
+		<td colspan=66 rowspan=21><b>255 224 192 Imm[4:3]*32+128 128 Src2 Src1 255 Destination Abs. Diff. Imm[5]*32+128 Sum 144 128 127 96 64 Imm[1:0]*32 0 Src2 Src1 127 Destination Abs. Diff. Imm[2]*32 Sum 16 0</b></td>
 	</tr>
 	<tr>
 		<td colspan=10></td>
@@ -102,69 +104,44 @@ cause an \#UD exception.
 		<td colspan=8></td>
 		<td colspan=4></td>
 		<td colspan=14></td>
+		<td colspan=3 rowspan=20>0 0</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td colspan=4></td>
-		<td colspan=10 rowspan=4></td>
-		<td colspan=2 rowspan=4></td>
 	</tr>
 	<tr>
 		<td colspan=9></td>
 		<td colspan=4></td>
-		<td colspan=4 rowspan=3></td>
-		<td colspan=5 rowspan=3></td>
-	</tr>
-	<tr>
-		<td colspan=6></td>
-		<td colspan=9 rowspan=3></td>
 		<td colspan=4 rowspan=2></td>
-		<td rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=4></td>
-		<td colspan=6 rowspan=3></td>
-		<td colspan=8 rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=5></td>
-		<td colspan=4 rowspan=3></td>
 		<td colspan=5 rowspan=2></td>
+		<td rowspan=2></td>
+		<td colspan=2 rowspan=2></td>
+		<td colspan=8 rowspan=18>128 0 Imm[2]*32 16 0</td>
+	</tr>
+	<tr>
+		<td colspan=4></td>
+		<td colspan=6></td>
 		<td colspan=8></td>
-		<td colspan=11 rowspan=26>Sum 144 128 0 Imm[2]*32 Sum 16 0</td>
+		<td colspan=6></td>
+		<td colspan=8></td>
 	</tr>
 	<tr>
 		<td colspan=5></td>
-		<td colspan=5 rowspan=3></td>
-		<td colspan=3 rowspan=2></td>
+		<td colspan=5></td>
+		<td colspan=3></td>
 		<td colspan=6></td>
-		<td colspan=19 rowspan=25>Sum 144 128 Imm[1:0]*32 0 Imm[2]*32 Sum 16 0</td>
-	</tr>
-	<tr>
-		<td colspan=4></td>
-		<td colspan=5 rowspan=3></td>
-		<td colspan=4 rowspan=2></td>
 		<td colspan=9></td>
-		<td colspan=25 rowspan=24>Sum 144 128 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
+		<td colspan=25 rowspan=16>Sum 144 128 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
 	</tr>
 	<tr>
-		<td colspan=4 rowspan=4></td>
-		<td colspan=4 rowspan=3></td>
 		<td colspan=4 rowspan=2></td>
-		<td colspan=6></td>
-		<td colspan=34 rowspan=23>Sum 144 128 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
-	</tr>
-	<tr>
+		<td colspan=4 rowspan=2></td>
 		<td colspan=4></td>
-		<td colspan=40 rowspan=22>Sum 144 128 64 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
-	</tr>
-	<tr>
 		<td colspan=5></td>
-		<td colspan=44 rowspan=21>Sum 144 128 64 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
+		<td colspan=4></td>
+		<td colspan=40 rowspan=15>Sum 144 128 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
 	</tr>
 	<tr>
-		<td colspan=49 rowspan=20>144 128 64 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
+		<td colspan=49 rowspan=14>Sum 144 128 64 Imm[1:0]*32 0 Abs. Diff. Imm[2]*32 Sum 16 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -177,6 +154,7 @@ cause an \#UD exception.
 		<td colspan=10></td>
 		<td colspan=8></td>
 		<td colspan=3></td>
+		<td colspan=4 rowspan=12>0 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -192,66 +170,39 @@ cause an \#UD exception.
 	<tr>
 	</tr>
 	<tr>
-		<td colspan=3></td>
-		<td colspan=6></td>
-		<td colspan=4 rowspan=4></td>
-		<td colspan=3 rowspan=4></td>
-	</tr>
-	<tr>
 		<td colspan=9></td>
 		<td colspan=3></td>
-		<td colspan=6 rowspan=3></td>
-		<td colspan=3 rowspan=3></td>
-	</tr>
-	<tr>
-		<td colspan=6></td>
-		<td colspan=9 rowspan=3></td>
+		<td colspan=6 rowspan=2></td>
 		<td colspan=3 rowspan=2></td>
 		<td rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=4></td>
-		<td colspan=6 rowspan=3></td>
-		<td colspan=8 rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=5></td>
-		<td colspan=4 rowspan=3></td>
-		<td colspan=5 rowspan=2></td>
-		<td colspan=8></td>
-		<td colspan=10 rowspan=10>Sum 16 0</td>
-	</tr>
-	<tr>
-		<td colspan=5></td>
-		<td colspan=5 rowspan=3></td>
 		<td colspan=3 rowspan=2></td>
-		<td colspan=5></td>
-		<td colspan=18 rowspan=9>Sum 16 0</td>
-	</tr>
-	<tr>
-		<td colspan=5></td>
-		<td colspan=5 rowspan=3></td>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=9></td>
-		<td colspan=23 rowspan=8>Sum 16 0</td>
-	</tr>
-	<tr>
-		<td colspan=4 rowspan=4></td>
-		<td colspan=5 rowspan=3></td>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=6></td>
-		<td colspan=32 rowspan=7>Sum 16 0</td>
+		<td colspan=6 rowspan=8>0</td>
 	</tr>
 	<tr>
 		<td colspan=4></td>
-		<td colspan=38 rowspan=6>Sum 16 0</td>
+		<td colspan=6></td>
+		<td colspan=8></td>
+		<td colspan=5></td>
+		<td colspan=8></td>
 	</tr>
 	<tr>
 		<td colspan=5></td>
-		<td colspan=42 rowspan=5>Sum 16 0</td>
+		<td colspan=5></td>
+		<td colspan=3></td>
+		<td colspan=6></td>
+		<td colspan=9></td>
+		<td colspan=23 rowspan=6>Sum 16 0</td>
 	</tr>
 	<tr>
-		<td colspan=47 rowspan=4>16 0</td>
+		<td colspan=4 rowspan=2></td>
+		<td colspan=5 rowspan=2></td>
+		<td colspan=4></td>
+		<td colspan=5></td>
+		<td colspan=4></td>
+		<td colspan=38 rowspan=5>Sum 16 0</td>
+	</tr>
+	<tr>
+		<td colspan=47 rowspan=4>Sum 16 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -264,6 +215,7 @@ cause an \#UD exception.
 		<td colspan=11></td>
 		<td colspan=7></td>
 		<td colspan=3></td>
+		<td colspan=2 rowspan=2></td>
 	</tr>
 	<tr>
 	</tr>
@@ -530,4 +482,4 @@ See Exceptions Type 4; additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

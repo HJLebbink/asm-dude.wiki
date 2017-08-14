@@ -9,27 +9,29 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A 08 /r ib ROUNDPS xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>SSE4_1</td>
 		<td>Round packed single precision floating-point values in xmm2/m128 and place the result in xmm1.  The rounding mode is determined by imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.WIG 08 /r ib VROUNDPS xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Round packed single-precision floating-point values in xmm2/m128 and place the result in xmm1. The rounding mode is determined by imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.WIG 08 /r ib VROUNDPS ymm1, ymm2/m256, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Round packed single-precision floating-point values in ymm2/m256 and place the result in ymm1. The rounding mode is determined by imm8.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -145,4 +147,4 @@ See Exceptions Type 2; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

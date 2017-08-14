@@ -25,7 +25,7 @@
 		<td>EVEX.512.F3.0F38.W0 29 /r VPMOVB2M k1, zmm1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Sets each bit in k1 to 1 or 0 based on the value of the most</td>
 		<td>significant bit of the corresponding byte in ZMM1.</td>
 	</tr>
 	<tr>
@@ -46,7 +46,7 @@
 		<td>EVEX.512.F3.0F38.W1 29 /r VPMOVW2M k1, zmm1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Sets each bit in k1 to 1 or 0 based on the value of the most</td>
 		<td>significant bit of the corresponding word in ZMM1.</td>
 	</tr>
 	<tr>
@@ -93,6 +93,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -203,4 +205,4 @@ EVEX-encoded instruction, see Exceptions Type E7NM
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

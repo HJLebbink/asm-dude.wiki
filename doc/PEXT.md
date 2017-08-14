@@ -23,6 +23,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -49,34 +51,37 @@ and writes them into contiguous lower bits of destination operand. The remaining
 zeroed.
 <table>
 	<tr>
-		<td colspan=2><b></b></td>
+		<td colspan=2><b>S31 S30 S29 S28 S27</b></td>
 		<td><b></b></td>
 		<td colspan=2><b></b></td>
 		<td colspan=3><b></b></td>
 		<td colspan=2><b></b></td>
-		<td colspan=3><b></b></td>
+		<td colspan=2 rowspan=4><b></b></td>
+		<td colspan=3><b>S7 S6 S5</b></td>
 		<td colspan=2><b></b></td>
 		<td colspan=3><b></b></td>
 		<td colspan=2><b>S4</b></td>
 		<td colspan=2><b>S3</b></td>
-		<td colspan=3><b></b></td>
+		<td colspan=3><b>S2 S1 S0</b></td>
+		<td colspan=2><b></b></td>
 		<td colspan=2><b></b></td>
 		<td colspan=2><b></b></td>
 	</tr>
 	<tr>
-		<td colspan=7 rowspan=3>0</td>
-		<td colspan=5 rowspan=3>01</td>
+		<td colspan=7 rowspan=3>0 01</td>
+		<td colspan=5></td>
 		<td colspan=7 rowspan=3>01 0 1</td>
-		<td colspan=7 rowspan=3>1 0 0</td>
+		<td colspan=7 rowspan=3>0 0</td>
 	</tr>
 	<tr>
 		<td>0</td>
+		<td colspan=2>100</td>
 		<td colspan=2></td>
 		<td colspan=3></td>
 		<td colspan=2>0</td>
-		<td colspan=3></td>
+		<td colspan=3>01</td>
 		<td colspan=2></td>
-		<td colspan=3></td>
+		<td colspan=3>01</td>
 		<td colspan=2></td>
 		<td colspan=2>0</td>
 		<td colspan=3>1</td>
@@ -88,13 +93,13 @@ zeroed.
 <table>
 	<tr>
 		<td><b>0</b></td>
-		<td><b></b></td>
+		<td><b>000</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>0</b></td>
+		<td><b>00</b></td>
 		<td><b></b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>00</b></td>
 		<td><b></b></td>
 		<td><b>S28</b></td>
 		<td><b>S7</b></td>
@@ -122,8 +127,8 @@ m← 0, k← 0;
 DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ k] ← TEMP[ m];
-            k ← k+ 1;
             
+            k ← k+ 1;
         FI
 <table>
 </table>
@@ -152,4 +157,4 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

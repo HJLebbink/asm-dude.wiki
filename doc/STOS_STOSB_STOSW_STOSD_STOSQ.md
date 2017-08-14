@@ -74,6 +74,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -202,13 +204,13 @@ None.
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the limit of the ES segment.
 If the ES register contains a NULL segment selector.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -244,4 +246,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

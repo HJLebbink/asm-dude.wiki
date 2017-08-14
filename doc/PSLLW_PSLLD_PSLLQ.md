@@ -92,7 +92,7 @@
 		<td>Shift quadwords in xmm1 left by imm8 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG F1 /r VPSLLW xmm1, xmm2, xmm3/m128 C</td>
+		<td>VEX.NDS.128.66.0F.WIG F1 /r VPSLLW xmm1, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX</td>
@@ -106,7 +106,7 @@
 		<td>Shift words in xmm2 left by imm8 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG F2 /r VPSLLD xmm1, xmm2, xmm3/m128 C</td>
+		<td>VEX.NDS.128.66.0F.WIG F2 /r VPSLLD xmm1, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX</td>
@@ -120,7 +120,7 @@
 		<td>Shift doublewords in xmm2 left by imm8 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG F3 /r VPSLLQ xmm1, xmm2, xmm3/m128 C</td>
+		<td>VEX.NDS.128.66.0F.WIG F3 /r VPSLLQ xmm1, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX</td>
@@ -134,7 +134,7 @@
 		<td>Shift quadwords in xmm2 left by imm8 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG F1 /r VPSLLW ymm1, ymm2, xmm3/m128 C</td>
+		<td>VEX.NDS.256.66.0F.WIG F1 /r VPSLLW ymm1, ymm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX2</td>
@@ -151,7 +151,7 @@
 
 <table>
 	<tr>
-		<td><b>VEX.NDS.256.66.0F.WIG F2 /r VPSLLD ymm1, ymm2, xmm3/m128 C</b></td>
+		<td><b>VEX.NDS.256.66.0F.WIG F2 /r VPSLLD ymm1, ymm2, xmm3/m128</b></td>
 		<td><b>C</b></td>
 		<td><b>V/V</b></td>
 		<td><b>AVX2</b></td>
@@ -165,7 +165,7 @@
 		<td>Shift doublewords in ymm2 left by imm8 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG F3 /r VPSLLQ ymm1, ymm2, xmm3/m128 C</td>
+		<td>VEX.NDS.256.66.0F.WIG F3 /r VPSLLQ ymm1, ymm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX2</td>
@@ -196,28 +196,28 @@
 		<td>EVEX.NDS.512.66.0F.WIG F1 /r VPSLLW zmm1 {k1}{z}, zmm2, xmm3/m128</td>
 		<td>G</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Shift words in zmm2 left by amount specified in</td>
 		<td>xmm3/m128 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.128.66.0F.WIG 71 /6 ib VPSLLW xmm1 {k1}{z}, xmm2/m128, imm8 E</td>
+		<td>EVEX.NDD.128.66.0F.WIG 71 /6 ib VPSLLW xmm1 {k1}{z}, xmm2/m128, imm8</td>
 		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in xmm2/m128 left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.WIG 71 /6 ib VPSLLW ymm1 {k1}{z}, ymm2/m256, imm8 E</td>
+		<td>EVEX.NDD.256.66.0F.WIG 71 /6 ib VPSLLW ymm1 {k1}{z}, ymm2/m256, imm8</td>
 		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift words in ymm2/m256 left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.WIG 71 /6 ib VPSLLW zmm1 {k1}{z}, zmm2/m512, imm8 E</td>
+		<td>EVEX.NDD.512.66.0F.WIG 71 /6 ib VPSLLW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>E</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Shift words in zmm2/m512 left by imm8 while</td>
 		<td>shifting in 0 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -242,21 +242,21 @@
 		<td>Shift doublewords in zmm2 left by amount specified in xmm3/m128 while shifting in 0s under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.128.66.0F.W0 72 /6 ib VPSLLD xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8 F</td>
+		<td>EVEX.NDD.128.66.0F.W0 72 /6 ib VPSLLD xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
 		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in xmm2/m128/m32bcst left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.W0 72 /6 ib VPSLLD ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8 F</td>
+		<td>EVEX.NDD.256.66.0F.W0 72 /6 ib VPSLLD ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
 		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift doublewords in ymm2/m256/m32bcst left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.W0 72 /6 ib VPSLLD zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8 F</td>
+		<td>EVEX.NDD.512.66.0F.W0 72 /6 ib VPSLLD zmm1 {k1}{z}, zmm2/m512/m32bcst, imm8</td>
 		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -287,21 +287,21 @@
 
 <table>
 	<tr>
-		<td><b>F EVEX.NDD.128.66.0F.W1 73 /6 ib VPSLLQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</b></td>
+		<td><b>EVEX.NDD.128.66.0F.W1 73 /6 ib VPSLLQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</b></td>
 		<td><b>F</b></td>
 		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512F</b></td>
 		<td><b>Shift quadwords in xmm2/m128/m64bcst left by imm8 while shifting in 0s using writemask k1.</b></td>
 	</tr>
 	<tr>
-		<td>F EVEX.NDD.256.66.0F.W1 73 /6 ib VPSLLQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
+		<td>EVEX.NDD.256.66.0F.W1 73 /6 ib VPSLLQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
 		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Shift quadwords in ymm2/m256/m64bcst left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>F EVEX.NDD.512.66.0F.W1 73 /6 ib VPSLLQ zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
+		<td>EVEX.NDD.512.66.0F.W1 73 /6 ib VPSLLQ zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
 		<td>F</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -312,6 +312,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -388,7 +390,7 @@ operand is greater than 15 (for words), 31 (for doublewords), or 63 (for a quadw
 is set to all 0s. Figure 4-17 gives an example of shifting words in a 64-bit operand.
 <table>
 	<tr>
-		<td colspan=14 rowspan=6><b>Pre-Shift DEST Shift Left with Zero Extension Post-Shift DEST X3 X2 X1 X0 X3 << COUNT X2 << COUNT X1 << COUNT X0 << COUNT</b></td>
+		<td colspan=14 rowspan=5><b>Pre-Shift DEST Shift Left with Zero Extension Post-Shift DEST X3 X2 X1 X0 X3 << COUNT X2 << COUNT X1 << COUNT X0 << COUNT</b></td>
 	</tr>
 	<tr>
 		<td colspan=3>X3</td>
@@ -397,18 +399,12 @@ is set to all 0s. Figure 4-17 gives an example of shifting words in a 64-bit ope
 		<td colspan=3>X0</td>
 	</tr>
 	<tr>
-		<td colspan=3 rowspan=4></td>
-		<td colspan=3 rowspan=4></td>
-		<td colspan=3 rowspan=4></td>
-		<td colspan=2 rowspan=4></td>
+		<td colspan=3 rowspan=3>X2 << COUNT</td>
+		<td colspan=3 rowspan=3>X1 << COUNT</td>
+		<td colspan=3 rowspan=3>X0 << COUNT</td>
+		<td colspan=2 rowspan=3></td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td colspan=3>X3 << COUNT</td>
-		<td colspan=3>X2 << COUNT</td>
-		<td colspan=3>X1 << COUNT</td>
-		<td colspan=3>X0 << COUNT</td>
 	</tr>
 	<tr>
 	</tr>
@@ -897,4 +893,4 @@ Syntax with M128 operand encoding, see Exceptions Type E4NF.nb.
 Syntax with FVI operand encoding, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

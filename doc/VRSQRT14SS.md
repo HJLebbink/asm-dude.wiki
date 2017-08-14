@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -64,8 +66,8 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 #### VRSQRT14SS (EVEX version)
 ```java
 IF k1[0] or *no writemask*
-            DEST[31:0] ← APPROXIMATE(1.0/ SQRT(SRC2[31:0]))
     THEN
+            DEST[31:0] ← APPROXIMATE(1.0/ SQRT(SRC2[31:0]))
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -133,4 +135,4 @@ None
 See Exceptions Type E5.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

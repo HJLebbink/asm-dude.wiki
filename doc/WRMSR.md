@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -64,7 +66,7 @@ MSR (MSR index 6E0H) and the X2APIC MSRs (MSR indices 802H to 83FH) are not seri
 The CPUID instruction should be used to determine whether MSRs are supported (CPUID.01H:EDX[5] = 1) before
 using this instruction.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The MSRs and the ability to read them with the WRMSR instruction were introduced into the IA-32 architecture with
 the Pentium processor. Execution of this instruction by an IA-32 processor earlier than the Pentium processor
@@ -115,4 +117,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

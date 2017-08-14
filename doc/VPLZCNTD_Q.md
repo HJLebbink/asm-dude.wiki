@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -106,8 +108,8 @@ FOR j ← 0 TO KL-1
             DEST[i+31:i] ← 0
    
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
-            DO
            
+            DO
                 temp ← temp – 1
                 DEST[i+31:i] ← DEST[i+31:i] + 1
             OD
@@ -133,8 +135,8 @@ FOR j ← 0 TO KL-1
             DEST[i+63:i] ← 0
    
             WHILE (temp > 0) AND (SRC[i+temp-1] = 0)
-            DO
           
+            DO
                 temp ← temp – 1
                 DEST[i+63:i] ← DEST[i+63:i] + 1
             OD
@@ -176,4 +178,4 @@ None
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

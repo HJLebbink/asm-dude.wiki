@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b></b></td>
+		<td><b>Op/ En 64/32-bit</b></td>
 		<td><b>Mode</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
@@ -36,10 +36,10 @@
 		<td>Move quadword from xmm2 to xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.128.F3.0F.W1 7E /r VMOVQ xmm1, xmm2/m64 C</td>
+		<td>EVEX.128.F3.0F.W1 7E /r VMOVQ xmm1, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512F Move quadword from xmm2/m64 to xmm1.</td>
 		<td></td>
 	</tr>
 	<tr>
@@ -60,11 +60,13 @@
 		<td>EVEX.128.66.0F.W1 D6 /r VMOVQ xmm1/m64, xmm2</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512F Move quadword from xmm2 register to xmm1/m64.</td>
 		<td></td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -203,4 +205,4 @@ See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without
 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

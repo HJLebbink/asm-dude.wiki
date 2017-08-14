@@ -43,7 +43,7 @@
 	<tr>
 		<td>0F AF /r</td>
 		<td>IMUL r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>word register ← word register ∗ r/m16.</td>
@@ -51,7 +51,7 @@
 	<tr>
 		<td>0F AF /r</td>
 		<td>IMUL r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>doubleword register ← doubleword register ∗ r/m32.</td>
@@ -59,7 +59,7 @@
 	<tr>
 		<td>REX.W + 0F AF /r</td>
 		<td>IMUL r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Quadword register ← Quadword register ∗ r/m64.</td>
@@ -67,7 +67,7 @@
 	<tr>
 		<td>6B /r ib</td>
 		<td>IMUL r16, r/m16, imm8</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>word register ← r/m16 ∗ sign-extended immediate byte.</td>
@@ -75,7 +75,7 @@
 	<tr>
 		<td>6B /r ib</td>
 		<td>IMUL r32, r/m32, imm8</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>doubleword register ← r/m32 ∗ sign- extended immediate byte.</td>
@@ -83,7 +83,7 @@
 	<tr>
 		<td>REX.W + 6B /r ib</td>
 		<td>IMUL r64, r/m64, imm8</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Quadword register ← r/m64 ∗ sign-extended immediate byte.</td>
@@ -91,7 +91,7 @@
 	<tr>
 		<td>69 /r iw</td>
 		<td>IMUL r16, r/m16, imm16</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>word register ← r/m16 ∗ immediate word.</td>
@@ -99,7 +99,7 @@
 	<tr>
 		<td>69 /r id</td>
 		<td>IMUL r32, r/m32, imm32</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>doubleword register ← r/m32 ∗ immediate doubleword.</td>
@@ -107,7 +107,7 @@
 	<tr>
 		<td>REX.W + 69 /r id</td>
 		<td>IMUL r64, r/m64, imm32</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Quadword register ← r/m64 ∗ immediate doubleword.</td>
@@ -117,6 +117,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -253,15 +255,15 @@ PF flags are undefined.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL NULL
 segment selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -303,4 +305,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

@@ -51,7 +51,7 @@
 	<tr>
 		<td>8A /r</td>
 		<td>MOV r8,r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r/m8 to r8.</td>
@@ -59,7 +59,7 @@
 	<tr>
 		<td>REX + 8A /r</td>
 		<td>MOV r8***,r/m8***</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move r/m8 to r8.</td>
@@ -67,7 +67,7 @@
 	<tr>
 		<td>8B /r</td>
 		<td>MOV r16,r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r/m16 to r16.</td>
@@ -75,7 +75,7 @@
 	<tr>
 		<td>8B /r</td>
 		<td>MOV r32,r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r/m32 to r32.</td>
@@ -83,7 +83,7 @@
 	<tr>
 		<td>REX.W + 8B /r</td>
 		<td>MOV r64,r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move r/m64 to r64.</td>
@@ -107,7 +107,7 @@
 	<tr>
 		<td>8E /r</td>
 		<td>MOV Sreg,r/m16**</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r/m16 to segment register.</td>
@@ -115,7 +115,7 @@
 	<tr>
 		<td>REX.W + 8E /r</td>
 		<td>MOV Sreg,r/m64**</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move lower 16 bits of r/m64 to segment register.</td>
@@ -289,6 +289,8 @@ bits.
 \*\* In 32-bit mode, the assembler may insert the 16-bit operand-size prefix with this instruction (see the following “Description” sec-
 tion for further information).
 \*\*\*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -436,8 +438,8 @@ If attempt is made to load SS register with NULL segment selector.
 If the destination operand is in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If segment selector index is outside descriptor table limits.
 <p>\#GP(selector)
+If segment selector index is outside descriptor table limits.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
 If the SS register is being loaded and the segment pointed to is a
@@ -446,20 +448,20 @@ If the DS, ES, FS, or GS register is being loaded and the segment pointed to is 
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If the SS register is being loaded and the segment pointed to is marked not present.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(selector)
-If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
+If the SS register is being loaded and the segment pointed to is marked not present.
 <p>\#NP
+If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
 present.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If attempt is made to load the CS register.
 <p>\#UD
+If attempt is made to load the CS register.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
@@ -497,8 +499,8 @@ If an attempt is made to load SS register with NULL segment selector when CPL = 
 If an attempt is made to load SS register with NULL segment selector when CPL < 3 and CPL
 ≠ RPL.
 
-If segment selector index is outside descriptor table limits.
 <p>\#GP(selector)
+If segment selector index is outside descriptor table limits.
 If the memory access to the descriptor table is non-canonical.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
@@ -507,17 +509,17 @@ If the DS, ES, FS, or GS register is being loaded and the segment pointed to is 
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
-If the stack address is in a non-canonical form.
 <p>\#SS(0)
-If the SS register is being loaded and the segment pointed to is marked not present.
+If the stack address is in a non-canonical form.
 <p>\#SS(selector)
-If a page fault occurs.
+If the SS register is being loaded and the segment pointed to is marked not present.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If attempt is made to load the CS register.
 <p>\#UD
+If attempt is made to load the CS register.
 If the LOCK prefix is used.
 <b>MOV</b> — Move to/from Control Registers
 <table>
@@ -551,21 +553,21 @@ If the LOCK prefix is used.
 	</tr>
 	<tr>
 		<td>0F 22 /r MOV CR0–CR7, r32</td>
-		<td></td>
+		<td>RM N.E.</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r32 to control register.</td>
 	</tr>
 	<tr>
 		<td>0F 22 /r MOV CR0–CR7, r64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move r64 to extended control register.</td>
 	</tr>
 	<tr>
 		<td>REX.R + 0F 22 /0 MOV CR8, r64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move r64 to extended CR8.1</td>
@@ -575,6 +577,8 @@ If the LOCK prefix is used.
 1.  MOV CR\* instructions, except for MOV CR8, are serializing instructions. MOV CR8 is not
 architecturally defined as a serializing instruction. For more information, see Chapter 8 in Intel® 64 and IA-32 Architectures Soft-
 ware Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -689,8 +693,8 @@ If an attempt is made to change CR4.PCIDE from 0 to 1 while CR3[11:0] ≠ 000H.
 If an attempt is made to clear CR0.PG[bit 31] while CR4.PCIDE = 1.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
 ### 64-Bit Mode Exceptions
@@ -705,8 +709,8 @@ If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write a 1 to any reserved bit in CR8.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 If the REX.R prefix is used to specify a register other than CR8.
 <b>MOV</b> — Move to/from Debug Registers
@@ -734,20 +738,22 @@ If the REX.R prefix is used to specify a register other than CR8.
 	</tr>
 	<tr>
 		<td>0F 23 /r MOV DR0–DR7, r32</td>
-		<td></td>
+		<td>RM N.E.</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move r32 to debug register.</td>
 	</tr>
 	<tr>
 		<td>0F 23 /r MOV DR0–DR7, r64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move r64 to extended debug register.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -815,8 +821,8 @@ If the current privilege level is not 0.
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
-If any debug register is accessed while the DR7.GD[bit 13] = 1.
 <p>\#DB
+If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
 ### Real-Address Mode Exceptions
 
@@ -824,8 +830,8 @@ If any debug register is accessed while the DR7.GD[bit 13] = 1.
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
-If any debug register is accessed while the DR7.GD[bit 13] = 1.
 <p>\#DB
+If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
 ### Virtual-8086 Mode Exceptions
 
@@ -851,4 +857,4 @@ If the REX.R prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

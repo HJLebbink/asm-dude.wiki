@@ -74,7 +74,7 @@
 		<td>EVEX.NDS.512.66.0F.WIG DE /r VPMAXUB zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed unsigned byte integers in zmm2</td>
 		<td>and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
@@ -95,7 +95,7 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 3E /r VPMAXUW zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed unsigned word integers in zmm2</td>
 		<td>and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
@@ -103,6 +103,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -329,4 +331,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

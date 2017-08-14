@@ -92,21 +92,21 @@
 		<td>Compare packed signed doubleword integers in ymm2 and ymm3/m256 for greater than.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 66 /r VPCMPGTD k1 {k2}, xmm2, xmm3/m128/m32bcst C</td>
+		<td>EVEX.NDS.128.66.0F.W0 66 /r VPCMPGTD k1 {k2}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Greater between int32 vector xmm2 and int32 vector xmm3/m128/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 66 /r VPCMPGTD k1 {k2}, ymm2, ymm3/m256/m32bcst C</td>
+		<td>EVEX.NDS.256.66.0F.W0 66 /r VPCMPGTD k1 {k2}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare Greater between int32 vector ymm2 and int32 vector ymm3/m256/m32bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 66 /r VPCMPGTD k1 {k2}, zmm2, zmm3/m512/m32bcst C</td>
+		<td>EVEX.NDS.512.66.0F.W0 66 /r VPCMPGTD k1 {k2}, zmm2, zmm3/m512/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -133,7 +133,7 @@
 		<td><b>EVEX.NDS.512.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, zmm2, zmm3/m512</b></td>
 		<td><b>D</b></td>
 		<td><b>V/V</b></td>
-		<td><b></b></td>
+		<td><b>AVX512BW Compare packed signed byte integers in zmm2 and</b></td>
 		<td><b>zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
 	</tr>
 	<tr>
@@ -154,7 +154,7 @@
 		<td>EVEX.NDS.512.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, zmm2, zmm3/m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed signed word integers in zmm2</td>
 		<td>and zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
@@ -162,6 +162,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -313,8 +315,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
@@ -405,8 +407,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking only
     FI;
 ENDFOR
@@ -459,4 +461,4 @@ EVEX-encoded VPCMPGTD, see Exceptions Type E4.
 EVEX-encoded VPCMPGTB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -116,9 +118,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                            ; zeroing-masking onlyFI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
+                            ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -137,8 +139,8 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-                DEST[j] ← 0
         ELSE 
+                DEST[j] ← 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
@@ -179,4 +181,4 @@ None
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

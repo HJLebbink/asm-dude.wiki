@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -204,8 +206,8 @@ Cause \#UD (includes REPNE/REPNZ and REP/REPE/REPZ)
 Operand size
 Causes \#UD
 Segment overrides Ignored
-Ignored
 Address size
+Ignored
 REX
 Ignored
 
@@ -249,7 +251,7 @@ GETSEC[ENTERACCS] - Execute Authenticated Chipset Code
 	</tr>
 	<tr>
 		<td>0F 37 (EAX = 2)</td>
-		<td></td>
+		<td>GETSEC[ENTERACCS] Enter authenticated code execution mode.</td>
 		<td>EBX holds the authenticated code module physical base address. ECX holds the authenticated code module size (bytes).</td>
 	</tr>
 </table>
@@ -653,8 +655,8 @@ Causes \#UD.
 Segment overrides Ignored.
 Address size
 Ignored.
-Ignored.
 REX
+Ignored.
 
 ### Protected Mode Exceptions
 
@@ -682,8 +684,8 @@ SENTER sleep state.
 <p>\#UD
 If CR4.SMXE = 0.
 If GETSEC[ENTERACCS] is not reported as supported by GETSEC[CAPABILITIES].
-GETSEC[ENTERACCS] is not recognized in real-address mode.
 <p>\#GP(0)
+GETSEC[ENTERACCS] is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
@@ -713,4 +715,4 @@ IF in VMX non-root operation.
 GETSEC[ENTERACCS] - Execute Authenticated Chipset Code
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>

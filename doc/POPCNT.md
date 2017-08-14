@@ -11,7 +11,7 @@
 	<tr>
 		<td>F3 0F B8 /r</td>
 		<td>POPCNT r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>POPCNT on r/m16</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>F3 0F B8 /r</td>
 		<td>POPCNT r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>POPCNT on r/m32</td>
@@ -27,13 +27,15 @@
 	<tr>
 		<td>F3 REX.W 0F B8 /r</td>
 		<td>POPCNT r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>POPCNT on r/m64</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -62,8 +64,8 @@ first operand (a destination register).
 Count = 0;
 For (i=0; i < OperandSize; i++) 
 {
-        IF (SRC[ i] = 1) // i’th bit
      
+        IF (SRC[ i] = 1) // i’th bit
         THEN Count++; FI;
 }
 DEST ← Count;
@@ -136,4 +138,4 @@ If CPUID.01H:ECX.POPCNT [Bit 23] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

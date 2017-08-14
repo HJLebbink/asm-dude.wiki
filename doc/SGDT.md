@@ -19,6 +19,8 @@
 </table>
 
 \* See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -52,7 +54,7 @@ SGDT is useful only by operating-system software. However, it can be used in app
 in Chapter 3, Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A, for information on
 loading the GDTR and IDTR.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The 16-bit form of the SGDT is compatible with the Intel 286 processor if the upper 8 bits are not referenced. The
 Intel 286 processor fills these bits with 1s; processor generations later than the Intel 286 processor fill these bits
@@ -86,12 +88,12 @@ If a memory operand effective address is outside the CS, DS, ES, FS, or GS segme
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If CR4.UMIP = 1 and CPL > 0.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
 
 ### Real-Address Mode Exceptions
 
@@ -109,12 +111,12 @@ If the LOCK prefix is used.
 <p>\#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If CR4.UMIP = 1.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made.
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made.
 
 ### Compatibility Mode Exceptions
 
@@ -135,4 +137,4 @@ If a page fault occurs.
 If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

@@ -11,7 +11,7 @@
 	<tr>
 		<td>C5 /r</td>
 		<td>LDS r16,m16:16</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load DS:r16 with far pointer from memory.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>C5 /r</td>
 		<td>LDS r32,m16:32</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load DS:r32 with far pointer from memory.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>0F B2 /r</td>
 		<td>LSS r16,m16:16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load SS:r16 with far pointer from memory.</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>0F B2 /r</td>
 		<td>LSS r32,m16:32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load SS:r32 with far pointer from memory.</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>REX + 0F B2 /r</td>
 		<td>LSS r64,m16:64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Load SS:r64 with far pointer from memory.</td>
@@ -51,7 +51,7 @@
 	<tr>
 		<td>C4 /r</td>
 		<td>LES r16,m16:16</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load ES:r16 with far pointer from memory.</td>
@@ -59,7 +59,7 @@
 	<tr>
 		<td>C4 /r</td>
 		<td>LES r32,m16:32</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load ES:r32 with far pointer from memory.</td>
@@ -67,7 +67,7 @@
 	<tr>
 		<td>0F B4 /r</td>
 		<td>LFS r16,m16:16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load FS:r16 with far pointer from memory.</td>
@@ -75,7 +75,7 @@
 	<tr>
 		<td>0F B4 /r</td>
 		<td>LFS r32,m16:32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load FS:r32 with far pointer from memory.</td>
@@ -83,7 +83,7 @@
 	<tr>
 		<td>REX + 0F B4 /r</td>
 		<td>LFS r64,m16:64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Load FS:r64 with far pointer from memory.</td>
@@ -91,7 +91,7 @@
 	<tr>
 		<td>0F B5 /r</td>
 		<td>LGS r16,m16:16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load GS:r16 with far pointer from memory.</td>
@@ -99,7 +99,7 @@
 	<tr>
 		<td>0F B5 /r</td>
 		<td>LGS r32,m16:32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Load GS:r32 with far pointer from memory.</td>
@@ -107,13 +107,15 @@
 	<tr>
 		<td>REX + 0F B5 /r</td>
 		<td>LGS r64,m16:64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Load GS:r64 with far pointer from memory.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -303,8 +305,8 @@ If a NULL selector is attempted to be loaded into the SS register in compatibili
 If a NULL selector is attempted to be loaded into the SS register in CPL3 and 64-bit mode.
 If a NULL selector is attempted to be loaded into the SS register in non-CPL3 and 64-bit mode
 where its RPL is not equal to CPL.
-If the FS, or GS register is being loaded with a non-NULL segment selector and any of the
 <p>\#GP(Selector)
+If the FS, or GS register is being loaded with a non-NULL segment selector and any of the
 following is true: the segment selector index is not within descriptor table limits, the memory
 address of the descriptor is non-canonical, the segment is neither a data nor a readable code
 segment, or the segment is a data or nonconforming-code segment and both RPL and CPL are
@@ -313,21 +315,21 @@ If the SS register is being loaded and any of the following is true: the segment
 is not within the descriptor table limits, the memory address of the descriptor is non-canon-
 ical, the segment selector RPL is not equal to CPL, the segment is a nonwritable data segment,
 or DPL is not equal to CPL.
-If a memory operand effective address is non-canonical
 <p>\#SS(0)
-If the SS register is being loaded and the segment is marked not present.
+If a memory operand effective address is non-canonical
 <p>\#SS(Selector)
-If FS, or GS register is being loaded with a non-NULL segment selector and the segment is
+If the SS register is being loaded and the segment is marked not present.
 <p>\#NP(selector)
+If FS, or GS register is being loaded with a non-NULL segment selector and the segment is
 marked not present.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If source operand is not a memory location.
 <p>\#UD
+If source operand is not a memory location.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

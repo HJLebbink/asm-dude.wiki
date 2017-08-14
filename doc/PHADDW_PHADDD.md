@@ -9,56 +9,56 @@
 	</tr>
 	<tr>
 		<td>NP 0F 38 01 /r1 PHADDW mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Add 16-bit integers horizontally, pack to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 01 /r PHADDW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Add 16-bit integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 02 /r PHADDD mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Add 32-bit integers horizontally, pack to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 02 /r PHADDD xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Add 32-bit integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 01 /r VPHADDW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Add 16-bit integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 02 /r VPHADDD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Add 32-bit integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 01 /r VPHADDW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Add 16-bit signed integers horizontally, pack to ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 02 /r VPHADDD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Add 32-bit signed integers horizontally, pack to ymm1.</td>
@@ -68,6 +68,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -125,19 +127,20 @@ operand can be an YMM register or a 256-bit memory location.
 Note: VEX.L must be 0, otherwise the instruction will \#UD.
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>Y7 Y6 Y5</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>Y4</b></td>
-		<td><b></b></td>
+		<td><b>Y3 Y2 Y1</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>Y0</b></td>
 		<td><b></b></td>
+		<td><b>X7 X6 X5</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>X4</b></td>
-		<td><b></b></td>
+		<td><b>X3 X2 X1</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>X0</b></td>
@@ -278,4 +281,4 @@ See Exceptions Type 4; additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

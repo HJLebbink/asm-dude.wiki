@@ -37,6 +37,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -82,6 +84,7 @@ The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5
 	<tr>
 		<td colspan=5>Upper Bound (UB)</td>
 		<td colspan=4>Lower Bound (LB)</td>
+		<td colspan=5 rowspan=4>BNDMOV to memory in 32-bit mode 4 0 Byte offset</td>
 	</tr>
 	<tr>
 	</tr>
@@ -90,6 +93,7 @@ The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5
 		<td colspan=3></td>
 		<td colspan=4></td>
 		<td></td>
+		<td colspan=2 rowspan=2></td>
 	</tr>
 	<tr>
 	</tr>
@@ -142,16 +146,16 @@ If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 67H prefix is not used and CS.D=0.
 If 67H prefix is used and CS.D=1.
-If the memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
+If the memory operand effective address is outside the SS segment limit.
 <p>\#GP(0)
+If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the destination operand points to a non-writable segment
 If the DS, ES, FS, or GS segment register contains a NULL segment selector.
-If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
 <p>\#AC(0)
-If a page fault occurs.
+If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
 <p>\#PF(fault code)
+If a page fault occurs.
 
 ### Real-Address Mode Exceptions
 
@@ -159,24 +163,24 @@ If a page fault occurs.
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#GP(0)
-If the memory operand effective address is outside the SS segment limit.
+If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#SS
+If the memory operand effective address is outside the SS segment limit.
 
 ### Virtual-8086 Mode Exceptions
 <p>\#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#GP(0)
-If the memory operand effective address is outside the SS segment limit.
+If the memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#SS(0)
-If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
+If the memory operand effective address is outside the SS segment limit.
 <p>\#AC(0)
-If a page fault occurs.
+If alignment checking is enabled and an unaligned memory reference is made while CPL is 3.
 <p>\#PF(fault code)
+If a page fault occurs.
 
 ### Compatibility Mode Exceptions
 
@@ -197,4 +201,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:07</i></p>

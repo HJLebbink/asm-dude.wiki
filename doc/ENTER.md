@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>C8 iw 00</td>
-		<td>ENTER imm16, 0 II</td>
+		<td>ENTER imm16, 0</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
 		<td>C8 iw 01</td>
-		<td>ENTER imm16,1 II</td>
+		<td>ENTER imm16,1</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>C8 iw ib</td>
-		<td>ENTER imm16, imm8 II</td>
+		<td>ENTER imm16, imm8</td>
 		<td>II</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -34,6 +34,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -213,4 +215,4 @@ stack segment) would cause a page fault.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

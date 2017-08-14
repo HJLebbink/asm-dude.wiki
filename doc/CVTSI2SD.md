@@ -53,6 +53,8 @@
 
 NOTES:
 1. VEX.W1/EVEX.W1 in non-64 bit is ignored; the instructions behaves as if the W0 version is used.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -173,4 +175,4 @@ VEX-encoded instructions, see Exceptions Type 3 if W1, else Type 5.
 EVEX-encoded instructions, see Exceptions Type E3NF if W1, else Type E10NF.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

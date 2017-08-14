@@ -9,62 +9,64 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 2C /r VMASKMOVPS xmm1, xmm2, m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally load packed single-precision values from m128 using mask in xmm2 and store in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 2C /r VMASKMOVPS ymm1, ymm2, m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally load packed single-precision values from m256 using mask in ymm2 and store in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 2D /r VMASKMOVPD xmm1, xmm2, m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally load packed double-precision values from m128 using mask in xmm2 and store in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 2D /r VMASKMOVPD ymm1, ymm2, m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally load packed double-precision values from m256 using mask in ymm2 and store in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 2E /r VMASKMOVPS m128, xmm1, xmm2</td>
-		<td></td>
+		<td>MVR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally store packed single-precision values from xmm2 using mask in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 2E /r VMASKMOVPS m256, ymm1, ymm2</td>
-		<td></td>
+		<td>MVR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally store packed single-precision values from ymm2 using mask in ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.W0 2F /r VMASKMOVPD m128, xmm1, xmm2</td>
-		<td></td>
+		<td>MVR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally store packed double-precision values from xmm2 using mask in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.W0 2F /r VMASKMOVPD m256, ymm1, ymm2</td>
-		<td></td>
+		<td>MVR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally store packed double-precision values from ymm2 using mask in ymm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -212,4 +214,4 @@ additionally
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:21</i></p>

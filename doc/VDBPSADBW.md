@@ -9,28 +9,29 @@
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 42 /r ib VDBPSADBW xmm1 {k1}{z}, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>FVM V/V</td>
 		<td></td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from xmm2 with unsigned bytes of dword blocks transformed from xmm3/m128 using the shuffle controls in imm8. Results are written to xmm1 under the writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 42 /r ib VDBPSADBW ymm1 {k1}{z}, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>FVM V/V</td>
 		<td></td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from ymm2 with unsigned bytes of dword blocks transformed from ymm3/m256 using the shuffle controls in imm8. Results are written to ymm1 under the writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 42 /r ib VDBPSADBW zmm1 {k1}{z}, zmm2, zmm3/m512, imm8</td>
-		<td></td>
+		<td>FVM V/V</td>
 		<td></td>
 		<td>AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from zmm2 with unsigned bytes of dword blocks transformed from zmm3/m512 using the shuffle controls in imm8. Results are written to zmm1 under the writemask k1.</td>
 	</tr>
 </table>
 
-Instruction Operand Encoding
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -84,7 +85,7 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 16-bit word granularity.
 <table>
 	<tr>
-		<td colspan=55 rowspan=28><b>128-bit Lane of Src2 DW3 DW2 DW1 DW0 127+128*n 95+128*n 63+128*n 31+128*n 128*n imm8 shuffle control 7 5 3 1 0 00B: DW0 01B: DW1 10B: DW2 11B: DW3 127+128*n 95+128*n 63+128*n 31+128*n 128*n 128-bit Lane of Tmp1 Tmp1 qword superblock 55 47 39 31 24 39 31 23 15 8 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs Tmp1 sliding dword Src1 stationary dword 0 31 23 15 7 0 _ abs _ abs _ abs _ abs + 47 39 31 23 16 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs + 31 23 15 31 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs _ abs Destination qword superblock 63 + 47 31 15 + 0</b></td>
+		<td colspan=55 rowspan=22><b>128-bit Lane of Src2 DW3 DW2 DW1 DW0 127+128*n 95+128*n 63+128*n 31+128*n 128*n imm8 shuffle control 7 5 3 1 0 00B: DW0 01B: DW1 10B: DW2 11B: DW3 127+128*n 95+128*n 63+128*n 31+128*n 128*n 128-bit Lane of Tmp1 Tmp1 qword superblock 55 47 39 31 24 39 31 23 15 8 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs Tmp1 sliding dword Src1 stationary dword 0 31 23 15 7 0 _ abs _ abs _ abs _ abs + 47 39 31 23 16 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs + 31 23 15 31 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs _ abs Destination qword superblock 63 + 47 31 15 + 0</b></td>
 	</tr>
 	<tr>
 		<td colspan=10>DW3</td>
@@ -99,6 +100,7 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td></td>
 		<td colspan=3></td>
 		<td colspan=3></td>
+		<td colspan=20 rowspan=19>01B: DW1 10B: DW2 11B: DW3 31+128*n 128*n 23 15 8 Tmp1 sliding dword Src1 stationary dword 0 15 7 0 _ abs _ abs 31 23 15 31 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs _ abs 15 + 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -107,7 +109,7 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td colspan=8></td>
 		<td colspan=13></td>
 		<td colspan=14></td>
-		<td colspan=2 rowspan=23>0 0 Tmp1 sliding dword Src1 stationary dword 0</td>
+		<td colspan=2 rowspan=17>Tmp1 sliding dword Src1 stationary dword 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -122,26 +124,28 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td colspan=3></td>
 		<td colspan=6></td>
 		<td colspan=4></td>
+		<td colspan=9 rowspan=14>Tmp1 sliding dword Src1 stationary dword 0 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs + 0</td>
 	</tr>
 	<tr>
 		<td colspan=2>55</td>
-		<td colspan=3>55 47</td>
+		<td colspan=3>47</td>
 		<td colspan=4>39</td>
-		<td colspan=20 rowspan=17>Src1 stationary dword 1 32 _ abs 31 _ abs 47 39 31 23 16 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs + 47 31</td>
+		<td colspan=20 rowspan=11>Src1 stationary dword 1 32 31 _ abs 47 39 31 23 16 Tmp1 sliding dword Src1 stationary dword 1 63 55 47 39 32 _ abs _ abs _ abs _ abs + 47 31</td>
 		<td colspan=3>23</td>
-		<td colspan=4>23 15</td>
-		<td colspan=6>7 0</td>
-		<td colspan=11 rowspan=19>Src1 stationary dword 0 0 _ abs 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ _ abs _ abs _ abs + 0</td>
+		<td colspan=4>15</td>
+		<td colspan=6>7</td>
+		<td colspan=11 rowspan=13>Src1 stationary dword 0 0 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs + 0</td>
 	</tr>
 	<tr>
-		<td colspan=2>63 55</td>
-		<td colspan=2>55 47</td>
+		<td colspan=2>63</td>
+		<td colspan=2>55</td>
 		<td colspan=5>47</td>
 		<td colspan=2>39 32</td>
 		<td colspan=3>_</td>
 		<td colspan=3>_</td>
 		<td colspan=6>_</td>
 		<td colspan=4>_</td>
+		<td colspan=9 rowspan=12>Src1 stationary dword 0 23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs + 0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -154,66 +158,41 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td colspan=3></td>
 		<td colspan=6></td>
 		<td colspan=4></td>
+		<td colspan=9 rowspan=10>23 15 23 15 7 7 0 0 Tmp1 sliding dword Src1 stationary dword 0 _ abs _ abs _ abs + 0</td>
 	</tr>
 	<tr>
 	</tr>
 	<tr>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
-		<td colspan=2 rowspan=13>0 Tmp1 sliding dword Src1 stationary dword 0</td>
-	</tr>
-	<tr>
-		<td colspan=3 rowspan=2>55</td>
-		<td colspan=3 rowspan=2>55 47</td>
+		<td colspan=6 rowspan=2>55 47</td>
 		<td colspan=2 rowspan=2>39</td>
-		<td colspan=19 rowspan=10>Src1 stationary dword 1 32 _ abs 31 31 15</td>
+		<td colspan=19 rowspan=6>Tmp1 sliding dword Src1 stationary dword 1 32 31 15</td>
+		<td colspan=4></td>
+		<td colspan=3></td>
+		<td colspan=2></td>
+		<td colspan=3></td>
+		<td colspan=2 rowspan=8>Tmp1 sliding dword Src1 stationary dword 0</td>
 	</tr>
 	<tr>
-		<td colspan=4 rowspan=2>23</td>
-		<td colspan=2 rowspan=2>23 15</td>
-		<td colspan=3 rowspan=2>7 0</td>
-		<td colspan=3 rowspan=11>0 Src1 stationary dword 0 _ abs 0</td>
+		<td colspan=4>23</td>
+		<td colspan=2>15</td>
+		<td colspan=3>7</td>
+		<td colspan=3 rowspan=7>0 Src1 stationary dword 0</td>
 	</tr>
 	<tr>
-		<td colspan=2 rowspan=2>_</td>
-		<td colspan=2 rowspan=2>_</td>
-		<td colspan=2 rowspan=2>_</td>
-		<td colspan=2 rowspan=2>_</td>
-		<td colspan=2 rowspan=2>_</td>
-	</tr>
-	<tr>
-		<td colspan=4 rowspan=2>_</td>
-		<td colspan=3 rowspan=2>_</td>
-		<td colspan=2 rowspan=2>_</td>
-		<td colspan=3 rowspan=2>_</td>
-		<td colspan=2 rowspan=9>Src1 stationary dword 0</td>
-	</tr>
-	<tr>
+		<td colspan=4>_</td>
+		<td colspan=3>_</td>
+		<td colspan=2>_</td>
+		<td colspan=3>_</td>
+		<td colspan=2 rowspan=6>Src1 stationary dword 0</td>
 	</tr>
 	<tr>
 	</tr>
 	<tr>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-	</tr>
-	<tr>
-		<td colspan=4 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
-		<td colspan=2 rowspan=2></td>
-		<td colspan=3 rowspan=2></td>
-		<td colspan=2 rowspan=5></td>
-	</tr>
-	<tr>
+		<td colspan=4></td>
+		<td colspan=3></td>
+		<td colspan=2></td>
+		<td colspan=3></td>
+		<td colspan=2 rowspan=4></td>
 	</tr>
 	<tr>
 	</tr>
@@ -222,6 +201,7 @@ a 512/256/128-bit memory location. The destination operand is conditionally upda
 		<td colspan=9></td>
 		<td colspan=12></td>
 		<td colspan=14></td>
+		<td colspan=4 rowspan=2></td>
 	</tr>
 	<tr>
 	</tr>
@@ -297,4 +277,4 @@ None
 See Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:20</i></p>

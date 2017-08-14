@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -71,18 +73,18 @@ unsigned __int64 _xgetbv( unsigned int);
 <p>\#GP(0)
 If an invalid XCR is specified in ECX (includes ECX = 1 if
 CPUID.(EAX=0DH,ECX=1):EAX.XG1[bit 2] = 0).
-If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 <p>\#UD
+If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-If an invalid XCR is specified in ECX (includes ECX = 1 if
 <p>\#GP(0)
+If an invalid XCR is specified in ECX (includes ECX = 1 if
 CPUID.(EAX=0DH,ECX=1):EAX.XG1[bit 2] = 0).
-If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 <p>\#UD
+If CPUID.01H:ECX.XSAVE[bit 26] = 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
@@ -98,4 +100,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

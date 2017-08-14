@@ -83,7 +83,7 @@ feature bits are set, the FCMOVcc instructions are supported.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The FCMOVcc instructions were introduced to the IA-32 Architecture in the P6 family processors and are not avail-
 able in earlier IA-32 processors.
@@ -133,4 +133,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

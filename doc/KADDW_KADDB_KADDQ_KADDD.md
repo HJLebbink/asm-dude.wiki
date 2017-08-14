@@ -25,18 +25,20 @@
 		<td>VEX.L1.0F.W1 4A /r KADDQ k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Add 64 bits masks in k2 and k3 and place result in k1.</td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>VEX.L1.66.0F.W1 4A /r KADDD k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Add 32 bits masks in k2 and k3 and place result in k1.</td>
 		<td></td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -91,4 +93,4 @@ None
 See Exceptions Type K20.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

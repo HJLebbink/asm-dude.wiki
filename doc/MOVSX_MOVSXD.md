@@ -11,7 +11,7 @@
 	<tr>
 		<td>0F BE /r</td>
 		<td>MOVSX r16, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move byte to word with sign-extension.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F BE /r</td>
 		<td>MOVSX r32, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move byte to doubleword with sign- extension.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>REX + 0F BE /r</td>
 		<td>MOVSX r64, r/m8*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move byte to quadword with sign-extension.</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>0F BF /r</td>
 		<td>MOVSX r32, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move word to doubleword, with sign- extension.</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>REX.W + 0F BF /r</td>
 		<td>MOVSX r64, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move word to quadword with sign-extension.</td>
@@ -51,7 +51,7 @@
 	<tr>
 		<td>REX.W** + 63 /r</td>
 		<td>MOVSXD r64, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move doubleword to quadword with sign- extension.</td>
@@ -61,6 +61,8 @@
 \* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 \*\* The use of MOVSXD without REX.W in 64-bit mode is discouraged. Regular MOV should be used instead of using MOVSXD without
 REX.W.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -150,4 +152,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

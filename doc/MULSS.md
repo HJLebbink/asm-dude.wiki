@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -97,8 +99,8 @@ IF (EVEX.b = 1) AND SRC2 *is a register*
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
-            DEST[31:0] ← SRC1[31:0] * SRC2[31:0]
     THEN
+            DEST[31:0] ← SRC1[31:0] * SRC2[31:0]
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -141,4 +143,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 3.
 EVEX-encoded instruction, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

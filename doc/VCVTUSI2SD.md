@@ -26,6 +26,8 @@
 NOTES:
 1. For this specific instruction, EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 version is
 used.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -94,4 +96,4 @@ Precision
 See Exceptions Type E3NF if W1, else type E10NF.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:20</i></p>

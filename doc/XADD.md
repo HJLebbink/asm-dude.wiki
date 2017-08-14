@@ -51,6 +51,8 @@
 </table>
 
 \* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -80,7 +82,7 @@ the summary chart at the beginning of this section for encoding data and limits.
 
 This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 IA-32 processors earlier than the Intel486 processor do not recognize this instruction. If this instruction is used,
 you should provide an equivalent code sequence that runs on earlier processors.
@@ -153,4 +155,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

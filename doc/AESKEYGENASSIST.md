@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A DF /r ib AESKEYGENASSIST xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>AES</td>
 		<td>Assist in AES round key generation using an 8 bits Round Constant (RCON) specified in the immediate byte, operating on 128 bits of data specified in xmm2/m128 and stores the result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.WIG DF /r ib VAESKEYGENASSIST xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>Both AES and AVX flags</td>
 		<td>Assist in AES round key generation using 8 bits Round Constant (RCON) specified in the immediate byte, operating on 128 bits of data specified in xmm2/m128 and stores the result in xmm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -100,4 +102,4 @@ See Exceptions Type 4; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:06</i></p>

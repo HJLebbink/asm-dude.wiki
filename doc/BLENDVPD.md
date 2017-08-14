@@ -16,20 +16,22 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.W0 4B /r /is4 VBLENDVPD xmm1, xmm2, xmm3/m128, xmm4</td>
-		<td></td>
+		<td>RVMR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally copy double-precision floating- point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the mask operand, xmm4.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.W0 4B /r /is4 VBLENDVPD ymm1, ymm2, ymm3/m256, ymm4</td>
-		<td></td>
+		<td>RVMR V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Conditionally copy double-precision floating- point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the mask operand, ymm4.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -140,4 +142,4 @@ See Exceptions Type 4; additionally
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:06</i></p>

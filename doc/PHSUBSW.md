@@ -9,28 +9,28 @@
 	</tr>
 	<tr>
 		<td>NP 0F 38 07 /r1 PHSUBSW mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 07 /r PHSUBSW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 07 /r VPHSUBSW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 07 /r VPHSUBSW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to ymm1.</td>
@@ -40,6 +40,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -161,4 +163,4 @@ See Exceptions Type 4; additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

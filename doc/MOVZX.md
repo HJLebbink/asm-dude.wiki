@@ -11,7 +11,7 @@
 	<tr>
 		<td>0F B6 /r</td>
 		<td>MOVZX r16, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move byte to word with zero-extension.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F B6 /r</td>
 		<td>MOVZX r32, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move byte to doubleword, zero-extension.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>REX.W + 0F B6 /r</td>
 		<td>MOVZX r64, r/m8*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move byte to quadword, zero-extension.</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>0F B7 /r</td>
 		<td>MOVZX r32, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move word to doubleword, zero-extension.</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>REX.W + 0F B7 /r</td>
 		<td>MOVZX r64, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move word to quadword, zero-extension.</td>
@@ -51,6 +51,8 @@
 </table>
 
 \* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if the REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -141,4 +143,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

@@ -29,28 +29,30 @@
 		<td>Shift ymm2 left by imm8 bytes while shifting in 0s and store result in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.128.66.0F.WIG 73 /7 ib VPSLLDQ xmm1,xmm2/ m128, imm8 C</td>
+		<td>EVEX.NDD.128.66.0F.WIG 73 /7 ib VPSLLDQ xmm1,xmm2/ m128, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift xmm2/m128 left by imm8 bytes while shifting in 0s and store result in xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.256.66.0F.WIG 73 /7 ib VPSLLDQ ymm1, ymm2/m256, imm8 C</td>
+		<td>EVEX.NDD.256.66.0F.WIG 73 /7 ib VPSLLDQ ymm1, ymm2/m256, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Shift ymm2/m256 left by imm8 bytes while shifting in 0s and store result in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDD.512.66.0F.WIG 73 /7 ib VPSLLDQ zmm1, zmm2/m512, imm8 C</td>
+		<td>EVEX.NDD.512.66.0F.WIG 73 /7 ib VPSLLDQ zmm1, zmm2/m512, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Shift zmm2/m512 left by imm8 bytes while</td>
 		<td>shifting in 0s and store result in zmm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -159,4 +161,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 7.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

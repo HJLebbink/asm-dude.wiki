@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.LZ.0F38.W0 F2 /r ANDN r32a, r32b, r/m32</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>BMI1</td>
 		<td>Bitwise AND of inverted r32b with r/m32, store result in r32a.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.LZ. 0F38.W1 F2 /r ANDN r64a, r64b, r/m64</td>
-		<td></td>
+		<td>RVM V/NE</td>
 		<td></td>
 		<td>BMI1</td>
 		<td>Bitwise AND of inverted r64b with r/m64, store result in r64a.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -74,4 +76,4 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:06</i></p>

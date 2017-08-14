@@ -36,21 +36,21 @@
 		<td>Computes the absolute differences of the packed unsigned byte integers from ymm3 /m256 and ymm2; then each consecutive 8 differences are summed separately to produce four unsigned word integer results.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG F6 /r VPSADBW xmm1, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG F6 /r VPSADBW xmm1, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Computes the absolute differences of the packed unsigned byte integers from xmm3 /m128 and xmm2; then each consecutive 8 differences are summed separately to produce four unsigned word integer results.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG F6 /r VPSADBW ymm1, ymm2, ymm3/m256 C</td>
+		<td>EVEX.NDS.256.66.0F.WIG F6 /r VPSADBW ymm1, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Computes the absolute differences of the packed unsigned byte integers from ymm3 /m256 and ymm2; then each consecutive 8 differences are summed separately to produce four unsigned word integer results.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG F6 /r VPSADBW zmm1, zmm2, zmm3/m512 C</td>
+		<td>EVEX.NDS.512.66.0F.WIG F6 /r VPSADBW zmm1, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512BW</td>
@@ -61,6 +61,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -141,7 +143,7 @@ EVEX.512 encoded version: The first source operand and destination register are 
 source operand is a ZMM register or a 512-bit memory location.
 <table>
 	<tr>
-		<td colspan=11 rowspan=9><b>SRC DEST TEMP DEST X7 Y7 X6 Y6 X5 Y5 X4 Y4 X3 Y3 X2 Y2 X1 Y1 X0 Y0 ABS(X7:Y7) ABS(X6:Y6) ABS(X5:Y5) ABS(X4:Y4) ABS(X3:Y3) ABS(X2:Y2) ABS(X1:Y1) ABS(X0:Y0) 00H 00H 00H 00H 00H 00H SUM(TEMP7...TEMP0)</b></td>
+		<td colspan=11 rowspan=8><b>SRC DEST TEMP DEST X7 Y7 X6 Y6 X5 Y5 X4 Y4 X3 Y3 X2 Y2 X1 Y1 X0 Y0 ABS(X7:Y7) ABS(X6:Y6) ABS(X5:Y5) ABS(X4:Y4) ABS(X3:Y3) ABS(X2:Y2) ABS(X1:Y1) ABS(X0:Y0) 00H 00H 00H 00H 00H 00H SUM(TEMP7...TEMP0)</b></td>
 	</tr>
 	<tr>
 		<td>X7</td>
@@ -168,7 +170,7 @@ source operand is a ZMM register or a 512-bit memory location.
 	<tr>
 	</tr>
 	<tr>
-		<td></td>
+		<td>ABS(X7:Y7) ABS(X6:Y6) ABS(X5:Y5) ABS(X4:Y4) ABS(X3:Y3) ABS(X2:Y2) ABS(X1:Y1)</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -178,16 +180,6 @@ source operand is a ZMM register or a 512-bit memory location.
 		<td colspan=2>ABS(X0:Y0)</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td>00H</td>
-		<td>00H</td>
-		<td>00H</td>
-		<td>00H</td>
-		<td>00H</td>
-		<td>00H</td>
-		<td colspan=2>SUM(TEMP7...TEMP0)</td>
-		<td colspan=2 rowspan=2></td>
 	</tr>
 	<tr>
 	</tr>
@@ -295,4 +287,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

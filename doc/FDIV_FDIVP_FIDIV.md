@@ -203,16 +203,17 @@ Stack underflow occurred.
 Operand is an SNaN value or unsupported format.
 ±∞ / ±∞; ±0 / ±0
 
-Source is a denormal value.
 <p>\#D
-DEST / ±0, where DEST is not equal to ±0.
+Source is a denormal value.
 <p>\#Z
-Result is too small for destination format.
+DEST / ±0, where DEST is not equal to ±0.
+
 <p>\#U
-Result is too large for destination format.
+Result is too small for destination format.
 <p>\#O
-Value cannot be represented exactly in destination format.
+Result is too large for destination format.
 <p>\#P
+Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
 
@@ -263,21 +264,21 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-If a memory address referencing the SS segment is in a non-canonical form.
 <p>\#SS(0)
-If the memory address is in a non-canonical form.
+If a memory address referencing the SS segment is in a non-canonical form.
 <p>\#GP(0)
-CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
+If the memory address is in a non-canonical form.
 <p>\#NM
-If there is a pending x87 FPU exception.
+CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 <p>\#MF
-If a page fault occurs.
+If there is a pending x87 FPU exception.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

@@ -39,7 +39,7 @@
 		<td>EVEX.NDS.512.66.0F38.W1 11 /r VPSRAVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Shift words in zmm2 right by amount specified in the</td>
 		<td>corresponding element of zmm3/m512 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
@@ -86,6 +86,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -166,8 +168,8 @@ FOR j ← 0 TO KL-1
         THEN 
             COUNT ← SRC2[i+3:i]
             IF COUNT < 16
-                        DEST[i+15:i] ← SignExtend(SRC1[i+15:i] >> COUNT)
                 THEN 
+                        DEST[i+15:i] ← SignExtend(SRC1[i+15:i] >> COUNT)
                 ELSE 
                     FOR k← 0 TO 15 
                         DEST[i+k] ← SRC1[i+15]
@@ -325,4 +327,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

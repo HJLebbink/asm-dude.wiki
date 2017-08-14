@@ -23,37 +23,37 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 0F /r ib VPALIGNR xmm1, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Concatenate xmm2 and xmm3/m128, extract byte aligned result shifted to the right by constant value in imm8 and result is stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.WIG 0F /r ib VPALIGNR ymm1, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>RVMI V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Concatenate pairs of 16 bytes in ymm2 and ymm3/m256 into 32-byte intermediate result, extract byte-aligned, 16-byte result shifted to the right by constant values in imm8 from each intermediate result, and two 16-byte results are stored in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.WIG 0F /r ib VPALIGNR xmm1 {k1}{z}, xmm2, xmm3/m128, imm8</td>
-		<td></td>
+		<td>FVMI V/V</td>
 		<td></td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Concatenate xmm2 and xmm3/m128 into a 32- byte intermediate result, extract byte aligned result shifted to the right by constant value in imm8 and result is stored in xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.WIG 0F /r ib VPALIGNR ymm1 {k1}{z}, ymm2, ymm3/m256, imm8</td>
-		<td></td>
+		<td>FVMI V/V</td>
 		<td></td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Concatenate pairs of 16 bytes in ymm2 and ymm3/m256 into 32-byte intermediate result, extract byte-aligned, 16-byte result shifted to the right by constant values in imm8 from each intermediate result, and two 16-byte results are stored in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.WIG 0F /r ib VPALIGNR zmm1 {k1}{z}, zmm2, zmm3/m512, imm8</td>
+		<td>FVMI V/V</td>
 		<td></td>
-		<td></td>
-		<td></td>
+		<td>AVX512BW Concatenate pairs of 16 bytes in zmm2 and</td>
 		<td>zmm3/m512 into 32-byte intermediate result, extract byte-aligned, 16-byte result shifted to the right by constant values in imm8 from each intermediate result, and four 16-byte results are stored in zmm1.</td>
 	</tr>
 </table>
@@ -61,6 +61,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -139,30 +141,21 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 127
 <table>
 	<tr>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td colspan=2 rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td colspan=2><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
-		<td colspan=2 rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-	</tr>
-	<tr>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td colspan=2></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td colspan=2><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
 	</tr>
 </table>
 
@@ -175,30 +168,22 @@ Note: VEX.L must be 0, otherwise the instruction will \#UD.
 255
 <table>
 	<tr>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-		<td rowspan=2><b></b></td>
-	</tr>
-	<tr>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b></b></td>
 	</tr>
 </table>
 
@@ -285,12 +270,12 @@ DEST[MAXVL-1:VL] ← 0
 ```
 #### Intel C/C++ Compiler Intrinsic Equivalents
 ```java
-                 __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
 PALIGNR:
-                 __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
+                 __m64 _mm_alignr_pi8 (__m64 a, __m64 b, int n)
 (V)PALIGNR:
-                 __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
+                 __m128i _mm_alignr_epi8 (__m128i a, __m128i b, int n)
 VPALIGNR:
+                 __m256i _mm256_alignr_epi8 (__m256i a, __m256i b, const int n)
 VPALIGNR __m512i _mm512_alignr_epi8 (__m512i a, __m512i b, const int n)
 VPALIGNR __m512i _mm512_mask_alignr_epi8 (__m512i s, __mmask64 m, __m512i a, __m512i b, const int n)
 VPALIGNR __m512i _mm512_maskz_alignr_epi8 ( __mmask64 m, __m512i a, __m512i b, const int n)
@@ -308,4 +293,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

@@ -5,7 +5,8 @@
 	</tr>
 </table>
 
-Instruction Operand Encoding
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En ZO Operand 1 NA Operand 2 NA Operand 3 NA Operand 4 NA</b></td>
@@ -53,4 +54,4 @@ If the LOCK prefix is used.
 1. A load instruction is considered to become globally visible when the value to be loaded into its destination register is determined.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

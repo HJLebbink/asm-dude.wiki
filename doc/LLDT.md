@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -81,18 +83,18 @@ None
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
 <p>\#GP(selector)
+If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
 is not a Local Descriptor Table.
 Segment selector is beyond GDT limit.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If the LDT descriptor is not present.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#NP(selector)
-If a page fault occurs.
+If the LDT descriptor is not present.
 <p>\#PF(fault-code)
-If the LOCK prefix is used.
+If a page fault occurs.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -127,4 +129,4 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

@@ -25,7 +25,7 @@
 		<td>EVEX.NDS.512.66.0F3A.W1 3F /r ib VPCMPW k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed signed word integers in zmm3/m512</td>
 		<td>and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
@@ -46,11 +46,13 @@
 		<td>VPCMPUW k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed unsigned word integers in zmm3/m512</td>
 		<td>and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -115,9 +117,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
+        ELSE 
                 DEST[j] = 0 
                             ; zeroing-masking only
-        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -133,9 +135,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
+        ELSE 
                 DEST[j] = 0 
                             ; zeroing-masking only
-        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -175,4 +177,4 @@ None
 EVEX-encoded instruction, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

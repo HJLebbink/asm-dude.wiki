@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -77,7 +79,7 @@ FP exceptions.
 Table 5-17. VGETEXPPS/SS Special Cases
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>Input Operand Result</b></td>
 		<td><b></b></td>
 		<td><b>Comments</b></td>
 	</tr>
@@ -106,12 +108,11 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td colspan=35 rowspan=13><b>31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 s Fraction exp Src = 2^1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 SAR Src, 23 = 080h 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 -Bias 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 1 Tmp - Bias = 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 Cvt_PI2PS(01h) = 2^0 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</b></td>
 	</tr>
 	<tr>
-		<td>s</td>
-		<td>s</td>
-		<td>s</td>
+		<td></td>
+		<td>31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 s</td>
 		<td></td>
 		<td></td>
-		<td>exp</td>
+		<td></td>
 		<td>exp</td>
 		<td></td>
 		<td></td>
@@ -139,11 +140,12 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 		<td></td>
 		<td></td>
 		<td></td>
+		<td></td>
 	</tr>
 	<tr>
-		<td>s Src = 2^1</td>
-		<td rowspan=2>s</td>
-		<td colspan=8 rowspan=2>s exp</td>
+		<td>Src = 2^1</td>
+		<td rowspan=2>s 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</td>
+		<td colspan=8 rowspan=2>exp</td>
 		<td colspan=23 rowspan=2>Fraction</td>
 	</tr>
 	<tr>
@@ -151,7 +153,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>SAR Src, 23 = 080h</td>
-		<td></td>
+		<td>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -186,42 +188,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>SAR Src, 23 = 080h</td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-	</tr>
-	<tr>
-		<td>-Bias</td>
-		<td></td>
+		<td>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -256,7 +223,42 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>-Bias</td>
+		<td>1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 1</td>
 		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>-Bias</td>
+		<td>1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 1</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -291,7 +293,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>Tmp - Bias = 1</td>
-		<td></td>
+		<td>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -326,42 +328,7 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>Tmp - Bias = 1</td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-	</tr>
-	<tr>
-		<td>Cvt_PI2PS(01h) = 2^0</td>
-		<td></td>
+		<td>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -396,7 +363,42 @@ Figure 5-14 illustrates the VGETEXPPS functionality on input values with normali
 	</tr>
 	<tr>
 		<td>Cvt_PI2PS(01h) = 2^0</td>
+		<td>0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</td>
 		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>Cvt_PI2PS(01h) = 2^0</td>
+		<td>0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -552,4 +554,4 @@ See Exceptions Type E2.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:21</i></p>

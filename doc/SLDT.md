@@ -26,6 +26,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -83,14 +85,14 @@ If a memory operand effective address is outside the CS, DS, ES, FS, or GS segme
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If CR4.UMIP = 1 and CPL > 0.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
+If a page fault occurs.
 <p>\#AC(0)
-If the LOCK prefix is used.
+If alignment checking is enabled and an unaligned memory reference is made while CPL = 3.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 <p>\#UD
@@ -120,4 +122,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

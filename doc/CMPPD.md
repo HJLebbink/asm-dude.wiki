@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -130,7 +132,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 		<td rowspan=2><b>Predicate</b></td>
 		<td rowspan=2><b>imm8 Value</b></td>
 		<td rowspan=2><b>Description</b></td>
-		<td colspan=4><b></b></td>
+		<td colspan=4><b>Result: A Is 1st Operand, B Is 2nd Operand Signals</b></td>
 		<td rowspan=2><b>#IA on QNAN</b></td>
 	</tr>
 	<tr>
@@ -170,7 +172,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 		<td>Yes</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>UNORD_Q (UNORD) 3H</td>
 		<td></td>
 		<td>Unordered (non-signaling)</td>
 		<td>False</td>
@@ -202,7 +204,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>NLE_US (NLE)</td>
 		<td>6H</td>
-		<td></td>
+		<td>Not-less-than-or-equal (unordered, signaling) True</td>
 		<td></td>
 		<td>False</td>
 		<td>False</td>
@@ -407,7 +409,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions  (Contd.)
 		<td rowspan=2><b>Predicate</b></td>
 		<td rowspan=2><b>imm8 Value</b></td>
 		<td rowspan=2><b>Description</b></td>
-		<td colspan=4><b></b></td>
+		<td colspan=4><b>Result: A Is 1st Operand, B Is 2nd Operand Signals</b></td>
 		<td rowspan=2><b>#IA on QNAN</b></td>
 	</tr>
 	<tr>
@@ -735,9 +737,9 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
+        ELSE 
                 DEST[j] ← 0 
                             ; zeroing-masking only
-        ELSE 
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
@@ -810,4 +812,4 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:09</i></p>

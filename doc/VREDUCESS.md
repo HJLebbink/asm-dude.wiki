@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -80,8 +82,8 @@ RETURN TMP[31:0]; // binary encoded FP with biased exponent and normalized signi
 #### VREDUCESS
 ```java
 IF k1[0] or *no writemask*
-            DEST[31:0] ← ReduceArgumentSP(SRC2[31:0], imm8[7:0])
     THEN
+            DEST[31:0] ← ReduceArgumentSP(SRC2[31:0], imm8[7:0])
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -110,4 +112,4 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

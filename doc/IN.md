@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>E4 ib</td>
-		<td>IN AL, imm8 I</td>
+		<td>IN AL, imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
 		<td>E5 ib</td>
-		<td>IN AX, imm8 I</td>
+		<td>IN AX, imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>E5 ib</td>
-		<td>IN EAX, imm8 I</td>
+		<td>IN EAX, imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -58,6 +58,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -153,4 +155,4 @@ corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

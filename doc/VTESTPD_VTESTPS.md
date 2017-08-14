@@ -9,34 +9,36 @@
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 0E /r VTESTPS xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of packed single-precision floating-point sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 0E /r VTESTPS ymm1, ymm2/m256</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of packed single-precision floating-point sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 0F /r VTESTPD xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of packed double-precision floating-point sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 0F /r VTESTPD ymm1, ymm2/m256</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of packed double-precision floating-point sources.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -165,4 +167,4 @@ If VEX.vvvv ≠ 1111B.
 If VEX.W = 1 for VTESTPS or VTESTPD.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

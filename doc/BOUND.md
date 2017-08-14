@@ -11,7 +11,7 @@
 	<tr>
 		<td>62 /r</td>
 		<td>BOUND r16, m16&16</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Check if r16 (array index) is within bounds specified by m16&16.</td>
@@ -19,13 +19,15 @@
 	<tr>
 		<td>62 /r</td>
 		<td>BOUND r32, m32&32</td>
-		<td></td>
+		<td>RM Invalid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Check if r32 (array index) is within bounds specified by m32&32.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -98,15 +100,15 @@ current privilege level is 3.
 
 ### Real-Address Mode Exceptions
 
-If the bounds test fails.
 <p>\#BR
-If second operand is not a memory location.
+If the bounds test fails.
 <p>\#UD
+If second operand is not a memory location.
 If the LOCK prefix is used.
-If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#GP
-If a memory operand effective address is outside the SS segment limit.
+If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#SS
+If a memory operand effective address is outside the SS segment limit.
 
 ### Virtual-8086 Mode Exceptions
 
@@ -115,14 +117,14 @@ If the bounds test fails.
 <p>\#UD
 If second operand is not a memory location.
 If the LOCK prefix is used.
-If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#GP(0)
-If a memory operand effective address is outside the SS segment limit.
+If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made.
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made.
 
 ### Compatibility Mode Exceptions
 
@@ -134,4 +136,4 @@ Same exceptions as in protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:07</i></p>

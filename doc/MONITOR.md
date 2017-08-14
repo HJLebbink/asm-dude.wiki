@@ -5,7 +5,8 @@
 	</tr>
 </table>
 
-Instruction Operand Encoding
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En ZO Operand 1 NA Operand 2 NA Operand 3 NA Operand 4 NA</b></td>
@@ -67,12 +68,12 @@ If the DS, ES, FS, or GS register is used to access memory and it contains a NUL
 selector.
 If ECX ≠ 0.
 
-If the value in EAX is outside the SS segment limit.
 <p>\#SS(0)
-For a page fault.
+If the value in EAX is outside the SS segment limit.
 <p>\#PF(fault-code)
-If CPUID.01H:ECX.MONITOR[bit 3] = 0.
+For a page fault.
 <p>\#UD
+If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 If current privilege level is not 0.
 
 Real Address Mode Exceptions
@@ -81,11 +82,11 @@ If the CS, DS, ES, FS, or GS register is used to access memory and the value in 
 of the effective address space from 0 to FFFFH.
 If ECX ≠ 0.
 
-If the SS register is used to access memory and the value in EAX is outside of the effective
 <p>\#SS
+If the SS register is used to access memory and the value in EAX is outside of the effective
 address space from 0 to FFFFH.
-If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 <p>\#UD
+If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
 Virtual 8086 Mode Exceptions
 <p>\#UD
@@ -112,4 +113,4 @@ If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

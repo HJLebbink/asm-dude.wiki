@@ -503,6 +503,8 @@
 
 \* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 \*\* See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -560,7 +562,7 @@ exclusive OR of the two most-significant bits of the result.
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). Use of
 REX.W promotes the first operand to 64 bits and causes the count operand to become a 6-bit counter.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The 8086 does not mask the rotation count. However, all other IA-32 processors (starting with the Intel 286
 processor) do mask the rotation count to 5 bits, resulting in a maximum count of 31. This masking is done in all
@@ -655,15 +657,15 @@ zero. The SF, ZF, AF, and PF flags are always unaffected.
 If the source operand is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -707,4 +709,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

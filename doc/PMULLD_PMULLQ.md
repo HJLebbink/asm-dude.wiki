@@ -67,11 +67,13 @@
 		<td>EVEX.NDS.512.66.0F38.W1 40 /r VPMULLQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512DQ Multiply the packed qword signed integers in zmm2 and</td>
 		<td>zmm3/m512/m64bcst and store the low 64 bits of each product in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -250,4 +252,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

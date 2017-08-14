@@ -151,7 +151,7 @@
 		<td>EVEX.512.66.0F38.WIG 20 /r VPMOVSXBW zmm1 {k1}{z}, ymm2/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Sign extend 32 packed 8-bit integers in ymm2/m256 to</td>
 		<td>32 packed 16-bit integers in zmm1.</td>
 	</tr>
 	<tr>
@@ -271,6 +271,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -703,4 +705,4 @@ EVEX-encoded instruction, see Exceptions Type E5.
 If VEX.vvvv != 1111B, or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

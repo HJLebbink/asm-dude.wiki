@@ -9,13 +9,15 @@
 	</tr>
 	<tr>
 		<td>NP 0F 2A /r CVTPI2PS xmm, mm/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Convert two signed doubleword integers from mm/m64 to two single-precision floating-point values in xmm.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -71,4 +73,4 @@ See Table 22-5, “Exception Conditions for Legacy SIMD/MMX Instructions with XM
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

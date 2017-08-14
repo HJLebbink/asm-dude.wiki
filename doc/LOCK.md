@@ -19,6 +19,8 @@
 </table>
 
 \* See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -61,7 +63,7 @@ for arbitrarily misaligned fields.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 Beginning with the P6 family processors, when the LOCK prefix is prefixed to an instruction and the memory area
 being accessed is cached internally in the processor, the LOCK\# signal is generally not asserted. Instead, only the
@@ -103,4 +105,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

@@ -31,6 +31,8 @@ Floating-Point Value
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -91,8 +93,8 @@ unpredictable behavior across different processor generations.
 #### VCVTSS2SD (EVEX encoded version)
 ```java
 IF k1[0] or *no writemask*
-            DEST[63:0] ← Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC2[31:0]);
     THEN
+            DEST[63:0] ← Convert_Single_Precision_To_Double_Precision_Floating_Point(SRC2[31:0]);
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -134,4 +136,4 @@ VEX-encoded instructions, see Exceptions Type 3.
 EVEX-encoded instructions, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

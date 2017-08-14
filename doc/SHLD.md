@@ -11,7 +11,7 @@
 	<tr>
 		<td>0F A4 /r ib</td>
 		<td>SHLD r/m16, r16, imm8</td>
-		<td></td>
+		<td>MRI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Shift r/m16 to left imm8 places while shifting bits from r16 in from the right.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F A5 /r</td>
 		<td>SHLD r/m16, r16, CL</td>
-		<td></td>
+		<td>MRC Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Shift r/m16 to left CL places while shifting bits from r16 in from the right.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>0F A4 /r ib</td>
 		<td>SHLD r/m32, r32, imm8</td>
-		<td></td>
+		<td>MRI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Shift r/m32 to left imm8 places while shifting bits from r32 in from the right.</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>REX.W + 0F A4 /r ib</td>
 		<td>SHLD r/m64, r64, imm8</td>
-		<td></td>
+		<td>MRI Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to left imm8 places while shifting bits from r64 in from the right.</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>0F A5 /r</td>
 		<td>SHLD r/m32, r32, CL</td>
-		<td></td>
+		<td>MRC Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Shift r/m32 to left CL places while shifting bits from r32 in from the right.</td>
@@ -51,13 +51,15 @@
 	<tr>
 		<td>REX.W + 0F A5 /r</td>
 		<td>SHLD r/m64, r64, CL</td>
-		<td></td>
+		<td>MRC Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to left CL places while shifting bits from r64 in from the right.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -148,15 +150,15 @@ are undefined.
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -198,4 +200,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

@@ -23,6 +23,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -48,17 +50,17 @@ the first source operand and deposit them in the destination operand at the corr
 in the second source operand (mask). All other bits (bits not set in mask) in destination are set to zero.
 <table>
 	<tr>
+		<td><b>S31 S30 S29 S28 S27</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b></b></td>
-		<td><b></b></td>
-		<td><b></b></td>
+		<td><b>S7 S6 S5</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>S4</b></td>
 		<td><b>S3</b></td>
-		<td><b></b></td>
+		<td><b>S2 S1 S0</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 	</tr>
@@ -67,13 +69,13 @@ in the second source operand (mask). All other bits (bits not set in mask) in de
 <table>
 	<tr>
 		<td><b>0</b></td>
-		<td><b></b></td>
+		<td><b>100</b></td>
 		<td><b></b></td>
 		<td colspan=2><b></b></td>
 		<td><b>0</b></td>
-		<td colspan=2><b></b></td>
+		<td colspan=2><b>01</b></td>
 		<td><b></b></td>
-		<td colspan=2><b></b></td>
+		<td colspan=2><b>01</b></td>
 		<td><b></b></td>
 		<td><b>0</b></td>
 		<td colspan=2><b>1</b></td>
@@ -90,13 +92,13 @@ in the second source operand (mask). All other bits (bits not set in mask) in de
 
 <table>
 	<tr>
-		<td colspan=4 rowspan=3><b>S3 0 S2</b></td>
-		<td colspan=3 rowspan=3><b>S2 0 S1</b></td>
-		<td colspan=4 rowspan=3><b>S1 0 0 S0</b></td>
-		<td colspan=4 rowspan=3><b>S0 0 0</b></td>
+		<td colspan=4 rowspan=3><b>0 S2</b></td>
+		<td colspan=3 rowspan=3><b>0 S1</b></td>
+		<td colspan=4 rowspan=3><b>0 0 S0</b></td>
+		<td colspan=4 rowspan=3><b>0 0</b></td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>0 0</td>
 		<td></td>
 		<td>0</td>
 		<td colspan=2>S3</td>
@@ -130,8 +132,8 @@ m← 0, k← 0;
 DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ m] ← TEMP[ k];
-            k ← k+ 1;
             
+            k ← k+ 1;
         FI
         m ← m+ 1;
 OD
@@ -160,4 +162,4 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

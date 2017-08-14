@@ -58,7 +58,7 @@
 	</tr>
 	<tr>
 		<td>6A ib</td>
-		<td>PUSH imm8 I</td>
+		<td>PUSH imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -66,7 +66,7 @@
 	</tr>
 	<tr>
 		<td>68 iw</td>
-		<td>PUSH imm16 I</td>
+		<td>PUSH imm16</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -74,7 +74,7 @@
 	</tr>
 	<tr>
 		<td>68 id</td>
-		<td>PUSH imm32 I</td>
+		<td>PUSH imm32</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -131,6 +131,8 @@
 </table>
 
 \* See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -211,7 +213,7 @@ double-fault exception encounters a third stack-fault exception, and the logical
 See the discussion of the double-fault exception in Chapter 6 of the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 3A.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 For IA-32 processors from the Intel 286 on, the PUSH ESP instruction pushes the value of the ESP register as it
 existed before the instruction was executed. (This is also true for Intel 64 architecture, real-address and virtual-
@@ -279,15 +281,15 @@ None.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -332,4 +334,4 @@ If the LOCK prefix is used.
 If the PUSH is of CS, SS, DS, or ES.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

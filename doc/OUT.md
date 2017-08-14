@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>E6 ib</td>
-		<td>OUT imm8, AL I</td>
+		<td>OUT imm8, AL</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
 		<td>E7 ib</td>
-		<td>OUT imm8, AX I</td>
+		<td>OUT imm8, AX</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>E7 ib</td>
-		<td>OUT imm8, EAX I</td>
+		<td>OUT imm8, EAX</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -59,6 +59,8 @@
 </table>
 
 \* See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -103,7 +105,8 @@ mation on accessing I/O ports in the I/O address space.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
+
 After executing an OUT instruction, the Pentium® processor ensures that the EWBE\# pin has been sampled active
 before it begins to execute the next instruction. (Note that the instruction can be prefetched if EWBE\# is not active,
 but it will not be executed until the EWBE\# pin is sampled active.) Only the Pentium processor family has the
@@ -158,4 +161,4 @@ Same as protected mode exceptions.
 Same as protected mode exceptions.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

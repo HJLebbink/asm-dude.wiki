@@ -9,56 +9,56 @@
 	</tr>
 	<tr>
 		<td>NP 0F 38 05 /r1 PHSUBW mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integers horizontally, pack to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 05 /r PHSUBW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 06 /r PHSUBD mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 32-bit signed integers horizontally, pack to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 06 /r PHSUBD xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Subtract 32-bit signed integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 05 /r VPHSUBW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Subtract 16-bit signed integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 06 /r VPHSUBD xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Subtract 32-bit signed integers horizontally, pack to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 05 /r VPHSUBW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Subtract 16-bit signed integers horizontally, pack to ymm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 06 /r VPHSUBD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Subtract 32-bit signed integers horizontally, pack to ymm1.</td>
@@ -68,6 +68,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -227,4 +229,4 @@ See Exceptions Type 4; additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

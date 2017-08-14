@@ -53,21 +53,21 @@
 		<td>EVEX.128.66.0F3A.WIG 14 /r ib VPEXTRB reg/m8, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Extract a byte integer value from xmm2 at the</td>
 		<td>source byte offset specified by imm8 into reg or m8. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 16 /r ib VPEXTRD r32/m32, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512DQ Extract a dword integer value from xmm2 at the</td>
 		<td>source dword offset specified by imm8 into r32/m32.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 16 /r ib VPEXTRQ r64/m64, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/N.E.2</td>
-		<td></td>
+		<td>AVX512DQ Extract a qword integer value from xmm2 at the</td>
 		<td>source dword offset specified by imm8 into r64/m64.</td>
 	</tr>
 </table>
@@ -75,6 +75,8 @@
 NOTES:
 1. In 64-bit mode, VEX.W1 is ignored for VPEXTRB (similar to legacy REX.W=1 prefix in PEXTRB).
 2. VEX.W/EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 version is used.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -197,4 +199,4 @@ If VEX.L = 1 or EVEX.L’L > 0.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

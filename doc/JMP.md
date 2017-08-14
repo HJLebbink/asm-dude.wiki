@@ -98,6 +98,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -406,8 +408,8 @@ If the segment selector in the destination operand, call gate, task gate, or TSS
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If the segment selector index is outside descriptor table limits.
 <p>\#GP(selector)
+If the segment selector index is outside descriptor table limits.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
 for a conforming-code segment, nonconforming-code segment, call gate, task gate, or task
 state segment.
@@ -422,8 +424,8 @@ If the segment descriptor for the segment selector in a task gate does not indic
 TSS.
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is busy or not available.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
+If a memory operand effective address is outside the SS segment limit.
 <p>\#NP (selector)
 If the code segment being accessed is not present.
 If call gate, task gate, or TSS not present.
@@ -504,4 +506,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

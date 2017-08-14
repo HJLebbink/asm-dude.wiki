@@ -11,7 +11,7 @@
 	<tr>
 		<td>0F 47 /r</td>
 		<td>CMOVA r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if above (CF=0 and ZF=0).</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F 47 /r</td>
 		<td>CMOVA r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if above (CF=0 and ZF=0).</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>REX.W + 0F 47 /r</td>
 		<td>CMOVA r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if above (CF=0 and ZF=0).</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVAE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if above or equal (CF=0).</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVAE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if above or equal (CF=0).</td>
@@ -51,7 +51,7 @@
 	<tr>
 		<td>REX.W + 0F 43 /r</td>
 		<td>CMOVAE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if above or equal (CF=0).</td>
@@ -59,7 +59,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVB r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if below (CF=1).</td>
@@ -67,7 +67,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVB r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if below (CF=1).</td>
@@ -75,7 +75,7 @@
 	<tr>
 		<td>REX.W + 0F 42 /r</td>
 		<td>CMOVB r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if below (CF=1).</td>
@@ -83,7 +83,7 @@
 	<tr>
 		<td>0F 46 /r</td>
 		<td>CMOVBE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if below or equal (CF=1 or ZF=1).</td>
@@ -91,7 +91,7 @@
 	<tr>
 		<td>0F 46 /r</td>
 		<td>CMOVBE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if below or equal (CF=1 or ZF=1).</td>
@@ -99,7 +99,7 @@
 	<tr>
 		<td>REX.W + 0F 46 /r</td>
 		<td>CMOVBE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if below or equal (CF=1 or ZF=1).</td>
@@ -107,7 +107,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVC r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if carry (CF=1).</td>
@@ -115,7 +115,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVC r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if carry (CF=1).</td>
@@ -123,7 +123,7 @@
 	<tr>
 		<td>REX.W + 0F 42 /r</td>
 		<td>CMOVC r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if carry (CF=1).</td>
@@ -131,7 +131,7 @@
 	<tr>
 		<td>0F 44 /r</td>
 		<td>CMOVE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if equal (ZF=1).</td>
@@ -139,7 +139,7 @@
 	<tr>
 		<td>0F 44 /r</td>
 		<td>CMOVE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if equal (ZF=1).</td>
@@ -147,7 +147,7 @@
 	<tr>
 		<td>REX.W + 0F 44 /r</td>
 		<td>CMOVE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if equal (ZF=1).</td>
@@ -155,7 +155,7 @@
 	<tr>
 		<td>0F 4F /r</td>
 		<td>CMOVG r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if greater (ZF=0 and SF=OF).</td>
@@ -163,7 +163,7 @@
 	<tr>
 		<td>0F 4F /r</td>
 		<td>CMOVG r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if greater (ZF=0 and SF=OF).</td>
@@ -171,7 +171,7 @@
 	<tr>
 		<td>REX.W + 0F 4F /r</td>
 		<td>CMOVG r64, r/m64</td>
-		<td></td>
+		<td>RM V/N.E.</td>
 		<td></td>
 		<td>NA</td>
 		<td>Move if greater (ZF=0 and SF=OF).</td>
@@ -179,7 +179,7 @@
 	<tr>
 		<td>0F 4D /r</td>
 		<td>CMOVGE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if greater or equal (SF=OF).</td>
@@ -187,7 +187,7 @@
 	<tr>
 		<td>0F 4D /r</td>
 		<td>CMOVGE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if greater or equal (SF=OF).</td>
@@ -195,7 +195,7 @@
 	<tr>
 		<td>REX.W + 0F 4D /r</td>
 		<td>CMOVGE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if greater or equal (SF=OF).</td>
@@ -203,7 +203,7 @@
 	<tr>
 		<td>0F 4C /r</td>
 		<td>CMOVL r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if less (SF≠ OF).</td>
@@ -211,7 +211,7 @@
 	<tr>
 		<td>0F 4C /r</td>
 		<td>CMOVL r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if less (SF≠ OF).</td>
@@ -219,7 +219,7 @@
 	<tr>
 		<td>REX.W + 0F 4C /r</td>
 		<td>CMOVL r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if less (SF≠ OF).</td>
@@ -227,7 +227,7 @@
 	<tr>
 		<td>0F 4E /r</td>
 		<td>CMOVLE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if less or equal (ZF=1 or SF≠ OF).</td>
@@ -235,7 +235,7 @@
 	<tr>
 		<td>0F 4E /r</td>
 		<td>CMOVLE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if less or equal (ZF=1 or SF≠ OF).</td>
@@ -243,7 +243,7 @@
 	<tr>
 		<td>REX.W + 0F 4E /r</td>
 		<td>CMOVLE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if less or equal (ZF=1 or SF≠ OF).</td>
@@ -251,7 +251,7 @@
 	<tr>
 		<td>0F 46 /r</td>
 		<td>CMOVNA r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not above (CF=1 or ZF=1).</td>
@@ -259,7 +259,7 @@
 	<tr>
 		<td>0F 46 /r</td>
 		<td>CMOVNA r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not above (CF=1 or ZF=1).</td>
@@ -267,7 +267,7 @@
 	<tr>
 		<td>REX.W + 0F 46 /r</td>
 		<td>CMOVNA r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not above (CF=1 or ZF=1).</td>
@@ -275,7 +275,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVNAE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not above or equal (CF=1).</td>
@@ -283,7 +283,7 @@
 	<tr>
 		<td>0F 42 /r</td>
 		<td>CMOVNAE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not above or equal (CF=1).</td>
@@ -291,7 +291,7 @@
 	<tr>
 		<td>REX.W + 0F 42 /r</td>
 		<td>CMOVNAE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not above or equal (CF=1).</td>
@@ -299,7 +299,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVNB r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not below (CF=0).</td>
@@ -307,7 +307,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVNB r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not below (CF=0).</td>
@@ -315,7 +315,7 @@
 	<tr>
 		<td>REX.W + 0F 43 /r</td>
 		<td>CMOVNB r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not below (CF=0).</td>
@@ -323,7 +323,7 @@
 	<tr>
 		<td>0F 47 /r</td>
 		<td>CMOVNBE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not below or equal (CF=0 and ZF=0).</td>
@@ -342,7 +342,7 @@
 	<tr>
 		<td>0F 47 /r</td>
 		<td>CMOVNBE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not below or equal (CF=0 and ZF=0).</td>
@@ -350,7 +350,7 @@
 	<tr>
 		<td>REX.W + 0F 47 /r</td>
 		<td>CMOVNBE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not below or equal (CF=0 and ZF=0).</td>
@@ -358,7 +358,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVNC r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not carry (CF=0).</td>
@@ -366,7 +366,7 @@
 	<tr>
 		<td>0F 43 /r</td>
 		<td>CMOVNC r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not carry (CF=0).</td>
@@ -374,7 +374,7 @@
 	<tr>
 		<td>REX.W + 0F 43 /r</td>
 		<td>CMOVNC r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not carry (CF=0).</td>
@@ -382,7 +382,7 @@
 	<tr>
 		<td>0F 45 /r</td>
 		<td>CMOVNE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not equal (ZF=0).</td>
@@ -390,7 +390,7 @@
 	<tr>
 		<td>0F 45 /r</td>
 		<td>CMOVNE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not equal (ZF=0).</td>
@@ -398,7 +398,7 @@
 	<tr>
 		<td>REX.W + 0F 45 /r</td>
 		<td>CMOVNE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not equal (ZF=0).</td>
@@ -406,7 +406,7 @@
 	<tr>
 		<td>0F 4E /r</td>
 		<td>CMOVNG r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not greater (ZF=1 or SF≠ OF).</td>
@@ -414,7 +414,7 @@
 	<tr>
 		<td>0F 4E /r</td>
 		<td>CMOVNG r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not greater (ZF=1 or SF≠ OF).</td>
@@ -422,7 +422,7 @@
 	<tr>
 		<td>REX.W + 0F 4E /r</td>
 		<td>CMOVNG r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not greater (ZF=1 or SF≠ OF).</td>
@@ -430,7 +430,7 @@
 	<tr>
 		<td>0F 4C /r</td>
 		<td>CMOVNGE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not greater or equal (SF≠ OF).</td>
@@ -438,7 +438,7 @@
 	<tr>
 		<td>0F 4C /r</td>
 		<td>CMOVNGE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not greater or equal (SF≠ OF).</td>
@@ -446,7 +446,7 @@
 	<tr>
 		<td>REX.W + 0F 4C /r</td>
 		<td>CMOVNGE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not greater or equal (SF≠ OF).</td>
@@ -454,7 +454,7 @@
 	<tr>
 		<td>0F 4D /r</td>
 		<td>CMOVNL r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not less (SF=OF).</td>
@@ -462,7 +462,7 @@
 	<tr>
 		<td>0F 4D /r</td>
 		<td>CMOVNL r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not less (SF=OF).</td>
@@ -470,7 +470,7 @@
 	<tr>
 		<td>REX.W + 0F 4D /r</td>
 		<td>CMOVNL r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not less (SF=OF).</td>
@@ -478,7 +478,7 @@
 	<tr>
 		<td>0F 4F /r</td>
 		<td>CMOVNLE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not less or equal (ZF=0 and SF=OF).</td>
@@ -486,7 +486,7 @@
 	<tr>
 		<td>0F 4F /r</td>
 		<td>CMOVNLE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not less or equal (ZF=0 and SF=OF).</td>
@@ -494,7 +494,7 @@
 	<tr>
 		<td>REX.W + 0F 4F /r</td>
 		<td>CMOVNLE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not less or equal (ZF=0 and SF=OF).</td>
@@ -502,7 +502,7 @@
 	<tr>
 		<td>0F 41 /r</td>
 		<td>CMOVNO r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not overflow (OF=0).</td>
@@ -510,7 +510,7 @@
 	<tr>
 		<td>0F 41 /r</td>
 		<td>CMOVNO r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not overflow (OF=0).</td>
@@ -518,7 +518,7 @@
 	<tr>
 		<td>REX.W + 0F 41 /r</td>
 		<td>CMOVNO r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not overflow (OF=0).</td>
@@ -526,7 +526,7 @@
 	<tr>
 		<td>0F 4B /r</td>
 		<td>CMOVNP r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not parity (PF=0).</td>
@@ -534,7 +534,7 @@
 	<tr>
 		<td>0F 4B /r</td>
 		<td>CMOVNP r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not parity (PF=0).</td>
@@ -542,7 +542,7 @@
 	<tr>
 		<td>REX.W + 0F 4B /r</td>
 		<td>CMOVNP r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not parity (PF=0).</td>
@@ -550,7 +550,7 @@
 	<tr>
 		<td>0F 49 /r</td>
 		<td>CMOVNS r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not sign (SF=0).</td>
@@ -558,7 +558,7 @@
 	<tr>
 		<td>0F 49 /r</td>
 		<td>CMOVNS r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not sign (SF=0).</td>
@@ -566,7 +566,7 @@
 	<tr>
 		<td>REX.W + 0F 49 /r</td>
 		<td>CMOVNS r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not sign (SF=0).</td>
@@ -574,7 +574,7 @@
 	<tr>
 		<td>0F 45 /r</td>
 		<td>CMOVNZ r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not zero (ZF=0).</td>
@@ -582,7 +582,7 @@
 	<tr>
 		<td>0F 45 /r</td>
 		<td>CMOVNZ r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if not zero (ZF=0).</td>
@@ -590,7 +590,7 @@
 	<tr>
 		<td>REX.W + 0F 45 /r</td>
 		<td>CMOVNZ r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if not zero (ZF=0).</td>
@@ -598,7 +598,7 @@
 	<tr>
 		<td>0F 40 /r</td>
 		<td>CMOVO r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if overflow (OF=1).</td>
@@ -606,7 +606,7 @@
 	<tr>
 		<td>0F 40 /r</td>
 		<td>CMOVO r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if overflow (OF=1).</td>
@@ -614,7 +614,7 @@
 	<tr>
 		<td>REX.W + 0F 40 /r</td>
 		<td>CMOVO r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if overflow (OF=1).</td>
@@ -622,7 +622,7 @@
 	<tr>
 		<td>0F 4A /r</td>
 		<td>CMOVP r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity (PF=1).</td>
@@ -630,7 +630,7 @@
 	<tr>
 		<td>0F 4A /r</td>
 		<td>CMOVP r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity (PF=1).</td>
@@ -638,7 +638,7 @@
 	<tr>
 		<td>REX.W + 0F 4A /r</td>
 		<td>CMOVP r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if parity (PF=1).</td>
@@ -646,7 +646,7 @@
 	<tr>
 		<td>0F 4A /r</td>
 		<td>CMOVPE r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity even (PF=1).</td>
@@ -654,7 +654,7 @@
 	<tr>
 		<td>0F 4A /r</td>
 		<td>CMOVPE r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity even (PF=1).</td>
@@ -662,7 +662,7 @@
 	<tr>
 		<td>REX.W + 0F 4A /r</td>
 		<td>CMOVPE r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if parity even (PF=1).</td>
@@ -681,7 +681,7 @@
 	<tr>
 		<td>0F 4B /r</td>
 		<td>CMOVPO r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity odd (PF=0).</td>
@@ -689,7 +689,7 @@
 	<tr>
 		<td>0F 4B /r</td>
 		<td>CMOVPO r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if parity odd (PF=0).</td>
@@ -697,7 +697,7 @@
 	<tr>
 		<td>REX.W + 0F 4B /r</td>
 		<td>CMOVPO r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if parity odd (PF=0).</td>
@@ -705,7 +705,7 @@
 	<tr>
 		<td>0F 48 /r</td>
 		<td>CMOVS r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if sign (SF=1).</td>
@@ -713,7 +713,7 @@
 	<tr>
 		<td>0F 48 /r</td>
 		<td>CMOVS r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if sign (SF=1).</td>
@@ -721,7 +721,7 @@
 	<tr>
 		<td>REX.W + 0F 48 /r</td>
 		<td>CMOVS r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if sign (SF=1).</td>
@@ -729,7 +729,7 @@
 	<tr>
 		<td>0F 44 /r</td>
 		<td>CMOVZ r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if zero (ZF=1).</td>
@@ -737,7 +737,7 @@
 	<tr>
 		<td>0F 44 /r</td>
 		<td>CMOVZ r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Move if zero (ZF=1).</td>
@@ -745,13 +745,15 @@
 	<tr>
 		<td>REX.W + 0F 44 /r</td>
 		<td>CMOVZ r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Move if zero (ZF=1).</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -868,4 +870,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:09</i></p>

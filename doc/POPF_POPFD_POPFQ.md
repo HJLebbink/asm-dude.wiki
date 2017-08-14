@@ -34,6 +34,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -105,7 +107,7 @@ Table 4-15.  Effect of POPF/POPFD on the EFLAGS Register
 		<td>21</td>
 		<td>20</td>
 		<td>19</td>
-		<td></td>
+		<td>18 17 16 14 13:12 11</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -121,7 +123,7 @@ Table 4-15.  Effect of POPF/POPFD on the EFLAGS Register
 		<td>0</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>ID VIP VIF AC VM RF NT</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -129,11 +131,11 @@ Table 4-15.  Effect of POPF/POPFD on the EFLAGS Register
 		<td></td>
 		<td></td>
 		<td>IOPL</td>
-		<td></td>
+		<td>OF DF</td>
 		<td></td>
 		<td>IF</td>
 		<td>TF</td>
-		<td></td>
+		<td>SF ZF AF PF</td>
 		<td></td>
 		<td></td>
 		<td></td>
@@ -657,14 +659,14 @@ If IOPL < 3, EFLAGS.VIP = 1, and bit 9 (IF) is set in the FLAGS value on the sta
 If IOPL < 3 and bit 8 (TF) is set in the FLAGS value on the stack.
 If an attempt is made to execute the POPF/POPFD instruction with an operand-size override
 prefix.
-If the top of stack is not within the stack segment.
 <p>\#SS(0)
-If a page fault occurs.
+If the top of stack is not within the stack segment.
 <p>\#PF(fault-code)
-If an unaligned memory reference is made while alignment checking is enabled.
+If a page fault occurs.
 <p>\#AC(0)
-If the LOCK prefix is used.
+If an unaligned memory reference is made while alignment checking is enabled.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
 
@@ -685,4 +687,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

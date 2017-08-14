@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -90,8 +92,8 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
         IF DAZ THEN Src2.fraction ← 0;
         ELSE IF (SRC1 <> QNAN) Set DE; FI;
     FI;
-        (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
     IF 
+        (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
     ELSE IF(SRC1 = QNAN) THEN{TMP[63:0] ← SRC2[63:0]}
     ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-22
     ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-23
@@ -161,4 +163,4 @@ Invalid, Denormal
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

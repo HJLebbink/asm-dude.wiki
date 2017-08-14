@@ -52,6 +52,8 @@ Double-Precision Floating-Point Values
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -124,8 +126,8 @@ IF (EVEX.b = 1) and SRC3 *is a register*
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
-            DEST[63:0] ← RoundFPControl(-(DEST[63:0]*SRC3[63:0]) + SRC2[63:0])
     THEN
+            DEST[63:0] ← RoundFPControl(-(DEST[63:0]*SRC3[63:0]) + SRC2[63:0])
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -147,8 +149,8 @@ IF (EVEX.b = 1) and SRC3 *is a register*
         SET_RM(MXCSR.RM);
 FI;
 IF k1[0] or *no writemask*
-            DEST[63:0] ← RoundFPControl(-(SRC2[63:0]*DEST[63:0]) + SRC3[63:0])
     THEN
+            DEST[63:0] ← RoundFPControl(-(SRC2[63:0]*DEST[63:0]) + SRC3[63:0])
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -222,4 +224,4 @@ VEX-encoded instructions, see Exceptions Type 3.
 EVEX-encoded instructions, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:21</i></p>

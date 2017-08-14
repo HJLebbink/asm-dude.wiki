@@ -3,7 +3,7 @@
 	<tr>
 		<td><b>Opcode</b></td>
 		<td><b>Instruction</b></td>
-		<td><b></b></td>
+		<td><b>64-Bit Mode Compat/</b></td>
 		<td><b>Leg Mode</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -122,13 +122,13 @@ If any part of the operand would lie outside of the effective address space from
 <p>\#NM
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
-If CPUID.01H:ECX.SSE3[bit 0] = 0.
 <p>\#UD
+If CPUID.01H:ECX.SSE3[bit 0] = 0.
 If the LOCK prefix is used.
-For a page fault.
 <p>\#PF(fault-code)
-For unaligned memory reference if the current privilege is 3.
+For a page fault.
 <p>\#AC(0)
+For unaligned memory reference if the current privilege is 3.
 
 ### Compatibility Mode Exceptions
 
@@ -152,4 +152,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

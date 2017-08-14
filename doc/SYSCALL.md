@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -65,8 +67,8 @@ IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
 (* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
     THEN #UD;
 FI;
-                            (* Will contain address of next instruction *)
 RCX ← RIP;
+                            (* Will contain address of next instruction *)
 RIP ← IA32_LSTAR;
 R11 ← RFLAGS;
 RFLAGS ← RFLAGS AND NOT(IA32_FMASK);
@@ -135,4 +137,4 @@ If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

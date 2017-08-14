@@ -10,27 +10,29 @@ Values
 	</tr>
 	<tr>
 		<td>NP 0F 52 /r RSQRTPS xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE</td>
 		<td>Computes the approximate reciprocals of the square roots of the packed single-precision floating-point values in xmm2/m128 and stores the results in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.0F.WIG 52 /r VRSQRTPS xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Computes the approximate reciprocals of the square roots of packed single-precision values in xmm2/mem and stores the results in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.0F.WIG 52 /r VRSQRTPS ymm1, ymm2/m256</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Computes the approximate reciprocals of the square roots of packed single-precision values in ymm2/mem and stores the results in ymm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -128,4 +130,4 @@ See Exceptions Type 4; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

@@ -10,13 +10,15 @@ Integers
 	</tr>
 	<tr>
 		<td>66 0F 2C /r CVTTPD2PI mm, xmm/m128</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Convert two packer double-precision floating- point values from xmm/m128 to two packed signed doubleword integers in mm using truncation.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -72,4 +74,4 @@ See Table 22-4, “Exception Conditions for Legacy SIMD/MMX Instructions with FP
 ment,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:11</i></p>

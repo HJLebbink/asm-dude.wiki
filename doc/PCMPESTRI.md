@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A 61 /r imm8 PCMPESTRI xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>SSE4_2</td>
 		<td>Perform a packed comparison of string data with explicit lengths, generating an index, and storing the result in ECX.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A 61 /r ib VPCMPESTRI xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Perform a packed comparison of string data with explicit lengths, generating an index, and storing the result in ECX.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -68,6 +70,8 @@ SFlag – Set if absolute-value of EAX is < 16 (8), reset otherwise
 OFlag – IntRes2[0]
 AFlag – Reset
 PFlag – Reset
+
+Effective Operand Size
 <table>
 	<tr>
 		<td><b>Operating mode/size</b></td>
@@ -139,4 +143,4 @@ If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

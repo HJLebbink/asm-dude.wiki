@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -109,8 +111,8 @@ MAX(SRC1, SRC2)
 #### VMAXSD (EVEX encoded version)
 ```java
 IF k1[0] or *no writemask*
-            DEST[63:0] ← MAX(SRC1[63:0], SRC2[63:0])
     THEN
+            DEST[63:0] ← MAX(SRC1[63:0], SRC2[63:0])
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -150,4 +152,4 @@ Non-EVEX-encoded instruction, see Exceptions Type 3.
 EVEX-encoded instruction, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

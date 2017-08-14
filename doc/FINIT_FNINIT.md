@@ -40,7 +40,8 @@ either of these instructions, the save EIP points to the instruction that caused
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
+
 When operating a Pentium or Intel486 processor in MS-DOS compatibility mode, it is possible (under unusual
 circumstances) for an FNINIT instruction to be interrupted prior to being executed to handle a pending FPU excep-
 tion. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel®
@@ -95,4 +96,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

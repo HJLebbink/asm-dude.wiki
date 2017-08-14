@@ -25,7 +25,7 @@
 		<td>EVEX.DDS.512.66.0F38.W1 75 /r VPERMI2W zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Permute word integers from two tables in</td>
 		<td>zmm3/m512 and zmm2 using indexes in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -124,6 +124,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -365,4 +367,4 @@ VPERMI2D/Q/PS/PD: See Exceptions Type E4NF.
 VPERMI2W: See Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

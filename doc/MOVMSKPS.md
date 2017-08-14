@@ -9,27 +9,28 @@
 	</tr>
 	<tr>
 		<td>NP 0F 50 /r MOVMSKPS reg, xmm</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE</td>
 		<td>Extract 4-bit sign mask from xmm and store in reg. The upper bits of r32 or r64 are filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.0F.WIG 50 /r VMOVMSKPS reg, xmm2</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Extract 4-bit sign mask from xmm2 and store in reg. The upper bits of r32 or r64 are zeroed.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.0F.WIG 50 /r VMOVMSKPS reg, ymm2</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Extract 8-bit sign mask from ymm2 and store in reg. The upper bits of r32 or r64 are zeroed.</td>
 	</tr>
 </table>
 
+Instruction Operand Encoding1
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -119,4 +120,4 @@ See Exceptions Type 7; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

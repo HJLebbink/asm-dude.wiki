@@ -9,42 +9,42 @@
 	</tr>
 	<tr>
 		<td>F2 0F 38 F0 /r CRC32 r32, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 REX 0F 38 F0 /r CRC32 r32, r/m8*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 0F 38 F1 /r CRC32 r32, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m16.</td>
 	</tr>
 	<tr>
 		<td>F2 0F 38 F1 /r CRC32 r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m32.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 38 F0 /r CRC32 r64, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 38 F1 /r CRC32 r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m64.</td>
@@ -52,6 +52,8 @@
 </table>
 
 \*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -208,4 +210,4 @@ If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

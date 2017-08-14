@@ -9,13 +9,15 @@
 	</tr>
 	<tr>
 		<td>NP 0F F7 /r MASKMOVQ mm1, mm2</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Selectively write bytes from mm1 to memory location using the byte mask in mm2. The default memory location is specified by DS:DI/EDI/RDI.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -97,4 +99,4 @@ See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without
 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

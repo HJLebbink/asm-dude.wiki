@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -133,8 +135,8 @@ If a page fault occurs.
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-If a destination effective address of the Bound Table entry is outside the DS segment limit.
 <p>\#GP(0)
+If a destination effective address of the Bound Table entry is outside the DS segment limit.
 
 1.
 If CPL < 3, the supervisor MAWA (MAWAS) is used; this value is 0. If CPL = 3, the user MAWA (MAWAU) is used; this value is enumer-
@@ -146,10 +148,10 @@ oper’s Manual, Volume 1.
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-If a destination effective address of the Bound Table entry is outside the DS segment limit.
 <p>\#GP(0)
-If a page fault occurs.
+If a destination effective address of the Bound Table entry is outside the DS segment limit.
 <p>\#PF(fault code)
+If a page fault occurs.
 
 ### Compatibility Mode Exceptions
 
@@ -169,4 +171,4 @@ If the memory address (A_BDE or A_BTE) is in a non-canonical form.
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:07</i></p>

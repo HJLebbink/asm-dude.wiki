@@ -86,6 +86,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -189,8 +191,8 @@ unpredictable behavior across different processor generations.
 #### VMOVSS (EVEX.NDS.LIG.F3.0F.W0 11 /r when the source operand is memory and the destination is an XMM register)
 ```java
 IF k1[0] or *no writemask*
-            DEST[31:0] ← SRC[31:0]
     THEN
+            DEST[31:0] ← SRC[31:0]
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -282,4 +284,4 @@ If VEX.vvvv != 1111B.
 EVEX-encoded instruction, see Exceptions Type E10.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

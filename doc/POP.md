@@ -130,6 +130,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -343,21 +345,21 @@ If the DS, ES, FS, or GS register is being loaded and the segment pointed to is 
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
-If the current top of stack is not within the stack segment.
 <p>\#SS(0)
+If the current top of stack is not within the stack segment.
 If a memory operand effective address is outside the SS segment limit.
-If the SS register is being loaded and the segment pointed to is marked not present.
 <p>\#SS(selector)
-If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
+If the SS register is being loaded and the segment pointed to is marked not present.
 <p>\#NP
+If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
 present.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If an unaligned memory reference is made while the current privilege level is 3 and alignment
+If a page fault occurs.
 <p>\#AC(0)
+If an unaligned memory reference is made while the current privilege level is 3 and alignment
 checking is enabled.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -403,4 +405,4 @@ If the FS or GS register is being loaded and the segment pointed to is marked no
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

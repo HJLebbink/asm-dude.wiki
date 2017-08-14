@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -111,15 +113,15 @@ FIXUPIMM_DP (dest[63:0], src1[63:0],tbl3[63:0], imm8 [7:0]){
         POS_INF_TOKEN: j ← 5;
         NEG_VALUE_TOKEN: j ← 6;
         POS_VALUE_TOKEN: j ← 7;
-        ; end source special CASE(tsrc…)
     }
+        ; end source special CASE(tsrc…)
     ; The required response from src3 table is extracted
     token_response[3:0] = tbl3[3+4*j:4*j];
     CASE(token_response[3:0]) {
-                            ; preserve content of DEST
         0000: dest[63:0] ← dest[63:0];  
-                            ; pass through src1 normal input value, denormal as zero
+                            ; preserve content of DEST
         0001: dest[63:0] ← tsrc[63:0];   
+                            ; pass through src1 normal input value, denormal as zero
         0010: dest[63:0] ← QNaN(tsrc[63:0]);
         0011: dest[63:0] ← QNAN_Indefinite;
         0100: dest[63:0] ← -INF;
@@ -134,8 +136,8 @@ FIXUPIMM_DP (dest[63:0], src1[63:0],tbl3[63:0], imm8 [7:0]){
         1101: dest[63:0] ← PI/2;
         1110: dest[63:0] ← MAX_FLOAT;
         1111: dest[63:0] ← -MAX_FLOAT;
-            ; end of token_response CASE
     } 
+            ; end of token_response CASE
     ; The required fault reporting from imm8 is extracted
     ; TOKENs are mutually exclusive and TOKENs priority defines the order.  
     ; Multiple faults related to a single token can occur simultaneously.
@@ -209,4 +211,4 @@ Zero, Invalid
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:20</i></p>

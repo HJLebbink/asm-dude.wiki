@@ -23,6 +23,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -86,23 +88,23 @@ INVPCID_TYPE ← value of register operand;
                             // must be in the range of 0–3
 INVPCID_DESC ← value of memory operand;
 CASE INVPCID_TYPE OF
-                    // individual-address invalidation
     0:
+                    // individual-address invalidation
         PCID ← INVPCID_DESC[11:0];
         L_ADDR ← INVPCID_DESC[127:64];
         Invalidate mappings for L_ADDR associated with PCID except global translations;
         BREAK;
-                    // single PCID invalidation
     1:
+                    // single PCID invalidation
         PCID ← INVPCID_DESC[11:0];
         Invalidate all mappings associated with PCID except global translations;
         BREAK;
-                    // all PCID invalidation including global translations
     2:
+                    // all PCID invalidation including global translations
         Invalidate all mappings for all PCIDs, including global translations;
         BREAK;
-                    // all PCID invalidation retaining global translations
     3:
+                    // all PCID invalidation retaining global translations
         Invalidate all mappings for all PCIDs except global translations;
         BREAK;
 ESAC;
@@ -127,13 +129,13 @@ If an invalid type is specified in the register operand, i.e., INVPCID_TYPE > 3.
 If bits 63:12 of INVPCID_DESC are not all zero.
 If INVPCID_TYPE is either 0 or 1 and INVPCID_DESC[11:0] is not zero.
 If INVPCID_TYPE is 0 and the linear address in INVPCID_DESC[127:64] is not canonical.
-If a page fault occurs in accessing the memory operand.
 <p>\#PF(fault-code)
-If the memory operand effective address is outside the SS segment limit.
+If a page fault occurs in accessing the memory operand.
 <p>\#SS(0)
+If the memory operand effective address is outside the SS segment limit.
 If the SS register contains an unusable segment.
-If if CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 <p>\#UD
+If if CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
@@ -142,8 +144,8 @@ If an invalid type is specified in the register operand, i.e., INVPCID_TYPE > 3.
 If bits 63:12 of INVPCID_DESC are not all zero.
 If INVPCID_TYPE is either 0 or 1 and INVPCID_DESC[11:0] is not zero.
 If INVPCID_TYPE is 0 and the linear address in INVPCID_DESC[127:64] is not canonical.
-If CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 <p>\#UD
+If CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
@@ -175,4 +177,4 @@ If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

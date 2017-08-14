@@ -9,13 +9,15 @@
 	</tr>
 	<tr>
 		<td>NP 0F 70 /r ib PSHUFW mm1, mm2/m64, imm8</td>
-		<td></td>
+		<td>RMI Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Shuffle the words in mm2/m64 based on the encoding in imm8 and store the result in mm1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -75,4 +77,4 @@ See Table 22-7, “Exception Conditions for SIMD/MMX Instructions with Memory Re
 IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

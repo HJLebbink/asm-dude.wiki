@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -81,18 +83,18 @@ If a memory operand effective address is outside the CS, DS, ES, FS, or GS segme
 If the source operand contains a NULL segment selector.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If the source selector points to a segment that is not a TSS or to one for a task that is already
 <p>\#GP(selector)
+If the source selector points to a segment that is not a TSS or to one for a task that is already
 busy.
 If the selector points to LDT or is beyond the GDT limit.
-If the TSS is marked not present.
 <p>\#NP(selector)
-If a memory operand effective address is outside the SS segment limit.
+If the TSS is marked not present.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If the LOCK prefix is used.
+If a page fault occurs.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -129,4 +131,4 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

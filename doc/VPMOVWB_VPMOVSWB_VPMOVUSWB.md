@@ -53,25 +53,27 @@
 		<td>EVEX.512.F3.0F38.W0 30 /r VPMOVWB ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Converts 32 packed word integers from zmm2 into</td>
 		<td>32 packed bytes in ymm1/m256 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 20 /r VPMOVSWB ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Converts 32 packed signed word integers from zmm2</td>
 		<td>into 32 packed signed bytes in ymm1/m256 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 10 /r VPMOVUSWB ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Converts 32 packed unsigned word integers from</td>
 		<td>zmm2 into 32 packed unsigned bytes in ymm1/m256 using unsigned saturation under writemask k1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -260,4 +262,4 @@ EVEX-encoded instruction, see Exceptions Type E6NF
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

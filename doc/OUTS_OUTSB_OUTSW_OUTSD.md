@@ -61,6 +61,8 @@
 \* See IA-32 Architecture Compatibility section below.
 \*\* In 64-bit mode, only 64-bit (RSI) and 32-bit (ESI) address sizes are supported. In non-64-bit mode, only 32-bit (ESI) and 16-bit (SI)
 address sizes are supported.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -116,7 +118,7 @@ In 64-bit mode, the default operand size is 32 bits; operand size is not promote
 mode, the default address size is 64 bits, and 64-bit address is specified using RSI by default. 32-bit address using
 ESI is support using the prefix 67H, but 16-bit address is not supported in 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 After executing an OUTS, OUTSB, OUTSW, or OUTSD instruction, the Pentium processor ensures that the EWBE\#
 pin has been sampled active before it begins to execute the next instruction. (Note that the instruction can be
@@ -222,13 +224,13 @@ corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If a memory operand effective address is outside the limit of the CS, DS, ES, FS, or GS
 segment.
 If the segment register contains a NULL segment selector.
-If a page fault occurs.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -271,4 +273,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

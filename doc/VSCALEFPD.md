@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -124,7 +126,7 @@ Table 5-40. \VSCALEFPD/SD/PS/SS Special Cases
 	</tr>
 	<tr>
 		<td></td>
-		<td></td>
+		<td>Denorm/Norm QNaN(Src2)</td>
 		<td></td>
 		<td>±INF (Src1 sign)</td>
 		<td>±0 (Src1 sign)</td>
@@ -215,4 +217,4 @@ Denormal is not reported for Src2.
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

@@ -19,6 +19,8 @@
 </table>
 
 \* See the IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -57,7 +59,7 @@ Volume 3A.
 This instruction’s operation is the same in all non-64-bit modes. It also operates the same in 64-bit mode, except
 if the memory address is in non-canonical form. In this case, INVLPG is the same as a NOP.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 The INVLPG instruction is implementation dependent, and its function may be implemented differently on different
 families of Intel 64 or IA-32 processors. This instruction is not supported on IA-32 processors earlier than the
@@ -105,4 +107,4 @@ Operand is a register.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

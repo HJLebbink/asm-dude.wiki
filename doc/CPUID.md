@@ -18,6 +18,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -439,31 +441,31 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td colspan=2>Extended Function CPUID Information</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000000H EAX</td>
 		<td>EBX ECX EDX Maximum Input Value for Extended Function CPUID Information. Reserved. Reserved. Reserved.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000001H EAX</td>
 		<td>EBX ECX EDX Extended Processor Signature and Feature Bits. Reserved. Bit 00: LAHF/SAHF available in 64-bit mode. Bits 04 - 01: Reserved. Bit 05: LZCNT. Bits 07 - 06: Reserved. Bit 08: PREFETCHW. Bits 31 - 09: Reserved. Bits 10 - 00: Reserved. Bit 11: SYSCALL/SYSRET available in 64-bit mode. Bits 19 - 12: Reserved = 0. Bit 20: Execute Disable Bit available. Bits 25 - 21: Reserved = 0. Bit 26: 1-GByte pages are available if 1. Bit 27: RDTSCP and IA32_TSC_AUX are available if 1. Bit 28: Reserved = 0. Bit 29: Intel® 64 Architecture available if 1. Bits 31 - 30: Reserved = 0.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000002H EAX</td>
 		<td>EBX ECX EDX Processor Brand String. Processor Brand String Continued. Processor Brand String Continued. Processor Brand String Continued.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000003H EAX</td>
 		<td>EBX ECX EDX Processor Brand String Continued. Processor Brand String Continued. Processor Brand String Continued. Processor Brand String Continued.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000004H EAX</td>
 		<td>EBX ECX EDX Processor Brand String Continued. Processor Brand String Continued. Processor Brand String Continued. Processor Brand String Continued.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000005H EAX</td>
 		<td>EBX ECX EDX Reserved = 0. Reserved = 0. Reserved = 0. Reserved = 0.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000006H EAX</td>
 		<td>EBX ECX EDX Reserved = 0. Reserved = 0. Bits 07 - 00: Cache Line size in bytes. Bits 11 - 08: Reserved. Bits 15 - 12: L2 Associativity field *. Bits 31 - 16: Cache size in 1K units. Reserved = 0.</td>
 	</tr>
 </table>
@@ -479,11 +481,11 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td>NOTES: * L2 associativity field encodings: 00H - Disabled. 01H - Direct mapped. 02H - 2-way. 04H - 4-way. 06H - 8-way. 08H - 16-way. 0FH - Fully associative.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000007H EAX</td>
 		<td>Reserved = 0. Reserved = 0. Reserved = 0. Bits 07 - 00: Reserved = 0. Bit 08: Invariant TSC available if 1. Bits 31 - 09: Reserved = 0. EBX ECX EDX</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>80000008H EAX</td>
 		<td>Linear/Physical Address size. Bits 07 - 00: #Physical Address Bits*. Bits 15 - 08: #Linear Address Bits. Bits 31 - 16: Reserved = 0. Reserved = 0. Reserved = 0. Reserved = 0. EBX ECX EDX NOTES: *  If CPUID.80000008H:EAX[7:0] is supported, the maximum physical address number supported should come from this field.</td>
 	</tr>
 </table>
@@ -796,7 +798,7 @@ Figure 3-8.  Feature Information Returned in the EDX Register
 Table 3-11.  More on Feature Information Returned in the EDX Register
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>Bit #  Mnemonic  Description</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 	</tr>
@@ -861,7 +863,7 @@ Table 3-11.  More on Feature Information Returned in the EDX Register
 		<td>SYSENTER and SYSEXIT Instructions. The SYSENTER and SYSEXIT and associated MSRs are supported.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>12  MTRR</td>
 		<td></td>
 		<td>Memory Type Range Registers. MTRRs are supported. The MTRRcap MSR contains feature bits that describe what memory types are supported, how many variable MTRRs are supported, and whether fixed MTRRs are supported.</td>
 	</tr>
@@ -871,7 +873,7 @@ Table 3-11.  More on Feature Information Returned in the EDX Register
 		<td>Page Global Bit. The global bit is supported in paging-structure entries that map a page, indicating TLB entries that are common to different processes and need not be flushed. The CR4.PGE bit controls this feature.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>14  MCA</td>
 		<td></td>
 		<td>Machine Check Architecture. A value of 1 indicates the Machine Check Architecture of reporting machine errors is supported. The MCG_CAP MSR contains feature bits describing how many banks of error reporting MSRs are supported.</td>
 	</tr>
@@ -910,7 +912,7 @@ Table 3-11.  More on Feature Information Returned in the EDX Register
 Table 3-11.  More on Feature Information Returned in the EDX Register (Contd.)
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>Bit #  Mnemonic  Description</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 	</tr>
@@ -925,7 +927,7 @@ Table 3-11.  More on Feature Information Returned in the EDX Register (Contd.)
 		<td>Thermal Monitor and Software Controlled Clock Facilities. The processor implements internal MSRs that allow processor temperature to be monitored and processor performance to be modulated in predefined duty cycles under software control.</td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>23  MMX</td>
 		<td></td>
 		<td>Intel MMX Technology. The processor supports the Intel MMX technology.</td>
 	</tr>
@@ -1564,12 +1566,12 @@ Table 3-12.  Encoding of CPUID Leaf 2 Descriptors  (Contd.)
 	</tr>
 	<tr>
 		<td>F0H</td>
-		<td></td>
+		<td>Prefetch 64-Byte prefetching</td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>F1H</td>
-		<td></td>
+		<td>Prefetch 128-Byte prefetching</td>
 		<td></td>
 	</tr>
 	<tr>
@@ -1787,7 +1789,7 @@ Table 3-13.  Processor Brand String Returned with Pentium 4 Processor
 	</tr>
 	<tr>
 		<td>80000002H</td>
-		<td>EAX = 20202020H EBX = 20202020H ECX = 20202020H EDX = 6E492020H “ “ “</td>
+		<td>EAX = 20202020H EBX = 20202020H ECX = 20202020H EDX = 6E492020H</td>
 		<td>” “ ” “ “ ” “nI  ”</td>
 	</tr>
 	<tr>
@@ -1926,7 +1928,8 @@ Table 3-14.  Mapping of Brand Indices; and Intel 64 and IA-32 Processor Brand St
 NOTES:
 1. Indicates versions of these processors that were introduced after the Pentium III
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
+
 CPUID is not supported in early models of the Intel486 processor or in any IA-32 processor earlier than the
 Intel486 processor.
 
@@ -2199,4 +2202,4 @@ In earlier IA-32 processors that do not support the CPUID instruction, execution
 tion results in an invalid opcode (<p>\#UD) exception being generated.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

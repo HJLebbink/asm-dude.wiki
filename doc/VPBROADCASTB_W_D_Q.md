@@ -25,7 +25,7 @@
 		<td>EVEX.512.66.0F38.W0 7A /r VPBROADCASTB zmm1 {k1}{z}, reg</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Broadcast an 8-bit value from a GPR to all bytes in the</td>
 		<td>512-bit destination subject to writemask k1.</td>
 	</tr>
 	<tr>
@@ -46,7 +46,7 @@
 		<td>EVEX.512.66.0F38.W0 7B /r VPBROADCASTW zmm1 {k1}{z}, reg</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Broadcast a 16-bit value from a GPR to all words in the</td>
 		<td>512-bit destination subject to writemask k1.</td>
 	</tr>
 	<tr>
@@ -95,6 +95,8 @@
 
 NOTES:
 1. EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 version is used.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -233,4 +235,4 @@ EVEX-encoded instructions, see Exceptions Type E7NM.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

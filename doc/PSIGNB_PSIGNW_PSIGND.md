@@ -9,84 +9,84 @@
 	</tr>
 	<tr>
 		<td>NP 0F 38 08 /r1 PSIGNB mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed byte integers in mm1 depending on the corresponding sign in mm2/m64.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 08 /r PSIGNB xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed byte integers in xmm1 depending on the corresponding sign in xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 09 /r1 PSIGNW mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed word integers in mm1 depending on the corresponding sign in mm2/m128.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 09 /r PSIGNW xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed word integers in xmm1 depending on the corresponding sign in xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>NP 0F 38 0A /r1 PSIGND mm1, mm2/m64</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed doubleword integers in mm1 depending on the corresponding sign in mm2/m128.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 0A /r PSIGND xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSSE3</td>
 		<td>Negate/zero/preserve packed doubleword integers in xmm1 depending on the corresponding sign in xmm2/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 08 /r VPSIGNB xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Negate/zero/preserve packed byte integers in xmm2 depending on the corresponding sign in xmm3/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 09 /r VPSIGNW xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Negate/zero/preserve packed word integers in xmm2 depending on the corresponding sign in xmm3/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 0A /r VPSIGND xmm1, xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Negate/zero/preserve packed doubleword integers in xmm2 depending on the corresponding sign in xmm3/m128.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 08 /r VPSIGNB ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Negate packed byte integers in ymm2 if the corresponding sign in ymm3/m256 is less than zero.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 09 /r VPSIGNW ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Negate packed 16-bit integers in ymm2 if the corresponding sign in ymm3/m256 is less than zero.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 0A /r VPSIGND ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Negate packed doubleword integers in ymm2 if the corresponding sign in ymm3/m256 is less than zero.</td>
@@ -96,6 +96,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -302,4 +304,4 @@ See Exceptions Type 4; additionally
 If VEX.L = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

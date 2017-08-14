@@ -51,7 +51,7 @@ either of these instructions, the save EIP points to the instruction that caused
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 For Intel math coprocessors and FPUs prior to the Intel Pentium processor, an FWAIT instruction should be
 executed before attempting to read from the memory image stored with a prior FSAVE/FNSAVE instruction. This
@@ -104,17 +104,17 @@ If destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#NM
-If a page fault occurs.
+CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -162,4 +162,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

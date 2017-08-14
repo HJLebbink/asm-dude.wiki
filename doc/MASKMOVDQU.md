@@ -9,20 +9,21 @@
 	</tr>
 	<tr>
 		<td>66 0F F7 /r MASKMOVDQU xmm1, xmm2</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE2</td>
 		<td>Selectively write bytes from xmm1 to memory location using the byte mask in xmm2. The default memory location is specified by DS:DI/EDI/RDI.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG F7 /r VMASKMOVDQU xmm1, xmm2</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Selectively write bytes from xmm1 to memory location using the byte mask in xmm2. The default memory location is specified by DS:DI/EDI/RDI.</td>
 	</tr>
 </table>
 
+Instruction Operand Encoding1
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -109,4 +110,4 @@ If VEX.L= 1
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

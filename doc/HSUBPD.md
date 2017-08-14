@@ -9,27 +9,29 @@
 	</tr>
 	<tr>
 		<td>66 0F 7D /r HSUBPD xmm1, xmm2/m128</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE3</td>
 		<td>Horizontal subtract packed double-precision floating-point values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 7D /r VHSUBPD xmm1,xmm2, xmm3/m128</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Horizontal subtract packed double-precision floating-point values from xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 7D /r VHSUBPD ymm1, ymm2, ymm3/m256</td>
-		<td></td>
+		<td>RVM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Horizontal subtract packed double-precision floating-point values from ymm2 and ymm3/mem.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -171,4 +173,4 @@ Overflow, Underflow, Invalid, Precision, Denormal
 See Exceptions Type 2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>

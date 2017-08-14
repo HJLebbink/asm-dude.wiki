@@ -26,6 +26,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -133,28 +135,28 @@ IF operand size is 64-bit
     ELSE
             (* return to protected mode or compatibility mode *)
         CS.L ← 0;
-                            (* 32-bit code segment*)
         CS.D ← 1;
+                            (* 32-bit code segment*)
 FI;
-                            (* 4-KByte granularity *)
 CS.G ← 1;
+                            (* 4-KByte granularity *)
 CPL ← 3;
-                            (* SS just above CS *)
 SS.Selector ← CS.Selector + 8;
+                            (* SS just above CS *)
 (* Set rest of SS to a fixed value *)
-                            (* Flat segment *)
 SS.Base ← 0;
-                            (* With 4-KByte granularity, implies a 4-GByte limit *)
+                            (* Flat segment *)
 SS.Limit ← FFFFFH;
-                            (* Read/write data, accessed *)
+                            (* With 4-KByte granularity, implies a 4-GByte limit *)
 SS.Type ← 3;
+                            (* Read/write data, accessed *)
 SS.S ← 1;
 SS.DPL ← 3;
 SS.P ← 1;
-                            (* 32-bit stack segment*)
 SS.B ← 1;
-                            (* 4-KByte granularity *)
+                            (* 32-bit stack segment*)
 SS.G ← 1;
+                            (* 4-KByte granularity *)
 ```
 ### Flags Affected
 None.
@@ -165,8 +167,8 @@ None.
 If IA32_SYSENTER_CS[15:2] = 0.
 If CPL ≠ 0.
 
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 <p>\#GP
@@ -194,4 +196,4 @@ If RCX or RDX contains a non-canonical address.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

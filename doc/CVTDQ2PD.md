@@ -52,6 +52,8 @@ Values
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -117,6 +119,7 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions wi
 		<td>X3</td>
 		<td></td>
 		<td>X2</td>
+		<td colspan=2>X1</td>
 		<td colspan=2>X0</td>
 	</tr>
 	<tr>
@@ -217,4 +220,4 @@ EVEX-encoded instructions, see Exceptions Type E5.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:10</i></p>

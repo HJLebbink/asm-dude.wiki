@@ -113,14 +113,14 @@
 		<td>Interleave low-order quadword from ymm2 and ymm3/m256 into ymm1 register.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 60 /r VPUNPCKLBW xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG 60 /r VPUNPCKLBW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Interleave low-order bytes from xmm2 and xmm3/m128 into xmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG 61 /r VPUNPCKLWD xmm1 {k1}{z}, xmm2, xmm3/m128 C</td>
+		<td>EVEX.NDS.128.66.0F.WIG 61 /r VPUNPCKLWD xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
@@ -144,14 +144,14 @@
 
 <table>
 	<tr>
-		<td><b>EVEX.NDS.256.66.0F.WIG 60 /r VPUNPCKLBW ymm1 {k1}{z}, ymm2, ymm3/m256 C</b></td>
+		<td><b>EVEX.NDS.256.66.0F.WIG 60 /r VPUNPCKLBW ymm1 {k1}{z}, ymm2, ymm3/m256</b></td>
 		<td><b>C</b></td>
 		<td><b>V/V</b></td>
 		<td><b>AVX512VL AVX512BW</b></td>
 		<td><b>Interleave low-order bytes from ymm2 and ymm3/m256 into ymm1 register subject to write mask k1.</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG 61 /r VPUNPCKLWD ymm1 {k1}{z}, ymm2, ymm3/m256 C</td>
+		<td>EVEX.NDS.256.66.0F.WIG 61 /r VPUNPCKLWD ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
@@ -172,17 +172,17 @@
 		<td>Interleave low-order quadword from ymm2 and ymm3/m256/m64bcst into ymm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 60/r VPUNPCKLBW zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>EVEX.NDS.512.66.0F.WIG 60/r VPUNPCKLBW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Interleave low-order bytes from zmm2 and</td>
 		<td>zmm3/m512 into zmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG 61/r VPUNPCKLWD zmm1 {k1}{z}, zmm2, zmm3/m512 C</td>
+		<td>EVEX.NDS.512.66.0F.WIG 61/r VPUNPCKLWD zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Interleave low-order words from zmm2 and</td>
 		<td>zmm3/m512 into zmm1 register subject to write mask k1.</td>
 	</tr>
 	<tr>
@@ -204,6 +204,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -254,37 +256,28 @@ tion operand (first operand) and source operand (second operand) into the destin
 shows the unpack operation for bytes in 64-bit operands.). The high-order data elements are ignored.
 <table>
 	<tr>
-		<td colspan=28 rowspan=5><b>SRC Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0 X7 X6 X5 X4 X3 X2 X1 X0 DEST DEST Y3 X3 Y2 X2 Y1 X1 Y0 X0</b></td>
+		<td colspan=28 rowspan=4><b>SRC Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0 X7 X6 X5 X4 X3 X2 X1 X0 DEST DEST Y3 X3 Y2 X2 Y1 X1 Y0 X0</b></td>
 	</tr>
 	<tr>
-		<td></td>
+		<td>Y7 Y6 Y5</td>
 		<td></td>
 		<td></td>
 		<td>Y4</td>
-		<td></td>
+		<td>Y3 Y2 Y1</td>
 		<td></td>
 		<td></td>
 		<td colspan=2>Y0</td>
-		<td colspan=2></td>
+		<td colspan=2 rowspan=2></td>
+		<td colspan=2>X7 X6 X5</td>
 		<td colspan=2></td>
 		<td colspan=2></td>
 		<td colspan=2>X4</td>
-		<td colspan=2></td>
+		<td colspan=2>X3 X2 X1</td>
 		<td colspan=2></td>
 		<td colspan=2></td>
 		<td>X0</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td colspan=2>Y3</td>
-		<td colspan=2>X3</td>
-		<td colspan=2>Y2</td>
-		<td colspan=2>X2</td>
-		<td colspan=2>Y1</td>
-		<td colspan=2></td>
-		<td colspan=2></td>
-		<td colspan=2>X0</td>
 	</tr>
 	<tr>
 	</tr>
@@ -303,19 +296,19 @@ Figure 4-22.  PUNPCKLBW Instruction Operation Using 64-bit Operands
 0
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>Y7 Y6 Y5</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>Y4</b></td>
-		<td><b></b></td>
+		<td><b>Y3 Y2 Y1</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>Y0</b></td>
-		<td><b></b></td>
+		<td><b>X7 X6 X5</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>X4</b></td>
-		<td><b></b></td>
+		<td><b>X3 X2 X1</b></td>
 		<td><b></b></td>
 		<td><b></b></td>
 		<td><b>X0</b></td>
@@ -329,7 +322,7 @@ Figure 4-22.  PUNPCKLBW Instruction Operation Using 64-bit Operands
 		<td><b>Y4</b></td>
 		<td><b>X4</b></td>
 		<td><b>Y1</b></td>
-		<td><b></b></td>
+		<td><b>X1 Y0</b></td>
 		<td><b></b></td>
 		<td><b>X0</b></td>
 	</tr>
@@ -760,4 +753,4 @@ EVEX-encoded VPUNPCKLDQ/QDQ, see Exceptions Type E4NF.
 EVEX-encoded VPUNPCKLBW/WD, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

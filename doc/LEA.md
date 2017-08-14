@@ -11,7 +11,7 @@
 	<tr>
 		<td>8D /r</td>
 		<td>LEA r16,m</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Store effective address for m in register r16.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>8D /r</td>
 		<td>LEA r32,m</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Store effective address for m in register r32.</td>
@@ -27,13 +27,15 @@
 	<tr>
 		<td>REX.W + 8D /r</td>
 		<td>LEA r64,m</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Store effective address for m in register r64.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -198,4 +200,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

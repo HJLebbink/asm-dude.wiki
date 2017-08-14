@@ -189,14 +189,14 @@
 		<td>EVEX.NDS.512.66.0F.WIG FC /r VPADDB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Add packed byte integers from zmm2, and</td>
 		<td>zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG FD /r VPADDW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Add packed word integers from zmm2, and</td>
 		<td>zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -218,6 +218,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -556,4 +558,4 @@ EVEX-encoded VPADDD/Q, see Exceptions Type E4.
 EVEX-encoded VPADDB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

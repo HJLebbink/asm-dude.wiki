@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A 63 /r imm8 PCMPISTRI xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE4_2</td>
 		<td>Perform a packed comparison of string data with implicit lengths, generating an index, and storing the result in ECX.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.WIG 63 /r ib VPCMPISTRI xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Perform a packed comparison of string data with implicit lengths, generating an index, and storing the result in ECX.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -123,4 +125,4 @@ If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

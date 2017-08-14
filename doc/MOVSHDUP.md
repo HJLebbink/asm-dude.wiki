@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -96,7 +98,7 @@ EVEX encoded version: The destination operand is updated at 32-bit granularity a
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 <table>
 	<tr>
-		<td colspan=10 rowspan=5><b>SRC X7 X6 X5 X4 X3 X2 X1 X0 DEST X7 X7 X5 X5 X3 X3 X1 X1</b></td>
+		<td colspan=10 rowspan=4><b>SRC X7 X6 X5 X4 X3 X2 X1 X0 DEST X7 X7 X5 X5 X3 X3 X1 X1</b></td>
 	</tr>
 	<tr>
 		<td>X7</td>
@@ -109,16 +111,6 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 		<td>X0</td>
 	</tr>
 	<tr>
-	</tr>
-	<tr>
-		<td>X7</td>
-		<td>X7</td>
-		<td>X5</td>
-		<td>X5</td>
-		<td>X3</td>
-		<td>X3</td>
-		<td>X1</td>
-		<td>X1</td>
 	</tr>
 	<tr>
 	</tr>
@@ -219,4 +211,4 @@ EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>

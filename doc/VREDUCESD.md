@@ -16,6 +16,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -82,8 +84,8 @@ ReduceArgumentDP(SRC[63:0], imm8[7:0])
 #### VREDUCESD
 ```java
 IF k1[0] or *no writemask*
-            DEST[63:0] ← ReduceArgumentDP(SRC2[63:0], imm8[7:0])
     THEN
+            DEST[63:0] ← ReduceArgumentDP(SRC2[63:0], imm8[7:0])
     ELSE 
         IF *merging-masking*
                             ; merging-masking
@@ -112,4 +114,4 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

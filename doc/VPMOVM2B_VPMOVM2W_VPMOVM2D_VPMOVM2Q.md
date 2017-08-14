@@ -26,7 +26,7 @@ Register
 		<td>EVEX.512.F3.0F38.W0 28 /r VPMOVM2B zmm1, k1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Sets each byte in ZMM1 to all 1’s or all 0’s based on the value</td>
 		<td>of the corresponding bit in k1.</td>
 	</tr>
 	<tr>
@@ -47,7 +47,7 @@ Register
 		<td>EVEX.512.F3.0F38.W1 28 /r VPMOVM2W zmm1, k1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Sets each word in ZMM1 to all 1’s or all 0’s based on the value</td>
 		<td>of the corresponding bit in k1.</td>
 	</tr>
 	<tr>
@@ -94,6 +94,8 @@ Register
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -204,4 +206,4 @@ EVEX-encoded instruction, see Exceptions Type E7NM
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>

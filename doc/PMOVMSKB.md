@@ -9,28 +9,28 @@
 	</tr>
 	<tr>
 		<td>NP 0F D7 /r1 PMOVMSKB reg, mm</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE</td>
 		<td>Move a byte mask of mm to reg. The upper bits of r32 or r64 are zeroed</td>
 	</tr>
 	<tr>
 		<td>66 0F D7 /r PMOVMSKB reg, xmm</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>SSE2</td>
 		<td>Move a byte mask of xmm to reg. The upper bits of r32 or r64 are zeroed</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG D7 /r VPMOVMSKB reg, xmm1</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Move a byte mask of xmm1 to reg. The upper bits of r32 or r64 are filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F.WIG D7 /r VPMOVMSKB reg, ymm1</td>
-		<td></td>
+		<td>RM V/V</td>
 		<td></td>
 		<td>AVX2</td>
 		<td>Move a 32-bit mask of ymm1 to reg. The upper bits of r64 are filled with zeros.</td>
@@ -40,6 +40,8 @@
 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -149,4 +151,4 @@ See Exceptions Type 7; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

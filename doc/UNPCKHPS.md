@@ -51,6 +51,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -105,7 +107,7 @@ VEX.256 encoded version: The second source operand is an YMM register or an 256-
 source operand and destination operands are YMM registers.
 <table>
 	<tr>
-		<td colspan=10 rowspan=8><b>SRC1 X7 SRC2 Y7 DEST Y7 X6 Y6 X7 X5 Y5 Y6 X4 Y4 X6 X3 Y3 Y3 X2 Y2 X3 X1 Y1 Y2 X0 Y0 X2</b></td>
+		<td colspan=10 rowspan=7><b>SRC1 X7 SRC2 Y7 DEST Y7 X6 Y6 X7 X5 Y5 Y6 X4 Y4 X6 X3 Y3 Y3 X2 Y2 X3 X1 Y1 Y2 X0 Y0 X2</b></td>
 	</tr>
 	<tr>
 		<td>X7</td>
@@ -132,16 +134,14 @@ source operand and destination operands are YMM registers.
 	<tr>
 	</tr>
 	<tr>
-		<td rowspan=2>Y7</td>
-		<td rowspan=2>X7</td>
-		<td rowspan=2>Y6</td>
-		<td rowspan=2>X6</td>
-		<td rowspan=2>Y3</td>
-		<td rowspan=2>X3</td>
-		<td rowspan=2>Y2</td>
-		<td rowspan=2>X2</td>
-	</tr>
-	<tr>
+		<td>Y7</td>
+		<td>X7</td>
+		<td>Y6</td>
+		<td>X6</td>
+		<td>Y3</td>
+		<td>X3</td>
+		<td>Y2</td>
+		<td>X2</td>
 	</tr>
 	<tr>
 	</tr>
@@ -302,4 +302,4 @@ Non-EVEX-encoded instructions, see Exceptions Type 4.
 EVEX-encoded instructions, see Exceptions Type E4NF.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

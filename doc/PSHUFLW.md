@@ -46,11 +46,13 @@
 		<td>EVEX.512.F2.0F.WIG 70 /r ib VPSHUFLW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Shuffle the low words in zmm2/m512 based on</td>
 		<td>the encoding in imm8 and store the result in zmm1 under write mask k1.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -217,4 +219,4 @@ EVEX-encoded instruction, see Exceptions Type E4NF.nb
 If VEX.vvvv != 1111B, or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>

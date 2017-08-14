@@ -93,6 +93,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -146,8 +148,8 @@ FOR j ← 0 TO KL-1
     i ← j*8
     IF MaskBit(j) OR *no writemask*
         THEN 
-             DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] == 0)? 1 : 0
   
+             DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] == 0)? 1 : 0
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
@@ -160,8 +162,8 @@ FOR j ← 0 TO KL-1
     i ← j*16
     IF MaskBit(j) OR *no writemask*
         THEN 
-            DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] == 0)? 1 : 0
    
+            DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] == 0)? 1 : 0
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
@@ -175,9 +177,9 @@ FOR j ← 0 TO KL-1
     IF MaskBit(j) OR *no writemask*
         THEN 
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
+  
              
                 THEN DEST[i+31:i] ← (SRC1[i+31:i] BITWISE AND SRC2[31:0] == 0)? 1 : 0
-  
                 ELSE DEST[j] ← (SRC1[i+31:i] BITWISE AND SRC2[i+31:i] == 0)? 1 : 0
             FI
         ELSE DEST[j] ← 0; zeroing masking only
@@ -238,4 +240,4 @@ VPTESTNMD/VPTESTNMQ: See Exceptions Type E4.
 VPTESTNMB/VPTESTNMW: See Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

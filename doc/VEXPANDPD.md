@@ -30,7 +30,8 @@
 	</tr>
 </table>
 
-Instruction Operand Encoding
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -119,4 +120,4 @@ See Exceptions Type E4.nb.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:20</i></p>

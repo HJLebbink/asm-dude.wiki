@@ -19,7 +19,7 @@
 	<tr>
 		<td>0F B9 /r</td>
 		<td>UD1 r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Raise invalid opcode exception.</td>
@@ -34,6 +34,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -85,4 +87,4 @@ None.
 Raises an invalid opcode exception in all operating modes.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>

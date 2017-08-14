@@ -84,18 +84,18 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 C1 ← sign bit of ST; (* 0 for positive, 1 for negative *)
 CASE (class of value or number in ST(0)) OF
     Unsupported:C3, C2, C0 ← 000;
-                C3, C2, C0 ← 001;
     NaN:
-                C3, C2, C0 ← 010;
+                C3, C2, C0 ← 001;
     Normal:
-                C3, C2, C0 ← 011;
+                C3, C2, C0 ← 010;
     Infinity:
-                C3, C2, C0 ← 100;
+                C3, C2, C0 ← 011;
     Zero:
-                C3, C2, C0 ← 101;
+                C3, C2, C0 ← 100;
     Empty:
-                C3, C2, C0 ← 110;
+                C3, C2, C0 ← 101;
     Denormal:
+                C3, C2, C0 ← 110;
 ESAC;
 ```
 ### FPU Flags Affected
@@ -134,4 +134,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

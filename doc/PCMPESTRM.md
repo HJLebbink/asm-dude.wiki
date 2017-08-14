@@ -9,20 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A 60 /r imm8 PCMPESTRM xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>SSE4_2</td>
 		<td>Perform a packed comparison of string data with explicit lengths, generating a mask, and storing the result in XMM0.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A 60 /r ib VPCMPESTRM xmm1, xmm2/m128, imm8</td>
-		<td></td>
+		<td>RMI V/V</td>
 		<td></td>
 		<td>AVX</td>
 		<td>Perform a packed comparison of string data with explicit lengths, generating a mask, and storing the result in XMM0.</td>
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -144,4 +146,4 @@ If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

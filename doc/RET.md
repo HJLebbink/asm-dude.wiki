@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>C2 iw</td>
-		<td>RET imm16 I</td>
+		<td>RET imm16</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>CA iw</td>
-		<td>RET imm16 I</td>
+		<td>RET imm16</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -42,6 +42,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -562,8 +564,8 @@ If the stack segment selector is NULL going back to compatibility mode.
 If the stack segment selector is NULL going back to CPL3 64-bit mode.
 If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 64-bit mode.
 If the return code segment selector is NULL.
-If the proposed segment descriptor for a code segment does not indicate it is a code segment.
 <p>\#GP(selector)
+If the proposed segment descriptor for a code segment does not indicate it is a code segment.
 If the proposed new code segment descriptor has both the D-bit and L-bit set.
 If the DPL for a nonconforming-code segment is not equal to the RPL of the code segment
 selector.
@@ -576,16 +578,16 @@ If the stack segment is not a writable data segment.
 If the stack segment descriptor DPL is not equal to the RPL of the return code segment
 selector.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
-If an attempt to pop a value off the stack violates the SS limit.
 <p>\#SS(0)
+If an attempt to pop a value off the stack violates the SS limit.
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
-If the return code or stack segment is not present.
 <p>\#NP(selector)
-If a page fault occurs.
+If the return code or stack segment is not present.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

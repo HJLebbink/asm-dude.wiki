@@ -24,6 +24,8 @@
 </table>
 
 \*See IA-32 Architecture Compatibility section below.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -61,7 +63,7 @@ CMPXCHG16B requires that the destination (memory) operand be 16-byte aligned. Se
 beginning of this section for encoding data and limits. For information on the CPUID flag that indicates
 CMPXCHG16B, see page 3-208.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
 
 This instruction encoding is not supported on Intel processors earlier than the Pentium processors.
 
@@ -157,4 +159,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:09</i></p>

@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>1C ib</td>
-		<td>SBB AL, imm8 I</td>
+		<td>SBB AL, imm8</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
 		<td>1D iw</td>
-		<td>SBB AX, imm16 I</td>
+		<td>SBB AX, imm16</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>1D id</td>
-		<td>SBB EAX, imm32 I</td>
+		<td>SBB EAX, imm32</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 1D id</td>
-		<td>SBB RAX, imm32 I</td>
+		<td>SBB RAX, imm32</td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -147,7 +147,7 @@
 	<tr>
 		<td>1A /r</td>
 		<td>SBB r8, r/m8</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Subtract with borrow r/m8 from r8.</td>
@@ -155,7 +155,7 @@
 	<tr>
 		<td>REX + 1A /r</td>
 		<td>SBB r8*, r/m8*</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Subtract with borrow r/m8 from r8.</td>
@@ -163,7 +163,7 @@
 	<tr>
 		<td>1B /r</td>
 		<td>SBB r16, r/m16</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Subtract with borrow r/m16 from r16.</td>
@@ -171,7 +171,7 @@
 	<tr>
 		<td>1B /r</td>
 		<td>SBB r32, r/m32</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>Subtract with borrow r/m32 from r32.</td>
@@ -179,7 +179,7 @@
 	<tr>
 		<td>REX.W + 1B /r</td>
 		<td>SBB r64, r/m64</td>
-		<td></td>
+		<td>RM Valid</td>
 		<td></td>
 		<td>N.E.</td>
 		<td>Subtract with borrow r/m64 from r64.</td>
@@ -187,6 +187,8 @@
 </table>
 
 \*  In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -277,15 +279,15 @@ The OF, SF, ZF, AF, PF, and CF flags are set according to the result.
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-If a page fault occurs.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used but the destination is not a memory operand.
 <p>\#UD
+If the LOCK prefix is used but the destination is not a memory operand.
 
 ### Real-Address Mode Exceptions
 
@@ -327,4 +329,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>

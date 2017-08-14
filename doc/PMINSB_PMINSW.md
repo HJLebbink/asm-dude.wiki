@@ -74,7 +74,7 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 38 /r VPMINSB zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed signed byte integers in zmm2 and</td>
 		<td>zmm3/m512 and store packed minimum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
@@ -95,7 +95,7 @@
 		<td>EVEX.NDS.512.66.0F.WIG EA /r VPMINSW zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Compare packed signed word integers in zmm2 and</td>
 		<td>zmm3/m512 and store packed minimum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
@@ -103,6 +103,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -331,4 +333,4 @@ EVEX-encoded instruction, see Exceptions Type E4.nb.
 (64-bit operations only) If there is a pending x87 FPU exception.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>

@@ -103,7 +103,8 @@ There is no restriction on the range of source operands that FPATAN can accept.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-IA-32 Architecture Compatibility
+### IA-32 Architecture Compatibility
+
 The source operands for this instruction are restricted for the 80287 math coprocessor to the following range:
 
 0 ≤ |ST(1)| < |ST(0)| < +∞
@@ -160,4 +161,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

@@ -139,8 +139,8 @@ Stack underflow occurred.
 Converted value is too large for the destination format.
 Source operand is an SNaN, QNaN, ±∞, or unsupported format.
 
-Value cannot be represented exactly in destination format.
 <p>\#P
+Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
 
@@ -149,17 +149,17 @@ If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-If a memory operand effective address is outside the SS segment limit.
 <p>\#SS(0)
-CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
+If a memory operand effective address is outside the SS segment limit.
 <p>\#NM
-If a page fault occurs.
+CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 <p>\#PF(fault-code)
-If alignment checking is enabled and an unaligned memory reference is made while the
+If a page fault occurs.
 <p>\#AC(0)
+If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-If the LOCK prefix is used.
 <p>\#UD
+If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -209,4 +209,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>

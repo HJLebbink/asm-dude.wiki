@@ -67,7 +67,7 @@
 		<td>EVEX.512.F2.0F.W0 6F /r VMOVDQU8 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Move unaligned packed byte integer values</td>
 		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -88,7 +88,7 @@
 		<td>EVEX.512.F2.0F.W0 7F /r VMOVDQU8 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Move unaligned packed byte integer values</td>
 		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -109,7 +109,7 @@
 		<td>EVEX.512.F2.0F.W1 6F /r VMOVDQU16 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Move unaligned packed word integer values</td>
 		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -130,7 +130,7 @@
 		<td>EVEX.512.F2.0F.W1 7F /r VMOVDQU16 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td></td>
+		<td>AVX512BW Move unaligned packed word integer values</td>
 		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
@@ -229,6 +229,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -585,4 +587,4 @@ EVEX-encoded instruction, see Exceptions Type E4.nb.
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>

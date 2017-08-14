@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -101,8 +103,8 @@ Table 5-42. Additional VSCALEFPS/SS Special Cases
 
 ```java
 SCALE(SRC1, SRC2)
-            ; Check for denormal operands
 {
+            ; Check for denormal operands
 TMP_SRC2 ← SRC2
 TMP_SRC1 ← SRC1
 IF (SRC2 is denormal AND MXCSR.DAZ) THEN TMP_SRC2=0
@@ -160,4 +162,4 @@ Denormal is not reported for Src2.
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>

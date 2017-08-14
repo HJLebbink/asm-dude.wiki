@@ -30,6 +30,8 @@
 	</tr>
 </table>
 
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -143,8 +145,8 @@ Table 5-18. GetMant() Special Float Values Behavior
 GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0])
 {
     // Extracting the SRC sign, exponent and mantissa fields
-                            // Get sign bit
     Dst.sign ← SignCtrl[0] ? 0 : Src[63];
+                            // Get sign bit
     Dst.exp ← SRC[62:52]; ; Get original exponent value
     Dst.fraction ← SRC[51:0];; Get original fraction value
     ZeroOperand ← (Dst.exp = 0) AND (Dst.fraction = 0);
@@ -193,8 +195,8 @@ GetNormalizeMantissaDP(SRC[63:0], SignCtrl[1:0], Interv[1:0])
             SET #DE;
                             // Set DE bit
         }
-            // At this point, Dst.fraction is normalized.
     } 
+            // At this point, Dst.fraction is normalized.
     // Checking for exponent response
     Unbiased.exp ← Dst.exp – 03FFh; 
                             // subtract the bias from exponent
@@ -268,4 +270,4 @@ See Exceptions Type E2.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:21</i></p>
