@@ -76,7 +76,7 @@ SF, ZF, and PF flags are undefined.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
@@ -92,8 +92,8 @@ Same exceptions as protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:04</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:18</i></p>

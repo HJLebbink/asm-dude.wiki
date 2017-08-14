@@ -136,11 +136,11 @@ None.
 
 ### Other Exceptions
 
-See Exceptions Type 4; additionally, this instruction does not cause <p>\#GP if the memory operand is not aligned to 16
+See Exceptions Type 4; additionally, this instruction does not cause <p>#GP if the memory operand is not aligned to 16
 Byte boundary, and
-<p>\#UD
+<p>#UD
 If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:16</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:24</i></p>

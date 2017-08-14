@@ -73,9 +73,9 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#NM
+<p>#NM
 If CR0.MP[bit 1] = 1 and CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
@@ -95,4 +95,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:23</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:31</i></p>

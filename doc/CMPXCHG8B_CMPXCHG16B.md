@@ -103,39 +103,39 @@ OF flags are unaffected.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the destination is not a memory operand.
-<p>\#GP(0)
+<p>#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the destination operand is not a memory location.
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS
+<p>#SS
 If a memory operand effective address is outside the SS segment limit.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#UD
+<p>#UD
 If the destination operand is not a memory location.
-<p>\#GP(0)
+<p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
 
 ### Compatibility Mode Exceptions
@@ -144,19 +144,19 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
 If memory operand for CMPXCHG16B is not aligned on a 16-byte boundary.
 If CPUID.01H:ECX.CMPXCHG16B[bit 13] = 0.
-<p>\#UD
+<p>#UD
 If the destination operand is not a memory location.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:09</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:20</i></p>

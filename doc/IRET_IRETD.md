@@ -316,10 +316,10 @@ processor. If performing a return from a nested task to a previous task, the EFL
 according to the EFLAGS image stored in the previous task’s TSS.
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the return code or stack segment selector is NULL.
 If the return instruction pointer is not within the return code segment limit.
-<p>\#GP(selector)
+<p>#GP(selector)
 If a segment selector index is outside its descriptor table limits.
 If the return code segment selector RPL is less than the CPL.
 If the DPL of a conforming-code segment is greater than the return code segment selector
@@ -334,47 +334,47 @@ If the segment descriptor for a code segment does not indicate it is a code segm
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is not busy.
 If a TSS segment descriptor specifies that the TSS is not available.
-<p>\#SS(0)
+<p>#SS(0)
 If the top bytes of stack are not within stack limits.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the return code or stack segment is not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
 enabled.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If the return instruction pointer is not within the return code segment limit.
-<p>\#SS
+<p>#SS
 If the top bytes of stack are not within stack limits.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the return instruction pointer is not within the return code segment limit.
 IF IOPL not equal to 3.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#SS(0)
+<p>#SS(0)
 If the top bytes of stack are not within stack limits.
-<p>\#AC(0)
+<p>#AC(0)
 If an unaligned memory reference occurs and alignment checking is enabled.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If EFLAGS.NT[bit 14] = 1.
 Other exceptions same as in Protected Mode.
 
 ### 64-Bit Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If EFLAGS.NT[bit 14] = 1.
 If the return code segment selector is NULL.
 If the stack segment selector is NULL going back to compatibility mode.
@@ -382,7 +382,7 @@ If the stack segment selector is NULL going back to CPL3 64-bit mode.
 If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 64-bit mode.
 If the return instruction pointer is not within the return code segment limit.
 If the return instruction pointer is non-canonical.
-<p>\#GP(Selector)
+<p>#GP(Selector)
 If a segment selector index is outside its descriptor table limits.
 If a segment descriptor memory address is non-canonical.
 If the segment descriptor for a code segment does not indicate it is a code segment.
@@ -396,18 +396,18 @@ If the stack segment is not a writable data segment.
 If the stack segment descriptor DPL is not equal to the RPL of the return code segment
 selector.
 If the stack segment selector RPL is not equal to the RPL of the return code segment selector.
-<p>\#SS(0)
+<p>#SS(0)
 If an attempt to pop a value off the stack violates the SS limit.
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the return code or stack segment is not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If an unaligned memory reference occurs when the CPL is 3 and alignment checking is
 enabled.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

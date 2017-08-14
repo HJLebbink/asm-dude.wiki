@@ -892,18 +892,18 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the offset being jumped to is beyond the limits of the CS segment.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
 tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
@@ -916,10 +916,10 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

@@ -218,38 +218,38 @@ Doubleword transfer:
 None
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If a memory operand effective address is outside the limit of the CS, DS, ES, FS, or GS
 segment.
 If the segment register contains a NULL segment selector.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS
+<p>#SS
 If a memory operand effective address is outside the SS segment limit.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If any of the I/O permission bits in the TSS for the I/O port being accessed is 1.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -258,19 +258,19 @@ Same as for protected mode exceptions.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the memory address is in a non-canonical form.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:24</i></p>

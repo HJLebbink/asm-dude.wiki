@@ -93,33 +93,33 @@ FI;
 None
 
 ### Protected Mode Exceptions
-<p>\#SS(0)
+<p>#SS(0)
 If the EBP register points to a location that is not within the limits of the current stack
 segment.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If the EBP register points to a location outside of the effective address space from 0 to FFFFH.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the EBP register points to a location outside of the effective address space from 0 to FFFFH.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -128,13 +128,13 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the stack address is in a non-canonical form.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

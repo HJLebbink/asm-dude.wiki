@@ -583,8 +583,8 @@ None
 
 Non-EVEX-encoded instruction, see Exceptions Type 4;
 EVEX-encoded instruction, see Exceptions Type E4.nb.
-<p>\#UD
+<p>#UD
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

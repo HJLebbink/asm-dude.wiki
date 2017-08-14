@@ -87,43 +87,43 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#GP(0)
+<p>#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If the DS, ES, FS, or GS register is used to access memory and it contains a null segment
 selector.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#GP(0)
+<p>#GP(0)
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#GP(0)
+<p>#GP(0)
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
@@ -133,18 +133,18 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.ADX[bit 19] = 0.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:05</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:18</i></p>

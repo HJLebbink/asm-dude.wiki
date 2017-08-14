@@ -90,44 +90,44 @@ Invalid, Stack Invalid (stack underflow), Precision.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the destination is in a nonwritable segment.
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#NM
+<p>#NM
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.SSE3[bit 0] = 0.
 If the LOCK prefix is used.
 Real Address Mode Exceptions
 GP(0)
 If any part of the operand would lie outside of the effective address space from 0 to 0FFFFH.
-<p>\#NM
+<p>#NM
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.SSE3[bit 0] = 0.
 If the LOCK prefix is used.
 
 Virtual 8086 Mode Exceptions
 GP(0)
 If any part of the operand would lie outside of the effective address space from 0 to 0FFFFH.
-<p>\#NM
+<p>#NM
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.SSE3[bit 0] = 0.
 If the LOCK prefix is used.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 For unaligned memory reference if the current privilege is 3.
 
 ### Compatibility Mode Exceptions
@@ -136,20 +136,20 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
-<p>\#NM
+<p>#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-<p>\#MF
+<p>#MF
 If there is a pending x87 FPU exception.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:21</i></p>

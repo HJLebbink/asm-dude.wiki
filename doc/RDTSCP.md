@@ -77,22 +77,22 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the TSD flag in register CR4 is set.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
 
@@ -105,4 +105,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>

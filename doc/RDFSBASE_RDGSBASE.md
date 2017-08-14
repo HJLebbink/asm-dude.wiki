@@ -89,29 +89,29 @@ unsigned __int64 _readgsbase_u64(void );
 ```
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in protected mode.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The RDFSBASE and RDGSBASE instructions are not recognized in compatibility mode.
 
 ### 64-Bit Mode Exceptions
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CR4.FSGSBASE[bit 16] = 0.
 If CPUID.07H.0H:EBX.FSGSBASE[bit 0] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:26</i></p>

@@ -98,38 +98,38 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#BR
+<p>#BR
 If the bound directory entry is invalid.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 67H prefix is not used and CS.D=0.
 If 67H prefix is used and CS.D=1.
-<p>\#GP(0)
+<p>#GP(0)
 If a destination effective address of the Bound Table entry is outside the DS segment limit.
 If DS register contains a NULL segment selector.
 If the destination operand points to a non-writable segment
-<p>\#PF(fault code)
+<p>#PF(fault code)
 If a page fault occurs.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-<p>\#GP(0)
+<p>#GP(0)
 If a destination effective address of the Bound Table entry is outside the DS segment limit.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
-<p>\#GP(0)
+<p>#GP(0)
 If a destination effective address of the Bound Table entry is outside the DS segment limit.
-<p>\#PF(fault code)
+<p>#PF(fault code)
 If a page fault occurs.
 
 ### Compatibility Mode Exceptions
@@ -142,17 +142,17 @@ ated in CPUID.(EAX=07H,ECX=0H):ECX.MAWAU[bits 21:17]. See Section 17.3.1 of Inte
 oper’s Manual, Volume 1.
 
 ### 64-Bit Mode Exceptions
-<p>\#BR
+<p>#BR
 If the bound directory entry is invalid.
-<p>\#UD
+<p>#UD
 If ModRM is RIP relative.
 If the LOCK prefix is used.
 If ModRM.r/m and REX encodes BND4-BND15 when Intel MPX is enabled.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address (A_BDE or A_BTE) is in a non-canonical form.
 If the destination operand points to a non-writable segment
-<p>\#PF(fault code)
+<p>#PF(fault code)
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:07</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:19</i></p>

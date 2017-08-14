@@ -54,35 +54,35 @@ AC set. Other flags are unaffected.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The STAC instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>

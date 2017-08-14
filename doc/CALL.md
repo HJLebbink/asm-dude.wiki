@@ -707,14 +707,14 @@ END;
 All flags are affected if a task switch occurs; no flags are affected if a task switch does not occur.
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the target offset in destination operand is beyond the new code segment limit.
 If the segment selector in the destination operand is NULL.
 If the code segment selector in the gate is NULL.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If a code segment or gate or TSS selector index is outside descriptor table limits.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
 for a conforming-code segment, nonconforming-code segment, call gate, task gate, or task
@@ -730,20 +730,20 @@ If the segment selector from a call gate is beyond the descriptor table limits.
 If the DPL for a code-segment obtained from a call gate is greater than the CPL.
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is busy or not available.
-<p>\#SS(0)
+<p>#SS(0)
 If pushing the return address, parameters, or stack segment pointer onto the stack exceeds
 the bounds of the stack segment, when no stack switch occurs.
 If a memory operand effective address is outside the SS segment limit.
-<p>\#SS(selector)
+<p>#SS(selector)
 If pushing the return address, parameters, or stack segment pointer onto the stack exceeds
 the bounds of the stack segment, when a stack switch occurs.
 If the SS register is being loaded as part of a stack switch and the segment pointed to is
 marked not present.
 If stack segment does not have room for the return address, parameters, or stack segment
 pointer, when stack switch occurs.
-<p>\#NP(selector)
+<p>#NP(selector)
 If a code segment, data segment, stack segment, call gate, task gate, or TSS is not present.
-<p>\#TS(selector)
+<p>#TS(selector)
 If the new stack segment selector and ESP are beyond the end of the TSS.
 If the new stack segment selector is NULL.
 If the RPL of the new stack segment selector in the TSS is not equal to the DPL of the code
@@ -752,49 +752,49 @@ If DPL of the stack segment descriptor for the new stack segment is not equal to
 code segment descriptor.
 If the new stack segment is not a writable data segment.
 If segment-selector index for stack segment is outside descriptor table limits.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the target offset is beyond the code segment limit.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the target offset is beyond the code segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
 
 Same exceptions as in protected mode.
-<p>\#GP(selector)
+<p>#GP(selector)
 If a memory address accessed by the selector is in non-canonical space.
-<p>\#GP(0)
+<p>#GP(0)
 If the target offset in the destination operand is non-canonical.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If a memory address is non-canonical.
 If target offset in destination operand is non-canonical.
 If the segment selector in the destination operand is NULL.
 If the code segment selector in the 64-bit gate is NULL.
-<p>\#GP(selector)
+<p>#GP(selector)
 If code segment or 64-bit call gate is outside descriptor table limits.
 If code segment or 64-bit call gate overlaps non-canonical space.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
@@ -812,26 +812,26 @@ If the code segment descriptor pointed to by the selector in the 64-bit gate doe
 bit set and the D-bit clear.
 If the segment descriptor for a segment selector from the 64-bit call gate does not indicate it
 is a code segment.
-<p>\#SS(0)
+<p>#SS(0)
 If pushing the return offset or CS selector onto the stack exceeds the bounds of the stack
 segment when no stack switch occurs.
 If a memory operand effective address is outside the SS segment limit.
 If the stack address is in a non-canonical form.
-<p>\#SS(selector)
+<p>#SS(selector)
 If pushing the old values of SS selector, stack pointer, EFLAGS, CS selector, offset, or error
 code onto the stack violates the canonical boundary when a stack switch occurs.
-<p>\#NP(selector)
+<p>#NP(selector)
 If a code segment or 64-bit call gate is not present.
-<p>\#TS(selector)
+<p>#TS(selector)
 If the load of the new RSP exceeds the limit of the TSS.
-<p>\#UD
+<p>#UD
 (64-bit mode only) If a far call is direct to an absolute address in memory.
 If the LOCK prefix is used.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:08</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:20</i></p>

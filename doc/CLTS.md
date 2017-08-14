@@ -64,21 +64,21 @@ The TS flag in CR0 register is cleared.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 CLTS is not recognized in virtual-8086 mode.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -87,10 +87,10 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the CPL is greater than 0.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:08</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:20</i></p>

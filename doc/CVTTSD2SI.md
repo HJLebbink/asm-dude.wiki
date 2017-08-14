@@ -142,9 +142,9 @@ Invalid, Precision
 ### Other Exceptions
 
 VEX-encoded instructions, see Exceptions Type 3; additionally
-<p>\#UD
+<p>#UD
 If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:11</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:21</i></p>

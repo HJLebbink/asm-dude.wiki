@@ -69,9 +69,9 @@ void _mm_sfence(void)
 ```
 ### Exceptions (All Operating Modes)
 
-<p>\#UD
+<p>#UD
 If CPUID.01H:EDX.SSE[bit 25] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>

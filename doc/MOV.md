@@ -433,12 +433,12 @@ FI;
 None
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If attempt is made to load SS register with NULL segment selector.
 If the destination operand is in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If segment selector index is outside descriptor table limits.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
 DPL are not equal to the CPL.
@@ -448,43 +448,43 @@ If the DS, ES, FS, or GS register is being loaded and the segment pointed to is 
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#SS(selector)
+<p>#SS(selector)
 If the SS register is being loaded and the segment pointed to is marked not present.
-<p>\#NP
+<p>#NP
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is marked not
 present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS
+<p>#SS
 If a memory operand effective address is outside the SS segment limit.
-<p>\#UD
+<p>#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
-<p>\#UD
+<p>#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
 
@@ -493,13 +493,13 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
 If an attempt is made to load SS register with NULL segment selector when CPL = 3.
 If an attempt is made to load SS register with NULL segment selector when CPL < 3 and CPL
 ≠ RPL.
 
-<p>\#GP(selector)
+<p>#GP(selector)
 If segment selector index is outside descriptor table limits.
 If the memory access to the descriptor table is non-canonical.
 If the SS register is being loaded and the segment selector's RPL and the segment descriptor’s
@@ -509,16 +509,16 @@ If the DS, ES, FS, or GS register is being loaded and the segment pointed to is 
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
 nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
-<p>\#SS(0)
+<p>#SS(0)
 If the stack address is in a non-canonical form.
-<p>\#SS(selector)
+<p>#SS(selector)
 If the SS register is being loaded and the segment pointed to is marked not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If attempt is made to load the CS register.
 If the LOCK prefix is used.
 <b>MOV</b> — Move to/from Control Registers
@@ -654,7 +654,7 @@ The OF, SF, ZF, AF, PF, and CF flags are undefined.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -662,29 +662,29 @@ If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write 1 to CR4.PCIDE.
 If any of the reserved bits are set in the page-directory pointers table (PDPT) and the loading
 of a control register causes the PDPT to be loaded into the processor.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write 1 to CR4.PCIDE.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0).
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 These instructions cannot be executed in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -693,12 +693,12 @@ If an attempt is made to change CR4.PCIDE from 0 to 1 while CR3[11:0] ≠ 000H.
 If an attempt is made to clear CR0.PG[bit 31] while CR4.PCIDE = 1.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 
 ### 64-Bit Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write invalid bit combinations in CR0 (such as setting the PG flag to 1
 when the PE flag is set to 0, or setting the CD flag to 0 when the NW flag is set to 1).
@@ -709,7 +709,7 @@ If an attempt is made to write a 1 to any reserved bit in CR4.
 If an attempt is made to write a 1 to any reserved bit in CR8.
 If an attempt is made to write a 1 to any reserved bit in CR3.
 If an attempt is made to leave IA-32e mode by clearing CR4.PAE[bit 5].
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If an attempt is made to access CR1, CR5, CR6, or CR7.
 If the REX.R prefix is used to specify a register other than CR8.
@@ -815,27 +815,27 @@ FI;
 The OF, SF, ZF, AF, PF, and CF flags are undefined.
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
-<p>\#UD
+<p>#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
-<p>\#DB
+<p>#DB
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
-<p>\#DB
+<p>#DB
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 The debug registers cannot be loaded or read when in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
@@ -844,17 +844,17 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If an attempt is made to write a 1 to any of bits 63:32 in DR6.
 If an attempt is made to write a 1 to any of bits 63:32 in DR7.
-<p>\#UD
+<p>#UD
 If CR4.DE[bit 3] = 1 (debug extensions) and a MOV instruction is executed involving DR4 or
 DR5.
 If the LOCK prefix is used.
 If the REX.R prefix is used.
-<p>\#DB
+<p>#DB
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

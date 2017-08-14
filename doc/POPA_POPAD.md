@@ -97,32 +97,32 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the starting or ending stack address is not within the stack segment.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If an unaligned memory reference is made while the current privilege level is 3 and alignment
 checking is enabled.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#SS
+<p>#SS
 If the starting or ending stack address is not within the stack segment.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the starting or ending stack address is not within the stack segment.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If an unaligned memory reference is made while alignment checking is enabled.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -131,8 +131,8 @@ Same as for protected mode exceptions.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:17</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:25</i></p>

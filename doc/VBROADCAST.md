@@ -573,7 +573,7 @@ VBROADCASTF128 __m256d _mm256_broadcast_pd(__m128d * a);
 ### Exceptions
 VEX-encoded instructions, see Exceptions Type 6;
 EVEX-encoded instructions, see Exceptions Type E6.
-<p>\#UD
+<p>#UD
 If VEX.L = 0 for VBROADCASTSD or VBROADCASTF128.
 
 If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64X2.
@@ -581,4 +581,4 @@ If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:20</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:28</i></p>

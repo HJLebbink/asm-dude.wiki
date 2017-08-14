@@ -62,34 +62,34 @@ Numeric Exceptions
 None
 ```
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the value in EAX is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
 If ECX ≠ 0.
 
-<p>\#SS(0)
+<p>#SS(0)
 If the value in EAX is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 If current privilege level is not 0.
 
 Real Address Mode Exceptions
-<p>\#GP
+<p>#GP
 If the CS, DS, ES, FS, or GS register is used to access memory and the value in EAX is outside
 of the effective address space from 0 to FFFFH.
 If ECX ≠ 0.
 
-<p>\#SS
+<p>#SS
 If the SS register is used to access memory and the value in EAX is outside of the effective
 address space from 0 to FFFFH.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
 Virtual 8086 Mode Exceptions
-<p>\#UD
+<p>#UD
 The MONITOR instruction is not recognized in virtual-8086 mode (even if
 CPUID.01H:ECX.MONITOR[bit 3] = 1).
 
@@ -99,18 +99,18 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the linear address of the operand in the CS, DS, ES, FS, or GS segment is in a non-canonical
 form.
 If RCX ≠ 0.
 
-<p>\#SS(0)
+<p>#SS(0)
 If the SS register is used to access memory and the value in EAX is in a non-canonical form.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 For a page fault.
-<p>\#UD
+<p>#UD
 If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

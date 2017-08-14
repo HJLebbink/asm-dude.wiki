@@ -83,10 +83,10 @@ None
 ### Other Exceptions
 
 See Exceptions Type 5; additionally
-<p>\#GP
+<p>#GP
 For an attempt to set reserved bits in MXCSR.
-<p>\#UD
+<p>#UD
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

@@ -736,7 +736,7 @@ interrupt uses a task gate, any flags may be set or cleared, controlled by the E
 
 ### Protected Mode Exceptions
 
-<p>\#GP(error_code)
+<p>#GP(error_code)
 If the instruction pointer in the IDT or in the interrupt-, trap-, or task gate is beyond the code
 segment limits.
 If the segment selector in the interrupt-, trap-, or task gate is NULL.
@@ -750,15 +750,15 @@ If the segment selector in an interrupt- or trap-gate does not point to a segmen
 a code segment.
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is busy or not available.
-<p>\#SS(error_code)
+<p>#SS(error_code)
 If pushing the return address, flags, or error code onto the stack exceeds the bounds of the
 stack segment and no stack switch occurs.
 If the SS register is being loaded and the segment pointed to is marked not present.
 If pushing the return address, flags, error code, or stack segment pointer exceeds the bounds
 of the new stack segment when a stack switch occurs.
-<p>\#NP(error_code)
+<p>#NP(error_code)
 If code segment, interrupt-, trap-, or task gate, or TSS is not present.
-<p>\#TS(error_code)
+<p>#TS(error_code)
 If the RPL of the stack segment selector in the TSS is not equal to the DPL of the code segment
 being accessed by the interrupt or trap gate.
 If DPL of the stack segment descriptor pointed to by the stack segment selector in the TSS is
@@ -766,27 +766,27 @@ not equal to the DPL of the code segment descriptor for the interrupt or trap ga
 If the stack segment selector in the TSS is NULL.
 If the stack segment for the TSS is not a writable data segment.
 If segment-selector index for stack segment is outside descriptor table limits.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
-<p>\#AC(EXT)
+<p>#AC(EXT)
 If alignment checking is enabled, the gate DPL is 3, and a stack push is unaligned.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the interrupt vector number is outside the IDT limits.
-<p>\#SS
+<p>#SS
 If stack limit violation on push.
 If pushing the return address, flags, or error code onto the stack exceeds the bounds of the
 stack segment.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#GP(error_code)
+<p>#GP(error_code)
 (For INT n, INTO, or BOUND instruction) If the IOPL is less than 3 or the DPL of the interrupt-
 , trap-, or task-gate descriptor is not equal to 3.
 If the instruction pointer in the IDT or in the interrupt-, trap-, or task gate is beyond the code
@@ -801,13 +801,13 @@ descriptor is less than the CPL.
 If the segment selector in an interrupt- or trap-gate does not point to a segment descriptor for
 a code segment.
 If the segment selector for a TSS has its local/global bit set for local.
-<p>\#SS(error_code)
+<p>#SS(error_code)
 If the SS register is being loaded and the segment pointed to is marked not present.
 If pushing the return address, flags, error code, stack segment pointer, or data segments
 exceeds the bounds of the stack segment.
-<p>\#NP(error_code)
+<p>#NP(error_code)
 If code segment, interrupt-, trap-, or task gate, or TSS is not present.
-<p>\#TS(error_code)
+<p>#TS(error_code)
 If the RPL of the stack segment selector in the TSS is not equal to the DPL of the code segment
 being accessed by the interrupt or trap gate.
 If DPL of the stack segment descriptor for the TSS’s stack segment is not equal to the DPL of
@@ -815,15 +815,15 @@ the code segment descriptor for the interrupt or trap gate.
 If the stack segment selector in the TSS is NULL.
 If the stack segment for the TSS is not a writable data segment.
 If segment-selector index for stack segment is outside descriptor table limits.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#BP
+<p>#BP
 If the INT 3 instruction is executed.
-<p>\#OF
+<p>#OF
 If the INTO instruction is executed and the OF flag is set.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
-<p>\#AC(EXT)
+<p>#AC(EXT)
 If alignment checking is enabled, the gate DPL is 3, and a stack push is unaligned.
 
 ### Compatibility Mode Exceptions
@@ -831,7 +831,7 @@ If alignment checking is enabled, the gate DPL is 3, and a stack push is unalign
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
-<p>\#GP(error_code)
+<p>#GP(error_code)
 If the instruction pointer in the 64-bit interrupt gate or 64-bit trap gate is non-canonical.
 If the segment selector in the 64-bit interrupt or trap gate is NULL.
 If the vector selects a descriptor outside the IDT limits.
@@ -843,22 +843,22 @@ If the descriptor pointed to by the gate selector is not a code segment.
 If the descriptor pointed to by the gate selector doesn’t have the L-bit set, or has both the L-
 bit and D-bit set.
 If the descriptor pointed to by the gate selector has DPL > CPL.
-<p>\#SS(error_code)
+<p>#SS(error_code)
 If a push of the old EFLAGS, CS selector, EIP, or error code is in non-canonical space with no
 stack switch.
 If a push of the old SS selector, ESP, EFLAGS, CS selector, EIP, or error code is in non-canonical
 space on a stack switch (either CPL change or no-CPL with IST).
-<p>\#NP(error_code)
+<p>#NP(error_code)
 If the 64-bit interrupt-gate, 64-bit trap-gate, or code segment is not present.
-<p>\#TS(error_code)
+<p>#TS(error_code)
 If an attempt to load RSP from the TSS causes an access to non-canonical space.
 If the RSP from the TSS is outside descriptor table limits.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
-<p>\#AC(EXT)
+<p>#AC(EXT)
 If alignment checking is enabled, the gate DPL is 3, and a stack push is unaligned.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

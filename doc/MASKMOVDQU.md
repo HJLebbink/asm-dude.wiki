@@ -105,9 +105,9 @@ void _mm_maskmoveu_si128(__m128i d, __m128i n, char * p)
 ```
 ### Other Exceptions
 See Exceptions Type 4; additionally
-<p>\#UD
+<p>#UD
 If VEX.L= 1
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

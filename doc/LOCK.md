@@ -83,7 +83,7 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used with an instruction not listed: ADD, ADC, AND, BTC, BTR, BTS,
 CMPXCHG, CMPXCH8B, CMPXCHG16B, DEC, INC, NEG, NOT, OR, SBB, SUB, XOR, XADD,
 XCHG.
@@ -105,4 +105,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

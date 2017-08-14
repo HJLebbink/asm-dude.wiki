@@ -177,24 +177,24 @@ Numeric Exceptions
 None
 ```
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If ECX[31:1] ≠ 0.
 
 If ECX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 If current privilege level is not 0.
 
 Real Address Mode Exceptions
-<p>\#GP
+<p>#GP
 If ECX[31:1] ≠ 0.
 
 If ECX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
 Virtual 8086 Mode Exceptions
-<p>\#UD
+<p>#UD
 The MWAIT instruction is not recognized in virtual-8086 mode (even if
 CPUID.01H:ECX.MONITOR[bit 3] = 1).
 
@@ -204,13 +204,13 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If RCX[63:1] ≠ 0.
 
 If RCX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
-<p>\#UD
+<p>#UD
 If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:15</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:24</i></p>

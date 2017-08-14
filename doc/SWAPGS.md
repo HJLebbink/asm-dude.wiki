@@ -75,29 +75,29 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If Mode ≠ 64-Bit.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If Mode ≠ 64-Bit.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If Mode ≠ 64-Bit.
 
 ### Compatibility Mode Exceptions
-<p>\#UD
+<p>#UD
 If Mode ≠ 64-Bit.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If CPL ≠ 0.
 
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>

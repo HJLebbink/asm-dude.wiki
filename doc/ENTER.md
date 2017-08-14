@@ -175,29 +175,29 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the new value of the SP or ESP register is outside the stack segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#SS
+<p>#SS
 If the new value of the SP or ESP register is outside the stack segment limit.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the new value of the SP or ESP register is outside the stack segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -206,13 +206,13 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If the stack address is in a non-canonical form.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs or if a write using the final value of the stack pointer (within the current
 stack segment) would cause a page fault.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:21</i></p>

@@ -77,9 +77,9 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
-<p>\#UD
+<p>#UD
 Operand is a register.
 If the LOCK prefix is used.
 
@@ -89,22 +89,22 @@ If the paging structures map the linear address using a page larger than 4 KByte
 instruction invalidates all of them.
 
 ### Real-Address Mode Exceptions
-<p>\#UD
+<p>#UD
 Operand is a register.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 The INVLPG instruction cannot be executed at the virtual-8086 mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
-<p>\#UD
+<p>#UD
 Operand is a register.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

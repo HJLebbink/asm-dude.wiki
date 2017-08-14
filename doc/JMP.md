@@ -402,13 +402,13 @@ All flags are affected if a task switch occurs; no flags are affected if a task 
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If offset in target operand, call gate, or TSS is beyond the code segment limits.
 If the segment selector in the destination operand, call gate, task gate, or TSS is NULL.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the segment selector index is outside descriptor table limits.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
 for a conforming-code segment, nonconforming-code segment, call gate, task gate, or task
@@ -424,42 +424,42 @@ If the segment descriptor for the segment selector in a task gate does not indic
 TSS.
 If the segment selector for a TSS has its local/global bit set for local.
 If a TSS segment descriptor specifies that the TSS is busy or not available.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#NP (selector)
+<p>#NP (selector)
 If the code segment being accessed is not present.
 If call gate, task gate, or TSS not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3. (Only occurs when fetching target from memory.)
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS
+<p>#SS
 If a memory operand effective address is outside the SS segment limit.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the target operand is beyond the code segment limits.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made. (Only occurs
 when fetching target from memory.)
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -468,13 +468,13 @@ Same as 64-bit mode exceptions.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If a memory address is non-canonical.
 If target offset in destination operand is non-canonical.
 If target offset in destination operand is beyond the new code segment limit.
 If the segment selector in the destination operand is NULL.
 If the code segment selector in the 64-bit gate is NULL.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the code segment or 64-bit call gate is outside descriptor table limits.
 If the code segment or 64-bit call gate overlaps non-canonical space.
 If the segment descriptor from a 64-bit call gate is in non-canonical space.
@@ -494,16 +494,16 @@ If the segment descriptor for a segment selector from the 64-bit call gate does 
 is a code segment.
 If the code segment is non-conforming and CPL ≠ DPL.
 If the code segment is confirming and CPL < DPL.
-<p>\#NP(selector)
+<p>#NP(selector)
 If a code segment or 64-bit call gate is not present.
-<p>\#UD
+<p>#UD
 (64-bit mode only) If a far jump is direct to an absolute address in memory.
 If the LOCK prefix is used.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

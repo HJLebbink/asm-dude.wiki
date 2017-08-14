@@ -241,15 +241,15 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If source operand is not a memory location.
 If the LOCK prefix is used.
-<p>\#GP(0)
+<p>#GP(0)
 If a NULL selector is loaded into the SS register.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the SS register is being loaded and any of the following is true: the segment selector index
 is not within the descriptor table limits, the segment selector RPL is not equal to CPL, the
 segment is a non-writable data segment, or DPL is not equal to CPL.
@@ -257,40 +257,40 @@ If the DS, ES, FS, or GS register is being loaded with a non-NULL segment select
 the following is true: the segment selector index is not within descriptor table limits, the
 segment is neither a data nor a readable code segment, or the segment is a data or noncon-
 forming-code segment and both RPL and CPL are greater than DPL.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#SS(selector)
+<p>#SS(selector)
 If the SS register is being loaded and the segment is marked not present.
-<p>\#NP(selector)
+<p>#NP(selector)
 If DS, ES, FS, or GS register is being loaded with a non-NULL segment selector and the
 segment is marked not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP
+<p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS
+<p>#SS
 If a memory operand effective address is outside the SS segment limit.
-<p>\#UD
+<p>#UD
 If source operand is not a memory location.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#UD
+<p>#UD
 If source operand is not a memory location.
 If the LOCK prefix is used.
-<p>\#GP(0)
+<p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made.
 
 ### Compatibility Mode Exceptions
@@ -299,13 +299,13 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
 If a NULL selector is attempted to be loaded into the SS register in compatibility mode.
 If a NULL selector is attempted to be loaded into the SS register in CPL3 and 64-bit mode.
 If a NULL selector is attempted to be loaded into the SS register in non-CPL3 and 64-bit mode
 where its RPL is not equal to CPL.
-<p>\#GP(Selector)
+<p>#GP(Selector)
 If the FS, or GS register is being loaded with a non-NULL segment selector and any of the
 following is true: the segment selector index is not within descriptor table limits, the memory
 address of the descriptor is non-canonical, the segment is neither a data nor a readable code
@@ -315,21 +315,21 @@ If the SS register is being loaded and any of the following is true: the segment
 is not within the descriptor table limits, the memory address of the descriptor is non-canon-
 ical, the segment selector RPL is not equal to CPL, the segment is a nonwritable data segment,
 or DPL is not equal to CPL.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is non-canonical
-<p>\#SS(Selector)
+<p>#SS(Selector)
 If the SS register is being loaded and the segment is marked not present.
-<p>\#NP(selector)
+<p>#NP(selector)
 If FS, or GS register is being loaded with a non-NULL segment selector and the segment is
 marked not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
-<p>\#UD
+<p>#UD
 If source operand is not a memory location.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

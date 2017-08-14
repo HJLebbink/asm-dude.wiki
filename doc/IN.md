@@ -122,24 +122,24 @@ FI;
 None
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If any of the I/O permission bits in the TSS for the I/O port being accessed is 1.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
@@ -148,11 +148,11 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:13</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

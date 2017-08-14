@@ -40,14 +40,14 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#NM
+<p>#NM
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CR0.EM[bit 2] = 1.
 If CR4.OSFXSR[bit 9] = 0.
 If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.
-<p>\#MF
+<p>#MF
 If there is a pending x87 FPU exception.
 
 ### Real-Address Mode Exceptions
@@ -67,4 +67,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

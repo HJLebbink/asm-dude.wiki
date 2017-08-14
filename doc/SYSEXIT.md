@@ -163,22 +163,22 @@ None.
 
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If IA32_SYSENTER_CS[15:2] = 0.
 If CPL ≠ 0.
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
-<p>\#GP
+<p>#GP
 The SYSEXIT instruction is not recognized in real-address mode.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 The SYSEXIT instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
@@ -187,13 +187,13 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If IA32_SYSENTER_CS = 0.
 If CPL ≠ 0.
 
 If RCX or RDX contains a non-canonical address.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:28</i></p>

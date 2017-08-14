@@ -453,10 +453,10 @@ Ignored.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SENTER] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 If CR0.CD = 1 or CR0.NW = 1 or CR0.NE = 0 or CR0.PE = 0 or CPL > 0 or EFLAGS.VM = 1.
 If in VMX root operation.
 If the initiating processor is not designated as the bootstrap processor via the MSR bit
@@ -475,30 +475,30 @@ If the authenticated code size is not modulo 64.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SENTER] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 GETSEC[SENTER] is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SENTER] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 GETSEC[SENTER] is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
 All protected mode exceptions apply.
-<p>\#GP
+<p>#GP
 IF AC code module does not reside in physical address below 2^32 -1.
 
 ### 64-Bit Mode Exceptions
 
 All protected mode exceptions apply.
-<p>\#GP
+<p>#GP
 IF AC code module does not reside in physical address below 2^32 -1.
 
 VM-Exit Condition
@@ -506,4 +506,4 @@ Reason (GETSEC)
 IF in VMX non-root operation.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:32</i></p>

@@ -74,7 +74,7 @@ None
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 67H prefix is not used and CS.D=0.
@@ -82,13 +82,13 @@ If 67H prefix is used and CS.D=1.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
 
 ### Virtual-8086 Mode Exceptions
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
@@ -99,15 +99,15 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m and REX encodes BND4-BND15 when Intel MPX is enabled.
 If RIP-relative addressing is used.
-<p>\#SS(0)
+<p>#SS(0)
 If the memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:07</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:19</i></p>

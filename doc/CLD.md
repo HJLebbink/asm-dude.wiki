@@ -53,8 +53,8 @@ The DF flag is set to 0. The CF, OF, ZF, SF, AF, and PF flags are unaffected.
 
 ### Exceptions (All Operating Modes)
 
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:08</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:20</i></p>

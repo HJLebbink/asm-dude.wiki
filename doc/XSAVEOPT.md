@@ -128,28 +128,28 @@ void _xsaveopt64( void * , unsigned __int64);
 ```
 ### Protected Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#NM
+<p>#NM
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
-<p>\#GP
+<p>#GP
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
-<p>\#NM
+<p>#NM
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
@@ -165,20 +165,20 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#NM
+<p>#NM
 If CR0.TS[bit 3] = 1.
-<p>\#UD
+<p>#UD
 If CPUID.01H:ECX.XSAVE[bit 26] = 0 or CPUID.(EAX=0DH,ECX=1):EAX.XSAVEOPT[bit 0] =
 0.
 If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:31</i></p>

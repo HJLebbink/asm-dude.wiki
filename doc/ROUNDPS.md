@@ -143,8 +143,8 @@ Note that Denormal is not signaled by ROUNDPS.
 ### Other Exceptions
 
 See Exceptions Type 2; additionally
-<p>\#UD
+<p>#UD
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:18</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>

@@ -86,10 +86,10 @@ Ignored.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SMCTRL] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 If CR0.PE = 0 or CPL > 0 or EFLAGS.VM = 1.
 If in VMX root operation.
 If a protected partition is not already active or the processor is currently in authenticated code
@@ -99,18 +99,18 @@ If the SMM monitor is not configured.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SMCTRL] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 GETSEC[SMCTRL] is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If CR4.SMXE = 0.
 If GETSEC[SMCTRL] is not reported as supported by GETSEC[CAPABILITIES].
-<p>\#GP(0)
+<p>#GP(0)
 GETSEC[SMCTRL] is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
@@ -125,4 +125,4 @@ Reason (GETSEC)
 IF in VMX non-root operation.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:24</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:32</i></p>

@@ -90,33 +90,33 @@ TZCNT:
 unsigned __int64 _tzcnt_u64(unsigned __int64 src);
 ```
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If the DS, ES, FS, or GS register is used to access memory and it contains a null segment
 selector.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#PF (fault-code)
+<p>#PF (fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
 ### Real-Address Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
 
 Virtual 8086 Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
-<p>\#SS(0)
+<p>#SS(0)
 For an illegal address in the SS segment.
-<p>\#PF (fault-code)
+<p>#PF (fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
@@ -126,15 +126,15 @@ Same exceptions as in Protected Mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#GP(0)
+<p>#GP(0)
 If the memory address is in a non-canonical form.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#PF (fault-code)
+<p>#PF (fault-code)
 For a page fault.
-<p>\#AC(0)
+<p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:28</i></p>

@@ -231,8 +231,8 @@ VPBROADCASTW __m128i _mm_maskz_set1_epi16( __mmask8 k, int a);
 ```
 ### Exceptions
 EVEX-encoded instructions, see Exceptions Type E7NM.
-<p>\#UD
+<p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:22</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:30</i></p>

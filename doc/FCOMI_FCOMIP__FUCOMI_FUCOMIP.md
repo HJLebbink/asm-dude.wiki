@@ -151,9 +151,9 @@ Not affected.
 
 ### Floating-Point Exceptions
 
-<p>\#IS
+<p>#IS
 Stack underflow occurred.
-<p>\#IA
+<p>#IA
 (FCOMI or FCOMIP instruction) One or both operands are NaN values or have unsupported
 formats.
 (FUCOMI or FUCOMIP instruction) One or both operands are SNaN values (but not QNaNs) or
@@ -161,11 +161,11 @@ have undefined formats. Detection of a QNaN value does not raise an invalid-oper
 tion.
 
 ### Protected Mode Exceptions
-<p>\#NM
+<p>#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
-<p>\#MF
+<p>#MF
 If there is a pending x87 FPU exception.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
@@ -185,4 +185,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:12</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:21</i></p>

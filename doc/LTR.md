@@ -77,33 +77,33 @@ TaskRegister(SegmentDescriptor) ← TSSSegmentDescriptor;
 None
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the source operand contains a NULL segment selector.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the source selector points to a segment that is not a TSS or to one for a task that is already
 busy.
 If the selector points to LDT or is beyond the GDT limit.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the TSS is marked not present.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The LTR instruction is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The LTR instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
@@ -112,23 +112,23 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
 If the source operand contains a NULL segment selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the source selector points to a segment that is not a TSS or to one for a task that is already
 busy.
 If the selector points to LDT or is beyond the GDT limit.
 If the descriptor type of the upper 8-byte of the 16-byte descriptor is non-zero.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the TSS is marked not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>

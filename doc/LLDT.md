@@ -79,31 +79,31 @@ FI;
 None
 
 ### Protected Mode Exceptions
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
 is not a Local Descriptor Table.
 Segment selector is beyond GDT limit.
-<p>\#SS(0)
+<p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the LDT descriptor is not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The LLDT instruction is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The LLDT instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
@@ -112,21 +112,21 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#SS(0)
+<p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
-<p>\#GP(0)
+<p>#GP(0)
 If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
-<p>\#GP(selector)
+<p>#GP(selector)
 If the selector operand does not point into the Global Descriptor Table or if the entry in the GDT
 is not a Local Descriptor Table.
 Segment selector is beyond GDT limit.
-<p>\#NP(selector)
+<p>#NP(selector)
 If the LDT descriptor is not present.
-<p>\#PF(fault-code)
+<p>#PF(fault-code)
 If a page fault occurs.
-<p>\#UD
+<p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:14</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>

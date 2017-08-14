@@ -282,9 +282,9 @@ None
 ### Other Exceptions
 
 VEX-encoded instruction, see Exceptions Type 6; additionally
-<p>\#UD
+<p>#UD
 If VEX.L = 0.
 EVEX-encoded instruction, see Exceptions Type E6NF.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:21</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:29</i></p>

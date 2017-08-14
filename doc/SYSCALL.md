@@ -112,29 +112,29 @@ All.
 
 ### Protected Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The SYSCALL instruction is not recognized in protected mode.
 
 ### Real-Address Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The SYSCALL instruction is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The SYSCALL instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-<p>\#UD
+<p>#UD
 The SYSCALL instruction is not recognized in compatibility mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>\#UD
+<p>#UD
 If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 13:51:19</i></p>
+<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:27</i></p>
