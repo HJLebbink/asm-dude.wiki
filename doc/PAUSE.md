@@ -63,14 +63,15 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ```java
 Execute_Next_Instruction(DELAY);
 ```
-#### Numeric Exceptions
-```java
+### Numeric Exceptions
+
 None.
-```
+
 ### Exceptions (All Operating Modes)
 
 <p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:24</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

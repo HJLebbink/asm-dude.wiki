@@ -90,7 +90,6 @@ writemask k2.
 
 The comparison predicate operand is an 8-bit immediate: bits 2:0 define the type of comparison to be performed.
 Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseudo-op mnemonic listed in Table
-5-19.
 
 ### Operation
 
@@ -177,4 +176,5 @@ None
 EVEX-encoded instruction, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:30</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

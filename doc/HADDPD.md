@@ -161,7 +161,8 @@ __m128d _mm_hadd_pd (__m128d a, __m128d b);
 
 When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
 protection exception (<p>#GP) will be generated.
-Numeric Exceptions
+
+### Numeric Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal
 
 ### Other Exceptions
@@ -169,4 +170,5 @@ Overflow, Underflow, Invalid, Precision, Denormal
 See Exceptions Type 2.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

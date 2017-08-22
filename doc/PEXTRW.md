@@ -179,7 +179,7 @@ int _mm_extract_epi16 ( __m128i a, int imm)
 ### Flags Affected
 None.
 
-Numeric Exceptions
+### Numeric Exceptions
 
 None.
 
@@ -192,4 +192,5 @@ If VEX.L = 1 or EVEX.L’L > 0.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:25</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

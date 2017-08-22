@@ -108,12 +108,15 @@ void _mm_prefetch(char *p, int i)
 The argument “*p” gives the address of the byte (and corresponding cache line) to be prefetched. The value “i” 
 gives a constant (_MM_HINT_T0, _MM_HINT_T1, _MM_HINT_T2, or _MM_HINT_NTA) that specifies the type of 
 prefetch operation to be performed.
-Numeric Exceptions
-None.
 ```
+### Numeric Exceptions
+None.
+
 ### Exceptions (All Operating Modes)
+
 <p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:26</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

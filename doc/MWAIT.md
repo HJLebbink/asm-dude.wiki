@@ -173,10 +173,12 @@ MWAIT EAX, ECX
 The above code sequence makes sure that a triggering store does not happen between the first check of the trigger 
 and the execution of the monitor instruction. Without the second check that triggering store would go un-noticed. 
 Typical usage of MONITOR and MWAIT would have the above code sequence within a loop.
-Numeric Exceptions
-None
 ```
+### Numeric Exceptions
+None
+
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If ECX[31:1] ≠ 0.
 
@@ -213,4 +215,5 @@ If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:24</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

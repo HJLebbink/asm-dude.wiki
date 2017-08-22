@@ -309,7 +309,7 @@ VPSUBUSW:__m256i _mm256_subs_epu16(__m256i m1, __m256i m2)
 ### Flags Affected
 None.
 
-Numeric Exceptions
+### Numeric Exceptions
 
 None.
 
@@ -570,4 +570,5 @@ If 66H prefix is used.
 PTWRITE - Write Data to a Processor Trace Packet
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:26</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

@@ -111,12 +111,15 @@ DEST[255:0] ← SRC[255:0]
 LDDQU:
 __m128i _mm_lddqu_si128 (__m128i * p);
 VLDDQU: __m256i _mm256_lddqu_si256 (__m256i * p);
-Numeric Exceptions
-None
 ```
+### Numeric Exceptions
+None
+
 ### Other Exceptions
+
 See Exceptions Type 4;
 Note treatment of <p>#AC varies.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:22</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

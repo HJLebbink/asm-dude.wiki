@@ -67,7 +67,7 @@ __m64 _mm_shuffle_pi16(__m64 a, int n)
 
 None.
 
-Numeric Exceptions
+### Numeric Exceptions
 
 None.
 
@@ -77,4 +77,5 @@ See Table 22-7, “Exception Conditions for SIMD/MMX Instructions with Memory Re
 IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:26</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

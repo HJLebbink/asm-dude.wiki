@@ -58,9 +58,11 @@ used to communicate other information to the monitor hardware.
 ```c
 MONITOR:
 void _mm_monitor(void const *p, unsigned extensions,unsigned hints)
-Numeric Exceptions
-None
 ```
+### Numeric Exceptions
+
+None
+
 ### Protected Mode Exceptions
 <p>#GP(0)
 If the value in EAX is outside the CS, DS, ES, FS, or GS segment limit.
@@ -113,4 +115,5 @@ If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:23</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+

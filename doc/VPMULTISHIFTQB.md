@@ -59,6 +59,9 @@ The first source operand is a ZMM/YMM/XMM register. The second source operand ca
 ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory loca-
 tion. The destination operand is a ZMM/YMM/XMM register.
 
+5-32
+Ref. \# 319433-029
+
 ### Operation
 
 
@@ -104,4 +107,5 @@ None.
 See Exceptions Type E4NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated at: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+

@@ -75,6 +75,8 @@ VPOPCNTD __m512i  _mm512_maskz_popcnt_epi32(__mmask16, __m512i);
 VPOPCNTQ __m512i  _mm512_popcnt_epi64(__m512i);
 VPOPCNTQ __m512i  _mm512_mask_popcnt_epi64(__m512i, __mmask8, __m512i);
 VPOPCNTQ __m512i  _mm512_maskz_popcnt_epi64(__mmask8, __m512i);
+5-34
+Ref. # 319433-029
 ```
 ### SIMD Floating-Point Exceptions
 None.
@@ -84,4 +86,5 @@ None.
 See Type E4
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated at: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+

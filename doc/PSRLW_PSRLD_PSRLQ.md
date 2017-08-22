@@ -875,8 +875,8 @@ VPSRLQ:__m256i _mm256_srl_epi64 (__m256i m, __m128i count)
 ```
 ### Flags Affected
 None.
-Numeric Exceptions
 
+### Numeric Exceptions
 None.
 
 ### Other Exceptions
@@ -892,4 +892,5 @@ Syntax with M128 operand encoding, see Exceptions Type E4NF.nb.
 Syntax with FVI operand encoding, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel Architecture Software Developer's Manual (July 2017)<br>Generated at: 08/14/17 14:04:26</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+
