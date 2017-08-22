@@ -140,8 +140,8 @@
 
 
 ### Description
-Moves 4, 8 or 16 single-precision floating-point values from the source operand (second operand) to the destina-
-tion operand (first operand). This instruction can be used to load an XMM, YMM or ZMM register from an 128-bit,
+Moves 4, 8 or 16 single-precision floating-point values from the source operand (second operand) to the destination
+ operand (first operand). This instruction can be used to load an XMM, YMM or ZMM register from an 128-bit,
 256-bit or 512-bit memory location, to store the contents of an XMM, YMM or ZMM register into a 128-bit, 256-bit
 or 512-bit memory location, or to move data between two XMM, two YMM or two ZMM registers.
 

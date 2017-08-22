@@ -12,21 +12,21 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
-		<td>Computes the approximate reciprocals of the packed single- precision floating-point values in xmm2/m128/m32bcst and stores the results in xmm1. Under writemask.</td>
+		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in xmm2/m128/m32bcst and stores the results in xmm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 4C /r VRCP14PS ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
-		<td>Computes the approximate reciprocals of the packed single- precision floating-point values in ymm2/m256/m32bcst and stores the results in ymm1. Under writemask.</td>
+		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in ymm2/m256/m32bcst and stores the results in ymm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 4C /r VRCP14PS zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
-		<td>Computes the approximate reciprocals of the packed single- precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
+		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
 	</tr>
 </table>
 

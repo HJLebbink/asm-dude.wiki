@@ -119,8 +119,8 @@ Double with Signed Dword and Qword Indices
 ### Description
 Stores up to 16 elements (or 8 elements) in doubleword/quadword vector zmm1 to the memory locations pointed
 by base address BASE_ADDR and index vector VINDEX, with scale SCALE. The elements are specified via the VSIB
-(i.e., the index register is a vector register, holding packed indices). Elements will only be stored if their corre-
-sponding mask bit is one. The entire mask register will be set to zero by this instruction unless it triggers an excep-
+(i.e., the index register is a vector register, holding packed indices). Elements will only be stored if their corresponding
+ mask bit is one. The entire mask register will be set to zero by this instruction unless it triggers an excep-
 tion.
 
 This instruction can be suspended by an exception if at least one element is already scattered (i.e., if the exception

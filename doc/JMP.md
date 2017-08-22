@@ -180,8 +180,8 @@ to perform the following three types of far jumps:
 
 (The JMP instruction cannot be used to perform inter-privilege-level far jumps.)
 
-In protected mode, the processor always uses the segment selector part of the far address to access the corre-
-sponding descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
+In protected mode, the processor always uses the segment selector part of the far address to access the corresponding
+ descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
 rights determine the type of jump to be performed.
 
 If the selected descriptor is for a code segment, a far jump to a code segment at the same privilege level is

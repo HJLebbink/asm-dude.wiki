@@ -178,8 +178,8 @@ the resulting two or four packed double-precision floating-point values to the d
 operand).
 
 EVEX encoded versions: The destination operand (also first source operand) and the second source operand are
-ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory loca-
-tion or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is condition-
+ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
+or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is condition-
 ally updated with write mask k1.
 
 VEX.256 encoded version: The destination operand (also first source operand) is a YMM register and encoded in

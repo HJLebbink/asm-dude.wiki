@@ -144,11 +144,11 @@ In 64-bit mode and not encoded in VEX/EVEX, using REX.R permits this instruction
 128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain
 unchanged.
 
-VEX.128 encoded version: The source operand can be an XMM register or a 128-bit memory location. The destina-
-tion operand is an XMM register. Bits (MAXVL-1:128) of the corresponding ZMM register are zeroed.
+VEX.128 encoded version: The source operand can be an XMM register or a 128-bit memory location. The destination
+ operand is an XMM register. Bits (MAXVL-1:128) of the corresponding ZMM register are zeroed.
 
-VEX.256 encoded version: The source operand can be an YMM register or a 256-bit memory location. The destina-
-tion operand is an YMM register. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed. Bits (255-
+VEX.256 encoded version: The source operand can be an YMM register or a 256-bit memory location. The destination
+ operand is an YMM register. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed. Bits (255-
 1:128) of the destination stores the shuffled results of the upper 16 bytes of the source operand using the imme-
 diate byte as the order operand.
 

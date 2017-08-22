@@ -62,8 +62,8 @@ register or the embedded rounding control bits. If a converted result cannot be 
 format, the floating-point invalid exception is raised, and if this exception is masked, the indefinite integer value
 (2w-1, where w represents the number of bits in the destination format) is returned.
 
-The source operand is a YMM/XMM/XMM (low 64- bits) register or a 256/128/64-bit memory location. The destina-
-tion operation is a ZMM/YMM/XMM register conditionally updated with writemask k1.
+The source operand is a YMM/XMM/XMM (low 64- bits) register or a 256/128/64-bit memory location. The destination
+ operation is a ZMM/YMM/XMM register conditionally updated with writemask k1.
 
 Note: EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 

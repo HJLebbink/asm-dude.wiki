@@ -65,12 +65,12 @@ The Precision Floating-Point Exception is signaled according to the immediate op
 SNaN then it will be converted to a QNaN. If DAZ is set to ‘1 then denormals will be converted to zero before
 rounding.
 
-128-bit Legacy SSE version: The second source can be an XMM register or 128-bit memory location. The destina-
-tion is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding YMM
+128-bit Legacy SSE version: The second source can be an XMM register or 128-bit memory location. The destination
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding YMM
 register destination are unmodified.
 
-VEX.128 encoded version: the source operand second source operand or a 128-bit memory location. The destina-
-tion operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
+VEX.128 encoded version: the source operand second source operand or a 128-bit memory location. The destination
+ operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
 zeroed.
 
 VEX.256 encoded version: The source operand is a YMM register or a 256-bit memory location. The destination
@@ -135,8 +135,8 @@ __m256 _mm256_ceil_ps(__m256 s1)
 ### SIMD Floating-Point Exceptions
 Invalid (signaled only if SRC = SNaN)
 
-Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and preci-
-sion exception is not signaled.)
+Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and precision
+ exception is not signaled.)
 
 Note that Denormal is not signaled by ROUNDPS.
 

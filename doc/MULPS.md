@@ -91,8 +91,8 @@
 
 ### Description
 Multiply the packed single-precision floating-point values from the first source operand with the corresponding
-values in the second source operand, and stores the packed double-precision floating-point results in the destina-
-tion operand.
+values in the second source operand, and stores the packed double-precision floating-point results in the destination
+ operand.
 
 EVEX encoded versions: The first source operand (the second operand) is a ZMM/YMM/XMM register. The second
 source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector
@@ -100,15 +100,15 @@ broadcasted from a 32-bit memory location. The destination operand is a ZMM/YMM/
 updated with writemask k1.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
-register or a 256-bit memory location. The destination operand is a YMM register. Bits (MAXVL-1:256) of the corre-
-sponding destination ZMM register are zeroed.
+register or a 256-bit memory location. The destination operand is a YMM register. Bits (MAXVL-1:256) of the corresponding
+ destination ZMM register are zeroed.
 
 VEX.128 encoded version: The first source operand is a XMM register. The second source operand can be a XMM
 register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAXVL-1:128) of
 the destination YMM register destination are zeroed.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified.
 
 ### Operation

@@ -93,8 +93,8 @@
 Performs an interleaved unpack of the high single-precision floating-point values from the first source operand and
 the second source operand.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified. When unpacking from a memory operand, an implementation may fetch
 only the appropriate 64 bits; however, alignment to 16-byte boundary and normal segment checking will still be
 enforced.
@@ -150,16 +150,16 @@ source operand and destination operands are YMM registers.
 Figure 4-27.  VUNPCKHPS Operation
 
 EVEX.512 encoded version: The first source operand is a ZMM register. The second source operand is a ZMM
-register, a 512-bit memory location, or a 512-bit vector broadcasted from a 32-bit memory location. The destina-
-tion operand is a ZMM register, conditionally updated using writemask k1.
+register, a 512-bit memory location, or a 512-bit vector broadcasted from a 32-bit memory location. The destination
+ operand is a ZMM register, conditionally updated using writemask k1.
 
 EVEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM
-register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destina-
-tion operand is a YMM register, conditionally updated using writemask k1.
+register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destination
+ operand is a YMM register, conditionally updated using writemask k1.
 
 EVEX.128 encoded version: The first source operand is a XMM register. The second source operand is a XMM
-register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destina-
-tion operand is a XMM register, conditionally updated using writemask k1.
+register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destination
+ operand is a XMM register, conditionally updated using writemask k1.
 
 ### Operation
 

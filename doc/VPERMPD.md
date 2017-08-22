@@ -88,8 +88,8 @@ The imm8 version: Copies quadword elements of double-precision floating-point va
 diate operand (the third operand). Each two-bit value in the immediate byte selects a qword element in the source
 operand.
 
-VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corre-
-sponding destination register are zeroed.
+VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corresponding
+ destination register are zeroed.
 
 In EVEX.512 encoded version, The elements in the destination are updated using the writemask k1 and the imm8
 bits are reused as control bits for the upper 256-bit half when the control bits are coming from immediate. The

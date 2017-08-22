@@ -12,42 +12,42 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in xmm1 and xmm2/mem.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in xmm1 and xmm2/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.0F.WIG 57 /r VXORPS xmm1,xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in xmm2 and xmm3/mem.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.0F.WIG 57 /r VXORPS ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in ymm2 and ymm3/mem.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in ymm2 and ymm3/mem.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.0F.W0 57 /r VXORPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in xmm2 and xmm3/m128/m32bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in xmm2 and xmm3/m128/m32bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.0F.W0 57 /r VXORPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in ymm2 and ymm3/m256/m32bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in ymm2 and ymm3/m256/m32bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.0F.W0 57 /r VXORPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed single- precision floating-point values in zmm2 and zmm3/m512/m32bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed single-precision floating-point values in zmm2 and zmm3/m512/m32bcst subject to writemask k1.</td>
 	</tr>
 </table>
 
@@ -107,8 +107,8 @@ is an XMM register or 128-bit memory location. The destination operand is an XMM
 with writemask k1 in case of EVEX). The upper bits (MAXVL-1:128) of the corresponding ZMM register destination
 are zeroed.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 register destination are unmodified.
 
 ### Operation

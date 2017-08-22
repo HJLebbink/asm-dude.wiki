@@ -84,8 +84,8 @@ followed by AND, ANDN and OR.
 The second source operand can be an XMM register or a 32-bit memory location. The first source and destination
 operands are XMM registers.
 
-128-bit Legacy SSE version: The destination and first source operand are the same. Bits (MAXVL:32) of the corre-
-sponding destination register remain unchanged.
+128-bit Legacy SSE version: The destination and first source operand are the same. Bits (MAXVL:32) of the corresponding
+ destination register remain unchanged.
 
 VEX.128 and EVEX encoded version: The first source operand is an xmm register encoded by VEX.vvvv. Bits
 (127:32) of the XMM register destination are copied from corresponding bits in the first source operand. Bits

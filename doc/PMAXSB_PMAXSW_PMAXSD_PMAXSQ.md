@@ -227,8 +227,8 @@ Legacy SSE version PMAXSW: The source operand can be an MMX technology register 
 The destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination

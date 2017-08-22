@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
-		<td>Computes the approximate reciprocal of the scalar single- precision floating-point value in xmm3/m32 and stores the results in xmm1 using writemask k1. Also, upper double- precision floating-point value (bits[127:32]) from xmm2 is copied to xmm1[127:32].</td>
+		<td>Computes the approximate reciprocal of the scalar single-precision floating-point value in xmm3/m32 and stores the results in xmm1 using writemask k1. Also, upper double- precision floating-point value (bits[127:32]) from xmm2 is copied to xmm1[127:32].</td>
 	</tr>
 </table>
 
@@ -41,8 +41,8 @@
 ### Description
 This instruction performs a SIMD computation of the approximate reciprocal of the low single-precision floating-
 point value in the second source operand (the third operand) and stores the result in the low quadword element of
-the destination operand (the first operand) according to the writemask k1. Bits (127:32) of the XMM register desti-
-nation are copied from corresponding bits in the first source operand (the second operand). The maximum relative
+the destination operand (the first operand) according to the writemask k1. Bits (127:32) of the XMM register destination
+are copied from corresponding bits in the first source operand (the second operand). The maximum relative
 error for this approximation is less than 2-14. The source operand can be an XMM register or a 32-bit memory loca-
 tion. The destination operand is an XMM register.
 

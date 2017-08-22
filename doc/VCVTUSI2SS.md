@@ -57,8 +57,8 @@ value returned is rounded according to the rounding control bits in the MXCSR re
 control bits.
 
 The second source operand can be a general-purpose register or a 32/64-bit memory location. The first source and
-destination operands are XMM registers. Bits (127:32) of the XMM register destination are copied from corre-
-sponding bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
+destination operands are XMM registers. Bits (127:32) of the XMM register destination are copied from corresponding
+ bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
 
 EVEX.W1 version: promotes the instruction to use 64-bit input value in 64-bit mode.
 

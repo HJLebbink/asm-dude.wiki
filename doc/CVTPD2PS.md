@@ -34,21 +34,21 @@ Floating-Point Values
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
-		<td>Convert two packed double-precision floating-point values in xmm2/m128/m64bcst to two single- precision floating-point values in xmm1with writemask k1.</td>
+		<td>Convert two packed double-precision floating-point values in xmm2/m128/m64bcst to two single-precision floating-point values in xmm1with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 5A /r VCVTPD2PS xmm1 {k1}{z}, ymm2/m256/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
-		<td>Convert four packed double-precision floating-point values in ymm2/m256/m64bcst to four single- precision floating-point values in xmm1with writemask k1.</td>
+		<td>Convert four packed double-precision floating-point values in ymm2/m256/m64bcst to four single-precision floating-point values in xmm1with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 5A /r VCVTPD2PS ymm1 {k1}{z}, zmm2/m512/m64bcst{er}</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
-		<td>Convert eight packed double-precision floating-point values in zmm2/m512/m64bcst to eight single- precision floating-point values in ymm1with writemask k1.</td>
+		<td>Convert eight packed double-precision floating-point values in zmm2/m512/m64bcst to eight single-precision floating-point values in ymm1with writemask k1.</td>
 	</tr>
 </table>
 

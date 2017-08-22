@@ -127,8 +127,8 @@
 (V)PSIGNB/(V)PSIGNW/(V)PSIGND negates each data element of the destination operand (the first operand) if the
 signed integer value of the corresponding data element in the source operand (the second operand) is less than
 zero. If the signed integer value of a data element in the source operand is positive, the corresponding data
-element in the destination operand is unchanged. If a data element in the source operand is zero, the corre-
-sponding data element in the destination operand is set to zero.
+element in the destination operand is unchanged. If a data element in the source operand is zero, the corresponding
+ data element in the destination operand is set to zero.
 
 (V)PSIGNB operates on signed bytes. (V)PSIGNW operates on 16-bit signed words. (V)PSIGND operates on signed
 32-bit integers. When the source operand is a 128bit memory operand, the operand must be aligned on a 16-byte
@@ -138,8 +138,8 @@ Legacy SSE instructions: Both operands can be MMX registers. In 64-bit mode, use
  registers.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are

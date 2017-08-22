@@ -111,8 +111,8 @@ doubleword), but it does not have to specify the correct location. The location 
 registers, which must be loaded correctly before the load string instruction is executed.
 
 The no-operands form provides “short forms” of the byte, word, and doubleword versions of the LODS instructions.
-Here also DS:(E)SI is assumed to be the source operand and the AL, AX, or EAX register is assumed to be the desti-
-nation operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
+Here also DS:(E)SI is assumed to be the source operand and the AL, AX, or EAX register is assumed to be the destination
+operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
 loaded into register AL), LODSW (word loaded into AX), or LODSD (doubleword loaded into EAX).
 
 After the byte, word, or doubleword is transferred from the memory location into the AL, AX, or EAX register, the

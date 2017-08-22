@@ -105,8 +105,8 @@ __m128d mm_ceil_sd(__m128d dst, __m128d s1);
 ### SIMD Floating-Point Exceptions
 Invalid (signaled only if SRC = SNaN)
 
-Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and preci-
-sion exception is not signaled.)
+Precision (signaled only if imm[3] = ‘0; if imm[3] = ‘1, then the Precision Mask in the MXSCSR is ignored and precision
+ exception is not signaled.)
 
 Note that Denormal is not signaled by ROUNDSD.
 

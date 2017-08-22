@@ -94,12 +94,12 @@ VEX.256 encoded version: The source operand is a YMM register or a 256-bit memor
 operand is a YMM register. The upper bits (MAXVL-1:256) of the corresponding ZMM register destination are
 zeroed.
 
-VEX.128 encoded version: the source operand second source operand or a 128-bit memory location. The destina-
-tion operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding ZMM register destination are
+VEX.128 encoded version: the source operand second source operand or a 128-bit memory location. The destination
+ operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding ZMM register destination are
 zeroed.
 
-128-bit Legacy SSE version: The second source can be an XMM register or 128-bit memory location. The destina-
-tion is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding ZMM
+128-bit Legacy SSE version: The second source can be an XMM register or 128-bit memory location. The destination
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding ZMM
 register destination are unmodified.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.

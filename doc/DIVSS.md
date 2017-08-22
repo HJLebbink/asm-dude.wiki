@@ -77,8 +77,8 @@ operand. The second source operand can be an XMM register or a 32-bit memory loc
 1:32) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source operand is an xmm register encoded by VEX.vvvv. The three high-order
-doublewords of the destination operand are copied from the first source operand. Bits (MAXVL-1:128) of the desti-
-nation register are zeroed.
+doublewords of the destination operand are copied from the first source operand. Bits (MAXVL-1:128) of the destination
+register are zeroed.
 
 EVEX.128 encoded version: The first source operand is an xmm register encoded by EVEX.vvvv. The doubleword
 elements of the destination operand at bits 127:32 are copied from the first source operand. Bits (MAXVL-1:128)

@@ -116,8 +116,8 @@ Legacy SSE version 64-bit operand: The source operand can be a quadword integer 
 register or a 64-bit memory location.
 
 128-bit Legacy SSE version: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM desti-
-nation register remain unchanged.
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination
+register remain unchanged.
 VEX.128 encoded version: The second source operand is an XMM register or a 128-bit memory location. The first
 source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the destination YMM register
 are zeroed.
@@ -126,8 +126,8 @@ VEX.256 encoded versions: The second source operand is an YMM register or an 256
 source operand and destination operands are YMM registers. Bits (MAXVL-1:256) of the corresponding ZMM
 register are zeroed.
 
-EVEX encoded VPSUBQ: The second source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory loca-
-tion or a 512/256/128-bit vector broadcasted from a 32/64-bit memory location. The first source operand and
+EVEX encoded VPSUBQ: The second source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
+or a 512/256/128-bit vector broadcasted from a 32/64-bit memory location. The first source operand and
 destination operands are ZMM/YMM/XMM registers. The destination is conditionally updated with writemask k1.
 
 ### Operation

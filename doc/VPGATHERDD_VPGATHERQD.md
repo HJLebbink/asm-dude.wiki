@@ -72,8 +72,8 @@ register and mask register are identical. The entire mask register will be set t
 instruction causes an exception.
 
 Using qword indices, the instruction conditionally loads up to 2 or 4 qword values from the VSIB addressing
-memory operand, and updates the lower half of the destination register. The upper 128 or 256 bits of the destina-
-tion register are zero’ed with qword indices.
+memory operand, and updates the lower half of the destination register. The upper 128 or 256 bits of the destination
+ register are zero’ed with qword indices.
 
 This instruction can be suspended by an exception if at least one element is already gathered (i.e., if the exception
 is triggered by an element other than the rightmost one with its mask bit set).  When this happens, the destination

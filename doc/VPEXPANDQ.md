@@ -57,8 +57,8 @@ Expand (load) up to 8 quadword integer values from the source operand (the secon
 in the destination operand (the first operand), selected by the writemask k1. The destination operand is a ZMM
 register, the source operand can be a ZMM register or memory location.
 
-The input vector starts from the lowest element in the source operand. The opmask register k1 selects the desti-
-nation elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
+The input vector starts from the lowest element in the source operand. The opmask register k1 selects the destination
+elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
 elements in the input vector. Destination elements not selected by the writemask k1 are either unmodified or
 zeroed, depending on EVEX.z.
 

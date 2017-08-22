@@ -84,14 +84,14 @@ Double-Precision Floating-Point Values
 
 ### Description
 VFNMADD132SD: Multiplies the low packed double-precision floating-point value from the first source operand to
-the low packed double-precision floating-point value in the third source operand, adds the negated infinite preci-
-sion intermediate result to the low packed double-precision floating-point values in the second source operand,
+the low packed double-precision floating-point value in the third source operand, adds the negated infinite precision
+ intermediate result to the low packed double-precision floating-point values in the second source operand,
 performs rounding and stores the resulting packed double-precision floating-point value to the destination operand
 (first source operand).
 
 VFNMADD213SD: Multiplies the low packed double-precision floating-point value from the second source operand
-to the low packed double-precision floating-point value in the first source operand, adds the negated infinite preci-
-sion intermediate result to the low packed double-precision floating-point value in the third source operand,
+to the low packed double-precision floating-point value in the first source operand, adds the negated infinite precision
+ intermediate result to the low packed double-precision floating-point value in the third source operand,
 performs rounding and stores the resulting packed double-precision floating-point value to the destination operand
 (first source operand).
 

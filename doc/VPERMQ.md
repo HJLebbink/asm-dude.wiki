@@ -87,8 +87,8 @@ The imm8 version: Copies quadwords from the source operand (the second operand) 
 (the first operand) according to the indices specified by the immediate operand (the third operand). Each two-bit
 value in the immediate byte selects a qword element in the source operand.
 
-VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corre-
-sponding destination register are zeroed.
+VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corresponding
+ destination register are zeroed.
 
 In EVEX.512 encoded version, The elements in the destination are updated using the writemask k1 and the imm8
 bits are reused as control bits for the upper 256-bit half when the control bits are coming from immediate. The
@@ -98,11 +98,11 @@ memory location.
 Immediate control versions: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will
 \#UD.
 
-The vector control version: Copies quadwords from the second source operand (the third operand) to the destina-
-tion operand (the first operand) according to the indices in the first source operand (the second operand). The first
+The vector control version: Copies quadwords from the second source operand (the third operand) to the destination
+ operand (the first operand) according to the indices in the first source operand (the second operand). The first
 3 bits of each 64 bit element in the index operand selects which quadword in the second source operand to copy.
-The first and second operands are ZMM registers, the third operand can be a ZMM register, a 512-bit memory loca-
-tion or a 512-bit vector broadcasted from a 64-bit memory location. The elements in the destination are updated
+The first and second operands are ZMM registers, the third operand can be a ZMM register, a 512-bit memory location
+or a 512-bit vector broadcasted from a 64-bit memory location. The elements in the destination are updated
 using the writemask k1.
 
 Note that this instruction permits a qword in the source operand to be copied to multiple locations in the destination

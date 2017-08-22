@@ -47,15 +47,15 @@
 
 
 ### Description
-Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The desti-
-nation operand can be a general-purpose register or a memory location. The segment selector stored with this
+Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The destination
+operand can be a general-purpose register or a memory location. The segment selector stored with this
 instruction points to the segment descriptor (located in the GDT) for the current LDT. This instruction can only be
 executed in protected mode.
 
 Outside IA-32e mode, when the destination operand is a 32-bit register, the 16-bit segment selector is copied into
 the low-order 16 bits of the register. The high-order 16 bits of the register are cleared for the Pentium 4, Intel Xeon,
-and P6 family processors. They are undefined for Pentium, Intel486, and Intel386 processors. When the destina-
-tion operand is a memory location, the segment selector is written to memory as a 16-bit quantity, regardless of
+and P6 family processors. They are undefined for Pentium, Intel486, and Intel386 processors. When the destination
+ operand is a memory location, the segment selector is written to memory as a 16-bit quantity, regardless of
 the operand size.
 
 In compatibility mode, when the destination operand is a 32-bit register, the 16-bit segment selector is copied into
@@ -64,8 +64,8 @@ operand is a memory location, the segment selector is written to memory as a 16-
 operand size.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). The
-behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector and store it in the register. If the desti-
-nation is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
+behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector and store it in the register. If the destination
+is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
 regardless of the operand size.
 
 ### Operation

@@ -101,8 +101,8 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 ### Description
 Performs a SIMD signed multiply of the packed signed word integers in the destination operand (first operand) and
-the source operand (second operand), and stores the low 16 bits of each intermediate 32-bit result in the destina-
-tion operand. (Figure 4-12 shows this operation when using 64-bit operands.)
+the source operand (second operand), and stores the low 16 bits of each intermediate 32-bit result in the destination
+ operand. (Figure 4-12 shows this operation when using 64-bit operands.)
 
 In 64-bit mode and not encoded with VEX/EVEX, using a REX prefix in the form of REX.R permits this instruction to
 access additional registers (XMM8-XMM15).
@@ -111,8 +111,8 @@ Legacy SSE version 64-bit operand: The source operand can be an MMX technology r
 location. The destination operand is an MMX technology register.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are

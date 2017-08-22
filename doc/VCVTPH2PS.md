@@ -19,7 +19,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>F16C</td>
-		<td>Convert eight packed half precision (16-bit) floating- point values in xmm2/m128 to packed single- precision floating-point value in ymm1.</td>
+		<td>Convert eight packed half precision (16-bit) floating- point values in xmm2/m128 to packed single-precision floating-point value in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 13 /r VCVTPH2PS xmm1 {k1}{z}, xmm2/m64</td>
@@ -33,7 +33,7 @@
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
-		<td>Convert eight packed half precision (16-bit) floating- point values in xmm2/m128 to packed single- precision floating-point values in ymm1.</td>
+		<td>Convert eight packed half precision (16-bit) floating- point values in xmm2/m128 to packed single-precision floating-point values in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 13 /r VCVTPH2PS zmm1 {k1}{z}, ymm2/m256 {sae}</td>
@@ -76,8 +76,8 @@
 
 ### Description
 Converts packed half precision (16-bits) floating-point values in the low-order bits of the source operand (the
-second operand) to packed single-precision floating-point values and writes the converted values into the destina-
-tion operand (the first operand).
+second operand) to packed single-precision floating-point values and writes the converted values into the destination
+ operand (the first operand).
 
 If case of a denormal operand, the correct normal result is returned. MXCSR.DAZ is ignored and is treated as if it
 0. No denormal exception is reported on MXCSR.
@@ -91,8 +91,8 @@ YMM register. Bits (MAXVL-1:256) of the corresponding destination register are z
 EVEX encoded versions: The source operand is a YMM/XMM/XMM (low 64-bits) register or a 256/128/64-bit
 memory location. The destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1.
 
-The diagram below illustrates how data is converted from four packed half precision (in 64 bits) to four single preci-
-sion (in 128 bits) FP values.
+The diagram below illustrates how data is converted from four packed half precision (in 64 bits) to four single precision
+ (in 128 bits) FP values.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved (must be 1111b).
 <table>

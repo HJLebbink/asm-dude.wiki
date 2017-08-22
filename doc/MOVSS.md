@@ -163,8 +163,8 @@ This instruction can be used to move a single-precision floating-point value to 
 XMM register and a 32-bit memory location, or to move a single-precision floating-point value between the low
 doublewords of two XMM registers. The instruction cannot be used to transfer data between memory locations.
 
-Legacy version: When the source and destination operands are XMM registers, bits (MAXVL-1:32) of the corre-
-sponding destination register are unmodified. When the source operand is a memory location and destination
+Legacy version: When the source and destination operands are XMM registers, bits (MAXVL-1:32) of the corresponding
+ destination register are unmodified. When the source operand is a memory location and destination
 operand is an XMM registers, Bits (127:32) of the destination operand is cleared to all 0s, bits MAXVL:128 of the
 destination operand remains unchanged.
 

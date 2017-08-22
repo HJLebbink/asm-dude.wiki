@@ -55,8 +55,8 @@
 ### Description
 Extracts the biased exponents from the normalized SP FP representation of each dword element of the source
 operand (the second operand) as unbiased signed integer value, or convert the denormal representation of input
-data to unbiased negative integer values. Each integer value of the unbiased exponent is converted to single-preci-
-sion FP value and written to the corresponding dword elements of the destination operand (the first operand) as SP
+data to unbiased negative integer values. Each integer value of the unbiased exponent is converted to single-precision
+ FP value and written to the corresponding dword elements of the destination operand (the first operand) as SP
 FP numbers.
 
 The destination operand is a ZMM/YMM/XMM register and updated under the writemask. The source operand can

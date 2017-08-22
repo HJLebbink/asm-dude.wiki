@@ -115,8 +115,8 @@ tion. Locations of the source operands are always specified by the DS:(E)SI (or 
 , which must be loaded correctly before the compare string instruction is executed.
 
 The no-operands form provides “short forms” of the byte, word, and doubleword versions of the CMPS instructions.
-Here also the DS:(E)SI (or RSI) and ES:(E)DI (or RDI) registers are assumed by the processor to specify the loca-
-tion of the source operands. The size of the source operands is selected with the mnemonic: CMPSB (byte comparison)
+Here also the DS:(E)SI (or RSI) and ES:(E)DI (or RDI) registers are assumed by the processor to specify the location
+of the source operands. The size of the source operands is selected with the mnemonic: CMPSB (byte comparison)
 , CMPSW (word comparison), CMPSD (doubleword comparison), or CMPSQ (quadword comparison using
 REX.W).
 

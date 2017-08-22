@@ -100,8 +100,8 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 
 ### Description
-(V)PMADDUBSW multiplies vertically each unsigned byte of the destination operand (first operand) with the corre-
-sponding signed byte of the source operand (second operand), producing intermediate signed 16-bit integers. Each
+(V)PMADDUBSW multiplies vertically each unsigned byte of the destination operand (first operand) with the corresponding
+ signed byte of the source operand (second operand), producing intermediate signed 16-bit integers. Each
 adjacent pair of signed words is added and the saturated result is packed to the destination operand. For example,
 the lowest-order bytes (bits 7-0) in the source and destination operands are multiplied and the intermediate signed
 word result is added with the corresponding intermediate result from the 2nd lowest-order bytes (bits 15-8) of the

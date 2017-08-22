@@ -48,8 +48,8 @@
 
 ### Description
 BOUND determines if the first operand (array index) is within the bounds of an array specified the second operand
-(bounds operand). The array index is a signed integer located in a register. The bounds operand is a memory loca-
-tion that contains a pair of signed doubleword-integers (when the operand-size attribute is 32) or a pair of signed
+(bounds operand). The array index is a signed integer located in a register. The bounds operand is a memory location
+that contains a pair of signed doubleword-integers (when the operand-size attribute is 32) or a pair of signed
 word-integers (when the operand-size attribute is 16). The first doubleword (or word) is the lower bound of the
 array and the second doubleword (or word) is the upper bound of the array. The array index must be greater than
 or equal to the lower bound and less than or equal to the upper bound plus the operand size in bytes. If the index

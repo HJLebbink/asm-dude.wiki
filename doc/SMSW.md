@@ -55,8 +55,8 @@
 
 
 ### Description
-Stores the machine status word (bits 0 through 15 of control register CR0) into the destination operand. The desti-
-nation operand can be a general-purpose register or a memory location.
+Stores the machine status word (bits 0 through 15 of control register CR0) into the destination operand. The destination
+operand can be a general-purpose register or a memory location.
 
 In non-64-bit modes, when the destination operand is a 32-bit register, the low-order 16 bits of register CR0 are
 copied into the low-order 16 bits of the register and the high-order 16 bits are undefined. When the destination

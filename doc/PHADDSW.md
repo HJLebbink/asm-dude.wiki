@@ -77,8 +77,8 @@ Legacy SSE version: Both operands can be MMX registers. The second source operan
 64-bit memory location.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 
 In 64-bit mode, use the REX prefix to access additional registers.
 

@@ -67,8 +67,8 @@
 
 
 ### Description
-Divides the destination operand by the source operand and stores the result in the destination location. The desti-
-nation operand (dividend) is always in an FPU register; the source operand (divisor) can be a register or a memory
+Divides the destination operand by the source operand and stores the result in the destination location. The destination
+operand (dividend) is always in an FPU register; the source operand (divisor) can be a register or a memory
 location. Source operands in memory can be in single-precision or double-precision floating-point format, word or
 doubleword integer format.
 

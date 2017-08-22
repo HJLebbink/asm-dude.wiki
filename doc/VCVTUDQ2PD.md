@@ -54,8 +54,8 @@ Floating-Point Values
 
 
 ### Description
-Converts packed unsigned doubleword integers in the source operand (second operand) to packed double-preci-
-sion floating-point values in the destination operand (first operand).
+Converts packed unsigned doubleword integers in the source operand (second operand) to packed double-precision
+ floating-point values in the destination operand (first operand).
 
 The source operand is a YMM/XMM/XMM (low 64 bits) register, a 256/128/64-bit memory location or a
 256/128/64-bit vector broadcasted from a 32-bit memory location. The destination operand is a ZMM/YMM/XMM

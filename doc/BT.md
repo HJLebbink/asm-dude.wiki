@@ -103,8 +103,8 @@ referenced by the offset operand depends on the operand size.
 See also: Bit(BitBase, BitOffset) on page 3-11.
 
 Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination
-with the displacement field of the memory operand. In this case, the low-order 3 or 5 bits (3 for 16-bit oper-
-ands, 5 for 32-bit operands) of the immediate bit offset are stored in the immediate bit offset field, and the high-
+with the displacement field of the memory operand. In this case, the low-order 3 or 5 bits (3 for 16-bit operands
+5 for 32-bit operands) of the immediate bit offset are stored in the immediate bit offset field, and the high-
 order bits are shifted and combined with the byte displacement in the addressing mode by the assembler. The
 processor will ignore the high order bits if they are not zero.
 

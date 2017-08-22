@@ -67,16 +67,16 @@ tectures Software Developer’s Manual, Volume 1.
 The four resulting single-precision values are summed into an intermediate result. The intermediate result is condi-
 tionally broadcasted to the destination using a broadcast mask specified by bits [3:0] of the immediate byte.
 
-If a broadcast mask bit is “1”, the intermediate result is copied to the corresponding dword element in the destina-
-tion operand. If a broadcast mask bit is zero, the corresponding element in the destination is set to zero.
+If a broadcast mask bit is “1”, the intermediate result is copied to the corresponding dword element in the destination
+ operand. If a broadcast mask bit is zero, the corresponding element in the destination is set to zero.
 
 DPPS follows the NaN forwarding rules stated in the Software Developer’s Manual, vol. 1, table 4.7. These rules do
 not cover horizontal prioritization of NaNs. Horizontal propagation of NaNs to the destination and the positioning of
 those NaNs in the destination is implementation dependent. NaNs on the input sources or computationally gener-
 ated NaNs will have at least one NaN propagated to the destination.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination

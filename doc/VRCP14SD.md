@@ -41,8 +41,8 @@
 ### Description
 This instruction performs a SIMD computation of the approximate reciprocal of the low double-precision floating-
 point value in the second source operand (the third operand) stores the result in the low quadword element of the
-destination operand (the first operand) according to the writemask k1. Bits (127:64) of the XMM register destina-
-tion are copied from corresponding bits in the first source operand (the second operand). The maximum relative
+destination operand (the first operand) according to the writemask k1. Bits (127:64) of the XMM register destination
+ are copied from corresponding bits in the first source operand (the second operand). The maximum relative
 error for this approximation is less than 2-14. The source operand can be an XMM register or a 64-bit memory loca-
 tion. The destination operand is an XMM register.
 

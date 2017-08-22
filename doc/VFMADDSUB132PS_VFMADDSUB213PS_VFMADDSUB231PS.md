@@ -165,8 +165,8 @@ subtracts the even single-precision floating-point values in the first source op
 the resulting packed single-precision floating-point values to the destination operand (first source operand).
 
 EVEX encoded versions: The destination operand (also first source operand) and the second source operand are
-ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory loca-
-tion or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is condition-
+ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
+or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is condition-
 ally updated with write mask k1.
 
 VEX.256 encoded version: The destination operand (also first source operand) is a YMM register and encoded in

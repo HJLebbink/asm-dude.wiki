@@ -121,9 +121,9 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 
 ### Description
-Performs a bitwise logical exclusive-OR (XOR) operation on the source operand (second operand) and the destina-
-tion operand (first operand) and stores the result in the destination operand. Each bit of the result is 1 if the corre-
-sponding bits of the two operands are different; each bit is 0 if the corresponding bits of the operands are the same.
+Performs a bitwise logical exclusive-OR (XOR) operation on the source operand (second operand) and the destination
+ operand (first operand) and stores the result in the destination operand. Each bit of the result is 1 if the corresponding
+ bits of the two operands are different; each bit is 0 if the corresponding bits of the operands are the same.
 
 In 64-bit mode and not encoded with VEX/EVEX, using a REX prefix in the form of REX.R permits this instruction to
 access additional registers (XMM8-XMM15).
@@ -131,8 +131,8 @@ access additional registers (XMM8-XMM15).
 Legacy SSE instructions 64-bit operand: The source operand can be an MMX technology register or a 64-bit
 memory location. The destination operand is an MMX technology register.
 128-bit Legacy SSE version: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM desti-
-nation register remain unchanged.
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination
+register remain unchanged.
 
 VEX.128 encoded version: The second source operand is an XMM register or a 128-bit memory location. The first
 source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the destination YMM register

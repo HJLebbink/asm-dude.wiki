@@ -90,6 +90,7 @@ writemask k2.
 
 The comparison predicate operand is an 8-bit immediate: bits 2:0 define the type of comparison to be performed.
 Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseudo-op mnemonic listed in Table
+5-19.
 
 ### Operation
 

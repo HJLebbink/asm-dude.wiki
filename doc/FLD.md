@@ -76,8 +76,8 @@ Undefined.
 <p>#IS
 Stack underflow or overflow occurred.
 <p>#IA
-Source operand is an SNaN. Does not occur if the source operand is in double extended-preci-
-sion floating-point format (FLD m80fp or FLD ST(i)).
+Source operand is an SNaN. Does not occur if the source operand is in double extended-precision
+ floating-point format (FLD m80fp or FLD ST(i)).
 <p>#D
 Source operand is a denormal value. Does not occur if the source operand is in double
 extended-precision floating-point format.

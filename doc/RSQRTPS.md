@@ -52,8 +52,8 @@ Values
 
 
 ### Description
-Performs a SIMD computation of the approximate reciprocals of the square roots of the four packed single-preci-
-sion floating-point values in the source operand (second operand) and stores the packed single-precision floating-
+Performs a SIMD computation of the approximate reciprocals of the square roots of the four packed single-precision
+ floating-point values in the source operand (second operand) and stores the packed single-precision floating-
 point results in the destination operand. The source operand can be an XMM register or a 128-bit memory location.
 The destination operand is an XMM register. See Figure 10-5 in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 1, for an illustration of a SIMD single-precision floating-point operation.
@@ -70,8 +70,8 @@ source value is an SNaN or QNaN, the SNaN is converted to a QNaN or the source Q
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15).
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination

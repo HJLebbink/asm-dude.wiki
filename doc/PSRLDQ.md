@@ -97,8 +97,8 @@ operand is greater than 15, the destination operand is set to all 0s. The count 
 In 64-bit mode and not encoded with VEX/EVEX, using a REX prefix in the form of REX.R permits this instruction to
 access additional registers (XMM8-XMM15).
 
-128-bit Legacy SSE version: The source and destination operands are the same. Bits (MAXVL-1:128) of the corre-
-sponding YMM destination register remain unchanged.
+128-bit Legacy SSE version: The source and destination operands are the same. Bits (MAXVL-1:128) of the corresponding
+ YMM destination register remain unchanged.
 
 VEX.128 encoded version: The source and destination operands are XMM registers. Bits (MAXVL-1:128) of the
 destination YMM register are zeroed.

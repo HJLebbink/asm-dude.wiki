@@ -109,8 +109,8 @@ In 64-bit mode and not encoded by VEX/EVEX prefix, use the REX prefix to access 
 128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
 
 EVEX.512 encoded version: The first source operand is a ZMM register and contains four 16-byte blocks. The
-second source operand is a ZMM register or a 512-bit memory location containing four 16-byte block. The destina-
-tion operand is a ZMM register and contain four 16-byte results. The imm8[7:0] is the common shift count
+second source operand is a ZMM register or a 512-bit memory location containing four 16-byte block. The destination
+ operand is a ZMM register and contain four 16-byte results. The imm8[7:0] is the common shift count
 
 used for each of the four successive 16-byte block sources. The low 16-byte block of the two source operands
 produce the low 16-byte result of the destination operand, the high 16-byte block of the two source operands

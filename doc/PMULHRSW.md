@@ -115,8 +115,8 @@ In 64-bit mode and not encoded with VEX/EVEX, use the REX prefix to access XMM8-
 Legacy SSE version 64-bit operand: Both operands can be MMX registers. The second source operand is an MMX
 register or a 64-bit memory location.
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are

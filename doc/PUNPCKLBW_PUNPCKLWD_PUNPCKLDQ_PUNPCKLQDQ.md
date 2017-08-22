@@ -251,8 +251,8 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 
 ### Description
-Unpacks and interleaves the low-order data elements (bytes, words, doublewords, and quadwords) of the destina-
-tion operand (first operand) and source operand (second operand) into the destination operand. (Figure 4-22
+Unpacks and interleaves the low-order data elements (bytes, words, doublewords, and quadwords) of the destination
+ operand (first operand) and source operand (second operand) into the destination operand. (Figure 4-22
 shows the unpack operation for bytes in 64-bit operands.). The high-order data elements are ignored.
 <table>
 	<tr>

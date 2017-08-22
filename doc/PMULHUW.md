@@ -111,8 +111,8 @@ Legacy SSE version 64-bit operand: The source operand can be an MMX technology r
 location. The destination operand is an MMX technology register.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-
-tion register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
+ register remain unchanged.
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM register are
 zeroed. VEX.L must be 0, otherwise the instruction will \#UD.

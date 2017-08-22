@@ -148,25 +148,25 @@ Single-Precision Floating-Point Values
 ### Description
 VFNMADD132PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the first
 source operand to the four, eight or sixteen packed single-precision floating-point values in the third source
-operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-preci-
-sion floating-point values in the second source operand, performs rounding and stores the resulting four, eight or
+operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-precision
+ floating-point values in the second source operand, performs rounding and stores the resulting four, eight or
 sixteen packed single-precision floating-point values to the destination operand (first source operand).
 
 VFNMADD213PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the second
 source operand to the four, eight or sixteen packed single-precision floating-point values in the first source
-operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-preci-
-sion floating-point values in the third source operand, performs rounding and stores the resulting the four, eight or
+operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-precision
+ floating-point values in the third source operand, performs rounding and stores the resulting the four, eight or
 sixteen packed single-precision floating-point values to the destination operand (first source operand).
 
 VFNMADD231PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the second
 source operand to the four, eight or sixteen packed single-precision floating-point values in the third source
-operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-preci-
-sion floating-point values in the first source operand, performs rounding and stores the resulting four, eight or
+operand, adds the negated infinite precision intermediate result to the four, eight or sixteen packed single-precision
+ floating-point values in the first source operand, performs rounding and stores the resulting four, eight or
 sixteen packed single-precision floating-point values to the destination operand (first source operand).
 
 EVEX encoded versions: The destination operand (also first source operand) and the second source operand are
-ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory loca-
-tion or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is condition-
+ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
+or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is condition-
 ally updated with write mask k1.
 
 VEX.256 encoded version: The destination operand (also first source operand) is a YMM register and encoded in

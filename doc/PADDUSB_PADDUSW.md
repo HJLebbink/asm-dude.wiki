@@ -152,8 +152,8 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 
 ### Description
-Performs a SIMD add of the packed unsigned integers from the source operand (second operand) and the destina-
-tion operand (first operand), and stores the packed integer results in the destination operand. See Figure 9-4 in the
+Performs a SIMD add of the packed unsigned integers from the source operand (second operand) and the destination
+ operand (first operand), and stores the packed integer results in the destination operand. See Figure 9-4 in the
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an illustration of a SIMD operation.
 Overflow is handled with unsigned saturation, as described in the following paragraphs.
 

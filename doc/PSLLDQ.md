@@ -94,8 +94,8 @@ Shifts the destination operand (first operand) to the left by the number of byte
 (second operand). The empty low-order bytes are cleared (set to all 0s). If the value specified by the count operand
 is greater than 15, the destination operand is set to all 0s. The count operand is an 8-bit immediate.
 
-128-bit Legacy SSE version: The source and destination operands are the same. Bits (MAXVL-1:128) of the corre-
-sponding YMM destination register remain unchanged.
+128-bit Legacy SSE version: The source and destination operands are the same. Bits (MAXVL-1:128) of the corresponding
+ YMM destination register remain unchanged.
 
 VEX.128 encoded version: The source and destination operands are XMM registers. Bits (MAXVL-1:128) of the
 destination YMM register are zeroed.

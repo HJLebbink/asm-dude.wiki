@@ -185,8 +185,8 @@ Far call to a different privilege level (inter-privilege level call)
 Task switch (far call to another task)
 •
 
-In protected mode, the processor always uses the segment selector part of the far address to access the corre-
-sponding descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
+In protected mode, the processor always uses the segment selector part of the far address to access the corresponding
+ descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
 rights determine the type of call operation to be performed.
 
 If the selected descriptor is for a code segment, a far call to a code segment at the same privilege level is
@@ -256,8 +256,8 @@ Far call to a different privilege level (inter-privilege level call), transition
 Note that a CALL instruction can not be used to cause a task switch in compatibility mode since task switches are
 not supported in IA-32e mode.
 
-In compatibility mode, the processor always uses the segment selector part of the far address to access the corre-
-sponding descriptor in the GDT or LDT. The descriptor type (code segment, call gate) and access rights determine
+In compatibility mode, the processor always uses the segment selector part of the far address to access the corresponding
+ descriptor in the GDT or LDT. The descriptor type (code segment, call gate) and access rights determine
 the type of call operation to be performed.
 
 If the selected descriptor is for a code segment, a far call to a code segment at the same privilege level is

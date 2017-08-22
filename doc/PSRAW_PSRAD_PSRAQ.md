@@ -379,8 +379,8 @@ or a 128-bit memory location or an 8-bit immediate. If the count operand is a me
 but the upper 64 bits are ignored.
 
 VEX.128 encoded version: The destination and first source operands are XMM registers. Bits (MAXVL-1:128) of the
-destination YMM register are zeroed. The count operand can be either an XMM register or a 128-bit memory loca-
-tion or an 8-bit immediate. If the count operand is a memory address, 128 bits are loaded but the upper 64 bits are
+destination YMM register are zeroed. The count operand can be either an XMM register or a 128-bit memory location
+or an 8-bit immediate. If the count operand is a memory address, 128 bits are loaded but the upper 64 bits are
 ignored.
 
 VEX.256 encoded version: The destination operand is a YMM register. The source operand is a YMM register or a

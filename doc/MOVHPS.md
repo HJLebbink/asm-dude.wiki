@@ -116,8 +116,8 @@ VEX.128 & EVEX encoded load:
 
 Loads two single-precision floating-point values from the source 64-bit memory operand (the third operand) and
 stores it in the upper 64-bits of the destination XMM register (first operand). The low 64-bits from the first source
-operand (the second operand) are copied to the lower 64-bits of the destination. Bits (MAXVL-1:128) of the corre-
-sponding destination register are zeroed.
+operand (the second operand) are copied to the lower 64-bits of the destination. Bits (MAXVL-1:128) of the corresponding
+ destination register are zeroed.
 128-bit store:
 
 Stores two packed single-precision floating-point values from the high 64-bits of the XMM register source (second

@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
-		<td>Convert the biased exponent (bits 30:23) of the low single- precision floating-point value in xmm3/m32 to a SP FP value representing unbiased integer exponent. Stores the result to xmm1 under the writemask k1 and merge with the other elements of xmm2.</td>
+		<td>Convert the biased exponent (bits 30:23) of the low single-precision floating-point value in xmm3/m32 to a SP FP value representing unbiased integer exponent. Stores the result to xmm1 under the writemask k1 and merge with the other elements of xmm2.</td>
 	</tr>
 </table>
 

@@ -70,8 +70,8 @@
 
 ### Description
 Multiplies the low single-precision floating-point value from the second source operand by the low single-precision
-floating-point value in the first source operand, and stores the single-precision floating-point result in the destina-
-tion operand. The second source operand can be an XMM register or a 32-bit memory location. The first source
+floating-point value in the first source operand, and stores the single-precision floating-point result in the destination
+ operand. The second source operand can be an XMM register or a 32-bit memory location. The first source
 operand and the destination operands are XMM registers.
 
 128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-

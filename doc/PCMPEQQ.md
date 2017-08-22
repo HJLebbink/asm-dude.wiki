@@ -91,8 +91,8 @@
 
 ### Description
 Performs an SIMD compare for equality of the packed quadwords in the destination operand (first operand) and the
-source operand (second operand).  If a pair of data elements is equal, the corresponding data element in the desti-
-nation is set to all 1s; otherwise, it is set to 0s.
+source operand (second operand).  If a pair of data elements is equal, the corresponding data element in the destination
+is set to all 1s; otherwise, it is set to 0s.
 
 128-bit Legacy SSE version: The second source operand can be an XMM register or a 128-bit memory location. The
 first source and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination

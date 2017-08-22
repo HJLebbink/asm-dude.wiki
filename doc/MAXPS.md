@@ -115,8 +115,8 @@ VEX.128 encoded version: The first source operand is a XMM register. The second 
 register or a 128-bit memory location. The destination operand is a XMM register. The upper bits (MAXVL-1:128) of
 the corresponding ZMM register destination are zeroed.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The desti-
-nation is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
+is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified.
 
 ### Operation

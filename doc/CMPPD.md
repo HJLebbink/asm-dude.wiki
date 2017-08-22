@@ -112,8 +112,8 @@ of the corresponding ZMM destination register remain unchanged. Two comparisons 
 written to bits 127:0 of the destination operand. The result of each comparison is a quadword mask of all 1s
 (comparison true) or all 0s (comparison false).
 VEX.128 encoded version: The first source operand (second operand) is an XMM register. The second source
-operand (third operand) can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destina-
-tion ZMM register are zeroed. Two comparisons are performed with results written to bits 127:0 of the destination
+operand (third operand) can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination
+ ZMM register are zeroed. Two comparisons are performed with results written to bits 127:0 of the destination
 operand.
 
 The comparison predicate operand is an 8-bit immediate:

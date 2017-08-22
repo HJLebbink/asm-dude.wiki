@@ -115,10 +115,10 @@ NOTES:
 
 ### Description
 Copies a byte/dword/qword from the source operand (second operand) and inserts it in the destination operand
-(first operand) at the location specified with the count operand (third operand). (The other elements in the desti-
-nation register are left untouched.) The source operand can be a general-purpose register or a memory location.
-(When the source operand is a general-purpose register, PINSRB copies the low byte of the register.) The destina-
-tion operand is an XMM register. The count operand is an 8-bit immediate. When specifying a qword[dword, byte]
+(first operand) at the location specified with the count operand (third operand). (The other elements in the destination
+register are left untouched.) The source operand can be a general-purpose register or a memory location.
+(When the source operand is a general-purpose register, PINSRB copies the low byte of the register.) The destination
+ operand is an XMM register. The count operand is an 8-bit immediate. When specifying a qword[dword, byte]
 location in an XMM register, the [2, 4] least-significant bit(s) of the count operand specify the location.
 In 64-bit mode and not encoded with VEX/EVEX, using a REX prefix in the form of REX.R permits this instruction to
 access additional registers (XMM8-XMM15, R8-15). Use of REX.W permits the use of 64 bit general purpose registers

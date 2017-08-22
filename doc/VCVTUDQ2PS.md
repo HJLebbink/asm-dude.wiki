@@ -27,7 +27,7 @@ Floating-Point Values
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
-		<td>Convert sixteen packed unsigned doubleword integers from zmm2/m512/m32bcst to sixteen packed single- precision floating-point values in zmm1 with writemask k1.</td>
+		<td>Convert sixteen packed unsigned doubleword integers from zmm2/m512/m32bcst to sixteen packed single-precision floating-point values in zmm1 with writemask k1.</td>
 	</tr>
 </table>
 

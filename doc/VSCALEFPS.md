@@ -70,12 +70,12 @@ register, a 512-bit memory location or a 512-bit vector broadcasted from a 32-bi
 operand is a ZMM register conditionally updated with writemask k1.
 
 EVEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM
-register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destina-
-tion operand is a YMM register, conditionally updated using writemask k1.
+register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destination
+ operand is a YMM register, conditionally updated using writemask k1.
 
 EVEX.128 encoded version: The first source operand is an XMM register. The second source operand is a XMM
-register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destina-
-tion operand is a XMM register, conditionally updated using writemask k1.
+register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destination
+ operand is a XMM register, conditionally updated using writemask k1.
 
 Handling of special-case input values are listed in Table 5-40 and Table 5-42.
 

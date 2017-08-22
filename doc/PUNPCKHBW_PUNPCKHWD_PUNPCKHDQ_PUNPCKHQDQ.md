@@ -251,8 +251,8 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 
 
 ### Description
-Unpacks and interleaves the high-order data elements (bytes, words, doublewords, or quadwords) of the destina-
-tion operand (first operand) and source operand (second operand) into the destination operand. Figure 4-20 shows
+Unpacks and interleaves the high-order data elements (bytes, words, doublewords, or quadwords) of the destination
+ operand (first operand) and source operand (second operand) into the destination operand. Figure 4-20 shows
 the unpack operation for bytes in 64-bit operands. The low-order data elements are ignored.
 <table>
 	<tr>
@@ -337,8 +337,8 @@ segment checking will still be enforced.
 The (V)PUNPCKHBW instruction interleaves the high-order bytes of the source and destination operands, the
 (V)PUNPCKHWD instruction interleaves the high-order words of the source and destination operands, the
 (V)PUNPCKHDQ instruction interleaves the high-order doubleword (or doublewords) of the source and destination
-operands, and the (V)PUNPCKHQDQ instruction interleaves the high-order quadwords of the source and destina-
-tion operands.
+operands, and the (V)PUNPCKHQDQ instruction interleaves the high-order quadwords of the source and destination
+ operands.
 
 These instructions can be used to convert bytes to words, words to doublewords, doublewords to quadwords, and
 quadwords to double quadwords, respectively, by placing all 0s in the source operand. Here, if the source operand

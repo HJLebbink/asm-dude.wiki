@@ -44,8 +44,8 @@
 
 
 ### Description
-Copies all bits from the source operand to the destination operand and resets (=0) the bit position in the destina-
-tion operand that corresponds to the lowest set bit of the source operand. If the source operand is zero BLSR sets
+Copies all bits from the source operand to the destination operand and resets (=0) the bit position in the destination
+ operand that corresponds to the lowest set bit of the source operand. If the source operand is zero BLSR sets
 CF.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in

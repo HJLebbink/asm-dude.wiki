@@ -88,8 +88,8 @@ XMM register or a 32-bit memory location. The destination is not distinct from t
 upper bits (MAXVL-1:128) of the corresponding register destination are unmodified.
 
 VEX.128 and EVEX encoded version: The destination and first source register is an XMM register. The second
-source operand is either an XMM register or a 32-bit memory location. The upper bits (MAXVL-1:128) of the corre-
-sponding register destination are zeroed.
+source operand is either an XMM register or a 32-bit memory location. The upper bits (MAXVL-1:128) of the corresponding
+ register destination are zeroed.
 
 If VINSERTPS is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause
 an \#UD exception.

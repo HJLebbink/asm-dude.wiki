@@ -96,8 +96,8 @@ rounding and stores the resulting packed single-precision floating-point value t
 source operand).
 
 VFNMADD231SS: Multiplies the low packed single-precision floating-point value from the second source operand
-to the low packed single-precision floating-point value in the third source operand, adds the negated infinite preci-
-sion intermediate result to the low packed single-precision floating-point value in the first source operand,
+to the low packed single-precision floating-point value in the third source operand, adds the negated infinite precision
+ intermediate result to the low packed single-precision floating-point value in the first source operand,
 performs rounding and stores the resulting packed single-precision floating-point value to the destination operand
 (first source operand).
 

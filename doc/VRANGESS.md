@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
-		<td>Calculate a RANGE operation output value from 2 single- precision floating-point values in xmm2 and xmm3/m32, store the output to xmm1 under writemask. Imm8 specifies the comparison and sign of the range operation.</td>
+		<td>Calculate a RANGE operation output value from 2 single-precision floating-point values in xmm2 and xmm3/m32, store the output to xmm1 under writemask. Imm8 specifies the comparison and sign of the range operation.</td>
 	</tr>
 </table>
 

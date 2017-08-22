@@ -238,8 +238,8 @@ operand is a YMM register. The upper bits (MAXVL-1:256) of the corresponding reg
 
 VEX.128 encoded versions: The source operand is an XMM register or 128-bit memory location. The destination
 operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding register destination are zeroed.
-128-bit Legacy SSE version: The source operand can be an XMM register or an 128-bit memory location. The desti-
-nation is an XMM register. The upper bits (VL_MAX-1:128) of the corresponding register destination are unmodi-
+128-bit Legacy SSE version: The source operand can be an XMM register or an 128-bit memory location. The destination
+is an XMM register. The upper bits (VL_MAX-1:128) of the corresponding register destination are unmodi-
 fied.
 
 VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.

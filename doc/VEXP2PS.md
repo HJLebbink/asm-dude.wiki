@@ -13,7 +13,7 @@ Values with Less Than 2^-23 Relative Error
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
-		<td>Computes approximations to the exponential 2^x (with less than 2^-23 of maximum relative error) of the packed single- precision floating-point values from zmm2/m512/m32bcst and stores the floating-point result in zmm1with writemask k1.</td>
+		<td>Computes approximations to the exponential 2^x (with less than 2^-23 of maximum relative error) of the packed single-precision floating-point values from zmm2/m512/m32bcst and stores the floating-point result in zmm1with writemask k1.</td>
 	</tr>
 </table>
 

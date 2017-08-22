@@ -83,8 +83,8 @@ Instruction Operand Encoding1
 ### Description
 Moves the packed single-precision floating-point values in the source operand (second operand) to the destination
 operand (first operand) using a non-temporal hint to prevent caching of the data during the write to memory. The
-source operand is an XMM register, YMM register or ZMM register, which is assumed to contain packed single-preci-
-sion, floating-pointing. The destination operand is a 128-bit, 256-bit or 512-bit memory location. The memory
+source operand is an XMM register, YMM register or ZMM register, which is assumed to contain packed single-precision
+, floating-pointing. The destination operand is a 128-bit, 256-bit or 512-bit memory location. The memory
 operand must be aligned on a 16-byte (128-bit version), 32-byte (VEX.256 encoded version) or 64-byte (EVEX.512
 encoded version) boundary otherwise a general-protection exception (\#GP) will be generated.
 

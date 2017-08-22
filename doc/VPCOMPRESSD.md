@@ -53,8 +53,8 @@
 
 
 ### Description
-Compress (store) up to 16/8/4 doubleword integer values from the source operand (second operand) to the desti-
-nation operand (first operand). The source operand is a ZMM/YMM/XMM register, the destination operand can be a
+Compress (store) up to 16/8/4 doubleword integer values from the source operand (second operand) to the destination
+operand (first operand). The source operand is a ZMM/YMM/XMM register, the destination operand can be a
 ZMM/YMM/XMM register or a 512/256/128-bit memory location.
 
 The opmask register k1 selects the active elements (partial vector or possibly non-contiguous if less than 16 active
