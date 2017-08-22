@@ -76,17 +76,19 @@ is 16 bits, a valid 32-bit limit is computed; however, the upper 16 bits are tru
 are loaded into the destination operand.
 
 This instruction performs the following checks before it loads the segment limit into the destination register:
-• Checks that the segment selector is not NULL.
-• Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
+
+ *  Checks that the segment selector is not NULL.
+
+ *  Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
 
 accessed
-• Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
+
+ *  Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
 
 (can be accessed with) the LSL instruction. The valid special segment and gate descriptor types are given in the
 following table.
-If the segment is not a conforming code segment, the instruction checks that the specified segment descriptor
-•
 
+ * If the segment is not a conforming code segment, the instruction checks that the specified segment descriptor
 is visible at the CPL (that is, if the CPL and the RPL of the segment selector are less than or equal to the DPL of
 the segment selector).
 

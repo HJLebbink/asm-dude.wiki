@@ -58,32 +58,27 @@ ware Developer’s Manual, Volume 1.
 Section 13.8, “Operation of XRSTOR,” of Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume
 1 provides a detailed description of the operation of the XRSTOR instruction. The following items provide a high-
 level outline:
-Execution of XRSTOR may take one of two forms: standard and compacted. Bit 63 of the XCOMP_BV field in the
-•
 
+ * Execution of XRSTOR may take one of two forms: standard and compacted. Bit 63 of the XCOMP_BV field in the
 XSAVE header determines which form is used: value 0 specifies the standard form, while value 1 specifies the
 compacted form.
-If RFBM[i] = 0, XRSTOR does not update state component i.1
-•
 
-If RFBM[i] = 1 and bit i is clear in the XSTATE_BV field in the XSAVE header, XRSTOR initializes state
-•
+ * If RFBM[i] = 0, XRSTOR does not update state component i.1
 
+ * If RFBM[i] = 1 and bit i is clear in the XSTATE_BV field in the XSAVE header, XRSTOR initializes state
 component i.
-If RFBM[i] = 1 and XSTATE_BV[i] = 1, XRSTOR loads state component i from the XSAVE area.
-•
 
-The standard form of XRSTOR treats MXCSR (which is part of state component 1 — SSE) differently from the
-•
+ * If RFBM[i] = 1 and XSTATE_BV[i] = 1, XRSTOR loads state component i from the XSAVE area.
 
+ * The standard form of XRSTOR treats MXCSR (which is part of state component 1 — SSE) differently from the
 XMM registers. If either form attempts to load MXCSR with an illegal value, a general-protection exception
 (\#GP) occurs.
-• XRSTOR loads the internal value XRSTOR_INFO, which may be used to optimize a subsequent execution of
+
+ *  XRSTOR loads the internal value XRSTOR_INFO, which may be used to optimize a subsequent execution of
 
 XSAVEOPT or XSAVES.
-Immediately following an execution of XRSTOR, the processor tracks as in-use (not in initial configuration) any
-•
 
+ * Immediately following an execution of XRSTOR, the processor tracks as in-use (not in initial configuration) any
 state component i for which RFBM[i] = 1 and XSTATE_BV[i] = 1; it tracks as modified any state component
 i for which RFBM[i] = 0.
 

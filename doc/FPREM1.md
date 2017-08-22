@@ -146,8 +146,8 @@ Set to bit 1 (Q1) of the quotient.
 
 <p>#IS
 Stack underflow occurred.
-<p>#IA
 Source operand is an SNaN value, modulus (divisor) is 0, dividend is ∞, or unsupported
+<p>#IA
 format.
 <p>#D
 Source operand is a denormal value.

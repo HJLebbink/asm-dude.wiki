@@ -68,7 +68,8 @@ be prefetched if their corresponding mask bit is one.
 
 cache lines will be brought into exclusive state (RFO) specified by a locality hint (T0):
 
-• T0 (temporal data)—prefetch data into the first level cache.
+
+ *  T0 (temporal data)—prefetch data into the first level cache.
 
 [PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruc-
 tion will prefetch eight values.

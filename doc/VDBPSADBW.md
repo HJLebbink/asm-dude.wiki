@@ -57,25 +57,22 @@ in each 64-bit superblock of the destination register.
 
 Within each super block of packed word results, the SAD results from two 32-bit dword elements are calculated as
 follows:
-The lower two word results are calculated each from the SAD operation between a sliding dword element within
-•
 
+ * The lower two word results are calculated each from the SAD operation between a sliding dword element within
 a qword superblock from an intermediate vector with a stationary dword element in the corresponding qword
 superblock of the first source operand. The intermediate vector, see “Tmp1” in Figure 5-8, is constructed from
 the second source operand the imm8 byte as shuffle control to select dword elements within a 128-bit lane of
 the second source operand. The two sliding dword elements in a qword superblock of Tmp1 are located at byte
 offset 0 and 1 within the superblock, respectively. The stationary dword element in the qword superblock from
 the first source operand is located at byte offset 0.
-The next two word results are calculated each from the SAD operation between a sliding dword element within
-•
 
+ * The next two word results are calculated each from the SAD operation between a sliding dword element within
 a qword superblock from the intermediate vector Tmp1 with a second stationary dword element in the corresponding
  qword superblock of the first source operand. The two sliding dword elements in a qword superblock
 of Tmp1 are located at byte offset 2and 3 within the superblock, respectively. The stationary dword element in
 the qword superblock from the first source operand is located at byte offset 4.
-The intermediate vector is constructed in 128-bits lanes. Within each 128-bit lane, each dword element of the
-•
 
+ * The intermediate vector is constructed in 128-bits lanes. Within each 128-bit lane, each dword element of the
 intermediate vector is selected by a two-bit field within the imm8 byte on the corresponding 128-bits of the
 second source operand. The imm8 byte serves as dword shuffle control within each 128-bit lanes of the inter-
 mediate vector and the second source operand, similarly to PSHUFD.

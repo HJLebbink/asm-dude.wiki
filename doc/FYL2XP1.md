@@ -20,14 +20,14 @@
 ### Description
 Computes (ST(1) ∗ log2(ST(0) + 1.0)), stores the result in register ST(1), and pops the FPU register stack. The
 source operand in ST(0) must be in the range:
-)
-–
 –(
-1
 2 2⁄
 ) )to 1
 –(
 2 2⁄
+)
+–
+1
 
 The source operand in ST(1) can range from −∞ to +∞. If the ST(0) operand is outside of its acceptable range, the
 result is undefined and software should not rely on an exception being generated. Under some circumstances

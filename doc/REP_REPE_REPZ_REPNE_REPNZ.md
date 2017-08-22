@@ -413,11 +413,9 @@ REPE, REPNE, REPZ, and REPNZ prefixes can be added to the CMPS and SCAS instruct
 prefixes are synonymous forms of the REPE and REPNE prefixes, respectively.) The F3H prefix is defined for the
 following instructions and undefined for the rest:
 
-F3H as REP/REPE/REPZ for string and input/output instruction.
-•
+ * F3H as REP/REPE/REPZ for string and input/output instruction.
 
-F3H is a mandatory prefix for POPCNT, LZCNT, and ADOX.
-•
+ * F3H is a mandatory prefix for POPCNT, LZCNT, and ADOX.
 
 The REP prefixes apply only to one string instruction at a time. To repeat a block of instructions, use the LOOP
 instruction or another looping construct. All of these repeat prefixes cause the associated instruction to be repeated

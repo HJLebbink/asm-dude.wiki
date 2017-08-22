@@ -50,16 +50,16 @@ counter index. Counter type is specified in ECX[30] to select one of two type of
 processor does not support architectural performance monitoring, ECX[30:0] specifies the counter index; other-
 wise ECX[29:0] specifies the index relative to the base of each counter type. ECX[31] selects “fast” read mode if
 supported. The two counter types are:
-• General-purpose or special-purpose performance counters are specified with ECX[30] = 0: The number of
+
+ *  General-purpose or special-purpose performance counters are specified with ECX[30] = 0: The number of
 
 general-purpose performance counters on processor supporting architectural performance monitoring are
 reported by CPUID 0AH leaf. The number of general-purpose counters is model specific if the processor does
 not support architectural performance monitoring, see Chapter 18, “Performance Monitoring” of Intel® 64 and
 IA-32 Architectures Software Developer’s Manual, Volume 3B. Special-purpose counters are available only in
 selected processor members, see Table 4-16.
-Fixed-function performance counters are specified with ECX[30] = 1. The number fixed-function performance
-•
 
+ * Fixed-function performance counters are specified with ECX[30] = 1. The number fixed-function performance
 counters is enumerated by CPUID 0AH leaf. See Chapter 18, “Performance Monitoring” of Intel® 64 and IA-32
 Architectures Software Developer’s Manual, Volume 3B. This counter type is selected if ECX[30] is set.
 

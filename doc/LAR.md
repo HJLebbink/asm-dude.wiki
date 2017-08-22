@@ -59,14 +59,18 @@ ware can perform additional checks on the access rights information.
 
 The access rights for a segment descriptor include fields located in the second doubleword (bytes 4–7) of the
 segment descriptor. The following fields are loaded by the LAR instruction:
-• Bits 7:0 are returned as 0
-• Bits 11:8 return the segment type.
-• Bit 12 returns the S flag.
-• Bits 14:13 return the DPL.
-• Bit 15 returns the P flag.
 
-The following fields are returned only if the operand size is greater than 16 bits:
-•
+ *  Bits 7:0 are returned as 0
+
+ *  Bits 11:8 return the segment type.
+
+ *  Bit 12 returns the S flag.
+
+ *  Bits 14:13 return the DPL.
+
+ *  Bit 15 returns the P flag.
+
+ * The following fields are returned only if the operand size is greater than 16 bits:
 
 — Bits 19:16 are undefined.
 
@@ -81,18 +85,19 @@ The following fields are returned only if the operand size is greater than 16 bi
 — Bits 31:24 are returned as 0.
 
 This instruction performs the following checks before it loads the access rights in the destination register:
-• Checks that the segment selector is not NULL.
-• Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
+
+ *  Checks that the segment selector is not NULL.
+
+ *  Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
 
 accessed
-• Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
+
+ *  Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
 
 (can be accessed with) the LAR instruction. The valid system segment and gate descriptor types are given in
 Table 3-52.
 
-If the segment is not a conforming code segment, it checks that the specified segment descriptor is visible at
-•
-
+ * If the segment is not a conforming code segment, it checks that the specified segment descriptor is visible at
 the CPL (that is, if the CPL and the RPL of the segment selector are less than or equal to the DPL of the segment
 selector).
 

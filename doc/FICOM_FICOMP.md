@@ -97,8 +97,8 @@ CASE (relation of operands) OF
                     C3, C2, C0 ← 001;
     ST(0) = SRC:
                     C3, C2, C0 ← 100;
-    Unordered:
                     C3, C2, C0 ← 111;
+    Unordered:
 ESAC;
 IF Instruction = FICOMP 
     THEN 

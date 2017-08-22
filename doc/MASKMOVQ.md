@@ -58,20 +58,17 @@ This instruction causes a transition from x87 FPU to MMX technology state (that 
 is set to 0 and the x87 FPU tag word is set to all 0s [valid]).
 
 The behavior of the MASKMOVQ instruction with a mask of all 0s is as follows:
-• No data will be written to memory.
 
-Transition from x87 FPU to MMX technology state will occur.
-•
+ *  No data will be written to memory.
 
-Exceptions associated with addressing memory and page faults may still be signaled (implementation
-•
+ * Transition from x87 FPU to MMX technology state will occur.
 
+ * Exceptions associated with addressing memory and page faults may still be signaled (implementation
 dependent).
-• Signaling of breakpoints (code or data) is not guaranteed (implementation dependent).
 
-If the destination memory region is mapped as UC or WP, enforcement of associated semantics for these
-•
+ *  Signaling of breakpoints (code or data) is not guaranteed (implementation dependent).
 
+ * If the destination memory region is mapped as UC or WP, enforcement of associated semantics for these
 memory types is not guaranteed (that is, is reserved) and is implementation-specific.
 
 The MASKMOVQ instruction can be used to improve performance for algorithms that need to merge data on a byte-

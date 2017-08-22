@@ -97,9 +97,8 @@ FI;
 C1
 Set to 0 if stack underflow occurred; set to 1 if stack overflow occurred.
 Set if result was rounded up; cleared otherwise.
-C2
 Set to 1 if outside range (−263 < source operand < +263); otherwise, set to 0.
-
+C2
 C0, C3
 Undefined.
 
@@ -107,9 +106,8 @@ Undefined.
 
 <p>#IS
 Stack underflow or overflow occurred.
-<p>#IA
 Source operand is an SNaN value, ∞, or unsupported format.
-
+<p>#IA
 <p>#D
 Source operand is a denormal value.
 <p>#U

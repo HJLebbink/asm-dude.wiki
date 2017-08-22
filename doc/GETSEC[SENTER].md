@@ -23,35 +23,29 @@ The launching software must ensure that the TPM.ACCESS_0.activeLocality bit is c
 GETSEC[SENTER] instruction.
 
 There are restrictions enforced by the processor for execution of the GETSEC[SENTER] instruction:
-Execution is not allowed unless the processor is in protected mode or IA-32e mode with CPL = 0 and
-•
 
+ * Execution is not allowed unless the processor is in protected mode or IA-32e mode with CPL = 0 and
 EFLAGS.VM = 0.
-Processor cache must be available and not disabled using the CR0.CD and NW bits.
-•
 
-For enforcing consistency of operation with numeric exception reporting using Interrupt 16, CR0.NE must be
-•
+ * Processor cache must be available and not disabled using the CR0.CD and NW bits.
 
+ * For enforcing consistency of operation with numeric exception reporting using Interrupt 16, CR0.NE must be
 set.
-• An Intel TXT-capable chipset must be present as communicated to the processor by sampling of the power-on
+
+ *  An Intel TXT-capable chipset must be present as communicated to the processor by sampling of the power-on
 
 configuration capability field after reset.
-The processor can not be in authenticated code execution mode or already in a measured environment (as
-•
 
+ * The processor can not be in authenticated code execution mode or already in a measured environment (as
 launched by a previous GETSEC[ENTERACCS] or GETSEC[SENTER] instruction).
-To avoid potential operability conflicts between modes, the processor is not allowed to execute this instruction
-•
 
+ * To avoid potential operability conflicts between modes, the processor is not allowed to execute this instruction
 if it currently is in SMM or VMX operation.
-To insure consistent handling of SIPI messages, the processor executing the GETSEC[SENTER] instruction
-•
 
+ * To insure consistent handling of SIPI messages, the processor executing the GETSEC[SENTER] instruction
 must also be designated the BSP (boot-strap processor) as defined by A32_APIC_BASE.BSP (Bit 8).
-EDX must be initialized to a setting supportable by the processor. Unless enumeration by the GETSEC[PARAM-
-•
 
+ * EDX must be initialized to a setting supportable by the processor. Unless enumeration by the GETSEC[PARAM-
 ETERS] leaf reports otherwise, only a value of zero is supported.
 
 Failure to abide by the above conditions results in the processor signaling a general protection violation.
@@ -69,26 +63,30 @@ ment.
 
 A successful launch of the measured environment results in the initiating logical processor entering the authenti-
 cated code execution mode. Prior to reaching this point, the ILP performs the following steps internally:
-Inhibit processor response to the external events: INIT, A20M, NMI, and SMI.
-•
-Establish and check the location and size of the authenticated code module to be executed by the ILP.
-•
-• Check for the existence of an Intel® TXT-capable chipset.
-• Verify the current power management configuration is acceptable.
-• Broadcast a message to enable protection of memory and I/O from activities from other processor agents.
 
-Load the designated AC module into authenticated code execution area.
-•
+ * Inhibit processor response to the external events: INIT, A20M, NMI, and SMI.
 
-Isolate the content of authenticated code execution area from further state modification by external agents.
-•
-• Authenticate the AC module.
-• Updated the Trusted Platform Module (TPM) with the authenticated code module's hash.
+ * Establish and check the location and size of the authenticated code module to be executed by the ILP.
 
-Initialize processor state based on the authenticated code module header information.
-•
-• Unlock the Intel® TXT-capable chipset private configuration register space and TPM locality 3 space.
-• Begin execution in the authenticated code module at the defined entry point.
+ *  Check for the existence of an Intel® TXT-capable chipset.
+
+ *  Verify the current power management configuration is acceptable.
+
+ *  Broadcast a message to enable protection of memory and I/O from activities from other processor agents.
+
+ * Load the designated AC module into authenticated code execution area.
+
+ * Isolate the content of authenticated code execution area from further state modification by external agents.
+
+ *  Authenticate the AC module.
+
+ *  Updated the Trusted Platform Module (TPM) with the authenticated code module's hash.
+
+ * Initialize processor state based on the authenticated code module header information.
+
+ *  Unlock the Intel® TXT-capable chipset private configuration register space and TPM locality 3 space.
+
+ *  Begin execution in the authenticated code module at the defined entry point.
 
 As an integrity check for proper processor hardware operation, execution of GETSEC[SENTER] will also check the
 contents of all the machine check status registers (as reported by the MSRs IA32_MCi_STATUS) for any valid
@@ -157,16 +155,14 @@ it depend on the value of the data used to fill the pad area.
 
 Once successful authentication has been completed by the ILP, the computed hash is stored in a trusted storage
 facility in the platform. The following trusted storage facility are supported:
-If the platform register FTM_INTERFACE_ID.[bits 3:0] = 0, the computed hash is stored to the platform’s TPM
-•
 
+ * If the platform register FTM_INTERFACE_ID.[bits 3:0] = 0, the computed hash is stored to the platform’s TPM
 at PCR17 after this register is implicitly reset. PCR17 is a dedicated register for holding the computed hash of
 the authenticated code module loaded and subsequently executed by the GETSEC[SENTER]. As part of this
 process, the dynamic PCRs 18-22 are reset so they can be utilized by subsequently software for registration of
 code and data modules.
-If the platform register FTM_INTERFACE_ID.[bits 3:0] = 1, the computed hash is stored in a firmware trusted
-•
 
+ * If the platform register FTM_INTERFACE_ID.[bits 3:0] = 1, the computed hash is stored in a firmware trusted
 module (FTM) using a modified protocol similar to the protocol used to write to TPM’s PCR17.
 
 After successful execution of SENTER, either PCR17 (if FTM is not enabled) or the FTM (if enabled) contains the
@@ -247,8 +243,10 @@ of initializing this MSR, any previous condition established by the MONITOR inst
 Effect of MSR IA32_FEATURE_CONTROL MSR
 Bits 15:8 of the IA32_FEATURE_CONTROL MSR affect the execution of GETSEC[SENTER]. These bits consist of two
 fields:
-• Bit 15: a global enable control for execution of SENTER.
-• Bits 14:8: a parameter control field providing the ability to qualify SENTER execution based on the level of
+
+ *  Bit 15: a global enable control for execution of SENTER.
+
+ *  Bits 14:8: a parameter control field providing the ability to qualify SENTER execution based on the level of
 
 functionality specified with corresponding EDX parameter bits 6:0.
 

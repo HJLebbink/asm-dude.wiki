@@ -132,8 +132,8 @@ ELSE IF (64-Bit Mode and destination is a general-purpose register)
             r64[15:0] ← TEMP[15:0];
             r64[63:16] ← ZERO_FILL; };
         FOR (PEXTRW instruction with 128-bit source operand)
-         
             { SEL ← COUNT[2:0];
+         
             TEMP ← (SRC >> (SEL ∗ 16)) AND FFFFH;
             r64[15:0] ← TEMP[15:0];
             r64[63:16] ← ZERO_FILL; }

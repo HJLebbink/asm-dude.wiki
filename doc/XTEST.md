@@ -262,47 +262,39 @@ The GETSEC[ENTERACCS] function loads, authenticates and executes an authenticate
 Intel® TXT platform chipset's public key. The ENTERACCS leaf of GETSEC is selected with EAX set to 2 at entry.
 
 There are certain restrictions enforced by the processor for the execution of the GETSEC[ENTERACCS] instruction:
-Execution is not allowed unless the processor is in protected mode or IA-32e mode with CPL = 0 and
-•
 
+ * Execution is not allowed unless the processor is in protected mode or IA-32e mode with CPL = 0 and
 EFLAGS.VM = 0.
-Processor cache must be available and not disabled, that is, CR0.CD and CR0.NW bits must be 0.
-•
 
-For processor packages containing more than one logical processor, CR0.CD is checked to ensure consistency
-•
+ * Processor cache must be available and not disabled, that is, CR0.CD and CR0.NW bits must be 0.
 
+ * For processor packages containing more than one logical processor, CR0.CD is checked to ensure consistency
 between enabled logical processors.
-For enforcing consistency of operation with numeric exception reporting using Interrupt 16, CR0.NE must be
-•
 
+ * For enforcing consistency of operation with numeric exception reporting using Interrupt 16, CR0.NE must be
 set.
-• An Intel TXT-capable chipset must be present as communicated to the processor by sampling of the power-on
+
+ *  An Intel TXT-capable chipset must be present as communicated to the processor by sampling of the power-on
 
 configuration capability field after reset.
-The processor can not already be in authenticated code execution mode as launched by a previous
-•
 
+ * The processor can not already be in authenticated code execution mode as launched by a previous
 GETSEC[ENTERACCS] or GETSEC[SENTER] instruction without a subsequent exiting using GETSEC[EXITAC]).
-To avoid potential operability conflicts between modes, the processor is not allowed to execute this instruction
-•
 
+ * To avoid potential operability conflicts between modes, the processor is not allowed to execute this instruction
 if it currently is in SMM or VMX operation.
-To insure consistent handling of SIPI messages, the processor executing the GETSEC[ENTERACCS] instruction
-•
 
+ * To insure consistent handling of SIPI messages, the processor executing the GETSEC[ENTERACCS] instruction
 must also be designated the BSP (boot-strap processor) as defined by IA32_APIC_BASE.BSP (Bit 8).
 
 Failure to conform to the above conditions results in the processor signaling a general protection exception.
 
 Prior to execution of the ENTERACCS leaf, other logical processors, i.e., RLPs, in the platform must be:
 
-Idle in a wait-for-SIPI state (as initiated by an INIT assertion or through reset for non-BSP designated
-•
-
+ * Idle in a wait-for-SIPI state (as initiated by an INIT assertion or through reset for non-BSP designated
 processors), or
-In the SENTER sleep state as initiated by a GETSEC[SENTER] from the initiating logical processor (ILP).
-•
+
+ * In the SENTER sleep state as initiated by a GETSEC[SENTER] from the initiating logical processor (ILP).
 
 If other logical processor(s) in the same package are not idle in one of these states, execution of ENTERACCS
 signals a general protection exception. The same requirement and action applies if the other logical processor(s) of
@@ -310,31 +302,29 @@ the same package do not have CR0.CD = 0.
 
 A successful execution of ENTERACCS results in the ILP entering an authenticated code execution mode. Prior to
 reaching this point, the processor performs several checks. These include:
-Establish and check the location and size of the specified authenticated code module to be executed by the
-•
 
+ * Establish and check the location and size of the specified authenticated code module to be executed by the
 processor.
-Inhibit the ILP’s response to the external events: INIT, A20M, NMI and SMI.
-•
-• Broadcast a message to enable protection of memory and I/O from other processor agents.
 
-Load the designated code module into an authenticated code execution area.
-•
+ * Inhibit the ILP’s response to the external events: INIT, A20M, NMI and SMI.
 
-Isolate the contents of the authenticated code execution area from further state modification by external
-•
+ *  Broadcast a message to enable protection of memory and I/O from other processor agents.
 
+ * Load the designated code module into an authenticated code execution area.
+
+ * Isolate the contents of the authenticated code execution area from further state modification by external
 agents.
-• Authenticate the authenticated code module.
 
-Initialize the initiating logical processor state based on information contained in the authenticated code module
-•
+ *  Authenticate the authenticated code module.
 
+ * Initialize the initiating logical processor state based on information contained in the authenticated code module
 header.
-• Unlock the Intel® TXT-capable chipset private configuration space and TPM locality 3 space.
+
+ *  Unlock the Intel® TXT-capable chipset private configuration space and TPM locality 3 space.
 
 GETSEC[ENTERACCS] - Execute Authenticated Chipset Code
-• Begin execution in the authenticated code module at the defined entry point.
+
+ *  Begin execution in the authenticated code module at the defined entry point.
 
 The GETSEC[ENTERACCS] function requires two additional input parameters in the general purpose registers EBX
 and ECX. EBX holds the authenticated code (AC) module physical base address (the AC module must reside below

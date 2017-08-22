@@ -148,8 +148,8 @@ FOR j ← 0 TO KL-1
     i ← j*8
     IF MaskBit(j) OR *no writemask*
         THEN 
-  
              DEST[j] ← (SRC1[i+7:i] BITWISE AND SRC2[i+7:i] == 0)? 1 : 0
+  
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR
@@ -162,8 +162,8 @@ FOR j ← 0 TO KL-1
     i ← j*16
     IF MaskBit(j) OR *no writemask*
         THEN 
-   
             DEST[j] ← (SRC1[i+15:i] BITWISE AND SRC2[i+15:i] == 0)? 1 : 0
+   
         ELSE DEST[j] ← 0; zeroing masking only
     FI
 ENDFOR

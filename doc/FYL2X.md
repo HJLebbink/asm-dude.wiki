@@ -121,9 +121,8 @@ Stack underflow occurred.
 Either operand is an SNaN or unsupported format.
 Source operand in register ST(0) is a negative finite value
 (not -0).
-<p>#Z
 Source operand in register ST(0) is ±0.
-
+<p>#Z
 <p>#D
 Source operand is a denormal value.
 <p>#U

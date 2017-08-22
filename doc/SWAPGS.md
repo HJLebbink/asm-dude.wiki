@@ -75,28 +75,27 @@ None
 
 ### Protected Mode Exceptions
 
-<p>#UD
 If Mode ≠ 64-Bit.
+<p>#UD
 
 ### Real-Address Mode Exceptions
 
-<p>#UD
 If Mode ≠ 64-Bit.
+<p>#UD
 
 ### Virtual-8086 Mode Exceptions
 
-<p>#UD
 If Mode ≠ 64-Bit.
+<p>#UD
 
 ### Compatibility Mode Exceptions
-<p>#UD
 If Mode ≠ 64-Bit.
+<p>#UD
 
 ### 64-Bit Mode Exceptions
 
-<p>#GP(0)
 If CPL ≠ 0.
-
+<p>#GP(0)
 If the LOCK prefix is used.
 
  --- 

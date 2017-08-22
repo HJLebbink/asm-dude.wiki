@@ -73,15 +73,16 @@ program or procedure.
 In Protected Mode, the action of the IRET instruction depends on the settings of the NT (nested task) and VM flags
 in the EFLAGS register and the VM flag in the EFLAGS image stored on the current stack. Depending on the setting
 of these flags, the processor performs the following types of interrupt returns:
-• Return from virtual-8086 mode.
-• Return to virtual-8086 mode.
 
-Intra-privilege level return.
-•
+ *  Return from virtual-8086 mode.
 
-Inter-privilege level return.
-•
-• Return from nested task (task switch).
+ *  Return to virtual-8086 mode.
+
+ * Intra-privilege level return.
+
+ * Inter-privilege level return.
+
+ *  Return from nested task (task switch).
 
 If the NT flag (EFLAGS register) is cleared, the IRET instruction performs a far return from the interrupt procedure,
 without a task switch. The code segment being returned to must be equally or less privileged than the interrupt

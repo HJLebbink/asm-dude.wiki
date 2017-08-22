@@ -86,8 +86,8 @@ FI;
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
 IF COUNT <=63
-        THEN 
                 DEST[63:0] ← SRC1[63:0] << COUNT;
+        THEN 
 FI;
 ```
 #### KSHIFTLD
@@ -95,8 +95,8 @@ FI;
 COUNT ← imm8[7:0]
 DEST[MAX_KL-1:0] ← 0
 IF COUNT <=31
-        THEN 
                 DEST[31:0] ← SRC1[31:0] << COUNT;
+        THEN 
 FI;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent

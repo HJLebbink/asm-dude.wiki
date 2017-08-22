@@ -131,17 +131,17 @@ destination (target) operand specifies the address of the instruction being jump
 immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four different types of jumps:
-• Near jump—A jump to an instruction within the current code segment (the segment currently pointed to by the
+
+ *  Near jump—A jump to an instruction within the current code segment (the segment currently pointed to by the
 
 CS register), sometimes referred to as an intrasegment jump.
-• Short jump—A near jump where the jump range is limited to –128 to +127 from the current EIP value.
 
-Far jump—A jump to an instruction located in a different segment than the current code segment but at the
-•
+ *  Short jump—A near jump where the jump range is limited to –128 to +127 from the current EIP value.
 
+ * Far jump—A jump to an instruction located in a different segment than the current code segment but at the
 same privilege level, sometimes referred to as an intersegment jump.
-Task switch—A jump to an instruction located in a different task.
-•
+
+ * Task switch—A jump to an instruction located in a different task.
 
 A task switch can only be executed in protected mode (see Chapter 7, in the Intel® 64 and IA-32 Architectures
 Software Developer’s Manual, Volume 3A, for information on performing task switches with the JMP instruction).
@@ -174,9 +174,12 @@ registers. If the operand-size attribute is 16, the upper two bytes of the EIP r
 
 Far Jumps in Protected Mode. When the processor is operating in protected mode, the JMP instruction can be used
 to perform the following three types of far jumps:
-• A far jump to a conforming or non-conforming code segment.
-• A far jump through a call gate.
-• A task switch.
+
+ *  A far jump to a conforming or non-conforming code segment.
+
+ *  A far jump through a call gate.
+
+ *  A task switch.
 
 (The JMP instruction cannot be used to perform inter-privilege-level far jumps.)
 
@@ -258,8 +261,8 @@ IF near jump
                 THEN (* OperandSize = 16 *)
                     EIP ← tempEIP AND 0000FFFFH;
                  ELSE (* OperandSize = 64)
-                 
                     RIP ← tempRIP;
+                 
             FI;
      FI;
 FI;

@@ -90,18 +90,16 @@ FI;
 C1
 Set to 0 if stack underflow occurred.
 Set if result was rounded up; cleared otherwise.
-C2
 Set to 1 if outside range (−263 < source operand < +263); otherwise, set to 0.
-
+C2
 C0, C3
 Undefined.
 
 ### Floating-Point Exceptions
 <p>#IS
 Stack underflow occurred.
-<p>#IA
 Source operand is an SNaN value, ∞, or unsupported format.
-
+<p>#IA
 <p>#D
 Source operand is a denormal value.
 <p>#P

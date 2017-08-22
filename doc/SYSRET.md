@@ -67,15 +67,16 @@ from SYSRET.
 If the OS loads the stack pointer before executing SYSRET, it must ensure that the handler of any interrupt or
 exception delivered between restoring the stack pointer and successful execution of SYSRET is not invoked with the
 user stack. It can do so using approaches such as the following:
-External interrupts. The OS can prevent an external interrupt from being delivered by clearing EFLAGS.IF
-•
 
+ * External interrupts. The OS can prevent an external interrupt from being delivered by clearing EFLAGS.IF
 before loading the user stack pointer.
-• Nonmaskable interrupts (NMIs). The OS can ensure that the NMI handler is invoked with the correct stack by
+
+ *  Nonmaskable interrupts (NMIs). The OS can ensure that the NMI handler is invoked with the correct stack by
 
 using the interrupt stack table (IST) mechanism for gate 2 (NMI) in the IDT (see Section 6.14.5, “Interrupt
 Stack Table,” in Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A).
-• General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
+
+ *  General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
 
 canonical. The OS can address this possibility using one or more of the following approaches:
 
@@ -177,9 +178,8 @@ The SYSRET instruction is not recognized in compatibility mode.
 <p>#UD
 If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
-<p>#GP(0)
 If CPL ≠ 0.
-
+<p>#GP(0)
 If RCX contains a non-canonical address.
 
  --- 

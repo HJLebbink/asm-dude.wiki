@@ -50,8 +50,10 @@ The IF flag and the STI and CLI instructions do not prohibit the generation of e
 interrupts (and SMIs) may be blocked for one macroinstruction following an STI.
 
 Operation is different in two modes defined as follows:
-• PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
-• VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
+
+ *  PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
+
+ *  VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
 
 If IOPL < 3, EFLAGS.VIP = 1, and either VME mode or PVI mode is active, STI sets the VIF flag in the EFLAGS
 register, leaving IF unaffected.

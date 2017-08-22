@@ -152,16 +152,16 @@ Byte transfer:
                     FI;
                 ELSE (* 32-Bit Address Size *)
                     IF DF = 0
-                        THEN 
                             ESI ← ESI + 1; 
-                        ELSE 
+                        THEN 
                             ESI ← ESI – 1; 
+                        ELSE 
                     FI;
             FI;
         ELSE 
             IF DF = 0
-                THEN 
                         (E)SI ← (E)SI + 1; 
+                THEN 
                 ELSE (E)SI ← (E)SI – 1; 
             FI;
     FI;
@@ -176,16 +176,16 @@ Word transfer:
                     FI;
                 ELSE (* 32-Bit Address Size *)
                     IF DF = 0
-                        THEN 
                             ESI ← ESI + 2; 
-                        ELSE 
+                        THEN 
                             ESI ← ESI – 2; 
+                        ELSE 
                     FI;
             FI;
         ELSE 
             IF DF = 0
-                THEN 
                         (E)SI ← (E)SI + 2; 
+                THEN 
                 ELSE (E)SI ← (E)SI – 2; 
             FI;
     FI;
@@ -200,16 +200,16 @@ Doubleword transfer:
                     FI;
                 ELSE (* 32-Bit Address Size *)
                     IF DF = 0
-                        THEN 
                             ESI ← ESI + 4; 
-                        ELSE 
+                        THEN 
                             ESI ← ESI – 4; 
+                        ELSE 
                     FI;
             FI;
         ELSE 
             IF DF = 0
-                THEN 
                         (E)SI ← (E)SI + 4; 
+                THEN 
                 ELSE (E)SI ← (E)SI – 4; 
             FI;
     FI;

@@ -58,14 +58,15 @@ logical processor is in IA-32e mode) or remains in protected mode (if it is not)
 Prior to executing SYSEXIT, software must specify the privilege level 3 code segment and code entry point, and the
 privilege level 3 stack segment and stack pointer by writing values into the following MSR and general-purpose
 registers:
-IA32_SYSENTER_CS (MSR address 174H) — Contains a 32-bit value that is used to determine the segment
-•
 
+ * IA32_SYSENTER_CS (MSR address 174H) — Contains a 32-bit value that is used to determine the segment
 selectors for the privilege level 3 code and stack segments (see the Operation section)
-• RDX — The canonical address in this register is loaded into RIP (thus, this value references the first instruction
+
+ *  RDX — The canonical address in this register is loaded into RIP (thus, this value references the first instruction
 
 to be executed in the user code). If the return is not to 64-bit mode, only bits 31:0 are loaded.
-• ECX — The canonical address in this register is loaded into RSP (thus, this value contains the stack pointer for
+
+ *  ECX — The canonical address in this register is loaded into RSP (thus, this value contains the stack pointer for
 
 the privilege level 3 stack). If the return is not to 64-bit mode, only bits 31:0 are loaded.
 

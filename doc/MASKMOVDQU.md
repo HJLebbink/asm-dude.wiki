@@ -62,17 +62,17 @@ instructions if multiple processors might use different memory types to read/wri
 tions.
 
 Behavior with a mask of all 0s is as follows:
-• No data will be written to memory.
-• Signaling of breakpoints (code or data) is not guaranteed; different processor implementations may signal or
+
+ *  No data will be written to memory.
+
+ *  Signaling of breakpoints (code or data) is not guaranteed; different processor implementations may signal or
 
 not signal these breakpoints.
-Exceptions associated with addressing memory and page faults may still be signaled (implementation
-•
 
+ * Exceptions associated with addressing memory and page faults may still be signaled (implementation
 dependent).
-If the destination memory region is mapped as UC or WP, enforcement of associated semantics for these
-•
 
+ * If the destination memory region is mapped as UC or WP, enforcement of associated semantics for these
 memory types is not guaranteed (that is, is reserved) and is implementation-specific.
 
 The MASKMOVDQU instruction can be used to improve performance of algorithms that need to merge data on a

@@ -872,8 +872,8 @@ Near is RIP = RIP + 32-bit offset sign extended to 64-bits.
 ```java
 IF condition
     THEN
- 
         tempEIP ← EIP + SignExtend(DEST);
+ 
  
         IF OperandSize = 16
             THEN tempEIP ← tempEIP AND 0000FFFFH;
@@ -881,8 +881,8 @@ IF condition
         FI;
     IF tempEIP is not within code segment limit
         THEN #GP(0);
- 
         ELSE EIP ← tempEIP
+ 
  
     FI;
 FI;

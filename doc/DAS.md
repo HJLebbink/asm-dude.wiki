@@ -60,8 +60,8 @@ IF 64-Bit Mode
         IF (((AL AND 0FH) > 9) or AF = 1)
          
             THEN
-         
                 AL ← AL - 6;
+         
                 CF ← old_CF or (Borrow from AL ← AL − 6);
                 AF ← 1;
             ELSE
@@ -76,11 +76,11 @@ FI;
 ```
 #### Example
 ```java
-SUB 
         AL, BL  Before: AL = 35H, BL = 47H, EFLAGS(OSZAPC) = XXXXXX
+SUB 
                 After: AL = EEH, BL = 47H, EFLAGS(0SZAPC) = 010111
-DAA
                 Before: AL = EEH, BL = 47H, EFLAGS(OSZAPC) = 010111
+DAA
                 After: AL = 88H, BL = 47H, EFLAGS(0SZAPC) = X10111
 ```
 ### Flags Affected

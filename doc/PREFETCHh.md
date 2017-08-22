@@ -65,17 +65,15 @@
 ### Description
 Fetches the line of data from memory that contains the byte specified with the source operand to a location in the
 cache hierarchy specified by a locality hint:
-T0 (temporal data)—prefetch data into all levels of the cache hierarchy.
-•
 
-T1 (temporal data with respect to first level cache misses)—prefetch data into level 2 cache and higher.
-•
+ * T0 (temporal data)—prefetch data into all levels of the cache hierarchy.
 
-T2 (temporal data with respect to second level cache misses)—prefetch data into level 3 cache and higher, or
-•
+ * T1 (temporal data with respect to first level cache misses)—prefetch data into level 2 cache and higher.
 
+ * T2 (temporal data with respect to second level cache misses)—prefetch data into level 3 cache and higher, or
 an implementation-specific choice.
-• NTA (non-temporal data with respect to all cache levels)—prefetch data into non-temporal cache structure and
+
+ *  NTA (non-temporal data with respect to all cache levels)—prefetch data into non-temporal cache structure and
 
 into a location close to the processor, minimizing cache pollution.
 

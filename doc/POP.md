@@ -170,17 +170,20 @@ and then increments the stack pointer. The destination operand can be a general-
 tion, or segment register.
 
 Address and operand sizes are determined and used as follows:
-• Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
+
+ *  Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
 
 overridden by an instruction prefix (67H).
 The address size is used only when writing to a destination operand in memory.
-• Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
+
+ *  Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
 
 be overridden by instruction prefixes (66H or REX.W).
 
 The operand size (16, 32, or 64 bits) determines the amount by which the stack pointer is incremented (2, 4
 or 8).
-• Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
+
+ *  Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
 
 size of the stack pointer (16 or 32 bits); in 64-bit mode, the size of the stack pointer is always 64 bits.
 

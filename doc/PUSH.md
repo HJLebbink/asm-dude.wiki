@@ -175,12 +175,14 @@
 ### Description
 Decrements the stack pointer and then stores the source operand on the top of the stack. Address and operand
 sizes are determined and used as follows:
-• Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
+
+ *  Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
 
 overridden by an instruction prefix (67H).
 
 The address size is used only when referencing a source operand in memory.
-• Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
+
+ *  Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
 
 be overridden by instruction prefixes (66H or REX.W).
 
@@ -192,7 +194,8 @@ the  stack.  If  the  source  operand  is  a  segment  register  (16  bits)  and
 extended value is pushed on the stack; if the operand size is 32-bits, either a zero-extended value is pushed
 on the stack or the segment selector is written on the stack using a 16-bit move. For the last case, all recent
 Core and Atom processors perform a 16-bit move, leaving the upper portion of the stack location unmodified.
-• Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
+
+ *  Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
 
 size of the stack pointer (16 or 32 bits); in 64-bit mode, the size of the stack pointer is always 64 bits.
 The stack-address size determines the width of the stack pointer when writing to the stack in memory and

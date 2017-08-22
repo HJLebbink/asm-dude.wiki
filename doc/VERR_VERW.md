@@ -54,24 +54,18 @@ the segment selector for the segment to be verified. If the segment is accessibl
 check cannot be performed on system segments.
 
 To set the ZF flag, the following conditions must be met:
-The segment selector is not NULL.
-•
 
-The selector must denote a descriptor within the bounds of the descriptor table (GDT or LDT).
-•
+ * The segment selector is not NULL.
 
-The selector must denote the descriptor of a code or data segment (not that of a system segment or gate).
-•
+ * The selector must denote a descriptor within the bounds of the descriptor table (GDT or LDT).
 
-For the VERR instruction, the segment must be readable.
-•
+ * The selector must denote the descriptor of a code or data segment (not that of a system segment or gate).
 
-For the VERW instruction, the segment must be a writable data segment.
-•
+ * For the VERR instruction, the segment must be readable.
 
-If the segment is not a conforming code segment, the segment’s DPL must be greater than or equal to (have
-•
+ * For the VERW instruction, the segment must be a writable data segment.
 
+ * If the segment is not a conforming code segment, the segment’s DPL must be greater than or equal to (have
 less or the same privilege as) both the CPL and the segment selector's RPL.
 
 The validation performed is the same as is performed when a segment selector is loaded into the DS, ES, FS, or GS

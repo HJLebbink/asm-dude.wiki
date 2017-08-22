@@ -132,8 +132,8 @@ m← 0, k← 0;
 DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ m] ← TEMP[ k];
-            
             k ← k+ 1;
+            
         FI
         m ← m+ 1;
 OD
@@ -148,8 +148,8 @@ None.
 ```c
 PDEP:
 unsigned __int32 _pdep_u32(unsigned __int32 src, unsigned __int32 mask);
-PDEP:
 unsigned __int64 _pdep_u64(unsigned __int64 src, unsigned __int32 mask);
+PDEP:
 ```
 ### SIMD Floating-Point Exceptions
 

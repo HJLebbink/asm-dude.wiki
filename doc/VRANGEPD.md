@@ -59,14 +59,12 @@ outputs are written to the destination operand (the first operand) under the wri
 
 Bits7:4 of imm8 byte must be zero. The range operation output is performed in two parts, each configured by a
 two-bit control field within imm8[3:0]:
-Imm8[1:0] specifies the initial comparison operation to be one of max, min, max absolute value or min
-•
 
+ * Imm8[1:0] specifies the initial comparison operation to be one of max, min, max absolute value or min
 absolute value of the input value pair. Each comparison of two input values produces an intermediate result that
 combines with the sign selection control (Imm8[3:2]) to determine the final range operation output.
-Imm8[3:2] specifies the sign of the range operation output to be one of the following: from the first input
-•
 
+ * Imm8[3:2] specifies the sign of the range operation output to be one of the following: from the first input
 value, from the comparison result, set or clear.
 
 The encodings of Imm8[1:0] and Imm8[3:2] are shown in Figure 5-27.

@@ -41,7 +41,8 @@ Fetches the line of data from memory that contains the byte specified with the s
 cache hierarchy specified by an intent to write hint (so that data is brought into ‘Exclusive’ state via a request for
 ownership) and a locality hint:
 
-• T1 (temporal data with respect to first level cache)—prefetch data into the second level cache.
+
+ *  T1 (temporal data with respect to first level cache)—prefetch data into the second level cache.
 
 The source operand is a byte memory location. (The locality hints are encoded into the machine level instruction
 using bits 3 through 5 of the ModR/M byte. Use of any ModR/M value other than the specified ones will lead to

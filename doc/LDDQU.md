@@ -62,26 +62,22 @@ boundary. In situations that require the data loaded by (V)LDDQU be modified and
 are known to be aligned on 16-byte boundaries, use the (V)MOVDQA instruction.
 
 Implementation Notes
-If the source is aligned to a 32/16-byte boundary, based on the implementation, the 32/16 bytes may be
-•
 
+ * If the source is aligned to a 32/16-byte boundary, based on the implementation, the 32/16 bytes may be
 loaded more than once. For that reason, the usage of (V)LDDQU should be avoided when using uncached or
 write-combining (WC) memory regions. For uncached or WC memory regions, keep using (V)MOVDQU.
-This instruction is a replacement for (V)MOVDQU (load) in situations where cache line splits significantly affect
-•
 
+ * This instruction is a replacement for (V)MOVDQU (load) in situations where cache line splits significantly affect
 performance. It should not be used in situations where store-load forwarding is performance critical. If
 performance of store-load forwarding is critical to the application, use (V)MOVDQA store-load pairs when data
 is 256/128-bit aligned or (V)MOVDQU store-load pairs when data is 256/128-bit unaligned.
-If the memory address is not aligned on 32/16-byte boundary, some implementations may load up to 64/32
-•
 
+ * If the memory address is not aligned on 32/16-byte boundary, some implementations may load up to 64/32
 bytes and return 32/16 bytes in the destination. Some processor implementations may issue multiple loads to
 access the appropriate 32/16 bytes. Developers of multi-threaded or multi-processor software should be aware
 that on these processors the loads will be performed in a non-atomic way.
-If alignment checking is enabled (CR0.AM = 1, RFLAGS.AC = 1, and CPL = 3), an alignment-check exception
-•
 
+ * If alignment checking is enabled (CR0.AM = 1, RFLAGS.AC = 1, and CPL = 3), an alignment-check exception
 (\#AC) may or may not be generated (depending on processor implementation) when the memory address is
 not aligned on an 8-byte boundary.
 

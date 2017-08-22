@@ -53,19 +53,21 @@ Outside 64-bit mode, the register operand is always 32 bits, regardless of the v
 register operand has 64 bits.
 
 There are four INVPCID types currently defined:
-Individual-address invalidation: If the INVPCID type is 0, the logical processor invalidates mappings—except
-•
 
+ * Individual-address invalidation: If the INVPCID type is 0, the logical processor invalidates mappings—except
 global translations—for the linear address and PCID specified in the INVPCID descriptor.1 In some cases, the
 instruction may invalidate global translations or mappings for other linear addresses (or other PCIDs) as well.
-• Single-context invalidation: If the INVPCID type is 1, the logical processor invalidates all mappings—except
+
+ *  Single-context invalidation: If the INVPCID type is 1, the logical processor invalidates all mappings—except
 
 global translations—associated with the PCID specified in the INVPCID descriptor. In some cases, the
 instruction may invalidate global translations or mappings for other PCIDs as well.
-• All-context invalidation, including global translations: If the INVPCID type is 2, the logical processor invalidates
+
+ *  All-context invalidation, including global translations: If the INVPCID type is 2, the logical processor invalidates
 
 all mappings—including global translations—associated with any PCID.
-• All-context invalidation: If the INVPCID type is 3, the logical processor invalidates all mappings—except global
+
+ *  All-context invalidation: If the INVPCID type is 3, the logical processor invalidates all mappings—except global
 
 translations—associated with any PCID. In some case, the instruction may invalidate global translations as well.
 

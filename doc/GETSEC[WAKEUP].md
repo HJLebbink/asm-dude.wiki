@@ -12,16 +12,15 @@ SENTER sleep state. This GETSEC leaf must be executed only by the ILP, in order 
 logical processors (RLPs) enter the SENTER sleep state after completion of the SENTER rendezvous sequence.
 
 The GETSEC[WAKEUP] instruction may only be executed:
-In a measured environment as initiated by execution of GETSEC[SENTER].
-•
-• Outside of authenticated code execution mode.
 
-Execution is not allowed unless the processor is in protected mode with CPL = 0 and EFLAGS.VM = 0.
-•
+ * In a measured environment as initiated by execution of GETSEC[SENTER].
 
-In addition, the logical processor must be designated as the boot-strap processor as configured by setting
-•
+ *  Outside of authenticated code execution mode.
 
+
+ * Execution is not allowed unless the processor is in protected mode with CPL = 0 and EFLAGS.VM = 0.
+
+ * In addition, the logical processor must be designated as the boot-strap processor as configured by setting
 IA32_APIC_BASE.BSP = 1.
 
 If these conditions are not met, attempts to execute GETSEC[WAKEUP] result in a general protection violation.

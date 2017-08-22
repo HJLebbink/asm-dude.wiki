@@ -59,32 +59,29 @@ ware Developer’s Manual, Volume 1.
 Section 13.12, “Operation of XRSTORS,” of Intel® 64 and IA-32 Architectures Software Developer’s Manual,
 Volume 1 provides a detailed description of the operation of the XRSTOR instruction. The following items provide a
 high-level outline:
-Execution of XRSTORS is similar to that of the compacted form of XRSTOR; XRSTORS cannot restore from an
-•
 
+ * Execution of XRSTORS is similar to that of the compacted form of XRSTOR; XRSTORS cannot restore from an
 XSAVE area in which the extended region is in the standard format (see Section 13.4.3, “Extended Region of an
 XSAVE Area”).
-• XRSTORS differs from XRSTOR in that it can restore state components corresponding to bits set in the
+
+ *  XRSTORS differs from XRSTOR in that it can restore state components corresponding to bits set in the
 
 IA32_XSS MSR.
-If RFBM[i] = 0, XRSTORS does not update state component i.
-•
 
-If RFBM[i] = 1 and bit i is clear in the XSTATE_BV field in the XSAVE header, XRSTORS initializes state
-•
+ * If RFBM[i] = 0, XRSTORS does not update state component i.
 
+ * If RFBM[i] = 1 and bit i is clear in the XSTATE_BV field in the XSAVE header, XRSTORS initializes state
 component i.
-If RFBM[i] = 1 and XSTATE_BV[i] = 1, XRSTORS loads state component i from the XSAVE area.
-•
 
-If XRSTORS attempts to load MXCSR with an illegal value, a general-protection exception (\#GP) occurs.
-•
-• XRSTORS loads the internal value XRSTOR_INFO, which may be used to optimize a subsequent execution of
+ * If RFBM[i] = 1 and XSTATE_BV[i] = 1, XRSTORS loads state component i from the XSAVE area.
+
+ * If XRSTORS attempts to load MXCSR with an illegal value, a general-protection exception (\#GP) occurs.
+
+ *  XRSTORS loads the internal value XRSTOR_INFO, which may be used to optimize a subsequent execution of
 
 XSAVEOPT or XSAVES.
-Immediately following an execution of XRSTORS, the processor tracks as in-use (not in initial configuration)
-•
 
+ * Immediately following an execution of XRSTORS, the processor tracks as in-use (not in initial configuration)
 any state component i for which RFBM[i] = 1 and XSTATE_BV[i] = 1; it tracks as modified any state component
 i for which RFBM[i] = 0.
 

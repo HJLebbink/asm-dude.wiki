@@ -130,34 +130,31 @@ elements, they will be delivered in lieu of the exception; in this case, EFLAG.R
 breakpoint is not re-triggered when the instruction is continued.
 
 Note that:
-• Only writes to overlapping vector indices are guaranteed to be ordered with respect to each other (from LSB to
+
+ *  Only writes to overlapping vector indices are guaranteed to be ordered with respect to each other (from LSB to
 
 MSB of the source registers). Note that this also include partially overlapping vector indices. Writes that are not
 overlapped may happen in any order. Memory ordering with other instructions follows the Intel-64 memory
 ordering model. Note that this does not account for non-overlapping indices that map into the same physical
 address locations.
-If two or more destination indices completely overlap, the “earlier” write(s) may be skipped.
-•
 
-Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
-•
+ * If two or more destination indices completely overlap, the “earlier” write(s) may be skipped.
 
+ * Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
 elements closer to the LSB of the destination ZMM will be completed (and non-faulting). Individual elements
 closer to the MSB may or may not be completed. If a given element triggers multiple faults, they are delivered
 in the conventional order.
-Elements may be scattered in any order, but faults must be delivered in a right-to left order; thus, elements to
-•
 
+ * Elements may be scattered in any order, but faults must be delivered in a right-to left order; thus, elements to
 the left of a faulting one may be gathered before the fault is delivered. A given implementation of this
 instruction is repeatable - given the same input values and architectural state, the same set of elements to the
 left of the faulting one will be gathered.
-This instruction does not perform AC checks, and so will never deliver an AC fault.
-•
-• Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
 
-If this instruction overwrites itself and then takes a fault, only a subset of elements may be completed before
-•
+ * This instruction does not perform AC checks, and so will never deliver an AC fault.
 
+ *  Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
+
+ * If this instruction overwrites itself and then takes a fault, only a subset of elements may be completed before
 the fault is delivered (as described above). If the fault handler completes and attempts to re-execute this
 instruction, the new instruction will be executed, and the scatter will not complete.
 

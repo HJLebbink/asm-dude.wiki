@@ -179,18 +179,16 @@ None
 
 ### Protected Mode Exceptions
 
-<p>#GP(0)
 If ECX[31:1] ≠ 0.
-
+<p>#GP(0)
 If ECX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
 <p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 If current privilege level is not 0.
 
 Real Address Mode Exceptions
-<p>#GP
 If ECX[31:1] ≠ 0.
-
+<p>#GP
 If ECX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
 <p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
@@ -206,9 +204,8 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>#GP(0)
 If RCX[63:1] ≠ 0.
-
+<p>#GP(0)
 If RCX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
 <p>#UD
 If the current privilege level is not 0.

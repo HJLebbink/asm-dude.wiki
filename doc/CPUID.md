@@ -514,13 +514,12 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 INPUT EAX = 01H: Returns Model, Family, Stepping Information
 When CPUID executes with EAX set to 01H, version information is returned in EAX (see Figure 3-6). For example:
 model, family, and processor type for the Intel Xeon processor 5100 series is as follows:
-• Model — 1111B
 
-Family — 0101B
-•
+ *  Model — 1111B
 
-Processor Type — 00B
-•
+ * Family — 0101B
+
+ * Processor Type — 00B
 
 See Table 3-9 for available processor type values. Stepping IDs are provided as needed.
 <table>
@@ -582,25 +581,25 @@ FI;
 INPUT EAX = 01H: Returns Additional Information in EBX
 
 When CPUID executes with EAX set to 01H, additional information is returned to the EBX register:
-• Brand index (low byte of EBX) — this number provides an entry into a brand string table that contains brand
+
+ *  Brand index (low byte of EBX) — this number provides an entry into a brand string table that contains brand
 
 strings for IA-32 processors. More information about this field is provided later in this section.
-• CLFLUSH instruction cache line size (second byte of EBX) — this number indicates the size of the cache line
+
+ *  CLFLUSH instruction cache line size (second byte of EBX) — this number indicates the size of the cache line
 
 flushed by the CLFLUSH and CLFLUSHOPT instructions in 8-byte increments. This field was introduced in the
 Pentium 4 processor.
-Local APIC ID (high byte of EBX) — this number is the 8-bit ID that is assigned to the local APIC on the
-•
 
+ * Local APIC ID (high byte of EBX) — this number is the 8-bit ID that is assigned to the local APIC on the
 processor during power up. This field was introduced in the Pentium 4 processor.
 
 INPUT EAX = 01H: Returns Feature Information in ECX and EDX
 When CPUID executes with EAX set to 01H, feature information is returned in ECX and EDX.
-Figure 3-7 and Table 3-10 show encodings for ECX.
-•
 
-Figure 3-8 and Table 3-11 show encodings for EDX.
-•
+ * Figure 3-7 and Table 3-10 show encodings for ECX.
+
+ * Figure 3-8 and Table 3-11 show encodings for EDX.
 
 For all feature flags, a 1 indicates that the feature is supported. Use Intel to properly interpret feature flags.
 
@@ -985,17 +984,14 @@ INPUT EAX = 02H: TLB/Cache/Prefetch Information Returned in EAX, EBX, ECX, EDX
 When CPUID executes with EAX set to 02H, the processor returns information about the processor’s internal TLBs,
 cache and prefetch hardware in the EAX, EBX, ECX, and EDX registers. The information is reported in encoded form
 and fall into the following categories:
-The least-significant byte in register EAX (register AL) will always return 01H. Software should ignore this value
-•
 
+ * The least-significant byte in register EAX (register AL) will always return 01H. Software should ignore this value
 and not interpret it as an informational descriptor.
-The most significant bit (bit 31) of each register indicates whether the register contains valid information (set
-•
 
+ * The most significant bit (bit 31) of each register indicates whether the register contains valid information (set
 to 0) or is reserved (set to 1).
-If a register contains valid information, the information is contained in 1 byte descriptors. There are four types
-•
 
+ * If a register contains valid information, the information is contained in 1 byte descriptors. There are four types
 of encoding values for the byte descriptor, the encoding type is noted in the second column of Table 3-12. Table
 3-12 lists the encoding of these descriptors. Note that the order of descriptors in the EAX, EBX, ECX, and EDX
 registers is not defined; that is, specific bytes are not designated to contain descriptors for specific cache,
@@ -1607,14 +1603,13 @@ ECX
 EDX
 00 7A 70 00H
 Which means:
-The least-significant byte (byte 0) of register EAX is set to 01H. This value should be ignored.
-•
 
-The most-significant bit of all four registers (EAX, EBX, ECX, and EDX) is set to 0, indicating that each register
-•
+ * The least-significant byte (byte 0) of register EAX is set to 01H. This value should be ignored.
 
+ * The most-significant bit of all four registers (EAX, EBX, ECX, and EDX) is set to 0, indicating that each register
 contains valid 1-byte descriptors.
-• Bytes 1, 2, and 3 of register EAX indicate that the processor has:
+
+ *  Bytes 1, 2, and 3 of register EAX indicate that the processor has:
 
 — 50H - a 64-entry instruction TLB, for mapping 4-KByte and 2-MByte or 4-MByte pages.
 
@@ -1622,9 +1617,9 @@ contains valid 1-byte descriptors.
 
 — 66H - an 8-KByte 1st level data cache, 4-way set associative, with a 64-Byte cache line size.
 
-The descriptors in registers EBX and ECX are valid, but contain NULL descriptors.
-•
-• Bytes 0, 1, 2, and 3 of register EDX indicate that the processor has:
+ * The descriptors in registers EBX and ECX are valid, but contain NULL descriptors.
+
+ *  Bytes 0, 1, 2, and 3 of register EDX indicate that the processor has:
 
 — 00H - NULL descriptor.
 — 70H - Trace cache: 12 K-μop, 8-way set associative.
@@ -1982,18 +1977,18 @@ CASE (EAX) OF
     BREAK;
     EAX = 2H:
         EAX ← Cache and TLB information; 
- 
         EBX ← Cache and TLB information; 
  
         ECX ← Cache and TLB information; 
+ 
         EDX ← Cache and TLB information; 
     BREAK;
     EAX = 3H:
         EAX ← Reserved; 
- 
         EBX ← Reserved; 
  
         ECX ← ProcessorSerialNumber[31:0]; 
+ 
         (* Pentium III processors only, otherwise reserved. *)
         EDX ← ProcessorSerialNumber[63:32]; 
         (* Pentium III processors only, otherwise reserved. *
@@ -2001,150 +1996,150 @@ CASE (EAX) OF
     EAX = 4H:
         EAX ← Deterministic Cache Parameters Leaf; (* See Table 3-8. *)
         EBX ← Deterministic Cache Parameters Leaf; 
- 
         ECX ← Deterministic Cache Parameters Leaf; 
+ 
         EDX ← Deterministic Cache Parameters Leaf; 
     BREAK;
     EAX = 5H:
         EAX ← MONITOR/MWAIT Leaf; (* See Table 3-8. *)
- 
         EBX ← MONITOR/MWAIT Leaf; 
  
         ECX ← MONITOR/MWAIT Leaf; 
+ 
         EDX ← MONITOR/MWAIT Leaf; 
     BREAK;
     EAX = 6H:
         EAX ← Thermal and Power Management Leaf; (* See Table 3-8. *)
- 
         EBX ← Thermal and Power Management Leaf; 
  
         ECX ← Thermal and Power Management Leaf; 
+ 
         EDX ← Thermal and Power Management Leaf; 
     BREAK;
     EAX = 7H:
         EAX ← Structured Extended Feature Flags Enumeration Leaf; (* See Table 3-8. *)
         EBX ← Structured Extended Feature Flags Enumeration Leaf; 
- 
         ECX ← Structured Extended Feature Flags Enumeration Leaf; 
+ 
         EDX ← Structured Extended Feature Flags Enumeration Leaf; 
     BREAK;
     EAX = 8H:
         EAX ← Reserved = 0;
- 
         EBX ← Reserved = 0; 
  
         ECX ← Reserved = 0; 
+ 
         EDX ← Reserved = 0; 
     BREAK;
     EAX = 9H:
         EAX ← Direct Cache Access Information Leaf; (* See Table 3-8. *)
- 
         EBX ← Direct Cache Access Information Leaf; 
  
         ECX ← Direct Cache Access Information Leaf; 
+ 
         EDX ← Direct Cache Access Information Leaf; 
     BREAK;
     EAX = AH:
         EAX ← Architectural Performance Monitoring Leaf; (* See Table 3-8. *)
- 
         EBX ← Architectural Performance Monitoring Leaf; 
  
         ECX ← Architectural Performance Monitoring Leaf; 
+ 
         EDX ← Architectural Performance Monitoring Leaf; 
         BREAK
     EAX = BH:
         EAX ← Extended Topology Enumeration Leaf; (* See Table 3-8. *)
         EBX ← Extended Topology Enumeration Leaf; 
- 
         ECX ← Extended Topology Enumeration Leaf; 
+ 
         EDX ← Extended Topology Enumeration Leaf; 
     BREAK;
     EAX = CH:
         EAX ← Reserved = 0;
- 
         EBX ← Reserved = 0; 
  
         ECX ← Reserved = 0; 
+ 
         EDX ← Reserved = 0; 
     BREAK;
     EAX = DH:
         EAX ← Processor Extended State Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Processor Extended State Enumeration Leaf; 
  
         ECX ← Processor Extended State Enumeration Leaf; 
+ 
         EDX ← Processor Extended State Enumeration Leaf; 
     BREAK;
     EAX = EH:
         EAX ← Reserved = 0;
- 
         EBX ← Reserved = 0; 
  
         ECX ← Reserved = 0; 
+ 
         EDX ← Reserved = 0; 
     BREAK;
     EAX = FH:
         EAX ← Intel Resource Director Technology Monitoring Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
  
         ECX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
+ 
         EDX ← Intel Resource Director Technology Monitoring Enumeration Leaf; 
     BREAK;
     EAX = 10H:
         EAX ← Intel Resource Director Technology Allocation Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
  
         ECX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
+ 
         EDX ← Intel Resource Director Technology Allocation Enumeration Leaf; 
     BREAK;
         EAX = 12H:
         EAX ← Intel SGX Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Intel SGX Enumeration Leaf; 
  
         ECX ← Intel SGX Enumeration Leaf; 
+ 
         EDX ← Intel SGX Enumeration Leaf; 
     BREAK;
     EAX = 14H:
         EAX ← Intel Processor Trace Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Intel Processor Trace Enumeration Leaf; 
  
         ECX ← Intel Processor Trace Enumeration Leaf; 
+ 
         EDX ← Intel Processor Trace Enumeration Leaf; 
     BREAK;
     EAX = 15H:
         EAX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; (* See Table 3-8. *)
- 
         EBX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
  
         ECX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
+ 
         EDX ← Time Stamp Counter and Nominal Core Crystal Clock Information Leaf; 
     BREAK;
     EAX = 16H:
         EAX ← Processor Frequency Information Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Processor Frequency Information Enumeration Leaf; 
  
         ECX ← Processor Frequency Information Enumeration Leaf; 
+ 
         EDX ← Processor Frequency Information Enumeration Leaf; 
     BREAK;
     EAX = 17H:
         EAX ← System-On-Chip Vendor Attribute Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
  
         ECX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
+ 
         EDX ← System-On-Chip Vendor Attribute Enumeration Leaf; 
     BREAK;
         EAX = 18H:
         EAX ← Deterministic Address Translation Parameters Enumeration Leaf; (* See Table 3-8. *)
- 
         EBX ← Deterministic Address Translation Parameters Enumeration Leaf; 
  
         ECX ←Deterministic Address Translation Parameters Enumeration Leaf; 
+ 
         EDX ← Deterministic Address Translation Parameters Enumeration Leaf; 
     BREAK;
     EAX = 80000000H:

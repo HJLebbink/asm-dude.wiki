@@ -80,16 +80,15 @@ uses a call gate with a non-zero word count to access the new procedure. Here, t
 instruction must specify the same number of bytes as is specified in the word count field of the call gate.
 
 The RET instruction can be used to execute three different types of returns:
-• Near return — A return to a calling procedure within the current code segment (the segment currently pointed
+
+ *  Near return — A return to a calling procedure within the current code segment (the segment currently pointed
 
 to by the CS register), sometimes referred to as an intrasegment return.
-Far return — A return to a calling procedure located in a different segment than the current code segment,
-•
 
+ * Far return — A return to a calling procedure located in a different segment than the current code segment,
 sometimes referred to as an intersegment return.
-Inter-privilege-level far return — A far return to a different privilege level than that of the currently
-•
 
+ * Inter-privilege-level far return — A far return to a different privilege level than that of the currently
 executing program or procedure.
 
 The inter-privilege-level return type can only be executed in protected mode. See the section titled “Calling Proce-

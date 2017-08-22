@@ -127,8 +127,8 @@ m← 0, k← 0;
 DO WHILE m< OperandSize
         IF MASK[ m] = 1 THEN
             DEST[ k] ← TEMP[ m];
-            
             k ← k+ 1;
+            
         FI
 <table>
 </table>

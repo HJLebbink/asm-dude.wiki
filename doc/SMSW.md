@@ -64,12 +64,18 @@ operand is a memory location, the low-order 16 bits of register CR0 are written 
 regardless of the operand size.
 
 In 64-bit mode, the behavior of the SMSW instruction is defined by the following examples:
-• SMSW r16 operand size 16, store CR0[15:0] in r16
-• SMSW r32 operand size 32, zero-extend CR0[31:0], and store in r32
-• SMSW r64 operand size 64, zero-extend CR0[63:0], and store in r64
-• SMSW m16 operand size 16, store CR0[15:0] in m16
-• SMSW m16 operand size 32, store CR0[15:0] in m16 (not m32)
-• SMSW m16 operands size 64, store CR0[15:0] in m16 (not m64)
+
+ *  SMSW r16 operand size 16, store CR0[15:0] in r16
+
+ *  SMSW r32 operand size 32, zero-extend CR0[31:0], and store in r32
+
+ *  SMSW r64 operand size 64, zero-extend CR0[63:0], and store in r64
+
+ *  SMSW m16 operand size 16, store CR0[15:0] in m16
+
+ *  SMSW m16 operand size 32, store CR0[15:0] in m16 (not m32)
+
+ *  SMSW m16 operands size 64, store CR0[15:0] in m16 (not m64)
 
 SMSW is only useful in operating-system software. However, it is not a privileged instruction and can be used in
 application programs if CR4.UMIP = 0. It is provided for compatibility with the Intel 286 processor. Programs and

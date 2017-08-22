@@ -69,9 +69,8 @@ uint32_t _rdpkru_u32(void);
 ```
 ### Protected Mode Exceptions
 
-<p>#GP(0)
 If ECX ≠ 0
-
+<p>#GP(0)
 <p>#UD
 If the LOCK prefix is used.
 If CR4.PKE = 0.

@@ -108,12 +108,12 @@ processors and are not available in earlier IA-32 processors.
 
 ```java
 CASE (relation of operands) OF
-                    ZF, PF, CF ← 000;
     ST(0) > ST(i):
+                    ZF, PF, CF ← 000;
     ST(0) < ST(i):
                     ZF, PF, CF ← 001;
-                    ZF, PF, CF ← 100;
     ST(0) = ST(i):
+                    ZF, PF, CF ← 100;
 ESAC;
 IF Instruction is FCOMI or FCOMIP
     THEN

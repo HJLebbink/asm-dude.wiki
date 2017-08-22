@@ -94,25 +94,23 @@ update these unused elements to one or both of those registers even if the instr
 even if the instruction triggers the exception before gathering any elements.
 
 Note that:
-The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-
-•
 
+ * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-
 64 memory-ordering model.
-Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
-•
 
+ * Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
 elements closer to the LSB of the destination zmm will be completed (and non-faulting). Individual elements
 closer to the MSB may or may not be completed. If a given element triggers multiple faults, they are delivered
 in the conventional order.
-Elements may be gathered in any order, but faults must be delivered in a right-to left order; thus, elements to
-•
 
+ * Elements may be gathered in any order, but faults must be delivered in a right-to left order; thus, elements to
 the left of a faulting one may be gathered before the fault is delivered. A given implementation of this
 instruction is repeatable - given the same input values and architectural state, the same set of elements to the
 left of the faulting one will be gathered.
-This instruction does not perform AC checks, and so will never deliver an AC fault.
-•
-• Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
+
+ * This instruction does not perform AC checks, and so will never deliver an AC fault.
+
+ *  Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
 
 Note that the presence of VSIB byte is enforced in this instruction. Hence, the instruction will \#UD fault if
 ModRM.rm is different than 100b.

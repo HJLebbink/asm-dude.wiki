@@ -67,7 +67,8 @@ be prefetched if their corresponding mask bit is one.
 
 Lines prefetched are loaded into to a location in the cache hierarchy specified by a locality hint (T1):
 
-• T1 (temporal data)—prefetch data into the second level cache.
+
+ *  T1 (temporal data)—prefetch data into the second level cache.
 
 [PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruc-
 tion will prefetch eight values.

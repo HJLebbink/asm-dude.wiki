@@ -21,8 +21,8 @@
 Examines the contents of the ST(0) register and sets the condition code flags C0, C2, and C3 in the FPU status word
 to indicate the class of value or number in the register (see the table below).
 
-.
 Table 3-42.  FXAM Results
+.
 <table>
 	<tr>
 		<td><b>Class</b></td>
@@ -84,18 +84,18 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 C1 ← sign bit of ST; (* 0 for positive, 1 for negative *)
 CASE (class of value or number in ST(0)) OF
     Unsupported:C3, C2, C0 ← 000;
-    NaN:
                 C3, C2, C0 ← 001;
-    Normal:
+    NaN:
                 C3, C2, C0 ← 010;
-    Infinity:
+    Normal:
                 C3, C2, C0 ← 011;
-    Zero:
+    Infinity:
                 C3, C2, C0 ← 100;
-    Empty:
+    Zero:
                 C3, C2, C0 ← 101;
-    Denormal:
+    Empty:
                 C3, C2, C0 ← 110;
+    Denormal:
 ESAC;
 ```
 ### FPU Flags Affected

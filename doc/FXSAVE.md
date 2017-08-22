@@ -269,19 +269,17 @@ Here, a 1 is saved for any valid, zero, or special tag, and a 0 is saved for any
 
 The operation of the FXSAVE instruction differs from that of the FSAVE instruction, the as follows:
 
-FXSAVE instruction does not check for pending unmasked floating-point exceptions. (The FXSAVE operation in
-•
-
+ * FXSAVE instruction does not check for pending unmasked floating-point exceptions. (The FXSAVE operation in
 this regard is similar to the operation of the FNSAVE instruction).
-• After the FXSAVE instruction has saved the state of the x87 FPU, MMX technology, XMM, and MXCSR registers,
+
+ *  After the FXSAVE instruction has saved the state of the x87 FPU, MMX technology, XMM, and MXCSR registers,
 
 the processor retains the contents of the registers. Because of this behavior, the FXSAVE instruction cannot be
 used by an application program to pass a “clean” x87 FPU state to a procedure, since it retains the current
 state. To clean the x87 FPU state, an application must explicitly execute an FINIT instruction after an FXSAVE
 instruction to reinitialize the x87 FPU state.
-The format of the memory image saved with the FXSAVE instruction is the same regardless of the current
-•
 
+ * The format of the memory image saved with the FXSAVE instruction is the same regardless of the current
 addressing mode (32-bit or 16-bit) and operating mode (protected, real address, or system management).
 This behavior differs from the FSAVE instructions, where the memory image format is different depending on
 the addressing mode and operating mode. Because of the different image formats, the memory image saved

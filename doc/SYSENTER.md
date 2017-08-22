@@ -48,19 +48,16 @@ wise, the logical processor remains in protected mode.
 
 Prior to executing the SYSENTER instruction, software must specify the privilege level 0 code segment and code
 entry point, and the privilege level 0 stack segment and stack pointer by writing values to the following MSRs:
-IA32_SYSENTER_CS (MSR address 174H) — The lower 16 bits of this MSR are the segment selector for the
-•
 
+ * IA32_SYSENTER_CS (MSR address 174H) — The lower 16 bits of this MSR are the segment selector for the
 privilege level 0 code segment. This value is also used to determine the segment selector of the privilege level
 0 stack segment (see the Operation section). This value cannot indicate a null selector.
-IA32_SYSENTER_EIP (MSR address 176H) — The value of this MSR is loaded into RIP (thus, this value
-•
 
+ * IA32_SYSENTER_EIP (MSR address 176H) — The value of this MSR is loaded into RIP (thus, this value
 references the first instruction of the selected operating procedure or routine). In protected mode, only
 bits 31:0 are loaded.
-IA32_SYSENTER_ESP (MSR address 175H) — The value of this MSR is loaded into RSP (thus, this value
-•
 
+ * IA32_SYSENTER_ESP (MSR address 175H) — The value of this MSR is loaded into RSP (thus, this value
 contains the stack pointer for the privilege level 0 stack). This value cannot represent a non-canonical address.
 In protected mode, only bits 31:0 are loaded.
 
@@ -82,14 +79,12 @@ stack.
 
 To use the SYSENTER and SYSEXIT instructions as companion instructions for transitions between privilege level 3
 code and privilege level 0 operating system procedures, the following conventions must be followed:
-The segment descriptors for the privilege level 0 code and stack segments and for the privilege level 3 code and
-•
 
+ * The segment descriptors for the privilege level 0 code and stack segments and for the privilege level 3 code and
 stack segments must be contiguous in a descriptor table. This convention allows the processor to compute the
 segment selectors from the value entered in the SYSENTER_CS_MSR MSR.
-The fast system call “stub” routines executed by user code (typically in shared libraries or DLLs) must save the
-•
 
+ * The fast system call “stub” routines executed by user code (typically in shared libraries or DLLs) must save the
 required return IP and processor state information if a return to the calling procedure is required. Likewise, the
 operating system or executive procedures called with SYSENTER instructions must have access to and use this
 saved return and state information when returning to the user code.

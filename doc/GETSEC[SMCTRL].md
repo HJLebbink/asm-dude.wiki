@@ -23,17 +23,15 @@ should be accompanied by securely enabling these event handlers. These security 
 VMX operation by a MVMM.
 
 The VM monitor can choose two approaches:
-In a dual monitor approach, the executive software will set up an SMM monitor in parallel to the executive VMM
-•
 
+ * In a dual monitor approach, the executive software will set up an SMM monitor in parallel to the executive VMM
 (i.e. the MVMM), see Chapter 34, “System Management Mode” of Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 3C. The SMM monitor is dedicated to handling SMI events without compromising
 the security of the MVMM. This usage model of handling SMI while a measured environment is active does not
 require the use of GETSEC[SMCTRL(0)] as event re-enabling after the VMX environment launch is handled
 implicitly and through separate VMX based controls.
-If a dedicated SMM monitor will not be established and SMIs are to be handled within the measured
-•
 
+ * If a dedicated SMM monitor will not be established and SMIs are to be handled within the measured
 environment, then GETSEC[SMCTRL(0)] can be used by the executive software to re-enable SMI that has been
 masked as a result of SENTER.
 

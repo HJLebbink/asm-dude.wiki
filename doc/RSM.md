@@ -43,12 +43,12 @@ Returns program control from system management mode (SMM) to the application pro
 procedure that was interrupted when the processor received an SMM interrupt. The processor’s state is restored
 from the dump created upon entering SMM. If the processor detects invalid state information during state restora-
 tion, it enters the shutdown state. The following invalid information can cause a shutdown:
-• Any reserved bit of CR4 is set to 1.
-• Any illegal combination of bits in CR0, such as (PG=1 and PE=0) or (NW=1 and CD=0).
 
-(Intel Pentium and Intel486™ processors only.) The value stored in the state dump base field is not a 32-KByte
-•
+ *  Any reserved bit of CR4 is set to 1.
 
+ *  Any illegal combination of bits in CR0, such as (PG=1 and PE=0) or (NW=1 and CD=0).
+
+ * (Intel Pentium and Intel486™ processors only.) The value stored in the state dump base field is not a 32-KByte
 aligned address.
 
 The contents of the model-specific registers are not affected by a return from SMM.

@@ -117,13 +117,11 @@ operand (third operand) can be an XMM register or a 128-bit memory location. Bit
 operand.
 
 The comparison predicate operand is an 8-bit immediate:
-For instructions encoded using the VEX or EVEX prefix, bits 4:0 define the type of comparison to be performed
-•
 
+ * For instructions encoded using the VEX or EVEX prefix, bits 4:0 define the type of comparison to be performed
 (see Table 3-1). Bits 5 through 7 of the immediate are reserved.
-For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see the
-•
 
+ * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see the
 first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
 
 Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
@@ -502,8 +500,8 @@ Compilers and assemblers may implement the following two-operand pseudo-ops in a
 CMPPD instruction, for processors with “CPUID.1H:ECX.AVX =0”. See Table 3-2. Compiler should treat reserved
 Imm8 values as illegal syntax.
 
-:
 Table 3-2. Pseudo-Op and CMPPD Implementation
+:
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
@@ -556,8 +554,8 @@ syntax. Alternately, intrinsics can map the pseudo-ops to pre-defined constants 
 face. Compilers and assemblers may implement three-operand pseudo-ops for EVEX encoded VCMPPD instructions
 in a similar fashion by extending the syntax listed in Table 3-3.
 
-:
 Table 3-3. Pseudo-Op and VCMPPD Implementation
+:
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>

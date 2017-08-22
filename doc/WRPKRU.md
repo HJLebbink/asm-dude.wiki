@@ -66,8 +66,8 @@ void _wrpkru(uint32_t);
 ```
 ### Protected Mode Exceptions
 
-<p>#GP(0)
 If ECX ≠ 0.
+<p>#GP(0)
 If EDX ≠ 0.
 
 <p>#UD

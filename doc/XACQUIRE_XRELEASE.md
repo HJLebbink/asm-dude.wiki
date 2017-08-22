@@ -31,27 +31,23 @@ XRELEASE prefix is a hint to end lock elision on the memory address specified by
 
 The XACQUIRE prefix hint can only be used with the following instructions (these instructions are also referred to
 as XACQUIRE-enabled when used with the XACQUIRE prefix):
-Instructions with an explicit LOCK prefix (F0H) prepended to forms of the instruction where the destination
-•
 
+ * Instructions with an explicit LOCK prefix (F0H) prepended to forms of the instruction where the destination
 operand is a memory operand: ADD, ADC, AND, BTC, BTR, BTS, CMPXCHG, CMPXCHG8B, DEC, INC, NEG, NOT,
 OR, SBB, SUB, XOR, XADD, and XCHG.
-The XCHG instruction either with or without the presence of the LOCK prefix.
-•
+
+ * The XCHG instruction either with or without the presence of the LOCK prefix.
 
 The XRELEASE prefix hint can only be used with the following instructions (also referred to as XRELEASE-enabled
 when used with the XRELEASE prefix):
-Instructions with an explicit LOCK prefix (F0H) prepended to forms of the instruction where the destination
-•
 
+ * Instructions with an explicit LOCK prefix (F0H) prepended to forms of the instruction where the destination
 operand is a memory operand: ADD, ADC, AND, BTC, BTR, BTS, CMPXCHG, CMPXCHG8B, DEC, INC, NEG, NOT,
 OR, SBB, SUB, XOR, XADD, and XCHG.
-The XCHG instruction either with or without the presence of the LOCK prefix.
-•
 
-The “MOV mem, reg” (Opcode 88H/89H) and “MOV mem, imm” (Opcode C6H/C7H) instructions. In these
-•
+ * The XCHG instruction either with or without the presence of the LOCK prefix.
 
+ * The “MOV mem, reg” (Opcode 88H/89H) and “MOV mem, imm” (Opcode C6H/C7H) instructions. In these
 cases, the XRELEASE is recognized without the presence of the LOCK prefix.
 
 The lock variables must satisfy the guidelines described in Intel® 64 and IA-32 Architectures Software Developer’s
@@ -68,18 +64,26 @@ The effect of the XACQUIRE/XRELEASE prefix hint is the same in non-64-bit modes 
 
 For instructions that do not support the XACQUIRE hint, the presence of the F2H  prefix behaves the same way as
 prior hardware, according to
-• REPNE/REPNZ semantics for string instructions,
-• Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
-• Cause \#UD if prepending the VEX prefix.
-• Undefined for non-string instructions or other situations.
+
+ *  REPNE/REPNZ semantics for string instructions,
+
+ *  Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
+
+ *  Cause \#UD if prepending the VEX prefix.
+
+ *  Undefined for non-string instructions or other situations.
 
 For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as
 in prior hardware, according to
-• REP/REPE/REPZ semantics for string instructions,
-• Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
-• Cause \#UD if prepending the VEX prefix.
 
-• Undefined for non-string instructions or other situations.
+ *  REP/REPE/REPZ semantics for string instructions,
+
+ *  Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
+
+ *  Cause \#UD if prepending the VEX prefix.
+
+
+ *  Undefined for non-string instructions or other situations.
 
 ### Operation
 

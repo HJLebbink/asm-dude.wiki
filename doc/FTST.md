@@ -67,8 +67,8 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```java
 CASE (relation of operands) OF
-    Not comparable:
                     C3, C2, C0 ← 111;
+    Not comparable:
     ST(0) > 0.0:
                     C3, C2, C0 ← 000;
     ST(0) < 0.0:

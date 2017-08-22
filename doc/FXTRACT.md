@@ -54,9 +54,8 @@ Undefined.
 Stack underflow or overflow occurred.
 <p>#IA
 Source operand is an SNaN value or unsupported format.
-<p>#Z
 ST(0) operand is ±0.
-
+<p>#Z
 <p>#D
 Source operand is a denormal value.
 

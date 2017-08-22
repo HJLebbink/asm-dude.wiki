@@ -618,10 +618,10 @@ IF EFLAGS.VM = 0 (* Not in Virtual-8086 Mode *)
                             THEN #GP(0);
       
                             ELSE
-                  
                             EFLAGS.VIF ← tempFLAGS[9];
                   
                             EFLAGS[15:0] ← tempFLAGS;
+                  
                   
                             (* All non-reserved bits except IOPL and IF can be modified;
                             IOPL, IF, and all reserved bits are unaffected. *)

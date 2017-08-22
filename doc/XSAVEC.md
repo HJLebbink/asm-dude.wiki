@@ -58,23 +58,26 @@ ware Developer’s Manual, Volume 1.
 Section 13.10, “Operation of XSAVEC,” of Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume
 1 provides a detailed description of the operation of the XSAVEC instruction. The following items provide a high-
 level outline:
-Execution of XSAVEC is similar to that of XSAVE. XSAVEC differs from XSAVE in that it uses compaction and that
-•
 
+ * Execution of XSAVEC is similar to that of XSAVE. XSAVEC differs from XSAVE in that it uses compaction and that
 it may use the init optimization.
-• XSAVEC saves state component i if and only if RFBM[i] = 1 and XINUSE[i] = 1.1 (XINUSE is a bitmap by which
+
+ *  XSAVEC saves state component i if and only if RFBM[i] = 1 and XINUSE[i] = 1.1 (XINUSE is a bitmap by which
 
 the processor tracks the status of various state components. See Section 13.6, “Processor Tracking of XSAVE-
 Managed State.”)
-• XSAVEC does not modify bytes 511:464 of the legacy region of the XSAVE area (see Section 13.4.1, “Legacy
+
+ *  XSAVEC does not modify bytes 511:464 of the legacy region of the XSAVE area (see Section 13.4.1, “Legacy
 
 Region of an XSAVE Area”).
-• XSAVEC writes the logical AND of RFBM and XINUSE to the XSTATE_BV field of the XSAVE header.2,3 (See
+
+ *  XSAVEC writes the logical AND of RFBM and XINUSE to the XSTATE_BV field of the XSAVE header.2,3 (See
 
 Section 13.4.2, “XSAVE Header.”) XSAVEC sets bit 63 of the XCOMP_BV field and sets bits 62:0 of that field to
 RFBM[62:0]. XSAVEC does not write to any parts of the XSAVE header other than the XSTATE_BV and
 XCOMP_BV fields.
-• XSAVEC always uses the compacted format of the extended region of the XSAVE area (see Section 13.4.3,
+
+ *  XSAVEC always uses the compacted format of the extended region of the XSAVE area (see Section 13.4.3,
 
 “Extended Region of an XSAVE Area”).
 

@@ -123,18 +123,18 @@ operand. The target operand specifies the address of the first instruction in th
 be an immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four types of calls:
-• Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS
+
+ *  Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS
 
 register), sometimes referred to as an intra-segment call.
-Far Call — A call to a procedure located in a different segment than the current code segment, sometimes
-•
 
+ * Far Call — A call to a procedure located in a different segment than the current code segment, sometimes
 referred to as an inter-segment call.
-Inter-privilege-level far call — A far call to a procedure in a segment at a different privilege level than that
-•
 
+ * Inter-privilege-level far call — A far call to a procedure in a segment at a different privilege level than that
 of the currently executing program or procedure.
-• Task switch — A call to a procedure located in a different task.
+
+ *  Task switch — A call to a procedure located in a different task.
 
 The latter two call types (inter-privilege-level call and task switch) can only be executed in protected mode. See
 “Calling Procedures Using Call and RET” in Chapter 6 of the Intel® 64 and IA-32 Architectures Software Devel-
@@ -176,14 +176,12 @@ the CS and EIP registers. If the operand-size attribute is 16, the upper two byt
 
 Far Calls in Protected Mode. When the processor is operating in protected mode, the CALL instruction can be used to
 perform the following types of far calls:
-Far call to the same privilege level
-•
 
-Far call to a different privilege level (inter-privilege level call)
-•
+ * Far call to the same privilege level
 
-Task switch (far call to another task)
-•
+ * Far call to a different privilege level (inter-privilege level call)
+
+ * Task switch (far call to another task)
 
 In protected mode, the processor always uses the segment selector part of the far address to access the corresponding
  descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
@@ -244,14 +242,12 @@ Architectures Software Developer’s Manual, Volume 3B, for more information.
 
 Far Calls in Compatibility Mode. When the processor is operating in compatibility mode, the CALL instruction can be
 used to perform the following types of far calls:
-Far call to the same privilege level, remaining in compatibility mode
-•
 
-Far call to the same privilege level, transitioning to 64-bit mode
-•
+ * Far call to the same privilege level, remaining in compatibility mode
 
-Far call to a different privilege level (inter-privilege level call), transitioning to 64-bit mode
-•
+ * Far call to the same privilege level, transitioning to 64-bit mode
+
+ * Far call to a different privilege level (inter-privilege level call), transitioning to 64-bit mode
 
 Note that a CALL instruction can not be used to cause a task switch in compatibility mode since task switches are
 not supported in IA-32e mode.
@@ -294,14 +290,11 @@ procedure being called within the new code segment.
 Near/(Far) Calls in 64-bit Mode. When the processor is operating in 64-bit mode, the CALL instruction can be used to
 perform the following types of far calls:
 
-Far call to the same privilege level, transitioning to compatibility mode
-•
+ * Far call to the same privilege level, transitioning to compatibility mode
 
-Far call to the same privilege level, remaining in 64-bit mode
-•
+ * Far call to the same privilege level, remaining in 64-bit mode
 
-Far call to a different privilege level (inter-privilege level call), remaining in 64-bit mode
-•
+ * Far call to a different privilege level (inter-privilege level call), remaining in 64-bit mode
 
 Note that in this mode the CALL instruction can not be used to cause a task switch in 64-bit mode since task
 switches are not supported in IA-32e mode.
@@ -460,8 +453,8 @@ CONFORMING-CODE-SEGMENT:
         THEN #SS(0); FI;
     tempEIP ← DEST(Offset);
     IF target mode = Compatibility mode
-    
         THEN tempEIP ← tempEIP AND 00000000_FFFFFFFFH; FI;
+    
     IF OperandSize = 16
         THEN
             tempEIP ← tempEIP AND 0000FFFFH; FI; (* Clear upper 16 bits *)
@@ -508,8 +501,8 @@ NONCONFORMING-CODE-SEGMENT:
         THEN #SS(0); FI;
     tempEIP ← DEST(Offset);
     IF target mode = Compatibility mode
-    
         THEN tempEIP ← tempEIP AND 00000000_FFFFFFFFH; FI;
+    
     IF OperandSize = 16
         THEN tempEIP ← tempEIP AND 0000FFFFH; FI; (* Clear upper 16 bits *)
     IF (EFER.LMA = 0 or target mode = Compatibility mode) and (tempEIP outside new code

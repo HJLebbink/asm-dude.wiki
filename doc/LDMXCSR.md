@@ -56,11 +56,10 @@ The default MXCSR value at reset is 1F80H.
 If a (V)LDMXCSR instruction clears a SIMD floating-point exception mask bit and sets the corresponding exception
 flag bit, a SIMD floating-point exception will not be immediately generated. The exception will be generated only
 upon the execution of the next instruction that meets both conditions below:
-the instruction must operate on an XMM or YMM register operand,
-•
 
-the instruction causes that particular SIMD floating-point exception to be reported.
-•
+ * the instruction must operate on an XMM or YMM register operand,
+
+ * the instruction causes that particular SIMD floating-point exception to be reported.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 

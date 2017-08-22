@@ -63,11 +63,10 @@ operand and the first source operand depending on mask bits defined in the mask 
 are the most significant bit in each dword element of the mask register.
 
 Each quadword element of the destination operand is copied from:
-the corresponding dword element in the second source operand, if a mask bit is “1”; or
-•
 
-the corresponding dword element in the first source operand, if a mask bit is “0”
-•
+ * the corresponding dword element in the second source operand, if a mask bit is “1”; or
+
+ * the corresponding dword element in the first source operand, if a mask bit is “0”
 
 The register assignment of the implicit mask operand for BLENDVPS is defined to be the architectural register
 XMM0.

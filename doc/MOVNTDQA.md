@@ -89,16 +89,21 @@ and flushed. Subsequent MOVNTDQA reads to unread portions of the WC cache line w
 temporary internal buffer if data is available. The temporary internal buffer may be flushed by the processor at any
 time for any reason, for example:
 
-• A load operation other than a MOVNTDQA which references memory already resident in a temporary internal
+
+ *  A load operation other than a MOVNTDQA which references memory already resident in a temporary internal
 buffer.
 
-• A non-WC reference to memory already resident in a temporary internal buffer.
 
-• Interleaving of reads and writes to a single temporary internal buffer.
+ *  A non-WC reference to memory already resident in a temporary internal buffer.
 
-• Repeated (V)MOVNTDQA loads of a particular 16-byte item in a streaming line.
 
-• Certain micro-architectural conditions including resource shortages, detection of
+ *  Interleaving of reads and writes to a single temporary internal buffer.
+
+
+ *  Repeated (V)MOVNTDQA loads of a particular 16-byte item in a streaming line.
+
+
+ *  Certain micro-architectural conditions including resource shortages, detection of
 
 a mis-speculation condition, and various fault conditions
 

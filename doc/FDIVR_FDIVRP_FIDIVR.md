@@ -208,9 +208,8 @@ Operand is an SNaN value or unsupported format.
 
 <p>#D
 Source is a denormal value.
-<p>#Z
 SRC / ±0, where SRC is not equal to ±0.
-
+<p>#Z
 <p>#U
 Result is too small for destination format.
 <p>#O

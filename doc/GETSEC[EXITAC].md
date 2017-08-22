@@ -40,18 +40,20 @@ unmasked by execution of IRET.
 
 A successful exit of the authenticated code execution mode requires the ILP to perform additional steps as outlined
 below:
-Invalidate the contents of the internal authenticated code execution area.
-•
 
-Invalidate processor TLBs.
-•
-• Clear the internal processor AC Mode indicator flag.
-• Re-lock the TPM locality 3 space.
-• Unlock the Intel® TXT-capable chipset memory and I/O protections to allow memory and I/O activity by other
+ * Invalidate the contents of the internal authenticated code execution area.
+
+ * Invalidate processor TLBs.
+
+ *  Clear the internal processor AC Mode indicator flag.
+
+ *  Re-lock the TPM locality 3 space.
+
+ *  Unlock the Intel® TXT-capable chipset memory and I/O protections to allow memory and I/O activity by other
 
 processor agents.
-Perform a near absolute indirect jump to the designated instruction location.
-•
+
+ * Perform a near absolute indirect jump to the designated instruction location.
 
 The content of the authenticated code execution area is invalidated by hardware in order to protect it from further
 use or visibility. This internal processor storage area can no longer be used or relied upon after GETSEC[EXITAC].
