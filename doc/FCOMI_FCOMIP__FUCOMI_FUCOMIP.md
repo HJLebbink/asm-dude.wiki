@@ -80,6 +80,7 @@ Table 3-22.  FCOMI/FCOMIP/ FUCOMI/FUCOMIP Results
 \* See the IA-32 Architecture Compatibility section below.
 \*\* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
 
+An unordered comparison checks the class of the numbers being compared (see “FXAM—Examine Floating-Point”
 in this chapter). The FUCOMI/FUCOMIP instructions perform the same operations as the FCOMI/FCOMIP instruc-
 tions. The only difference is that the FUCOMI/FUCOMIP instructions raise the invalid-arithmetic-operand exception
 (\#IA) only when either or both operands are an SNaN or are in an unsupported format; QNaNs cause the condition

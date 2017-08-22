@@ -72,6 +72,8 @@ If RFBM[i] = 1 and bit i is clear in the XSTATE_BV field in the XSAVE header, XR
 component i.
 If RFBM[i] = 1 and XSTATE_BV[i] = 1, XRSTOR loads state component i from the XSAVE area.
 •
+
+The standard form of XRSTOR treats MXCSR (which is part of state component 1 — SSE) differently from the
 •
 
 XMM registers. If either form attempts to load MXCSR with an illegal value, a general-protection exception
@@ -99,6 +101,7 @@ RFBM ← XCR0 AND EDX:EAX;
                             /* bitwise logical AND */
 COMPMASK ← XCOMP_BV field from XSAVE header;
 1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory, 
+    even though MXCSR is part of state component 1 — SSE. The compacted form of XRSTOR does not make this exception.
 RSTORMASK ← XSTATE_BV field from XSAVE header;
 IF COMPMASK[63] = 0
     THEN

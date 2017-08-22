@@ -26,6 +26,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Clears the floating-point exception flags (PE, UE, OE, ZE, DE, and IE), the exception summary status flag (ES), the
 stack fault flag (SF), and the busy flag (B) in the FPU status word. The FCLEX instruction checks for and handles
 any pending unmasked floating-point exceptions before clearing the exception flags; the FNCLEX instruction does

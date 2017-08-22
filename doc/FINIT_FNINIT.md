@@ -26,6 +26,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Sets the FPU control, status, tag, instruction pointer, and data pointer registers to their default states. The FPU
 control word is set to 037FH (round to nearest, all exceptions masked, 64-bit precision). The status word is cleared
 (no exception flags set, TOP is set to 0). The data registers in the register stack are left unchanged, but they are all

@@ -132,6 +132,7 @@ limits.
 The STOS, STOSB, STOSW, STOSD, STOSQ instructions can be preceded by the REP prefix for block loads of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
 data needs to be moved into the AL, AX, or EAX register before it can be stored. See “REP/REPE/REPZ
+/REPNE/REPNZ—Repeat String Operation Prefix” in this chapter for a description of the REP prefix.
 
 ### Operation
 

@@ -383,8 +383,8 @@ MOV ESP, EBP
 Pro processors and later) and all Intel 64 processors, with the exception that bits 31:16 are undefined for Intel
 Quark X1000 processors, Pentium and earlier processors.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation
@@ -796,8 +796,8 @@ Pentium processor.)
 At the opcode level, the reg field within the ModR/M byte specifies which of the debug registers is loaded or read.
 The two bits in the mod field are ignored. The r/m field specifies the general-purpose register loaded or read.
 
-In 64-bit mode, the instruction’s default operation size is 64 bits. Use of the REX.B prefix permits access to addi-
-tional registers (R8–R15). Use of the REX.W or 66H prefix is ignored. Use of the REX.R prefix causes an invalid-
+In 64-bit mode, the instruction’s default operation size is 64 bits. Use of the REX.B prefix permits access to additional
+ registers (R8–R15). Use of the REX.W or 66H prefix is ignored. Use of the REX.R prefix causes an invalid-
 opcode exception. See the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation

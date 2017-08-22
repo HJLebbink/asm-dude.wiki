@@ -56,8 +56,8 @@ a carry-chain. At the beginning of a chain of additions, we execute an instructi
 This instruction is supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in 64-bit
 mode.
 
-In 64-bit mode, the default operation size is 32 bits. Using a REX Prefix in the form of REX.R permits access to addi-
-tional registers (R8-15). Using REX Prefix in the form of REX.W promotes operation to 64-bits.
+In 64-bit mode, the default operation size is 32 bits. Using a REX Prefix in the form of REX.R permits access to additional
+ registers (R8-15). Using REX Prefix in the form of REX.W promotes operation to 64-bits.
 
 ADOX executes normally either inside or outside a transaction region.
 Note: ADOX defines the CF and OF flags differently than the ADD/ADC instructions as defined in Intel® 64 and

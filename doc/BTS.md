@@ -103,8 +103,8 @@ referenced by the offset operand depends on the operand size.
 
 See also: Bit(BitBase, BitOffset) on page 3-11.
 
-Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combina-
-
+Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination
+with the displacement field of the memory operand. See “BT—Bit Test” in this chapter for more information on
 this addressing mechanism.
 
 This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.

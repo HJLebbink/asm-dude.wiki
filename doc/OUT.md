@@ -100,8 +100,8 @@ At the machine code level, I/O instructions are shorter when accessing 8-bit I/O
 of the port address will be 0.
 
 This instruction is only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter 18,
-“Input/Output,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more infor-
-mation on accessing I/O ports in the I/O address space.
+“Input/Output,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more information
+ on accessing I/O ports in the I/O address space.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 

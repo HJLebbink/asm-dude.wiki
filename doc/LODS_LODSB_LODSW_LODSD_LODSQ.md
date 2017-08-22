@@ -127,7 +127,7 @@ the DF flag in the EFLAGS register.
 The LODS, LODSB, LODSW, and LODSD instructions can be preceded by the REP prefix for block loads of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
 further processing of the data moved into the register is  usually necessary before the next transfer can be made.
-
+See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel® 64 and IA-32
 Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 ### Operation

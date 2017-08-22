@@ -134,8 +134,8 @@ sponding data element in the destination operand is set to zero.
 32-bit integers. When the source operand is a 128bit memory operand, the operand must be aligned on a 16-byte
 boundary or a general-protection exception (\#GP) will be generated.
 
-Legacy SSE instructions: Both operands can be MMX registers. In 64-bit mode, use the REX prefix to access addi-
-tional registers.
+Legacy SSE instructions: Both operands can be MMX registers. In 64-bit mode, use the REX prefix to access additional
+ registers.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destina-

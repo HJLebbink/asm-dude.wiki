@@ -514,8 +514,12 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 INPUT EAX = 01H: Returns Model, Family, Stepping Information
 When CPUID executes with EAX set to 01H, version information is returned in EAX (see Figure 3-6). For example:
 model, family, and processor type for the Intel Xeon processor 5100 series is as follows:
+• Model — 1111B
 
+Family — 0101B
 •
+
+Processor Type — 00B
 •
 
 See Table 3-9 for available processor type values. Stepping IDs are provided as needed.
@@ -578,11 +582,14 @@ FI;
 INPUT EAX = 01H: Returns Additional Information in EBX
 
 When CPUID executes with EAX set to 01H, additional information is returned to the EBX register:
+• Brand index (low byte of EBX) — this number provides an entry into a brand string table that contains brand
 
 strings for IA-32 processors. More information about this field is provided later in this section.
+• CLFLUSH instruction cache line size (second byte of EBX) — this number indicates the size of the cache line
 
 flushed by the CLFLUSH and CLFLUSHOPT instructions in 8-byte increments. This field was introduced in the
 Pentium 4 processor.
+Local APIC ID (high byte of EBX) — this number is the 8-bit ID that is assigned to the local APIC on the
 •
 
 processor during power up. This field was introduced in the Pentium 4 processor.
@@ -1609,9 +1616,22 @@ The most-significant bit of all four registers (EAX, EBX, ECX, and EDX) is set t
 contains valid 1-byte descriptors.
 • Bytes 1, 2, and 3 of register EAX indicate that the processor has:
 
+— 50H - a 64-entry instruction TLB, for mapping 4-KByte and 2-MByte or 4-MByte pages.
+
+— 5BH - a 64-entry data TLB, for mapping 4-KByte and 4-MByte pages.
+
+— 66H - an 8-KByte 1st level data cache, 4-way set associative, with a 64-Byte cache line size.
+
 The descriptors in registers EBX and ECX are valid, but contain NULL descriptors.
 •
 • Bytes 0, 1, 2, and 3 of register EDX indicate that the processor has:
+
+— 00H - NULL descriptor.
+— 70H - Trace cache: 12 K-μop, 8-way set associative.
+
+— 7AH - a 256-KByte 2nd level cache, 8-way set associative, with a sectored, 64-byte cache line size.
+
+— 00H - NULL descriptor.
 
 INPUT EAX = 04H: Returns Deterministic Cache Parameters for Each Level
 
@@ -1695,8 +1715,8 @@ values the processor can use to monitor of any supported resource types. Each bi
 to a specific resource type if the bit is set. The bit position corresponds to the sub-leaf index (or ResID) that soft-
 ware must use to query QoS monitoring capability available for that type. See Table 3-8.
 
-When CPUID executes with EAX set to 0FH and ECX = n (n >= 1, and is a valid ResID), the processor returns infor-
-mation software can use to program IA32_PQR_ASSOC, IA32_QM_EVTSEL MSRs before reading QoS data from the
+When CPUID executes with EAX set to 0FH and ECX = n (n >= 1, and is a valid ResID), the processor returns information
+ software can use to program IA32_PQR_ASSOC, IA32_QM_EVTSEL MSRs before reading QoS data from the
 IA32_QM_CTR MSR.
 
 INPUT EAX = 10H: Returns Intel Resource Director Technology (Intel RDT) Allocation Enumeration Information
@@ -1705,8 +1725,8 @@ representation of QoS Enforcement resource types that are supported in the proce
 1, corresponds to a specific resource type if the bit is set. The bit position corresponds to the sub-leaf index (or
 ResID) that software must use to query QoS enforcement capability available for that type. See Table 3-8.
 
-When CPUID executes with EAX set to 10H and ECX = n (n >= 1, and is a valid ResID), the processor returns infor-
-mation about available classes of service and range of QoS mask MSRs that software can use to configure each
+When CPUID executes with EAX set to 10H and ECX = n (n >= 1, and is a valid ResID), the processor returns information
+ about available classes of service and range of QoS mask MSRs that software can use to configure each
 class of services using capability bit masks in the QoS Mask registers, IA32_resourceType_Mask_n.
 
 INPUT EAX = 12H: Returns Intel SGX Enumeration Information

@@ -76,8 +76,8 @@ interface to the processor’s bus, the destination operand receives a write cyc
 comparison. The destination operand is written back if the comparison fails; otherwise, the source operand is
 written into the destination. (The processor never produces a locked read without also producing a locked write.)
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### IA-32 Architecture Compatibility

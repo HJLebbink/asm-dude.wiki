@@ -49,8 +49,8 @@
 ### Description
 SYSRET is a companion instruction to the SYSCALL instruction. It returns from an OS system-call handler to user
 code at privilege level 3. It does so by loading RIP from RCX and loading RFLAGS from R11.1 With a 64-bit operand
-size, SYSRET remains in 64-bit mode; otherwise, it enters compatibility mode and only the low 32 bits of the regis-
-ters are loaded.
+size, SYSRET remains in 64-bit mode; otherwise, it enters compatibility mode and only the low 32 bits of the registers
+ are loaded.
 
 SYSRET loads the CS and SS selectors with values derived from bits 63:48 of the IA32_STAR MSR. However, the CS
 and SS descriptor caches are not loaded from the descriptors (in GDT or LDT) referenced by those selectors.
@@ -78,6 +78,12 @@ Stack Table,” in Intel® 64 and IA-32 Architectures Software Developer’s Man
 • General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
 
 canonical. The OS can address this possibility using one or more of the following approaches:
+
+— Confirming that the value of RCX is canonical before executing SYSRET.
+
+— Using paging to ensure that the SYSCALL instruction will never save a non-canonical value into RCX.
+
+— Using the IST mechanism for gate 13 (\#GP) in the IDT.
 
 ### Operation
 

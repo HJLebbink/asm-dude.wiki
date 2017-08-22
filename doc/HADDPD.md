@@ -89,6 +89,8 @@ xmm2/m128[127:64]
 [63:0]
 
 OM15993
+
+Figure 3-16.  HADDPD—Packed Double-FP Horizontal Add
 <table>
 	<tr>
 		<td><b>X3</b></td>

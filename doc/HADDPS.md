@@ -107,6 +107,8 @@ m128[63:32]
 [31:0]
 
 OM15994
+
+Figure 3-18.  HADDPS—Packed Single-FP Horizontal Add
 <table>
 	<tr>
 		<td><b>X7</b></td>

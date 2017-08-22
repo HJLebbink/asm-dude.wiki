@@ -791,9 +791,10 @@ defined for some opcodes. For example, the CMOVA (conditional move if above) ins
 
 The CMOVcc instructions were introduced in P6 family processors; however, these instructions may not be
 supported by all IA-32 processors. Software can determine if the CMOVcc instructions are supported by checking
+the processor’s feature information with the CPUID instruction (see “CPUID—CPU Identification” in this chapter).
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation

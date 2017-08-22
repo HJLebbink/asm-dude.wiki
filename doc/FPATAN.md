@@ -19,6 +19,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Computes the arctangent of the source operand in register ST(1) divided by the source operand in register ST(0),
 stores the result in ST(1), and pops the FPU register stack. The result in register ST(0) has the same sign as the
 source operand ST(1) and a magnitude less than +π.

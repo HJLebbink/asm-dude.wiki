@@ -81,6 +81,7 @@ the PUSHF/PUSHFD instructions can be used only if IOPL = 3; otherwise, a general
 occurs. If the virtual-8086 mode extensions are enabled (CR4.VME = 1), PUSHF (but not PUSHFD) can be executed
 in virtual-8086 mode with IOPL < 3.
 
+(The protected-mode virtual-interrupt feature — enabled by setting CR4.PVI — affects the CLI and STI instructions
 in the same manner as the virtual-8086 mode extensions. PUSHF, however, is not affected by CR4.PVI.)
 
 In the real-address mode, if the ESP or SP register is 1 when PUSHF/PUSHFD instruction executes: an \#SS excep-

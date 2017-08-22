@@ -26,6 +26,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Stores the current FPU state (operating environment and register stack) at the specified destination in memory,
 and then re-initializes the FPU. The FSAVE instruction checks for and handles pending unmasked floating-point
 exceptions before storing the FPU state; the FNSAVE instruction does not.
@@ -41,6 +42,7 @@ The saved image reflects the state of the FPU after all floating-point instructi
 instruction in the instruction stream have been executed.
 
 After the FPU state has been saved, the FPU is reset to the same default values it is set to with the FINIT/FNINIT
+instructions (see “FINIT/FNINIT—Initialize Floating-Point Unit” in this chapter).
 
 The FSAVE/FNSAVE instructions are typically used when the operating system needs to perform a context switch,
 an exception handler needs to use the FPU, or an application program needs to pass a “clean” FPU to a procedure.

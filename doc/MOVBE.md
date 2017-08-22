@@ -42,8 +42,8 @@ be a word, a doubleword or quadword.
 The MOVBE instruction is provided for swapping the bytes on a read from memory or on a write to memory; thus
 providing support for converting little-endian values to big-endian format and vice versa.
 
-In 64-bit mode, the instruction's default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction's default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation

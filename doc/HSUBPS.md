@@ -107,6 +107,8 @@ m128[63:32]
 [31:0]
 
 OM15996
+
+Figure 3-22.  HSUBPS—Packed Single-FP Horizontal Subtract
 <table>
 	<tr>
 		<td><b>X7</b></td>

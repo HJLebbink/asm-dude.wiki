@@ -39,8 +39,8 @@
 
 
 ### Description
-Sets the DF flag in the EFLAGS register. When the DF flag is set to 1, string operations decrement the index regis-
-ters (ESI and/or EDI). Operation is the same in all modes.
+Sets the DF flag in the EFLAGS register. When the DF flag is set to 1, string operations decrement the index registers
+ (ESI and/or EDI). Operation is the same in all modes.
 
 ### Operation
 

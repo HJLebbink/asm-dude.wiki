@@ -109,7 +109,7 @@ DF flag is 0, the (E)DI register is incremented; if the DF flag is 1, the (E)DI 
 register is incremented or decremented by 1 for byte operations, by 2 for word operations, or by 4 for doubleword
 operations.
 The INS, INSB, INSW, and INSD instructions can be preceded by the REP prefix for block input of ECX bytes, words,
-
+or doublewords. See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel®
 64 and IA-32 Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 These instructions are only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter

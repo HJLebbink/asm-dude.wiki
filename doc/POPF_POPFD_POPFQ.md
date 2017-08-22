@@ -84,6 +84,7 @@ the POPF/POPFD instructions can be used only if IOPL = 3; otherwise, a general-p
 occurs. If the virtual-8086 mode extensions are enabled (CR4.VME = 1), POPF (but not POPFD) can be executed in
 virtual-8086 mode with IOPL < 3.
 
+(The protected-mode virtual-interrupt feature — enabled by setting CR4.PVI — affects the CLI and STI instructions
 in the same manner as the virtual-8086 mode extensions. POPF, however, is not affected by CR4.PVI.)
 
 In 64-bit mode, the mnemonic assigned is POPFQ (note that the 32-bit operand is not encodable). POPFQ pops 64

@@ -121,8 +121,8 @@ nation register are left untouched.) The source operand can be a general-purpose
 tion operand is an XMM register. The count operand is an 8-bit immediate. When specifying a qword[dword, byte]
 location in an XMM register, the [2, 4] least-significant bit(s) of the count operand specify the location.
 In 64-bit mode and not encoded with VEX/EVEX, using a REX prefix in the form of REX.R permits this instruction to
-access additional registers (XMM8-XMM15, R8-15). Use of REX.W permits the use of 64 bit general purpose regis-
-ters.
+access additional registers (XMM8-XMM15, R8-15). Use of REX.W permits the use of 64 bit general purpose registers
+.
 
 128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
 

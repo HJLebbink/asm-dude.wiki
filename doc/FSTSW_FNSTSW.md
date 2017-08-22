@@ -40,6 +40,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Stores the current value of the x87 FPU status word in the destination location. The destination operand can be
 either a two-byte memory location or the AX register. The FSTSW instruction checks for and handles pending
 unmasked floating-point exceptions before storing the status word; the FNSTSW instruction does not.

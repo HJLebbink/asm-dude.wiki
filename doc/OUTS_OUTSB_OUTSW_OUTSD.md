@@ -109,7 +109,7 @@ register is incremented or decremented automatically according to the setting of
 The SI/ESI/RSI register is incremented or decremented by 1 for byte operations, by 2 for word operations, and by
 4 for doubleword operations.
 The OUTS, OUTSB, OUTSW, and OUTSD instructions can be preceded by the REP prefix for block input of ECX
-
+bytes, words, or doublewords. See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation Prefix” in this
 chapter for a description of the REP prefix. This instruction is only useful for accessing I/O ports located in the
 processor’s I/O address space. See Chapter 18, “Input/Output,” in the Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 1, for more information on accessing I/O ports in the I/O address space.

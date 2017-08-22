@@ -92,6 +92,8 @@ xmm1
 [127:64]
 [63:0]
 
+Figure 3-3.  ADDSUBPD—Packed Double-FP Add/Subtract
+
 ### Operation
 
 

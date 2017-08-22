@@ -123,6 +123,7 @@ ations, and by 4 for doubleword operations.
 
 SCAS, SCASB, SCASW, SCASD, and SCASQ can be preceded by the REP prefix for block comparisons of ECX bytes,
 words, doublewords, or quadwords. Often, however, these instructions will be used in a LOOP construct that takes
+some action based on the setting of status flags. See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation
 Prefix” in this chapter for a description of the REP prefix.
 
 In 64-bit mode, the instruction’s default address size is 64-bits, 32-bit address size is supported using the prefix

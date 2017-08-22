@@ -123,20 +123,24 @@ operand. The target operand specifies the address of the first instruction in th
 be an immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four types of calls:
+• Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS
 
 register), sometimes referred to as an intra-segment call.
+Far Call — A call to a procedure located in a different segment than the current code segment, sometimes
 •
 
 referred to as an inter-segment call.
+Inter-privilege-level far call — A far call to a procedure in a segment at a different privilege level than that
 •
 
 of the currently executing program or procedure.
+• Task switch — A call to a procedure located in a different task.
 
 The latter two call types (inter-privilege-level call and task switch) can only be executed in protected mode. See
 “Calling Procedures Using Call and RET” in Chapter 6 of the Intel® 64 and IA-32 Architectures Software Devel-
 oper’s Manual, Volume 1, for additional information on near, far, and inter-privilege-level calls. See Chapter 7,
-“Task Management,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for infor-
-mation on performing task switches with the CALL instruction.
+“Task Management,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for information
+ on performing task switches with the CALL instruction.
 Near Call. When executing a near call, the processor pushes the value of the EIP register (which contains the offset
 of the instruction following the CALL instruction) on the stack (for use later as a return-instruction pointer). The
 processor then branches to the address in the current code segment specified by the target operand. The target

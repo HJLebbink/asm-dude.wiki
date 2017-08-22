@@ -36,7 +36,7 @@ choose to retain the line at any of the levels in the cache hierarchy, and in so
 the cache hierarchy. The source operand is a byte memory location.
 
 The availability of CLWB instruction is indicated by the presence of the CPUID feature flag CLWB (bit 24 of the EBX
-
+register, see “CPUID — CPU Identification” in this chapter). The aligned cache line size affected is also indicated
 with the CPUID instruction (bits 8 through 15 of the EBX register when the initial value in the EAX register is 1).
 
 The memory attribute of the page containing the affected line has no effect on the behavior of this instruction. It

@@ -105,6 +105,8 @@ xmm2/m128[31:0]
 
 OM15992
 
+Figure 3-4.  ADDSUBPS—Packed Single-FP Add/Subtract
+
 ### Operation
 
 

@@ -91,6 +91,8 @@ xmm2/m128[127:64]
 [63:0]
 
 OM15995
+
+Figure 3-20.  HSUBPD—Packed Double-FP Horizontal Subtract
 <table>
 	<tr>
 		<td><b>X3</b></td>

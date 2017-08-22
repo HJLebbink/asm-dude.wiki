@@ -115,6 +115,7 @@ Table 3-21.  FCOM/FCOMP/FCOMPP Results
 
 \* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
 
+This instruction checks the class of the numbers being compared (see “FXAM—Examine Floating-Point” in this
 chapter). If either operand is a NaN or is in an unsupported format, an invalid-arithmetic-operand exception (\#IA)
 is raised and, if the exception is masked, the condition flags are set to “unordered.” If the invalid-arithmetic-
 operand exception is unmasked, the condition code flags are not set.

@@ -26,6 +26,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Stores the current value of the FPU control word at the specified destination in memory. The FSTCW instruction
 checks for and handles pending unmasked floating-point exceptions before storing the control word; the FNSTCW
 instruction does not.

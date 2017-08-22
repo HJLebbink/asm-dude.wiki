@@ -183,8 +183,8 @@ When the destination operand is an MMX technology register, the source operand i
 of the register, and the register is zero-extended to 64 bits. When the destination operand is an XMM register, the
 source operand is written to the low doubleword of the register, and the register is zero-extended to 128 bits.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 MOVD/Q with XMM destination:

@@ -39,8 +39,8 @@
 
 
 ### Description
-Clears the DF flag in the EFLAGS register. When the DF flag is set to 0, string operations increment the index regis-
-ters (ESI and/or EDI). Operation is the same in all modes.
+Clears the DF flag in the EFLAGS register. When the DF flag is set to 0, string operations increment the index registers
+ (ESI and/or EDI). Operation is the same in all modes.
 
 ### Operation
 

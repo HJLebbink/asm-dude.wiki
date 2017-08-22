@@ -131,12 +131,16 @@ destination (target) operand specifies the address of the instruction being jump
 immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four different types of jumps:
+• Near jump—A jump to an instruction within the current code segment (the segment currently pointed to by the
 
 CS register), sometimes referred to as an intrasegment jump.
+• Short jump—A near jump where the jump range is limited to –128 to +127 from the current EIP value.
 
+Far jump—A jump to an instruction located in a different segment than the current code segment but at the
 •
 
 same privilege level, sometimes referred to as an intersegment jump.
+Task switch—A jump to an instruction located in a different task.
 •
 
 A task switch can only be executed in protected mode (see Chapter 7, in the Intel® 64 and IA-32 Architectures
@@ -210,9 +214,10 @@ detailed information on the mechanics of a task switch.
 Note that when you execute at task switch with a JMP instruction, the nested task flag (NT) is not set in the EFLAGS
 register and the new TSS’s previous task link field is not loaded with the old task’s TSS selector. A return to the
 previous task can thus not be carried out by executing the IRET instruction. Switching tasks with the JMP instruc-
-tion differs in this regard from the CALL instruction which does set the NT flag and save the previous task link infor-
-mation, allowing a return to the calling task with an IRET instruction.
+tion differs in this regard from the CALL instruction which does set the NT flag and save the previous task link information
+, allowing a return to the calling task with an IRET instruction.
 
+In 64-Bit Mode — The instruction’s operation size is fixed at 64 bits. If a selector points to a gate, then RIP equals
 the 64-bit displacement taken from gate; else RIP equals the zero-extended offset from the far pointer referenced
 in the instruction.
 

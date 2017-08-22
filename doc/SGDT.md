@@ -50,7 +50,7 @@ bit base address is stored in the high 4 bytes.
 In 64-bit mode, the operand size is fixed at 8+2 bytes. The instruction stores an 8-byte base and a 2-byte limit.
 
 SGDT is useful only by operating-system software. However, it can be used in application programs without causing
-
+an exception to be generated if CR4.UMIP = 0. See “LGDT/LIDT—Load Global/Interrupt Descriptor Table Register”
 in Chapter 3, Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A, for information on
 loading the GDTR and IDTR.
 

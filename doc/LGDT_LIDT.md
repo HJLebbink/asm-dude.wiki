@@ -80,6 +80,7 @@ initialization prior to switching to protected mode.
 In 64-bit mode, the instruction’s operand size is fixed at 8+2 bytes (an 8-byte base and a 2-byte limit). See the
 summary chart at the beginning of this section for encoding data and limits.
 
+See “SGDT—Store Global Descriptor Table Register” in Chapter 4, Intel® 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 2B, for information on storing the contents of the GDTR and IDTR.
 
 ### Operation

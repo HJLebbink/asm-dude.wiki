@@ -131,7 +131,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 information on fast-string operation.
 
 The MOVS, MOVSB, MOVSW, and MOVSD instructions can be preceded by the REP prefix (see “REP/REPE/REPZ
-
+/REPNE/REPNZ—Repeat String Operation Prefix” for a description of the REP prefix) for block moves of ECX bytes,
 words, or doublewords.
 
 In 64-bit mode, the instruction’s default address size is 64 bits, 32-bit address size is supported using the prefix

@@ -68,6 +68,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Tests the status flags in the EFLAGS register and moves the source operand (second operand) to the destination
 operand (first operand) if the given test condition is true. The condition for each mnemonic os given in the Descrip-
 tion column above and in Chapter 8 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume
@@ -77,7 +78,7 @@ The FCMOVcc instructions are useful for optimizing small IF constructions. They 
 head for IF operations and the possibility of branch mispredictions by the processor.
 
 A processor may not support the FCMOVcc instructions. Software can check if the FCMOVcc instructions are
-
+supported by checking the processor’s feature information with the CPUID instruction (see “COMISS—Compare
 Scalar Ordered Single-Precision Floating-Point Values and Set EFLAGS” in this chapter). If both the CMOV and FPU
 feature bits are set, the FCMOVcc instructions are supported.
 

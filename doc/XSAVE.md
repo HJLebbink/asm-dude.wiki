@@ -87,6 +87,7 @@ IF RFBM[0] = 1
 FI;
 IF RFBM[1] = 1
     THEN store XMM registers into legacy region of XSAVE area; // this step does not save MXCSR or MXCSR_MASK
+1. An exception is made for MXCSR and MXCSR_MASK, which belong to state component 1 — SSE. XSAVE saves these values to mem-
     ory if either RFBM[1] or RFBM[2] is 1.
 FI;
 IF RFBM[1] = 1 OR RFBM[2] = 1

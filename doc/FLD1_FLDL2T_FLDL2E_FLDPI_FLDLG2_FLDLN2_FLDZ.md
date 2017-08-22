@@ -61,6 +61,7 @@
 \* See IA-32 Architecture Compatibility section below.
 
 ### Description
+
 Push one of seven commonly used constants (in double extended-precision floating-point format) onto the FPU
 register stack. The constants that can be loaded with these instructions include +1.0, +0.0, log210, log2e, π, log102,
 and loge2. For each constant, an internal 66-bit constant is rounded (as specified by the RC field in the FPU control

@@ -25,6 +25,7 @@ NOTES:
 feature flag reports 0.
 
 ### Description
+
 The XACQUIRE prefix is a hint to start lock elision on the memory address specified by the instruction and the
 XRELEASE prefix is a hint to end lock elision on the memory address specified by the instruction.
 

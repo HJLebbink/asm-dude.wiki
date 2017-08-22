@@ -78,7 +78,7 @@ Table 3-26.  FICOM/FICOMP Results
 </table>
 
 These instructions perform an “unordered comparison.” An unordered comparison also checks the class of the
-
+numbers being compared (see “FXAM—Examine Floating-Point” in this chapter). If either operand is a NaN or is in
 an undefined format, the condition flags are set to “unordered.”
 The sign of zero is ignored, so that –0.0 ← +0.0.
 

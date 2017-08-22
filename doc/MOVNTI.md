@@ -63,8 +63,8 @@ Because the WC protocol uses a weakly-ordered memory consistency model, a fencin
 the SFENCE or MFENCE instruction should be used in conjunction with MOVNTI instructions if multiple processors
 might use different memory types to read/write the destination memory locations.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation

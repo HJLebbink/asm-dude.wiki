@@ -80,8 +80,8 @@ be a general-purpose register or a memory location. The action of this instructi
 Non-integral results are truncated (chopped) towards 0. The remainder is always less than the divisor in magni-
 tude. Overflow is indicated with the \#DE (divide error) exception rather than with the CF flag.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to addi-
-tional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
+ registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
 applied, the instruction divides the unsigned value in RDX:RAX by the source operand and stores the quotient in
 RAX, the remainder in RDX.
 
