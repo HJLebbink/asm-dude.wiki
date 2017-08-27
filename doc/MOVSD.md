@@ -166,7 +166,7 @@ quadwords of two XMM registers. The instruction cannot be used to transfer data 
 Legacy version: When the source and destination operands are XMM registers, bits MAXVL:64 of the destination
 operand remains unchanged. When the source operand is a memory location and destination operand is an XMM
 registers, the quadword at bits 127:64 of the destination operand is cleared to all 0s, bits MAXVL:128 of the destination
-operand remains unchanged.
+ operand remains unchanged.
 
 VEX and EVEX encoded register-register syntax: Moves a scalar double-precision floating-point value from the
 second source operand (the third operand) to the low quadword element of the destination operand (the first

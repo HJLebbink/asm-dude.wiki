@@ -142,7 +142,7 @@ register are zeroed.
 
 VEX.256 version: The source operand is a YMM register. The destination operand is a XMM register or 128-bit
 memory location. If the destination operand is a register, the upper bits (MAXVL-1:128) of the corresponding destination
-register are zeroed.
+ register are zeroed.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved (must be 1111b).
 

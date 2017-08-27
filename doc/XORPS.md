@@ -108,7 +108,7 @@ with writemask k1 in case of EVEX). The upper bits (MAXVL-1:128) of the correspo
 are zeroed.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 register destination are unmodified.
 
 ### Operation

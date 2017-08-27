@@ -105,8 +105,8 @@ less than the modulus, the operation is complete and the C2 flag in the FPU stat
 is set, and the result in ST(0) is called the partial remainder. The exponent of the partial remainder will be less
 than the exponent of the original dividend by at least 32. Software can re-execute the instruction (using the partial
 remainder in ST(0) as the dividend) until C2 is cleared. (Note that while executing such a remainder-computation
-loop, a higher-priority interrupting routine that needs the FPU can force a context switch in-between the instruc-
-tions in the loop.)
+loop, a higher-priority interrupting routine that needs the FPU can force a context switch in-between the instructions
+in the loop.)
 
 An important use of the FPREM instruction is to reduce the arguments of periodic functions. When reduction is
 complete, the instruction stores the three least-significant bits of the quotient in the C3, C1, and C0 flags of the FPU

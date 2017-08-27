@@ -42,9 +42,9 @@
 This instruction performs a SIMD computation of the approximate reciprocal of the low single-precision floating-
 point value in the second source operand (the third operand) and stores the result in the low quadword element of
 the destination operand (the first operand) according to the writemask k1. Bits (127:32) of the XMM register destination
-are copied from corresponding bits in the first source operand (the second operand). The maximum relative
-error for this approximation is less than 2-14. The source operand can be an XMM register or a 32-bit memory loca-
-tion. The destination operand is an XMM register.
+ are copied from corresponding bits in the first source operand (the second operand). The maximum relative
+error for this approximation is less than 2-14. The source operand can be an XMM register or a 32-bit memory location
+. The destination operand is an XMM register.
 
 The VRCP14SS instruction is not affected by the rounding control bits in the MXCSR register. When a source value
 is a 0.0, an ∞ with the sign of the source value is returned. A denormal source value will be treated as zero only in

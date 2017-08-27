@@ -66,7 +66,7 @@ the destination is copied from the second source or first source. If a bit in th
 source operand is copied.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: The first source operand an XMM register. The second source operand is an XMM register

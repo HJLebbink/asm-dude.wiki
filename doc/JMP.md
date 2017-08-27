@@ -199,8 +199,8 @@ a code segment at the same privilege level. Using this mechanism provides an ext
 preferred method of making jumps between 16-bit and 32-bit code segments.
 
 When executing a far jump through a call gate, the segment selector specified by the target operand identifies the
-call gate. (The offset part of the target operand is ignored.) The processor then jumps to the code segment speci-
-fied in the call gate descriptor and begins executing the instruction at the offset specified in the call gate. No stack
+call gate. (The offset part of the target operand is ignored.) The processor then jumps to the code segment specified
+ in the call gate descriptor and begins executing the instruction at the offset specified in the call gate. No stack
 switch occurs. Here again, the target operand can specify the far address of the call gate either directly with a
 pointer (ptr16:16 or ptr16:32) or indirectly with a memory location (m16:16 or m16:32).
 

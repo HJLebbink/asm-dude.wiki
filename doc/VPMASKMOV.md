@@ -94,8 +94,8 @@
 
 ### Description
 Conditionally moves packed data elements from the second source operand into the corresponding data element of
-the destination operand, depending on the mask bits associated with each data element. The mask bits are speci-
-fied in the first source operand.
+the destination operand, depending on the mask bits associated with each data element. The mask bits are specified
+ in the first source operand.
 
 The mask bit for each data element is the most significant bit of that element in the first source operand. If a mask
 is 1, the corresponding data element is copied from the second source operand to the destination operand. If the

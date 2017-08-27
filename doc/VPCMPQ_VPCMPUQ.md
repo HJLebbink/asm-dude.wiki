@@ -76,8 +76,8 @@
 ### Description
 Performs a SIMD compare of the packed integer values in the second source operand and the first source operand
 and returns the results of the comparison to the mask destination operand. The comparison predicate operand
-(immediate byte) specifies the type of comparison performed on each pair of packed values in the two source oper-
-ands. The result of each comparison is a single mask bit result of 1 (comparison true) or 0 (comparison false).
+(immediate byte) specifies the type of comparison performed on each pair of packed values in the two source operands
+. The result of each comparison is a single mask bit result of 1 (comparison true) or 0 (comparison false).
 
 VPCMPQ/VPCMPUQ performs a comparison between pairs of signed/unsigned quadword integer values.
 

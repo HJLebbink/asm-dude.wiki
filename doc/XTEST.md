@@ -436,7 +436,7 @@ environment for the execution of authenticated code modules. One of the impacts 
 previous condition established by the MONITOR instruction will be cleared.
 
 To support the possible return to the processor architectural state prior to execution of GETSEC[ENTERACCS],
-certain critical processor state is captured and stored in the general- purpose registers at instruction completion.
+certain critical processor state is captured and stored in the general-purpose registers at instruction completion.
 [E|R]BX holds effective address ([E|R]IP) of the instruction that would execute next after GETSEC[ENTERACCS],
 ECX[15:0] holds the CS selector value, ECX[31:16] holds the GDTR limit field, and [E|R]DX holds the GDTR base
 field. The subsequent authenticated code can preserve the contents of these registers so that this state can be

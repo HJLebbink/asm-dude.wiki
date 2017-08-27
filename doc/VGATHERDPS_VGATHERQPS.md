@@ -64,8 +64,8 @@ form of the SIB byte to specify a general purpose register operand as the common
 array of indices relative to the base and a constant scale factor.
 
 The mask operand (the third operand) specifies the conditional load operation from each memory address and the
-corresponding update of each data element of the destination operand (the first operand). Conditionality is speci-
-fied by the most significant bit of each data element of the mask register. If an element’s mask bit is not set, the
+corresponding update of each data element of the destination operand (the first operand). Conditionality is specified
+ by the most significant bit of each data element of the mask register. If an element’s mask bit is not set, the
 corresponding element of the destination register is left unchanged. The width of data element in the destination
 register and mask register are identical. The entire mask register will be set to zero by this instruction unless the
 instruction causes an exception.

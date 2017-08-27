@@ -61,7 +61,7 @@
 
 ### Description
 The FST instruction copies the value in the ST(0) register to the destination operand, which can be a memory location
-or another register in the FPU register stack. When storing the value in memory, the value is converted to
+ or another register in the FPU register stack. When storing the value in memory, the value is converted to
 single-precision or double-precision floating-point format.
 
 The FSTP instruction performs the same operation as the FST instruction and then pops the register stack. To pop
@@ -69,7 +69,7 @@ the register stack, the processor marks the ST(0) register as empty and incremen
 The FSTP instruction can also store values in memory in double extended-precision floating-point format.
 
 If the destination operand is a memory location, the operand specifies the address where the first byte of the destination
-value is to be stored. If the destination operand is a register, the operand specifies a register in the register
+ value is to be stored. If the destination operand is a register, the operand specifies a register in the register
 stack relative to the top of the stack.
 
 If the destination size is single-precision or double-precision, the significand of the value being stored is rounded to

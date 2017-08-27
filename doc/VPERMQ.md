@@ -102,7 +102,7 @@ The vector control version: Copies quadwords from the second source operand (the
  operand (the first operand) according to the indices in the first source operand (the second operand). The first
 3 bits of each 64 bit element in the index operand selects which quadword in the second source operand to copy.
 The first and second operands are ZMM registers, the third operand can be a ZMM register, a 512-bit memory location
-or a 512-bit vector broadcasted from a 64-bit memory location. The elements in the destination are updated
+ or a 512-bit vector broadcasted from a 64-bit memory location. The elements in the destination are updated
 using the writemask k1.
 
 Note that this instruction permits a qword in the source operand to be copied to multiple locations in the destination

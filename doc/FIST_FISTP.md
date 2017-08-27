@@ -47,7 +47,7 @@
 
 ### Description
 The FIST instruction converts the value in the ST(0) register to a signed integer and stores the result in the destination
-operand. Values can be stored in word or doubleword integer format. The destination operand specifies the
+ operand. Values can be stored in word or doubleword integer format. The destination operand specifies the
 address where the first byte of the destination value is to be stored.
 
 The FISTP instruction performs the same operation as the FIST instruction and then pops the register stack. To pop

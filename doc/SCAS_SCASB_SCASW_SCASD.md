@@ -103,9 +103,9 @@ the results. The memory operand address is read from ES:(E)DI register (dependin
 of the instruction and the current operational mode). Note that ES cannot be overridden with a segment override
 prefix.
 
-At the assembly-code level, two forms of this instruction are allowed. The explicit-operand form and the no-oper-
-ands form. The explicit-operand form (specified using the SCAS mnemonic) allows a memory operand to be speci-
-fied explicitly. The memory operand must be a symbol that indicates the size and location of the operand value. The
+At the assembly-code level, two forms of this instruction are allowed. The explicit-operand form and the no-operands
+ form. The explicit-operand form (specified using the SCAS mnemonic) allows a memory operand to be specified
+ explicitly. The memory operand must be a symbol that indicates the size and location of the operand value. The
 register operand is then automatically selected to match the size of the memory operand (AL register for byte
 comparisons, AX for word comparisons, EAX for doubleword comparisons). The explicit-operand form is provided
 to allow documentation. Note that the documentation provided by this form can be misleading. That is, the
@@ -123,7 +123,7 @@ ations, and by 4 for doubleword operations.
 
 SCAS, SCASB, SCASW, SCASD, and SCASQ can be preceded by the REP prefix for block comparisons of ECX bytes,
 words, doublewords, or quadwords. Often, however, these instructions will be used in a LOOP construct that takes
-some action based on the setting of status flags. See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation
+some action based on the setting of status flags. See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation
 Prefix” in this chapter for a description of the REP prefix.
 
 In 64-bit mode, the instruction’s default address size is 64-bits, 32-bit address size is supported using the prefix

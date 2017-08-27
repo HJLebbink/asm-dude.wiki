@@ -214,8 +214,8 @@ destination operand (first operand) and the source operand (second operand). If 
 operand is greater than the corresponding date element in the source operand, the corresponding data element in
 the destination operand is set to all 1s; otherwise, it is set to all 0s.
 
-The PCMPGTB instruction compares the corresponding signed byte integers in the destination and source oper-
-ands; the PCMPGTW instruction compares the corresponding signed word integers in the destination and source
+The PCMPGTB instruction compares the corresponding signed byte integers in the destination and source operands
+; the PCMPGTW instruction compares the corresponding signed word integers in the destination and source
 operands; and the PCMPGTD instruction compares the corresponding signed doubleword integers in the destination
 and source operands.
 

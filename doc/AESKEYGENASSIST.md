@@ -48,8 +48,8 @@ Assist in expanding the AES cipher key, by computing steps towards generating a 
 128-bit data specified in the source operand and an 8-bit round constant specified as an immediate, store the
 result in the destination operand.
 
-The destination operand is an XMM register. The source operand can be an XMM register or a 128-bit memory loca-
-tion.
+The destination operand is an XMM register. The source operand can be an XMM register or a 128-bit memory location
+.
 
 128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain
 unchanged.

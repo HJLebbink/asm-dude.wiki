@@ -74,7 +74,7 @@ YMM destination register remain unchanged. Bits 7:3 of the immediate byte are ig
 
 VEX.128 encoded version: Imm8[1:0]\*32 specifies the bit offset of block_2 within the second source operand.
 Imm[2]\*32 specifies the initial bit offset of the block_1 within the first source operand. The first source and destination
-operands are XMM registers. The second source operand is either an XMM register or a 128-bit memory
+ operands are XMM registers. The second source operand is either an XMM register or a 128-bit memory
 location. Bits (127:128) of the corresponding YMM register are zeroed. Bits 7:3 of the immediate byte are ignored.
 
 VEX.256 encoded version: The sum-absolute-difference (SAD) operation is repeated 8 times for MPSADW between

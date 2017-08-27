@@ -44,8 +44,8 @@ Instruction Operand Encoding1
 
 ### Description
 Stores selected bytes from the source operand (first operand) into an 128-bit memory location. The mask operand
-(second operand) selects which bytes from the source operand are written to memory. The source and mask oper-
-ands are XMM registers. The memory location specified by the effective address in the DI/EDI/RDI register (the
+(second operand) selects which bytes from the source operand are written to memory. The source and mask operands
+ are XMM registers. The memory location specified by the effective address in the DI/EDI/RDI register (the
 default segment register is DS, but this may be overridden with a segment-override prefix). The memory location
 does not need to be aligned on a natural boundary. (The size of the store address depends on the address-size
 attribute.)
@@ -58,8 +58,8 @@ non-temporal hint is implemented by using a write combining (WC) memory type pro
 Temporal vs. Non-Temporal Data” in Chapter 10, of the Intel® 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 1). Because the WC protocol uses a weakly-ordered memory consistency model, a fencing opera-
 tion implemented with the SFENCE or MFENCE instruction should be used in conjunction with MASKMOVDQU
-instructions if multiple processors might use different memory types to read/write the destination memory loca-
-tions.
+instructions if multiple processors might use different memory types to read/write the destination memory locations
+.
 
 Behavior with a mask of all 0s is as follows:
 

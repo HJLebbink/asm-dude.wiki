@@ -235,8 +235,8 @@ can be an immediate, a register, or a memory location. (However, two memory oper
 instruction.) When an immediate value is used as an operand, it is sign-extended to the length of the destination
 operand format.
 
-The ADD instruction performs integer addition. It evaluates the result for both signed and unsigned integer oper-
-ands and sets the CF and OF flags to indicate a carry (overflow) in the signed or unsigned result, respectively. The
+The ADD instruction performs integer addition. It evaluates the result for both signed and unsigned integer operands
+ and sets the CF and OF flags to indicate a carry (overflow) in the signed or unsigned result, respectively. The
 SF flag indicates the sign of the signed result.
 This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 

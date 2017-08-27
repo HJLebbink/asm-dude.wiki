@@ -79,8 +79,8 @@ The shift arithmetic right (SARX) and shift logical right (SHRX) instructions sh
 to the right (toward less significant bit locations), SARX keeps and propagates the most significant bit (sign bit)
 while shifting.
 
-The logical shift left (SHLX) shifts the bits of the destination operand to the left (toward more significant bit loca-
-tions).
+The logical shift left (SHLX) shifts the bits of the destination operand to the left (toward more significant bit locations
+).
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An

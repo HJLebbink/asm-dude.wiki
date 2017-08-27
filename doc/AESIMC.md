@@ -45,8 +45,8 @@
 
 ### Description
 Perform the InvMixColumns transformation on the source operand and store the result in the destination operand.
-The destination operand is an XMM register. The source operand can be an XMM register or a 128-bit memory loca-
-tion.
+The destination operand is an XMM register. The source operand can be an XMM register or a 128-bit memory location
+.
 
 Note: the AESIMC instruction should be applied to the expanded AES round keys (except for the first and last round
 key) in order to prepare them for decryption using the “Equivalent Inverse Cipher” (defined in FIPS 197).

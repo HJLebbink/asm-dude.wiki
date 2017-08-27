@@ -95,7 +95,7 @@ the second source operand. See Figure 4-15 in the Intel® 64 and IA-32 Architect
 Manual, Volume 2B.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified. When unpacking from a memory operand, an implementation may fetch
 only the appropriate 64 bits; however, alignment to 16-byte boundary and normal segment checking will still be
 enforced.

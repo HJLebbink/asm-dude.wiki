@@ -48,7 +48,7 @@
 
 ### Description
 Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The destination
-operand can be a general-purpose register or a memory location. The segment selector stored with this
+ operand can be a general-purpose register or a memory location. The segment selector stored with this
 instruction points to the segment descriptor (located in the GDT) for the current LDT. This instruction can only be
 executed in protected mode.
 
@@ -65,7 +65,7 @@ operand size.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). The
 behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector and store it in the register. If the destination
-is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
+ is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
 regardless of the operand size.
 
 ### Operation

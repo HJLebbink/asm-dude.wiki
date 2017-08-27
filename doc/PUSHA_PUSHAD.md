@@ -49,8 +49,8 @@
 ### Description
 Pushes the contents of the general-purpose registers onto the stack. The registers are stored on the stack in the
 following order: EAX, ECX, EDX, EBX, ESP (original value), EBP, ESI, and EDI (if the current operand-size attribute
-is 32) and AX, CX, DX, BX, SP (original value), BP, SI, and DI (if the operand-size attribute is 16). These instruc-
-tions perform the reverse operation of the POPA/POPAD instructions. The value pushed for the ESP or SP register is
+is 32) and AX, CX, DX, BX, SP (original value), BP, SI, and DI (if the operand-size attribute is 16). These instructions
+perform the reverse operation of the POPA/POPAD instructions. The value pushed for the ESP or SP register is
 its value before prior to pushing the first register (see the “Operation” section below).
 
 The PUSHA (push all) and PUSHAD (push all double) mnemonics reference the same opcode. The PUSHA instruc-

@@ -61,7 +61,7 @@ The destination operand is a ZMM/YMM/XMM register, the source operand can be a Z
 512/256/128-bit memory location.
 
 The input vector starts from the lowest element in the source operand. The writemask register k1 selects the destination
-elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
+ elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
 elements in the input vector. Destination elements not selected by the writemask k1 are either unmodified or
 zeroed, depending on EVEX.z.
 

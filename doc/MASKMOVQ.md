@@ -38,8 +38,8 @@
 
 ### Description
 Stores selected bytes from the source operand (first operand) into a 64-bit memory location. The mask operand
-(second operand) selects which bytes from the source operand are written to memory. The source and mask oper-
-ands are MMX technology registers. The memory location specified by the effective address in the DI/EDI/RDI
+(second operand) selects which bytes from the source operand are written to memory. The source and mask operands
+ are MMX technology registers. The memory location specified by the effective address in the DI/EDI/RDI
 register (the default segment register is DS, but this may be overridden with a segment-override prefix). The
 memory location does not need to be aligned on a natural boundary. (The size of the store address depends on the
 address-size attribute.)

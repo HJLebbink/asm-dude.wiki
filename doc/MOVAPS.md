@@ -148,8 +148,8 @@ or 512-bit memory location, or to move data between two XMM, two YMM or two ZMM 
 When the source or destination operand is a memory operand, the operand must be aligned on a 16-byte (128-bit
 version), 32-byte (VEX.256 encoded version) or 64-byte (EVEX.512 encoded version) boundary or a general-
 protection exception (\#GP) will be generated. For EVEX.512 encoded versions, the operand must be aligned to the
-size of the memory operand. To move single-precision floating-point values to and from unaligned memory loca-
-tions, use the VMOVUPS instruction.
+size of the memory operand. To move single-precision floating-point values to and from unaligned memory locations
+, use the VMOVUPS instruction.
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
 EVEX.512 encoded version:

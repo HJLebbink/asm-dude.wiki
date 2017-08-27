@@ -106,7 +106,7 @@ vector broadcasted from a 32-bit memory location. The first source operand and d
 registers. The destination operand is conditionally updated according to the writemask.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-is not distinct from the first source XMM register and the upper Bits (MAXVL-1:128) of the corresponding
+ is not distinct from the first source XMM register and the upper Bits (MAXVL-1:128) of the corresponding
 register destination are unmodified.
 
 ### Operation

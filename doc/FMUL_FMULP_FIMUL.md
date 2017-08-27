@@ -77,7 +77,7 @@ register and stores the product in the ST(1) register. The one-operand version m
 register by the contents of a memory location (either a floating point or an integer value) and stores the product in
 the ST(0) register. The two-operand version, multiplies the contents of the ST(0) register by the contents of the
 ST(i) register, or vice versa, with the result being stored in the register specified with the first operand (the destination
-operand).
+ operand).
 
 The FMULP instructions perform the additional operation of popping the FPU register stack after storing the
 product. To pop the register stack, the processor marks the ST(0) register as empty and increments the stack

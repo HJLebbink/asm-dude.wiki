@@ -152,8 +152,8 @@ VEX.256 encoded version: The source operand can be an YMM register or a 256-bit 
 1:128) of the destination stores the shuffled results of the upper 16 bytes of the source operand using the imme-
 diate byte as the order operand.
 
-EVEX encoded version: The source operand can be an ZMM/YMM/XMM register, a 512/256/128-bit memory loca-
-tion, or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is a
+EVEX encoded version: The source operand can be an ZMM/YMM/XMM register, a 512/256/128-bit memory location
+, or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is a
 ZMM/YMM/XMM register updated according to the writemask.
 
 Each 128-bit lane of the destination stores the shuffled results of the respective lane of the source operand using

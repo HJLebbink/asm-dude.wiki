@@ -105,8 +105,8 @@ Copies the word in the source operand (second operand) specified by the count op
 destination operand (first operand). The source operand can be an MMX technology register or an XMM register.
 The destination operand can be the low word of a general-purpose register or a 16-bit memory address. The count
 operand is an 8-bit immediate. When specifying a word location in an MMX technology register, the 2 least-signifi-
-cant bits of the count operand specify the location; for an XMM register, the 3 least-significant bits specify the loca-
-tion. The content of the destination register above bit 16 is cleared (set to all 0s).
+cant bits of the count operand specify the location; for an XMM register, the 3 least-significant bits specify the location
+. The content of the destination register above bit 16 is cleared (set to all 0s).
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15, R8-15). If the destination operand is a general-purpose register, the default operand size is 64-bits
 in 64-bit mode.

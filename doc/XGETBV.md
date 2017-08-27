@@ -43,8 +43,8 @@ Reads the contents of the extended control register (XCR) specified in the ECX r
 processors that support the Intel 64 architecture, the high-order 32 bits of RCX are ignored.) The EDX register is
 loaded with the high-order 32 bits of the XCR and the EAX register is loaded with the low-order 32 bits. (On proces-
 sors that support the Intel 64 architecture, the high-order 32 bits of each of RAX and RDX are cleared.) If fewer
-than 64 bits are implemented in the XCR being read, the values returned to EDX:EAX in unimplemented bit loca-
-tions are undefined.
+than 64 bits are implemented in the XCR being read, the values returned to EDX:EAX in unimplemented bit locations
+ are undefined.
 
 XCR0 is supported on any processor that supports the XGETBV instruction. If
 CPUID.(EAX=0DH,ECX=1):EAX.XG1[bit 2] = 1, executing XGETBV with ECX = 1 returns in EDX:EAX the logical-

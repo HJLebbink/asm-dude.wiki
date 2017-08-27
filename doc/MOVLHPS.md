@@ -62,7 +62,7 @@ This instruction cannot be used for memory to register moves.
 
 Moves two packed single-precision floating-point values from the low quadword of the second XMM argument
 (second operand) to the high quadword of the first XMM register (first argument). The low quadword of the destination
-operand is left unchanged. Bits (MAXVL-1:128) of the corresponding destination register are unmodified.
+ operand is left unchanged. Bits (MAXVL-1:128) of the corresponding destination register are unmodified.
 128-bit three-argument forms:
 
 Moves two packed single-precision floating-point values from the low quadword of the third XMM argument (third

@@ -463,8 +463,8 @@ the instruction. This mechanism allows long string operations to proceed without
 time of the system.
 
 When a fault occurs during the execution of a CMPS or SCAS instruction that is prefixed with REPE or REPNE, the
-EFLAGS value is restored to the state prior to the execution of the instruction. Since the SCAS and CMPS instruc-
-tions do not use EFLAGS as an input, the processor can resume the instruction after the page fault handler.
+EFLAGS value is restored to the state prior to the execution of the instruction. Since the SCAS and CMPS instructions
+do not use EFLAGS as an input, the processor can resume the instruction after the page fault handler.
 
 Use the REP INS and REP OUTS instructions with caution. Not all I/O ports can handle the rate at which these
 instructions execute. Note that a REP STOS instruction is the fastest way to initialize a large block of memory.

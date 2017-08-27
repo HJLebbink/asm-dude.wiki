@@ -45,7 +45,7 @@
 
 ### Description
 Saves the current state of the x87 FPU, MMX technology, XMM, and MXCSR registers to a 512-byte memory location
-specified in the destination operand. The content layout of the 512 byte region depends on whether the
+ specified in the destination operand. The content layout of the 512 byte region depends on whether the
 processor is operating in non-64-bit operating modes or 64-bit sub-mode of IA-32e mode.
 
 Bytes 464:511 are available to software use. The processor does not write to bytes 464:511 of an FXSAVE area.

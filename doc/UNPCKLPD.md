@@ -94,7 +94,7 @@ Performs an interleaved unpack of the low double-precision floating-point values
 the second source operand.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+ is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified. When unpacking from a memory operand, an implementation may fetch
 only the appropriate 64 bits; however, alignment to 16-byte boundary and normal segment checking will still be
 enforced.

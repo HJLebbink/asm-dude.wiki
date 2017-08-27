@@ -110,7 +110,7 @@ register or a 128-bit memory location. The destination operand is a XMM register
 the corresponding ZMM register destination are zeroed. The select controls are the bit 1:0 of the imm8 byte,
 imm8[7:2) are ignored.
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
-operand and the first source operand is the same and is an XMM register. The upper bits (MAXVL-1:128) of
+ operand and the first source operand is the same and is an XMM register. The upper bits (MAXVL-1:128) of
 the corresponding ZMM register destination are unmodified. The select controls are the bit 1:0 of the imm8 byte,
 imm8[7:2) are ignored.
 <table>

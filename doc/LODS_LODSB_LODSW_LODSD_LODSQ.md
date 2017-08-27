@@ -112,7 +112,7 @@ registers, which must be loaded correctly before the load string instruction is 
 
 The no-operands form provides “short forms” of the byte, word, and doubleword versions of the LODS instructions.
 Here also DS:(E)SI is assumed to be the source operand and the AL, AX, or EAX register is assumed to be the destination
-operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
+ operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
 loaded into register AL), LODSW (word loaded into AX), or LODSD (doubleword loaded into EAX).
 
 After the byte, word, or doubleword is transferred from the memory location into the AL, AX, or EAX register, the
@@ -127,7 +127,7 @@ the DF flag in the EFLAGS register.
 The LODS, LODSB, LODSW, and LODSD instructions can be preceded by the REP prefix for block loads of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
 further processing of the data moved into the register is  usually necessary before the next transfer can be made.
-See “REP/REPE/REPZ /REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel® 64 and IA-32
+See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel® 64 and IA-32
 Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 ### Operation

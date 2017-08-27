@@ -64,8 +64,8 @@ The RDSEED instruction is available at all privilege levels. The RDSEED instruct
 or outside a transaction region.
 
 In 64-bit mode, the instruction's default operation size is 32 bits. Using a REX prefix in the form of REX.B permits
-access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit oper-
-ands. See the summary chart at the beginning of this section for encoding data and limits.
+access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit operands
+. See the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 

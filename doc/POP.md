@@ -166,8 +166,8 @@
 
 ### Description
 Loads the value from the top of the stack to the location specified with the destination operand (or explicit opcode)
-and then increments the stack pointer. The destination operand can be a general-purpose register, memory loca-
-tion, or segment register.
+and then increments the stack pointer. The destination operand can be a general-purpose register, memory location
+, or segment register.
 
 Address and operand sizes are determined and used as follows:
 
