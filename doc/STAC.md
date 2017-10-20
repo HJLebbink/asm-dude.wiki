@@ -85,5 +85,5 @@ If the CPL > 0.
 If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:38</i></p>
 

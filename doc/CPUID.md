@@ -166,7 +166,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td colspan=2>Structured Extended Feature Flags Enumeration Leaf (Output depends on ECX input value)</td>
 	</tr>
 	<tr>
-		<td colspan=2>07H Sub-leaf 0 (Input ECX = 0). * EAX EBX ECX EDX Bits 31 - 00: Reports the maximum input value for supported leaf 7 sub-leaves. Bit 00: FSGSBASE. Supports RDFSBASE/RDGSBASE/WRFSBASE/WRGSBASE if 1. Bit 01: IA32_TSC_ADJUST MSR is supported if 1. Bit 02: SGX. Supports Intel® Software Guard Extensions (Intel® SGX Extensions) if 1. Bit 03: BMI1. Bit 04: HLE. Bit 05: AVX2. Bit 06: FDP_EXCPTN_ONLY. x87 FPU Data Pointer updated only on x87 exceptions if 1. Bit 07: SMEP. Supports Supervisor-Mode Execution Prevention if 1. Bit 08: BMI2. Bit 09: Supports Enhanced REP MOVSB/STOSB if 1. Bit 10: INVPCID. If 1, supports INVPCID instruction for system software that manages process-context identifiers. Bit 11: RTM. Bit 12: RDT-M. Supports Intel® Resource Director Technology (Intel® RDT) Monitoring capability if 1. Bit 13: Deprecates FPU CS and FPU DS values if 1. Bit 14: MPX. Supports Intel® Memory Protection Extensions if 1. Bit 15: RDT-A. Supports Intel® Resource Director Technology (Intel® RDT) Allocation capability if 1. Bits 17:16: Reserved. Bit 18: RDSEED. Bit 19: ADX. Bit 20: SMAP. Supports Supervisor-Mode Access Prevention (and the CLAC/STAC instructions) if 1. Bits 22 - 21: Reserved. Bit 23: CLFLUSHOPT. Bit 24: CLWB. Bit 25: Intel Processor Trace. Bits 28 - 26: Reserved. Bit 29: SHA. supports Intel® Secure Hash Algorithm Extensions (Intel® SHA Extensions) if 1. Bits 31 - 30: Reserved. Bit 00: PREFETCHWT1. Bit 01: Reserved. Bit 02: UMIP. Supports user-mode instruction prevention if 1. Bit 03: PKU. Supports protection keys for user-mode pages if 1. Bit 04: OSPKE. If 1, OS has set CR4.PKE to enable protection keys (and the RDPKRU/WRPKRU instruc- tions). Bits 16 - 5: Reserved. Bits 21 - 17: The value of MAWAU used by the BNDLDX and BNDSTX instructions in 64-bit mode. Bit 22: RDPID. Supports Read Processor ID if 1. Bits 29 - 23: Reserved. Bit 30: SGX_LC. Supports SGX Launch Configuration if 1. Bit 31: Reserved. Reserved. NOTE: * If ECX contains an invalid sub-leaf index, EAX/EBX/ECX/EDX return 0. Sub-leaf index n is invalid if n exceeds the value that sub-leaf 0 returns in EAX.</td>
+		<td colspan=2>07H Sub-leaf 0 (Input ECX = 0). * EAX EBX ECX Bits 31 - 00: Reports the maximum input value for supported leaf 7 sub-leaves. Bit 00: FSGSBASE. Supports RDFSBASE/RDGSBASE/WRFSBASE/WRGSBASE if 1. Bit 01: IA32_TSC_ADJUST MSR is supported if 1. Bit 02: SGX. Supports Intel® Software Guard Extensions (Intel® SGX Extensions) if 1. Bit 03: BMI1. Bit 04: HLE. Bit 05: AVX2. Bit 06: FDP_EXCPTN_ONLY. x87 FPU Data Pointer updated only on x87 exceptions if 1. Bit 07: SMEP. Supports Supervisor-Mode Execution Prevention if 1. Bit 08: BMI2. Bit 09: Supports Enhanced REP MOVSB/STOSB if 1. Bit 10: INVPCID. If 1, supports INVPCID instruction for system software that manages process-context identifiers. Bit 11: RTM. Bit 12: RDT-M. Supports Intel® Resource Director Technology (Intel® RDT) Monitoring capability if 1. Bit 13: Deprecates FPU CS and FPU DS values if 1. Bit 14: MPX. Supports Intel® Memory Protection Extensions if 1. Bit 15: RDT-A. Supports Intel® Resource Director Technology (Intel® RDT) Allocation capability if 1. Bit 16: AVX512F. Bit 17: AVX512DQ. Bit 18: RDSEED. Bit 19: ADX. Bit 20: SMAP. Supports Supervisor-Mode Access Prevention (and the CLAC/STAC instructions) if 1. Bit 21: AVX512_IFMA. Bit 22: Reserved. Bit 23: CLFLUSHOPT. Bit 24: CLWB. Bit 25: Intel Processor Trace. Bits 27 - 26: Reserved. Bit 28: AVX512CD. Bit 29: SHA. supports Intel® Secure Hash Algorithm Extensions (Intel® SHA Extensions) if 1. Bit 30: AVX512BW. Bit 31: AVX512VL. Bit 00: PREFETCHWT1. Bit 01: AVX512_VBMI. Bit 02: UMIP. Supports user-mode instruction prevention if 1. Bit 03: PKU. Supports protection keys for user-mode pages if 1. Bit 04: OSPKE. If 1, OS has set CR4.PKE to enable protection keys (and the RDPKRU/WRPKRU instruc- tions). Bits 16 - 5: Reserved. Bits 21 - 17: The value of MAWAU used by the BNDLDX and BNDSTX instructions in 64-bit mode. Bit 22: RDPID. Supports Read Processor ID if 1. Bits 29 - 23: Reserved. Bit 30: SGX_LC. Supports SGX Launch Configuration if 1. Bit 31: Reserved.</td>
 	</tr>
 </table>
 
@@ -175,6 +175,10 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	<tr>
 		<td><b>Initial EAX Value</b></td>
 		<td><b>Information Provided about the Processor</b></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>EDX Reserved. NOTE: * If ECX contains an invalid sub-leaf index, EAX/EBX/ECX/EDX return 0. Sub-leaf index n is invalid if n exceeds the value that sub-leaf 0 returns in EAX.</td>
 	</tr>
 	<tr>
 		<td colspan=2>Direct Cache Access Information Leaf</td>
@@ -194,7 +198,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td>0BH</td>
-		<td>NOTES: Most of Leaf 0BH output depends on the initial value in ECX. The EDX output of leaf 0BH is always valid and does not vary with input value in ECX. Output value in ECX[7:0] always equals input value in ECX[7:0]. For sub-leaves that return an invalid level-type of 0 in ECX[15:8]; EAX and EBX will return 0. If an input value n in ECX returns the invalid level-type of 0 in ECX[15:8], other input values with ECX > n also return 0 in ECX[15:8]. EAX EBX ECX EDX Bits 04 - 00: Number of bits to shift right on x2APIC ID to get a unique topology ID of the next level type*. All logical processors with the same next level ID share current level. Bits 31 - 05: Reserved. Bits 15 - 00: Number of logical processors at this level type. The number reflects configuration as shipped by Intel**. Bits 31- 16: Reserved. Bits 07 - 00: Level number. Same value in ECX input. Bits 15 - 08: Level type***. Bits 31 - 16: Reserved. Bits 31- 00: x2APIC ID the current logical processor. NOTES: * Software should use this field (EAX[4:0]) to enumerate processor topology of the system.</td>
+		<td>NOTES: Most of Leaf 0BH output depends on the initial value in ECX. The EDX output of leaf 0BH is always valid and does not vary with input value in ECX. Output value in ECX[7:0] always equals input value in ECX[7:0]. For sub-leaves that return an invalid level-type of 0 in ECX[15:8]; EAX and EBX will return 0. If an input value n in ECX returns the invalid level-type of 0 in ECX[15:8], other input values with ECX > n also return 0 in ECX[15:8]. EAX EBX Bits 04 - 00: Number of bits to shift right on x2APIC ID to get a unique topology ID of the next level type*. All logical processors with the same next level ID share current level. Bits 31 - 05: Reserved. Bits 15 - 00: Number of logical processors at this level type. The number reflects configuration as shipped by Intel**. Bits 31- 16: Reserved.</td>
 	</tr>
 </table>
 
@@ -206,7 +210,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td></td>
-		<td>** Software must not use EBX[15:0] to enumerate processor topology of the system. This value in this field (EBX[15:0]) is only intended for display/diagnostic purposes. The actual number of logical processors available to BIOS/OS/Applications may be different from the value of EBX[15:0], depending on software and platform hardware configurations. *** The value of the “level type” field is not related to level numbers in any way, higher “level type” val- ues do not mean higher levels. Level type field has the following encoding: 0: Invalid. 1: SMT. 2: Core. 3-255: Reserved.</td>
+		<td>ECX EDX Bits 07 - 00: Level number. Same value in ECX input. Bits 15 - 08: Level type***. Bits 31 - 16: Reserved. Bits 31- 00: x2APIC ID the current logical processor. NOTES: * Software should use this field (EAX[4:0]) to enumerate processor topology of the system. ** Software must not use EBX[15:0] to enumerate processor topology of the system. This value in this field (EBX[15:0]) is only intended for display/diagnostic purposes. The actual number of logical processors available to BIOS/OS/Applications may be different from the value of EBX[15:0], depending on software and platform hardware configurations. *** The value of the “level type” field is not related to level numbers in any way, higher “level type” val- ues do not mean higher levels. Level type field has the following encoding: 0: Invalid. 1: SMT. 2: Core. 3-255: Reserved.</td>
 	</tr>
 	<tr>
 		<td colspan=2>Processor Extended State Enumeration Main Leaf (EAX = 0DH, ECX = 0)</td>
@@ -219,7 +223,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td>0DH</td>
-		<td>EAX Bit 00: XSAVEOPT is available. Bit 01: Supports XSAVEC and the compacted form of XRSTOR if set. Bit 02: Supports XGETBV with ECX = 1 if set. Bit 03: Supports XSAVES/XRSTORS and IA32_XSS if set. Bits 31 - 04: Reserved. Bits 31 - 00: The size in bytes of the XSAVE area containing all states enabled by XCRO | IA32_XSS. Bits 31 - 00: Reports the supported bits of the lower 32 bits of the IA32_XSS MSR. IA32_XSS[n] can be set to 1 only if ECX[n] is 1. Bits 07 - 00: Used for XCR0. Bit 08: PT state. Bit 09: Used for XCR0. Bits 31 - 10: Reserved. Bits 31 - 00: Reports the supported bits of the upper 32 bits of the IA32_XSS MSR. IA32_XSS[n+32] can be set to 1 only if EDX[n] is 1. Bits 31 - 00: Reserved. EBX ECX EDX</td>
+		<td>EAX Bit 00: XSAVEOPT is available. Bit 01: Supports XSAVEC and the compacted form of XRSTOR if set. Bit 02: Supports XGETBV with ECX = 1 if set. Bit 03: Supports XSAVES/XRSTORS and IA32_XSS if set. Bits 31 - 04: Reserved. Bits 31 - 00: The size in bytes of the XSAVE area containing all states enabled by XCRO | IA32_XSS. EBX</td>
 	</tr>
 </table>
 
@@ -228,6 +232,10 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	<tr>
 		<td><b>Initial EAX Value</b></td>
 		<td><b>Information Provided about the Processor</b></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>ECX EDX Bits 31 - 00: Reports the supported bits of the lower 32 bits of the IA32_XSS MSR. IA32_XSS[n] can be set to 1 only if ECX[n] is 1. Bits 07 - 00: Used for XCR0. Bit 08: PT state. Bit 09: Used for XCR0. Bits 31 - 10: Reserved. Bits 31 - 00: Reports the supported bits of the upper 32 bits of the IA32_XSS MSR. IA32_XSS[n+32] can be set to 1 only if EDX[n] is 1. Bits 31 - 00: Reserved.</td>
 	</tr>
 	<tr>
 		<td colspan=2>Processor Extended State Enumeration Sub-leaves (EAX = 0DH, ECX = n, n > 1)</td>
@@ -247,7 +255,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	</tr>
 	<tr>
 		<td>0FH</td>
-		<td>NOTES: Leaf 0FH output depends on the initial value in ECX. EAX EBX ECX EDX Reserved. Bits 31 - 00: Conversion factor from reported IA32_QM_CTR value to occupancy metric (bytes). Maximum range (zero-based) of RMID of this resource type. Bit 00: Supports L3 occupancy monitoring if 1. Bit 01: Supports L3 Total Bandwidth monitoring if 1. Bit 02: Supports L3 Local Bandwidth monitoring if 1. Bits 31 - 03: Reserved.</td>
+		<td>NOTES: Leaf 0FH output depends on the initial value in ECX. EAX EBX Reserved. Bits 31 - 00: Conversion factor from reported IA32_QM_CTR value to occupancy metric (bytes).</td>
 	</tr>
 </table>
 
@@ -256,6 +264,10 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 	<tr>
 		<td><b>Initial EAX Value</b></td>
 		<td><b>Information Provided about the Processor</b></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>ECX EDX Maximum range (zero-based) of RMID of this resource type. Bit 00: Supports L3 occupancy monitoring if 1. Bit 01: Supports L3 Total Bandwidth monitoring if 1. Bit 02: Supports L3 Local Bandwidth monitoring if 1. Bits 31 - 03: Reserved.</td>
 	</tr>
 	<tr>
 		<td colspan=2>Intel Resource Director Technology (Intel RDT) Allocation Enumeration Sub-leaf (EAX = 10H, ECX = 0)</td>
@@ -280,7 +292,8 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td colspan=2>Memory Bandwidth Allocation Enumeration Sub-leaf (EAX = 10H, ECX = ResID =3)</td>
 	</tr>
 	<tr>
-		<td colspan=2>10H NOTES: Leaf 10H output depends on the initial value in ECX. EAX EBX ECX Bits 11 - 00: Reports the maximum MBA throttling value supported for the corresponding ResID using minus-one notation. Bits 31 - 12: Reserved. Bits 31 - 00: Reserved. Bits 01 - 00: Reserved. Bit 02: Reports whether the response of the delay values is linear. Bits 31 - 03: Reserved.</td>
+		<td>10H</td>
+		<td>NOTES: Leaf 10H output depends on the initial value in ECX. EAX Bits 11 - 00: Reports the maximum MBA throttling value supported for the corresponding ResID using minus-one notation. Bits 31 - 12: Reserved.</td>
 	</tr>
 </table>
 
@@ -291,8 +304,7 @@ Table 3-8.  Information Returned by CPUID Instruction (Contd.)
 		<td><b>Information Provided about the Processor</b></td>
 	</tr>
 	<tr>
-		<td></td>
-		<td>EDX Bits 15 - 00: Highest COS number supported for this ResID. Bits 31 - 16: Reserved.</td>
+		<td colspan=2>EBX ECX EDX Bits 31 - 00: Reserved. Bits 01 - 00: Reserved. Bit 02: Reports whether the response of the delay values is linear. Bits 31 - 03: Reserved. Bits 15 - 00: Highest COS number supported for this ResID. Bits 31 - 16: Reserved.</td>
 	</tr>
 	<tr>
 		<td colspan=2>Intel SGX Capability Enumeration Leaf, sub-leaf 0 (EAX = 12H, ECX = 0)</td>
@@ -2213,9 +2225,9 @@ None.
 
 <p>#UD
 If the LOCK prefix is used.
-In earlier IA-32 processors that do not support the CPUID instruction, execution of the instruc-
-tion results in an invalid opcode (<p>#UD) exception being generated.
+In earlier IA-32 processors that do not support the CPUID instruction, execution of the instruction
+ results in an invalid opcode (<p>#UD) exception being generated.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:31</i></p>
 

@@ -72,7 +72,7 @@
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -80,7 +80,7 @@
 	</tr>
 	<tr>
 		<td>C</td>
-		<td>Full Vector Mem</td>
+		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -203,5 +203,5 @@ If VEX.L = 0.
 If EVEX.L’L = 0 for VPERMD.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

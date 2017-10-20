@@ -137,7 +137,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector Mem</td>
+		<td>Full Mem</td>
 		<td>ModRM:reg (r,w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -145,7 +145,7 @@
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -367,5 +367,5 @@ VPERMI2D/Q/PS/PD: See Exceptions Type E4NF.
 VPERMI2W: See Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

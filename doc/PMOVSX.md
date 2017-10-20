@@ -292,7 +292,7 @@
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>Half Vector Mem</td>
+		<td>Half Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -300,7 +300,7 @@
 	</tr>
 	<tr>
 		<td>C</td>
-		<td>Quarter Vector Mem</td>
+		<td>Quarter Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -308,7 +308,7 @@
 	</tr>
 	<tr>
 		<td>D</td>
-		<td>Oct Vector Mem</td>
+		<td>Eighth Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -705,5 +705,5 @@ EVEX-encoded instruction, see Exceptions Type E5.
 If VEX.vvvv != 1111B, or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:36</i></p>
 

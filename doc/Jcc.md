@@ -830,8 +830,8 @@ operand. A condition code (cc) is associated with each instruction to indicate t
 condition is not satisfied, the jump is not performed and execution continues with the instruction following the Jcc
 instruction.
 
-The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruc-
-tion pointer in the EIP register). A relative offset (rel8, rel16, or rel32) is generally specified as a label in assembly
+The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction
+ pointer in the EIP register). A relative offset (rel8, rel16, or rel32) is generally specified as a label in assembly
 code, but at the machine code level, it is encoded as a signed, 8-bit or 32-bit immediate value, which is added to
 the instruction pointer. Instruction coding is most efficient for offsets of –128 to +127. If the operand-size attribute
 is 16, the upper two bytes of the EIP register are cleared, resulting in a maximum instruction pointer size of 16 bits.
@@ -865,7 +865,7 @@ All conditional jumps are converted to code fetches of one or two cache lines, r
 ability.
 
 In 64-bit mode, operand size is fixed at 64 bits. JMP Short is RIP = RIP + 8-bit offset sign extended to 64 bits. JMP
-Near is RIP = RIP + 32-bit offset sign extended to 64-bits.
+Near is RIP = RIP + 32-bit offset sign extended to 64 bits.
 
 ### Operation
 
@@ -922,5 +922,5 @@ If the memory address is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
 

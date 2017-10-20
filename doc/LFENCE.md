@@ -39,9 +39,9 @@
 
 
 ### Description
-Performs a serializing operation on all load-from-memory instructions that were issued prior the LFENCE instruc-
-tion. Specifically, LFENCE does not execute until all prior instructions have completed locally, and no later instruc-
-tion begins execution until LFENCE completes. In particular, an instruction that loads from memory and that
+Performs a serializing operation on all load-from-memory instructions that were issued prior the LFENCE instruction
+. Specifically, LFENCE does not execute until all prior instructions have completed locally, and no later instruction
+ begins execution until LFENCE completes. In particular, an instruction that loads from memory and that
 precedes an LFENCE receives data from memory prior to completion of the LFENCE. (An LFENCE that follows an
 instruction that stores to memory might complete before the data being stored have become globally visible.)
 Instructions following an LFENCE may be fetched from memory before the LFENCE, but they will not execute until
@@ -78,5 +78,5 @@ If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

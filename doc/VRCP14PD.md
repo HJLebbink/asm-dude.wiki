@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -72,7 +72,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 MXCSR exception flags are not affected by this instruction and floating-point exceptions are not reported.
 
-Table 5-24. VRCP14PD/VRCP14SD Special Cases
+Table 5-22. VRCP14PD/VRCP14SD Special Cases
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -155,5 +155,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

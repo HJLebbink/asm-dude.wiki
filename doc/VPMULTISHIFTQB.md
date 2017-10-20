@@ -11,21 +11,21 @@ VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
 		<td>EVEX.NDS.128.66.0F38.W1 83 /r VPMULTISHIFTQB xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VBMI AVX512VL</td>
+		<td>AVX512_VBMI AVX512VL</td>
 		<td>Select unaligned bytes from qwords in xmm3/m128/m64bcst using control bytes in xmm2, write byte results to xmm1 under k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W1 83 /r VPMULTISHIFTQB ymm1 {k1}{z}, ymm2,ymm3/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VBMI AVX512VL</td>
+		<td>AVX512_VBMI AVX512VL</td>
 		<td>Select unaligned bytes from qwords in ymm3/m256/m64bcst using control bytes in ymm2, write byte results to ymm1 under k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W1 83 /r VPMULTISHIFTQB zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VBMI</td>
+		<td>AVX512_VBMI</td>
 		<td>Select unaligned bytes from qwords in zmm3/m512/m64bcst using control bytes in zmm2, write byte results to zmm1 under k1.</td>
 	</tr>
 </table>
@@ -34,10 +34,20 @@ VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A FULL ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Full</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -56,11 +66,10 @@ control byte. If the 8-bit slot would exceed the qword boundary, the out-of-boun
 wrapped back to start from bit 0 of the input qword element.
 
 The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
-ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory loca-
-tion. The destination operand is a ZMM/YMM/XMM register.
+ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location
+. The destination operand is a ZMM/YMM/XMM register.
 
-5-32
-Ref. \# 319433-029
+VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
 
 ### Operation
 
@@ -106,6 +115,8 @@ None.
 
 See Exceptions Type E4NF.
 
+VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
+
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

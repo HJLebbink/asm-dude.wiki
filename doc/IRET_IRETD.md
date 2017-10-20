@@ -337,8 +337,9 @@ If a TSS segment descriptor specifies that the TSS is not busy.
 If a TSS segment descriptor specifies that the TSS is not available.
 <p>#SS(0)
 If the top bytes of stack are not within stack limits.
-<p>#NP(selector)
-If the return code or stack segment is not present.
+If the return stack segment is not present.
+<p>#NP (selector)
+If the return code segment is not present.
 <p>#PF(fault-code)
 If a page fault occurs.
 <p>#AC(0)
@@ -400,8 +401,9 @@ If the stack segment selector RPL is not equal to the RPL of the return code seg
 <p>#SS(0)
 If an attempt to pop a value off the stack violates the SS limit.
 If an attempt to pop a value off the stack causes a non-canonical address to be referenced.
-<p>#NP(selector)
-If the return code or stack segment is not present.
+If the return stack segment is not present.
+<p>#NP (selector)
+If the return code segment is not present.
 <p>#PF(fault-code)
 If a page fault occurs.
 <p>#AC(0)
@@ -411,5 +413,5 @@ enabled.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
 

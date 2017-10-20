@@ -85,7 +85,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Quarter Vector Mem</td>
+		<td>Quarter Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>NA</td>
@@ -262,5 +262,5 @@ EVEX-encoded instruction, see Exceptions Type E6.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

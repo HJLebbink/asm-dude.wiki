@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -93,7 +93,7 @@ ROUND(x) = Round_to_INT(x, round_ctrl),
 round_ctrl = imm[3:0];
 Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-Handling of special case of input values are listed in Table 5-31.
+Handling of special case of input values are listed in Table 5-25.
 
 ### Operation
 
@@ -173,5 +173,5 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

@@ -106,7 +106,7 @@ is set, and the result in ST(0) is called the partial remainder. The exponent of
 than the exponent of the original dividend by at least 32. Software can re-execute the instruction (using the partial
 remainder in ST(0) as the dividend) until C2 is cleared. (Note that while executing such a remainder-computation
 loop, a higher-priority interrupting routine that needs the FPU can force a context switch in-between the instructions
-in the loop.)
+ in the loop.)
 
 An important use of the FPREM instruction is to reduce the arguments of periodic functions. When reduction is
 complete, the instruction stores the three least-significant bits of the quotient in the C3, C1, and C0 flags of the FPU
@@ -180,5 +180,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
 

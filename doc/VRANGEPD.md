@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -83,18 +83,18 @@ The encodings of Imm8[1:0] and Imm8[3:2] are shown in Figure 5-27.
 
 Figure 5-27.  Imm8 Controls for VRANGEPD/SD/PS/SS
 When one or more of the input value is a NAN, the comparison operation may signal invalid exception (IE). Details
-with one of more input value is NAN is listed in Table 5-21. If the comparison raises an IE, the sign select control
-(Imm8[3:2] has no effect to the range operation output, this is indicated also in Table 5-21.
+with one of more input value is NAN is listed in Table 5-19. If the comparison raises an IE, the sign select control
+(Imm8[3:2] has no effect to the range operation output, this is indicated also in Table 5-19.
 
 When both input values are zeros of opposite signs, the comparison operation of MIN/MAX in the range compare
 operation is slightly different from the conceptually similar FP MIN/MAX operation that are found in the instructions
 VMAXPD/VMINPD. The details of MIN/MAX/MIN_ABS/MAX_ABS operation for VRANGEPD/PS/SD/SS for magni-
-tude-0, opposite-signed input cases are listed in Table 5-22.
+tude-0, opposite-signed input cases are listed in Table 5-20.
 
 Additionally, non-zero, equal-magnitude with opposite-sign input values perform MIN_ABS or MAX_ABS compar-
-ison operation with result listed in Table 5-23.
+ison operation with result listed in Table 5-21.
 
-Table 5-21. Signaling of Comparison Operation of One or More NaN Input Values and Effect of Imm8[3:2]
+Table 5-19. Signaling of Comparison Operation of One or More NaN Input Values and Effect of Imm8[3:2]
 <table>
 	<tr>
 		<td><b>Src1</b></td>
@@ -161,7 +161,7 @@ Table 5-21. Signaling of Comparison Operation of One or More NaN Input Values an
 	</tr>
 </table>
 
-Table 5-22. Comparison Result for Opposite-Signed Zero Cases for MIN, MIN_ABS and MAX, MAX_ABS
+Table 5-20. Comparison Result for Opposite-Signed Zero Cases for MIN, MIN_ABS and MAX, MAX_ABS
 <table>
 	<tr>
 		<td colspan=3><b>MIN and MIN_ABS</b></td>
@@ -193,7 +193,7 @@ Table 5-22. Comparison Result for Opposite-Signed Zero Cases for MIN, MIN_ABS an
 	</tr>
 </table>
 
-Table 5-23. Comparison Result of Equal-Magnitude Input Cases for MIN_ABS and MAX_ABS, (|a| = |b|, a>0, b<0)
+Table 5-21. Comparison Result of Equal-Magnitude Input Cases for MIN_ABS and MAX_ABS, (|a| = |b|, a>0, b<0)
 <table>
 	<tr>
 		<td colspan=3><b>MIN_ABS (|a| = |b|, a>0, b<0)</b></td>
@@ -231,7 +231,7 @@ Table 5-23. Comparison Result of Equal-Magnitude Input Cases for MIN_ABS and MAX
 ```java
 RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
 {
-    // Check if SNAN and report IE, see also Table 5-21
+    // Check if SNAN and report IE, see also Table 5-19
     IF (SRC1 = SNAN) THEN RETURN (QNAN(SRC1), set IE);
     IF (SRC2 = SNAN) THEN RETURN (QNAN(SRC2), set IE);
     Src1.exp ← SRC1[62:52];
@@ -249,8 +249,8 @@ RangeDP(SRC1[63:0], SRC2[63:0], CmpOpCtl[1:0], SignSelCtl[1:0])
     IF 
         (SRC2 = QNAN) THEN{TMP[63:0] ← SRC1[63:0]}
     ELSE IF(SRC1 = QNAN) THEN{TMP[63:0] ← SRC2[63:0]}
-    ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-22
-    ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-23
+    ELSE IF (Both SRC1, SRC2 are magnitude-0 and opposite-signed) TMP[63:0] ← from Table 5-20
+    ELSE IF (Both SRC1, SRC2 are magnitude-equal and opposite-signed and CmpOpCtl[1:0] > 01) TMP[63:0] ← from Table 5-21
     ELSE 
         Case(CmpOpCtl[1:0])
         00: TMP[63:0] ← (SRC1[63:0] ≤ SRC2[63:0]) ? SRC1[63:0] : SRC2[63:0];
@@ -330,5 +330,5 @@ Invalid, Denormal
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

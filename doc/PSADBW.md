@@ -90,7 +90,7 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 	</tr>
 	<tr>
 		<td>C</td>
-		<td>Full Vector Mem</td>
+		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -121,8 +121,8 @@ For 512-bit version, the fifth group result is stored in bits [271:256] of the d
 group is stored in bits [335:320]. The results for the seventh and eighth group are stored respectively in bits
 [399:384] and bits [463:447], respectively. The remaining bits in the destination are set to 0.
 
-In 64-bit mode and not encoded by VEX/EVEX prefix, using a REX prefix in the form of REX.R permits this instruc-
-tion to access additional registers (XMM8-XMM15).
+In 64-bit mode and not encoded by VEX/EVEX prefix, using a REX prefix in the form of REX.R permits this instruction
+ to access additional registers (XMM8-XMM15).
 
 Legacy SSE version: The source operand can be an MMX technology register or a 64-bit memory location. The
 destination operand is an MMX technology register.
@@ -287,5 +287,5 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
 

@@ -9,22 +9,22 @@
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 42 /r ib VDBPSADBW xmm1 {k1}{z}, xmm2, xmm3/m128, imm8</td>
-		<td>FVM V/V</td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from xmm2 with unsigned bytes of dword blocks transformed from xmm3/m128 using the shuffle controls in imm8. Results are written to xmm1 under the writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F3A.W0 42 /r ib VDBPSADBW ymm1 {k1}{z}, ymm2, ymm3/m256, imm8</td>
-		<td>FVM V/V</td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from ymm2 with unsigned bytes of dword blocks transformed from ymm3/m256 using the shuffle controls in imm8. Results are written to ymm1 under the writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F3A.W0 42 /r ib VDBPSADBW zmm1 {k1}{z}, zmm2, zmm3/m512, imm8</td>
-		<td>FVM V/V</td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AVX512BW</td>
 		<td>Compute packed SAD word results of unsigned bytes in dword block from zmm2 with unsigned bytes of dword blocks transformed from zmm3/m512 using the shuffle controls in imm8. Results are written to zmm1 under the writemask k1.</td>
 	</tr>
@@ -35,13 +35,15 @@
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
 		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Operand 3</b></td>
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>FVM</td>
+		<td>A</td>
+		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv</td>
 		<td>ModRM:r/m (r)</td>
@@ -274,5 +276,5 @@ None
 See Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:39</i></p>
 

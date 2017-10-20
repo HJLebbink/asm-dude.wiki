@@ -14,8 +14,8 @@ The size of the module in bytes is specified in ECX. EDX controls the level of f
 measured environment launch. To enable the full functionality of the protected environment launch, EDX must be
 initialized to zero.
 
-The authenticated code base address and size parameters (in bytes) are passed to the GETSEC[SENTER] instruc-
-tion using EBX and ECX respectively. The ILP evaluates the contents of these registers according to the rules for the
+The authenticated code base address and size parameters (in bytes) are passed to the GETSEC[SENTER] instruction
+ using EBX and ECX respectively. The ILP evaluates the contents of these registers according to the rules for the
 AC module address in GETSEC[ENTERACCS]. AC module execution follows the same rules, as set by
 GETSEC[ENTERACCS].
 
@@ -129,8 +129,8 @@ or unconditionally via the GETSEC[EXITAC], GETSEC[SEXIT], GETSEC[SMCTRL] or for 
 tions such as a VM entry or the VMXOFF instruction (see respective GETSEC leaves and Intel® 64 and IA-32 Archi-
 tectures Software Developer’s Manual, Volume 3C for more details). The state of the A20M pin is masked and
 forced internally to a de-asserted state so that external assertion is not recognized. A20M masking as set by
-GETSEC[SENTER] is undone only after taking down the measured environment with the GETSEC[SEXIT] instruc-
-tion or processor reset. INTR is masked by simply clearing the EFLAGS.IF bit. It is the responsibility of system soft-
+GETSEC[SENTER] is undone only after taking down the measured environment with the GETSEC[SEXIT] instruction
+ or processor reset. INTR is masked by simply clearing the EFLAGS.IF bit. It is the responsibility of system soft-
 ware to control the processor response to INTR through appropriate management of EFLAGS.
 To prevent other (logical) processors from interfering with the ILP operating in authenticated code execution mode,
 memory (excluding implicit write-back transactions) and I/O activities originating from other processor agents are
@@ -141,8 +141,8 @@ GETSEC[EXITAC].
 
 Once the authenticated code module has been loaded into the authenticated code execution area, it is protected
 against further modification from external bus snoops. There is also a requirement that the memory type for the
-authenticated code module address range be WB (via initialization of the MTRRs prior to execution of this instruc-
-tion). If this condition is not satisfied, it is a violation of security and the processor will force a TXT system reset
+authenticated code module address range be WB (via initialization of the MTRRs prior to execution of this instruction
+). If this condition is not satisfied, it is a violation of security and the processor will force a TXT system reset
 (after writing an error code to the chipset LT.ERRORCODE register). This action is referred to as a Intel® TXT reset
 condition. It is performed when it is considered unreliable to signal an error through the conventional exception
 reporting mechanism.
@@ -504,5 +504,5 @@ Reason (GETSEC)
 IF in VMX non-root operation.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

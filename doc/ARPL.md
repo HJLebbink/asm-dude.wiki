@@ -59,8 +59,8 @@ following a procedure call).
 This instruction executes as described in compatibility mode and legacy mode. It is not encodable in 64-bit mode.
 
 See “Checking Caller Access Privileges” in Chapter 3, “Protected-Mode Memory Management,” of the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 3A, for more information about the use of this instruc-
-tion.
+IA-32 Architectures Software Developer’s Manual, Volume 3A, for more information about the use of this instruction
+.
 
 ### Operation
 
@@ -120,5 +120,5 @@ Same exceptions as in protected mode.
 Not applicable.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:30</i></p>
 

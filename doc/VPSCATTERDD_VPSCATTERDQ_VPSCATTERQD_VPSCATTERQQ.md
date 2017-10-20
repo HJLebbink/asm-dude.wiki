@@ -120,8 +120,8 @@ Qword with Signed Dword, Signed Qword Indices
 Stores up to 16 elements (8 elements for qword indices) in doubleword vector or 8 elements in quadword vector to
 the memory locations pointed by base address BASE_ADDR and index vector VINDEX, with scale SCALE. The
 elements are specified via the VSIB (i.e., the index register is a vector register, holding packed indices). Elements
-will only be stored if their corresponding mask bit is one. The entire mask register will be set to zero by this instruc-
-tion unless it triggers an exception.
+will only be stored if their corresponding mask bit is one. The entire mask register will be set to zero by this instruction
+ unless it triggers an exception.
 
 This instruction can be suspended by an exception if at least one element is already scattered (i.e., if the exception
 is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
@@ -262,5 +262,5 @@ None
 See Exceptions Type E12.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

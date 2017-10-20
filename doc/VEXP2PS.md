@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VEXP2PS</b> — Approximation to the Exponential 2^x of Packed Single-Precision Floating-Point
+
 Values with Less Than 2^-23 Relative Error
 <table>
 	<tr>
@@ -30,7 +32,7 @@ Values with Less Than 2^-23 Relative Error
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -45,7 +47,7 @@ operand (the second operand) and store the results in the destination operand (t
 writemask k1. The approximate base-2 exponential is evaluated with less than 2^-23 of relative error.
 
 Denormal input values are treated as zeros and do not signal \#DE, irrespective of MXCSR.DAZ. Denormal results
-are flushed to zeros and do not signal \#UE, irrespective of MXCSR.FZ.
+are flushed to zeros and do not signal \#UE, irrespective of MXCSR.FTZ.
 
 The source operand is a ZMM register, a 512-bit memory location, or a 512-bit vector broadcasted from a 32-bit
 memory location. The destination operand is a ZMM register, conditionally updated using writemask k1.
@@ -78,8 +80,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 5-14. Special Values Behavior
+#### Table 6-34. Special Values Behavior
 ```java
 <table>
 	<tr>
@@ -129,5 +132,5 @@ Invalid (if SNaN input), Overflow
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

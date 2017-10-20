@@ -1,7 +1,32 @@
 <b>VPERMB</b> — Permute Packed Bytes Elements
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction Op/ En 64/32 bit Mode Support V/V EVEX.NDS.128.66.0F38.W0 8D /r VPERMB xmm1 {k1}{z}, xmm2, xmm3/m128 EVEX.NDS.256.66.0F38.W0 8D /r VPERMB ymm1 {k1}{z}, ymm2, ymm3/m256 EVEX.NDS.512.66.0F38.W0 8D /r VPERMB zmm1 {k1}{z}, zmm2, zmm3/m512 A A A CPUID Feature Flag AVX512VL AVX512VBMI Description Permute bytes in xmm3/m128 using byte indexes in xmm2 and store the result in xmm1 using writemask k1. V/V AVX512VL AVX512VBMI Permute bytes in ymm3/m256 using byte indexes in ymm2 and store the result in ymm1 using writemask k1. V/V AVX512VBMI Permute bytes in zmm3/m512 using byte indexes in zmm2 and store the result in zmm1 using writemask k1.</b></td>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>EVEX.NDS.128.66.0F38.W0 8D /r VPERMB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512_VBMI</td>
+		<td>Permute bytes in xmm3/m128 using byte indexes in xmm2 and store the result in xmm1 using writemask k1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.NDS.256.66.0F38.W0 8D /r VPERMB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512_VBMI</td>
+		<td>Permute bytes in ymm3/m256 using byte indexes in ymm2 and store the result in ymm1 using writemask k1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.NDS.512.66.0F38.W0 8D /r VPERMB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX512_VBMI</td>
+		<td>Permute bytes in zmm3/m512 using byte indexes in zmm2 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
@@ -9,7 +34,20 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En A Tuple Operand 1 FULLMEM ModRM:reg (w) Operand 2 EVEX.vvvv (r) Operand 3 ModRM:r/m (r) Operand 4 NA</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>A</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -70,9 +108,6 @@ None.
 
 See Exceptions Type E4NF.nb.
 
-5-18
-Ref. <p># 319433-029
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

@@ -19,8 +19,8 @@
 
 ### Description
 Loads the FPU state (operating environment and register stack) from the memory area specified with the source
-operand. This state data is typically written to the specified memory location by a previous FSAVE/FNSAVE instruc-
-tion.
+operand. This state data is typically written to the specified memory location by a previous FSAVE/FNSAVE instruction
+.
 
 The FPU operating environment consists of the FPU control word, status word, tag word, instruction pointer, data
 pointer, and last opcode. Figures 8-9 through 8-12 in the Intel® 64 and IA-32 Architectures Software Developer’s
@@ -129,5 +129,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
 

@@ -46,7 +46,7 @@ value are ORed together to form the final boolean result for the input element. 
 in a mask register k2 according to the writemask k1. Bits MAX_KL-1: 1 of the destination are cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-15.
+is listed in Table 5-13.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
@@ -104,5 +104,5 @@ See Exceptions Type E6
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:40</i></p>
 

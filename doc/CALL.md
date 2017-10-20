@@ -217,8 +217,8 @@ branches to the address of the procedure being called within the new code segmen
 Executing a task switch with the CALL instruction is similar to executing a call through a call gate. The target
 operand specifies the segment selector of the task gate for the new task activated by the switch (the offset in the
 target operand is ignored). The task gate in turn points to the TSS for the new task, which contains the segment
-selectors for the task’s code and stack segments. Note that the TSS also contains the EIP value for the next instruc-
-tion that was to be executed before the calling task was suspended. This instruction pointer value is loaded into the
+selectors for the task’s code and stack segments. Note that the TSS also contains the EIP value for the next instruction
+ that was to be executed before the calling task was suspended. This instruction pointer value is loaded into the
 EIP register to re-start the calling task.
 
 The CALL instruction can also specify the segment selector of the TSS directly, which eliminates the indirection of
@@ -739,7 +739,7 @@ marked not present.
 If stack segment does not have room for the return address, parameters, or stack segment
 pointer, when stack switch occurs.
 <p>#NP(selector)
-If a code segment, data segment, stack segment, call gate, task gate, or TSS is not present.
+If a code segment, data segment, call gate, task gate, or TSS is not present.
 <p>#TS(selector)
 If the new stack segment selector and ESP are beyond the end of the TSS.
 If the new stack segment selector is NULL.
@@ -831,5 +831,5 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:30</i></p>
 

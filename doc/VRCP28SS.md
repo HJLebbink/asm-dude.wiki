@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VRCP28SS</b> — Approximation to the Reciprocal of Scalar Single-Precision Floating-Point Value
+
 with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -46,7 +48,7 @@ less than 2^-28 of maximum relative error prior to final rounding. The final res
 error before written into the low float32 element of the destination according to writemask k1. Bits 127:32 of the
 destination is copied from the corresponding bits of the first source operand (the second operand).
 A denormal input value is treated as zero and does not signal \#DE, irrespective of MXCSR.DAZ. A denormal result
-is flushed to zero and does not signal \#UE, irrespective of MXCSR.FZ.
+is flushed to zero and does not signal \#UE, irrespective of MXCSR.FTZ.
 
 If any source element is NaN, the quietized NaN source value is returned for that element. If any source element is
 ±∞, ±0.0 is returned for that element. Also, if any source element is ±0.0, ±∞ is returned for that element.
@@ -76,8 +78,9 @@ FI;
 ENDFOR;
 DEST[127:32] ← SRC1[127: 32]
 DEST[MAXVL-1:128] ← 0
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 5-29. VRCP28SS Special Cases
+#### Table 6-38. VRCP28SS Special Cases
 ```java
 <table>
 	<tr>
@@ -147,5 +150,5 @@ Invalid (if SNaN input), Divide-by-zero
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

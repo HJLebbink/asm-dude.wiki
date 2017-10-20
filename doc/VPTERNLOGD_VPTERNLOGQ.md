@@ -64,7 +64,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -84,10 +84,10 @@ The destination operand is a ZMM (EVEX.512)/YMM (EVEX.256)/XMM (EVEX.128) regist
 is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit
 memory location or a 512/256/128-bit vector broadcasted from a 32/64-bit memory location The destination
 operand is a ZMM register conditionally updated with writemask k1.
-Table 5-20 shows two examples of Boolean functions specified by immediate values 0xE2 and 0xE4, with the look
+Table 5-18 shows two examples of Boolean functions specified by immediate values 0xE2 and 0xE4, with the look
 up result listed in the fourth column following the three columns containing all possible values of the 3-bit index.
 
-Table 5-20. Examples of VPTERNLOGD/Q Imm8 Boolean Function and Input Index Values
+Table 5-18. Examples of VPTERNLOGD/Q Imm8 Boolean Function and Input Index Values
 <table>
 	<tr>
 		<td colspan=3><b>VPTERNLOGD reg1, reg2, src3, 0xE2</b></td>
@@ -271,5 +271,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

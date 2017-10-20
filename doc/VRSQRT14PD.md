@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -109,7 +109,7 @@ FOR j ← 0 TO KL-1
 ENDFOR;
 DEST[MAXVL-1:VL] ← 0
 ```
-#### Table 5-32. VRSQRT14PD Special Cases
+#### Table 5-26. VRSQRT14PD Special Cases
 ```java
 <table>
 	<tr>
@@ -170,5 +170,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

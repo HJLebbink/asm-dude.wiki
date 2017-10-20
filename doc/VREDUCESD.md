@@ -62,7 +62,7 @@ Exception, which is imm8[3]=1), no precision exception is reported.
 
 The operation is write masked.
 
-Handling of special case of input values are listed in Table 5-30.
+Handling of special case of input values are listed in Table 5-24.
 
 ### Operation
 
@@ -114,5 +114,5 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>VP4DPWSSDS</b> —  Dot Product of Signed Words with Dword Accumulation and Saturation
+
 (4-iterations)
 <table>
 	<tr>
@@ -24,7 +26,7 @@
 		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A T1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A Tuple1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
 	</tr>
 </table>
 
@@ -40,8 +42,8 @@ that operand; sources are consecutive, start in a multiple of 4 boundary, and co
 This instruction supports memory fault suppression. The entire memory operand is loaded if any bit of the lowest
 16-bits of the mask is set to 1 or if a “no masking” encoding is used.
 
-The tuple type T1_4X implies that four 32-bit elements (16 bytes) are referenced by the memory operation portion
-of this instruction.
+The tuple type Tuple1_4X implies that four 32-bit elements (16 bytes) are referenced by the memory operation
+portion of this instruction.
 
 ### Operation
 
@@ -64,6 +66,8 @@ FOR i ← 0 to KL-1:
     ELSE
         DEST.dword[i] ← ORIGDEST.dword[i]
 DEST[MAX_VL-1:VL] ← 0
+3-6
+                        INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -82,9 +86,8 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-5-16
-Ref. <p># 319433-029
+3-7
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
 

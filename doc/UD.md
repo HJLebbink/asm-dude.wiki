@@ -9,10 +9,10 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>0F FF</td>
-		<td>UD0</td>
-		<td>ZO</td>
-		<td>Valid</td>
+		<td>0F FF /r</td>
+		<td>1 r32, r/m32</td>
+		<td>RM Valid</td>
+		<td></td>
 		<td>Valid</td>
 		<td>Raise invalid opcode exception.</td>
 	</tr>
@@ -34,6 +34,10 @@
 	</tr>
 </table>
 
+NOTES:
+1. Some older processors decode the UD0 instruction without a ModR/M byte. As a result, those processors would deliver an invalid-
+opcode exception instead of a fault on instruction fetch when the instruction with a ModR/M byte (and any implied bytes) would
+cross a page or segment boundary.
 
 ### Instruction Operand Encoding
 <table>
@@ -87,5 +91,5 @@ None.
 Raises an invalid opcode exception in all operating modes.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:39</i></p>
 

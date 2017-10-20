@@ -11,21 +11,21 @@
 		<td>EVEX.DDS.128.66.0F38.W0 7D /r VPERMT2B xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512VBMI</td>
+		<td>AVX512VL AVX512_VBMI</td>
 		<td>Permute bytes in xmm3/m128 and xmm1 using byte indexes in xmm2 and store the byte results in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 7D /r VPERMT2B ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512VBMI</td>
+		<td>AVX512VL AVX512_VBMI</td>
 		<td>Permute bytes in ymm3/m256 and ymm1 using byte indexes in ymm2 and store the byte results in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F38.W0 7D /r VPERMT2B zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VBMI</td>
+		<td>AVX512_VBMI</td>
 		<td>Permute bytes in zmm3/m512 and zmm1 using byte indexes in zmm2 and store the byte results in zmm1 using writemask k1.</td>
 	</tr>
 </table>
@@ -34,10 +34,20 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A FULLMEM ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -105,9 +115,6 @@ None.
 
 See Exceptions Type E4NF.nb.
 
-5-22
-Ref. <p># 319433-029
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

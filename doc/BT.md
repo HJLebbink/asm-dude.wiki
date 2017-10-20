@@ -118,7 +118,7 @@ Effective Address + (2 ∗ (BitOffset DIV 16))
 It may do so even when only a single byte needs to be accessed to reach the given bit. When using this bit
 addressing mechanism, software should avoid referencing areas of memory close to address space holes. In partic-
 ular, it should avoid references to memory-mapped I/O registers. Instead, software should use the MOV instructions
-to load from or store to these addresses, and use the register form of these instructions to manipulate the
+ to load from or store to these addresses, and use the register form of these instructions to manipulate the
 data.
 
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
@@ -190,5 +190,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:30</i></p>
 

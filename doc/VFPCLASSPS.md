@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -61,7 +61,7 @@ together to form the final boolean result for the input element. The result of e
 cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-15.
+is listed in Table 5-13.
 
 The source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector
 broadcasted from a 32-bit memory location.
@@ -136,5 +136,5 @@ See Exceptions Type E4
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:40</i></p>
 

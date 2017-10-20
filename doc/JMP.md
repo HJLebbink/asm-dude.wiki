@@ -207,8 +207,8 @@ pointer (ptr16:16 or ptr16:32) or indirectly with a memory location (m16:16 or m
 Executing a task switch with the JMP instruction is somewhat similar to executing a jump through a call gate. Here
 the target operand specifies the segment selector of the task gate for the task being switched to (and the offset
 part of the target operand is ignored). The task gate in turn points to the TSS for the task, which contains the
-segment selectors for the task’s code and stack segments. The TSS also contains the EIP value for the next instruc-
-tion that was to be executed before the task was suspended. This instruction pointer value is loaded into the EIP
+segment selectors for the task’s code and stack segments. The TSS also contains the EIP value for the next instruction
+ that was to be executed before the task was suspended. This instruction pointer value is loaded into the EIP
 register so that the task begins executing again at this next instruction.
 
 The JMP instruction can also specify the segment selector of the TSS directly, which eliminates the indirection of the
@@ -216,8 +216,8 @@ task gate. See Chapter 7 in Intel® 64 and IA-32 Architectures Software Develope
 detailed information on the mechanics of a task switch.
 Note that when you execute at task switch with a JMP instruction, the nested task flag (NT) is not set in the EFLAGS
 register and the new TSS’s previous task link field is not loaded with the old task’s TSS selector. A return to the
-previous task can thus not be carried out by executing the IRET instruction. Switching tasks with the JMP instruc-
-tion differs in this regard from the CALL instruction which does set the NT flag and save the previous task link information
+previous task can thus not be carried out by executing the IRET instruction. Switching tasks with the JMP instruction
+ differs in this regard from the CALL instruction which does set the NT flag and save the previous task link information
 , allowing a return to the calling task with an IRET instruction.
 
 In 64-Bit Mode — The instruction’s operation size is fixed at 64 bits. If a selector points to a gate, then RIP equals
@@ -514,5 +514,5 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
 

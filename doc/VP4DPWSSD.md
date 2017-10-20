@@ -1,3 +1,4 @@
+INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>VP4DPWSSD</b> —  Dot Product of Signed Words with Dword Accumulation (4-iterations)
 <table>
 	<tr>
@@ -23,14 +24,14 @@
 		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A T1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A Tuple1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
 	</tr>
 </table>
 
 
 ### Description
 This instruction computes 4 sequential register source-block dot-products of two signed word operands with
-doubleword accumulation; see Figure 5-1 below. The memory operand is sequentially selected in each of the four
+doubleword accumulation; see Figure 3-1 below. The memory operand is sequentially selected in each of the four
 steps.
 
 In the above box, the notation of “+3”' is used to denote that the instruction accesses 4 source registers based on
@@ -39,8 +40,8 @@ that operand; sources are consecutive, start in a multiple of 4 boundary, and co
 This instruction supports memory fault suppression. The entire memory operand is loaded if any bit of the lowest
 16-bits of the mask is set to 1 or if a “no masking” encoding is used.
 
-The tuple type T1_4X implies that four 32-bit elements (16 bytes) are referenced by the memory operation portion
-of this instruction.
+The tuple type Tuple1_4X implies that four 32-bit elements (16 bytes) are referenced by the memory operation
+portion of this instruction.
 <table>
 	<tr>
 		<td rowspan=3><b>16b a3 b1 16b a2 b0 32b c1 16b a1 b1 16b a0 b0 32b c0 c1=c1+a2*b0+a3*b1 c0=c0+a0*b0+a1*b1 32b 32b</b></td>
@@ -51,9 +52,14 @@ of this instruction.
 	</tr>
 </table>
 
+Figure 3-1.  Register Source-Block Dot Product of Two Signed Word Operands with Doubleword Accumulation1
+
 NOTES:
 1. For illustration purposes, one source-block dot product instance is shown out of
 the four.
+
+3-8
+INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 
 ### Operation
 
@@ -84,6 +90,7 @@ VP4DPWSSD __m512i _mm512_mask_4dpwssd_epi32(__m512i, __mmask16, __m512ix4, __m12
 VP4DPWSSD __m512i _mm512_maskz_4dpwssd_epi32(__mmask16, __m512i, __m512ix4, __m128i *);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
@@ -94,9 +101,8 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-5-14
-Ref. <p># 319433-029
+3-9
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:20</i></p>
 

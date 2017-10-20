@@ -49,7 +49,7 @@ The destination must be a XMM register, the source operand can be a XMM register
 The low quadword element of the destination operand is conditionally updated with writemask k1.
 
 Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal repre-
-sentation). Special cases of input values are listed in Table 5-16.
+sentation). Special cases of input values are listed in Table 5-14.
 
 The formula is:
 GETEXP(x) = floor(log2(|x|))
@@ -95,5 +95,5 @@ Invalid, Denormal
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:40</i></p>
 

@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
@@ -69,9 +69,9 @@ The first source operand is a ZMM/YMM/XMM register. The second source operand is
 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The
 destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1.
 
-Handling of special-case input values are listed in Table 5-40 and Table 5-41.
+Handling of special-case input values are listed in Table 5-30 and Table 5-31.
 
-Table 5-40. \VSCALEFPD/SD/PS/SS Special Cases
+Table 5-30. \VSCALEFPD/SD/PS/SS Special Cases
 <table>
 	<tr>
 		<td><b></b></td>
@@ -135,7 +135,7 @@ Table 5-40. \VSCALEFPD/SD/PS/SS Special Cases
 	</tr>
 </table>
 
-Table 5-41. Additional VSCALEFPD/SD Special Cases
+Table 5-31. Additional VSCALEFPD/SD Special Cases
 <table>
 	<tr>
 		<td><b>Special Case</b></td>
@@ -217,5 +217,5 @@ Denormal is not reported for Src2.
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

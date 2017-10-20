@@ -49,8 +49,8 @@ be speculatively loaded into a cache line just before, during, or after the exec
 ences the cache line).
 
 CLWB instruction is ordered only by store-fencing operations. For example, software can use an SFENCE, MFENCE,
-XCHG, or LOCK-prefixed instructions to ensure that previous stores are included in the write-back. CLWB instruc-
-tion need not be ordered by another CLWB or CLFLUSHOPT instruction. CLWB is implicitly ordered with older stores
+XCHG, or LOCK-prefixed instructions to ensure that previous stores are included in the write-back. CLWB instruction
+ need not be ordered by another CLWB or CLFLUSHOPT instruction. CLWB is implicitly ordered with older stores
 executed by the logical processor to the same address.
 
 For usages that require only writing back modified data from cache lines to memory (do not require the line to be
@@ -123,5 +123,5 @@ If the memory address is in a non-canonical form.
 For a page fault.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:31</i></p>
 

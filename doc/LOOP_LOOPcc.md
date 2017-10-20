@@ -64,14 +64,14 @@ Each time the LOOP instruction is executed, the count register is decremented, t
 the count is not zero, a near jump is performed to the destination (target) operand, which is presumably the
 instruction at the beginning of the loop.
 
-The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruc-
-tion pointer in the IP/EIP/RIP register). This offset is generally specified as a label in assembly code, but at the
+The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction
+ pointer in the IP/EIP/RIP register). This offset is generally specified as a label in assembly code, but at the
 machine code level, it is encoded as a signed, 8-bit immediate value, which is added to the instruction pointer.
 Offsets of –128 to +127 are allowed with this instruction.
 
 Some forms of the loop instruction (LOOPcc) also accept the ZF flag as a condition for terminating the loop before
-the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruc-
-tion to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
+the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruction
+ to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
 flag; the ZF flag is changed by other instructions in the loop.
 
 ### Operation
@@ -158,5 +158,5 @@ If the offset being jumped to is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

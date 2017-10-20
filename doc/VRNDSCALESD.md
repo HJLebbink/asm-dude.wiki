@@ -82,7 +82,7 @@ round_ctrl = imm[3:0];
 EVEX encoded version: The source operand is a XMM register or a 64-bit memory location. The destination operand
 is a XMM register.
 
-Handling of special case of input values are listed in Table 5-31.
+Handling of special case of input values are listed in Table 5-25.
 
 ### Operation
 
@@ -149,5 +149,5 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

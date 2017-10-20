@@ -155,7 +155,7 @@ used to transfer data between general purpose registers and or memory locations.
 When moving to a mask register, the result is zero extended to MAX_KL size (i.e., 64 bits currently). When moving
 to a general-purpose register (GPR), the result is zero-extended to the size of the destination. In 32-bit mode, the
 default GPR destination’s size is 32 bits. In 64-bit mode, the default GPR destination’s size is 64 bits. Note that
-REX.W cannot be used to modify the size of the general-purpose destination.
+VEX.W can only be used to modify the size of the GPR operand in 64b mode.
 
 ### Operation
 
@@ -205,5 +205,5 @@ Instructions with RR operand encoding See Exceptions Type K20.
 Instructions with RM or MR operand encoding See Exceptions Type K21.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
 

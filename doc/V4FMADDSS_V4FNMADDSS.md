@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>V4FMADDSS / V4FNMADDSS</b> — Scalar Single-Precision Floating-Point Fused Multiply-Add
+
 (4-iterations)
 <table>
 	<tr>
@@ -31,7 +33,7 @@
 		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A T1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A Tuple1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
 	</tr>
 </table>
 
@@ -46,8 +48,8 @@ operand; sources are consecutive, start in a multiple of 4 boundary, and contain
 This instruction supports memory fault suppression. The entire memory operand is loaded if the least significant
 mask bit is set to 1 or if a “no masking” encoding is used.
 
-The tuple type T1_4X implies that 4 32-bit elements (16 bytes) are referenced by the memory operation portion of
-this instruction.
+The tuple type Tuple1_4X implies that four 32-bit elements (16 bytes) are referenced by the memory operation
+portion of this instruction.
 
 Rounding is performed at every FMA boundary. Exceptions are also taken sequentially. Pre- and post-computa-
 tional exceptions of the first FMA take priority over the pre- and post-computational exceptions of the second FMA,
@@ -60,18 +62,20 @@ src_reg_id is the 5 bit index of the vector register specified in the instructio
 define NFMA_SS(vl, dest, k1, msrc, regs_loaded, src_base, posneg):
     tmpdest ← dest
     // reg[] is an array representing the SIMD register file.
-    if k1[0] or *no writemask*:
-        for j ← 0 to regs_loaded - 1:
-            if posneg = 0:
+    IF k1[0] or *no writemask*:
+        FOR j ← 0 to regs_loaded - 1:
+            IF posneg = 0:
                 tmpdest.single[0] ← RoundFPControl_MXCSR(tmpdest.single[0] - reg[src_base + j ].single[0] * msrc.single[j])
-            else:
+            ELSE:
                 tmpdest.single[0] ← RoundFPControl_MXCSR(tmpdest.single[0] + reg[src_base + j ].single[0] * msrc.single[j])
-    else if *zeroing*:
+    ELSE IF *zeroing*:
         tmpdest.single[0] ← 0
     dest ← tmpdst
     dest[MAX_VL-1:VL] ← 0
+3-4
+                        INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 V4FMADDSS and V4FNMADDSS dest{k1}, src1, msrc (AVX512)
-vl = 128
+VL = 128
 regs_loaded ← 4
 src_base ← src_reg_id & ~3 // for src1 operand
 posneg ← 0 if negative form, 1 otherwise
@@ -97,9 +101,8 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-5-12
-Ref. <p># 319433-029
+3-5
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
 

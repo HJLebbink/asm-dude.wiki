@@ -12,21 +12,21 @@ to Qword Accumulators
 		<td>EVEX.DDS.128.66.0F38.W1 B4 /r VPMADD52LUQ xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512IFMA AVX512VL</td>
+		<td>AVX512_IFMA AVX512VL</td>
 		<td>Multiply unsigned 52-bit integers in xmm2 and xmm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W1 B4 /r VPMADD52LUQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512IFMA AVX512VL</td>
+		<td>AVX512_IFMA AVX512VL</td>
 		<td>Multiply unsigned 52-bit integers in ymm2 and ymm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W1 B4 /r VPMADD52LUQ zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512IFMA</td>
+		<td>AVX512_IFMA</td>
 		<td>Multiply unsigned 52-bit integers in zmm2 and zmm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in zmm1 using writemask k1.</td>
 	</tr>
 </table>
@@ -35,10 +35,20 @@ to Qword Accumulators
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple Type</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A FULL ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m(r) NA</td>
+		<td>A</td>
+		<td>Full</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m(r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -51,12 +61,9 @@ product is added to the corresponding qword unsigned integer of the destination 
 under the writemask k1.
 
 The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
-ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory loca-
-tion. The destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1 at 64-bit
+ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location
+. The destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1 at 64-bit
 granularity.
-
-5-28
-Ref. \# 319433-029
 
 ### Operation
 
@@ -109,5 +116,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions Programming Reference (APRIL 2017)<br>Generated: 08/16/17 17:02:15</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

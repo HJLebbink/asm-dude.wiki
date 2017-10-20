@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VRSQRT28SD</b> — Approximation to the Reciprocal Square Root of Scalar Double-Precision
+
 Floating-Point Value with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -43,8 +45,8 @@ Floating-Point Value with Less Than 2^-28 Relative Error
 Computes the reciprocal square root of the low float64 value in the second source operand (the third operand) and
 store the result to the destination operand (the first operand). The approximate reciprocal square root is evaluated
 with less than 2^-28 of maximum relative error. The result is written into the low float64 element of xmm1
-according to the writemask k1. Bits 127:64 of the destination is copied from the corresponding bits of the first source operand
-(the second operand).
+according to the writemask k1. Bits 127:64 of the destination is copied from the corresponding bits of the first source operand (the
+second operand).
 If any source element is NaN, the quietized NaN source value is returned for that element. Negative (non-zero)
 source numbers, as well as -∞, return the canonical NaN and set the Invalid Flag (\#I).
 
@@ -77,8 +79,9 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 ENDFOR;
 DEST[127:64] ← SRC1[127: 64]
 DEST[MAXVL-1:128] ← 0
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 5-37. VRSQRT28SD Special Cases
+#### Table 6-40. VRSQRT28SD Special Cases
 ```java
 <table>
 	<tr>
@@ -133,5 +136,5 @@ Invalid (if SNaN input), Divide-by-zero
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

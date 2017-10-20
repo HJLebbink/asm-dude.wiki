@@ -45,12 +45,13 @@
 
 ### Description
 Determine the minimum unsigned word value in the source operand (second operand) and place the unsigned
-word in the low word (bits 0-15) of the destination operand (first operand).  The word index of the minimum value
-is stored in bits 16-18 of the destination operand.  The remaining upper bits of the destination are set to zero.
+word in the low word (bits 0-15) of the destination operand (first operand). The word index of the minimum value
+is stored in bits 16-18 of the destination operand. The remaining upper bits of the destination are set to zero.
 
-128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding XMM destination register remain
+unchanged.
 
-VEX.128 encoded version: Bits (MAXVL-1:128) of the destination YMM register are zeroed. VEX.vvvv is reserved
+VEX.128 encoded version: Bits (MAXVL-1:128) of the destination XMM register are zeroed. VEX.vvvv is reserved
 and must be 1111b, VEX.L must be 0, otherwise the instruction will \#UD.
 
 ### Operation
@@ -104,5 +105,5 @@ If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:36</i></p>
 

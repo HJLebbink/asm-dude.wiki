@@ -648,11 +648,13 @@ INTERRUPT-FROM-VIRTUAL-8086-MODE:
     FS ← 0;
     DS ← 0;
     ES ← 0;
-    CS:IP ← Gate(CS); (* Segment descriptor information also loaded *)
-    IF OperandSize = 32
+    CS ← Gate(CS); (* Segment descriptor information also loaded *)
+    CS(RPL) ← 0;
+    CPL ← 0;
+    IF IDT gate is 32-bit
         THEN
             EIP ← Gate(instruction pointer);
-        ELSE (* OperandSize is 16 *)
+        ELSE (* IDT gate is 16-bit *)
             EIP ← Gate(instruction pointer) AND 0000FFFFH;
     FI;
     (* Start execution of new routine in Protected Mode *)
@@ -667,8 +669,8 @@ INTRA-PRIVILEGE-LEVEL-INTERRUPT:
                     THEN #TS(error_code(current TSS selector,0,EXT)); FI;
                     (* idt operand to error_code is 0 because selector is used *)
                 NewRSP ← 8 bytes loaded from (current TSS base + TSSstackAddress);
-                ELSE NewRSP ← RSP; 
-                FI;
+            ELSE NewRSP ← RSP; 
+        FI;
     FI;
     IF 32-bit gate (* implies IA32_EFER.LMA = 0 *)
         THEN
@@ -859,5 +861,5 @@ If the LOCK prefix is used.
 If alignment checking is enabled, the gate DPL is 3, and a stack push is unaligned.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
 

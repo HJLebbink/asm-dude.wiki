@@ -298,7 +298,7 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 	</tr>
 	<tr>
 		<td>E</td>
-		<td>Full Vector Mem</td>
+		<td>Full Mem</td>
 		<td>EVEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
@@ -306,7 +306,7 @@ the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 	</tr>
 	<tr>
 		<td>F</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>EVEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
@@ -760,18 +760,18 @@ None.
 
 VEX-encoded instructions:
 
-Syntax with RM/RVM operand encoding, see Exceptions Type 4.
+Syntax with RM/RVM operand encoding (A/C in the operand encoding table), see Exceptions Type 4.
 
-Syntax with MI/VMI operand encoding, see Exceptions Type 7.
+Syntax with MI/VMI operand encoding (B/D in the operand encoding table), see Exceptions Type 7.
 
-EVEX-encoded VPSRAW, see Exceptions Type E4NF.nb.
+EVEX-encoded VPSRAW (E in the operand encoding table), see Exceptions Type E4NF.nb.
 
 EVEX-encoded VPSRAD/Q:
 
-Syntax with M128 operand encoding, see Exceptions Type E4NF.nb.
+Syntax with Mem128 tuple type (G in the operand encoding table), see Exceptions Type E4NF.nb.
 
-Syntax with FVI operand encoding, see Exceptions Type E4.
+Syntax with Full tuple type (F in the operand encoding table), see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
 

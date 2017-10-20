@@ -111,11 +111,13 @@ Table 3-55.  Segment and Gate Descriptor Types
 		<td>0 1 2 3 4 5 6 7 8 9 A B C D E F</td>
 		<td>Reserved Available 16-bit TSS LDT Busy 16-bit TSS 16-bit call gate 16-bit/32-bit task gate 16-bit interrupt gate 16-bit trap gate Reserved Available 32-bit TSS Reserved Busy 32-bit TSS 32-bit call gate Reserved 32-bit interrupt gate 32-bit trap gate</td>
 		<td>No Yes Yes Yes No No No No No Yes No Yes No No No No</td>
-		<td>Upper 8 byte of a 16-Byte descriptor Reserved LDT Reserved Reserved Reserved Reserved Reserved Reserved 64-bit TSS Reserved Busy 64-bit TSS 64-bit call gate Reserved 64-bit interrupt gate 64-bit trap gate</td>
-		<td>Yes No Yes No No No No No No Yes No Yes No No No No</td>
+		<td>Reserved Reserved LDT1 Reserved Reserved Reserved Reserved Reserved Reserved 64-bit TSS1 Reserved Busy 64-bit TSS1 64-bit call gate Reserved 64-bit interrupt gate 64-bit trap gate</td>
+		<td>No No Yes No No No No No No Yes No Yes No No No No</td>
 	</tr>
 </table>
 
+NOTES:
+1. In this case, the descriptor comprises 16 bytes; bits 12:8 of the upper 4 bytes must be 0.
 
 ### Operation
 
@@ -145,6 +147,7 @@ FI;
 The ZF flag is set to 1 if the segment limit is loaded successfully; otherwise, it is set to 0.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -189,5 +192,5 @@ the current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

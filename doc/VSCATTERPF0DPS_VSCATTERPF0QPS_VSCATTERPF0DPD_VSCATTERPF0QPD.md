@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VSCATTERPF0DPS / VSCATTERPF0QPS / VSCATTERPF0DPD / VSCATTERPF0QPD</b> — Sparse Prefetch
+
 Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint with Intent
 to Write
 <table>
@@ -71,8 +73,8 @@ cache lines will be brought into exclusive state (RFO) specified by a locality h
 
  *  T0 (temporal data)—prefetch data into the first level cache.
 
-[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruc-
-tion will prefetch eight values.
+[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction
+ will prefetch eight values.
 
 [PD data] For dword and qword indices, the instruction will prefetch eight memory locations.
 
@@ -100,6 +102,7 @@ DISP is the optional 1, 2 or 4 byte displacement
 PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
 for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
 #### VSCATTERPF0DPS (EVEX encoded version)
 ```java
@@ -162,5 +165,5 @@ None
 See Exceptions Type E12NP.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

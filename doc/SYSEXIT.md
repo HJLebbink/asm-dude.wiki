@@ -47,8 +47,8 @@
 
 
 ### Description
-Executes a fast return to privilege level 3 user code. SYSEXIT is a companion instruction to the SYSENTER instruc-
-tion. The instruction is optimized to provide the maximum performance for returns from system procedures
+Executes a fast return to privilege level 3 user code. SYSEXIT is a companion instruction to the SYSENTER instruction
+. The instruction is optimized to provide the maximum performance for returns from system procedures
 executing at protections levels 0 to user procedures executing at protection level 3. It must be executed from code
 executing at privilege level 0.
 
@@ -200,5 +200,5 @@ If RCX or RDX contains a non-canonical address.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:39</i></p>
 

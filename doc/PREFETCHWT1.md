@@ -1,3 +1,4 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>PREFETCHWT1</b> — Prefetch Vector Data Into Caches with Intent to Write and T1 Hint
 <table>
 	<tr>
@@ -88,8 +89,10 @@ void _mm_prefetch( char const *, int hint= _MM_HINT_ET1);
 
 <p>#UD
 If the LOCK prefix is used.
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 
 ### Real-Address Mode Exceptions
+
 <p>#UD
 If the LOCK prefix is used.
 
@@ -109,5 +112,5 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

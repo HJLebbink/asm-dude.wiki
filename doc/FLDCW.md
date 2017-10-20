@@ -18,8 +18,8 @@
 
 
 ### Description
-Loads the 16-bit source operand into the FPU control word. The source operand is a memory location. This instruc-
-tion is typically used to establish or change the FPU’s mode of operation.
+Loads the 16-bit source operand into the FPU control word. The source operand is a memory location. This instruction
+ is typically used to establish or change the FPU’s mode of operation.
 
 If one or more exception flags are set in the FPU status word prior to loading a new FPU control word and the new
 control word unmasks one or more of those exceptions, a floating-point exception will be generated upon execution
@@ -110,5 +110,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
 

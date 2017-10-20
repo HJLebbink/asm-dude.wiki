@@ -80,7 +80,7 @@
 	</tr>
 	<tr>
 		<td>C</td>
-		<td>Full Vector Mem</td>
+		<td>Full Mem</td>
 		<td>EVEX.vvvv (w)</td>
 		<td>ModRM:r/m (R)</td>
 		<td>Imm8</td>
@@ -161,5 +161,5 @@ Non-EVEX-encoded instruction, see Exceptions Type 7.
 EVEX-encoded instruction, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
 

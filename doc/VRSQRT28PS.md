@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VRSQRT28PS</b> — Approximation to the Reciprocal Square Root of Packed Single-Precision
+
 Floating-Point Values with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -30,7 +32,7 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -83,8 +85,9 @@ FOR j ← 0 TO KL-1
         FI;
     FI;
 ENDFOR;
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 5-38. VRSQRT28PS Special Cases
+#### Table 6-41. VRSQRT28PS Special Cases
 ```java
 <table>
 	<tr>
@@ -139,5 +142,5 @@ Invalid (if SNaN input), Divide-by-zero
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

@@ -50,11 +50,11 @@
 Pushes the contents of the general-purpose registers onto the stack. The registers are stored on the stack in the
 following order: EAX, ECX, EDX, EBX, ESP (original value), EBP, ESI, and EDI (if the current operand-size attribute
 is 32) and AX, CX, DX, BX, SP (original value), BP, SI, and DI (if the operand-size attribute is 16). These instructions
-perform the reverse operation of the POPA/POPAD instructions. The value pushed for the ESP or SP register is
+ perform the reverse operation of the POPA/POPAD instructions. The value pushed for the ESP or SP register is
 its value before prior to pushing the first register (see the “Operation” section below).
 
-The PUSHA (push all) and PUSHAD (push all double) mnemonics reference the same opcode. The PUSHA instruc-
-tion is intended for use when the operand-size attribute is 16 and the PUSHAD instruction for when the operand-
+The PUSHA (push all) and PUSHAD (push all double) mnemonics reference the same opcode. The PUSHA instruction
+ is intended for use when the operand-size attribute is 16 and the PUSHAD instruction for when the operand-
 size attribute is 32. Some assemblers may force the operand size to 16 when PUSHA is used and to 32 when
 PUSHAD is used. Others may treat these mnemonics as synonyms (PUSHA/PUSHAD) and use the current setting
 of the operand-size attribute to determine the size of values to be pushed from the stack, regardless of the
@@ -139,5 +139,5 @@ Same exceptions as in protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
 

@@ -1,4 +1,6 @@
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 <b>VRSQRT28SS</b> — Approximation to the Reciprocal Square Root of Scalar Single-Precision Floating-
+
 Point Value with Less Than 2^-28 Relative Error
 <table>
 	<tr>
@@ -77,8 +79,9 @@ cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14
 ENDFOR;
 DEST[127:32] ← SRC1[127: 32]
 DEST[MAXVL-1:128] ← 0
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 5-39. VRSQRT28SS Special Cases
+#### Table 6-42. VRSQRT28SS Special Cases
 ```java
 <table>
 	<tr>
@@ -133,5 +136,5 @@ Invalid (if SNaN input), Divide-by-zero
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:43</i></p>
 

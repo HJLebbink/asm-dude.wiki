@@ -121,8 +121,8 @@ register and a 64-bit memory location. The instruction cannot be used to transfe
 When the source operand is an XMM register, the low quadword is moved; when the destination operand is an XMM
 register, the quadword is stored to the low quadword of the register, and the high quadword is cleared to all 0s.
 
-In 64-bit mode and if not encoded using VEX/EVEX, use of the REX prefix in the form of REX.R permits this instruc-
-tion to access additional registers (XMM8-XMM15).
+In 64-bit mode and if not encoded using VEX/EVEX, use of the REX prefix in the form of REX.R permits this instruction
+ to access additional registers (XMM8-XMM15).
 
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions will \#UD.
 
@@ -205,5 +205,5 @@ See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without
 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

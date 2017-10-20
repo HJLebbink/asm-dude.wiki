@@ -51,7 +51,7 @@ is a 0.0, an ∞ with the sign of the source value is returned. A denormal sourc
 case of DAZ bit set in MXCSR. Otherwise it is treated correctly (i.e. not as a 0.0). Underflow results are flushed to
 zero only in case of FTZ bit set in MXCSR. Otherwise it will be treated correctly (i.e. correct underflow result is
 written) with the sign of the operand. When a source value is a SNaN or QNaN, the SNaN is converted to a QNaN
-or the source QNaN is returned. See Table 5-24 for special-case input values.
+or the source QNaN is returned. See Table 5-22 for special-case input values.
 
 MXCSR exception flags are not affected by this instruction and floating-point exceptions are not reported.
 
@@ -91,5 +91,5 @@ None
 See Exceptions Type E5.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

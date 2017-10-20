@@ -542,6 +542,9 @@ mnemonics for various test conditions.
 Some languages represent a logical one as an integer with all bits set. This representation can be obtained by
 choosing the logically opposite condition for the SETcc instruction, then decrementing the result. For example, to
 test for overflow, use the SETNO instruction, then decrement the result.
+The reg field of the ModR/M byte is not used for the SETCC instruction and those opcode bits are ignored by the
+processor.
+
 In IA-64 mode, the operand size is fixed at 8 bits. Use of REX prefix enable uniform addressing to additional byte
 registers. Otherwise, this instruction’s operation is the same as in legacy mode and compatibility mode.
 
@@ -606,5 +609,5 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:38</i></p>
 

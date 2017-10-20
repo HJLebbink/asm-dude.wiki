@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -66,7 +66,7 @@ a 32-bit memory location.
 EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal repre-
-sentation). Special cases of input values are listed in Table 5-17.
+sentation). Special cases of input values are listed in Table 5-15.
 
 The formula is:
 GETEXP(x) = floor(log2(|x|))
@@ -76,7 +76,7 @@ Software usage of VGETEXPxx and VGETMANTxx instructions generally involve a comb
 and GETMANT operation (see VGETMANTPD). Thus VGETEXPxx instruction do not require software to handle SIMD
 FP exceptions.
 
-Table 5-17. VGETEXPPS/SS Special Cases
+Table 5-15. VGETEXPPS/SS Special Cases
 <table>
 	<tr>
 		<td><b>Input Operand Result</b></td>
@@ -554,5 +554,5 @@ See Exceptions Type E2.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:40</i></p>
 

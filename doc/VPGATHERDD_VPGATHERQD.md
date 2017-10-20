@@ -87,10 +87,10 @@ correspond to any elements being gathered.  This instruction sets those parts to
 of those registers even if the instruction triggers an exception, and even if the instruction triggers the exception
 before gathering any elements.
 
-VEX.128 version: For dword indices, the instruction will gather four dword values.  For qword indices, the instruc-
-tion will gather two values and zeroes the upper 64 bits of the destination.
-VEX.256 version: For dword indices, the instruction will gather eight dword values.  For qword indices, the instruc-
-tion will gather four values and zeroes the upper 128 bits of the destination.
+VEX.128 version: For dword indices, the instruction will gather four dword values.  For qword indices, the instruction
+ will gather two values and zeroes the upper 64 bits of the destination.
+VEX.256 version: For dword indices, the instruction will gather eight dword values.  For qword indices, the instruction
+ will gather four values and zeroes the upper 128 bits of the destination.
 
 Note that:
 
@@ -243,5 +243,5 @@ None
 See Exceptions Type 12.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

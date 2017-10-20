@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -108,9 +108,9 @@ Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
 Figure 5-29.  Imm8 Controls for VRNDSCALEPD/SD/PS/SS
 
-Handling of special case of input values are listed in Table 5-31.
+Handling of special case of input values are listed in Table 5-25.
 
-Table 5-31. VRNDSCALEPD/SD/PS/SS Special Cases
+Table 5-25. VRNDSCALEPD/SD/PS/SS Special Cases
 <table>
 	<tr>
 		<td><b></b></td>
@@ -210,5 +210,5 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
 

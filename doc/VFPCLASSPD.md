@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>NA</td>
@@ -61,7 +61,7 @@ together to form the final boolean result for the input element. The result of e
 cleared.
 
 The classification categories specified by imm8 are shown in Figure 5-13. The classification test for each category
-is listed in Table 5-15.
+is listed in Table 5-13.
 <table>
 	<tr>
 		<td colspan=10 rowspan=3><b>7 SNaN 6 5 4 3 2 1 Neg. Finite Denormal Neg. INF +INF Neg. 0 +0 0 QNaN</b></td>
@@ -82,7 +82,7 @@ is listed in Table 5-15.
 
 Figure 5-13.  Imm8 Byte Specifier of Special Case FP Values for VFPCLASSPD/SD/PS/SS
 
-Table 5-15. Classifier Operations for VFPCLASSPD/SD/PS/SS
+Table 5-13. Classifier Operations for VFPCLASSPD/SD/PS/SS
 <table>
 	<tr>
 		<td><b>Bits</b></td>
@@ -192,5 +192,5 @@ See Exceptions Type E4
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:40</i></p>
 

@@ -58,8 +58,8 @@
 Doubles the size of the operand in register AX, EAX, or RAX (depending on the operand size) by means of sign
 extension and stores the result in registers DX:AX, EDX:EAX, or RDX:RAX, respectively. The CWD instruction
 copies the sign (bit 15) of the value in the AX register into every bit position in the DX register. The CDQ instruction
-copies the sign (bit 31) of the value in the EAX register into every bit position in the EDX register. The CQO instruc-
-tion (available in 64-bit mode only) copies the sign (bit 63) of the value in the RAX register into every bit position
+copies the sign (bit 31) of the value in the EAX register into every bit position in the EDX register. The CQO instruction
+ (available in 64-bit mode only) copies the sign (bit 63) of the value in the RAX register into every bit position
 in the RDX register.
 
 The CWD instruction can be used to produce a doubleword dividend from a word before word division. The CDQ
@@ -97,5 +97,5 @@ None
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
 

@@ -113,8 +113,8 @@ doublewords), but they do not have to specify the correct location. The location
 operands are always specified by the DS:(E)SI and ES:(E)DI registers, which must be loaded correctly before the
 move string instruction is executed.
 
-The no-operands form provides “short forms” of the byte, word, and doubleword versions of the MOVS instruc-
-tions. Here also DS:(E)SI and ES:(E)DI are assumed to be the source and destination operands, respectively. The
+The no-operands form provides “short forms” of the byte, word, and doubleword versions of the MOVS instructions
+. Here also DS:(E)SI and ES:(E)DI are assumed to be the source and destination operands, respectively. The
 size of the source and destination operands is selected with the mnemonic: MOVSB (byte move), MOVSW (word
 move), or MOVSD (doubleword move).
 
@@ -270,5 +270,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

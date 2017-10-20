@@ -84,8 +84,8 @@ This instruction can be suspended by an exception if at least one element is alr
 is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
 register and the mask register (k1) are partially updated; those elements that have been gathered are placed into
 the destination register and have their mask bits set to zero. If any traps or interrupts are pending from already
-gathered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruc-
-tion breakpoint is not re-triggered when the instruction is continued.
+gathered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction
+ breakpoint is not re-triggered when the instruction is continued.
 
 If the data element size is less than the index element size, the higher part of the destination register and the mask
 register do not correspond to any elements being gathered. This instruction sets those higher parts to zero. It may
@@ -184,5 +184,5 @@ None
 See Exceptions Type E12.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

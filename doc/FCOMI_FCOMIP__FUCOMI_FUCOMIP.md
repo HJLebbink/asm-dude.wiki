@@ -81,8 +81,8 @@ Table 3-22.  FCOMI/FCOMIP/ FUCOMI/FUCOMIP Results
 \*\* Flags not set if unmasked invalid-arithmetic-operand (\#IA) exception is generated.
 
 An unordered comparison checks the class of the numbers being compared (see “FXAM—Examine Floating-Point”
-in this chapter). The FUCOMI/FUCOMIP instructions perform the same operations as the FCOMI/FCOMIP instruc-
-tions. The only difference is that the FUCOMI/FUCOMIP instructions raise the invalid-arithmetic-operand exception
+in this chapter). The FUCOMI/FUCOMIP instructions perform the same operations as the FCOMI/FCOMIP instructions
+. The only difference is that the FUCOMI/FUCOMIP instructions raise the invalid-arithmetic-operand exception
 (\#IA) only when either or both operands are an SNaN or are in an unsupported format; QNaNs cause the condition
 code flags to be set to unordered, but do not cause an exception to be generated. The FCOMI/FCOMIP instructions
 raise an invalid-operation exception when either or both of the operands are a NaN value of any kind or are in an
@@ -186,5 +186,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
 

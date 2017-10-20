@@ -98,11 +98,19 @@
 	</tr>
 	<tr>
 		<td>REX.W + 8C /r</td>
-		<td>MOV r/m64,Sreg**</td>
+		<td>MOV r16/r32/m16, Sreg** MR</td>
+		<td></td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Move zero extended 16-bit segment register to r16/r32/r64/m16.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 8C /r</td>
+		<td>MOV r64/m16, Sreg**</td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Move zero extended 16-bit segment register to r/m64.</td>
+		<td>Move zero extended 16-bit segment register to r64/m16.</td>
 	</tr>
 	<tr>
 		<td>8E /r</td>
@@ -857,5 +865,5 @@ If the REX.R prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
 

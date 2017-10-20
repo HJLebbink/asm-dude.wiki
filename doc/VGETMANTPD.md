@@ -43,7 +43,7 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>Full Vector</td>
+		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>Imm8</td>
@@ -91,7 +91,7 @@ Figure 5-15.
 Each converted DP FP result is encoded according to the sign control, the unbiased exponent k (adding bias) and a
 mantissa normalized to the range specified by interv.
 
-The GetMant() function follows Table 5-18 when dealing with floating-point special numbers.
+The GetMant() function follows Table 5-16 when dealing with floating-point special numbers.
 
 This instruction is writemasked, so only those elements with the corresponding bit set in vector mask register k1
 are computed and stored into the destination. Elements in zmm1 with the corresponding bit clear in k1 retain their
@@ -99,7 +99,7 @@ previous values.
 
 Note: EVEX.vvvv is reserved and must be 1111b; otherwise instructions will \#UD.
 
-Table 5-18. GetMant() Special Float Values Behavior
+Table 5-16. GetMant() Special Float Values Behavior
 <table>
 	<tr>
 		<td><b>Input</b></td>
@@ -270,5 +270,5 @@ See Exceptions Type E2.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:41</i></p>
 

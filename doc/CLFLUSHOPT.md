@@ -44,8 +44,8 @@ linear address specified with the memory operand. If that cache line contains mo
 cache hierarchy, that data is written back to memory. The source operand is a byte memory location.
 
 The availability of CLFLUSHOPT is indicated by the presence of the CPUID feature flag CLFLUSHOPT
-(CPUID.(EAX=7,ECX=0):EBX[bit 23]). The aligned cache line size affected is also indicated with the CPUID instruc-
-tion (bits 8 through 15 of the EBX register when the initial value in the EAX register is 1).
+(CPUID.(EAX=7,ECX=0):EBX[bit 23]). The aligned cache line size affected is also indicated with the CPUID instruction
+ (bits 8 through 15 of the EBX register when the initial value in the EAX register is 1).
 
 The memory attribute of the page containing the affected line has no effect on the behavior of this instruction. It
 should be noted that processors are free to speculatively fetch and cache data from system memory regions
@@ -127,5 +127,5 @@ If the LOCK prefix is used.
 If an instruction prefix F2H or F3H is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (JULY 2017)<br>Generated: 22-aug-2017: 11:37:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:30</i></p>
 
