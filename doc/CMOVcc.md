@@ -667,17 +667,6 @@
 		<td>N.E.</td>
 		<td>Move if parity even (PF=1).</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>0F 4B /r</td>
 		<td>CMOVPO r16, r/m16</td>
@@ -871,5 +860,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:31</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

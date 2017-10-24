@@ -296,17 +296,6 @@
 		<td>Valid</td>
 		<td>Jump near if above or equal (CF=0). Not supported in 64-bit mode.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>0F 83 cd</td>
 		<td>JAE rel32</td>
@@ -539,17 +528,6 @@
 		<td>Valid</td>
 		<td>Jump near if not carry (CF=0).</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>0F 85 cw</td>
 		<td>JNE rel16</td>
@@ -766,17 +744,6 @@
 		<td>Valid</td>
 		<td>Jump near if sign (SF=1). Not supported in 64- bit mode.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>0F 88 cd</td>
 		<td>JS rel32</td>
@@ -922,5 +889,5 @@ If the memory address is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:33</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

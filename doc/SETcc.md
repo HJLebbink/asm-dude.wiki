@@ -320,17 +320,6 @@
 		<td>Valid</td>
 		<td>Set byte if not less or equal (ZF=0 and SF=OF).</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>REX + 0F 9F</td>
 		<td>SETNLE r/m8*</td>
@@ -609,5 +598,5 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:38</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 
