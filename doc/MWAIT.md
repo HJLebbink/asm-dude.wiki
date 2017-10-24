@@ -212,5 +212,5 @@ If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:35</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

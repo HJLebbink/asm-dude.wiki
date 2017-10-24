@@ -54,5 +54,5 @@ If the LOCK prefix is used.
 1. A load instruction is considered to become globally visible when the value to be loaded into its destination register is determined.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:34</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

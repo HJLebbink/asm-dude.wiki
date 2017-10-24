@@ -753,5 +753,5 @@ EVEX-encoded VPUNPCKLDQ/QDQ, see Exceptions Type E4NF.
 EVEX-encoded VPUNPCKLBW/WD, see Exceptions Type E4NF.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

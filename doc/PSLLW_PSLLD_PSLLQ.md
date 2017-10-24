@@ -895,5 +895,5 @@ Syntax with Mem128 tuple type (G in the operand encoding table), see Exceptions 
 Syntax with Full tuple type (F in the operand encoding table), see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:37</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 

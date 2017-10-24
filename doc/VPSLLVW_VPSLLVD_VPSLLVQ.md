@@ -326,5 +326,5 @@ EVEX-encoded VPSLLVD/VPSLLVQ, see Exceptions Type E4.
 EVEX-encoded VPSLLVW, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:42</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
 
