@@ -95,8 +95,8 @@ Different assemblers may use different algorithms based on the size attribute an
 operand.
 
 In 64-bit mode, the instruction’s destination operand is governed by operand size attribute, the default operand
-size is 32 bits. Address calculation is governed by address size attribute, the default address size is 64-bits. In 64-
-bit mode, address size of 16 bits is not encodable. See Table 3-54.
+size is 32 bits. Address calculation is governed by address size attribute, the default address size is 64-bits. In 64-bit
+ mode, address size of 16 bits is not encodable. See Table 3-54.
 
 Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 <table>
@@ -200,5 +200,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

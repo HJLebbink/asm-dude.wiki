@@ -773,5 +773,5 @@ Syntax with Mem128 tuple type (G in the operand encoding table), see Exceptions 
 Syntax with Full tuple type (F in the operand encoding table), see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

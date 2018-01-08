@@ -58,8 +58,8 @@ precision floating-point values in the source operand (the second operand) and s
 floating-point results in the destination operand. The maximum relative error for this approximation is less than 2-
 14.
 
-The source operand can be a ZMM register, a 512-bit memory location, or a 512-bit vector broadcasted from a 64-
-bit memory location. The destination operand is a ZMM register conditionally updated according to the writemask.
+The source operand can be a ZMM register, a 512-bit memory location, or a 512-bit vector broadcasted from a 64-bit
+ memory location. The destination operand is a ZMM register conditionally updated according to the writemask.
 
 The VRCP14PD instruction is not affected by the rounding control bits in the MXCSR register. When a source value
 is a 0.0, an ∞ with the sign of the source value is returned. A denormal source value will be treated as zero only in
@@ -155,5 +155,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

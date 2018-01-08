@@ -825,8 +825,8 @@ BEYOND:
 The JRCXZ, JECXZ and JCXZ instructions differ from other Jcc instructions because they do not check status flags.
 Instead, they check RCX, ECX or CX for 0. The register checked is determined by the address-size attribute. These
 instructions are useful when used at the beginning of a loop that terminates with a conditional loop instruction
-(such as LOOPNE). They can be used to prevent an instruction sequence from entering a loop when RCX, ECX or
-CX is 0. This would cause the loop to execute 264, 232 or 64K times (not zero times).
+(such as LOOPNE). They can be used to prevent an instruction sequence from entering a loop when RCX, ECX or CX
+is 0. This would cause the loop to execute 264, 232 or 64K times (not zero times).
 
 All conditional jumps are converted to code fetches of one or two cache lines, regardless of jump address or cache-
 ability.
@@ -889,5 +889,5 @@ If the memory address is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

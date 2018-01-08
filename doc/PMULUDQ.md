@@ -139,9 +139,9 @@ integers stored in an YMM register.
 
 EVEX encoded version: The input unsigned doubleword integers are taken from the even-numbered elements of
 the source operands. The first source operand is a ZMM/YMM/XMM registers. The second source operand can be an
-ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-
-bit memory location. The destination is a ZMM/YMM/XMM register, and updated according to the writemask at 64-
-bit granularity.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit
+ memory location. The destination is a ZMM/YMM/XMM register, and updated according to the writemask at 64-bit
+ granularity.
 
 ### Operation
 
@@ -218,5 +218,5 @@ Non-EVEX-encoded instruction, see Exceptions Type 4.
 EVEX-encoded instruction, see Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

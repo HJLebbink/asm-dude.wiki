@@ -496,8 +496,8 @@ If the DPL for a conforming-code segment is greater than the CPL.
 If the DPL from a 64-bit call-gate is less than the CPL or than the RPL of the 64-bit call-gate.
 If the upper type field of a 64-bit call gate is not 0x0.
 If the segment selector from a 64-bit call gate is beyond the descriptor table limits.
-If the code segment descriptor pointed to by the selector in the 64-bit gate doesn't have the
-L-bit set and the D-bit clear.
+If the code segment descriptor pointed to by the selector in the 64-bit gate doesn't have the L-
+bit set and the D-bit clear.
 If the segment descriptor for a segment selector from the 64-bit call gate does not indicate it
 is a code segment.
 If the code segment is non-conforming and CPL ≠ DPL.
@@ -514,5 +514,5 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

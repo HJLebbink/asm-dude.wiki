@@ -74,5 +74,5 @@ See Table 22-4, “Exception Conditions for Legacy SIMD/MMX Instructions with FP
 ment,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

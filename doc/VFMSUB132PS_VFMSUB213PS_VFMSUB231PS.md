@@ -166,8 +166,8 @@ packed single-precision floating-point values to the destination operand (first 
 VFMSUB231PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the second
 source to the four, eight or sixteen packed single-precision floating-point values in the third source operand. From
 the infinite precision intermediate result, subtracts the four, eight or sixteen packed single-precision floating-point
-values in the first source operand, performs rounding and stores the resulting four, eight or sixteen packed single-
-precision floating-point values to the destination operand (first source operand).
+values in the first source operand, performs rounding and stores the resulting four, eight or sixteen packed 
+single-precision floating-point values to the destination operand (first source operand).
 
 EVEX encoded versions: The destination operand (also first source operand) and the second source operand are
 ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
@@ -427,5 +427,5 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -94,8 +94,8 @@ The comparison predicate operand is an 8-bit immediate:
  * For instructions encoded using the VEX prefix, bits 4:0 define the type of comparison to be performed (see
 Table 3-1). Bits 5 through 7 of the immediate are reserved.
 
- * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see
-the first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
+ * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see the
+first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
 
 The unordered relationship is true when at least one of the two source operands being compared is a NaN; the
 ordered relationship is true when neither source operand is a NaN.
@@ -303,8 +303,8 @@ Table 3-9. Pseudo-Op and VCMPSS Implementation
 	</tr>
 </table>
 
-Software should ensure VCMPSS is encoded with VEX.L=0. Encoding VCMPSS with VEX.L=1 may encounter unpre-
-dictable behavior across different processor generations.
+Software should ensure VCMPSS is encoded with VEX.L=0. Encoding VCMPSS with VEX.L=1 may encounter 
+unpredictable behavior across different processor generations.
 
 ### Operation
 
@@ -393,5 +393,5 @@ VEX-encoded instructions, see Exceptions Type 3.
 EVEX-encoded instructions, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

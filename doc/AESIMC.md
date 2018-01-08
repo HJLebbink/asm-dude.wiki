@@ -51,7 +51,8 @@ The destination operand is an XMM register. The source operand can be an XMM reg
 Note: the AESIMC instruction should be applied to the expanded AES round keys (except for the first and last round
 key) in order to prepare them for decryption using the “Equivalent Inverse Cipher” (defined in FIPS 197).
 
-128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
+128-bit Legacy SSE version: Bits (MAXVL-1:128) of the corresponding YMM destination register remain
+unchanged.
 
 VEX.128 encoded version: Bits (MAXVL-1:128) of the destination YMM register are zeroed.
 
@@ -86,5 +87,5 @@ See Exceptions Type 4; additionally
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

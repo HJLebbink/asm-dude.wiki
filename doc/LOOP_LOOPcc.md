@@ -71,8 +71,8 @@ Offsets of –128 to +127 are allowed with this instruction.
 
 Some forms of the loop instruction (LOOPcc) also accept the ZF flag as a condition for terminating the loop before
 the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruction
- to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
-flag; the ZF flag is changed by other instructions in the loop.
+to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF flag;
+the ZF flag is changed by other instructions in the loop.
 
 ### Operation
 
@@ -158,5 +158,5 @@ If the offset being jumped to is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

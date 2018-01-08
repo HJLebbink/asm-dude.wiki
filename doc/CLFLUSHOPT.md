@@ -67,9 +67,9 @@ associated with a byte load (and in addition, a CLFLUSHOPT instruction is allowe
 execute-only segment). Like a load, the CLFLUSHOPT instruction sets the A bit but not the D bit in the page tables.
 
 In some implementations, the CLFLUSHOPT instruction may always cause transactional abort with Transactional
-Synchronization Extensions (TSX). The CLFLUSHOPT instruction is not expected to be commonly used inside
-typical transactional regions. However, programmers must not rely on CLFLUSHOPT instruction to force a transac-
-tional abort, since whether they cause transactional abort is implementation dependent.
+Synchronization Extensions (TSX). The CLFLUSHOPT instruction is not expected to be commonly used inside typical
+transactional regions. However, programmers must not rely on CLFLUSHOPT instruction to force a transactional
+abort, since whether they cause transactional abort is implementation dependent.
 
 CLFLUSHOPT operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -127,5 +127,5 @@ If the LOCK prefix is used.
 If an instruction prefix F2H or F3H is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

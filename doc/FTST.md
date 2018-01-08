@@ -18,8 +18,8 @@
 
 
 ### Description
-Compares the value in the ST(0) register with 0.0 and sets the condition code flags C0, C2, and C3 in the FPU
-status word according to the results (see table below).
+Compares the value in the ST(0) register with 0.0 and sets the condition code flags C0, C2, and C3 in the FPU status
+word according to the results (see table below).
 
 Table 3-40.  FTST Results
 <table>
@@ -118,5 +118,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

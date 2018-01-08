@@ -163,7 +163,21 @@ None
 ### Other Exceptions
 
 See Exceptions Type E12NP.
+SGX INSTRUCTION REFERENCES
+
+40.3
+INTEL® SGX SYSTEM LEAF FUNCTION REFERENCE
+
+Leaf functions available with the ENCLS instruction mnemonic are covered in this section. In general, each instruction
+ leaf requires EAX to specify the leaf function index and/or additional implicit registers specifying leaf-specific
+input parameters. An instruction operand encoding table provides details of each implicit register usage and asso-
+ciated input/output semantics.
+
+In many cases, an input parameter specifies an effective address associated with a memory object inside or outside
+the EPC, the memory addressing semantics of these memory objects are also summarized in a separate table.
+
+40-16 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

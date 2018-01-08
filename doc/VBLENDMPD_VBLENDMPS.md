@@ -79,8 +79,8 @@ second operand) with the elements in the second source operand (the third operan
 select control. The blended result is written to the destination register.
 
 The destination and first source operands are ZMM/YMM/XMM registers. The second source operand can be a
-ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-
-bit memory location.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit
+ memory location.
 
 The opmask register is not used as a writemask for this instruction. Instead, the mask is used as an element
 selector: every element of the destination is conditionally selected between first source or second source using the
@@ -158,5 +158,5 @@ None
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -87,15 +87,15 @@ sion is used.
 
 
 ### Description
-Converts a single-precision floating-point value in the source operand (the second operand) to a signed doubleword
-integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand). The
-source operand can be an XMM register or a 32-bit memory location. The destination operand is a general purpose
-register. When the source operand is an XMM register, the single-precision floating-point value is contained in the
-low doubleword of the register.
+Converts a single-precision floating-point value in the source operand (the second operand) to a signed double-
+word integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand).
+The source operand can be an XMM register or a 32-bit memory location. The destination operand is a general
+purpose register. When the source operand is an XMM register, the single-precision floating-point value is
+contained in the low doubleword of the register.
 
-When a conversion is inexact, a truncated (round toward zero) result is returned. If a converted result is larger than
-the maximum signed doubleword integer, the floating-point invalid exception is raised. If this exception is masked,
-the indefinite integer value (80000000H or 80000000_00000000H if operand size is 64 bits) is returned.
+When a conversion is inexact, a truncated (round toward zero) result is returned. If a converted result is larger
+than the maximum signed doubleword integer, the floating-point invalid exception is raised. If this exception is
+masked, the indefinite integer value (80000000H or 80000000_00000000H if operand size is 64 bits) is returned.
 
 Legacy SSE instructions: In 64-bit mode, Use of the REX.W prefix promotes the instruction to 64-bit operation. See
 the summary chart at the beginning of this section for encoding data and limits.
@@ -139,5 +139,5 @@ If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

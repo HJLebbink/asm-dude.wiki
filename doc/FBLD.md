@@ -9,7 +9,7 @@
 	</tr>
 	<tr>
 		<td>DF /4</td>
-		<td>FBLD m80dec</td>
+		<td>FBLD m80bcd</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Convert BCD value to floating-point and push onto the FPU stack.</td>
@@ -110,5 +110,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

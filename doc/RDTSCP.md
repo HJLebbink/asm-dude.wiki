@@ -53,8 +53,16 @@ The time stamp disable (TSD) flag in register CR4 restricts the use of the RDTSC
 flag is clear, the RDTSCP instruction can be executed at any privilege level; when the flag is set, the instruction can
 only be executed at privilege level 0.
 
-The RDTSCP instruction waits until all previous instructions have been executed before reading the counter.
-However, subsequent instructions may begin execution before the read operation is performed.
+The RDTSCP instruction is not a serializing instruction, but it does wait until all previous instructions have executed
+and all previous loads are globally visible.1 But it does not wait for previous stores to be globally visible, and subse-
+quent instructions may begin execution before the read operation is performed. The following items may guide
+software seeking to order executions of RDTSCP:
+
+ * If software requires RDTSCP to be executed only after all previous stores are globally visible, it can execute
+MFENCE immediately before RDTSCP.
+
+ * If software requires RDTSCP to be executed prior to execution of any subsequent instruction (including any
+memory accesses), it can execute LFENCE immediately after RDTSCP.
 
 See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 25 of the Intel® 64 and IA-32 Archi-
 tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
@@ -75,8 +83,9 @@ FI;
 
 None.
 
-### Protected Mode Exceptions
+1. A load is considered to become globally visible when the value to be loaded is determined.
 
+### Protected Mode Exceptions
 <p>#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
 <p>#UD
@@ -90,6 +99,7 @@ If the LOCK prefix is used.
 If CPUID.80000001H:EDX.RDTSCP[bit 27] = 0.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If the TSD flag in register CR4 is set.
 <p>#UD
@@ -105,5 +115,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -407,9 +407,9 @@ IF SS is loaded
         IF segment selector is NULL
             THEN #GP(0); FI;
         IF segment selector index is outside descriptor table limits 
-        or segment selector's RPL ≠ CPL
-        or segment is not a writable data segment
-        or DPL ≠ CPL
+        OR segment selector's RPL ≠ CPL
+        OR segment is not a writable data segment
+        OR DPL ≠ CPL
             THEN #GP(selector); FI;
         IF segment not marked present 
             THEN #SS(selector); 
@@ -420,9 +420,8 @@ FI;
 IF DS, ES, FS, or GS is loaded with non-NULL selector
 THEN
     IF segment selector index is outside descriptor table limits
-    or segment is not a data or readable code segment
-    or ((segment is a data or nonconforming code segment)
-    or ((RPL > DPL) and (CPL > DPL))
+    OR segment is not a data or readable code segment
+    OR ((segment is a data or nonconforming code segment) AND ((RPL > DPL) or (CPL > DPL)))
         THEN #GP(selector); FI;
     IF segment not marked present
         THEN #NP(selector);
@@ -455,7 +454,7 @@ non-writable data segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is not a data or
 readable code segment.
 If the DS, ES, FS, or GS register is being loaded and the segment pointed to is a data or
-nonconforming code segment, but both the RPL and the CPL are greater than the DPL.
+nonconforming code segment, and either the RPL or the CPL is greater than the DPL.
 <p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
 <p>#SS(selector)
@@ -865,5 +864,5 @@ If the REX.R prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

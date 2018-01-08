@@ -58,8 +58,8 @@
 Locates a byte entry in a table in memory, using the contents of the AL register as a table index, then copies the
 contents of the table entry back into the AL register. The index in the AL register is treated as an unsigned integer.
 The XLAT and XLATB instructions get the base address of the table in memory from either the DS:EBX or the DS:BX
-registers (depending on the address-size attribute of the instruction, 32 or 16, respectively). (The DS segment
-may be overridden with a segment override prefix.)
+registers (depending on the address-size attribute of the instruction, 32 or 16, respectively). (The DS segment may
+be overridden with a segment override prefix.)
 
 At the assembly-code level, two forms of this instruction are allowed: the “explicit-operand” form and the “no-
 operand” form. The explicit-operand form (specified with the XLAT mnemonic) allows the base address of the table
@@ -139,5 +139,5 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

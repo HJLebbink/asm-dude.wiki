@@ -544,7 +544,7 @@ VPADDQ __m256i _mm256_add_epi64 ( __m256i a, __m256i b);
 PADDB __m64 _mm_add_pi8(__m64 m1, __m64 m2)
 PADDW __m64 _mm_add_pi16(__m64 m1, __m64 m2)
 PADDD __m64 _mm_add_pi32(__m64 m1, __m64 m2)
-PADDQ __m64 _mm_add_pi64(__m64 m1, __m64 m2)
+PADDQ __m64 _mm_add_si64(__m64 m1, __m64 m2)
 ```
 ### SIMD Floating-Point Exceptions
 None
@@ -558,5 +558,5 @@ EVEX-encoded VPADDD/Q, see Exceptions Type E4.
 EVEX-encoded VPADDB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

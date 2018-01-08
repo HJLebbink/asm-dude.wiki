@@ -69,7 +69,8 @@ all mappings—including global translations—associated with any PCID.
 
  *  All-context invalidation: If the INVPCID type is 3, the logical processor invalidates all mappings—except global
 
-translations—associated with any PCID. In some case, the instruction may invalidate global translations as well.
+translations—associated with any PCID. In some case, the instruction may invalidate global translations as
+well.
 
 The INVPCID descriptor comprises 128 bits and consists of a PCID and a linear address as shown in Figure 3-24.
 For INVPCID type 0, the processor uses the full 64 bits of the linear address even outside 64-bit mode; the linear
@@ -188,5 +189,5 @@ If the LOCK prefix is used.
 If CPUID.(EAX=07H, ECX=0H):EBX.INVPCID (bit 10) = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

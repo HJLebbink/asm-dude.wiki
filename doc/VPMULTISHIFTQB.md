@@ -61,9 +61,9 @@ writemask k1.
 
 Only the low 6 bits of each control byte are used to select an 8-bit slot to extract the output byte from the qword
 data in the second source operand. The starting bit of the 8-bit slot can be unaligned relative to any byte boundary
-and is left-shifted from the beginning of the input qword source by the amount specified in the low 6-bit of the
-control byte. If the 8-bit slot would exceed the qword boundary, the out-of-bound portion of the 8-bit slot is
-wrapped back to start from bit 0 of the input qword element.
+and is extracted from the input qword source at the location specified in the low 6-bit of the control byte. If the 8-
+bit slot would exceed the qword boundary, the out-of-bound portion of the 8-bit slot is wrapped back to start from
+bit 0 of the input qword element.
 
 The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
 ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location
@@ -89,9 +89,9 @@ FOR i ← 0 TO KL-1
             res.bit[k] ← tcur.bit[ (ctrl+k) mod 64 ];
         ENDFOR
         IF k1[i*8+j] or no writemask THEN
-            dst.qword[i].byte[j] ← res;
+            DEST.qword[i].byte[j] ← res;
         ELSE IF zeroing-masking THEN
-            dst.qword[i].byte[j] ← 0;
+            DEST.qword[i].byte[j] ← 0;
     ENDFOR
 ENDFOR
 DEST.qword[MAX_VL-1:VL] ← 0;
@@ -118,5 +118,5 @@ See Exceptions Type E4NF.
 VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -101,10 +101,10 @@ broadcasted from a 32-bit memory location. The destination operand (first operan
 Comparison results are written to the destination operand under the writemask k2. Each comparison result is a
 single mask bit of 1 (comparison true) or 0 (comparison false).
 
-VEX.256 encoded version: The first source operand (second operand) is a YMM register. The second source operand
-(third operand) can be a YMM register or a 256-bit memory location. The destination operand (first operand) is a
-YMM register. Eight comparisons are performed with results written to the destination operand. The result of each
-comparison is a doubleword mask of all 1s (comparison true) or all 0s (comparison false).
+VEX.256 encoded version: The first source operand (second operand) is a YMM register. The second source
+operand (third operand) can be a YMM register or a 256-bit memory location. The destination operand (first
+operand) is a YMM register. Eight comparisons are performed with results written to the destination operand. The
+result of each comparison is a doubleword mask of all 1s (comparison true) or all 0s (comparison false).
 
 128-bit Legacy SSE version: The first source and destination operand (first operand) is an XMM register. The
 second source operand (second operand) can be an XMM register or 128-bit memory location. Bits (MAXVL-1:128)
@@ -121,8 +121,8 @@ The comparison predicate operand is an 8-bit immediate:
  * For instructions encoded using the VEX prefix and EVEX prefix, bits 4:0 define the type of comparison to be
 performed (see Table 3-1). Bits 5 through 7 of the immediate are reserved.
 
- * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see
-the first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
+ * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see the
+first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
 
 The unordered relationship is true when at least one of the two source operands being compared is a NaN; the
 ordered relationship is true when neither source operand is a NaN.
@@ -191,11 +191,11 @@ the correct destination register and that the source operand is left intact.)
 
 Processors with “CPUID.1H:ECX.AVX =1” implement the full complement of 32 predicates shown in Table 3-5, soft-
 ware emulation is no longer needed. Compilers and assemblers may implement the following three-operand
-pseudo-ops in addition to the four-operand VCMPPS instruction. See Table 3-5, where the notation of reg1 and
-reg2 represent either XMM registers or YMM registers. Compiler should treat reserved Imm8 values as illegal
-syntax. Alternately, intrinsics can map the pseudo-ops to pre-defined constants to support a simpler intrinsic inter-
-face. Compilers and assemblers may implement three-operand pseudo-ops for EVEX encoded VCMPPS instructions
-in a similar fashion by extending the syntax listed in Table 3-5.
+pseudo-ops in addition to the four-operand VCMPPS instruction. See Table 3-5, where the notation of reg1 and reg2
+represent either XMM registers or YMM registers. Compiler should treat reserved Imm8 values as illegal syntax.
+Alternately, intrinsics can map the pseudo-ops to pre-defined constants to support a simpler intrinsic interface.
+Compilers and assemblers may implement three-operand pseudo-ops for EVEX encoded VCMPPS instructions in a
+similar fashion by extending the syntax listed in Table 3-5.
 
 :
 Table 3-5. Pseudo-Op and VCMPPS Implementation
@@ -484,5 +484,5 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

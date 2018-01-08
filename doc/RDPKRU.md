@@ -69,7 +69,7 @@ uint32_t _rdpkru_u32(void);
 ```
 ### Protected Mode Exceptions
 
-If ECX ≠ 0
+If ECX ≠ 0.
 <p>#GP(0)
 <p>#UD
 If the LOCK prefix is used.
@@ -91,5 +91,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -312,9 +312,9 @@ address of the descriptor is non-canonical, the segment is neither a data nor a 
 segment, or the segment is a data or nonconforming-code segment and both RPL and CPL are
 greater than DPL.
 If the SS register is being loaded and any of the following is true: the segment selector index
-is not within the descriptor table limits, the memory address of the descriptor is non-canon-
-ical, the segment selector RPL is not equal to CPL, the segment is a nonwritable data segment,
-or DPL is not equal to CPL.
+is not within the descriptor table limits, the memory address of the descriptor is non-canonical,
+the segment selector RPL is not equal to CPL, the segment is a nonwritable data segment, or
+DPL is not equal to CPL.
 <p>#SS(0)
 If a memory operand effective address is non-canonical
 <p>#SS(Selector)
@@ -332,5 +332,5 @@ If source operand is not a memory location.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

@@ -1,27 +1,24 @@
 <b>XSAVE</b> — Save Processor Extended States
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode / Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F AE /4</td>
-		<td>XSAVE mem</td>
+		<td>NP 0F AE /4 XSAVE mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>V/V</td>
+		<td>XSAVE</td>
 		<td>Save state components specified by EDX:EAX to mem.</td>
 	</tr>
 	<tr>
-		<td>NP REX.W + 0F AE /4</td>
-		<td>XSAVE64 mem</td>
+		<td>NP REX.W + 0F AE /4 XSAVE64 mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>V/N.E.</td>
+		<td>XSAVE</td>
 		<td>Save state components specified by EDX:EAX to mem.</td>
 	</tr>
 </table>
@@ -90,9 +87,9 @@ IF RFBM[0] = 1
     THEN store x87 state into legacy region of XSAVE area;
 FI;
 IF RFBM[1] = 1
-    THEN store XMM registers into legacy region of XSAVE area; // this step does not save MXCSR or MXCSR_MASK
 1. An exception is made for MXCSR and MXCSR_MASK, which belong to state component 1 — SSE. XSAVE saves these values to mem-
     ory if either RFBM[1] or RFBM[2] is 1.
+    THEN store XMM registers into legacy region of XSAVE area; // this step does not save MXCSR or MXCSR_MASK
 FI;
 IF RFBM[1] = 1 OR RFBM[2] = 1
     THEN store MXCSR and MXCSR_MASK into legacy region of XSAVE area;
@@ -131,7 +128,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -153,10 +150,10 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
-
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -176,7 +173,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -186,5 +183,5 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

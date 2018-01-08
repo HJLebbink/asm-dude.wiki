@@ -59,8 +59,8 @@ written to the destination operand (the first operand) using writemask k1. The n
 interv (imm8[1:0]) and the sign control (sc) is specified by bits 3:2 of the immediate byte.
 
 The destination operand is a ZMM/YMM/XMM register updated under the writemask. The source operand can be a
-ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector broadcasted from a 64-
-bit memory location.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector broadcasted from a 64-bit
+ memory location.
 <table>
 	<tr>
 		<td colspan=5 rowspan=3><b>7 6 5 4 3 2 1 0 imm8 Must Be Zero Sign Control (SC) Normaiization Interval Imm8[3:2] = 00b : sign(SRC) Imm8[3:2] = 01b : 0 Imm8[3] = 1b : qNan_Indefinite if sign(SRC) != 0, regardless of imm8[2]. Imm8[1:0] = 00b : Interval is [ 1, 2) Imm8[1:0] = 01b : Interval is [1/2, 2) Imm8[1:0] = 10b : Interval is [ 1/2, 1) Imm8[1:0] = 11b : Interval is [3/4, 3/2)</b></td>
@@ -270,5 +270,5 @@ See Exceptions Type E2.
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

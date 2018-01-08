@@ -86,8 +86,8 @@ of the destination register are zeroed.
 
 EVEX version: The low doubleword element of the destination is updated according to the writemask.
 
-Software should ensure VDIVSS is encoded with VEX.L=0. Encoding VDIVSS with VEX.L=1 may encounter unpre-
-dictable behavior across different processor generations.
+Software should ensure VDIVSS is encoded with VEX.L=0. Encoding VDIVSS with VEX.L=1 may encounter 
+unpredictable behavior across different processor generations.
 
 ### Operation
 
@@ -145,5 +145,5 @@ VEX-encoded instructions, see Exceptions Type 3.
 EVEX-encoded instructions, see Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

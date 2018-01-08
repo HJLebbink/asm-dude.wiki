@@ -48,8 +48,8 @@ Sets all the lower bits of the destination operand to “1” up to and includin
 operand. If source operand is zero, BLSMSK sets all bits of the destination operand to 1 and also sets CF to 1.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
-64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
-attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
+64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
+to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
@@ -87,5 +87,5 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

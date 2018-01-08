@@ -1,27 +1,24 @@
 <b>XRSTOR</b> — Restore Processor Extended States
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode / Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F AE /5</td>
-		<td>XRSTOR mem</td>
+		<td>NP 0F AE /5 XRSTOR mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>V/V</td>
+		<td>XSAVE</td>
 		<td>Restore state components specified by EDX:EAX from mem.</td>
 	</tr>
 	<tr>
-		<td>NP REX.W + 0F AE /5</td>
-		<td>XRSTOR64 mem</td>
+		<td>NP REX.W + 0F AE /5 XRSTOR64 mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>V/N.E.</td>
+		<td>XSAVE</td>
 		<td>Restore state components specified by EDX:EAX from mem.</td>
 	</tr>
 </table>
@@ -48,9 +45,9 @@
 
 ### Description
 Performs a full or partial restore of processor state components from the XSAVE area located at the memory
-address specified by the source operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask.
-The specific state components restored correspond to the bits set in the requested-feature bitmap (RFBM), which
-is the logical-AND of EDX:EAX and XCR0.
+address specified by the source operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask. The
+specific state components restored correspond to the bits set in the requested-feature bitmap (RFBM), which is the
+logical-AND of EDX:EAX and XCR0.
 
 The format of the XSAVE area is detailed in Section 13.4, “XSAVE Area,” of Intel® 64 and IA-32 Architectures Soft-
 ware Developer’s Manual, Volume 1.
@@ -89,14 +86,15 @@ See Section 13.6, “Processor Tracking of XSAVE-Managed State,” of Intel® 64
 Developer’s Manual, Volume 1 for discussion of the bitmaps XINUSE and XMODIFIED and of the quantity
 XRSTOR_INFO.
 
+1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory,
+even though MXCSR is part of state component 1 — SSE. The compacted form of XRSTOR does not make this exception.
+
 ### Operation
 
 ```java
 RFBM ← XCR0 AND EDX:EAX;
                             /* bitwise logical AND */
 COMPMASK ← XCOMP_BV field from XSAVE header;
-1. There is an exception if RFBM[1] = 0 and RFBM[2] = 1. In this case, the standard form of XRSTOR will load MXCSR from memory, 
-    even though MXCSR is part of state component 1 — SSE. The compacted form of XRSTOR does not make this exception.
 RSTORMASK ← XSTATE_BV field from XSAVE header;
 IF COMPMASK[63] = 0
     THEN
@@ -232,7 +230,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -300,7 +298,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -310,5 +308,5 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

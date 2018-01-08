@@ -41,8 +41,8 @@
 ### Description
 Extracts the biased exponent from the normalized SP FP representation of the low doubleword data element of the
 source operand (the third operand) as unbiased signed integer value, or convert the denormal representation of
-input data to unbiased negative integer values. The integer value of the unbiased exponent is converted to single-
-precision FP value and written to the destination operand (the first operand) as SP FP numbers. Bits (127:32) of the
+input data to unbiased negative integer values. The integer value of the unbiased exponent is converted to 
+single-precision FP value and written to the destination operand (the first operand) as SP FP numbers. Bits (127:32) of the
 XMM register destination are copied from corresponding bits in the first source operand.
 
 The destination must be a XMM register, the source operand can be a XMM register or a float32 memory location.
@@ -100,5 +100,5 @@ Invalid, Denormal
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

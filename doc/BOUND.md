@@ -58,8 +58,8 @@ saved return instruction pointer points to the BOUND instruction.
 
 The bounds limit data structure (two words or doublewords containing the lower and upper limits of the array) is
 usually placed just before the array itself, making the limits addressable via a constant offset from the beginning of
-the array. Because the address of the array already will be present in a register, this practice avoids extra bus cycles
-to obtain the effective address of the array bounds.
+the array. Because the address of the array already will be present in a register, this practice avoids extra bus
+cycles to obtain the effective address of the array bounds.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
 
@@ -136,5 +136,5 @@ Same exceptions as in protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

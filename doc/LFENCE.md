@@ -53,10 +53,10 @@ data is weakly ordered varies among applications and may be unknown to the produ
 instruction provides a performance-efficient way of ensuring load ordering between routines that produce weakly-
 ordered results and routines that consume that data.
 
-Processors are free to fetch and cache data speculatively from regions of system memory that use the WB, WC, and
-WT memory types. This speculative fetching can occur at any time and is not tied to instruction execution. Thus, it
-is not ordered with respect to executions of the LFENCE instruction; data can be brought into the caches specula-
-tively just before, during, or after the execution of an LFENCE instruction.
+Processors are free to fetch and cache data speculatively from regions of system memory that use the WB, WC,
+and WT memory types. This speculative fetching can occur at any time and is not tied to instruction execution.
+Thus, it is not ordered with respect to executions of the LFENCE instruction; data can be brought into the caches
+speculatively just before, during, or after the execution of an LFENCE instruction.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -78,5 +78,5 @@ If CPUID.01H:EDX.SSE2[bit 26] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

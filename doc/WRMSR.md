@@ -51,9 +51,9 @@ exception \#GP(0) is generated. Specifying a reserved or unimplemented MSR addre
 general protection exception. The processor will also generate a general protection exception if software attempts
 to write to bits in a reserved MSR.
 
-When the WRMSR instruction is used to write to an MTRR, the TLBs are invalidated. This includes global entries
-(see “Translation Lookaside Buffers (TLBs)” in Chapter 3 of the Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 3A).
+When the WRMSR instruction is used to write to an MTRR, the TLBs are invalidated. This includes global entries (see
+“Translation Lookaside Buffers (TLBs)” in Chapter 3 of the Intel® 64 and IA-32 Architectures Software Developer’s
+Manual, Volume 3A).
 
 MSRs control functions for testability, execution tracing, performance-monitoring and machine check errors.
 Chapter 2, “Model-Specific Registers (MSRs)” of the Intel® 64 and IA-32 Architectures Software Developer’s
@@ -117,5 +117,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

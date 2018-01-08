@@ -158,9 +158,9 @@ DEST[MAXVL-1:512] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VMOVNTDQA __m512i _mm512_stream_load_si512(void * p);
-MOVNTDQA __m128i _mm_stream_load_si128 (__m128i *p);
-VMOVNTDQA __m256i _mm_stream_load_si256 (__m256i *p);
+VMOVNTDQA __m512i _mm512_stream_load_si512(__m512i const* p);
+MOVNTDQA __m128i _mm_stream_load_si128 (const __m128i *p);
+VMOVNTDQA __m256i _mm256_stream_load_si256 (__m256i const* p);
 ```
 ### SIMD Floating-Point Exceptions
 
@@ -174,5 +174,5 @@ EVEX-encoded instruction, see Exceptions Type E1NF.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

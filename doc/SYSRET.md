@@ -86,17 +86,19 @@ canonical. The OS can address this possibility using one or more of the followin
 
 — Using the IST mechanism for gate 13 (\#GP) in the IDT.
 
+1. Regardless of the value of R11, the RF and VM flags are always 0 in RFLAGS after execution of SYSRET. In addition, all reserved bits
+in RFLAGS retain the fixed values.
+
 ### Operation
 
 ```java
 IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
 (* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
     THEN #UD; FI;
-IF (CPL ≠ 0) OR (RCX is not canonical) THEN #GP(0); FI;
-1. Regardless of the value of R11, the RF and VM flags are always 0 in RFLAGS after execution of SYSRET. In addition, all reserved bits 
-    in RFLAGS retain the fixed values.
+IF (CPL ≠ 0) THEN #GP(0); FI;
 IF (operand size is 64-bit) 
     THEN (* Return to 64-Bit Mode *)
+        IF (RCX is not canonical) THEN #GP(0);
         RIP ← RCX;
     ELSE (* Return to Compatibility Mode *)
         RIP ← ECX;
@@ -160,7 +162,6 @@ All.
 The SYSRET instruction is not recognized in protected mode.
 
 ### Real-Address Mode Exceptions
-
 <p>#UD
 The SYSRET instruction is not recognized in real-address mode.
 
@@ -170,6 +171,7 @@ The SYSRET instruction is not recognized in real-address mode.
 The SYSRET instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
+
 <p>#UD
 The SYSRET instruction is not recognized in compatibility mode.
 
@@ -180,8 +182,8 @@ If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
 If CPL ≠ 0.
 <p>#GP(0)
-If RCX contains a non-canonical address.
+If the return is to 64-bit mode and RCX contains a non-canonical address.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

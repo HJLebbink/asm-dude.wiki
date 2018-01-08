@@ -1,27 +1,24 @@
 <b>XRSTORS</b> — Restore Processor Extended States Supervisor
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode / Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F C7 /3</td>
-		<td>XRSTORS mem</td>
+		<td>NP 0F C7 /3 XRSTORS mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>V/V</td>
+		<td>XSS</td>
 		<td>Restore state components specified by EDX:EAX from mem.</td>
 	</tr>
 	<tr>
-		<td>NP REX.W + 0F C7 /3</td>
-		<td>XRSTORS64 mem</td>
+		<td>NP REX.W + 0F C7 /3 XRSTORS64 mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>V/N.E.</td>
+		<td>XSS</td>
 		<td>Restore state components specified by EDX:EAX from mem.</td>
 	</tr>
 </table>
@@ -48,10 +45,10 @@
 
 ### Description
 Performs a full or partial restore of processor state components from the XSAVE area located at the memory
-address specified by the source operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask. The
-specific state components restored correspond to the bits set in the requested-feature bitmap (RFBM), which is the
-logical-AND of EDX:EAX and the logical-OR of XCR0 with the IA32_XSS MSR. XRSTORS may be executed only if
-CPL = 0.
+address specified by the source operand. The implicit EDX:EAX register pair specifies a 64-bit instruction mask.
+The specific state components restored correspond to the bits set in the requested-feature bitmap (RFBM), which
+is the logical-AND of EDX:EAX and the logical-OR of XCR0 with the IA32_XSS MSR. XRSTORS may be executed only
+if CPL = 0.
 
 The format of the XSAVE area is detailed in Section 13.4, “XSAVE Area,” of Intel® 64 and IA-32 Architectures Soft-
 ware Developer’s Manual, Volume 1.
@@ -182,7 +179,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a <p>#GP
 is signaled in its place. In addition, the width of the alignment check may also vary with imple-
@@ -191,7 +188,6 @@ signaled for a 2-byte misalignment, whereas a <p>#GP might be signaled for all o
 ments (4-, 8-, or 16-byte misalignments).
 
 ### Real-Address Mode Exceptions
-
 <p>#GP
 If a memory operand is not aligned on a 64-byte boundary, regardless of segment.
 If any part of the operand lies outside the effective address space from 0 to FFFFH.
@@ -213,6 +209,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -239,7 +236,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -249,5 +246,5 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

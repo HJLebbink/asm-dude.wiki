@@ -39,10 +39,10 @@
 ### Description
 The instruction marks the end of an RTM code region. If this corresponds to the outermost scope (that is, including
 this XEND instruction, the number of XBEGIN instructions is the same as number of XEND instructions), the logical
-processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor
-will rollback all architectural register and memory updates performed during the RTM execution. The logical
-processor will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX
-register is updated to reflect RTM abort information.
+processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor will
+rollback all architectural register and memory updates performed during the RTM execution. The logical processor
+will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX register
+is updated to reflect RTM abort information.
 
 XEND executed outside a transactional region will cause a \#GP (General Protection Fault).
 
@@ -101,5 +101,5 @@ If LOCK or 66H or F2H or F3H prefix is used.
 If RTM_ACTIVE = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

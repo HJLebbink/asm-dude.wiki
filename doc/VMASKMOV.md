@@ -198,10 +198,10 @@ __m256  _mm256_maskload_ps(float const *a, __m256i mask)
 void    _mm256_maskstore_ps(float *a, __m256i mask, __m256 b)
 __m256d _mm256_maskload_pd(double *a, __m256i mask);
 void    _mm256_maskstore_pd(double *a, __m256i mask, __m256d b);
-__m128 _mm128_maskload_ps(float const *a, __m128i mask)
-void    _mm128_maskstore_ps(float *a, __m128i mask, __m128 b)
-__m128d _mm128_maskload_pd(double *a, __m128i mask);
-void    _mm128_maskstore_pd(double *a, __m128i mask, __m128d b);
+__m128 _mm_maskload_ps(float const *a, __m128i mask)
+void    _mm_maskstore_ps(float *a, __m128i mask, __m128 b)
+__m128d _mm_maskload_pd(double const *a, __m128i mask);
+void    _mm_maskstore_pd(double *a, __m128i mask, __m128d b);
 ```
 ### SIMD Floating-Point Exceptions
 None
@@ -214,5 +214,5 @@ additionally
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

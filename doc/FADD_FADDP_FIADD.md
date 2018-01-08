@@ -72,9 +72,9 @@ is always an FPU register; the source operand can be a register or a memory loca
 can be in single-precision or double-precision floating-point format or in word or doubleword integer format.
 
 The no-operand version of the instruction adds the contents of the ST(0) register to the ST(1) register. The one-
-operand version adds the contents of a memory location (either a floating-point or an integer value) to the contents
-of the ST(0) register. The two-operand version, adds the contents of the ST(0) register to the ST(i) register or vice
-versa. The value in ST(0) can be doubled by coding:
+operand version adds the contents of a memory location (either a floating-point or an integer value) to the
+contents of the ST(0) register. The two-operand version, adds the contents of the ST(0) register to the ST(i)
+register or vice versa. The value in ST(0) can be doubled by coding:
 
 FADD ST(0), ST(0);
 The FADDP instructions perform the additional operation of popping the FPU register stack after storing the result.
@@ -257,5 +257,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

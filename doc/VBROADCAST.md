@@ -217,8 +217,8 @@
 VBROADCASTSD/VBROADCASTSS/VBROADCASTF128 load floating-point values as one tuple from the source
 operand (second operand) in memory and broadcast to all elements of the destination operand (first operand).
 
-VEX256-encoded versions: The destination operand is a YMM register. The source operand is either a 32-bit, 64-
-bit, or 128-bit memory location. Register source encodings are reserved and will \#UD. Bits (MAXVL-1:256) of the
+VEX256-encoded versions: The destination operand is a YMM register. The source operand is either a 32-bit, 64-bit
+, or 128-bit memory location. Register source encodings are reserved and will \#UD. Bits (MAXVL-1:256) of the
 destination register are zeroed.
 
 EVEX-encoded versions: The destination operand is a ZMM/YMM/XMM register and updated according to the
@@ -560,11 +560,11 @@ VBROADCASTSS __m512 _mm512_broadcastss_ps( __m128 a);
 VBROADCASTSS __m512 _mm512_mask_broadcastss_ps(__m512 s, __mmask16 k, __m128 a); 
 VBROADCASTSS __m512 _mm512_maskz_broadcastss_ps( __mmask16 k, __m128 a); 
 VBROADCASTSS __m256 _mm256_broadcastss_ps(__m128 a);
-VBROADCASTSS __m256 _mm256_mask_broadcast_ss(__m256 s, __mmask8 k, __m128 a);
-VBROADCASTSS __m256 _mm256_maskz_broadcast_ss( __mmask8 k, __m128 a);
+VBROADCASTSS __m256 _mm256_mask_broadcastss_ps(__m256 s, __mmask8 k, __m128 a);
+VBROADCASTSS __m256 _mm256_maskz_broadcastss_ps( __mmask8 k, __m128 a);
 VBROADCASTSS __m128 _mm_broadcastss_ps(__m128 a);
-VBROADCASTSS __m128 _mm_mask_broadcast_ss(__m128 s, __mmask8 k, __m128 a);
-VBROADCASTSS __m128 _mm_maskz_broadcast_ss( __mmask8 k, __m128 a);
+VBROADCASTSS __m128 _mm_mask_broadcastss_ps(__m128 s, __mmask8 k, __m128 a);
+VBROADCASTSS __m128 _mm_maskz_broadcastss_ps( __mmask8 k, __m128 a);
 VBROADCASTSS __m128 _mm_broadcast_ss(float *a);
 VBROADCASTSS __m256 _mm256_broadcast_ss(float *a);
 VBROADCASTF128 __m256 _mm256_broadcast_ps(__m128 * a);
@@ -581,5 +581,5 @@ If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

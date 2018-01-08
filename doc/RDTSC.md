@@ -55,9 +55,16 @@ The time-stamp counter can also be read with the RDMSR instruction, when executi
 
 The RDTSC instruction is not a serializing instruction. It does not necessarily wait until all previous instructions
 have been executed before reading the counter. Similarly, subsequent instructions may begin execution before the
-read operation is performed. If software requires RDTSC to be executed only after all previous instructions have
-completed locally, it can either use RDTSCP (if the processor supports that instruction) or execute the sequence
-LFENCE;RDTSC.
+read operation is performed. The following items may guide software seeking to order executions of RDTSC:
+
+ * If software requires RDTSC to be executed only after all previous instructions have executed and all previous
+loads are globally visible,1 it can execute LFENCE immediately before RDTSC.
+
+ * If software requires RDTSC to be executed only after all previous instructions have executed and all previous
+loads and stores are globally visible, it can execute the sequence MFENCE;LFENCE immediately before RDTSC.
+
+ * If software requires RDTSC to be executed prior to execution of any subsequent instruction (including any
+memory accesses), it can execute the sequence LFENCE immediately after RDTSC.
 
 This instruction was introduced by the Pentium processor.
 
@@ -78,8 +85,9 @@ FI;
 
 None.
 
-### Protected Mode Exceptions
+1. A load is considered to become globally visible when the value to be loaded is determined.
 
+### Protected Mode Exceptions
 <p>#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
 <p>#UD
@@ -91,6 +99,7 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If the TSD flag in register CR4 is set.
 <p>#UD
@@ -105,5 +114,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

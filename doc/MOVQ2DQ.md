@@ -57,7 +57,7 @@ DEST[127:64] ← 00000000000000000H;
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 MOVQ2DQ:
-__128i _mm_movpi64_pi64 ( __m64 a)
+__128i _mm_movpi64_epi64 ( __m64 a)
 ```
 ### SIMD Floating-Point Exceptions
 
@@ -92,5 +92,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

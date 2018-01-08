@@ -1,12 +1,4 @@
 <b>FMUL / FMULP / FIMUL</b> — Multiply
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>D8 /1</td>
 		<td>FMUL m32fp</td>
@@ -275,5 +267,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 10/20/17 13:38:32</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

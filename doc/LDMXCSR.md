@@ -63,8 +63,8 @@ upon the execution of the next instruction that meets both conditions below:
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-If VLDMXCSR is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause
-an \#UD exception.
+If VLDMXCSR is encoded with VEX.L= 1, an attempt to execute the instruction encoded with VEX.L= 1 will cause an
+\#UD exception.
 
 Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
@@ -90,5 +90,5 @@ For an attempt to set reserved bits in MXCSR.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

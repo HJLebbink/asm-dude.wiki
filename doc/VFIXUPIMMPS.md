@@ -62,8 +62,8 @@ the first source operand and the preserved element in the first operand are comb
 destination operand (the first operand).
 
 The destination and the first source operands are ZMM/YMM/XMM registers. The second source operand can be a
-ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-
-bit memory location.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit
+ memory location.
 
 The two-level look-up table perform a fix-up of each SP FP input data in the first source operand by decoding the
 input data encoding into 8 token types. A response table is defined for each token type that converts the input
@@ -209,5 +209,5 @@ Zero, Invalid
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

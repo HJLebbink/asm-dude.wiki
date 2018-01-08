@@ -76,36 +76,36 @@ memory operand, and updates the lower half of the destination register. The uppe
  register are zero’ed with qword indices.
 
 This instruction can be suspended by an exception if at least one element is already gathered (i.e., if the exception
-is triggered by an element other than the rightmost one with its mask bit set).  When this happens, the destination
+is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
 register and the mask operand are partially updated; those elements that have been gathered are placed into the
-destination register and have their mask bits set to zero.  If any traps or interrupts are pending from already gath-
+destination register and have their mask bits set to zero. If any traps or interrupts are pending from already gath-
 ered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction
 breakpoint is not re-triggered when the instruction is continued.
 
 If the data size and index size are different, part of the destination register and part of the mask register do not
-correspond to any elements being gathered.  This instruction sets those parts to zero.  It may do this to one or both
+correspond to any elements being gathered. This instruction sets those parts to zero. It may do this to one or both
 of those registers even if the instruction triggers an exception, and even if the instruction triggers the exception
 before gathering any elements.
 
-VEX.128 version: For dword indices, the instruction will gather four dword values.  For qword indices, the instruction
- will gather two values and zeroes the upper 64 bits of the destination.
-VEX.256 version: For dword indices, the instruction will gather eight dword values.  For qword indices, the instruction
- will gather four values and zeroes the upper 128 bits of the destination.
+VEX.128 version: For dword indices, the instruction will gather four dword values. For qword indices, the instruction
+ will gather two values and zero the upper 64 bits of the destination.
+VEX.256 version: For dword indices, the instruction will gather eight dword values. For qword indices, the instruction
+ will gather four values and zero the upper 128 bits of the destination.
 
 Note that:
 
  * If any pair of the index, mask, or destination registers are the same, this instruction results a UD fault.
 
- * The values may be read from memory in any order.  Memory ordering with other instructions follows the Intel-
+ * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-
 64 memory-ordering model.
 
- * Faults are delivered in a right-to-left manner.  That is, if a fault is triggered by an element and delivered, all
-elements closer to the LSB of the destination will be completed (and non-faulting).  Individual elements closer
-to the MSB may or may not be completed.  If a given element triggers multiple faults, they are delivered in the
+ * Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
+elements closer to the LSB of the destination will be completed (and non-faulting). Individual elements closer
+to the MSB may or may not be completed. If a given element triggers multiple faults, they are delivered in the
 conventional order.
 
  * Elements may be gathered in any order, but faults must be delivered in a right-to-left order; thus, elements to
-the left of a faulting one may be gathered before the fault is delivered.  A given implementation of this
+the left of a faulting one may be gathered before the fault is delivered. A given implementation of this
 instruction is repeatable - given the same input values and architectural state, the same set of elements to the
 left of the faulting one will be gathered.
 
@@ -120,7 +120,7 @@ is implementation specific, and some implementations may use loads larger than t
 elements an indeterminate number of times.
 
  * The scaled index may require more bits to represent than the address bits used by the processor (e.g., in 32-
-bit mode, if the scale is greater than one).  In this case, the most significant bits beyond the number of address
+bit mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address
 bits are ignored.
 
 ### Operation
@@ -153,7 +153,7 @@ FOR j← 0 to 3
     MASK[i +31:i] ← 0;
 ENDFOR
 DEST[MAXVL-1:128] ← 0;
-(non-masked elements of the mask register have the content of respective element  cleared)
+(non-masked elements of the mask register have the content of respective element cleared)
 ```
 #### VPGATHERQD (VEX.128 version)
 ```java
@@ -177,7 +177,7 @@ FOR j← 0 to 1
 ENDFOR
 MASK[127:64] ← 0;
 DEST[MAXVL-1:64] ← 0;
-(non-masked elements of the mask register have the content of respective element  cleared)
+(non-masked elements of the mask register have the content of respective element cleared)
 ```
 #### VPGATHERDD (VEX.256 version)
 ```java
@@ -220,7 +220,7 @@ FOR j← 0 to 3
 ENDFOR
 MASK[MAXVL-1:128] ← 0;
 DEST[MAXVL-1:128] ← 0;
-(non-masked elements of the mask register have the content of respective element  cleared)
+(non-masked elements of the mask register have the content of respective element cleared)
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -243,5 +243,5 @@ None
 See Exceptions Type 12.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

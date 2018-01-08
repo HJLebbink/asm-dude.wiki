@@ -484,9 +484,9 @@ PTWRITE - Write Data to a Processor Trace Packet
 ### Description
 This instruction reads data in the source operand and sends it to the Intel Processor Trace hardware to be encoded
 in a PTW packet if TriggerEn, ContextEn, FilterEn, and PTWEn are all set to 1. For more details on these values, see
-Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, Section 35.2.3, “Power Event
-Tracing”. The size of data is 64-bit if using REX.W in 64-bit mode, otherwise 32-bits of data are copied from the
-source operand.
+Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, Section 35.2.2, “Software Trace
+Instrumentation with PTWRITE”. The size of data is 64-bit if using REX.W in 64-bit mode, otherwise 32-bits of data
+are copied from the source operand.
 
 Note: The instruction will \#UD if prefix 66H is used.
 
@@ -570,5 +570,5 @@ If 66H prefix is used.
 PTWRITE - Write Data to a Processor Trace Packet
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

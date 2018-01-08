@@ -120,9 +120,9 @@ chapter). If either operand is a NaN or is in an unsupported format, an invalid-
 is raised and, if the exception is masked, the condition flags are set to “unordered.” If the invalid-arithmetic-
 operand exception is unmasked, the condition code flags are not set.
 
-The FCOMP instruction pops the register stack following the comparison operation and the FCOMPP instruction
-pops the register stack twice following the comparison operation. To pop the register stack, the processor marks
-the ST(0) register as empty and increments the stack pointer (TOP) by 1.
+The FCOMP instruction pops the register stack following the comparison operation and the FCOMPP instruction pops
+the register stack twice following the comparison operation. To pop the register stack, the processor marks the
+ST(0) register as empty and increments the stack pointer (TOP) by 1.
 
 The FCOM instructions perform the same operation as the FUCOM instructions. The only difference is how they
 handle QNaN operands. The FCOM instructions raise an invalid-arithmetic-operand exception (\#IA) when either or
@@ -242,5 +242,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

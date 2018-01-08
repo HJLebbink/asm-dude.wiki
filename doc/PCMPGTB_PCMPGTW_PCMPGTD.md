@@ -435,8 +435,8 @@ VPCMPGTW __mmask16 _mm256_mask_cmpgt_epi16_mask(__mmask16 k, __m256i a, __m256i 
 VPCMPGTW __mmask8 _mm_cmpgt_epi16_mask(__m128i a, __m128i b);
 VPCMPGTW __mmask8 _mm_mask_cmpgt_epi16_mask(__mmask8 k, __m128i a, __m128i b);
 PCMPGTB:__m64 _mm_cmpgt_pi8 (__m64 m1, __m64 m2)
-PCMPGTW:__m64 _mm_pcmpgt_pi16 (__m64 m1, __m64 m2)
-PCMPGTD:__m64 _mm_pcmpgt_pi32 (__m64 m1, __m64 m2)
+PCMPGTW:__m64 _mm_cmpgt_pi16 (__m64 m1, __m64 m2)
+PCMPGTD:__m64 _mm_cmpgt_pi32 (__m64 m1, __m64 m2)
 (V)PCMPGTB:__m128i _mm_cmpgt_epi8 ( __m128i a, __m128i b)
 (V)PCMPGTW:__m128i _mm_cmpgt_epi16 ( __m128i a, __m128i b)
 (V)DCMPGTD:__m128i _mm_cmpgt_epi32 ( __m128i a, __m128i b)
@@ -461,5 +461,5 @@ EVEX-encoded VPCMPGTD, see Exceptions Type E4.
 EVEX-encoded VPCMPGTB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

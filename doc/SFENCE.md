@@ -39,11 +39,11 @@
 
 
 ### Description
-Orders processor execution relative to all memory stores prior the SFENCE instruction. The processor ensures that
-every store prior to SFENCE is globally visible before any store after SFENCE becomes globally visible. The SFENCE
-instruction is ordered with respect to memory stores, other SFENCE instructions, MFENCE instructions, and any
-serializing instructions (such as the CPUID instruction). It is not ordered with respect to memory loads or the
-LFENCE instruction.
+Orders processor execution relative to all memory stores prior to the SFENCE instruction. The processor ensures
+that every store prior to SFENCE is globally visible before any store after SFENCE becomes globally visible. The
+SFENCE instruction is ordered with respect to memory stores, other SFENCE instructions, MFENCE instructions,
+and any serializing instructions (such as the CPUID instruction). It is not ordered with respect to memory loads or
+the LFENCE instruction.
 
 Weakly ordered memory types can be used to achieve higher processor performance through such techniques as
 out-of-order issue, write-combining, and write-collapsing. The degree to which a consumer of data recognizes or
@@ -73,5 +73,5 @@ If CPUID.01H:EDX.SSE[bit 25] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

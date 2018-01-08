@@ -143,24 +143,26 @@ DEST[MAXVL-1:VL] ← 0;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VSCALEFPS __m512 _mm512_scalef_round_ps(__m512 a, __m512 b, int);
-VSCALEFPS __m512 _mm512_mask_scalef_round_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int);
-VSCALEFPS __m512 _mm512_maskz_scalef_round_ps(__mmask16 k, __m512 a, __m512 b, int);
-VSCALEFPS __m256 _mm256_scalef_round_ps(__m256 a, __m256 b, int);
-VSCALEFPS __m256 _mm256_mask_scalef_round_ps(__m256 s, __mmask8 k, __m256 a, __m256 b, int);
-VSCALEFPS __m256 _mm256_maskz_scalef_round_ps(__mmask8 k, __m256 a, __m256 b, int);
-VSCALEFPS __m128 _mm_scalef_round_ps(__m128 a, __m128 b, int);
-VSCALEFPS __m128 _mm_mask_scalef_round_ps(__m128 s, __mmask8 k, __m128 a, __m128 b, int);
-VSCALEFPS __m128 _mm_maskz_scalef_round_ps(__mmask8 k, __m128 a, __m128 b, int);
+VSCALEFPS __m512 _mm512_scalef_round_ps(__m512 a, __m512 b, int rounding);
+VSCALEFPS __m512 _mm512_mask_scalef_round_ps(__m512 s, __mmask16 k, __m512 a, __m512 b, int rounding);
+VSCALEFPS __m512 _mm512_maskz_scalef_round_ps(__mmask16 k, __m512 a, __m512 b, int rounding);
+VSCALEFPS __m512 _mm512_scalef_ps(__m512 a, __m512 b);
+VSCALEFPS __m512 _mm512_mask_scalef_ps(__m512 s, __mmask16 k, __m512 a, __m512 b);
+VSCALEFPS __m512 _mm512_maskz_scalef_ps(__mmask16 k, __m512 a, __m512 b);
+VSCALEFPS __m256 _mm256_scalef_ps(__m256 a, __m256 b);
+VSCALEFPS __m256 _mm256_mask_scalef_ps(__m256 s, __mmask8 k, __m256 a, __m256 b);
+VSCALEFPS __m256 _mm256_maskz_scalef_ps(__mmask8 k, __m256 a, __m256 b);
+VSCALEFPS __m128 _mm_scalef_ps(__m128 a, __m128 b);
+VSCALEFPS __m128 _mm_mask_scalef_ps(__m128 s, __mmask8 k, __m128 a, __m128 b);
+VSCALEFPS __m128 _mm_maskz_scalef_ps(__mmask8 k, __m128 a, __m128 b);
 ```
 ### SIMD Floating-Point Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal (for Src1).
 Denormal is not reported for Src2.
 
 ### Other Exceptions
-
 See Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

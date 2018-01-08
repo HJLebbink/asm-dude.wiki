@@ -54,8 +54,8 @@
 
 ### Description
 This instruction performs a SIMD computation of the approximate reciprocals of the square roots of 16 packed
-single-precision floating-point values in the source operand (the second operand) and stores the packed single-
-precision floating-point results in the destination operand (the first operand) according to the writemask. The
+single-precision floating-point values in the source operand (the second operand) and stores the packed 
+single-precision floating-point results in the destination operand (the first operand) according to the writemask. The
 maximum relative error for this approximation is less than 2-14.
 
 EVEX.512 encoded version: The source operand can be a ZMM register, a 512-bit memory location or a 512-bit
@@ -170,5 +170,5 @@ None
 See Exceptions Type 4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

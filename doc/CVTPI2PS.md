@@ -37,8 +37,8 @@
 
 
 ### Description
-Converts two packed signed doubleword integers in the source operand (second operand) to two packed single-
-precision floating-point values in the destination operand (first operand).
+Converts two packed signed doubleword integers in the source operand (second operand) to two packed 
+single-precision floating-point values in the destination operand (first operand).
 
 The source operand can be an MMX technology register or a 64-bit memory location. The destination operand is an
 XMM register. The results are stored in the low quadword of the destination operand, and the high quadword
@@ -73,5 +73,5 @@ See Table 22-5, “Exception Conditions for Legacy SIMD/MMX Instructions with XM
 Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

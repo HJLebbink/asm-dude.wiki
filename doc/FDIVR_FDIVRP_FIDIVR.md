@@ -170,7 +170,7 @@ I Means integer.
 \*\* Indicates floating-point zero-divide (\#Z) exception.
 
 When the source operand is an integer 0, it is treated as a +0. This instruction’s operation is the same in non-64-bit
-modes and 64-bit mode.
+ modes and 64-bit mode.
 
 ### Operation
 
@@ -283,5 +283,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

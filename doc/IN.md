@@ -89,8 +89,8 @@
 Copies the value from the I/O port specified with the second operand (source operand) to the destination operand
 (first operand). The source operand can be a byte-immediate or the DX register; the destination operand can be
 register AL, AX, or EAX, depending on the size of the port being accessed (8, 16, or 32 bits, respectively). Using the
-DX register as a source operand allows I/O port addresses from 0 to 65,535 to be accessed; using a byte imme-
-diate allows I/O port addresses 0 to 255 to be accessed.
+DX register as a source operand allows I/O port addresses from 0 to 65,535 to be accessed; using a byte immediate
+allows I/O port addresses 0 to 255 to be accessed.
 
 When accessing an 8-bit I/O port, the opcode determines the port size; when accessing a 16- and 32-bit I/O port,
 the operand-size attribute determines the port size. At the machine code level, I/O instructions are shorter when
@@ -155,5 +155,5 @@ corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

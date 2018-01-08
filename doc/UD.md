@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>0F FF /r</td>
-		<td>1 r32, r/m32</td>
+		<td>UD01 r32, r/m32</td>
 		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
@@ -91,5 +91,5 @@ None.
 Raises an invalid opcode exception in all operating modes.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

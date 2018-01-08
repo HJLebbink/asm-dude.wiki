@@ -101,10 +101,10 @@ broadcasted from a 64-bit memory location. The destination operand (first operan
 Comparison results are written to the destination operand under the writemask k2. Each comparison result is a
 single mask bit of 1 (comparison true) or 0 (comparison false).
 
-VEX.256 encoded version: The first source operand (second operand) is a YMM register. The second source
-operand (third operand) can be a YMM register or a 256-bit memory location. The destination operand (first
-operand) is a YMM register. Four comparisons are performed with results written to the destination operand. The
-result of each comparison is a quadword mask of all 1s (comparison true) or all 0s (comparison false).
+VEX.256 encoded version: The first source operand (second operand) is a YMM register. The second source operand
+(third operand) can be a YMM register or a 256-bit memory location. The destination operand (first operand) is a
+YMM register. Four comparisons are performed with results written to the destination operand. The result of each
+comparison is a quadword mask of all 1s (comparison true) or all 0s (comparison false).
 
 128-bit Legacy SSE version: The first source and destination operand (first operand) is an XMM register. The
 second source operand (second operand) can be an XMM register or 128-bit memory location. Bits (MAXVL-1:128)
@@ -121,8 +121,8 @@ The comparison predicate operand is an 8-bit immediate:
  * For instructions encoded using the VEX or EVEX prefix, bits 4:0 define the type of comparison to be performed
 (see Table 3-1). Bits 5 through 7 of the immediate are reserved.
 
- * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see the
-first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
+ * For instruction encodings that do not use VEX prefix, bits 2:0 define the type of comparison to be made (see
+the first 8 rows of Table 3-1). Bits 3 through 7 of the immediate are reserved.
 
 Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 <table>
@@ -810,5 +810,5 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

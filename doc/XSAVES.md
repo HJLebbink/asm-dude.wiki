@@ -1,27 +1,24 @@
 <b>XSAVES</b> — Save Processor Extended States Supervisor
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode / Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F C7 /5</td>
-		<td>XSAVES mem</td>
+		<td>NP 0F C7 /5 XSAVES mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>V/V</td>
+		<td>XSS</td>
 		<td>Save state components specified by EDX:EAX to mem with compaction, optimizing if possible.</td>
 	</tr>
 	<tr>
-		<td>NP REX.W + 0F C7 /5</td>
-		<td>XSAVES64 mem</td>
+		<td>NP REX.W + 0F C7 /5 XSAVES64 mem</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>V/N.E.</td>
+		<td>XSS</td>
 		<td>Save state components specified by EDX:EAX to mem with compaction, optimizing if possible.</td>
 	</tr>
 </table>
@@ -166,7 +163,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -196,7 +193,6 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
-
 <p>#GP(0)
 If CPL > 0.
 If the memory address is in a non-canonical form.
@@ -213,7 +209,7 @@ If CR4.OSXSAVE[bit 18] = 0.
 If the LOCK prefix is used.
 <p>#AC
 If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
-operand is not aligned on a 16-byte boundary, as described above. If the alignment check
+operand is not aligned on a 64-byte boundary, as described above. If the alignment check
 exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
@@ -223,5 +219,5 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

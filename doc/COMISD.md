@@ -69,8 +69,8 @@ dered result is returned if either source operand is a NaN (QNaN or SNaN).
 Operand 1 is an XMM register; operand 2 can be an XMM register or a 64 bit memory
 
 location. The COMISD instruction differs from the UCOMISD instruction in that it signals a SIMD floating-point
-invalid operation exception (\#I) when a source operand is either a QNaN or SNaN. The UCOMISD instruction signals
-an invalid numeric exception only if a source operand is an SNaN.
+invalid operation exception (\#I) when a source operand is either a QNaN or SNaN. The UCOMISD instruction
+signals an invalid numeric exception only if a source operand is an SNaN.
 
 The EFLAGS register is not updated if an unmasked SIMD floating-point exception is generated.
 
@@ -114,5 +114,5 @@ EVEX-encoded instructions, see Exceptions Type E3NF.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

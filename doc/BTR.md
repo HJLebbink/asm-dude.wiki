@@ -99,7 +99,7 @@ mode). This allows any bit position to be selected.
 that contains the bit base (bit 0 of the specified byte) of the bit string. The range of the bit position that can be
 referenced by the offset operand depends on the operand size.
 
-See also: Bit(BitBase, BitOffset) on page 3-11.
+See also: Bit(BitBase, BitOffset) on page 3-12.
 
 Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination
 with the displacement field of the memory operand. See “BT—Bit Test” in this chapter for more information on
@@ -178,5 +178,5 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

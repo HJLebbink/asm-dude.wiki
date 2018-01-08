@@ -78,7 +78,7 @@ A_DEST[4][31:0] ← BND.UB;
 ```
 #### In 64-bit mode
 ```java
-A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:20] «12 );1
+A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:12] «12 );1
 A_BT[63:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
     BNDSTATUS ← A_BDE | 02H; 
@@ -155,5 +155,5 @@ If the destination operand points to a non-writable segment
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

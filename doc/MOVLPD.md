@@ -109,8 +109,8 @@
 This instruction cannot be used for register to register or memory to memory moves.
 128-bit Legacy SSE load:
 
-Moves a double-precision floating-point value from the source 64-bit memory operand and stores it in the low 64-
-bits of the destination XMM register. The upper 64bits of the XMM register are preserved. Bits (MAXVL-1:128) of the
+Moves a double-precision floating-point value from the source 64-bit memory operand and stores it in the low 64-bit
+s of the destination XMM register. The upper 64bits of the XMM register are preserved. Bits (MAXVL-1:128) of the
 corresponding destination register are preserved.
 VEX.128 & EVEX encoded load:
 
@@ -162,5 +162,5 @@ If VEX.L = 1.
 EVEX-encoded instruction, see Exceptions Type E9NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

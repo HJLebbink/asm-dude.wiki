@@ -148,14 +148,14 @@ Packed Single-Precision Floating-Point Values
 ### Description
 VFNMSUB132PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the first
 source operand to the four, eight or sixteen packed single-precision floating-point values in the third source
-operand. From negated infinite precision intermediate results, subtracts the four, eight or sixteen packed single-
-precision floating-point values in the second source operand, performs rounding and stores the resulting four, eight
+operand. From negated infinite precision intermediate results, subtracts the four, eight or sixteen packed 
+single-precision floating-point values in the second source operand, performs rounding and stores the resulting four, eight
 or sixteen packed single-precision floating-point values to the destination operand (first source operand).
 
 VFNMSUB213PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the second
 source operand to the four, eight or sixteen packed single-precision floating-point values in the first source
-operand. From negated infinite precision intermediate results, subtracts the four, eight or sixteen packed single-
-precision floating-point values in the third source operand, performs rounding and stores the resulting four, eight
+operand. From negated infinite precision intermediate results, subtracts the four, eight or sixteen packed 
+single-precision floating-point values in the third source operand, performs rounding and stores the resulting four, eight
 or sixteen packed single-precision floating-point values to the destination operand (first source operand).
 
 VFNMSUB231PS: Multiplies the four, eight or sixteen packed single-precision floating-point values from the second
@@ -422,5 +422,5 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

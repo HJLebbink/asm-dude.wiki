@@ -292,8 +292,8 @@ the low 8-bit, 16-bit 32-bit, 64-bit data in an XMM register. The destination op
 VPBROADCASTI128 support the source operand of 128-bit memory location. Register source encodings for
 VPBROADCASTI128 is reserved and will \#UD. Bits (MAXVL-1:256) of the destination register are zeroed.
 
-EVEX-encoded VPBROADCASTD/Q: The source operand is a 32-bit, 64-bit memory location or the low 32-bit, 64-
-bit data in an XMM register. The destination operand is a ZMM/YMM/XMM register and updated according to the
+EVEX-encoded VPBROADCASTD/Q: The source operand is a 32-bit, 64-bit memory location or the low 32-bit, 64-bit
+ data in an XMM register. The destination operand is a ZMM/YMM/XMM register and updated according to the
 writemask k1.
 
 VPBROADCASTI32X4 and VPBROADCASTI64X4: The destination operand is a ZMM register and updated according
@@ -663,9 +663,9 @@ VBROADCASTI32x2 __m512i _mm512_maskz_broadcast_i32x2( __mmask16 k, __m128i a);
 VBROADCASTI32x2 __m256i _mm256_broadcast_i32x2( __m128i a);
 VBROADCASTI32x2 __m256i _mm256_mask_broadcast_i32x2(__m256i s, __mmask8 k, __m128i a);
 VBROADCASTI32x2 __m256i _mm256_maskz_broadcast_i32x2( __mmask8 k, __m128i a);
-VBROADCASTI32x2 __m128i _mm_broadcastq_i32x2(__m128i a);
-VBROADCASTI32x2 __m128i _mm_mask_broadcastq_i32x2(__m128i s, __mmask8 k, __m128i a);
-VBROADCASTI32x2 __m128i _mm_maskz_broadcastq_i32x2( __mmask8 k, __m128i a);
+VBROADCASTI32x2 __m128i _mm_broadcast_i32x2(__m128i a);
+VBROADCASTI32x2 __m128i _mm_mask_broadcast_i32x2(__m128i s, __mmask8 k, __m128i a);
+VBROADCASTI32x2 __m128i _mm_maskz_broadcast_i32x2( __mmask8 k, __m128i a);
 VBROADCASTI32x4 __m512i _mm512_broadcast_i32x4( __m128i a);
 VBROADCASTI32x4 __m512i _mm512_mask_broadcast_i32x4(__m512i s, __mmask16 k, __m128i a);
 VBROADCASTI32x4 __m512i _mm512_maskz_broadcast_i32x4( __mmask16 k, __m128i a);
@@ -700,5 +700,5 @@ If EVEX.L’L = 0 for VBROADCASTI32X4/VBROADCASTI64X2.
 If EVEX.L’L < 10b for VBROADCASTI32X8/VBROADCASTI64X4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

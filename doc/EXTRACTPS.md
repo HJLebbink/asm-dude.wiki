@@ -69,8 +69,8 @@ The extracted single-precision floating-point value is stored in the low 32-bits
 In 64-bit mode, destination register operand has default operand size of 64 bits. The upper 32-bits of the register
 are filled with zero. REX.W is ignored.
 
-VEX.128 and EVEX encoded version: When VEX.W1 or EVEX.W1 form is used in 64-bit mode with a general
-purpose register (GPR) as a destination operand, the packed single quantity is zero extended to 64 bits.
+VEX.128 and EVEX encoded version: When VEX.W1 or EVEX.W1 form is used in 64-bit mode with a general purpose
+register (GPR) as a destination operand, the packed single quantity is zero extended to 64 bits.
 
 VEX.vvvv/EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
@@ -123,5 +123,5 @@ IF VEX.L = 0.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

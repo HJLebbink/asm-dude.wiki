@@ -27,9 +27,8 @@ logb(x) function.)
 This instruction and the F2XM1 instruction are useful for performing power and range scaling operations. The
 FXTRACT instruction is also useful for converting numbers in double extended-precision floating-point format to
 decimal representations (e.g., for printing or displaying).
-
-If the floating-point zero-divide exception (\#Z) is masked and the source operand is zero, an exponent value of –
-∞ is stored in register ST(1) and 0 with the sign of the source operand is stored in register ST(0).
+If the floating-point zero-divide exception (\#Z) is masked and the source operand is zero, an exponent value of –∞
+is stored in register ST(1) and 0 with the sign of the source operand is stored in register ST(0).
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -84,5 +83,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

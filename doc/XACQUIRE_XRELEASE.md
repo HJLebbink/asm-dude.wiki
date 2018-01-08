@@ -73,8 +73,8 @@ prior hardware, according to
 
  *  Undefined for non-string instructions or other situations.
 
-For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as
-in prior hardware, according to
+For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as in
+prior hardware, according to
 
  *  REP/REPE/REPZ semantics for string instructions,
 
@@ -177,5 +177,5 @@ None
 If the use of prefix causes instruction length to exceed 15 bytes.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

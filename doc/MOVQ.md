@@ -193,8 +193,7 @@ None.
 ```c
 VMOVQ __m128i _mm_loadu_si64( void * s);
 VMOVQ void _mm_storeu_si64( void * d, __m128i s);
-MOVQ
-m128i _mm_mov_epi64(__m128i a)
+MOVQ m128i _mm_move_epi64(__m128i a)
 ```
 ### SIMD Floating-Point Exceptions
 None
@@ -205,5 +204,5 @@ See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without
 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 

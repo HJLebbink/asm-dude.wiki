@@ -64,8 +64,8 @@ the result in the first dword of the destination operand.
 Adds single-precision floating-point values in the third and fourth dword of the destination operand and stores the
 result in the second dword of the destination operand.
 
-Adds single-precision floating-point values in the first and second dword of the source operand and stores the result
-in the third dword of the destination operand.
+Adds single-precision floating-point values in the first and second dword of the source operand and stores the
+result in the third dword of the destination operand.
 
 Adds single-precision floating-point values in the third and fourth dword of the source operand and stores the result
 in the fourth dword of the destination operand.
@@ -211,5 +211,5 @@ Overflow, Underflow, Invalid, Precision, Denormal
 See Exceptions Type 2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (OCTOBER 2017)<br>Generated: 24-10-2017</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
 
