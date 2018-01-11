@@ -1,4 +1,4 @@
-<b>VPLZCNTD / Q</b> — Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
+<b>VPLZCNTD / VPLZCNTQ</b> — Count the Number of Leading Zero Bits for Packed Dword, Packed Qword Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

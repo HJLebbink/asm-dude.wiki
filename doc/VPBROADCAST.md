@@ -1,4 +1,4 @@
-<b>VPBROADCAST</b> — Load Integer and Broadcast
+<b>VPBROADCASTB / VPBROADCASTW / VPBROADCASTD / VPBROADCASTQ / VBROADCASTI32x2 / VBROADCASTI128 / VBROADCASTI32x4 / VBROADCASTI64x2 / VBROADCASTI32x8 / VBROADCASTI64x4</b> — Load Integer and Broadcast
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -154,16 +154,6 @@
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast two dword elements in source operand to locations in xmm1 subject to writemask k1.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 59 /r VBROADCASTI32x2 ymm1 {k1}{z}, xmm2/m64</td>
 		<td>C</td>
@@ -186,42 +176,42 @@
 		<td>Broadcast 128 bits of integer data in mem to low and high 128-bits in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W0 5A /r VBROADCASTI32X4 ymm1 {k1}{z}, m128</td>
+		<td>EVEX.256.66.0F38.W0 5A /r VBROADCASTI32x4 ymm1 {k1}{z}, m128</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast 128 bits of 4 doubleword integer data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W0 5A /r VBROADCASTI32X4 zmm1 {k1}{z}, m128</td>
+		<td>EVEX.512.66.0F38.W0 5A /r VBROADCASTI32x4 zmm1 {k1}{z}, m128</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 128 bits of 4 doubleword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W1 5A /r VBROADCASTI64X2 ymm1 {k1}{z}, m128</td>
+		<td>EVEX.256.66.0F38.W1 5A /r VBROADCASTI64x2 ymm1 {k1}{z}, m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 quadword integer data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W1 5A /r VBROADCASTI64X2 zmm1 {k1}{z}, m128</td>
+		<td>EVEX.512.66.0F38.W1 5A /r VBROADCASTI64x2 zmm1 {k1}{z}, m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 quadword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W0 5B /r VBROADCASTI32X8 zmm1 {k1}{z}, m256</td>
+		<td>EVEX.512.66.0F38.W0 5B /r VBROADCASTI32x8 zmm1 {k1}{z}, m256</td>
 		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 256 bits of 8 doubleword integer data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W1 5B /r VBROADCASTI64X4 zmm1 {k1}{z}, m256</td>
+		<td>EVEX.512.66.0F38.W1 5B /r VBROADCASTI64x4 zmm1 {k1}{z}, m256</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>

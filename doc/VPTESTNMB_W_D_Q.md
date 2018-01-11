@@ -1,4 +1,4 @@
-<b>VPTESTNMB / W / D / Q</b> — Logical NAND and Set
+<b>VPTESTNMB / VPTESTNMW / VPTESTNMD / VPTESTNMQ</b> — Logical NAND and Set
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

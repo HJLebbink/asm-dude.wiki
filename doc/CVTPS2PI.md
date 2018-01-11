@@ -10,7 +10,7 @@
 	<tr>
 		<td>NP 0F 2D /r CVTPS2PI mm, xmm/m64</td>
 		<td>RM Valid</td>
-		<td></td>
+		<td>SSE2</td>
 		<td>Valid</td>
 		<td>Convert two packed single-precision floating- point values from xmm/m64 to two packed signed doubleword integers in mm.</td>
 	</tr>

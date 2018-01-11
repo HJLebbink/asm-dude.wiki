@@ -1,5 +1,4 @@
 <b>MOVS / MOVSB / MOVSW / MOVSD / MOVSQ</b> — Move Data from String to String
-\
 <table>
 	<tr>
 		<td><b>Opcode</b></td>

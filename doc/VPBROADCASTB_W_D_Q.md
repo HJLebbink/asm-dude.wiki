@@ -1,4 +1,4 @@
-<b>VPBROADCASTB / W / D / Q</b> — Load with Broadcast Integer Data from General Purpose Register
+<b>VPBROADCASTB / VPBROADCASTW / VPBROADCASTD / VPBROADCASTQ</b> — Load with Broadcast Integer Data from General Purpose Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

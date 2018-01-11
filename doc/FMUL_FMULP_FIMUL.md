@@ -1,4 +1,5 @@
 <b>FMUL / FMULP / FIMUL</b> — Multiply
+<table>
 	<tr>
 		<td>D8 /1</td>
 		<td>FMUL m32fp</td>

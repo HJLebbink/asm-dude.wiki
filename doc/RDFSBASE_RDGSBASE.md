@@ -1,28 +1,28 @@
 <b>RDFSBASE / RDGSBASE</b> — Read FS/GS Segment Base
 <table>
 	<tr>
-		<td colspan=2><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64/32- bit Mode</b></td>
 		<td><b>CPUID Fea- ture Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 0F AE /0 RDFSBASE r32</td>
+		<td>F3 0F AE /0 RDFSBASE r32</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>
 		<td>Load the 32-bit destination register with the FS base address.</td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 REX.W 0F AE /0 RDFSBASE r64</td>
+		<td>F3 REX.W 0F AE /0 RDFSBASE r64</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>
 		<td>Load the 64-bit destination register with the FS base address.</td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 0F AE /1 RDGSBASE r32</td>
+		<td>F3 0F AE /1 RDGSBASE r32</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>

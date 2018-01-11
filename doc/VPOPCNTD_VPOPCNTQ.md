@@ -11,14 +11,14 @@
 		<td>EVEX.512.66.0F38.W0 55 /r VPOPCNTD zmm1{k1}{z}, zmm2/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCN TDQ</td>
+		<td>AVX512_VPOPCNTDQ</td>
 		<td>Counts the number of bits set to one in zmm2/m512/m32bcst and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 55 /r VPOPCNTQ zmm1{k1}{z}, zmm2/m512/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCN TDQ</td>
+		<td>AVX512_VPOPCNTDQ</td>
 		<td>Counts the number of bits set to one in zmm2/m512/m64bcst and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 </table>

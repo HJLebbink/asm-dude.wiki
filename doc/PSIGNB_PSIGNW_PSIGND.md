@@ -1,4 +1,4 @@
-<b>PSIGNB / PSIGNW / PSIGND</b> —  Packed SIGN
+<b>PSIGNB / PSIGNW / PSIGND / VPSIGNB / VPSIGNW / VPSIGND</b> —  Packed SIGN
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -91,10 +91,8 @@
 		<td>AVX2</td>
 		<td>Negate packed doubleword integers in ymm2 if the corresponding sign in ymm3/m256 is less than zero.</td>
 	</tr>
-	<tr>
-		<td colspan=5>NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.</td>
-	</tr>
 </table>
+NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 
 ### Instruction Operand Encoding

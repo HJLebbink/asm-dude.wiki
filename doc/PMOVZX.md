@@ -1,4 +1,4 @@
-<b>PMOVZX</b> — Packed Move with Zero Extend
+<b>PMOVZXBW / PMOVZXBD / PMOVZXBQ / PMOVZXWD / PMOVZXWQ / PMOVZXDQ / VPMOVZXBW / VPMOVZXBD / VPMOVZXBQ / VPMOVZXWD / VPMOVZXWQ / VPMOVZXDQ</b> — Packed Move with Zero Extend
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -133,16 +133,6 @@
 		<td>AVX2</td>
 		<td>Zero extend 4 packed 32-bit integers in xmm2/m128 to 4 packed 64-bit integers in ymm1.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38 30.WIG /r VPMOVZXBW xmm1 {k1}{z}, xmm2/m64</td>
 		<td>B</td>
@@ -247,16 +237,6 @@
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Zero extend 8 packed 16-bit integers in xmm2/m128 to 8 packed 64-bit integers in zmm1 subject to writemask k1.</td>
-	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 35 /r VPMOVZXDQ xmm1 {k1}{z}, xmm2/m64</td>

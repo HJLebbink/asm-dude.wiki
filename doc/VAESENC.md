@@ -1,4 +1,4 @@
-<b>VAESENC</b> —  Perform One Round of an AES Encryption Flow
+<b>VAESENC</b> — Perform One Round of an AES Encryption Flow
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

@@ -1,4 +1,4 @@
-VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
+<b>VPMULTISHIFTQB</b> — Select Packed Unaligned Bytes from Quadword Sources
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>

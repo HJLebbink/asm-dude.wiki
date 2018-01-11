@@ -1,4 +1,4 @@
-<b>VMASKMOV</b> — Conditional SIMD Packed Loads and Stores
+<b>VMASKMOVPS / VMASKMOVPD </b> — Conditional SIMD Packed Loads and Stores
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

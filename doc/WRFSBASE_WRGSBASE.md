@@ -1,21 +1,21 @@
 <b>WRFSBASE / WRGSBASE</b> — Write FS/GS Segment Base
 <table>
 	<tr>
-		<td colspan=2><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64/32- bit Mode</b></td>
-		<td><b>CPUID Fea- ture Flag</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 0F AE /2 WRFSBASE r32</td>
+		<td>F3 0F AE /2 WRFSBASE r32</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>
 		<td>Load the FS base address with the 32-bit value in the source register.</td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 REX.W 0F AE /2 WRFSBASE r64</td>
+		<td>F3 REX.W 0F AE /2 WRFSBASE r64</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>
@@ -23,14 +23,13 @@
 	</tr>
 	<tr>
 		<td>F3 0F AE /3 WRGSBASE r32</td>
-		<td></td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>
 		<td>Load the GS base address with the 32-bit value in the source register.</td>
 	</tr>
 	<tr>
-		<td colspan=2>F3 REX.W 0F AE /3 WRGSBASE r64</td>
+		<td>F3 REX.W 0F AE /3 WRGSBASE r64</td>
 		<td>M</td>
 		<td>V/I</td>
 		<td>FSGSBASE</td>

@@ -1,4 +1,4 @@
-<b>VPCONFLICTD / Q</b> — Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
+<b>VPCONFLICTD / VPCONFLICTQ</b> — Detect Conflicts Within a Vector of Packed Dword/Qword Values into Dense
 Memory/ Register
 <table>
 	<tr>

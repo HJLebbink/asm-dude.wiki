@@ -1,4 +1,4 @@
-<b>VPERMI2W / D / Q / PS / PD</b> — Full Permute From Two Tables Overwriting the Index
+<b>VPERMI2W / VPERMI2D / VPERMI2Q / VPERMI2PS / VPERMI2PD</b> — Full Permute From Two Tables Overwriting the Index
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -90,16 +90,6 @@
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Permute single-precision FP values from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
-	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.128.66.0F38.W1 77 /r VPERMI2PD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>

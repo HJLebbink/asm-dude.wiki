@@ -1,4 +1,4 @@
-<b>PMOVSX</b> — Packed Move with Sign Extend
+<b>PMOVSXBW / PMOVSXBD / PMOVSXBQ / PMOVSXWD / PMOVSXWQ / PMOVSXDQ / VPMOVSXBW / VPMOVSXBD / VPMOVSXBQ / VPMOVSXWD / VPMOVSXWQ / VPMOVSXDQ</b> — Packed Move with Sign Extend
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -160,16 +160,6 @@
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Sign extend 4 packed 8-bit integers in the low 4 bytes of xmm2/m32 to 4 packed 32-bit integers in xmm1 subject to writemask k1.</td>
-	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 21 /r VPMOVSXBD ymm1 {k1}{z}, xmm2/m64</td>

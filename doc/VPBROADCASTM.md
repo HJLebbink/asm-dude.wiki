@@ -1,4 +1,4 @@
-<b>VPBROADCASTM</b> — Broadcast Mask to Vector Register
+<b>VPBROADCASTMB2Q / VPBROADCASTMW2D</b> — Broadcast Mask to Vector Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

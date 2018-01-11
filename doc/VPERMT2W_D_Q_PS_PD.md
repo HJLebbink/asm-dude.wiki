@@ -1,4 +1,4 @@
-<b>VPERMT2W / D / Q / PS / PD</b> — Full Permute from Two Tables Overwriting one Table
+<b>VPERMT2W / VPERMT2D / VPERMT2Q / VPERMT2PS / VPERMT2PD</b> — Full Permute from Two Tables Overwriting one Table
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

@@ -1,4 +1,4 @@
-<b>VPMASKMOV</b> —  Conditional SIMD Integer Packed Loads and Stores
+<b>VPMASKMOVD / VPMASKMOVQ</b> —  Conditional SIMD Integer Packed Loads and Stores
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
