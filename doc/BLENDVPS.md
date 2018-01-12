@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F 38 14 /r BLENDVPS xmm1, xmm2/m128, <XMM0></td>
+		<td>66 0F 38 14 /r BLENDVPS xmm1, xmm2/m128, /<XMM0/></td>
 		<td>RM0</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
