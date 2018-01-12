@@ -1,4 +1,4 @@
-<b>PACKUSDW</b> — Pack with Unsigned Saturation
+<b>PACKUSDW / VPACKUSDW </b> — Pack with Unsigned Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -36,7 +36,7 @@
 		<td>Convert packed signed doubleword integers from xmm2 and packed signed doubleword integers from xmm3/m128/m32bcst into packed unsigned word integers in xmm1 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W0 2B /r</td>
+		<td>EVEX.NDS.256.66.0F38.W0 2B /r VPACKUSDW ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>

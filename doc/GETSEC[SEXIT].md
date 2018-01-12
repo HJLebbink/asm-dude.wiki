@@ -1,7 +1,14 @@
 <b>GETSEC[SEXIT]</b> — Exit Measured Environment
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX=5) Instruction GETSEC[SEXIT] Description Exit measured environment.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=5)</td>
+		<td>GETSEC[SEXIT]</td>
+		<td>Exit measured environment.</td>
 	</tr>
 </table>
 

@@ -1,7 +1,14 @@
 <b>GETSEC[PARAMETERS]</b> — Report the SMX Parameters
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX=6) Instruction GETSEC[PARAMETERS] Report the SMX parameters. Description The parameters index is input in EBX with the result returned in EAX, EBX, and ECX.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=6)</td>
+		<td>GETSEC[PARAMETERS]</td>
+		<td>Report the SMX parameters. The parameters index is input in EBX with the result returned in EAX, EBX, and ECX.</td>
 	</tr>
 </table>
 

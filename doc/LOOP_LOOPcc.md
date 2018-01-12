@@ -1,4 +1,4 @@
-<b>LOOP / LOOPcc</b> — Loop According to ECX Counter
+<b>LOOP / LOOPE / LOOPNE </b> — Loop According to ECX Counter
 <table>
 	<tr>
 		<td><b>Opcode</b></td>

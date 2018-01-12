@@ -59,32 +59,32 @@
 	<tr>
 		<td>REX + 8A /r</td>
 		<td>MOV r8***,r/m8***</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move r/m8 to r8.</td>
 	</tr>
 	<tr>
 		<td>8B /r</td>
 		<td>MOV r16,r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move r/m16 to r16.</td>
 	</tr>
 	<tr>
 		<td>8B /r</td>
 		<td>MOV r32,r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move r/m32 to r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 8B /r</td>
 		<td>MOV r64,r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move r/m64 to r64.</td>
 	</tr>
@@ -98,8 +98,8 @@
 	</tr>
 	<tr>
 		<td>REX.W + 8C /r</td>
-		<td>MOV r16/r32/m16, Sreg** MR</td>
-		<td></td>
+		<td>MOV r16/r32/m16, Sreg**</td>
+		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move zero extended 16-bit segment register to r16/r32/r64/m16.</td>
@@ -115,16 +115,16 @@
 	<tr>
 		<td>8E /r</td>
 		<td>MOV Sreg,r/m16**</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move r/m16 to segment register.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 8E /r</td>
 		<td>MOV Sreg,r/m64**</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move lower 16 bits of r/m64 to segment register.</td>
 	</tr>

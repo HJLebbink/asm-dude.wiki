@@ -1,4 +1,4 @@
-<b>VPCOMPRESS</b> —  Store Sparse Packed Byte/Word Integer Values into Dense Memory/Register
+<b>VPCOMPRESSB / VPCOMPRESSW</b> —  Store Sparse Packed Byte/Word Integer Values into Dense Memory/Register
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

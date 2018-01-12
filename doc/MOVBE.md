@@ -1,10 +1,62 @@
 <b>MOVBE</b> — Move Data After Swapping Bytes
 <table>
 	<tr>
-		<td><b>Instruction 64-Bit Op/ Opcode En Mode RM Valid RM Valid RM Valid Valid MR MR Valid Valid MR 0F 38 F0 /r 0F 38 F0 /r REX.W + 0F 38 F0 /r 0F 38 F1 /r 0F 38 F1 /r REX.W + 0F 38 F1 /r MOVBE r16, m16 MOVBE r32, m32 MOVBE r64, m64 MOVBE m16, r16 MOVBE m32, r32 MOVBE m64, r64 Compat/ Leg Mode Valid Valid N.E. Valid Valid N.E. Description Reverse byte order in m16 and move to r16. Reverse byte order in m32 and move to r32. Reverse byte order in m64 and move to r64. Reverse byte order in r16 and move to m16. Reverse byte order in r32 and move to m32. Reverse byte order in r64 and move to m64.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 38 F0 /r </td>
+		<td>MOVBE r16, m16</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Reverse byte order in m16 and move to r16.</td>
+	</tr>
+	<tr>
+		<td>0F 38 F0 /r </td>
+		<td>MOVBE r32, m32</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Reverse byte order in m32 and move to r32.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 0F 38 F0 /r </td>
+		<td>MOVBE r64, m64</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>N.E. </td>
+		<td>Reverse byte order in m64 and move to r64.</td>
+	</tr>
+	<tr>
+		<td>0F 38 F1 /r </td>
+		<td>MOVBE m16, r16</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Reverse byte order in r16 and move to m16.</td>
+	</tr>
+	<tr>
+		<td>0F 38 F1 /r </td>
+		<td>MOVBE m32, r32</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Reverse byte order in r32 and move to m32.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 0F 38 F1 /r </td>
+		<td>MOVBE m64, r64</td>
+		<td>MR</td>
+		<td>Valid</td>
+		<td>N.E. </td>
+		<td>Reverse byte order in r64 and move to m64.</td>
 	</tr>
 </table>
-
 
 ### Instruction Operand Encoding
 <table>
@@ -34,8 +86,8 @@
 
 ### Description
 Performs a byte swap operation on the data copied from the second operand (source operand) and store the result
-in the first operand (destination operand). The source operand can be a general-purpose register, or memory location
-; the destination register can be a general-purpose register, or a memory location; however, both operands can
+in the first operand (destination operand). The source operand can be a general-purpose register, or memory location;
+the destination register can be a general-purpose register, or a memory location; however, both operands can
 not be registers, and only one operand can be a memory location. Both operands must be the same size, which can
 be a word, a doubleword or quadword.
 

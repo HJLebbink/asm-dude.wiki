@@ -1,7 +1,20 @@
 <b>MONITOR</b> — Set Up Monitor Address
 <table>
 	<tr>
-		<td><b>Opcode Instruction 0F 01 C8 MONITOR Op/ En ZO 64-Bit Mode Valid Compat/ Leg Mode Valid Description Sets up a linear address range to be monitored by hardware and activates the monitor. The address range should be a write- back memory caching type. The address is DS:RAX/EAX/AX.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 01 C8</td>
+		<td>MONITOR</td>
+		<td>ZO</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Sets up a linear address range to be monitored by hardware and activates the monitor. The address range should be a writeback memory caching type. The address is DS:RAX/EAX/AX.</td>
 	</tr>
 </table>
 

@@ -1,4 +1,4 @@
-<b>XRSTORS</b> — Restore Processor Extended States Supervisor
+<b>XRSTORS / XRSTORS64</b> — Restore Processor Extended States Supervisor
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>

@@ -1,4 +1,4 @@
-<b>PREFETCHh</b> — Prefetch Data Into Caches
+<b>PREFETCHT0 / PREFETCHT1 / PREFETCHT2 / PREFETCHNTA</b> — Prefetch Data Into Caches
 <table>
 	<tr>
 		<td><b>Opcode</b></td>

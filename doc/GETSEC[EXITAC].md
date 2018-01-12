@@ -1,7 +1,14 @@
 <b>GETSEC[EXITAC]</b> — Exit Authenticated Code Execution Mode
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX=3) Instruction GETSEC[EXITAC] Description Exit authenticated code execution mode. RBX holds the Near Absolute Indirect jump target and EDX hold the exit parameter flags.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=3)</td>
+		<td>GETSEC[EXITAC]</td>
+		<td>Exit authenticated code execution mode. RBX holds the Near Absolute Indirect jump target and EDX hold the exit parameter flags.</td>
 	</tr>
 </table>
 

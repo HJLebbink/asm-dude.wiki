@@ -1,4 +1,4 @@
-<b>MOVDQU,VMOVDQU8 / 16 / 32 / 64</b> — Move Unaligned Packed Integer Values
+<b>MOVDQU / VMOVDQU / VMOVDQU8 / VMOVDQU16 / VMOVDQU32 / VMOVDQU64</b> — Move Unaligned Packed Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -134,21 +134,11 @@
 		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.128.F3.0F.W0 6F /r VMOVDQU32 xmm1 {k1}{z}, xmm2/mm128</td>
+		<td>EVEX.128.F3.0F.W0 6F /r VMOVDQU32 xmm1 {k1}{z}, xmm2/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Move unaligned packed doubleword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
-	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F.W0 6F /r VMOVDQU32 ymm1 {k1}{z}, ymm2/m256</td>

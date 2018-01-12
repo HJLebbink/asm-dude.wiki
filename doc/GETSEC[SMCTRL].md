@@ -1,7 +1,14 @@
 <b>GETSEC[SMCTRL]</b> — SMX Mode Control
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX = 7) Instruction GETSEC[SMCTRL] Description Perform specified SMX mode control as selected with the input EBX.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=7)</td>
+		<td>GETSEC[SMCTRL]</td>
+		<td>Perform specified SMX mode control as selected with the input EBX.</td>
 	</tr>
 </table>
 

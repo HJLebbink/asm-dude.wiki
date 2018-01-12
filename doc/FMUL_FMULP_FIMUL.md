@@ -1,6 +1,13 @@
 <b>FMUL / FMULP / FIMUL</b> — Multiply
 <table>
 	<tr>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
 		<td>D8 /1</td>
 		<td>FMUL m32fp</td>
 		<td>Valid</td>

@@ -1,4 +1,4 @@
-<b>VPEXPAND</b> —  Expand Byte/Word Values
+<b>VPEXPANDB / VPEXPANDW</b> —  Expand Byte/Word Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

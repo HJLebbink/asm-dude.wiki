@@ -1,4 +1,4 @@
-<b>VPSHRDV</b> —  Concatenate and Variable Shift Packed Data Right Logical
+<b>VPSHRDVW / VPSHRDVD / VPSHRDVQ</b> —  Concatenate and Variable Shift Packed Data Right Logical
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

@@ -1,50 +1,32 @@
-<b>LZCNT</b> —  Count the Number of Leading Zero Bits
+<b>LZCNT</b> — Count the Number of Leading Zero Bits
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32 -bit Mode</b></td>
+		<td><b>64/32-bit Mode</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F3 0F BD /r</td>
+		<td>F3 0F BD /r LZCNT r16, r/m16</td>
 		<td>RM</td>
 		<td>V/V</td>
 		<td>LZCNT</td>
-		<td rowspan=2>Count the number of leading zero bits in r/m16, return result in r16.</td>
+		<td>Count the number of leading zero bits in r/m16, return result in r16.</td>
 	</tr>
 	<tr>
-		<td>LZCNT r16, r/m16</td>
-		<td></td>
-		<td></td>
-		<td></td>
-	</tr>
-	<tr>
-		<td>F3 0F BD /r</td>
+		<td>F3 0F BD /r LZCNT r32, r/m32</td>
 		<td>RM</td>
 		<td>V/V</td>
 		<td>LZCNT</td>
-		<td rowspan=2>Count the number of leading zero bits in r/m32, return result in r32.</td>
+		<td>Count the number of leading zero bits in r/m32, return result in r32.</td>
 	</tr>
 	<tr>
-		<td>LZCNT r32, r/m32</td>
-		<td></td>
-		<td></td>
-		<td></td>
-	</tr>
-	<tr>
-		<td>F3 REX.W 0F BD /r</td>
+		<td>F3 REX.W 0F BD /r LZCNT r64, r/m64</td>
 		<td>RM</td>
 		<td>V/N.E.</td>
 		<td>LZCNT</td>
-		<td rowspan=2>Count the number of leading zero bits in r/m64, return result in r64.</td>
-	</tr>
-	<tr>
-		<td>LZCNT r64, r/m64</td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Count the number of leading zero bits in r/m64, return result in r64.</td>
 	</tr>
 </table>
 

@@ -17,8 +17,7 @@
 		<td>Load: AH ← EFLAGS(SF:ZF:0:AF:0:PF:1:CF).</td>
 	</tr>
 </table>
-
-\*Valid in specific steppings. See Description section.
+Note: * Valid in specific steppings. See Description section.
 
 ### Instruction Operand Encoding
 <table>

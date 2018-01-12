@@ -1,4 +1,4 @@
-<b>VPOPCNT</b> —  Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD
+<b>VPOPCNTB / VPOPCNTW / VPOPCNTD / VPOPCNTQ </b> —  Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

@@ -1,4 +1,4 @@
-<b>MOVDQA,VMOVDQA32 / 64</b> — Move Aligned Packed Integer Values
+<b>MOVDQA / VMOVDQA / VMOVDQA32 / VMOVDQA64</b> — Move Aligned Packed Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

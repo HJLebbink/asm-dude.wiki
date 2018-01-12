@@ -1,15 +1,15 @@
 <b>MOVDQ2Q</b> — Move Quadword from XMM to MMX Technology Register
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode/Instruction</b></td>
+		<td><b></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F3 0F D6 /r</td>
-		<td>MOVDQ2Q mm, xmm </td>
+		<td>F3 0F D6 /r MOVDQ2Q mm, xmm </td>
+		<td></td>
 		<td>RM</td>
 		<td>SSE</td>
 		<td>Move low quadword from xmm to mmx register.</td>

@@ -1,4 +1,4 @@
-<b>VPSHLD</b> —  Concatenate and Shift Packed Data Left Logical
+<b>VPSHLDW / VPSHLDD / VPSHLDQ</b> —  Concatenate and Shift Packed Data Left Logical
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

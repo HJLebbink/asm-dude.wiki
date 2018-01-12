@@ -29,7 +29,7 @@
 		<td>Bitwise AND of xmm3/m128 and xmm.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG DB /r VPAND ymm1, ymm2, ymm3/.m256</td>
+		<td>VEX.NDS.256.66.0F.WIG DB /r VPAND ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>

@@ -1,4 +1,4 @@
-<b>INT n / INTO / INT 3</b> — Call to Interrupt Procedure
+<b>INT / INTO / INT3</b> — Call to Interrupt Procedure
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -10,7 +10,7 @@
 	</tr>
 	<tr>
 		<td>CC</td>
-		<td>INT 3</td>
+		<td>INT3</td>
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>

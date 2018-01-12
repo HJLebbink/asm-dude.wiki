@@ -1,6 +1,4 @@
-INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>V4FMADDSS / V4FNMADDSS</b> — Scalar Single-Precision Floating-Point Fused Multiply-Add
-
 (4-iterations)
 <table>
 	<tr>
@@ -14,15 +12,15 @@ INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROAR
 		<td>EVEX.DDS.LLIG.F2.0F38.W0 9B /r V4FMADDSS xmm1{k1}{z}, xmm2+3, m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_4FMAPS Multiply scalar single-precision floating-point</td>
-		<td>values from source register block indicated by xmm2 by values from m128 and accumulate the result in xmm1.</td>
+		<td>AVX512_4FMAPS</td>
+		<td> Multiply scalar single-precision floating-point values from source register block indicated by xmm2 by values from m128 and accumulate the result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.LLIG.F2.0F38.W0 AB /r V4FNMADDSS xmm1{k1}{z}, xmm2+3, m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_4FMAPS Multiply and negate scalar single-precision</td>
-		<td>floating-point values from source register block indicated by xmm2 by values from m128 and accumulate the result in xmm1.</td>
+		<td>AVX512_4FMAPS</td>
+		<td> Multiply and negate scalar single-precision floating-point values from source register block indicated by xmm2 by values from m128 and accumulate the result in xmm1.</td>
 	</tr>
 </table>
 

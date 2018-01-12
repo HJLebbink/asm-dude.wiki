@@ -1,4 +1,4 @@
-<b>PACKSSWB / PACKSSDW</b> — Pack with Signed Saturation
+<b>PACKSSWB / PACKSSDW / VPACKSSWB / VPACKSSDW</b> — Pack with Signed Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -91,9 +91,6 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Converts packed signed doubleword integers from xmm2 and from xmm3/m128/m32bcst into packed signed word integers in xmm1 using signed saturation under writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
 		<td><b>EVEX.NDS.256.66.0F.W0 6B /r VPACKSSDW ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</b></td>
 		<td><b>D</b></td>

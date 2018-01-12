@@ -25,11 +25,11 @@
 		<td>EVEX.NDS.512.66.0F3A.W1 3F /r ib VPCMPW k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed signed word integers in zmm3/m512</td>
-		<td>and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed signed word integers in zmm3/m512 and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>VPCMPUW k1 {k2}, xmm2, xmm3/m128, imm8 EVEX.NDS.128.66.0F3A.W1 3E /r ib</td>
+		<td>EVEX.NDS.128.66.0F3A.W1 3E /r ib VPCMPUW k1 {k2}, xmm2, xmm3/m128, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512BW</td>
@@ -46,8 +46,8 @@
 		<td>VPCMPUW k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed unsigned word integers in zmm3/m512</td>
-		<td>and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
+		<td>AVX512BW </td>
+		<td>Compare packed unsigned word integers in zmm3/m512 and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 </table>
 

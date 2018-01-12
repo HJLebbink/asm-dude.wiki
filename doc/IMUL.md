@@ -112,10 +112,8 @@
 		<td>N.E.</td>
 		<td>Quadword register ← r/m64 ∗ immediate doubleword.</td>
 	</tr>
-	<tr>
-		<td colspan=6>NOTES: * In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.</td>
-	</tr>
 </table>
+NOTES: * In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 
 
 ### Instruction Operand Encoding

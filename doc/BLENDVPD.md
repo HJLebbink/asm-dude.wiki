@@ -1,4 +1,4 @@
-<b>BLENDVPD</b> —  Variable Blend Packed Double Precision Floating-Point Values
+<b>BLENDVPD</b> — Variable Blend Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F 38 15 /r BLENDVPD xmm1, xmm2/m128 , <XMM0></td>
+		<td>66 0F 38 15 /r BLENDVPD xmm1, xmm2/m128, XMM_ZERO</td>
 		<td>RM0</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
@@ -16,17 +16,17 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.W0 4B /r /is4 VBLENDVPD xmm1, xmm2, xmm3/m128, xmm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally copy double-precision floating- point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the mask operand, xmm4.</td>
+		<td>Conditionally copy double-precision floating-point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the mask operand, xmm4.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.W0 4B /r /is4 VBLENDVPD ymm1, ymm2, ymm3/m256, ymm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally copy double-precision floating- point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the mask operand, ymm4.</td>
+		<td>Conditionally copy double-precision floating-point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the mask operand, ymm4.</td>
 	</tr>
 </table>
 

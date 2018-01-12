@@ -1,7 +1,20 @@
 <b>MFENCE</b> — Memory Fence
 <table>
 	<tr>
-		<td><b>Opcode Instruction NP 0F AE F0 MFENCE Op/ En ZO 64-Bit Mode Valid Compat/ Leg Mode Valid Description Serializes load and store operations.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>NP 0F AE F0</td>
+		<td>MFENCE</td>
+		<td>ZO</td>
+		<td>Valid</td>
+		<td>Valid</td>
+		<td>Serializes load and store operations.</td>
 	</tr>
 </table>
 

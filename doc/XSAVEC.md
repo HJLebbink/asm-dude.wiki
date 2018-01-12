@@ -1,4 +1,4 @@
-<b>XSAVEC</b> — Save Processor Extended States with Compaction
+<b>XSAVEC / XSAVEC64</b> — Save Processor Extended States with Compaction
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>

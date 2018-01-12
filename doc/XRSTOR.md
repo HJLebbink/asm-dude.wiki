@@ -1,4 +1,4 @@
-<b>XRSTOR</b> — Restore Processor Extended States
+<b>XRSTOR / XRSTOR64</b> — Restore Processor Extended States
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>

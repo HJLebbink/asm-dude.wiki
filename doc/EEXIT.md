@@ -1,8 +1,18 @@
-SGX INSTRUCTION REFERENCES
 <b>EEXIT</b> — Exits an Enclave
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction Op/En EAX = 04H ENCLU[EEXIT] IR 64/32 bit Mode Support V/V CPUID Feature Flag SGX1 Description This leaf function is used to exit an enclave.</b></td>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>EAX = 04H ENCLU[EEXIT]</td>
+		<td>IR</td>
+		<td>V/V</td>
+		<td>SGX1</td>
+		<td>This leaf function is used to exit an enclave.</td>
 	</tr>
 </table>
 

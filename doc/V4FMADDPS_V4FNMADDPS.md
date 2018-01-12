@@ -1,4 +1,3 @@
-INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>V4FMADDPS / V4FNMADDPS</b> —  Packed Single-Precision Floating-Point Fused Multiply-Add
 (4-iterations)
 <table>
@@ -13,15 +12,15 @@ INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROAR
 		<td>EVEX.DDS.512.F2.0F38.W0 9A /r V4FMADDPS zmm1{k1}{z}, zmm2+3, m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_4FMAPS Multiply packed single-precision floating-point</td>
-		<td>values from source register block indicated by zmm2 by values from m128 and accumulate the result in zmm1.</td>
+		<td>AVX512_4FMAPS</td>
+		<td>Multiply packed single-precision floating-point values from source register block indicated by zmm2 by values from m128 and accumulate the result in zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.F2.0F38.W0 AA /r V4FNMADDPS zmm1{k1}{z}, zmm2+3, m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_4FMAPS Multiply and negate packed single-precision</td>
-		<td>floating-point values from source register block indicated by zmm2 by values from m128 and accumulate the result in zmm1.</td>
+		<td>AVX512_4FMAPS</td>
+		<td>Multiply and negate packed single-precision floating-point values from source register block indicated by zmm2 by values from m128 and accumulate the result in zmm1.</td>
 	</tr>
 </table>
 

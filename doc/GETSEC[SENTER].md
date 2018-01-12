@@ -1,7 +1,14 @@
 <b>GETSEC[SENTER]</b> — Enter a Measured Environment
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX=4) Instruction GETSEC[SENTER] Description Launch a measured environment. EBX holds the SINIT authenticated code module physical base address. ECX holds the SINIT authenticated code module size (bytes). EDX controls the level of functionality supported by the measured environment launch.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=4)</td>
+		<td>GETSEC[SENTER]</td>
+		<td>Launch a measured environment. EBX holds the SINIT authenticated code module physical base address. ECX holds the SINIT authenticated code module size (bytes). EDX controls the level of functionality supported by the measured environment launch.</td>
 	</tr>
 </table>
 

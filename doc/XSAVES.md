@@ -1,4 +1,4 @@
-<b>XSAVES</b> — Save Processor Extended States Supervisor
+<b>XSAVES / XSAVES64</b> — Save Processor Extended States Supervisor
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>

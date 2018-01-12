@@ -1,4 +1,4 @@
-<b>UD</b> — Undefined Instruction
+<b>UD01 / UD1 / UD2</b> — Undefined Instruction
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -11,16 +11,16 @@
 	<tr>
 		<td>0F FF /r</td>
 		<td>UD01 r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Raise invalid opcode exception.</td>
 	</tr>
 	<tr>
 		<td>0F B9 /r</td>
 		<td>UD1 r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Raise invalid opcode exception.</td>
 	</tr>
@@ -34,8 +34,7 @@
 	</tr>
 </table>
 
-NOTES:
-1. Some older processors decode the UD0 instruction without a ModR/M byte. As a result, those processors would deliver an invalid-
+NOTES: 1. Some older processors decode the UD0 instruction without a ModR/M byte. As a result, those processors would deliver an invalid-
 opcode exception instead of a fault on instruction fetch when the instruction with a ModR/M byte (and any implied bytes) would
 cross a page or segment boundary.
 

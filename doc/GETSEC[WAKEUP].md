@@ -1,7 +1,14 @@
 <b>GETSEC[WAKEUP]</b> — Wake up sleeping processors in measured environment
 <table>
 	<tr>
-		<td><b>Opcode 0F 37 (EAX=8) Instruction GETSEC[WAKEUP] Description Wake up the responding logical processors from the SENTER sleep state.</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>0F 37 (EAX=8)</td>
+		<td>GETSEC[WAKEUP]</td>
+		<td>Wake up the responding logical processors from the SENTER sleep state.</td>
 	</tr>
 </table>
 

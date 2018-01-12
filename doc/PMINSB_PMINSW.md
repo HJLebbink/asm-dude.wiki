@@ -1,4 +1,4 @@
-<b>PMINSB / PMINSW</b> — Minimum of Packed Signed Integers
+<b>PMINSB / PMINSW / VPMINSB / VPMINSW</b> — Minimum of Packed Signed Integers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -98,10 +98,8 @@
 		<td>AVX512BW Compare packed signed word integers in zmm2 and</td>
 		<td>zmm3/m512 and store packed minimum values in zmm1 under writemask k1.</td>
 	</tr>
-	<tr>
-		<td colspan=5>NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.</td>
-	</tr>
 </table>
+NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 
 ### Instruction Operand Encoding

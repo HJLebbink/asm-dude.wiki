@@ -18,15 +18,14 @@
 	</tr>
 	<tr>
 		<td>0F 02 /r</td>
-		<td>LAR reg, r32/m161</td>
+		<td>LAR reg, r32/m16*</td>
 		<td>RM Valid</td>
 		<td></td>
 		<td>Valid</td>
 		<td>reg ← access rights referenced by r32/m16</td>
 	</tr>
 </table>
-
-1. For all loads (regardless of source or destination sizing) only bits 16-0 are used. Other bits are ignored.
+Note: /* For all loads (regardless of source or destination sizing) only bits 16-0 are used. Other bits are ignored.
 
 ### Instruction Operand Encoding
 <table>

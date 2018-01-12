@@ -1,4 +1,4 @@
-<b>XSAVEOPT</b> — Save Processor Extended States Optimized
+<b>XSAVEOPT / XSAVEOPT64</b> — Save Processor Extended States Optimized
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

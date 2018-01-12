@@ -1,4 +1,4 @@
-<b>BLENDVPS</b> —  Variable Blend Packed Single Precision Floating-Point Values
+<b>BLENDVPS</b> — Variable Blend Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F 38 14 /r BLENDVPS xmm1, xmm2/m128, <XMM0></td>
+		<td>66 0F 38 14 /r BLENDVPS xmm1, xmm2/m128, XMM_ZERO</td>
 		<td>RM0</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
@@ -16,15 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.W0 4A /r /is4 VBLENDVPS xmm1, xmm2, xmm3/m128, xmm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Conditionally copy single-precision floating- point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the specified mask operand, xmm4.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F3A.W0 4A /r /is4 VBLENDVPS ymm1, ymm2, ymm3/m256, ymm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Conditionally copy single-precision floating- point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the specified mask register, ymm4.</td>
 	</tr>
