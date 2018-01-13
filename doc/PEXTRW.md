@@ -46,14 +46,14 @@
 		<td>EVEX.128.66.0F.WIG C5 /r ib VPEXTRW reg, xmm1, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512B W</td>
+		<td>AVX512BW</td>
 		<td>Extract the word specified by imm8 from xmm1 and move it to reg, bits 15:0. Zero-extend the result. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.WIG 15 /r ib VPEXTRW reg/m16, xmm2, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512B W</td>
+		<td>AVX512BW</td>
 		<td>Extract a word integer value from xmm2 at the source word offset specified by imm8 into reg or m16. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 </table>
