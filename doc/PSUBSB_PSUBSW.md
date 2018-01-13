@@ -81,8 +81,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG E8 /r VPSUBSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Subtract packed signed byte integers in</td>
-		<td>zmm3/m512 from packed signed byte integers in zmm2 and saturate results and store in zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Subtract packed signed byte integers in zmm3/m512 from packed signed byte integers in zmm2 and saturate results and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG E9 /r VPSUBSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -98,15 +98,12 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Subtract packed signed word integers in ymm3/m256 from packed signed word integers in ymm2 and saturate results and store in ymm1 using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDS.512.66.0F.WIG E9 /r VPSUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</b></td>
-		<td><b>C</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512BW Subtract packed signed word integers in</b></td>
-		<td><b>zmm3/m512 from packed signed word integers in zmm2 and saturate results and store in zmm1 using writemask k1.</b></td>
+		<td>EVEX.NDS.512.66.0F.WIG E9 /r VPSUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX512BW</td>
+		<td>Subtract packed signed word integers in zmm3/m512 from packed signed word integers in zmm2 and saturate results and store in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 

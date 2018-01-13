@@ -25,15 +25,15 @@
 		<td>VEX.L1.0F.W1 41 /r KANDQ k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW Bitwise AND 64 bits masks k2 and k3 and place result in k1.</td>
-		<td></td>
+		<td>AVX512BW</td>
+		<td>Bitwise AND 64 bits masks k2 and k3 and place result in k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.L1.66.0F.W1 41 /r KANDD k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW Bitwise AND 32 bits masks k2 and k3 and place result in k1.</td>
-		<td></td>
+		<td>AVX512BW</td>
+		<td>Bitwise AND 32 bits masks k2 and k3 and place result in k1.</td>
 	</tr>
 </table>
 

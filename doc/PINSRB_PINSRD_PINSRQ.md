@@ -53,22 +53,22 @@
 		<td>EVEX.NDS.128.66.0F3A.WIG 20 /r ib VPINSRB xmm1, xmm2, r32/m8, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Merge a byte integer value from r32/m8 and</td>
-		<td>rest from xmm2 into xmm1 at the byte offset in imm8.</td>
+		<td>AVX512BW </td>
+		<td>Merge a byte integer value from r32/m8 and rest from xmm2 into xmm1 at the byte offset in imm8.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W0 22 /r ib VPINSRD xmm1, xmm2, r32/m32, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512DQ Insert a dword integer value from r32/m32</td>
-		<td>and rest from xmm2 into xmm1 at the dword offset in imm8.</td>
+		<td>AVX512DQ </td>
+		<td>Insert a dword integer value from r32/m32 and rest from xmm2 into xmm1 at the dword offset in imm8.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F3A.W1 22 /r ib VPINSRQ xmm1, xmm2, r64/m64, imm8</td>
 		<td>C</td>
 		<td>V/N.E.2</td>
-		<td>AVX512DQ Insert a qword integer value from r64/m64</td>
-		<td>and rest from xmm2 into xmm1 at the qword offset in imm8.</td>
+		<td>AVX512DQ </td>
+		<td>Insert a qword integer value from r64/m64 and rest from xmm2 into xmm1 at the qword offset in imm8.</td>
 	</tr>
 </table>
 

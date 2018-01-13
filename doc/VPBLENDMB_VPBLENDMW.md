@@ -25,8 +25,8 @@
 		<td>EVEX.NDS.512.66.0F38.W0 66 /r VPBLENDMB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Blend byte integer vector zmm2 and byte vector</td>
-		<td>zmm3/m512 and store the result in zmm1, under control mask.</td>
+		<td>AVX512BW</td>
+		<td>Blend byte integer vector zmm2 and byte vector zmm3/m512 and store the result in zmm1, under control mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W1 66 /r VPBLENDMW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -46,8 +46,8 @@
 		<td>EVEX.NDS.512.66.0F38.W1 66 /r VPBLENDMW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Blend word integer vector zmm2 and word vector</td>
-		<td>zmm3/m512 and store the result in zmm1, under control mask.</td>
+		<td>AVX512BW</td>
+		<td>Blend word integer vector zmm2 and word vector zmm3/m512 and store the result in zmm1, under control mask.</td>
 	</tr>
 </table>
 

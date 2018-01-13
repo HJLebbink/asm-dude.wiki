@@ -9,8 +9,8 @@
 	</tr>
 	<tr>
 		<td>NP 0F 70 /r ib PSHUFW mm1, mm2/m64, imm8</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shuffle the words in mm2/m64 based on the encoding in imm8 and store the result in mm1.</td>
 	</tr>

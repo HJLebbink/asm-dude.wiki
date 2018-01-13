@@ -12,8 +12,8 @@ INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 		<td>0F 0D /2 PREFETCHWT1 m8</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td>PREFETCHWT1 Move data from m8 closer to the processor using T1 hint</td>
-		<td>with intent to write.</td>
+		<td>PREFETCHWT1</td>
+		<td>Move data from m8 closer to the processor using T1 hint with intent to write.</td>
 	</tr>
 </table>
 

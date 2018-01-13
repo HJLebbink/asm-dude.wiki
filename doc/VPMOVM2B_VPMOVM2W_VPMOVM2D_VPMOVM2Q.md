@@ -26,8 +26,8 @@ Register
 		<td>EVEX.512.F3.0F38.W0 28 /r VPMOVM2B zmm1, k1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td>AVX512BW Sets each byte in ZMM1 to all 1’s or all 0’s based on the value</td>
-		<td>of the corresponding bit in k1.</td>
+		<td>AVX512BW</td>
+		<td>Sets each byte in ZMM1 to all 1’s or all 0’s based on the value of the corresponding bit in k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W1 28 /r VPMOVM2W xmm1, k1</td>
@@ -47,8 +47,8 @@ Register
 		<td>EVEX.512.F3.0F38.W1 28 /r VPMOVM2W zmm1, k1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td>AVX512BW Sets each word in ZMM1 to all 1’s or all 0’s based on the value</td>
-		<td>of the corresponding bit in k1.</td>
+		<td>AVX512BW</td>
+		<td>Sets each word in ZMM1 to all 1’s or all 0’s based on the value of the corresponding bit in k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 38 /r VPMOVM2D xmm1, k1</td>

@@ -32,8 +32,8 @@
 		<td>EVEX.NDS.128.66.0F.WIG C4 /r ib VPINSRW xmm1, xmm2, r32/m16, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Insert a word integer value from r32/m16 and</td>
-		<td>rest from xmm2 into xmm1 at the word offset in imm8.</td>
+		<td>AVX512BW</td>
+		<td>Insert a word integer value from r32/m16 and rest from xmm2 into xmm1 at the word offset in imm8.</td>
 	</tr>
 </table>
 

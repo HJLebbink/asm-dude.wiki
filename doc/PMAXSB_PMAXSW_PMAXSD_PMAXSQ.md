@@ -95,8 +95,8 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 3C /r VPMAXSB zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed signed byte integers in zmm2 and</td>
-		<td>zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed signed byte integers in zmm2 and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG EE /r VPMAXSW xmm1{k1}{z}, xmm2, xmm3/m128</td>
@@ -116,8 +116,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG EE /r VPMAXSW zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed signed word integers in zmm2 and</td>
-		<td>zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed signed word integers in zmm2 and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 3D /r VPMAXSD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
@@ -125,16 +125,6 @@
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Compare packed signed dword integers in xmm2 and xmm3/m128/m32bcst and store packed maximum values in xmm1 using writemask k1.</td>
-	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F38.W0 3D /r VPMAXSD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>

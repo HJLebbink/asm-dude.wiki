@@ -81,8 +81,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG E0 /r VPAVGB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Average packed unsigned byte integers from</td>
-		<td>zmm2, and zmm3/m512 with rounding and store to zmm1 under writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Average packed unsigned byte integers from zmm2, and zmm3/m512 with rounding and store to zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG E3 /r VPAVGW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -102,8 +102,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG E3 /r VPAVGW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Average packed unsigned word integers from</td>
-		<td>zmm2, zmm3/m512 with rounding to zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Average packed unsigned word integers from zmm2, zmm3/m512 with rounding to zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

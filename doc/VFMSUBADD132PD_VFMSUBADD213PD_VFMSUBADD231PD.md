@@ -92,16 +92,6 @@ Subtract/Add of Packed Double-Precision Floating-Point Values
 		<td>AVX512VL AVX512F</td>
 		<td>Multiply packed double-precision floating-point values from ymm2 and ymm3/m256/m64bcst, subtract/add elements in ymm1 and put result in ymm1 subject to writemask k1.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W1 97 /r VFMSUBADD132PD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst{er}</td>
 		<td>B</td>

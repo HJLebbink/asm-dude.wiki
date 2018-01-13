@@ -161,16 +161,6 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed word integers from ymm2, and ymm3/m256 and store in ymm1 using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W0 FE /r VPADDD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>D</td>
@@ -189,15 +179,15 @@
 		<td>EVEX.NDS.512.66.0F.WIG FC /r VPADDB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Add packed byte integers from zmm2, and</td>
-		<td>zmm3/m512 and store in zmm1 using writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Add packed byte integers from zmm2, and zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG FD /r VPADDW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Add packed word integers from zmm2, and</td>
-		<td>zmm3/m512 and store in zmm1 using writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Add packed word integers from zmm2, and zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W0 FE /r VPADDD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
@@ -213,10 +203,8 @@
 		<td>AVX512F</td>
 		<td>Add packed quadword integers from zmm2, zmm3/m512/m64bcst and store in zmm1 using writemask k1.</td>
 	</tr>
-	<tr>
-		<td colspan=5>NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.</td>
-	</tr>
 </table>
+NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 
 ### Instruction Operand Encoding

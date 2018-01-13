@@ -53,22 +53,22 @@
 		<td>EVEX.128.66.0F3A.WIG 14 /r ib VPEXTRB reg/m8, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Extract a byte integer value from xmm2 at the</td>
-		<td>source byte offset specified by imm8 into reg or m8. The upper bits of r64/r32 is filled with zeros.</td>
+		<td>AVX512BW </td>
+		<td>Extract a byte integer value from xmm2 at the source byte offset specified by imm8 into reg or m8. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 16 /r ib VPEXTRD r32/m32, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512DQ Extract a dword integer value from xmm2 at the</td>
-		<td>source dword offset specified by imm8 into r32/m32.</td>
+		<td>AVX512DQ </td>
+		<td>Extract a dword integer value from xmm2 at the source dword offset specified by imm8 into r32/m32.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 16 /r ib VPEXTRQ r64/m64, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/N.E.2</td>
-		<td>AVX512DQ Extract a qword integer value from xmm2 at the</td>
-		<td>source dword offset specified by imm8 into r64/m64.</td>
+		<td>AVX512DQ </td>
+		<td>Extract a qword integer value from xmm2 at the source dword offset specified by imm8 into r64/m64.</td>
 	</tr>
 </table>
 

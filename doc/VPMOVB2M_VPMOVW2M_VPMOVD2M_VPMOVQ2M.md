@@ -25,8 +25,8 @@
 		<td>EVEX.512.F3.0F38.W0 29 /r VPMOVB2M k1, zmm1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td>AVX512BW Sets each bit in k1 to 1 or 0 based on the value of the most</td>
-		<td>significant bit of the corresponding byte in ZMM1.</td>
+		<td>AVX512BW</td>
+		<td>Sets each bit in k1 to 1 or 0 based on the value of the most significant bit of the corresponding byte in ZMM1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W1 29 /r VPMOVW2M k1, xmm1</td>
@@ -46,8 +46,8 @@
 		<td>EVEX.512.F3.0F38.W1 29 /r VPMOVW2M k1, zmm1</td>
 		<td>RM</td>
 		<td>V/V</td>
-		<td>AVX512BW Sets each bit in k1 to 1 or 0 based on the value of the most</td>
-		<td>significant bit of the corresponding word in ZMM1.</td>
+		<td>AVX512BW</td>
+		<td>Sets each bit in k1 to 1 or 0 based on the value of the most significant bit of the corresponding word in ZMM1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 39 /r VPMOVD2M k1, xmm1</td>

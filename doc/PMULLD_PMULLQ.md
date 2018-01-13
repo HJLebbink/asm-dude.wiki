@@ -67,8 +67,8 @@
 		<td>EVEX.NDS.512.66.0F38.W1 40 /r VPMULLQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512DQ Multiply the packed qword signed integers in zmm2 and</td>
-		<td>zmm3/m512/m64bcst and store the low 64 bits of each product in zmm1 under writemask k1.</td>
+		<td>AVX512DQ </td>
+		<td>Multiply the packed qword signed integers in zmm2 and zmm3/m512/m64bcst and store the low 64 bits of each product in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

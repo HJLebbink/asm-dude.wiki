@@ -25,8 +25,8 @@
 		<td>EVEX.512.66.0F38.W0 7A /r VPBROADCASTB zmm1 {k1}{z}, reg</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Broadcast an 8-bit value from a GPR to all bytes in the</td>
-		<td>512-bit destination subject to writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Broadcast an 8-bit value from a GPR to all bytes in the 512-bit destination subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 7B /r VPBROADCASTW xmm1 {k1}{z}, reg</td>
@@ -46,8 +46,8 @@
 		<td>EVEX.512.66.0F38.W0 7B /r VPBROADCASTW zmm1 {k1}{z}, reg</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW Broadcast a 16-bit value from a GPR to all words in the</td>
-		<td>512-bit destination subject to writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Broadcast a 16-bit value from a GPR to all words in the 512-bit destination subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 7C /r VPBROADCASTD xmm1 {k1}{z}, r32</td>

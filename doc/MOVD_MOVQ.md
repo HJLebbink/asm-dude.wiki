@@ -95,29 +95,29 @@
 		<td>EVEX.128.66.0F.W0 6E /r VMOVD xmm1, r32/m32</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F Move doubleword from r/m32 to xmm1.</td>
-		<td></td>
+		<td>AVX512F </td>
+		<td>Move doubleword from r/m32 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 6E /r VMOVQ xmm1, r64/m64</td>
 		<td>C</td>
 		<td>V/N.E.1</td>
-		<td>AVX512F Move quadword from r/m64 to xmm1.</td>
-		<td></td>
+		<td>AVX512F </td>
+		<td>Move quadword from r/m64 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W0 7E /r VMOVD r32/m32, xmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F Move doubleword from xmm1 register to r/m32.</td>
-		<td></td>
+		<td>AVX512F </td>
+		<td>Move doubleword from xmm1 register to r/m32.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 7E /r VMOVQ r64/m64, xmm1</td>
 		<td>D</td>
 		<td>V/N.E.1</td>
-		<td>AVX512F Move quadword from xmm1 register to r/m64.</td>
-		<td></td>
+		<td>AVX512F </td>
+		<td>Move quadword from xmm1 register to r/m64.</td>
 	</tr>
 </table>
 

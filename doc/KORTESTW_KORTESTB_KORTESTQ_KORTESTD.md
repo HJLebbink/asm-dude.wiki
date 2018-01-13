@@ -25,15 +25,15 @@
 		<td>VEX.L0.0F.W1 98 /r KORTESTQ k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW Bitwise OR 64 bits masks k1 and k2 and update ZF and CF accordingly.</td>
-		<td></td>
+		<td>AVX512BW </td>
+		<td>Bitwise OR 64 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F.W1 98 /r KORTESTD k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW Bitwise OR 32 bits masks k1 and k2 and update ZF and CF accordingly.</td>
-		<td></td>
+		<td>AVX512BW </td>
+		<td>Bitwise OR 32 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 </table>
 

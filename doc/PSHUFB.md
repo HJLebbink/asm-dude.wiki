@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 00 /r VPSHUFB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Shuffle bytes in zmm2 according to contents of</td>
-		<td>zmm3/m512 under write mask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shuffle bytes in zmm2 according to contents of zmm3/m512 under write mask k1.</td>
 	</tr>
 </table>
 

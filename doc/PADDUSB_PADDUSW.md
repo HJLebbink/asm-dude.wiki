@@ -81,8 +81,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG DC /r VPADDUSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Add packed unsigned byte integers from</td>
-		<td>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Add packed unsigned byte integers from zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG DD /r VPADDUSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -98,15 +98,12 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Add packed unsigned word integers from ymm2, and ymm3/m256 and store the saturated results in ymm1 under writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512</b></td>
-		<td><b>C</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512BW Add packed unsigned word integers from</b></td>
-		<td><b>zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</b></td>
+		<td>EVEX.NDS.512.66.0F.WIG DD /r VPADDUSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX512BW </td>
+		<td>Add packed unsigned word integers from zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

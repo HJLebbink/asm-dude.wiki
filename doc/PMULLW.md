@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG D5 /r VPMULLW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Multiply the packed signed word integers in</td>
-		<td>zmm2 and zmm3/m512, and store the low 16 bits of the results in zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Multiply the packed signed word integers in zmm2 and zmm3/m512, and store the low 16 bits of the results in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

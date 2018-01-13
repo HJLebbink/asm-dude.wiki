@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F3A.WIG 0F /r ib VPALIGNR zmm1 {k1}{z}, zmm2, zmm3/m512, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Concatenate pairs of 16 bytes in zmm2 and</td>
-		<td>zmm3/m512 into 32-byte intermediate result, extract byte-aligned, 16-byte result shifted to the right by constant values in imm8 from each intermediate result, and four 16-byte results are stored in zmm1.</td>
+		<td>AVX512BW</td>
+		<td>Concatenate pairs of 16 bytes in zmm2 and zmm3/m512 into 32-byte intermediate result, extract byte-aligned, 16-byte result shifted to the right by constant values in imm8 from each intermediate result, and four 16-byte results are stored in zmm1.</td>
 	</tr>
 </table>
 

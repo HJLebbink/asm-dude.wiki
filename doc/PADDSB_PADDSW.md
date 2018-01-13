@@ -81,8 +81,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG EC /r VPADDSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Add packed signed byte integers from zmm2,</td>
-		<td>and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Add packed signed byte integers from zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG ED /r VPADDSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -102,8 +102,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG ED /r VPADDSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Add packed signed word integers from zmm2,</td>
-		<td>and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Add packed signed word integers from zmm2, and zmm3/m512 and store the saturated results in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

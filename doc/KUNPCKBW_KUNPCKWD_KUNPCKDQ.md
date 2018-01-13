@@ -18,15 +18,15 @@
 		<td>VEX.NDS.L1.0F.W0 4B /r KUNPCKWD k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW Unpack and interleave 16 bits in k2 and k3 and write double-</td>
-		<td>word result in k1.</td>
+		<td>AVX512BW </td>
+		<td>Unpack and interleave 16 bits in k2 and k3 and write double-word result in k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.L1.0F.W1 4B /r KUNPCKDQ k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW Unpack and interleave 32 bits masks in k2 and k3 and write</td>
-		<td>quadword result in k1.</td>
+		<td>AVX512BW </td>
+		<td>Unpack and interleave 32 bits masks in k2 and k3 and write quadword result in k1.</td>
 	</tr>
 </table>
 

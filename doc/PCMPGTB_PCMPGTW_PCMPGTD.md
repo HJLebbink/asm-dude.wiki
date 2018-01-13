@@ -126,15 +126,12 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed signed byte integers in ymm2 and ymm3/m256 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDS.512.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, zmm2, zmm3/m512</b></td>
-		<td><b>D</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512BW Compare packed signed byte integers in zmm2 and</b></td>
-		<td><b>zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
+		<td>EVEX.NDS.512.66.0F.WIG 64 /r VPCMPGTB k1 {k2}, zmm2, zmm3/m512</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512BW</td>
+		<td>Compare packed signed byte integers in zmm2 and zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, xmm2, xmm3/m128</td>
@@ -154,8 +151,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG 65 /r VPCMPGTW k1 {k2}, zmm2, zmm3/m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed signed word integers in zmm2</td>
-		<td>and zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed signed word integers in zmm2 and zmm3/m512 for greater than, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
 

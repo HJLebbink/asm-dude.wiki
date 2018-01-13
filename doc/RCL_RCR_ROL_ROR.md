@@ -288,17 +288,6 @@
 		<td>Valid</td>
 		<td>Rotate 8 bits r/m8 left imm8 times.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode**</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>REX + C0 /0 ib</td>
 		<td>ROL r/m8*, imm8</td>

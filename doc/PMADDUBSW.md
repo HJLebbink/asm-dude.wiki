@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 04 /r VPMADDUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Multiply signed and unsigned bytes, add</td>
-		<td>horizontal pair of signed words, pack saturated signed-words to zmm1 under writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Multiply signed and unsigned bytes, add horizontal pair of signed words, pack saturated signed-words to zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

@@ -46,8 +46,8 @@
 		<td>EVEX.512.F2.0F.WIG 70 /r ib VPSHUFLW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Shuffle the low words in zmm2/m512 based on</td>
-		<td>the encoding in imm8 and store the result in zmm1 under write mask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shuffle the low words in zmm2/m512 based on the encoding in imm8 and store the result in zmm1 under write mask k1.</td>
 	</tr>
 </table>
 

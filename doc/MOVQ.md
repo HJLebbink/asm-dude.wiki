@@ -39,8 +39,8 @@
 		<td>EVEX.128.F3.0F.W1 7E /r VMOVQ xmm1, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F Move quadword from xmm2/m64 to xmm1.</td>
-		<td></td>
+		<td>AVX512F</td>
+		<td>Move quadword from xmm2/m64 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F D6 /r MOVQ xmm2/m64, xmm1</td>
@@ -60,8 +60,8 @@
 		<td>EVEX.128.66.0F.W1 D6 /r VMOVQ xmm1/m64, xmm2</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F Move quadword from xmm2 register to xmm1/m64.</td>
-		<td></td>
+		<td>AVX512F</td>
+		<td>Move quadword from xmm2 register to xmm1/m64.</td>
 	</tr>
 </table>
 

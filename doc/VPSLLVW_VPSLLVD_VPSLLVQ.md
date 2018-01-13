@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F38.W1 12 /r VPSLLVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift words in zmm2 left by amount specified in the</td>
-		<td>corresponding element of zmm3/m512 while shifting in 0s using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shift words in zmm2 left by amount specified in the corresponding element of zmm3/m512 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F38.W0 47 /r VPSLLVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>

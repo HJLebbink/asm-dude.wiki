@@ -39,8 +39,8 @@
 		<td>EVEX.512.66.0F38.W0 78 /r VPBROADCASTB zmm1{k1}{z}, xmm2/m8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Broadcast a byte integer in the source operand</td>
-		<td>to 64 locations in zmm1 subject to writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Broadcast a byte integer in the source operand to 64 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 79 /r VPBROADCASTW xmm1, xmm2/m16</td>
@@ -74,8 +74,8 @@
 		<td>EVEX.512.66.0F38.W0 79 /r VPBROADCASTW zmm1{k1}{z}, xmm2/m16</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Broadcast a word integer in the source</td>
-		<td>operand to 32 locations in zmm1 subject to writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Broadcast a word integer in the source operand to 32 locations in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 58 /r VPBROADCASTD xmm1, xmm2/m32</td>

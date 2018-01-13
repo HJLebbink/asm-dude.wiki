@@ -109,8 +109,8 @@
 		<td>EVEX.512.66.0F38.WIG 1C /r VPABSB zmm1 {k1}{z}, zmm2/m512</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Compute the absolute value of bytes in</td>
-		<td>zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Compute the absolute value of bytes in zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 1D /r VPABSW xmm1 {k1}{z}, xmm2/m128</td>
@@ -119,22 +119,19 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Compute the absolute value of 16-bit integers in xmm2/m128 and store UNSIGNED result in xmm1 using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.256.66.0F38.WIG 1D /r VPABSW ymm1 {k1}{z}, ymm2/m256</b></td>
-		<td><b>B</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512BW</b></td>
-		<td><b>Compute the absolute value of 16-bit integers in ymm2/m256 and store UNSIGNED result in ymm1 using writemask k1.</b></td>
+		<td>EVEX.256.66.0F38.WIG 1D /r VPABSW ymm1 {k1}{z}, ymm2/m256</td>
+		<td>B</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
+		<td>Compute the absolute value of 16-bit integers in ymm2/m256 and store UNSIGNED result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 1D /r VPABSW zmm1 {k1}{z}, zmm2/m512</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Compute the absolute value of 16-bit integers</td>
-		<td>in zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Compute the absolute value of 16-bit integers in zmm2/m512 and store UNSIGNED result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 1E /r VPABSD xmm1 {k1}{z}, xmm2/m128/m32bcst</td>

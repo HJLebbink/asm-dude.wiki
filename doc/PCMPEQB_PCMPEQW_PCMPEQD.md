@@ -119,22 +119,19 @@
 		<td>AVX512VL AVX512BW</td>
 		<td>Compare packed bytes in xmm3/m128 and xmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDS.256.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, ymm2, ymm3 /m256</b></td>
-		<td><b>D</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512BW</b></td>
-		<td><b>Compare packed bytes in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</b></td>
+		<td>EVEX.NDS.256.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, ymm2, ymm3 /m256</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
+		<td>Compare packed bytes in ymm3/m256 and ymm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG 74 /r VPCMPEQB k1 {k2}, zmm2, zmm3 /m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed bytes in zmm3/m512 and</td>
-		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed bytes in zmm3/m512 and zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, xmm2, xmm3 /m128</td>
@@ -154,8 +151,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG 75 /r VPCMPEQW k1 {k2}, zmm2, zmm3 /m512</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512BW Compare packed words in zmm3/m512 and</td>
-		<td>zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
+		<td>AVX512BW</td>
+		<td>Compare packed words in zmm3/m512 and zmm2 for equality and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
 

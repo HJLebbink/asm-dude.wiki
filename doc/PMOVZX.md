@@ -151,8 +151,8 @@
 		<td>EVEX.512.66.0F38.WIG 30 /r VPMOVZXBW zmm1 {k1}{z}, ymm2/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW Zero extend 32 packed 8-bit integers in</td>
-		<td>ymm2/m256 to 32 packed 16-bit integers in zmm1.</td>
+		<td>AVX512BW </td>
+		<td>Zero extend 32 packed 8-bit integers in ymm2/m256 to 32 packed 16-bit integers in zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 31 /r VPMOVZXBD xmm1 {k1}{z}, xmm2/m32</td>

@@ -67,8 +67,8 @@
 		<td>EVEX.512.F2.0F.W0 6F /r VMOVDQU8 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Move unaligned packed byte integer values</td>
-		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Move unaligned packed byte integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W0 7F /r VMOVDQU8 xmm2/m128 {k1}{z}, xmm1</td>
@@ -88,8 +88,8 @@
 		<td>EVEX.512.F2.0F.W0 7F /r VMOVDQU8 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512BW Move unaligned packed byte integer values</td>
-		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Move unaligned packed byte integer values from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W1 6F /r VMOVDQU16 xmm1 {k1}{z}, xmm2/m128</td>
@@ -109,8 +109,8 @@
 		<td>EVEX.512.F2.0F.W1 6F /r VMOVDQU16 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Move unaligned packed word integer values</td>
-		<td>from zmm2/m512 to zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Move unaligned packed word integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F2.0F.W1 7F /r VMOVDQU16 xmm2/m128 {k1}{z}, xmm1</td>
@@ -130,8 +130,8 @@
 		<td>EVEX.512.F2.0F.W1 7F /r VMOVDQU16 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512BW Move unaligned packed word integer values</td>
-		<td>from zmm1 to zmm2/m512 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Move unaligned packed word integer values from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F.W0 6F /r VMOVDQU32 xmm1 {k1}{z}, xmm2/m128</td>

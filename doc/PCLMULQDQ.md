@@ -11,14 +11,14 @@
 		<td>66 0F 3A 44 /r ib PCLMULQDQ xmm1, xmm2/m128, imm8</td>
 		<td>RMI</td>
 		<td>V/V</td>
-		<td>PCLMUL- QDQ</td>
+		<td>PCLMULQDQ</td>
 		<td>Carry-less multiplication of one quadword of xmm1 by one quadword of xmm2/m128, stores the 128-bit result in xmm1. The imme- diate is used to determine which quadwords of xmm1 and xmm2/m128 should be used.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 44 /r ib VPCLMULQDQ xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI V/V</td>
-		<td></td>
-		<td>Both PCL- MULQDQ and AVX flags</td>
+		<td>RVMI</td>
+		<td>V/V</td>
+		<td>Both PCLMULQDQ and AVX flags</td>
 		<td>Carry-less multiplication of one quadword of xmm2 by one quadword of xmm3/m128, stores the 128-bit result in xmm1. The imme- diate is used to determine which quadwords of xmm2 and xmm3/m128 should be used.</td>
 	</tr>
 </table>

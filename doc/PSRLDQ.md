@@ -46,8 +46,8 @@
 		<td>EVEX.NDD.512.66.0F.WIG 73 /3 ib VPSRLDQ zmm1, zmm2/m512, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift zmm2/m512 right by imm8 bytes while</td>
-		<td>shifting in 0s and store result in zmm1.</td>
+		<td>AVX512BW</td>
+		<td>Shift zmm2/m512 right by imm8 bytes while shifting in 0s and store result in zmm1.</td>
 	</tr>
 </table>
 

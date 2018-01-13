@@ -46,8 +46,8 @@
 		<td>EVEX.NDS.512.66.0F38.W1 8D /r VPERMW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Permute word integers in zmm3/m512 using indexes</td>
-		<td>in zmm2 and store the result in zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Permute word integers in zmm3/m512 using indexes in zmm2 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 

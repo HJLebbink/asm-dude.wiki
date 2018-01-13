@@ -328,17 +328,6 @@
 		<td>Valid</td>
 		<td>Multiply r/m32 by 2, once.</td>
 	</tr>
-</table>
-
-<table>
-	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
-		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
-		<td><b>Description</b></td>
-	</tr>
 	<tr>
 		<td>REX.W + D1 /4</td>
 		<td>SHL r/m64,1</td>

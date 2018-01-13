@@ -137,18 +137,15 @@
 		<td>EVEX.NDS.512.66.0F.WIG E1 /r VPSRAW zmm1 {k1}{z}, zmm2, xmm3/m128</td>
 		<td>G</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift words in zmm2 right by amount specified in</td>
-		<td>xmm3/m128 while shifting in sign bits using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shift words in zmm2 right by amount specified in xmm3/m128 while shifting in sign bits using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDD.128.66.0F.WIG 71 /4 ib VPSRAW xmm1 {k1}{z}, xmm2/m128, imm8</b></td>
-		<td><b>E</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512BW</b></td>
-		<td><b>Shift words in xmm2/m128 right by imm8 while shifting in sign bits using writemask k1.</b></td>
+		<td>EVEX.NDD.128.66.0F.WIG 71 /4 ib VPSRAW xmm1 {k1}{z}, xmm2/m128, imm8</td>
+		<td>E</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
+		<td>Shift words in xmm2/m128 right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.256.66.0F.WIG 71 /4 ib VPSRAW ymm1 {k1}{z}, ymm2/m256, imm8</td>
@@ -161,8 +158,8 @@
 		<td>EVEX.NDD.512.66.0F.WIG 71 /4 ib VPSRAW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>E</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift words in zmm2/m512 right by imm8 while</td>
-		<td>shifting in sign bits using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shift words in zmm2/m512 right by imm8 while shifting in sign bits using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 E2 /r VPSRAD xmm1 {k1}{z}, xmm2, xmm3/m128</td>

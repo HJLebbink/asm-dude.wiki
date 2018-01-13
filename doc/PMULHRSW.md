@@ -53,8 +53,8 @@
 		<td>EVEX.NDS.512.66.0F38.WIG 0B /r VPMULHRSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Multiply 16-bit signed words, scale and round</td>
-		<td>signed doublewords, pack high 16 bits to zmm1 under writemask k1.</td>
+		<td>AVX512BW </td>
+		<td>Multiply 16-bit signed words, scale and round signed doublewords, pack high 16 bits to zmm1 under writemask k1.</td>
 	</tr>
 </table>
 

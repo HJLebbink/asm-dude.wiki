@@ -9,29 +9,29 @@
 	</tr>
 	<tr>
 		<td>NP 0F 38 07 /r1 PHSUBSW mm1, mm2/m64</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to mm1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 07 /r PHSUBSW xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSSE3</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F38.WIG 07 /r VPHSUBSW xmm1, xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F38.WIG 07 /r VPHSUBSW ymm1, ymm2, ymm3/m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Subtract 16-bit signed integer horizontally, pack saturated integers to ymm1.</td>
 	</tr>

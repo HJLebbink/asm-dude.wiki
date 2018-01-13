@@ -140,9 +140,6 @@
 		<td>AVX512VL AVX512F</td>
 		<td>Interleave high-order quadword from xmm2 and xmm3/m128/m64bcst into xmm1 register using k1 write mask.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
 		<td><b>EVEX.NDS.256.66.0F.WIG 68 /r VPUNPCKHBW ymm1 {k1}{z}, ymm2, ymm3/m256</b></td>
 		<td><b>C</b></td>

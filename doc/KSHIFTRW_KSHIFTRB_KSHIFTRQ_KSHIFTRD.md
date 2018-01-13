@@ -25,15 +25,15 @@
 		<td>VEX.L0.66.0F3A.W1 31 /r KSHIFTRQ k1, k2, imm8</td>
 		<td>RRI</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift right 64 bits in k2 by immediate and write result in k1.</td>
-		<td></td>
+		<td>AVX512BW </td>
+		<td>Shift right 64 bits in k2 by immediate and write result in k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F3A.W0 31 /r KSHIFTRD k1, k2, imm8</td>
 		<td>RRI</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift right 32 bits in k2 by immediate and write result in k1.</td>
-		<td></td>
+		<td>AVX512BW </td>
+		<td>Shift right 32 bits in k2 by immediate and write result in k1.</td>
 	</tr>
 </table>
 

@@ -11,24 +11,24 @@
 	<tr>
 		<td>F3 0F B8 /r</td>
 		<td>POPCNT r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM </td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>POPCNT on r/m16</td>
 	</tr>
 	<tr>
 		<td>F3 0F B8 /r</td>
 		<td>POPCNT r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM </td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>POPCNT on r/m32</td>
 	</tr>
 	<tr>
 		<td>F3 REX.W 0F B8 /r</td>
 		<td>POPCNT r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM </td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>POPCNT on r/m64</td>
 	</tr>

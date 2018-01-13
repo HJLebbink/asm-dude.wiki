@@ -11,15 +11,15 @@
 		<td>NP 0F AE /6 XSAVEOPT mem</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td>XSAVEOPT Save state components specified by EDX:EAX</td>
-		<td>to mem, optimizing if possible.</td>
+		<td>XSAVEOPT</td>
+		<td>Save state components specified by EDX:EAX to mem, optimizing if possible.</td>
 	</tr>
 	<tr>
 		<td>NP REX.W + 0F AE /6 XSAVEOPT64 mem</td>
 		<td>M</td>
 		<td>V/V</td>
-		<td>XSAVEOPT Save state components specified by EDX:EAX</td>
-		<td>to mem, optimizing if possible.</td>
+		<td>XSAVEOPT</td>
+		<td>Save state components specified by EDX:EAX to mem, optimizing if possible.</td>
 	</tr>
 </table>
 

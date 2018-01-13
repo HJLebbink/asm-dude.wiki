@@ -1,7 +1,4 @@
-INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-<b>VGATHERPF1DPS / VGATHERPF1QPS / VGATHERPF1DPD / VGATHERPF1QPD</b> — Sparse Prefetch
-
-Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint
+<b>VGATHERPF1DPS / VGATHERPF1QPS / VGATHERPF1DPD / VGATHERPF1QPD</b> — Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>

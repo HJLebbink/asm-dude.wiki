@@ -9,7 +9,7 @@
 	<tr>
 		<td>F2 XACQUIRE</td>
 		<td>V/V</td>
-		<td>HLE1</td>
+		<td>HLE</td>
 		<td>A hint used with an “XACQUIRE-enabled“ instruction to start lock elision on the instruction memory operand address.</td>
 	</tr>
 	<tr>

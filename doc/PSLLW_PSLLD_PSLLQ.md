@@ -147,15 +147,12 @@
 		<td>AVX2</td>
 		<td>Shift words in ymm2 left by imm8 while shifting in 0s.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>VEX.NDS.256.66.0F.WIG F2 /r VPSLLD ymm1, ymm2, xmm3/m128</b></td>
-		<td><b>C</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX2</b></td>
-		<td><b>Shift doublewords in ymm2 left by amount specified in xmm3/m128 while shifting in 0s.</b></td>
+		<td>VEX.NDS.256.66.0F.WIG F2 /r VPSLLD ymm1, ymm2, xmm3/m128</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX2</td>
+		<td>Shift doublewords in ymm2 left by amount specified in xmm3/m128 while shifting in 0s.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDD.256.66.0F.WIG 72 /6 ib VPSLLD ymm1, ymm2, imm8</td>
@@ -196,8 +193,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG F1 /r VPSLLW zmm1 {k1}{z}, zmm2, xmm3/m128</td>
 		<td>G</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift words in zmm2 left by amount specified in</td>
-		<td>xmm3/m128 while shifting in 0s using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shift words in zmm2 left by amount specified in xmm3/m128 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.128.66.0F.WIG 71 /6 ib VPSLLW xmm1 {k1}{z}, xmm2/m128, imm8</td>
@@ -217,8 +214,8 @@
 		<td>EVEX.NDD.512.66.0F.WIG 71 /6 ib VPSLLW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>E</td>
 		<td>V/V</td>
-		<td>AVX512BW Shift words in zmm2/m512 left by imm8 while</td>
-		<td>shifting in 0 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Shift words in zmm2/m512 left by imm8 while shifting in 0 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W0 F2 /r VPSLLD xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -283,15 +280,12 @@
 		<td>AVX512F</td>
 		<td>Shift quadwords in zmm2 left by amount specified in xmm3/m128 while shifting in 0s using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDD.128.66.0F.W1 73 /6 ib VPSLLQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</b></td>
-		<td><b>F</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512F</b></td>
-		<td><b>Shift quadwords in xmm2/m128/m64bcst left by imm8 while shifting in 0s using writemask k1.</b></td>
+		<td>EVEX.NDD.128.66.0F.W1 73 /6 ib VPSLLQ xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
+		<td>F</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512F</td>
+		<td>Shift quadwords in xmm2/m128/m64bcst left by imm8 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDD.256.66.0F.W1 73 /6 ib VPSLLQ ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>

@@ -109,8 +109,8 @@
 		<td>EVEX.NDS.512.66.0F.WIG F8 /r VPSUBB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Subtract packed byte integers in zmm3/m512</td>
-		<td>from zmm2 and store in zmm1 using writemask k1.</td>
+		<td>AVX512BW</td>
+		<td>Subtract packed byte integers in zmm3/m512 from zmm2 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.WIG F9 /r VPSUBW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
@@ -133,15 +133,12 @@
 		<td>AVX512BW Subtract packed word integers in</td>
 		<td>zmm3/m512 from zmm2 and store in zmm1 using writemask k1.</td>
 	</tr>
-</table>
-
-<table>
 	<tr>
-		<td><b>EVEX.NDS.128.66.0F.W0 FA /r VPSUBD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</b></td>
-		<td><b>D</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512F</b></td>
-		<td><b>Subtract packed doubleword integers in xmm3/m128/m32bcst from xmm2 and store in xmm1 using writemask k1.</b></td>
+		<td>EVEX.NDS.128.66.0F.W0 FA /r VPSUBD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>D</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512F</td>
+		<td>Subtract packed doubleword integers in xmm3/m128/m32bcst from xmm2 and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W0 FA /r VPSUBD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
