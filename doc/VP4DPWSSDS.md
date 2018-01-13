@@ -1,4 +1,3 @@
-INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 <b>VP4DPWSSDS</b> —  Dot Product of Signed Words with Dword Accumulation and Saturation
 
 (4-iterations)
@@ -14,8 +13,8 @@ INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROAR
 		<td>EVEX.DDS.512.F2.0F38.W0 53 /r VP4DPWSSDS zmm1{k1}{z}, zmm2+3, m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_4VNNIW Multiply signed words from source register block</td>
-		<td>indicated by zmm2 by signed words from m128 and accumulate the resulting dword results with signed saturation in zmm1.</td>
+		<td>AVX512_4VNNIW</td>
+		<td>Multiply signed words from source register block indicated by zmm2 by signed words from m128 and accumulate the resulting dword results with signed saturation in zmm1.</td>
 	</tr>
 </table>
 
