@@ -43,72 +43,72 @@
 	<tr>
 		<td>0F AF /r</td>
 		<td>IMUL r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>word register ← word register ∗ r/m16.</td>
 	</tr>
 	<tr>
 		<td>0F AF /r</td>
 		<td>IMUL r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>doubleword register ← doubleword register ∗ r/m32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F AF /r</td>
 		<td>IMUL r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Quadword register ← Quadword register ∗ r/m64.</td>
 	</tr>
 	<tr>
 		<td>6B /r ib</td>
 		<td>IMUL r16, r/m16, imm8</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>word register ← r/m16 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>6B /r ib</td>
 		<td>IMUL r32, r/m32, imm8</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>doubleword register ← r/m32 ∗ sign- extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 6B /r ib</td>
 		<td>IMUL r64, r/m64, imm8</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Quadword register ← r/m64 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>69 /r iw</td>
 		<td>IMUL r16, r/m16, imm16</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>word register ← r/m16 ∗ immediate word.</td>
 	</tr>
 	<tr>
 		<td>69 /r id</td>
 		<td>IMUL r32, r/m32, imm32</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>doubleword register ← r/m32 ∗ immediate doubleword.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 69 /r id</td>
 		<td>IMUL r64, r/m64, imm32</td>
-		<td>RMI Valid</td>
-		<td></td>
+		<td>RMI</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Quadword register ← r/m64 ∗ immediate doubleword.</td>
 	</tr>
@@ -154,19 +154,16 @@ Performs a signed multiplication of two operands. This instruction has three for
 operands.
 
  *  One-operand form — This form is identical to that used by the MUL instruction. Here, the source operand (in
-
 a general-purpose register or memory location) is multiplied by the value in the AL, AX, EAX, or RAX register
 (depending on the operand size) and the product (twice the size of the input operand) is stored in the AX,
 DX:AX, EDX:EAX, or RDX:RAX registers, respectively.
 
  *  Two-operand form — With this form the destination operand (the first operand) is multiplied by the source
-
 operand (second operand). The destination operand is a general-purpose register and the source operand is an
 immediate value, a general-purpose register, or a memory location. The intermediate product (twice the size of
 the input operand) is truncated and stored in the destination operand location.
 
- *  Three-operand form — This form requires a destination operand (the first operand) and two source operands
-
+ *  Three-operand form — This form requires a destination operand (the first operand) and two source operands 
 (the second and the third operands). Here, the first source operand (which can be a general-purpose register
 or a memory location) is multiplied by the second source operand (an immediate value). The intermediate
 product (twice the size of the first source operand) is truncated and stored in the destination operand (a
@@ -192,15 +189,12 @@ In 64-bit mode, the instruction’s default operation size is 32 bits. Use of th
 forms of the instruction as follows.
 
  *  One-operand form —The source operand (in a 64-bit general-purpose register or memory location) is
-
 multiplied by the value in the RAX register and the product is stored in the RDX:RAX registers.
 
  *  Two-operand form — The source operand is promoted to 64 bits if it is a register or a memory location. The
-
 destination operand is promoted to 64 bits.
 
  *  Three-operand form — The first source operand (either a register or a memory location) and destination
-
 operand are promoted to 64 bits. If the source operand is an immediate, it is sign extended to 64 bits.
 
 ### Operation
