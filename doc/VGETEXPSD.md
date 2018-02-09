@@ -48,8 +48,7 @@ the XMM register destination are copied from corresponding bits in the first sou
 The destination must be a XMM register, the source operand can be a XMM register or a float64 memory location.
 The low quadword element of the destination operand is conditionally updated with writemask k1.
 
-Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal repre-
-sentation). Special cases of input values are listed in Table 5-14.
+Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal representation). Special cases of input values are listed in Table 5-14.
 
 The formula is:
 GETEXP(x) = floor(log2(|x|))
