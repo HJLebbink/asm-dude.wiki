@@ -11,48 +11,48 @@
 	<tr>
 		<td>0F AC /r ib</td>
 		<td>SHRD r/m16, r16, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m16 to right imm8 places while shifting bits from r16 in from the left.</td>
 	</tr>
 	<tr>
 		<td>0F AD /r</td>
 		<td>SHRD r/m16, r16, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m16 to right CL places while shifting bits from r16 in from the left.</td>
 	</tr>
 	<tr>
 		<td>0F AC /r ib</td>
 		<td>SHRD r/m32, r32, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m32 to right imm8 places while shifting bits from r32 in from the left.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F AC /r ib</td>
 		<td>SHRD r/m64, r64, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to right imm8 places while shifting bits from r64 in from the left.</td>
 	</tr>
 	<tr>
 		<td>0F AD /r</td>
 		<td>SHRD r/m32, r32, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m32 to right CL places while shifting bits from r32 in from the left.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F AD /r</td>
 		<td>SHRD r/m64, r64, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to right CL places while shifting bits from r64 in from the left.</td>
 	</tr>
