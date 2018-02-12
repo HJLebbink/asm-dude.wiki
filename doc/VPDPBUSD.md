@@ -34,10 +34,20 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Full ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Full</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -75,7 +85,6 @@ FOR i ← 0 TO KL-1:
             // Merge masking, dest element unchanged
         DEST.dword[i] ← ORIGDEST.dword[i]
 DEST[MAX_VL-1:VL] ← 0
-2-24
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -95,8 +104,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4.
-
-2-25
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
