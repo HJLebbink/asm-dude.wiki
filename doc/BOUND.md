@@ -11,16 +11,16 @@
 	<tr>
 		<td>62 /r</td>
 		<td>BOUND r16, m16&16</td>
-		<td>RM Invalid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Invalid</td>
 		<td>Valid</td>
 		<td>Check if r16 (array index) is within bounds specified by m16&16.</td>
 	</tr>
 	<tr>
 		<td>62 /r</td>
 		<td>BOUND r32, m32&32</td>
-		<td>RM Invalid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Invalid</td>
 		<td>Valid</td>
 		<td>Check if r32 (array index) is within bounds specified by m32&32.</td>
 	</tr>
