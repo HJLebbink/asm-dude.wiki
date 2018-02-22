@@ -9,43 +9,43 @@
 	</tr>
 	<tr>
 		<td>F2 0F 38 F0 /r CRC32 r32, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 REX 0F 38 F0 /r CRC32 r32, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 0F 38 F1 /r CRC32 r32, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m16.</td>
 	</tr>
 	<tr>
 		<td>F2 0F 38 F1 /r CRC32 r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Accumulate CRC32 on r/m32.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 38 F0 /r CRC32 r64, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m8.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 38 F1 /r CRC32 r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Accumulate CRC32 on r/m64.</td>
 	</tr>
@@ -150,9 +150,11 @@ unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data )
 unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data )
 unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data )
 unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data )
-SIMD Floating Point Exceptions
-None
 ```
+
+### SIMD Floating Point Exceptions
+None
+
 ### Protected Mode Exceptions
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS or GS segments.
