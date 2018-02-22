@@ -150,6 +150,7 @@ unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data );
 unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data );
 unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data );
 unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data );
+
 ```
 
 ### SIMD Floating Point Exceptions
