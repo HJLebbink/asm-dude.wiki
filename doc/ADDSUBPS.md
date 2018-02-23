@@ -9,22 +9,22 @@
 	</tr>
 	<tr>
 		<td>F2 0F D0 /r ADDSUBPS xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSE3</td>
 		<td>Add/subtract single-precision floating-point values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.F2.0F.WIG D0 /r VADDSUBPS xmm1, xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add/subtract single-precision floating-point values from xmm3/mem to xmm2 and stores result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.F2.0F.WIG D0 /r VADDSUBPS ymm1, ymm2, ymm3/m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add / subtract single-precision floating-point values from ymm3/mem to ymm2 and stores result in ymm1.</td>
 	</tr>
@@ -145,8 +145,7 @@ __m256 _mm256_addsub_ps (__m256 a, __m256 b)
 ```
 ### Exceptions
 
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (<p>#GP) will be generated.
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-protection exception (\#GP) will be generated.
 
 ### SIMD Floating-Point Exceptions
 Overflow, Underflow, Invalid, Precision, Denormal.
