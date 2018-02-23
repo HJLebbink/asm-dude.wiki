@@ -77,33 +77,24 @@ zeroed.
 
 VEX.256 encoded version: The first source operand is a YMM register. The second source operand can be a YMM
 register or a 256-bit memory location. The destination operand is a YMM register.
+
+<table>
 ADDSUBPS xmm1, xmm2/m128
-
-xmm2/
-[127:96]
-[95:64]
-[63:32]
-[31:0]
-m128
-
-RESULT:
-xmm1[127:96] +
-xmm1[95:64] - xmm2/
-xmm1[63:32] +
-xmm1[31:0] -
-xmm1
-xmm2/m128[127:96]
-m128[95:64]
-xmm2/m128[63:32]
-xmm2/m128[31:0]
-
-[127:96]
-[95:64]
-[63:32]
-[31:0]
-
-OM15992
-
+	<tr>
+		<td>[127:96]</td>
+		<td>[95:64]</td>
+		<td>[63:32]</td>
+		<td>[31:0]</td>
+		<td>xmm2/m128</td>
+	</tr>
+	<tr>
+		<td>xmm1[127:96] + xmm2/m128[127:96]</td>
+		<td>xmm1[95:64] - xmm2/m128[95:64]</td>
+		<td>xmm1[63:32] + xmm2/m128[63:32]</td>
+		<td>xmm1[31:0] - xmm2/m128[31:0]</td>
+		<td>RESULT: xmm1</td>
+	</tr>
+</table>
 Figure 3-4.  ADDSUBPS—Packed Single-FP Add/Subtract
 
 ### Operation
