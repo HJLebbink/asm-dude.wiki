@@ -190,7 +190,6 @@ FOR j ← 0 TO KL-1:
         *DEST[VL-1:k*16] remains unchanged*
         ELSE DEST[VL-1:k*16] ← 0
 DEST[MAX_VL-1:VL] ← 0
-2-22
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
