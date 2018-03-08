@@ -65,11 +65,7 @@ and is extracted from the input qword source at the location specified in the lo
 bit slot would exceed the qword boundary, the out-of-bound portion of the 8-bit slot is wrapped back to start from
 bit 0 of the input qword element.
 
-The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
-ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location
-. The destination operand is a ZMM/YMM/XMM register.
-
-VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
+The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is a ZMM/YMM/XMM register.
 
 ### Operation
 
@@ -114,8 +110,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4NF.
-
-VPMULTISHIFTQB – Select Packed Unaligned Bytes from Quadword Sources
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
