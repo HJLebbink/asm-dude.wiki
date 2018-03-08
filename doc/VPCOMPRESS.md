@@ -97,13 +97,28 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Tuple1 Scalar ModRM:r/m (w) ModRM:reg (r) NA NA</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
+		<td>ModRM:r/m (w)</td>
+		<td>ModRM:reg (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B NA ModRM:r/m (w) ModRM:reg (r) NA NA</td>
+		<td>B</td>
+		<td>NA</td>
+		<td>ModRM:r/m (w)</td>
+		<td>ModRM:reg (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -128,8 +143,6 @@ This instruction supports memory fault suppression.
 
 Note that the compressed displacement assumes a pre-scaling (N) corresponding to the size of one single element
 instead of the size of the full vector.
-
-2-21
 
 ### Operation
 
@@ -206,8 +219,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4.
-
-2-23
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
