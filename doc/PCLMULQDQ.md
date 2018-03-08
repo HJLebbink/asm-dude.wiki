@@ -12,14 +12,14 @@
 		<td>RMI</td>
 		<td>V/V</td>
 		<td>PCLMULQDQ</td>
-		<td>Carry-less multiplication of one quadword of xmm1 by one quadword of xmm2/m128, stores the 128-bit result in xmm1. The imme- diate is used to determine which quadwords of xmm1 and xmm2/m128 should be used.</td>
+		<td>Carry-less multiplication of one quadword of xmm1 by one quadword of xmm2/m128, stores the 128-bit result in xmm1. The immediate is used to determine which quadwords of xmm1 and xmm2/m128 should be used.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F3A.WIG 44 /r ib VPCLMULQDQ xmm1, xmm2, xmm3/m128, imm8</td>
 		<td>RVMI</td>
 		<td>V/V</td>
 		<td>Both PCLMULQDQ and AVX flags</td>
-		<td>Carry-less multiplication of one quadword of xmm2 by one quadword of xmm3/m128, stores the 128-bit result in xmm1. The imme- diate is used to determine which quadwords of xmm2 and xmm3/m128 should be used.</td>
+		<td>Carry-less multiplication of one quadword of xmm2 by one quadword of xmm3/m128, stores the 128-bit result in xmm1. The immediate is used to determine which quadwords of xmm2 and xmm3/m128 should be used.</td>
 	</tr>
 </table>
 
@@ -65,7 +65,7 @@ Table 4-13.  PCLMULQDQ Quadword Selection of Immediate Byte
 	<tr>
 		<td>0</td>
 		<td>0</td>
-		<td>CL_MUL( SRC21[63:0], SRC1[63:0] )</td>
+		<td>CL_MUL( SRC2<sup>1</sup>[63:0], SRC1[63:0] )</td>
 	</tr>
 	<tr>
 		<td>0</td>
@@ -85,8 +85,7 @@ Table 4-13.  PCLMULQDQ Quadword Selection of Immediate Byte
 </table>
 
 NOTES:
-1. SRC2 denotes the second source operand, which can be a register or memory; SRC1 denotes the first source and destination oper-
-and.
+1. SRC2 denotes the second source operand, which can be a register or memory; SRC1 denotes the first source and destination operand.
 
 The first source operand and the destination operand are the same and must be an XMM register. The second
 source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding
