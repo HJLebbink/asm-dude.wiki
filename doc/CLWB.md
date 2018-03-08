@@ -19,10 +19,18 @@
 Instruction Operand Encoding1
 <table>
 	<tr>
-		<td><b>Op/En Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>M ModRM:r/m (w) NA NA NA</td>
+		<td>M</td>
+		<td>ModRM:r/m (w)</td>
+		<td>NA</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -45,8 +53,7 @@ are assigned a memory-type allowing for speculative reads (such as, the WB, WC, 
 PREFETCHh instructions can be used to provide the processor with hints for this speculative behavior. Because this
 speculative fetching can occur at any time and is not tied to instruction execution, the CLWB instruction is not
 ordered with respect to PREFETCHh instructions or any of the speculative fetching mechanisms (that is, data can
-be speculatively loaded into a cache line just before, during, or after the execution of a CLWB instruction that refer-
-ences the cache line).
+be speculatively loaded into a cache line just before, during, or after the execution of a CLWB instruction that references the cache line).
 
 CLWB instruction is ordered only by store-fencing operations. For example, software can use an SFENCE, MFENCE,
 XCHG, or LOCK-prefixed instructions to ensure that previous stores are included in the write-back. CLWB instruction
@@ -57,12 +64,10 @@ For usages that require only writing back modified data from cache lines to memo
 invalidated), and expect to subsequently access the data, software is recommended to use CLWB (with appropriate
 fencing) instead of CLFLUSH or CLFLUSHOPT for improved performance.
 
-The CLWB instruction can be used at all privilege levels and is subject to all permission checking and faults associ-
-ated with a byte load. Like a load, the CLWB instruction sets the accessed flag but not the dirty flag in the page
+The CLWB instruction can be used at all privilege levels and is subject to all permission checking and faults associated with a byte load. Like a load, the CLWB instruction sets the accessed flag but not the dirty flag in the page
 tables.
 
-In some implementations, the CLWB instruction may always cause transactional abort with Transactional Synchro-
-nization Extensions (TSX). CLWB instruction is not expected to be commonly used inside typical transactional
+In some implementations, the CLWB instruction may always cause transactional abort with Transactional Synchronization Extensions (TSX). CLWB instruction is not expected to be commonly used inside typical transactional
 regions. However, programmers must not rely on CLWB instruction to force a transactional abort, since whether
 they cause transactional abort is implementation dependent.
 
