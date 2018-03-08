@@ -37,8 +37,7 @@
 
 
 ### Description
-The XTEST instruction queries the transactional execution status. If the instruction executes inside a transaction-
-ally executing RTM region or a transactionally executing HLE region, then the ZF flag is cleared, else it is set.
+The XTEST instruction queries the transactional execution status. If the instruction executes inside a transactionally executing RTM region or a transactionally executing HLE region, then the ZF flag is cleared, else it is set.
 
 ### Operation
 
