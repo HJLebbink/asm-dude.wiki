@@ -78,7 +78,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>doubleword register ← r/m32 ∗ sign- extended immediate byte.</td>
+		<td>doubleword register ← r/m32 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 6B /r ib</td>
