@@ -38,7 +38,7 @@
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Add with carry imm32 sign extended to 64- bits to RAX.</td>
+		<td>Add with carry imm32 sign extended to 64-bits to RAX.</td>
 	</tr>
 	<tr>
 		<td>80 /2 ib</td>
@@ -147,40 +147,40 @@
 	<tr>
 		<td>12 /r</td>
 		<td>ADC r8, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add with carry r/m8 to byte register.</td>
 	</tr>
 	<tr>
 		<td>REX + 12 /r</td>
 		<td>ADC r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Add with carry r/m64 to byte register.</td>
 	</tr>
 	<tr>
 		<td>13 /r</td>
 		<td>ADC r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add with carry r/m16 to r16.</td>
 	</tr>
 	<tr>
 		<td>13 /r</td>
 		<td>ADC r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add with CF r/m32 to r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 13 /r</td>
 		<td>ADC r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Add with CF r/m64 to r64.</td>
 	</tr>
@@ -257,13 +257,11 @@ DEST ← DEST + SRC + CF;
 ADC:
 extern unsigned char _addcarry_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *sum_out);
 ADC:
-extern unsigned char _addcarry_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short 
-*sum_out);
+extern unsigned char _addcarry_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short *sum_out);
 ADC:
 extern unsigned char _addcarry_u32(unsigned char c_in, unsigned int src1, unsigned char int, unsigned int *sum_out);
 ADC:
-extern unsigned char _addcarry_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 
-*sum_out);
+extern unsigned char _addcarry_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 *sum_out);
 ```
 ### Flags Affected
 
