@@ -134,10 +134,10 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 		<td rowspan=2><b>#IA on QNAN</b></td>
 	</tr>
 	<tr>
-		<td>A >B</td>
+		<td>A > B</td>
 		<td>A < B</td>
 		<td>A = B</td>
-		<td>Unordered1</td>
+		<td>Unordered<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>EQ_OQ (EQ)</td>
@@ -312,7 +312,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>LT_OQ</td>
 		<td>11H</td>
-		<td>Less-than (ordered, nonsignaling)</td>
+		<td>Less-than (ordered, non-signaling)</td>
 		<td>False</td>
 		<td>True</td>
 		<td>False</td>
@@ -322,7 +322,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>LE_OQ</td>
 		<td>12H</td>
-		<td>Less-than-or-equal (ordered, nonsignaling)</td>
+		<td>Less-than-or-equal (ordered, non-signaling)</td>
 		<td>False</td>
 		<td>True</td>
 		<td>True</td>
@@ -352,7 +352,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>NLT_UQ</td>
 		<td>15H</td>
-		<td>Not-less-than (unordered, nonsignaling)</td>
+		<td>Not-less-than (unordered, non-signaling)</td>
 		<td>True</td>
 		<td>False</td>
 		<td>True</td>
@@ -362,7 +362,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>NLE_UQ</td>
 		<td>16H</td>
-		<td>Not-less-than-or-equal (unordered, nonsig- naling)</td>
+		<td>Not-less-than-or-equal (unordered, non-signaling)</td>
 		<td>True</td>
 		<td>False</td>
 		<td>False</td>
@@ -392,7 +392,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions
 	<tr>
 		<td>NGE_UQ</td>
 		<td>19H</td>
-		<td>Not-greater-than-or-equal (unordered, non- signaling)</td>
+		<td>Not-greater-than-or-equal (unordered, non-signaling)</td>
 		<td>False</td>
 		<td>True</td>
 		<td>False</td>
@@ -411,15 +411,15 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions  (Contd.)
 		<td rowspan=2><b>#IA on QNAN</b></td>
 	</tr>
 	<tr>
-		<td>A >B</td>
+		<td>A > B</td>
 		<td>A < B</td>
 		<td>A = B</td>
-		<td>Unordered1</td>
+		<td>Unordered<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>NGT_UQ</td>
 		<td>1AH</td>
-		<td>Not-greater-than (unordered, nonsignaling)</td>
+		<td>Not-greater-than (unordered, non-signaling)</td>
 		<td>False</td>
 		<td>True</td>
 		<td>True</td>
@@ -449,7 +449,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions  (Contd.)
 	<tr>
 		<td>GE_OQ</td>
 		<td>1DH</td>
-		<td>Greater-than-or-equal (ordered, nonsignal- ing)</td>
+		<td>Greater-than-or-equal (ordered, non-signaling)</td>
 		<td>True</td>
 		<td>False</td>
 		<td>True</td>
@@ -459,7 +459,7 @@ Table 3-1. Comparison Predicate for CMPPD and CMPPS Instructions  (Contd.)
 	<tr>
 		<td>GT_OQ</td>
 		<td>1EH</td>
-		<td>Greater-than (ordered, nonsignaling)</td>
+		<td>Greater-than (ordered, non-signaling)</td>
 		<td>True</td>
 		<td>False</td>
 		<td>False</td>
@@ -500,8 +500,7 @@ Compilers and assemblers may implement the following two-operand pseudo-ops in a
 CMPPD instruction, for processors with “CPUID.1H:ECX.AVX =0”. See Table 3-2. Compiler should treat reserved
 Imm8 values as illegal syntax.
 
-Table 3-2. Pseudo-Op and CMPPD Implementation
-:
+Table 3-2. Pseudo-Op and CMPPD Implementation:
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
@@ -546,16 +545,13 @@ software and therefore should not be implemented as pseudo-ops. (For these, the 
 operands of the corresponding less than relations and use move instructions to ensure that the mask is moved to
 the correct destination register and that the source operand is left intact.)
 
-Processors with “CPUID.1H:ECX.AVX =1” implement the full complement of 32 predicates shown in Table 3-3, soft-
-ware emulation is no longer needed. Compilers and assemblers may implement the following three-operand
+Processors with “CPUID.1H:ECX.AVX =1” implement the full complement of 32 predicates shown in Table 3-3, software emulation is no longer needed. Compilers and assemblers may implement the following three-operand
 pseudo-ops in addition to the four-operand VCMPPD instruction. See Table 3-3, where the notations of reg1 reg2,
 and reg3 represent either XMM registers or YMM registers. Compiler should treat reserved Imm8 values as illegal
-syntax. Alternately, intrinsics can map the pseudo-ops to pre-defined constants to support a simpler intrinsic inter-
-face. Compilers and assemblers may implement three-operand pseudo-ops for EVEX encoded VCMPPD instructions
+syntax. Alternately, intrinsics can map the pseudo-ops to pre-defined constants to support a simpler intrinsic interface. Compilers and assemblers may implement three-operand pseudo-ops for EVEX encoded VCMPPD instructions
 in a similar fashion by extending the syntax listed in Table 3-3.
 
-Table 3-3. Pseudo-Op and VCMPPD Implementation
-:
+Table 3-3. Pseudo-Op and VCMPPD Implementation:
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
