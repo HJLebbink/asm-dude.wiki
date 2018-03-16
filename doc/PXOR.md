@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F EF /r1 PXOR mm, mm/m64</td>
+		<td>NP 0F EF /r<sup>1</sup> PXOR mm, mm/m64</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
