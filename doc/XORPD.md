@@ -12,42 +12,42 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm1 and xmm2/mem.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in xmm1 and xmm2/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG 57 /r VXORPD xmm1,xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm2 and xmm3/mem.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG 57 /r VXORPD ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in ymm2 and ymm3/mem.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in ymm2 and ymm3/mem.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.66.0F.W1 57 /r VXORPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in xmm2 and xmm3/m128/m64bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in xmm2 and xmm3/m128/m64bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.W1 57 /r VXORPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in ymm2 and ymm3/m256/m64bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in ymm2 and ymm3/m256/m64bcst subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W1 57 /r VXORPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
-		<td>Return the bitwise logical XOR of packed double- precision floating-point values in zmm2 and zmm3/m512/m64bcst subject to writemask k1.</td>
+		<td>Return the bitwise logical XOR of packed double-precision floating-point values in zmm2 and zmm3/m512/m64bcst subject to writemask k1.</td>
 	</tr>
 </table>
 
