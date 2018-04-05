@@ -11,40 +11,40 @@
 	<tr>
 		<td>0F B6 /r</td>
 		<td>MOVZX r16, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move byte to word with zero-extension.</td>
 	</tr>
 	<tr>
 		<td>0F B6 /r</td>
 		<td>MOVZX r32, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move byte to doubleword, zero-extension.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F B6 /r</td>
 		<td>MOVZX r64, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move byte to quadword, zero-extension.</td>
 	</tr>
 	<tr>
 		<td>0F B7 /r</td>
 		<td>MOVZX r32, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move word to doubleword, zero-extension.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F B7 /r</td>
 		<td>MOVZX r64, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move word to quadword, zero-extension.</td>
 	</tr>
