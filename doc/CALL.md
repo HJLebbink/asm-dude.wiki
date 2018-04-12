@@ -124,8 +124,7 @@ be an immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four types of calls:
 
- *  Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS
-
+ *  Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS 
 register), sometimes referred to as an intra-segment call.
 
  * Far Call — A call to a procedure located in a different segment than the current code segment, sometimes
