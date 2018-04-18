@@ -9,15 +9,15 @@
 	</tr>
 	<tr>
 		<td>66 0F 3A 62 /r imm8 PCMPISTRM xmm1, xmm2/m128, imm8</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSE4_2</td>
 		<td>Perform a packed comparison of string data with implicit lengths, generating a mask, and storing the result in XMM0.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.WIG 62 /r ib VPCMPISTRM xmm1, xmm2/m128, imm8</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Perform a packed comparison of string data with implicit lengths, generating a Mask, and storing the result in XMM0.</td>
 	</tr>
@@ -57,19 +57,19 @@ The comparison and aggregation operation are performed according to the encoded 
 Section 4.1). As defined by imm8[6], IntRes2 is then either stored to the least significant bits of XMM0 (zero
 extended to 128 bits) or expanded into a byte/word-mask and then stored to XMM0.
 
-Note that the Arithmetic Flags are written in a non-standard manner in order to supply the most relevant informa-
-tion:
+Note that the Arithmetic Flags are written in a non-standard manner in order to supply the most relevant information:
 
-CFlag – Reset if IntRes2 is equal to zero, set otherwise
-ZFlag – Set if any byte/word of xmm2/mem128 is null, reset otherwise
-SFlag – Set if any byte/word of xmm1 is null, reset otherwise
-OFlag – IntRes2[0]
-AFlag – Reset
-PFlag – Reset
+* CFlag – Reset if IntRes2 is equal to zero, set otherwise
+* ZFlag – Set if any byte/word of xmm2/mem128 is null, reset otherwise
+* SFlag – Set if any byte/word of xmm1 is null, reset otherwise
+* OFlag – IntRes2[0]
+* AFlag – Reset
+* PFlag – Reset
+
 Note: In VEX.128 encoded versions, bits (MAXVL-1:128) of XMM0 are zeroed. VEX.vvvv is reserved and must be
 1111b, VEX.L must be 0, otherwise the instruction will \#UD.
 
-Effective Operand Size
+### Effective Operand Size
 <table>
 	<tr>
 		<td><b>Operating mode/size</b></td>
@@ -97,11 +97,12 @@ Effective Operand Size
 	</tr>
 </table>
 
-Intel C/C++ Compiler Intrinsic Equivalent For Returning Mask
-
+### Intel C/C++ Compiler Intrinsic Equivalent For Returning Mask
+```c
 __m128i _mm_cmpistrm (__m128i a, __m128i b, const int mode);
-Intel C/C++ Compiler Intrinsics For Reading EFlag Results
-
+```
+### Intel C/C++ Compiler Intrinsics For Reading EFlag Results
+```c
 int     _mm_cmpistra (__m128i a, __m128i b, const int mode);
 
 int     _mm_cmpistrc (__m128i a, __m128i b, const int mode);
@@ -111,7 +112,7 @@ int     _mm_cmpistro (__m128i a, __m128i b, const int mode);
 int     _mm_cmpistrs (__m128i a, __m128i b, const int mode);
 
 int     _mm_cmpistrz (__m128i a, __m128i b, const int mode);
-
+```
 ### SIMD Floating-Point Exceptions
 
 None.
