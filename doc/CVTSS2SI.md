@@ -86,9 +86,9 @@ encounter unpredictable behavior across different processor generations.
 
 
 ### Description
-Converts a single-precision floating-point value in the source operand (the second operand) to a signed doubleword
-integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand). The
-source operand can be an XMM register or a memory location. The destination operand is a general-purpose
+Converts a single-precision floating-point value in the source operand (the second operand) to a signed double-
+word integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand).
+The source operand can be an XMM register or a memory location. The destination operand is a general-purpose
 register. When the source operand is an XMM register, the single-precision floating-point value is contained in the
 low doubleword of the register.
 
@@ -152,5 +152,5 @@ If VEX.vvvv != 1111B.
 EVEX-encoded instructions, see Exceptions Type E3NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

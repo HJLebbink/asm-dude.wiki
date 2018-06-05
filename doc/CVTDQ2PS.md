@@ -87,7 +87,7 @@ Converts four, eight or sixteen packed signed doubleword integers in the source 
 packed single-precision floating-point values in the destination operand.
 
 EVEX encoded versions: The source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location
- or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is a
+or a 512/256/128-bit vector broadcasted from a 32-bit memory location. The destination operand is a
 ZMM/YMM/XMM register conditionally updated with writemask k1.
 
 VEX.256 encoded version: The source operand is a YMM register or 256- bit memory location. The destination
@@ -110,11 +110,9 @@ VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions wi
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (VL = 512) AND (EVEX.b = 1) 
     THEN
-        SET_RM(EVEX.RC); 
-                            ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
+        SET_RM(EVEX.RC);  ; refer to Table 15-4 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1
     ELSE 
-        SET_RM(MXCSR.RM); 
-                            ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
+        SET_RM(MXCSR.RM);  ; refer to Table 15-4 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 32
@@ -215,5 +213,5 @@ EVEX-encoded instructions, see Exceptions Type E2.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

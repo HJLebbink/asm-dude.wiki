@@ -347,7 +347,7 @@ IF ((TMP_SIG.ISVFAMILYID != 0) AND (DS:RCX.ATTRIBUTES.KSS == 0))
         RAX ← SGX_INVALID_SIG_STRUCT;
         GOTO EXIT;
 FI;
-(* make sure no other instruction is accessing MRENCLAVE or ATTRIBUETS.INIT *) 
+(* make sure no other instruction is accessing MRENCLAVE or ATTRIBUTES.INIT *) 
 IF ( (Other instruction modifying MRENCLAVE) or (Other instructions modifying the SECS’s Initialized state)) 
     THEN #GP(0); FI;
 (* Calculate finalized version of MRENCLAVE *)
@@ -444,7 +444,7 @@ IF (TMP_TOKEN.MAC ≠ CMAC(TMP_EINITTOKENKEY, TMP_TOKEN[1535:0] ) )
     GOTO EXIT;
 FI;
 (* Verify EINITTOKEN (RDX) is for this enclave *)
-IF (TMP_TOKEN.MRENCLAVE ≠ TMP_MRENCLAVE) or (TMP_TOKEN.MRSIGNER ≠ TMP_MRSIGNER) )
+IF ( (TMP_TOKEN.MRENCLAVE ≠ TMP_MRENCLAVE) or (TMP_TOKEN.MRSIGNER ≠ TMP_MRSIGNER) )
     RFLAGS.ZF ← 1;
     RAX ← SGX_INVALID_MEASUREMENT;
     GOTO EXIT;
@@ -505,5 +505,5 @@ If the memory address is not a valid, uninitialized SECS.
 Vol. 3D 40-49
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

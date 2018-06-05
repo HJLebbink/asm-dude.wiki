@@ -45,14 +45,14 @@
 
 ### Description
 Reloads the x87 FPU, MMX technology, XMM, and MXCSR registers from the 512-byte memory image specified in
-the source operand. This data should have been written to memory previously using the FXSAVE instruction, and
-in the same format as required by the operating modes. The first byte of the data should be located on a 16-byte
+the source operand. This data should have been written to memory previously using the FXSAVE instruction, and in
+the same format as required by the operating modes. The first byte of the data should be located on a 16-byte
 boundary. There are three distinct layouts of the FXSAVE state map: one for legacy and compatibility mode, a
 second format for 64-bit mode FXSAVE/FXRSTOR with REX.W=0, and the third format is for 64-bit mode with
-FXSAVE64/FXRSTOR64. Table 3-43 shows the layout of the legacy/compatibility mode state information in
-memory and describes the fields in the memory image for the FXRSTOR and FXSAVE instructions. Table 3-46
-shows the layout of the 64-bit mode state information when REX.W is set (FXSAVE64/FXRSTOR64). Table 3-47
-shows the layout of the 64-bit mode state information when REX.W is clear (FXSAVE/FXRSTOR).
+FXSAVE64/FXRSTOR64. Table 3-43 shows the layout of the legacy/compatibility mode state information in memory
+and describes the fields in the memory image for the FXRSTOR and FXSAVE instructions. Table 3-46 shows the
+layout of the 64-bit mode state information when REX.W is set (FXSAVE64/FXRSTOR64). Table 3-47 shows the
+layout of the 64-bit mode state information when REX.W is clear (FXSAVE/FXRSTOR).
 
 The state image referenced with an FXRSTOR instruction must have been saved using an FXSAVE instruction or be
 in the same format as required by Table 3-43, Table 3-46, or Table 3-47. Referencing a state image saved with an
@@ -68,8 +68,8 @@ If the MXCSR state contains an unmasked exception with a corresponding status fl
 with the FXRSTOR instruction will not result in a SIMD floating-point error condition being generated. Only the next
 occurrence of this unmasked exception will result in the exception being generated.
 
-Bits 16 through 32 of the MXCSR register are defined as reserved and should be set to 0. Attempting to write a 1
-in any of these bits from the saved state image will result in a general protection exception (\#GP) being generated.
+Bits 16 through 32 of the MXCSR register are defined as reserved and should be set to 0. Attempting to write a 1 in
+any of these bits from the saved state image will result in a general protection exception (\#GP) being generated.
 
 Bytes 464:511 of an FXSAVE image are available for software use. FXRSTOR ignores the content of bytes 464:511
 in an FXSAVE state image.
@@ -171,5 +171,5 @@ tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

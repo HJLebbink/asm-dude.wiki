@@ -83,8 +83,8 @@ Floating-Point Values
 
 
 ### Description
-Converts two, four or eight packed single-precision floating-point values in the source operand (second operand) to
-two, four or eight packed double-precision floating-point values in the destination operand (first operand).
+Converts two, four or eight packed single-precision floating-point values in the source operand (second operand)
+to two, four or eight packed double-precision floating-point values in the destination operand (first operand).
 
 EVEX encoded versions: The source operand is a YMM/XMM/XMM (low 64-bits) register, a 256/128/64-bit memory
 location or a 256/128/64-bit vector broadcasted from a 32-bit memory location. The destination operand is a
@@ -225,5 +225,5 @@ EVEX-encoded instructions, see Exceptions Type E3.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -41,13 +41,28 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A NA ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>NA</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B Full Mem ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>B</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -73,8 +88,8 @@ RoundKey ← SRC2
 STATE ← InvShiftRows( STATE )
 STATE ← InvSubBytes( STATE )
 DEST[127:0] ← STATE XOR RoundKey
-DEST[VLMAX-1:128] (Unmodified)
-2-12
+DEST[MAXVL-1:128] (Unmodified)
+                            2-31
 ```
 #### VAESDECLAST (128b and 256b VEX encoded versions)
 ```java
@@ -85,7 +100,7 @@ FOR i = 0 to KL-1:
     STATE ← InvShiftRows( STATE )
     STATE ← InvSubBytes( STATE )
     DEST.xmm[i] ← STATE XOR RoundKey
-DEST[VLMAX-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
 #### VAESDECLAST (EVEX encoded version)
 ```java
@@ -96,7 +111,7 @@ FOR i = 0 to KL-1:
     STATE ← InvShiftRows( STATE )
     STATE ← InvSubBytes( STATE )
     DEST.xmm[i] ← STATE XOR RoundKey
-DEST[VLMAX-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -111,8 +126,8 @@ None.
 VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
-2-13
+2-32
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

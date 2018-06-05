@@ -51,9 +51,9 @@
 
 
 ### Description
-Conditionally multiplies the packed double-precision floating-point values in the destination operand (first
-operand) with the packed double-precision floating-point values in the source (second operand) depending on a
-mask extracted from bits [5:4] of the immediate operand (third operand). If a condition mask bit is zero, the corresponding
+Conditionally multiplies the packed double-precision floating-point values in the destination operand (first operand)
+with the packed double-precision floating-point values in the source (second operand) depending on a mask
+extracted from bits [5:4] of the immediate operand (third operand). If a condition mask bit is zero, the corresponding
  multiplication is replaced by a value of 0.0 in the manner described by Section 12.8.4 of Intel® 64 and
 IA-32 Architectures Software Developer’s Manual, Volume 1.
 
@@ -132,5 +132,5 @@ See Exceptions Type 2; additionally
 If VEX.L= 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

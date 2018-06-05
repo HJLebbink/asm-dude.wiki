@@ -75,6 +75,10 @@ SignalWriteBack(ExternalCaches);
 SignalFlush(ExternalCaches);
 Continue; (* Continue execution *)
 ```
+### Intel C/C++ Compiler Intrinsic Equivalent
+```c
+WBINVD void _wbinvd(void);
+```
 ### Flags Affected
 
 None.
@@ -104,5 +108,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

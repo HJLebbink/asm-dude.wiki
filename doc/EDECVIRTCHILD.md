@@ -241,8 +241,8 @@ IF (TMP_SECS ≠ Physical_Address(DS:RCX)) THEN
 Locked_Decrement(SECS(TMP_SECS).VIRTCHILDCNT);
 IF (There was an underflow) THEN
     Locked_Increment(SECS(TMP_SECS).VIRTCHILDCNT);
-    RFLAGS.ZF← 1;
-    RAX ? SGX_INVALID_COUNTER;
+    RFLAGS.ZF ← 1;
+    RAX ← SGX_INVALID_COUNTER;
     goto DONE;
 FI;
 RFLAGS.ZF ← 0;
@@ -288,5 +288,5 @@ If RCX does not refer to an SECS page.
 40-132 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

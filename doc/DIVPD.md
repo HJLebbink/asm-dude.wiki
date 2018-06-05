@@ -119,8 +119,7 @@ corresponding destination are unmodified.
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND SRC2 *is a register*
     THEN
-        SET_RM(EVEX.RC); 
-                            ; refer to Table 2-4 in the Intel® Architecture Instruction Set Extensions Programming Reference
+        SET_RM(EVEX.RC);  ; refer to Table 15-4 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1
     ELSE 
         SET_RM(MXCSR.RM);
 FI;
@@ -191,5 +190,5 @@ VEX-encoded instructions, see Exceptions Type 2.
 EVEX-encoded instructions, see Exceptions Type E2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

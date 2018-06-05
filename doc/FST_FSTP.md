@@ -75,9 +75,9 @@ stack relative to the top of the stack.
 If the destination size is single-precision or double-precision, the significand of the value being stored is rounded to
 the width of the destination (according to the rounding mode specified by the RC field of the FPU control word), and
 the exponent is converted to the width and bias of the destination format. If the value being stored is too large for
-the destination format, a numeric overflow exception (\#O) is generated and, if the exception is unmasked, no value
-is stored in the destination operand. If the value being stored is a denormal value, the denormal exception (\#D) is
-not generated. This condition is simply signaled as a numeric underflow exception (\#U) condition.
+the destination format, a numeric overflow exception (\#O) is generated and, if the exception is unmasked, no
+value is stored in the destination operand. If the value being stored is a denormal value, the denormal exception
+(\#D) is not generated. This condition is simply signaled as a numeric underflow exception (\#U) condition.
 If the value being stored is ±0, ±∞, or a NaN, the least-significant bits of the significand and the exponent are trun-
 cated to fit the destination format. This operation preserves the value’s identity as a 0, ∞, or NaN.
 
@@ -185,5 +185,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

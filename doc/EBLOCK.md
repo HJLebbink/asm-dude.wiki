@@ -201,7 +201,7 @@ TMP_BLKSTATE ← EPCM(DS:RCX).BLOCKED;
 40-26 Vol. 3D
                             SGX INSTRUCTION REFERENCES
 (* at this point, the page must be valid and PT_TCS or PT_REG or PT_TRIM*)
-IF (TMP_BLKSTATE = 1) ) 
+IF (TMP_BLKSTATE = 1) 
     THEN 
         RFLAGS.CF ← 1;
         RAX← SGX_BLKSTATE;
@@ -237,5 +237,5 @@ If a memory operand is not an EPC page.
 Vol. 3D 40-27
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

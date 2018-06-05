@@ -55,16 +55,36 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A NA ModRM:reg (r, w) ModRM:r/m (r) NA NA</td>
+		<td>A</td>
+		<td>NA</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>imm8 (r)</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B NA ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>B</td>
+		<td>NA</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>imm8 (r)</td>
 	</tr>
 	<tr>
-		<td>C Full ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>C</td>
+		<td>Full</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>imm8 (r)</td>
 	</tr>
 </table>
 
@@ -81,317 +101,337 @@ values in the first register. The “b” vector is constant for all calculation
 The EVEX encoded form of this instruction does not support memory fault suppression. The SSE encoded forms of
 the instruction require 16B alignment on their memory operations.
 
-2-2
+2-4
 The inverse of each byte is given by the following table. The upper nibble is on the vertical axis and the lower nibble
 is on the horizontal axis. For example, the inverse of 0x95 is 0x8A.
 
 Table 2-1.  Inverse Byte Listings
+<table>
+	<tr>
+		<td><b>-</b></td>
+		<td><b>0</b></td>
+		<td><b>1</b></td>
+		<td><b>2</b></td>
+		<td><b>3</b></td>
+		<td><b>4</b></td>
+		<td><b>5</b></td>
+		<td><b>6</b></td>
+		<td><b>7</b></td>
+		<td><b>8</b></td>
+		<td><b>9</b></td>
+		<td><b>A</b></td>
+		<td><b>B</b></td>
+		<td><b>C</b></td>
+		<td><b>D</b></td>
+		<td><b>E</b></td>
+		<td><b>F</b></td>
+	</tr>
+	<tr>
+		<td>0</td>
+		<td>0</td>
+		<td>1</td>
+		<td>8D</td>
+		<td>F6</td>
+		<td>CB</td>
+		<td>52</td>
+		<td>7B</td>
+		<td>D1</td>
+		<td>E8</td>
+		<td>4F</td>
+		<td>29</td>
+		<td>C0</td>
+		<td>B0</td>
+		<td>E1</td>
+		<td>E5</td>
+		<td>C7</td>
+	</tr>
+	<tr>
+		<td>1</td>
+		<td>74</td>
+		<td>B4</td>
+		<td>AA</td>
+		<td>4B</td>
+		<td>99</td>
+		<td>2B</td>
+		<td>60</td>
+		<td>5F</td>
+		<td>58</td>
+		<td>3F</td>
+		<td>FD</td>
+		<td>CC</td>
+		<td>FF</td>
+		<td>40</td>
+		<td>EE</td>
+		<td>B2</td>
+	</tr>
+	<tr>
+		<td>2</td>
+		<td>3A</td>
+		<td>6E</td>
+		<td>5A</td>
+		<td>F1</td>
+		<td>55</td>
+		<td>4D</td>
+		<td>A8</td>
+		<td>C9</td>
+		<td>C1</td>
+		<td>A</td>
+		<td>98</td>
+		<td>15</td>
+		<td>30</td>
+		<td>44</td>
+		<td>A2</td>
+		<td>C2</td>
+	</tr>
+	<tr>
+		<td>3</td>
+		<td>2C</td>
+		<td>45</td>
+		<td>92</td>
+		<td>6C</td>
+		<td>F3</td>
+		<td>39</td>
+		<td>66</td>
+		<td>42</td>
+		<td>F2</td>
+		<td>35</td>
+		<td>20</td>
+		<td>6F</td>
+		<td>77</td>
+		<td>BB</td>
+		<td>59</td>
+		<td>19</td>
+	</tr>
+	<tr>
+		<td>4</td>
+		<td>1D</td>
+		<td>FE</td>
+		<td>37</td>
+		<td>67</td>
+		<td>2D</td>
+		<td>31</td>
+		<td>F5</td>
+		<td>69</td>
+		<td>A7</td>
+		<td>64</td>
+		<td>AB</td>
+		<td>13</td>
+		<td>54</td>
+		<td>25</td>
+		<td>E9</td>
+		<td>9</td>
+	</tr>
+	<tr>
+		<td>5</td>
+		<td>ED</td>
+		<td>5C</td>
+		<td>5</td>
+		<td>CA</td>
+		<td>4C</td>
+		<td>24</td>
+		<td>87</td>
+		<td>BF</td>
+		<td>18</td>
+		<td>3E</td>
+		<td>22</td>
+		<td>F0</td>
+		<td>51</td>
+		<td>EC</td>
+		<td>61</td>
+		<td>17</td>
+	</tr>
+	<tr>
+		<td>6</td>
+		<td>16</td>
+		<td>5E</td>
+		<td>AF</td>
+		<td>D3</td>
+		<td>49</td>
+		<td>A6</td>
+		<td>36</td>
+		<td>43</td>
+		<td>F4</td>
+		<td>47</td>
+		<td>91</td>
+		<td>DF</td>
+		<td>33</td>
+		<td>93</td>
+		<td>21</td>
+		<td>3B</td>
+	</tr>
+	<tr>
+		<td>7</td>
+		<td>79</td>
+		<td>B7</td>
+		<td>97</td>
+		<td>85</td>
+		<td>10</td>
+		<td>B5</td>
+		<td>BA</td>
+		<td>3C</td>
+		<td>B6</td>
+		<td>70</td>
+		<td>D0</td>
+		<td>6</td>
+		<td>A1</td>
+		<td>FA</td>
+		<td>81</td>
+		<td>82</td>
+	</tr>
+	<tr>
+		<td>8</td>
+		<td>83</td>
+		<td>7E</td>
+		<td>7F</td>
+		<td>80</td>
+		<td>96</td>
+		<td>73</td>
+		<td>BE</td>
+		<td>56</td>
+		<td>9B</td>
+		<td>9E</td>
+		<td>95</td>
+		<td>D9</td>
+		<td>F7</td>
+		<td>2</td>
+		<td>B9</td>
+		<td>A4</td>
+	</tr>
+	<tr>
+		<td>9</td>
+		<td>DE</td>
+		<td>6A</td>
+		<td>32</td>
+		<td>6D</td>
+		<td>D8</td>
+		<td>8A</td>
+		<td>84</td>
+		<td>72</td>
+		<td>2A</td>
+		<td>14</td>
+		<td>9F</td>
+		<td>88</td>
+		<td>F9</td>
+		<td>DC</td>
+		<td>89</td>
+		<td>9A</td>
+	</tr>
+	<tr>
+		<td>A</td>
+		<td>FB</td>
+		<td>7C</td>
+		<td>2E</td>
+		<td>C3</td>
+		<td>8F</td>
+		<td>B8</td>
+		<td>65</td>
+		<td>48</td>
+		<td>26</td>
+		<td>C8</td>
+		<td>12</td>
+		<td>4A</td>
+		<td>CE</td>
+		<td>E7</td>
+		<td>D2</td>
+		<td>62</td>
+	</tr>
+	<tr>
+		<td>B</td>
+		<td>C</td>
+		<td>E0</td>
+		<td>1F</td>
+		<td>EF</td>
+		<td>11</td>
+		<td>75</td>
+		<td>78</td>
+		<td>71</td>
+		<td>A5</td>
+		<td>8E</td>
+		<td>76</td>
+		<td>3D</td>
+		<td>BD</td>
+		<td>BC</td>
+		<td>86</td>
+		<td>57</td>
+	</tr>
+	<tr>
+		<td>C</td>
+		<td>B</td>
+		<td>28</td>
+		<td>2F</td>
+		<td>A3</td>
+		<td>DA</td>
+		<td>D4</td>
+		<td>E4</td>
+		<td>F</td>
+		<td>A9</td>
+		<td>27</td>
+		<td>53</td>
+		<td>4</td>
+		<td>1B</td>
+		<td>FC</td>
+		<td>AC</td>
+		<td>E6</td>
+	</tr>
+	<tr>
+		<td>D</td>
+		<td>7A</td>
+		<td>7</td>
+		<td>AE</td>
+		<td>63</td>
+		<td>C5</td>
+		<td>DB</td>
+		<td>E2</td>
+		<td>EA</td>
+		<td>94</td>
+		<td>8B</td>
+		<td>C4</td>
+		<td>D5</td>
+		<td>9D</td>
+		<td>F8</td>
+		<td>90</td>
+		<td>6B</td>
+	</tr>
+	<tr>
+		<td>E</td>
+		<td>B1</td>
+		<td>D</td>
+		<td>D6</td>
+		<td>EB</td>
+		<td>C6</td>
+		<td>E</td>
+		<td>CF</td>
+		<td>AD</td>
+		<td>8</td>
+		<td>4E</td>
+		<td>D7</td>
+		<td>E3</td>
+		<td>5D</td>
+		<td>50</td>
+		<td>1E</td>
+		<td>B3</td>
+	</tr>
+	<tr>
+		<td>F</td>
+		<td>5B</td>
+		<td>23</td>
+		<td>38</td>
+		<td>34</td>
+		<td>68</td>
+		<td>46</td>
+		<td>3</td>
+		<td>8C</td>
+		<td>DD</td>
+		<td>9C</td>
+		<td>7D</td>
+		<td>A0</td>
+		<td>CD</td>
+		<td>1A</td>
+		<td>41</td>
+		<td>1C</td>
+	</tr>
+</table>
 
--
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-A
-B
-C
-D
-E
-F
-
-0
-0
-1
-8D
-F6
-CB
-52
-7B
-D1
-E8
-4F
-29
-C0
-B0
-E1
-E5
-C7
-
-1
-74
-B4
-AA
-4B
-99
-2B
-60
-5F
-58
-3F
-FD
-CC
-FF
-40
-EE
-B2
-
-2
-3A
-6E
-5A
-F1
-55
-4D
-A8
-C9
-C1
-A
-98
-15
-30
-44
-A2
-C2
-
-3
-2C
-45
-92
-6C
-F3
-39
-66
-42
-F2
-35
-20
-6F
-77
-BB
-59
-19
-
-4
-1D
-FE
-37
-67
-2D
-31
-F5
-69
-A7
-64
-AB
-13
-54
-25
-E9
-9
-
-5
-ED
-5C
-5
-CA
-4C
-24
-87
-BF
-18
-3E
-22
-F0
-51
-EC
-61
-17
-
-6
-16
-5E
-AF
-D3
-49
-A6
-36
-43
-F4
-47
-91
-DF
-33
-93
-21
-3B
-
-7
-79
-B7
-97
-85
-10
-B5
-BA
-3C
-B6
-70
-D0
-6
-A1
-FA
-81
-82
-
-8
-83
-7E
-7F
-80
-96
-73
-BE
-56
-9B
-9E
-95
-D9
-F7
-2
-B9
-A4
-
-9
-DE
-6A
-32
-6D
-D8
-8A
-84
-72
-2A
-14
-9F
-88
-F9
-DC
-89
-9A
-
-A
-FB
-7C
-2E
-C3
-8F
-B8
-65
-48
-26
-C8
-12
-4A
-CE
-E7
-D2
-62
-
-B
-C
-E0
-1F
-EF
-11
-75
-78
-71
-A5
-8E
-76
-3D
-BD
-BC
-86
-57
-
-C
-B
-28
-2F
-A3
-DA
-D4
-E4
-F
-A9
-27
-53
-4
-1B
-FC
-AC
-E6
-
-D
-7A
-7
-AE
-63
-C5
-DB
-E2
-EA
-94
-8B
-C4
-D5
-9D
-F8
-90
-6B
-
-E
-B1
-D
-D6
-EB
-C6
-E
-CF
-AD
-8
-4E
-D7
-E3
-5D
-50
-1E
-B3
-
-F
-5B
-23
-38
-34
-68
-46
-3
-8C
-DD
-9C
-7D
-A0
-CD
-1A
-41
-1C
 
 ### Operation
 
@@ -419,7 +459,7 @@ FOR b ← 0 to 7:
         DEST.qword[j].byte[b] ← 0
     *ELSE DEST.qword[j].byte[b] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
-                            2-3
+                            2-5
 ```
 #### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (128b and 256b VEX encoded versions)
 ```java
@@ -455,8 +495,8 @@ None.
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
-2-4
+2-6
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

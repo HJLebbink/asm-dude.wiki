@@ -299,5 +299,5 @@ See Exceptions Type E4NF.
 If EVEX.L’L = 0 for VSHUFF32x4/VSHUFF64x2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

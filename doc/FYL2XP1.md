@@ -31,8 +31,8 @@ source operand in ST(0) must be in the range:
 
 The source operand in ST(1) can range from −∞ to +∞. If the ST(0) operand is outside of its acceptable range, the
 result is undefined and software should not rely on an exception being generated. Under some circumstances
-exceptions may be generated when ST(0) is out of range, but this behavior is implementation specific and not guar-
-anteed.
+exceptions may be generated when ST(0) is out of range, but this behavior is implementation specific and not
+guaranteed.
 
 The following table shows the results obtained when taking the log epsilon of various classes of numbers, assuming
 that underflow does not occur.
@@ -152,5 +152,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

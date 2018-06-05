@@ -61,7 +61,7 @@ written into the destination. (The processor never produces a locked read withou
 In 64-bit mode, default operation size is 64 bits. Use of the REX.W prefix promotes operation to 128 bits. Note that
 CMPXCHG16B requires that the destination (memory) operand be 16-byte aligned. See the summary chart at the
 beginning of this section for encoding data and limits. For information on the CPUID flag that indicates
-CMPXCHG16B, see page 3-209.
+CMPXCHG16B, see page 3-208.
 
 ### IA-32 Architecture Compatibility
 
@@ -159,5 +159,5 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

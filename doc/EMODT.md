@@ -192,7 +192,7 @@ IF (DS:RCX is not 4KByte Aligned)
 IF (DS:RCX does not resolve within an EPC) 
     THEN #PF(DS:RCX); FI;
 SCRATCH_SECINFO ← DS:RBX;
-(* Check for mis-configured SECINFO flags*)
+(* Check for misconfigured SECINFO flags*)
 IF ( (SCRATCH_SECINFO reserved fields are not zero ) or
     !(SCRATCH_SECINFO.FLAGS.PT is PT_TCS or SCRATCH_SECINFO.FLAGS.PT is PT_TRIM) )
     THEN #GP(0); FI;
@@ -217,7 +217,7 @@ FI;
 IF (!(EPCM(DS:RCX).PT is PT_REG or
     (EPCM(DS:RCX).PT is PT_TCS and SCRATCH_SECINFO.FLAGS.PT is PT_TRIM)))
         THEN #PF(DS:RCX); FI;
-IF ( (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
+IF (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
     THEN 
         RFLAGS.ZF ← 1;
         RAX ← SGX_PAGE_NOT_MODIFIABLE;
@@ -265,5 +265,5 @@ If a memory operand is not an EPC page.
 Vol. 3D 40-61
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

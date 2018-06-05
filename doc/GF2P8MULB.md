@@ -55,16 +55,36 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A NA ModRM:reg (r, w) ModRM:r/m (r) NA NA</td>
+		<td>A</td>
+		<td>NA</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B NA ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>B</td>
+		<td>NA</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>C Full Mem ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>C</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -79,7 +99,7 @@ This instruction does not support broadcasting.
 The EVEX encoded form of this instruction supports memory fault suppression. The SSE encoded forms of the
 instruction require16B alignment on their memory operations.
 
-2-8
+2-10
 
 ### Operation
 
@@ -140,8 +160,8 @@ None.
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
-2-9
+2-11
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

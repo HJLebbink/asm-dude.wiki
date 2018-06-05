@@ -1,4 +1,4 @@
-<b>VPEXPANDB / VPEXPANDW</b> —  Expand Byte/Word Values
+<b>VPEXPAND</b> —  Expand Byte/Word Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -97,24 +97,40 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Tuple1 Scalar ModRM:reg (w) ModRM:r/m (r) NA NA</td>
+		<td>A</td>
+		<td>Tuple1 Scalar</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B NA ModRM:reg (w) ModRM:r/m (r) NA NA</td>
+		<td>B</td>
+		<td>NA</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
+		<td>NA</td>
 	</tr>
 </table>
 
 
 ### Description
-Expands (loads) up to 64 byte integer values or 32 word integer values from the source operand (memory operand)
-to the destination operand (register operand), based on the active elements determined by the writemask operand.
+Expands (loads) up to 64 byte integer values or 32 word integer values from the source operand (memory
+operand) to the destination operand (register operand), based on the active elements determined by the
+writemask operand.
 
 Note: EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-2-32
+2-51
 Moves 128, 256 or 512 bits of packed byte integer values from the source operand (memory operand) to the destination
  operand (register operand). This instruction is used to load from an int8 vector register or memory location
 while inserting the data into sparse elements of destination vector register using the active elements pointed out
@@ -159,7 +175,7 @@ FOR j ← 0 TO KL-1:
                              ; zeroing-masking
                     DEST.word[j] ← 0
 DEST[MAX_VL-1:VL] ← 0
-                            2-33
+2-52
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -195,8 +211,8 @@ None.
 
 See Exceptions Type E4.
 
-2-34
+2-53
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

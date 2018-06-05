@@ -213,10 +213,12 @@ family-specific.
 The POP ESP instruction increments the stack pointer (ESP) before data at the old top of stack is written into the
 destination.
 
-A POP SS instruction inhibits all interrupts, including the NMI interrupt, until after execution of the next instruction.
-This action allows sequential execution of POP SS and MOV ESP, EBP instructions without the danger of having an
-invalid stack during an interrupt1. However, use of the LSS instruction is the preferred method of loading the SS
-and ESP registers.
+Loading the SS register with a POP instruction suppresses or inhibits some debug exceptions and inhibits interrupts
+on the following instruction boundary. (The inhibition ends after delivery of an exception or the execution of the
+next instruction.) This behavior allows a stack pointer to be loaded into the ESP register with the next instruction
+(POP ESP) before an event can be delivered. See Section 6.8.3, “Masking Exceptions and Interrupts When
+Switching Stacks,” in Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A. Intel recom-
+mends that software use the LSS instruction to load the SS register and ESP together.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). When in
 64-bit mode, POPs using 32-bit operands are not encodable and POPs to DS, ES, SS are not valid. See the
@@ -233,14 +235,6 @@ IF StackAddrSize = 32
                 ESP ← ESP + 4;
             ELSE (* OperandSize = 16*)
                 DEST ← SS:ESP; (* Copy a word *)
-1.
-    If a code instruction breakpoint (for debug) is placed on an instruction located immediately after a POP SS instruction, the breakpoint 
-    may not be triggered. However, in a sequence of instructions that POP the SS register, only the first instruction in the sequence is 
-    guaranteed to delay an interrupt.
-    In the following sequence, interrupts may be recognized before POP ESP executes:
-    POP SS
-    POP SS
-    POP ESP
                 ESP ← ESP + 2;
         FI;
     ELSE IF StackAddrSize = 64
@@ -408,5 +402,5 @@ If the FS or GS register is being loaded and the segment pointed to is marked no
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

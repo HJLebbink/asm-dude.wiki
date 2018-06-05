@@ -25,8 +25,8 @@ stores the result in ST(1), and pops the FPU register stack. The result in regis
 source operand ST(1) and a magnitude less than +π.
 
 The FPATAN instruction returns the angle between the X axis and the line from the origin to the point (X,Y), where
-Y (the ordinate) is ST(1) and X (the abscissa) is ST(0). The angle depends on the sign of X and Y independently, not
-just on the sign of the ratio Y/X. This is because a point (−X,Y) is in the second quadrant, resulting in an angle
+Y (the ordinate) is ST(1) and X (the abscissa) is ST(0). The angle depends on the sign of X and Y independently,
+not just on the sign of the ratio Y/X. This is because a point (−X,Y) is in the second quadrant, resulting in an angle
 between π/2 and π, while a point (X,−Y) is in the fourth quadrant, resulting in an angle between 0 and −π/2. A point
 (−X,−Y) is in the third quadrant, giving an angle between −π/2 and −π.
 
@@ -162,5 +162,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

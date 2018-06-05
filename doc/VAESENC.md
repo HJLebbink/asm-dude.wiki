@@ -1,4 +1,4 @@
-<b>VAESENC</b> — Perform One Round of an AES Encryption Flow
+<b>VAESENC</b> —  Perform One Round of an AES Encryption Flow
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -72,7 +72,8 @@ This instruction performs a single round of an AES encryption flow using a round
 operand, operating on 128-bit data (state) from the first source operand, and store the result in the destination
 operand.
 
-Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENCCLAST instruction.
+Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENC-
+CLAST instruction.
 
 VEX and EVEX encoded versions of the instruction allows 3-operand (non-destructive) operation. The legacy
 encoded versions of the instruction require that the first source operand and the destination operand are the same
@@ -91,8 +92,8 @@ STATE ← ShiftRows( STATE )
 STATE ← SubBytes( STATE )
 STATE ← MixColumns( STATE )
 DEST[127:0] ← STATE XOR RoundKey
-DEST[VLMAX-1:128] (Unmodified)
-2-14
+DEST[MAXVL-1:128] (Unmodified)
+                            2-33
 ```
 #### VAESENC (128b and 256b VEX encoded versions)
 ```java
@@ -104,7 +105,7 @@ FOR I ← 0 to KL-1:
     STATE ← SubBytes( STATE )
     STATE ← MixColumns( STATE )
     DEST.xmm[i] ← STATE XOR RoundKey
-DEST[VLMAX-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
 #### VAESENC (EVEX encoded version)
 ```java
@@ -116,7 +117,7 @@ FOR i ← 0 to KL-1:
     STATE ← SubBytes( STATE )
     STATE ← MixColumns( STATE )
     DEST.xmm[i] ← STATE XOR RoundKey
-DEST[VLMAX-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -131,5 +132,8 @@ None.
 VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
+2-34
+
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
+

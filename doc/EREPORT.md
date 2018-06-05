@@ -238,9 +238,9 @@ IF ( (DS:RBX is not 512Byte Aligned) or (DS:RBX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
 IF (DS:RBX does not resolve within an EPC) 
     THEN #PF(DS:RBX); FI;
-IF (EPCM(DS:RBX). VALID = 0)
+IF (EPCM(DS:RBX).VALID = 0)
     THEN #PF(DS:RBX); FI;
-IF (EPCM(DS:RBX).BLOCKED = 1) ) 
+IF (EPCM(DS:RBX).BLOCKED = 1) 
     THEN #PF(DS:RBX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RBX).PT ≠ PT_REG) or (EPCM(DS:RBX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RBX).PENDING = 1) or
@@ -253,10 +253,10 @@ FI;
 IF ( (DS:RCX is not 128Byte Aligned) or (DS:RCX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
 IF (DS:RCX does not resolve within an EPC) 
-    THEN #P(DS:RCX); FI;
-IF (EPCM(DS:RCX). VALID = 0)
     THEN #PF(DS:RCX); FI;
-IF (EPCM(DS:RCX).BLOCKED = 1) ) 
+IF (EPCM(DS:RCX).VALID = 0)
+    THEN #PF(DS:RCX); FI;
+IF (EPCM(DS:RCX).BLOCKED = 1) 
     THEN #PF(DS:RCX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RCX).PENDING = 1) or
@@ -268,9 +268,9 @@ IF ( (DS:RDX is not 512Byte Aligned) or (DS:RDX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
 IF (DS:RDX does not resolve within an EPC) 
     THEN #PF(DS:RDX); FI;
-IF (EPCM(DS:RDX). VALID = 0)
+IF (EPCM(DS:RDX).VALID = 0)
     THEN #PF(DS:RDX); FI;
-IF (EPCM(DS:RDX).BLOCKED = 1) ) 
+IF (EPCM(DS:RDX).BLOCKED = 1) 
     THEN #PF(DS:RDX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RDX).PT ≠ PT_REG) or (EPCM(DS:RDX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RCX).PENDING = 1) or
@@ -344,5 +344,5 @@ If a page fault occurs in accessing memory operands.
 Vol. 3D 40-119
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

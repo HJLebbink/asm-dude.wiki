@@ -249,7 +249,7 @@ TMP_SRCPGE ← DS:RBX.SRCPGE;
 TMP_PCMD ← DS:RBX.PCMD;
 If (DS:RBX.LINADDR ≠ 0) OR (DS:RBX.SECS ≠ 0) 
     THEN #GP(0); FI;
-IF ( (DS:TMP_PCMD is not 128Byte Aligned) or (DSTMP_SRCPGE is not 4KByte Aligned) )
+IF ( (DS:TMP_PCMD is not 128Byte Aligned) or (DS:TMP_SRCPGE is not 4KByte Aligned) )
     THEN #GP(0); FI;
 (* Check for concurrent Intel SGX instruction access to the page *)
 IF (Other Intel SGX instruction is accessing page) 
@@ -413,5 +413,5 @@ If one of the EPC memory operands has incorrect page type.
 Vol. 3D 40-83
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

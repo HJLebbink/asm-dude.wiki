@@ -29,21 +29,21 @@
 		<td>Move unaligned packed single-precision floating-point from xmm2/mem to xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.128.0F 11.WIG /r VMOVUPS xmm2/m128, xmm1</td>
+		<td>VEX.128.0F.WIG 11 /r VMOVUPS xmm2/m128, xmm1</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed single-precision floating-point from xmm1 to xmm2/mem.</td>
 	</tr>
 	<tr>
-		<td>VEX.256.0F 10.WIG /r VMOVUPS ymm1, ymm2/m256</td>
+		<td>VEX.256.0F.WIG 10 /r VMOVUPS ymm1, ymm2/m256</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Move unaligned packed single-precision floating-point from ymm2/mem to ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.256.0F 11.WIG /r VMOVUPS ymm2/m256, ymm1</td>
+		<td>VEX.256.0F.WIG 11 /r VMOVUPS ymm2/m256, ymm1</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
@@ -270,5 +270,5 @@ EVEX-encoded instruction, see Exceptions Type E4.nb.
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

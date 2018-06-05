@@ -197,7 +197,7 @@ IF (DS:TMP_SRCPGE is not 4KByte aligned or DS:TMP_SECINFO is not 64Byte aligned)
 IF (DS:RBX.LINADDR ! = 0 or DS:RBX.SECS ≠ 0)
     THEN #GP(0); FI;
 (* Check for misconfigured SECINFO flags*)
-IF (DS:TMP_SECINFO reserved fields are not zero or DS:TMP_SECINFO.FLAGS.PT ≠ PT_SECS) ) 
+IF (DS:TMP_SECINFO reserved fields are not zero or DS:TMP_SECINFO.FLAGS.PT ≠ PT_SECS) 
     THEN #GP(0); FI;
 TMP_SECS ← RCX;
 IF (EPC entry in use) 
@@ -241,7 +241,7 @@ TMP_MISC_SIZE ← compute_misc_region_size();
 (* Compute the size required to save state of the enclave on async exit, see Section 41.7.2.2*)
 TMP_XSIZE ← compute_xsave_size(DS:TMP_SECS.ATTRIBUTES.XFRM) + GPR_SIZE + TMP_MISC_SIZE;
 (* Ensure that the declared area is large enough to hold XSAVE and GPR stat *)
-IF ( ( DS:TMP_SECS.SSAFRAMESIZE*4096 < TMP_XSIZE) 
+IF ( DS:TMP_SECS.SSAFRAMESIZE*4096 < TMP_XSIZE) 
     THEN #GP(0); FI;
 IF ( (DS:TMP_SECS.ATTRIBUTES.MODE64BIT = 1) and (DS:TMP_SECS.BASEADDR is not canonical) )
     THEN #GP(0); FI;
@@ -257,12 +257,12 @@ IF ( (DS:TMP_SECS.ATTRIBUTES.MODE64BIT = 1) and (DS:TMP_SECS.SIZE ≥ 2 ^ (CPUID
 IF (DS:TMP_SECS.SIZE < 8192 or popcnt(DS:TMP_SECS.SIZE) > 1) 
     THEN #GP(0); FI;
 (* Ensure base address of an enclave is aligned on size*)
-IF ( ( DS:TMP_SECS.BASEADDR and (DS:TMP_SECS.SIZE-1) ) 
+IF ( ( DS:TMP_SECS.BASEADDR and (DS:TMP_SECS.SIZE-1) ) )
     THEN #GP(0); FI;
-* Ensure the SECS does not have any unsupported attributes*)
-IF ( ( DS:TMP_SECS.ATTRIBUTES and (~CR_SGX_ATTRIBUTES_MASK) ) 
+(* Ensure the SECS does not have any unsupported attributes*)
+IF ( DS:TMP_SECS.ATTRIBUTES and (~CR_SGX_ATTRIBUTES_MASK) )
     THEN #GP(0); FI;
-IF ( ( DS:TMP_SECS reserved fields are not zero) 
+IF ( DS:TMP_SECS reserved fields are not zero) 
     THEN #GP(0); FI;
 (* Verify that CONFIGID/CONFIGSVN are not set with attribute *)
 IF ( ((DS:TMP_SECS.CONFIGID ≠ 0) or (DS:TMP_SECS.CONFIGSVN ≠0)) AND (DS:TMP_SECS.ATTRIBUTES.KSS == 0 ))
@@ -335,5 +335,5 @@ If the SECS destination is outside the EPC.
 40-32 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

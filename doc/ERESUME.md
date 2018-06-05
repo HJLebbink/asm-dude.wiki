@@ -300,7 +300,7 @@ IF ( ( (DS:RBX).OFSBASE is not 4KByte Aligned) or ( (DS:RBX).OGSBASE is not 4KBy
 (* Get the SECS for the enclave in which the TCS resides *)
 TMP_SECS ← Address of SECS for TCS;
 (* Make sure that the FLAGS field in the TCS does not have any reserved bits set *)
-IF ( ( (DS:RBX).FLAGS & & FFFFFFFFFFFFFFFEH) ≠ 0) 
+IF ( ( (DS:RBX).FLAGS & FFFFFFFFFFFFFFFEH) ≠ 0) 
     THEN #GP(0); FI;
 (* SECS must exist and enclave must have previously been EINITted *)
 IF (the enclave is not already initialized) 
@@ -344,7 +344,7 @@ FOR EACH TMP_SSA_PAGE = TMP_SSA to TMP_SSA + TMP_XSIZE
     CR_XSAVE_PAGE_n ← Physical_Address(DS:TMP_SSA_PAGE);
 ENDFOR
 (* Compute address of GPR area*)
-TMP_GPR ← TMP_SSA + 4096 * DS:TMP_SECS.SSAFRAMESIZE -- sizeof(GPRSGX_AREA);
+TMP_GPR ← TMP_SSA + 4096 * DS:TMP_SECS.SSAFRAMESIZE - sizeof(GPRSGX_AREA);
 Check that DS:TMP_SSA_PAGE is read/write accessible; 
 If a fault occurs, release locks, abort and deliver that fault;
 IF (DS:TMP_GPR does not resolve to EPC page) 
@@ -445,9 +445,9 @@ RFLAGS.ID ← DS:TMP_GPR.RFLAGS.ID;
 RFLAGS.RF ← DS:TMP_GPR.RFLAGS.RF;
 RFLAGS.VM ← 0;
 IF (RFLAGS.IOPL = 3) 
-    THEN RFLAGS.IF = DS:TMP_GPR.IF; FI;
+    THEN RFLAGS.IF ← DS:TMP_GPR.RFLAGS.IF; FI;
 IF (TCS.FLAGS.OPTIN = 0) 
-    THEN RFLAGS.TF = 0; FI;
+    THEN RFLAGS.TF ← 0; FI;
 (* If XSAVE is enabled, save XCR0 and replace it with SECS.ATTRIBUTES.XFRM*)
 IF (CR4.OSXSAVE = 1) 
     CR_SAVE_XCR0 ← XCR0;
@@ -551,5 +551,5 @@ a valid PT_REG EPC page.
 Vol. 3D 40-127
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

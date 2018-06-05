@@ -48,8 +48,8 @@ x87 FPU tag word to valid (all 0s).
 The EMMS instruction must be used to clear the MMX technology state at the end of all MMX technology procedures
 or subroutines and before calling other procedures or subroutines that may execute x87 floating-point instructions.
 If a floating-point instruction loads one of the registers in the x87 FPU data register stack before the x87 FPU tag
-word has been reset by the EMMS instruction, an x87 floating-point register stack overflow can occur that will result
-in an x87 floating-point exception or incorrect result.
+word has been reset by the EMMS instruction, an x87 floating-point register stack overflow can occur that will
+result in an x87 floating-point exception or incorrect result.
 
 EMMS operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -94,5 +94,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

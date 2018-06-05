@@ -117,7 +117,8 @@ If CR0.TS[bit 3] = 1.
 If CPUID.01H:ECX.SSE3[bit 0] = 0.
 If the LOCK prefix is used.
 
-Virtual 8086 Mode Exceptions
+### Virtual 8086 Mode Exceptions
+
 GP(0)
 If any part of the operand would lie outside of the effective address space from 0 to 0FFFFH.
 <p>#NM
@@ -153,5 +154,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

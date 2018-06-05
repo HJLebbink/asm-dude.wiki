@@ -17,7 +17,8 @@
 		<td>Load: AH ← EFLAGS(SF:ZF:0:AF:0:PF:1:CF).</td>
 	</tr>
 </table>
-Note: * Valid in specific steppings. See Description section.
+
+\*Valid in specific steppings. See Description section.
 
 ### Instruction Operand Encoding
 <table>
@@ -83,5 +84,5 @@ If CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

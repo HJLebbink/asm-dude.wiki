@@ -58,8 +58,8 @@
 ### Description
 Shifts 8/16/32/64 bits in the second operand (source operand) left by the count specified in immediate byte and
 place the least significant 8/16/32/64 bits of the result in the destination operand. The higher bits of the destination
- are zero-extended. The destination is set to zero if the count value is greater than 7 (for byte shift), 15 (for
-word shift), 31 (for doubleword shift) or 63 (for quadword shift).
+are zero-extended. The destination is set to zero if the count value is greater than 7 (for byte shift), 15 (for word
+shift), 31 (for doubleword shift) or 63 (for quadword shift).
 
 ### Operation
 
@@ -115,5 +115,5 @@ None
 See Exceptions Type K20.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

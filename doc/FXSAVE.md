@@ -358,8 +358,8 @@ The J-bit is defined to be the 1-bit binary integer to the left of the decimal p
 defined to be the most significant bit of the fractional portion of the significand (i.e., the bit immediately to the right
 of the decimal place).
 
-When the M-bit is the most significant bit of the fractional portion of the significand, it must be 0 if the fraction is
-all 0’s.
+When the M-bit is the most significant bit of the fractional portion of the significand, it must be 0 if the fraction is all
+0’s.
 
 IA-32e Mode Operation
 In compatibility sub-mode of IA-32e mode, legacy SSE registers, XMM0 through XMM7, are saved according to the
@@ -687,5 +687,5 @@ occur on an instruction boundary is given in Table 5-2 in the Intel® 64 and IA-
 oper’s Manual, Volume 3B. This order vary for FXSAVE for different processor implementations.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

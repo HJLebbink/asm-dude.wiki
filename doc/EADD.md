@@ -234,14 +234,14 @@ IF (DS:TMP_SRCPGE is not 4KByte aligned or DS:TMP_SECS is not 4KByte aligned or
 IF (DS:TMP_SECS does not resolve within an EPC)
     THEN #PF(DS:TMP_SECS); FI;
 SCRATCH_SECINFO ← DS:TMP_SECINFO;
-(* Check for mis-configured SECINFO flags*)
+(* Check for misconfigured SECINFO flags*)
 IF (SCRATCH_SECINFO reserved fields are not zero or 
 40-18 Vol. 3D
                             SGX INSTRUCTION REFERENCES
     ! (SCRATCH_SECINFO.FLAGS.PT is PT_REG or SCRATCH_SECINFO.FLAGS.PT is PT_TCS) ) 
     THEN #GP(0); FI;
 (* Check the EPC page for concurrency *)
-IF (SECS is not available for EADD) 
+IF (EPC page is not available for EADD) 
     THEN 
         IF (<<VMX non-root operation>> AND <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>>)
             THEN
@@ -267,10 +267,9 @@ IF (EPCM(DS:TMP_SECS).VALID = 0 or EPCM(DS:TMP_SECS).PT ≠ PT_SECS)
 (* Copy 4KBytes from source page to EPC page*)
 DS:RCX[32767:0] ← DS:TMP_SRCPGE[32767:0];
 CASE (SCRATCH_SECINFO.FLAGS.PT) 
-{
     PT_TCS:
         IF (DS:RCX.RESERVED ≠ 0) #GP(0); FI;
-        IF ( (DS:TMP_SECS.ATTIBUTES.MODE64BIT = 0) and 
+        IF ( (DS:TMP_SECS.ATTRIBUTES.MODE64BIT = 0) and 
             ((DS:TCS.FSLIMIT & 0FFFH ≠ 0FFFH) or (DS:TCS.GSLIMIT & 0FFFH ≠ 0FFFH) )) #GP(0); FI;
         BREAK;
     PT_REG:
@@ -359,5 +358,5 @@ If the EPC page is valid.
 Vol. 3D 40-21
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -193,7 +193,8 @@ If ECX[0] = 1 and CPUID.05H:ECX[bit 1] = 0.
 <p>#UD
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
-Virtual 8086 Mode Exceptions
+### Virtual 8086 Mode Exceptions
+
 <p>#UD
 The MWAIT instruction is not recognized in virtual-8086 mode (even if
 CPUID.01H:ECX.MONITOR[bit 3] = 1).
@@ -212,5 +213,5 @@ If the current privilege level is not 0.
 If CPUID.01H:ECX.MONITOR[bit 3] = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

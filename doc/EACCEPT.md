@@ -217,8 +217,8 @@ IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:
     THEN #PF(DS:RBX); FI;
 (* Copy 64 bytes of contents *)
 SCRATCH_SECINFO ← DS:RBX; 
-(* Check for mis-configured SECINFO flags*)
-IF (SCRATCH_SECINFO reserved fields are not zero ) )
+(* Check for misconfigured SECINFO flags*)
+IF (SCRATCH_SECINFO reserved fields are not zero )
     THEN #GP(0); FI;
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
@@ -276,7 +276,7 @@ SGX INSTRUCTION REFERENCES
         IF (DS:RCX.RESERVED ≠ 0) #GP(0); FI;
 FI;
 (* Check that TCS.FLAGS.DBGOPTIN, TCS stack, and TCS status are correctly initialized *)
-IF ( ((DS:RCX).FLAGS.DBGOPTIN is not 0) or ((DS:RCX).CSSA ≥ (DS:RCX).NSSA) or ((DS:RCX).AEP is not 0) or ((DS:RCX).STATE is not 0) 
+IF ( ((DS:RCX).FLAGS.DBGOPTIN is not 0) or ((DS:RCX).CSSA ≥ (DS:RCX).NSSA) or ((DS:RCX).AEP is not 0) or ((DS:RCX).STATE is not 0))
     THEN #GP(0); FI;
 (* Check consistency of FS & GS Limit *)
 IF ( (TMP_SECS.ATTRIBUTES.MODE64BIT is 0) and ((DS:RCX.FSLIMIT & FFFH ≠ FFFH) or (DS:RCX.GSLIMIT & FFFH ≠ FFFH)) )
@@ -319,5 +319,5 @@ If EPC page has incorrect page type or security attributes.
 40-88 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

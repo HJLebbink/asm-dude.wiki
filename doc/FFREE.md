@@ -18,8 +18,8 @@
 
 
 ### Description
-Sets the tag in the FPU tag register associated with register ST(i) to empty (11B). The contents of ST(i) and the
-FPU stack-top pointer (TOP) are not affected.
+Sets the tag in the FPU tag register associated with register ST(i) to empty (11B). The contents of ST(i) and the FPU
+stack-top pointer (TOP) are not affected.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -62,5 +62,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

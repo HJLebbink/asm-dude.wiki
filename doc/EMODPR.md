@@ -192,9 +192,9 @@ IF (DS:RCX is not 4KByte Aligned)
 IF (DS:RCX does not resolve within an EPC) 
     THEN #PF(DS:RCX); FI;
 SCRATCH_SECINFO ← DS:RBX;
-(* Check for mis-configured SECINFO flags*)
+(* Check for misconfigured SECINFO flags*)
 IF ( (SCRATCH_SECINFO reserved fields are not zero ) or
-    ( (SCRATCH_SECINFO.FLAGS.R is 0 and SCRATCH_SECINFO.FLAGS.W is not 0) )
+    (SCRATCH_SECINFO.FLAGS.R is 0 and SCRATCH_SECINFO.FLAGS.W is not 0) )
     THEN #GP(0); FI;
 (* Check concurrency with SGX1 or SGX2 instructions on the EPC page *)
 IF (SGX1 or other SGX2 instructions accessing EPC page) 
@@ -208,7 +208,7 @@ IF (EPC page in use by another SGX2 instruction)
         RAX ← SGX_EPC_PAGE_CONFLICT;
         GOTO DONE;
 FI;
-IF ( (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
+IF (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
     THEN 
         RFLAGS.ZF ← 1;
         RAX ← SGX_PAGE_NOT_MODIFIABLE;
@@ -259,5 +259,5 @@ If a memory operand is not an EPC page.
 40-58 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

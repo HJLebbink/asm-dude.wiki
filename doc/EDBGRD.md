@@ -183,7 +183,7 @@ IF (EPCM(DS:RCX). VALID = 0)
 IF ( (EPCM(DS:RCX).PT ≠ PT_REG) and (EPCM(DS:RCX).PT ≠ PT_TCS) and (EPCM(DS:RCX).PT ≠ PT_VA))
     THEN #PF(DS:RCX); FI;
 (* make sure that DS:RCX points to an accessible EPC page *)
-IF ( (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
+IF (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
     THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_PAGE_NOT_DEBUGGABLE;
@@ -262,5 +262,5 @@ If the address in RCX points to an invalid EPC page.
 40-36 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

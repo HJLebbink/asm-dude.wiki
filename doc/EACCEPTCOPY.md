@@ -231,8 +231,8 @@ IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:
                             SGX INSTRUCTION REFERENCES
 (* Copy 64 bytes of contents *)
 SCRATCH_SECINFO ← DS:RBX;
-(* Check for mis-configured SECINFO flags*)
-IF ( (SCRATCH_SECINFO reserved fields are not zero ) or ((SCRATCH_SECINFO.FLAGS.R=0) AND(SCRATCH_SECINFO.FLAGS.W≠0 ) or
+(* Check for misconfigured SECINFO flags*)
+IF ( (SCRATCH_SECINFO reserved fields are not zero ) or (SCRATCH_SECINFO.FLAGS.R=0) AND(SCRATCH_SECINFO.FLAGS.W≠0 ) or
     (SCRATCH_SECINFO.FLAGS.PT is not PT_REG) ) 
     THEN #GP(0); FI;
 (* Check security attributes of the source EPC page *)
@@ -303,5 +303,5 @@ If EPC page has incorrect page type or security attributes.
 40-92 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

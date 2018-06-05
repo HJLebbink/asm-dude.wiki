@@ -42,8 +42,8 @@ Converts two packed double-precision floating-point values in the source operand
 signed doubleword integers in the destination operand (first operand). The source operand can be an XMM register
 or a 128-bit memory location. The destination operand is an MMX technology register.
 
-When a conversion is inexact, a truncated (round toward zero) result is returned. If a converted result is larger than
-the maximum signed doubleword integer, the floating-point invalid exception is raised, and if this exception is
+When a conversion is inexact, a truncated (round toward zero) result is returned. If a converted result is larger
+than the maximum signed doubleword integer, the floating-point invalid exception is raised, and if this exception is
 masked, the indefinite integer value (80000000H) is returned.
 
 This instruction causes a transition from x87 FPU to MMX technology operation (that is, the x87 FPU top-of-stack
@@ -74,5 +74,5 @@ See Table 22-4, “Exception Conditions for Legacy SIMD/MMX Instructions with FP
 ment,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

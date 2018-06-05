@@ -41,13 +41,28 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A NA ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>NA</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>imm8 (r)</td>
 	</tr>
 	<tr>
-		<td>B Full Mem ModRM:reg (w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>B</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>imm8 (r)</td>
 	</tr>
 </table>
 
@@ -59,7 +74,7 @@ use according to the table below, other bits of the immediate byte are ignored.
 
 The EVEX encoded form of this instruction does not support memory fault suppression.
 
-Table 2-2.  PCLMULQDQ Quadword Selection of Immediate Byte
+Table 2-9.  PCLMULQDQ Quadword Selection of Immediate Byte
 <table>
 	<tr>
 		<td><b>imm[4]</b></td>
@@ -96,11 +111,11 @@ The first source operand and the destination operand are the same and must be a 
 second source operand can be a ZMM/YMM/XMM register or a 512/256/128-bit memory location. Bits (VL_MAX-
 1:128) of the corresponding YMM destination register remain unchanged.
 
-2-18
+2-37
 Compilers and assemblers may implement the following pseudo-op syntax to simply programming and emit the
 required encoding for imm8.
 
-Table 2-3.  Pseudo-Op and PCLMULQDQ Implementation
+Table 2-10.  Pseudo-Op and PCLMULQDQ Implementation
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
@@ -155,7 +170,7 @@ IF Imm8[4] = 0:
 ELSE:
     TEMP2 ← SRC2.qword[1]
 DEST[127:0] ← PCLMUL128(TEMP1, TEMP2)
-DEST[VLMAX-1:128] (Unmodified)
+DEST[MAXVL-1:128] (Unmodified)
 ```
 #### VPCLMULQDQ (128b and 256b VEX encoded versions)
 ```java
@@ -170,8 +185,8 @@ FOR i= 0 to KL-1:
     ELSE:
         TEMP2 ← SRC2.xmm[i].qword[1]
     DEST.xmm[i] ← PCLMUL128(TEMP1, TEMP2)
-DEST[VLMAX-1:VL] ← 0
-                            2-19
+DEST[MAXVL-1:VL] ← 0
+2-38
 ```
 #### VPCLMULQDQ (EVEX encoded version)
 ```java
@@ -186,7 +201,7 @@ FOR i = 0 to KL-1:
     ELSE:
         TEMP2 ← SRC2.xmm[i].qword[1]
     DEST.xmm[i] ← PCLMUL128(TEMP1, TEMP2)
-DEST[VLMAX-1:VL] ← 0
+DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -201,8 +216,8 @@ None.
 VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
-2-20
+2-39
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

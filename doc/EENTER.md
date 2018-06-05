@@ -231,7 +231,7 @@ Table 40-61.  Additional Concurrency Restrictions of EENTER
 
 TMP_MODE64 ← ((IA32_EFER.LMA = 1) && (CS.L = 1));
 (* Make sure DS is usable, expand up *)
-IF (TMP_MODE64 = 0 and (DS not usable or ( ( DS[S] = 1) and (DS[bit 11] = 0) and DS[bit 10] = 1) ) ) )
+IF (TMP_MODE64 = 0 and (DS not usable or ( ( DS[S] = 1) and (DS[bit 11] = 0) and DS[bit 10] = 1) ) ) 
     THEN #GP(0); FI;
 (* Check that CS, SS, DS, ES.base is 0 *)
 IF (TMP_MODE64 = 0)
@@ -343,7 +343,7 @@ FOR EACH TMP_SSA_PAGE = TMP_SSA to TMP_SSA + TMP_XSIZE
     CR_XSAVE_PAGE_n ← Physical_Address(DS:TMP_SSA_PAGE);
 ENDFOR
 (* Compute address of GPR area*)
-TMP_GPR ← TMP_SSA + 4096 * DS:TMP_SECS.SSAFRAMESIZE -- sizeof(GPRSGX_AREA);
+TMP_GPR ← TMP_SSA + 4096 * DS:TMP_SECS.SSAFRAMESIZE - sizeof(GPRSGX_AREA);
 If a fault occurs; release locks, abort and deliver that fault;
 IF (DS:TMP_GPR does not resolve to EPC page) 
     THEN #PF(DS:TMP_GPR); FI;
@@ -371,7 +371,7 @@ IF (TMP_MODE64 = 1)
         IF (TMP_TARGET > CS limit) THEN #GP(0); FI;
 FI;
 (* Ensure the enclave is not already active and this thread is the only one using the TCS*)
-IF (DS:RBX.STATE = ACTIVE)) 
+IF (DS:RBX.STATE = ACTIVE) 
     THEN #GP(0); FI;
 CR_ENCLAVE_MODE ← 1;
 CR_ACTIVE_SECS ← TMP_SECS;
@@ -500,5 +500,5 @@ a valid PT_REG EPC page.
 40-100 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

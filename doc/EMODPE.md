@@ -185,7 +185,7 @@ IF ( (EPCM(DS:RBX).VALID = 0) or (EPCM(DS:RBX).R = 0) or (EPCM(DS:RBX).PENDING �
     (EPCM(DS:RBX).ENCLAVEADDRESS ≠ (DS:RBX & ~0xFFF)) )
     THEN #PF(DS:RBX); FI;
 SCRATCH_SECINFO ← DS:RBX;
-(* Check for mis-configured SECINFO flags*)
+(* Check for misconfigured SECINFO flags*)
 IF (SCRATCH_SECINFO reserved fields are not zero ) 
     THEN #GP(0); FI;
 (* Check security attributes of the EPC page *)
@@ -200,8 +200,8 @@ IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 0) or (EPCM(DS:RCX).M
     (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RCX).ENCLAVEADDRESS ≠ DS:RCX))
     THEN #PF(DS:RCX); FI;
-(* Check for mis-configured SECINFO flags*)
-IF ( (EPCM(DS:RCX).R = 0) and (SCRATCH_SECINFO.FLAGS.R = 0) and (SCRATCH_SECINFO.FLAGS.W ≠ 0) )) 
+(* Check for misconfigured SECINFO flags*)
+IF ( (EPCM(DS:RCX).R = 0) and (SCRATCH_SECINFO.FLAGS.R = 0) and (SCRATCH_SECINFO.FLAGS.W ≠ 0) ) 
     THEN #GP(0); FI;
 40-114 Vol. 3D
                             SGX INSTRUCTION REFERENCES
@@ -234,5 +234,5 @@ If a page fault occurs in accessing memory operands.
 Vol. 3D 40-115
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

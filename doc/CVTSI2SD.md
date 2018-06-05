@@ -101,8 +101,8 @@ The second source operand can be a general-purpose register or a 32/64-bit memor
 destination operands are XMM registers.
 
 128-bit Legacy SSE version: Use of the REX.W prefix promotes the instruction to 64-bit operands. The “convert-
-from” source operand (the second operand) is a general-purpose register or memory location. The destination is an
-XMM register Bits (MAXVL-1:64) of the corresponding destination register remain unchanged.
+from” source operand (the second operand) is a general-purpose register or memory location. The destination is
+an XMM register Bits (MAXVL-1:64) of the corresponding destination register remain unchanged.
 
 VEX.128 and EVEX encoded versions: The “convert-from” source operand (the third operand) can be a general-
 purpose register or a memory location. The first source and destination operands are XMM registers. Bits (127:64)
@@ -175,5 +175,5 @@ VEX-encoded instructions, see Exceptions Type 3 if W1, else Type 5.
 EVEX-encoded instructions, see Exceptions Type E3NF if W1, else Type E10NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 
