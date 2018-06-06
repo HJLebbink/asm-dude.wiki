@@ -39,16 +39,16 @@
 
 
 ### Description
-TPAUSE instructs the processor to enter an implementation-dependent optimized state. There are two such opti-
-mized states to choose from: light-weight power/performance optimized state, and improved power/performance
+TPAUSE instructs the processor to enter an implementation-dependent optimized state. There are two such optimized 
+states to choose from: light-weight power/performance optimized state, and improved power/performance
 optimized state. The selection between the two is governed by the explicit input register bit[0] source operand.
 
 TPAUSE is available when CPUID.7.0:ECX.WAITPKG[bit 5] is enumerated as 1. TPAUSE may be executed at any
 privilege level. This instruction’s operation is the same in non-64-bit modes and in 64-bit mode.
 
 Unlike PAUSE, the TPAUSE instruction will not cause an abort when used inside a transactional region, described in
-the chapter “Programming with Intel Transactional Synchronization Extensions” of the Intel 64 and IA-32 Architec-
-tures Software Developer’s Manual, Volume 1.
+the chapter “Programming with Intel Transactional Synchronization Extensions” of the Intel 64 and IA-32 Architectures
+Software Developer’s Manual, Volume 1.
 
 The input register contains information such as the preferred optimized state the processor should enter as
 described in the following table. Bits other than bit 0 are reserved and will result in \#GP if non-zero.
@@ -112,7 +112,6 @@ Other implementation-dependent events may cause the processor to exit the implem
 mized state proceeding to the instruction following TPAUSE. In addition, an external interrupt causes the processor
 to exit the implementation-dependent optimized state regardless of whether maskable-interrupts are inhibited
 
-2-23
 (EFLAGS.IF =0). It should be noted that if maskable-interrupts are inhibited execution will proceed to the instruction
  following TPAUSE.
 
@@ -152,8 +151,6 @@ If src[31:1] != 0.
 <p>#UD
 If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
 If MODRM.MOD != 0b11.
-
-2-24
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
