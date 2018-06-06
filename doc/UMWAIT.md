@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F2 0F AE /6 UMWAIT r32, <edx>, <eax></td>
+		<td>F2 0F AE /6 UMWAIT r32</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>WAITPKG</td>
