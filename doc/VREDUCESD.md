@@ -11,7 +11,7 @@
 		<td>EVEX.NDS.LIG.66.0F3A.W1 57 VREDUCESD xmm1 {k1}{z}, xmm2, xmm3/m64{sae}, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512D Q</td>
+		<td>AVX512DQ</td>
 		<td>Perform a reduction transformation on a scalar double-precision floating point value in xmm3/m64 by subtracting a number of fraction bits specified by the imm8 field. Also, upper double precision floating-point value (bits[127:64]) from xmm2 are copied to xmm1[127:64]. Stores the result in xmm1 register.</td>
 	</tr>
 </table>
@@ -45,12 +45,11 @@ element of the destination operand (the first operand) under the writemask k1. B
 operand are copied from respective qword elements of the first source operand (the second operand).
 
 The reduction transformation subtracts the integer part and the leading M fractional bits from the binary FP source
-value, where M is a unsigned integer specified by imm8[7:4], see Figure 5-28. Specifically, the reduction transfor-
-mation can be expressed as:
+value, where M is a unsigned integer specified by imm8[7:4], see Figure 5-28. Specifically, the reduction 
+transformation can be expressed as:
 dest = src – (ROUND(2M\*src))\*2-M;
 
-where “Round()” treats “src”, “2M”, and their product as binary FP numbers with normalized significand and bi-
-ased exponents.
+where “Round()” treats “src”, “2M”, and their product as binary FP numbers with normalized significand and biased exponents.
 The magnitude of the reduced result can be expressed by considering src= 2p\*man2,
 where ‘man2’ is the normalized significand and ‘p’ is the unbiased exponent
 Then if RC = RNE: 0<=|Reduced Result|<=2p-M-1
