@@ -1,5 +1,5 @@
 <b>MOVS / MOVSB / MOVSW / MOVSD / MOVSQ</b> — Move Data from String to String
-\
+
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -98,13 +98,13 @@
 ### Description
 Moves the byte, word, or doubleword specified with the second operand (source operand) to the location specified
 with the first operand (destination operand). Both the source and destination operands are located in memory. The
-address of the source operand is read from the DS:ESI or the DS:SI registers (depending on the address-size attri-
-bute of the instruction, 32 or 16, respectively). The address of the destination operand is read from the ES:EDI or
+address of the source operand is read from the DS:ESI or the DS:SI registers (depending on the address-size attribute
+of the instruction, 32 or 16, respectively). The address of the destination operand is read from the ES:EDI or
 the ES:DI registers (again depending on the address-size attribute of the instruction). The DS segment may be
 overridden with a segment override prefix, but the ES segment cannot be overridden.
 
-At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the “no-
-operands” form. The explicit-operands form (specified with the MOVS mnemonic) allows the source and destination
+At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the 
+“no-operands” form. The explicit-operands form (specified with the MOVS mnemonic) allows the source and destination
 operands to be specified explicitly. Here, the source and destination operands should be symbols that indicate the
 size and location of the source value and the destination, respectively. This explicit-operands form is provided to
 allow documentation; however, note that the documentation provided by this form can be misleading. That is, the
@@ -119,8 +119,8 @@ size of the source and destination operands is selected with the mnemonic: MOVSB
 move), or MOVSD (doubleword move).
 
 After the move operation, the (E)SI and (E)DI registers are incremented or decremented automatically according
-to the setting of the DF flag in the EFLAGS register. (If the DF flag is 0, the (E)SI and (E)DI register are incre-
-mented; if the DF flag is 1, the (E)SI and (E)DI registers are decremented.) The registers are incremented or
+to the setting of the DF flag in the EFLAGS register. (If the DF flag is 0, the (E)SI and (E)DI register are 
+incremented; if the DF flag is 1, the (E)SI and (E)DI registers are decremented.) The registers are incremented or
 decremented by 1 for byte operations, by 2 for word operations, or by 4 for doubleword operations.
 
 NOTE
