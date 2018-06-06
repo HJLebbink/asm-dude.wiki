@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>CLDEMOTE</td>
-		<td>Hint to hardware to move the cache line containing m8 to a more distant level of the cache without writing back to mem- ory.</td>
+		<td>Hint to hardware to move the cache line containing m8 to a more distant level of the cache without writing back to memory.</td>
 	</tr>
 </table>
 
@@ -76,8 +76,6 @@ actional abort.
 
 1. ModRM.MOD != 011B
 
-2-2
-
 ### Operation
 
 ```java
@@ -112,8 +110,6 @@ Same exceptions as in protected mode.
 
 <p>#UD
 If the LOCK prefix is used.
-
-2-3
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
