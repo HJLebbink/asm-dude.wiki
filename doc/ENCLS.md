@@ -1,4 +1,3 @@
-                            SGX INSTRUCTION REFERENCES
 <b>ENCLS</b> — Execute an Enclave System Function of Specified Leaf Number
 <table>
 	<tr>
