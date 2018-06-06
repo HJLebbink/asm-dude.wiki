@@ -60,9 +60,10 @@
 ### Description
 Adds odd-numbered single-precision floating-point values of the first source operand (second operand) with the
 corresponding single-precision floating-point values from the second source operand (third operand); stores the
-result in the odd-numbered values of the destination operand (first operand). Subtracts the even-numbered 
-single-precision floating-point values from the second source operand from the corresponding single-precision floating
-values in the first source operand; stores the result into the even-numbered values of the destination operand.
+result in the odd-numbered values of the destination operand (first operand). Subtracts the even-numbered
+single-precision floating-point values from the second source operand from the corresponding single-precision
+floating values in the first source operand; stores the result into the even-numbered values of the destination
+operand.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15).
@@ -146,5 +147,5 @@ Overflow, Underflow, Invalid, Precision, Denormal.
 See Exceptions Type 2.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

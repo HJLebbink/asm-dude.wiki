@@ -61,8 +61,8 @@
 Packed single-precision floating-point values from the second source operand (third operand) are conditionally
 merged with values from the first source operand (second operand) and written to the destination operand (first
 operand). The immediate bits [7:0] determine whether the corresponding single precision floating-point value in
-the destination is copied from the second source or first source. If a bit in the mask, corresponding to a word, is “1”,
-then the single-precision floating-point value in the second source operand is copied, else the value in the first
+the destination is copied from the second source or first source. If a bit in the mask, corresponding to a word, is
+“1”, then the single-precision floating-point value in the second source operand is copied, else the value in the first
 source operand is copied.
 
 128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
@@ -137,5 +137,5 @@ None
 See Exceptions Type 4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

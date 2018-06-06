@@ -105,7 +105,8 @@ If a memory operand effective address is outside the SS segment limit.
 <p>#UD
 If CPUID.01H:ECX.POPCNT [Bit 23] = 0.
 If LOCK prefix is used.
-Virtual 8086 Mode Exceptions
+
+### Virtual 8086 Mode Exceptions
 <p>#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
 <p>#SS(0)
@@ -138,5 +139,5 @@ If CPUID.01H:ECX.POPCNT [Bit 23] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -45,12 +45,12 @@
 
 ### Description
 Extracts the lowest set bit from the source operand and set the corresponding bit in the destination register. All
-other bits in the destination operand are zeroed. If no bits are set in the source operand, BLSI sets all the bits in
-the destination to 0 and sets ZF and CF.
+other bits in the destination operand are zeroed. If no bits are set in the source operand, BLSI sets all the bits in the
+destination to 0 and sets ZF and CF.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
-64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
-attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
+64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
+to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
@@ -88,5 +88,5 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

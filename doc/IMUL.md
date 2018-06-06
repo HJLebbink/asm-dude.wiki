@@ -163,7 +163,7 @@ operand (second operand). The destination operand is a general-purpose register 
 immediate value, a general-purpose register, or a memory location. The intermediate product (twice the size of
 the input operand) is truncated and stored in the destination operand location.
 
- *  Three-operand form — This form requires a destination operand (the first operand) and two source operands 
+ *  Three-operand form — This form requires a destination operand (the first operand) and two source operands
 (the second and the third operands). Here, the first source operand (which can be a general-purpose register
 or a memory location) is multiplied by the second source operand (an immediate value). The intermediate
 product (twice the size of the first source operand) is truncated and stored in the destination operand (a
@@ -309,5 +309,5 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -12,21 +12,21 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords, or saturated signed dwords, to xmm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs signed bytes in xmm3/m128/m32bcst with corresponding unsigned bytes of xmm2, summing those products and adding them to doubleword result, with signed saturation in xmm1, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 51 /r VPDPBUSDS ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords, or saturated signed dwords, to ymm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs signed bytes in ymm3/m256/m32bcst with corresponding unsigned bytes of ymm2, summing those products and adding them to doubleword result, with signed saturation in ymm1, under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 51 /r VPDPBUSDS zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords, or saturated signed dwords, to zmm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs signed bytes in zmm3/m512/m32bcst with corresponding unsigned bytes of zmm2, summing those products and adding them to doubleword result, with signed saturation in zmm1, under writemask k1.</td>
 	</tr>
 </table>
 
@@ -34,10 +34,20 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Full ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Full</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -76,7 +86,6 @@ FOR i ← 0 TO KL-1:
             // Merge masking, dest element unchanged
         DEST.dword[i] ← ORIGDEST.dword[i]
 DEST[MAX_VL-1:VL] ← 0
-2-26
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -97,8 +106,7 @@ None.
 
 See Exceptions Type E4.
 
-2-27
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

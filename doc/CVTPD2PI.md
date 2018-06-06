@@ -10,7 +10,7 @@
 	<tr>
 		<td>66 0F 2D /r CVTPD2PI mm, xmm/m128</td>
 		<td>RM Valid</td>
-		<td>SSE2</td>
+		<td></td>
 		<td>Valid</td>
 		<td>Convert two packed double-precision floating- point values from xmm/m128 to two packed signed doubleword integers in mm.</td>
 	</tr>
@@ -74,5 +74,5 @@ See Table 22-4, “Exception Conditions for Legacy SIMD/MMX Instructions with FP
 ment,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

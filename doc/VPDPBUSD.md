@@ -12,21 +12,21 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords to xmm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs of signed bytes in xmm3/m128/m32bcst with corresponding unsigned bytes of xmm2, summing those products and adding them to doubleword result in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.256.66.0F38.W0 50 /r VPDPBUSD ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords to ymm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs of signed bytes in ymm3/m256/m32bcst with corresponding unsigned bytes of ymm2, summing those products and adding them to doubleword result in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.DDS.512.66.0F38.W0 50 /r VPDPBUSD zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI</td>
-		<td>Multiply unsigned and signed bytes, add horizontal pair of signed words, pack signed dwords to zmm1 under writemask k1.</td>
+		<td>Multiply groups of 4 pairs of signed bytes in zmm3/m512/m32bcst with corresponding unsigned bytes of zmm2, summing those products and adding them to doubleword result in zmm1 under writemask k1.</td>
 	</tr>
 </table>
 
@@ -106,5 +106,5 @@ None.
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

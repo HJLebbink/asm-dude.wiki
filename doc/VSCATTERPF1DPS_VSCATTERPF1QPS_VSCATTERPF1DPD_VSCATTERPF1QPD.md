@@ -1,8 +1,4 @@
-INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-<b>VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD</b> — Sparse Prefetch
-
-Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent
-to Write
+<b>VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD</b> — Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -70,7 +66,6 @@ be prefetched if their corresponding mask bit is one.
 
 cache lines will be brought into exclusive state (RFO) specified by a locality hint (T1):
 
-
  *  T1 (temporal data)—prefetch data into the second level cache.
 
 [PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction
@@ -94,7 +89,6 @@ Note that:
 
 ### Operation
 
-```java
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a vector register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
@@ -102,82 +96,7 @@ DISP is the optional 1, 2 or 4 byte displacement
 PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
 for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
 hint for the processor and may be skipped depending on implementation.
-                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-```
-#### VSCATTERPF1DPS (EVEX encoded version)
-```java
-(KL, VL) = (16, 512)
-FOR j ← 0 TO KL-1
-    i ← j * 32
-    IF k1[j] 
-        Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+31:i]) * SCALE + DISP], Level=1, RFO = 1)
-    FI;
-ENDFOR
-```
-#### VSCATTERPF1DPD (EVEX encoded version)
-```java
-(KL, VL) = (8, 512)
-FOR j ← 0 TO KL-1
-    i ← j * 64
-    k ← j * 32
-    IF k1[j] 
-        Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+31:k]) * SCALE + DISP], Level=1, RFO = 1)
-    FI;
-ENDFOR
-```
-#### VSCATTERPF1QPS (EVEX encoded version)
-```java
-(KL, VL) = (8, 512)
-FOR j ← 0 TO KL-1
-    i ← j * 64
-    IF k1[j] 
-        Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+63:i]) * SCALE + DISP], Level=1, RFO = 1)
-    FI;
-ENDFOR
-```
-#### VSCATTERPF1QPD (EVEX encoded version)
-```java
-(KL, VL) = (8, 512)
-FOR j ← 0 TO KL-1
-    i ← j * 64
-    k ← j * 64
-    IF k1[j] 
-        Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+63:k]) * SCALE + DISP], Level=1, RFO = 1)
-    FI;
-ENDFOR
-```
-### Intel C/C++ Compiler Intrinsic Equivalent
-```c
-VSCATTERPF1DPD void _mm512_prefetch_i32scatter_pd(void *base, __m256i vdx, int scale, int hint);
-VSCATTERPF1DPD void _mm512_mask_prefetch_i32scatter_pd(void *base, __mmask8 m, __m256i vdx, int scale, int hint);
-VSCATTERPF1DPS void _mm512_prefetch_i32scatter_ps(void *base, __m512i vdx, int scale, int hint);
-VSCATTERPF1DPS void _mm512_mask_prefetch_i32scatter_ps(void *base, __mmask16 m, __m512i vdx, int scale, int hint);
-VSCATTERPF1QPD void _mm512_prefetch_i64scatter_pd(void * base, __m512i vdx, int scale, int hint);
-VSCATTERPF1QPD void _mm512_mask_prefetch_i64scatter_pd(void * base, __mmask8 m, __m512i vdx, int scale, int hint);
-VSCATTERPF1QPS void _mm512_prefetch_i64scatter_ps(void *base, __m512i vdx, int scale, int hint);
-VSCATTERPF1QPS void _mm512_mask_prefetch_i64scatter_ps(void *base, __mmask8 m, __m512i vdx, int scale, int hint);
-```
-### SIMD Floating-Point Exceptions
-None
-
-### Other Exceptions
-
-See Exceptions Type E12NP.
-SGX INSTRUCTION REFERENCES
-
-40.3
-INTEL® SGX SYSTEM LEAF FUNCTION REFERENCE
-
-Leaf functions available with the ENCLS instruction mnemonic are covered in this section. In general, each instruction
- leaf requires EAX to specify the leaf function index and/or additional implicit registers specifying leaf-specific
-input parameters. An instruction operand encoding table provides details of each implicit register usage and asso-
-ciated input/output semantics.
-
-In many cases, an input parameter specifies an effective address associated with a memory object inside or outside
-the EPC, the memory addressing semantics of these memory objects are also summarized in a separate table.
-
-40-16 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

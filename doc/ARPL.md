@@ -46,15 +46,15 @@ the ZF flag is set and the RPL field of the destination operand is increased to 
 Otherwise, the ZF flag is cleared and no change is made to the destination operand. (The destination operand can
 be a word register or a memory location; the source operand must be a word register.)
 
-The ARPL instruction is provided for use by operating-system procedures (however, it can also be used by applica-
-tions). It is generally used to adjust the RPL of a segment selector that has been passed to the operating system
-by an application program to match the privilege level of the application program. Here the segment selector
-passed to the operating system is placed in the destination operand and segment selector for the application
-program’s code segment is placed in the source operand. (The RPL field in the source operand represents the 
-privilege level of the application program.) Execution of the ARPL instruction then ensures that the RPL of the segment
-selector received by the operating system is no lower (does not have a higher privilege) than the privilege level of
-the application program (the segment selector for the application program’s code segment can be read from the
-stack following a procedure call).
+The ARPL instruction is provided for use by operating-system procedures (however, it can also be used by applications).
+It is generally used to adjust the RPL of a segment selector that has been passed to the operating system by
+an application program to match the privilege level of the application program. Here the segment selector passed
+to the operating system is placed in the destination operand and segment selector for the application program’s
+code segment is placed in the source operand. (The RPL field in the source operand represents the privilege level
+of the application program.) Execution of the ARPL instruction then ensures that the RPL of the segment selector
+received by the operating system is no lower (does not have a higher privilege) than the privilege level of the 
+application program (the segment selector for the application program’s code segment can be read from the stack
+following a procedure call).
 
 This instruction executes as described in compatibility mode and legacy mode. It is not encodable in 64-bit mode.
 
@@ -120,5 +120,5 @@ Same exceptions as in protected mode.
 Not applicable.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

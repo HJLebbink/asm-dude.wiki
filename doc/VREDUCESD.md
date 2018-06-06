@@ -11,7 +11,7 @@
 		<td>EVEX.NDS.LIG.66.0F3A.W1 57 VREDUCESD xmm1 {k1}{z}, xmm2, xmm3/m64{sae}, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512DQ</td>
+		<td>AVX512D Q</td>
 		<td>Perform a reduction transformation on a scalar double-precision floating point value in xmm3/m64 by subtracting a number of fraction bits specified by the imm8 field. Also, upper double precision floating-point value (bits[127:64]) from xmm2 are copied to xmm1[127:64]. Stores the result in xmm1 register.</td>
 	</tr>
 </table>
@@ -114,5 +114,5 @@ If SPE is enabled, precision exception is not reported (regardless of MXCSR exce
 See Exceptions Type E3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

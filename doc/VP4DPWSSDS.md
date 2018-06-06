@@ -65,8 +65,6 @@ FOR i ← 0 to KL-1:
     ELSE
         DEST.dword[i] ← ORIGDEST.dword[i]
 DEST[MAX_VL-1:VL] ← 0
-3-6
-                        INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -85,8 +83,6 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-3-7
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

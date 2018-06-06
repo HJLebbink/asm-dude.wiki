@@ -47,12 +47,12 @@
 BZHI copies the bits of the first source operand (the second operand) into the destination operand (the first
 operand) and clears the higher bits in the destination according to the INDEX value specified by the second source
 operand (the third operand). The INDEX is specified by bits 7:0 of the second source operand. The INDEX value is
-saturated at the value of OperandSize -1. CF is set, if the number contained in the 8 low bits of the third operand is
-greater than OperandSize -1.
+saturated at the value of OperandSize -1. CF is set, if the number contained in the 8 low bits of the third operand
+is greater than OperandSize -1.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
-64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An attempt
-to execute this instruction with VEX.L not equal to 0 will cause \#UD.
+64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
+attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 
 ### Operation
 
@@ -90,5 +90,5 @@ See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, 
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

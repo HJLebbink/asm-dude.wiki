@@ -39,15 +39,19 @@
 
 
 ### Description
-In most cases, STI sets the interrupt flag (IF) in the EFLAGS register. After the IF flag is set, the processor begins
-responding to external, maskable interrupts after the next instruction is executed. The delayed effect of this
-instruction is provided to allow interrupts to be enabled just before returning from a procedure (or subroutine). For
-instance, if an STI instruction is followed by an RET instruction, the RET instruction is allowed to execute before
-external interrupts are recognized1. If the STI instruction is followed by a CLI instruction (which clears the IF flag),
-the effect of the STI instruction is negated.
+In most cases, STI sets the interrupt flag (IF) in the EFLAGS register. This allows the processor to respond to maskable
+hardware interrupts.
 
-The IF flag and the STI and CLI instructions do not prohibit the generation of exceptions and NMI interrupts. NMI
-interrupts (and SMIs) may be blocked for one macroinstruction following an STI.
+If IF = 0, maskable hardware interrupts remain inhibited on the instruction boundary following an execution of STI.
+(The delayed effect of this instruction is provided to allow interrupts to be enabled just before returning from a
+procedure or subroutine. For instance, if an STI instruction is followed by an RET instruction, the RET instruction is
+allowed to execute before external interrupts are recognized. No interrupts can be recognized if an execution of CLI
+immediately follow such an execution of STI.) The inhibition ends after delivery of another event (e.g., exception)
+or the execution of the next instruction.
+
+The IF flag and the STI and CLI instructions do not prohibit the generation of exceptions and nonmaskable inter-
+rupts (NMIs). However, NMIs (and system-management interrupts) may be inhibited on the instruction boundary
+following an execution of STI that begins with IF = 0.
 
 Operation is different in two modes defined as follows:
 
@@ -111,22 +115,6 @@ Table 4-19.  Decision Table for STI Results
 		<td>0–2</td>
 		<td>X</td>
 		<td>#GP fault</td>
-	</tr>
-</table>
-
-1. The STI instruction delays recognition of interrupts only if it is executed with EFLAGS.IF = 0. In a sequence of STI instructions, only
-the first instruction in the sequence is guaranteed to delay interrupts.
-In the following instruction sequence, interrupts may be recognized before RET executes:
-STI
-STI
-RET
-Table 4-19.  Decision Table for STI Results
-<table>
-	<tr>
-		<td><b>Mode</b></td>
-		<td><b>IOPL</b></td>
-		<td><b>EFLAGS.VIP</b></td>
-		<td><b>STI Result</b></td>
 	</tr>
 	<tr>
 		<td rowspan=3>Virtual-8086, VME3</td>
@@ -204,5 +192,5 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

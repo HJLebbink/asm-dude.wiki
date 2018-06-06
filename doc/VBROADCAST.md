@@ -71,14 +71,14 @@
 		<td>Broadcast low double-precision floating-point element in xmm2/m64 to eight locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W0 19 /r VBROADCASTF32x2 ymm1 {k1}{z}, xmm2/m64</td>
+		<td>EVEX.256.66.0F38.W0 19 /r VBROADCASTF32X2 ymm1 {k1}{z}, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast two single-precision floating-point elements in xmm2/m64 to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W0 19 /r VBROADCASTF32x2 zmm1 {k1}{z}, xmm2/m64</td>
+		<td>EVEX.512.66.0F38.W0 19 /r VBROADCASTF32X2 zmm1 {k1}{z}, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
@@ -106,42 +106,42 @@
 		<td>Broadcast low single-precision floating-point element in xmm2/m32 to all locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W0 1A /r VBROADCASTF32x4 ymm1 {k1}{z}, m128</td>
+		<td>EVEX.256.66.0F38.W0 1A /r VBROADCASTF32X4 ymm1 {k1}{z}, m128</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
 		<td>Broadcast 128 bits of 4 single-precision floating-point data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W0 1A /r VBROADCASTF32x4 zmm1 {k1}{z}, m128</td>
+		<td>EVEX.512.66.0F38.W0 1A /r VBROADCASTF32X4 zmm1 {k1}{z}, m128</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
 		<td>Broadcast 128 bits of 4 single-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.256.66.0F38.W1 1A /r VBROADCASTF64x2 ymm1 {k1}{z}, m128</td>
+		<td>EVEX.256.66.0F38.W1 1A /r VBROADCASTF64X2 ymm1 {k1}{z}, m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 double-precision floating-point data in mem to locations in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W1 1A /r VBROADCASTF64x2 zmm1 {k1}{z}, m128</td>
+		<td>EVEX.512.66.0F38.W1 1A /r VBROADCASTF64X2 zmm1 {k1}{z}, m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 128 bits of 2 double-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W0 1B /r VBROADCASTF32x8 zmm1 {k1}{z}, m256</td>
+		<td>EVEX.512.66.0F38.W0 1B /r VBROADCASTF32X8 zmm1 {k1}{z}, m256</td>
 		<td>E</td>
 		<td>V/V</td>
 		<td>AVX512DQ</td>
 		<td>Broadcast 256 bits of 8 single-precision floating-point data in mem to locations in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F38.W1 1B /r VBROADCASTF64x4 zmm1 {k1}{z}, m256</td>
+		<td>EVEX.512.66.0F38.W1 1B /r VBROADCASTF64X4 zmm1 {k1}{z}, m256</td>
 		<td>D</td>
 		<td>V/V</td>
 		<td>AVX512F</td>
@@ -571,5 +571,5 @@ If EVEX.L’L = 0 for VBROADCASTSD/VBROADCASTF32X2/VBROADCASTF32X4/VBROADCASTF64
 If EVEX.L’L < 10b for VBROADCASTF32X8/VBROADCASTF64X4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -146,17 +146,16 @@ None
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data );
-unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data );
-unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data );
-unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data );
-
+unsigned int _mm_crc32_u8( unsigned int crc, unsigned char data )
+unsigned int _mm_crc32_u16( unsigned int crc, unsigned short data )
+unsigned int _mm_crc32_u32( unsigned int crc, unsigned int data )
+unsinged __int64 _mm_crc32_u64( unsinged __int64 crc, unsigned __int64 data )
 ```
-
 ### SIMD Floating Point Exceptions
 None
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS or GS segments.
 <p>#SS(0)
@@ -180,7 +179,8 @@ If a memory operand effective address is outside the SS segment limit.
 If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
 
-Virtual 8086 Mode Exceptions
+### Virtual 8086 Mode Exceptions
+
 <p>#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
 <p>#SS(0)
@@ -213,5 +213,5 @@ If CPUID.01H:ECX.SSE4_2 [Bit 20] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -1,3 +1,4 @@
+SGX INSTRUCTION REFERENCES
 <b>EEXIT</b> — Exits an Enclave
 <table>
 	<tr>
@@ -50,8 +51,8 @@ EEXIT Memory Parameter Semantics
 </table>
 
 If RBX specifies an address that is inside the enclave, the instruction will complete normally. The fetch of the next
-instruction will occur in non-enclave mode, but will attempt to fetch from inside the enclave. This has the effect of
-abort page semantics on the next destination.
+instruction will occur in non-enclave mode, but will attempt to fetch from inside the enclave. This fetch returns a
+fixed data pattern.
 
 If secrets are contained in any registers, it is responsibility of enclave software to clear those registers.
 
@@ -212,5 +213,5 @@ If a page fault occurs in accessing memory operands.
 Vol. 3D 40-103
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

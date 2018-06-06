@@ -53,9 +53,10 @@ The ADOX instruction is executed in the context of multi-precision addition, whe
 a carry-chain. At the beginning of a chain of additions, we execute an instruction to zero the OF (e.g. XOR).
 
 This instruction is supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in 64-bit
- mode.
+mode.
 
-In 64-bit mode, the default operation size is 32 bits. Using a REX Prefix in the form of REX.R permits access to additional registers (R8-15). Using REX Prefix in the form of REX.W promotes operation to 64-bits.
+In 64-bit mode, the default operation size is 32 bits. Using a REX Prefix in the form of REX.R permits access to additional
+ registers (R8-15). Using REX Prefix in the form of REX.W promotes operation to 64-bits.
 
 ADOX executes normally either inside or outside a transaction region.
 Note: ADOX defines the CF and OF flags differently than the ADD/ADC instructions as defined in Intel® 64 and
@@ -143,5 +144,5 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

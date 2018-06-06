@@ -76,13 +76,28 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Full Mem ModRM:reg (r, w) EVEX.vvvv ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 	<tr>
-		<td>B Full ModRM:reg (r, w) EVEX.vvvv ModRM:r/m (r) NA</td>
+		<td>B</td>
+		<td>Full</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv</td>
+		<td>ModRM:r/m (r)</td>
+		<td>NA</td>
 	</tr>
 </table>
 
@@ -92,7 +107,6 @@ Concatenate packed data, extract result shifted to the left by variable value.
 
 This instruction supports memory fault suppression.
 
-2-41
 
 ### Operation
 
@@ -138,7 +152,6 @@ FOR j ← 0 TO KL-1:
         DEST.dword[j] ← 0
     *ELSE DEST.dword[j] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
-2-42
 ```
 #### VPSHLDVQ DEST, SRC2, SRC3
 ```java
@@ -193,8 +206,8 @@ None.
 
 See Type E4.
 
-2-43
+2-62
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
 

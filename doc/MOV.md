@@ -358,8 +358,8 @@ an immediate value, general-purpose register, segment register, or memory locati
 be a general-purpose register, segment register, or memory location. Both operands must be the same size, which
 can be a byte, a word, a doubleword, or a quadword.
 
-The MOV instruction cannot be used to load the CS register. Attempting to do so results in an invalid opcode excep-
-tion (\#UD). To load the CS register, use the far JMP, CALL, or RET instruction.
+The MOV instruction cannot be used to load the CS register. Attempting to do so results in an invalid opcode 
+exception (\#UD). To load the CS register, use the far JMP, CALL, or RET instruction.
 
 If the destination operand is a segment register (DS, ES, FS, GS, or SS), the source operand must be a valid
 segment selector. In protected mode, moving a segment selector into a segment register automatically causes the
@@ -372,22 +372,15 @@ A NULL segment selector (values 0000-0003) can be loaded into the DS, ES, FS, an
 a protection exception. However, any subsequent attempt to reference a segment whose corresponding segment
 register is loaded with a NULL value causes a general protection exception (\#GP) and no memory reference occurs.
 
-Loading the SS register with a MOV instruction inhibits all interrupts until after the execution of the next instruction.
-This operation allows a stack pointer to be loaded into the ESP register with the next instruction (MOV ESP, stack-
-pointer value) before an interrupt occurs1. Be aware that the LSS instruction offers a more efficient method of
-loading the SS and ESP registers.
+Loading the SS register with a MOV instruction suppresses or inhibits some debug exceptions and inhibits interrupts
+ on the following instruction boundary. (The inhibition ends after delivery of an exception or the execution of
+the next instruction.) This behavior allows a stack pointer to be loaded into the ESP register with the next instruction
+ (MOV ESP, stack-pointer value) before an event can be delivered. See Section 6.8.3, “Masking Exceptions
+and Interrupts When Switching Stacks,” in Intel® 64 and IA-32 Architectures Software Developer’s Manual,
+Volume 3A. Intel recommends that software use the LSS instruction to load the SS register and ESP together.
 
 When executing MOV Reg, Sreg, the processor copies the content of Sreg to the 16 least significant bits of the
 general-purpose register. The upper bits of the destination register are zero for most IA-32 processors (Pentium
-
-1.
-If a code instruction breakpoint (for debug) is placed on an instruction located immediately after a MOV SS instruction, the break-
-point may not be triggered. However, in a sequence of instructions that load the SS register, only the first instruction in the
-sequence is guaranteed to delay an interrupt.
-In the following sequence, interrupts may be recognized before MOV ESP, EBP executes:
-MOV SS, EDX
-MOV SS, EAX
-MOV ESP, EBP
 Pro processors and later) and all Intel 64 processors, with the exception that bits 31:16 are undefined for Intel
 Quark X1000 processors, Pentium and earlier processors.
 
@@ -436,7 +429,6 @@ IF DS, ES, FS, or GS is loaded with NULL selector
 FI;
 ```
 ### Flags Affected
-
 None
 
 ### Protected Mode Exceptions
@@ -864,5 +856,5 @@ If the REX.R prefix is used.
 If any debug register is accessed while the DR7.GD[bit 13] = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

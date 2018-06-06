@@ -1,4 +1,4 @@
-<b>BLENDVPD</b> — Variable Blend Packed Double Precision Floating-Point Values
+<b>BLENDVPD</b> —  Variable Blend Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -78,8 +78,8 @@ to be the architectural register XMM0. An attempt to execute BLENDVPD with a VEX
 VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
 source operand is an XMM register or 128-bit memory location. The mask operand is the third source register, and
 encoded in bits[7:4] of the immediate byte(imm8). The bits[3:0] of imm8 are ignored. In 32-bit mode, imm8[7] is
-ignored. The upper bits (MAXVL-1:128) of the corresponding YMM register (destination register) are zeroed. VEX.W
-must be 0, otherwise, the instruction will \#UD.
+ignored. The upper bits (MAXVL-1:128) of the corresponding YMM register (destination register) are zeroed.
+VEX.W must be 0, otherwise, the instruction will \#UD.
 
 VEX.256 encoded version: The first source operand and destination operand are YMM registers. The second source
 operand can be a YMM register or a 256-bit memory location. The mask operand is the third source register, and
@@ -141,5 +141,5 @@ See Exceptions Type 4; additionally
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

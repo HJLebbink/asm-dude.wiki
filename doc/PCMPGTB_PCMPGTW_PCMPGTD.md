@@ -458,5 +458,5 @@ EVEX-encoded VPCMPGTD, see Exceptions Type E4.
 EVEX-encoded VPCMPGTB/W, see Exceptions Type E4.nb.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -50,14 +50,12 @@ The tuple type Tuple1_4X implies that four 32-bit elements (16 bytes) are refere
 portion of this instruction.
 
 Rounding is performed at every FMA (fused multiply and add) boundary. Exceptions are also taken sequentially.
-Pre- and post-computational exceptions of the first FMA take priority over the pre- and post-computational excep-
-tions of the second FMA, etc.
+Pre- and post-computational exceptions of the first FMA take priority over the pre- and post-computational exceptions of the second FMA, etc.
 
-3-2
-INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 
 ### Operation
 
+```java
 src_reg_id is the 5 bit index of the vector register specified in the instruction as the src1 register.
 define NFMA_PS(kl, vl, dest, k1, msrc, regs_loaded, src_base, posneg):
     tmpdest ← dest
@@ -101,8 +99,6 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-3-3
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

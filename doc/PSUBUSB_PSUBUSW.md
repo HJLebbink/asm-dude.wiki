@@ -447,7 +447,7 @@ PTWRITE - Write Data to a Processor Trace Packet
 		<td>RM V/N.E</td>
 		<td></td>
 		<td></td>
-		<td>Reads the data from r64/m64 to encod into a PTW packet if dependencies are met (see details below).</td>
+		<td>Reads the data from r64/m64 to encode into a PTW packet if dependencies are met (see details below).</td>
 	</tr>
 	<tr>
 		<td>F3 0F AE /4 PTWRITE r32/m32</td>
@@ -530,7 +530,8 @@ If CPUID.(EAX=14H, ECX=0):EBX.PTWRITE [Bit 4] = 0.
 If LOCK prefix is used.
 If 66H prefix is used.
 
-Virtual 8086 Mode Exceptions
+### Virtual 8086 Mode Exceptions
+
 <p>#GP(0)
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
 <p>#SS(0)
@@ -567,5 +568,5 @@ If 66H prefix is used.
 PTWRITE - Write Data to a Processor Trace Packet
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

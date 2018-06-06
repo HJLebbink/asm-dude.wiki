@@ -30,7 +30,7 @@
 
 ### Description
 This instruction computes 4 sequential register source-block dot-products of two signed word operands with
-doubleword accumulation; see Figure 3-1 below. The memory operand is sequentially selected in each of the four
+doubleword accumulation; see Figure 7-1 below. The memory operand is sequentially selected in each of the four
 steps.
 
 In the above box, the notation of “+3”' is used to denote that the instruction accesses 4 source registers based on
@@ -51,14 +51,11 @@ portion of this instruction.
 	</tr>
 </table>
 
-Figure 3-1.  Register Source-Block Dot Product of Two Signed Word Operands with Doubleword Accumulation1
+Figure 7-1.  Register Source-Block Dot Product of Two Signed Word Operands with Doubleword Accumulation1
 
 NOTES:
 1. For illustration purposes, one source-block dot product instance is shown out of
 the four.
-
-3-8
-INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
 
 ### Operation
 
@@ -100,8 +97,6 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-3-9
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:20</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

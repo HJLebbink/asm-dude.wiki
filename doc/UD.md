@@ -34,8 +34,8 @@
 	</tr>
 </table>
 
-NOTES: 1. Some older processors decode the UD0 instruction without a ModR/M byte. As a result, those processors would deliver an invalid-
-opcode exception instead of a fault on instruction fetch when the instruction with a ModR/M byte (and any implied bytes) would
+NOTES: 1. Some older processors decode the UD0 instruction without a ModR/M byte. As a result, those processors would deliver an 
+invalid-opcode exception instead of a fault on instruction fetch when the instruction with a ModR/M byte (and any implied bytes) would
 cross a page or segment boundary.
 
 ### Instruction Operand Encoding
@@ -90,5 +90,5 @@ None.
 Raises an invalid opcode exception in all operating modes.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (DECEMBER 2017)<br>Generated: 8-1-2018</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 

@@ -70,8 +70,7 @@ define NFMA_SS(vl, dest, k1, msrc, regs_loaded, src_base, posneg):
         tmpdest.single[0] ← 0
     dest ← tmpdst
     dest[MAX_VL-1:VL] ← 0
-3-4
-                        INSTRUCTION SET REFERENCE UNIQUE TO PROCESSORS BASED ON THE KNIGHTS MILL MICROARCHITECTURE
+
 V4FMADDSS and V4FNMADDSS dest{k1}, src1, msrc (AVX512)
 VL = 128
 regs_loaded ← 4
@@ -99,8 +98,6 @@ If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
-3-5
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (OCTOBER 2017)<br>Generated: 10/20/17 13:39:19</i></p>
+<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
 
