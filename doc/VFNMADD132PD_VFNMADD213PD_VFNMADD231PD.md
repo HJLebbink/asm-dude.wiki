@@ -51,7 +51,7 @@ Double-Precision Floating-Point Values
 		<td>Multiply packed double-precision floating-point values from ymm2 and ymm3/mem, negate the multiplication result and add to ymm1 and put result in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 9C /r VFNMADD132PD xmm0 {k1}{z}, xmm1, xmm2/m128/m64bcst</td>
+		<td>EVEX.NDS.128.66.0F38.W1 9C /r VFNMADD132PD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL AVX512F</td>
@@ -166,8 +166,8 @@ floating-point values to the destination operand (first source operand).
 
 EVEX encoded versions: The destination operand (also first source operand) and the second source operand are
 ZMM/YMM/XMM register. The third source operand is a ZMM/YMM/XMM register, a 512/256/128-bit memory location
- or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is condition-
-ally updated with write mask k1.
+or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is conditionally 
+updated with write mask k1.
 
 VEX.256 encoded version: The destination operand (also first source operand) is a YMM register and encoded in
 reg_field. The second source operand is a YMM register and encoded in VEX.vvvv. The third source operand is a
