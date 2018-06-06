@@ -82,8 +82,6 @@ UMONITOR void _umonitor(void *address);
 
 None
 
-2-25
-
 ### Protected Mode Exceptions
 <p>#GP(0)
 If the specified segment is not SS and the source register is outside the specified segment
@@ -128,8 +126,6 @@ For a page fault.
 <p>#UD
 If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
 If MODRM.MOD != 0b11.
-
-2-26
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
