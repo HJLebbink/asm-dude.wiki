@@ -83,6 +83,7 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLAC">CLAC</a></td><td>Clear AC Flag in EFLAGS Register</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLC">CLC</a></td><td>Clear Carry Flag</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLD">CLD</a></td><td>Clear Direction Flag</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLDEMOTE">CLDEMOTE</a></td><td>Cache Line Demote</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLFLUSH">CLFLUSH</a></td><td>Flush Cache Line</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLFLUSHOPT">CLFLUSHOPT</a></td><td>Flush Cache Line Optimized</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/CLI">CLI</a></td><td>Clear Interrupt Flag</td><td>8086</td></tr>
@@ -214,13 +215,16 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EGETKEY">EGETKEY</a></td><td>Retrieves a Cryptographic Key</td><td>SGX1</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EINCVIRTCHILD">EINCVIRTCHILD</a></td><td>Increment VIRTCHILDCNT in SECS</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EINIT">EINIT</a></td><td>Initialize an Enclave for Execution</td><td>SGX1</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDB</a></td><td>Load an EPC Page and Marked its State</td><td>SGX1</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDU</a></td><td>Load an EPC Page and Marked its State</td><td>SGX1</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDBC</a></td><td>Load an EPC Page and Marked its State</td><td></td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDB</a></td><td>Load an EPC Page and Mark its State</td><td>SGX1</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDU</a></td><td>Load an EPC Page and Mark its State</td><td>SGX1</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ELDB_ELDU_ELDBC_ELBUC">ELDBC</a></td><td>Load an EPC Page and Mark its State</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EMMS">EMMS</a></td><td>Empty MMX Technology State</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EMODPE">EMODPE</a></td><td>Extend an EPC Page Permissions</td><td>SGX2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EMODPR">EMODPR</a></td><td>Restrict the Permissions of an EPC Page</td><td>SGX2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EMODT">EMODT</a></td><td>Change the Type of an EPC Page</td><td>SGX2</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ENCLS">ENCLS</a></td><td>Execute an Enclave System Function of Specified Leaf Number</td><td></td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ENCLU">ENCLU</a></td><td>Execute an Enclave User Function of Specified Leaf Number</td><td></td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ENCLV">ENCLV</a></td><td>Execute an Enclave VMM Function of Specified Leaf Number</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ENTER">ENTER</a></td><td>Make Stack Frame for Procedure Parameters</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/EPA">EPA</a></td><td>Add Version Array</td><td>SGX1</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/ERDINFO">ERDINFO</a></td><td>Read Type and Status Information About an EPC Page</td><td></td></tr>
@@ -360,9 +364,10 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INS_INSB_INSW_INSD">INSD</a></td><td>Input from Port to String</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INSERTPS">INSERTPS</a></td><td>Insert Scalar Single-Precision Floating-Point Value</td><td>SSE4_1</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INSERTPS">VINSERTPS</a></td><td>Insert Scalar Single-Precision Floating-Point Value</td><td>AVX AVX512_F</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT_3">INT3</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT_3">INT</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT_3">INTO</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT3_INT1">INT3</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT3_INT1">INT</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT3_INT1">INTO</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INT_n_INTO_INT3_INT1">INT1</a></td><td>Call to Interrupt Procedure</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INVD">INVD</a></td><td>Invalidate Internal Caches</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INVLPG">INVLPG</a></td><td>Invalidate TLB Entries</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/INVPCID">INVPCID</a></td><td>Invalidate Process-Context Identifier</td><td>INVPCID</td></tr>
@@ -517,6 +522,8 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVD_MOVQ">VMOVQ</a></td><td>Move Doubleword/Move Quadword</td><td>AVX AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDDUP">MOVDDUP</a></td><td>Replicate Double FP Values</td><td>SSE3</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDDUP">VMOVDDUP</a></td><td>Replicate Double FP Values</td><td>AVX AVX512_VL AVX512_F</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDIR64B">MOVDIR64B</a></td><td>Move 64 Bytes as Direct Store</td><td></td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDIRI">MOVDIRI</a></td><td>Move Doubleword as Direct Store</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDQ2Q">MOVDQ2Q</a></td><td>Move Quadword from XMM to MMX Technology Register</td><td>SSE</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDQA,VMOVDQA32_64">MOVDQA</a></td><td>Move Aligned Packed Integer Values</td><td>SSE2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/MOVDQA,VMOVDQA32_64">VMOVDQA</a></td><td>Move Aligned Packed Integer Values</td><td>AVX</td></tr>
@@ -679,6 +686,7 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PCMPISTRI">VPCMPISTRI</a></td><td>Packed Compare Implicit Length Strings, Return Index</td><td>AVX</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PCMPISTRM">PCMPISTRM</a></td><td>Packed Compare Implicit Length Strings, Return Mask</td><td>SSE4_2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PCMPISTRM">VPCMPISTRM</a></td><td>Packed Compare Implicit Length Strings, Return Mask</td><td>AVX</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PCONFIG">PCONFIG</a></td><td>Platform Configuration</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PDEP">PDEP</a></td><td>Parallel Bits Deposit</td><td>BMI2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PEXT">PEXT</a></td><td>Parallel Bits Extract</td><td>BMI2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/PEXTRB_PEXTRD_PEXTRQ">PEXTRB</a></td><td>Extract Byte/Dword/Qword</td><td>SSE4_1</td></tr>
@@ -1020,6 +1028,7 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/SYSEXIT">SYSEXIT</a></td><td>Fast Return from Fast System Call</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/SYSRET">SYSRET</a></td><td>Return From Fast System Call</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/TEST">TEST</a></td><td>Logical Compare</td><td>8086 386 X64</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/TPAUSE">TPAUSE</a></td><td>Timed PAUSE</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/TZCNT">TZCNT</a></td><td>Count the Number of Trailing Zero Bits</td><td>BMI1</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UCOMISD">UCOMISD</a></td><td>Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS</td><td>SSE2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UCOMISD">VUCOMISD</a></td><td>Unordered Compare Scalar Double-Precision Floating-Point Values and Set EFLAGS</td><td>AVX AVX512_F</td></tr>
@@ -1028,6 +1037,8 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UD">UD01</a></td><td>Undefined Instruction</td><td>386</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UD">UD1</a></td><td>Undefined Instruction</td><td>386</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UD">UD2</a></td><td>Undefined Instruction</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UMONITOR">UMONITOR</a></td><td>User Level Set Up Monitor Address</td><td></td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UMWAIT">UMWAIT</a></td><td>User Level Monitor Wait</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UNPCKHPD">UNPCKHPD</a></td><td>Unpack and Interleave High Packed Double-Precision Floating-Point Values</td><td>SSE2</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UNPCKHPD">VUNPCKHPD</a></td><td>Unpack and Interleave High Packed Double-Precision Floating-Point Values</td><td>AVX AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/UNPCKHPS">UNPCKHPS</a></td><td>Unpack and Interleave High Packed Single-Precision Floating-Point Values</td><td>SSE</td></tr>
@@ -1318,8 +1329,6 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPOPCNT">VPOPCNTW</a></td><td>Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD</td><td>AVX512_BITALG AVX512_VL</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPOPCNT">VPOPCNTD</a></td><td>Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD</td><td>AVX512_VPOPCNTDQ AVX512_VL</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPOPCNT">VPOPCNTQ</a></td><td>Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD</td><td>AVX512_VPOPCNTDQ AVX512_VL</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPOPCNTD_VPOPCNTQ">VPOPCNTD</a></td><td>Return the Count of Number of Bits Set to 1 in DWORD/QWORD</td><td>AVX512_VPOPCNTDQ</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPOPCNTD_VPOPCNTQ">VPOPCNTQ</a></td><td>Return the Count of Number of Bits Set to 1 in DWORD/QWORD</td><td>AVX512_VPOPCNTDQ</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPROLD_VPROLVD_VPROLQ_VPROLVQ">VPROLVD</a></td><td>Bit Rotate Left</td><td>AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPROLD_VPROLVD_VPROLQ_VPROLVQ">VPROLD</a></td><td>Bit Rotate Left</td><td>AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VPROLD_VPROLVD_VPROLQ_VPROLVQ">VPROLVQ</a></td><td>Bit Rotate Left</td><td>AVX512_VL AVX512_F</td></tr>
@@ -1378,7 +1387,7 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VRCP28SS">VRCP28SS</a></td><td>Approximation to the Reciprocal of Scalar Single-Precision Floating-Point Value  with Less Than 2^-28 Relative Error</td><td>AVX512_ER</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VREDUCEPD">VREDUCEPD</a></td><td>Perform Reduction Transformation on Packed Float64 Values</td><td>AVX512_VL AVX512_DQ</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VREDUCEPS">VREDUCEPS</a></td><td>Perform Reduction Transformation on Packed Float32 Values</td><td>AVX512_VL AVX512_DQ</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VREDUCESD">VREDUCESD</a></td><td>Perform a Reduction Transformation on a Scalar Float64 Value</td><td>AVX512_DQ</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VREDUCESD">VREDUCESD</a></td><td>Perform a Reduction Transformation on a Scalar Float64 Value</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VREDUCESS">VREDUCESS</a></td><td>Perform a Reduction Transformation on a Scalar Float32 Value</td><td>AVX512_DQ</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VRNDSCALEPD">VRNDSCALEPD</a></td><td>Round Packed Float64 Values To Include A Given Number Of Fraction Bits</td><td>AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VRNDSCALEPS">VRNDSCALEPS</a></td><td>Round Packed Float32 Values To Include A Given Number Of Fraction Bits</td><td>AVX512_VL AVX512_F</td></tr>
@@ -1404,10 +1413,10 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF0DPS_VSCATTERPF0QPS_VSCATTERPF0DPD_VSCATTERPF0QPD">VSCATTERPF0QPS</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF0DPS_VSCATTERPF0QPS_VSCATTERPF0DPD_VSCATTERPF0QPD">VSCATTERPF0DPD</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF0DPS_VSCATTERPF0QPS_VSCATTERPF0DPD_VSCATTERPF0QPD">VSCATTERPF0QPD</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1DPS</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1QPS</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1DPD</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
-<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1QPD</a></td><td>Sparse Prefetch  Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1DPS</a></td><td>Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1QPS</a></td><td>Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1DPD</a></td><td>Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSCATTERPF1DPS_VSCATTERPF1QPS_VSCATTERPF1DPD_VSCATTERPF1QPD">VSCATTERPF1QPD</a></td><td>Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write</td><td>AVX512_PF</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSHUFF32x4_VSHUFF64x2_VSHUFI32x4_VSHUFI64x2">VSHUFF32X4</a></td><td>Shuffle Packed Values at 128-bit Granularity</td><td>AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSHUFF32x4_VSHUFF64x2_VSHUFI32x4_VSHUFI64x2">VSHUFF64X2</a></td><td>Shuffle Packed Values at 128-bit Granularity</td><td>AVX512_VL AVX512_F</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/VSHUFF32x4_VSHUFF64x2_VSHUFI32x4_VSHUFI64x2">VSHUFI32X4</a></td><td>Shuffle Packed Values at 128-bit Granularity</td><td>AVX512_VL AVX512_F</td></tr>
@@ -1419,6 +1428,7 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WAIT_FWAIT">WAIT</a></td><td>Wait</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WAIT_FWAIT">FWAIT</a></td><td>Wait</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WBINVD">WBINVD</a></td><td>Write Back and Invalidate Cache</td><td>8086</td></tr>
+<tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WBNOINVD">WBNOINVD</a></td><td>Write Back and Do Not Invalidate Cache</td><td></td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WRFSBASE_WRGSBASE">WRFSBASE</a></td><td>Write FS/GS Segment Base</td><td>FSGSBASE</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WRFSBASE_WRGSBASE">WRGSBASE</a></td><td>Write FS/GS Segment Base</td><td>FSGSBASE</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/WRMSR">WRMSR</a></td><td>Write to Model Specific Register</td><td>8086</td></tr>
@@ -1453,3 +1463,4 @@ This wiki contains pages for all existing x86 instructions that I could generate
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/XSETBV">XSETBV</a></td><td>Set Extended Control Register</td><td>8086</td></tr>
 <tr><td><a href="https://github.com/HJLebbink/asm-dude/wiki/XTEST">XTEST</a></td><td>Test If In Transactional Execution</td><td>HLE RTM</td></tr>
 </table>
+
