@@ -78,7 +78,6 @@ DEST ← SRC;
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 MOVDIR64B void _movdir64b(void *dst, const void* src)
-2-14
 ```
 ### Protected Mode Exceptions
 <p>#GP(0)
@@ -123,8 +122,6 @@ For a page fault.
 <p>#UD
 If CPUID.07H.0H:ECX.MOVDIR64B[bit 28] = 0.
 If LOCK prefix is used.
-
-2-15
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
