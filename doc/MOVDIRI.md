@@ -84,7 +84,6 @@ DEST ← SRC;
 ```c
 MOVDIRI void _directstoreu_u32(void *dst, uint32_t val)
 MOVDIRI void _directstoreu_u64(void *dst, uint64_t val)
-2-12
 ```
 ### Protected Mode Exceptions
 <p>#GP(0)
@@ -135,8 +134,6 @@ If LOCK prefix or operand-size (66H) prefix is used.
 <p>#AC
 If alignment checking is enabled and an unaligned memory reference made while in current
 privilege level 3.
-
-2-13
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
