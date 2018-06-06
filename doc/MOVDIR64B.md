@@ -11,8 +11,8 @@
 		<td>66 0F 38 F8 /r MOVDIR64B r16/r32/r64, m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>MOVDIR64B Move 64-bytes as direct-store with guaranteed 64-</td>
-		<td>byte write atomicity from the source memory operand address to destination memory address specified as offset to ES segment in the register operand.</td>
+		<td>MOVDIR64B</td>
+		<td>Move 64-bytes as direct-store with guaranteed 64-byte write atomicity from the source memory operand address to destination memory address specified as offset to ES segment in the register operand.</td>
 	</tr>
 </table>
 
@@ -51,22 +51,21 @@ MOVDIR64B reads 64-bytes from the source memory address and performs a 64-byte d
 destination address. The load operation follows normal read ordering based on source address memory-type. The
 direct-store is implemented by using the write combining (WC) memory type protocol for writing data. Using this
 protocol, the processor does not write the data into the cache hierarchy, nor does it fetch the corresponding cache
-line from memory into the cache hierarchy. If the destination address is cached, the line is written-back (if modi-
-fied) and invalidated from the cache, before the direct-store.
+line from memory into the cache hierarchy. If the destination address is cached, the line is written-back (if modified) and invalidated from the cache, before the direct-store.
 
 Unlike stores with non-temporal hint which allow UC/WP memory-type for destination to override the non-temporal
 hint, direct-stores always follow WC memory type protocol irrespective of destination address memory type
-(including UC/WP types). Unlike WC stores and stores with non-temporal hint, direct-stores are eligible for imme-
-diate eviction from the write-combining buffer, and thus not combined with younger stores (including direct-stores)
+(including UC/WP types). Unlike WC stores and stores with non-temporal hint, direct-stores are eligible for immediate 
+eviction from the write-combining buffer, and thus not combined with younger stores (including direct-stores)
 to the same address. Older WC and non-temporal stores held in the write-combing buffer may be combined with
 younger direct stores to the same address. Because WC protocol used by direct-stores follow weakly-ordered
 memory consistency model, fencing operation using SFENCE or MFENCE should follow the MOVDIR64B instruction
 to enforce ordering when needed.
 
-There is no atomicity guarantee provided for the 64-byte load operation from source address, and processor imple-
-mentations may use multiple load operations to read the 64-bytes. The 64-byte direct-store issued by MOVDIR64B
-guarantees 64-byte write-completion atomicity. This means that the data arrives at the destination in a single undi-
-vided 64-byte write transaction.
+There is no atomicity guarantee provided for the 64-byte load operation from source address, and processor 
+implementations may use multiple load operations to read the 64-bytes. The 64-byte direct-store issued by MOVDIR64B
+guarantees 64-byte write-completion atomicity. This means that the data arrives at the destination in a single 
+undivided 64-byte write transaction.
 
 Availability of the MOVDIR64B instruction is indicated by the presence of the CPUID feature flag MOVDIR64B (bit
 28 of the ECX register in leaf 07H, see “CPUID — CPU Identification” in Chapter 1).
