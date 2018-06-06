@@ -12,14 +12,14 @@
 		<td>RM</td>
 		<td>NE/V</td>
 		<td>INVPCID</td>
-		<td>Invalidates entries in the TLBs and paging-structure caches based on invalidation type in r32 and descrip- tor in m128.</td>
+		<td>Invalidates entries in the TLBs and paging-structure caches based on invalidation type in r32 and descriptor in m128.</td>
 	</tr>
 	<tr>
 		<td>66 0F 38 82 /r INVPCID r64, m128</td>
 		<td>RM</td>
 		<td>V/NE</td>
 		<td>INVPCID</td>
-		<td>Invalidates entries in the TLBs and paging-structure caches based on invalidation type in r64 and descrip- tor in m128.</td>
+		<td>Invalidates entries in the TLBs and paging-structure caches based on invalidation type in r64 and descriptor in m128.</td>
 	</tr>
 </table>
 
