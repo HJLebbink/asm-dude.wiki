@@ -13,7 +13,7 @@
 		<td>NP</td>
 		<td>V/V</td>
 		<td>NA</td>
-		<td>This instruction is used to execute privileged Intel SGX leaf func- tions that are used for managing and debugging the enclaves.</td>
+		<td>This instruction is used to execute privileged Intel SGX leaf functions that are used for managing and debugging the enclaves.</td>
 	</tr>
 </table>
 
@@ -80,8 +80,6 @@ IF IA32_FEATURE_CONTROL.LOCK = 0 or IA32_FEATURE_CONTROL.SGX_ENABLE = 0
     THEN #GP(0); FI;
 IF (EAX is an invalid leaf number)
     THEN #GP(0); FI;
-                            Vol. 3D 40-9
-SGX INSTRUCTION REFERENCES
 IF CR0.PG = 0
     THEN #GP(0); FI;
 (* DS must not be an expanded down segment *)
@@ -131,8 +129,6 @@ If logical processor is in SMM.
 If IA32_FEATURE_CONTROL.LOCK = 0.
 If IA32_FEATURE_CONTROL.SGX_ENABLE = 0.
 If input value in EAX encodes an unsupported leaf.
-
-40-10 Vol. 3D
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
