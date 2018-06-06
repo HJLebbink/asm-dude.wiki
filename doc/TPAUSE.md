@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F AE /6 TPAUSE r32, <edx>, <eax></td>
+		<td>66 0F AE /6 TPAUSE r32</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>WAITPKG</td>
