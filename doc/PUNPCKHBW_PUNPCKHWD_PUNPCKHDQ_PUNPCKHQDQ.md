@@ -141,11 +141,11 @@
 		<td>Interleave high-order quadword from xmm2 and xmm3/m128/m64bcst into xmm1 register using k1 write mask.</td>
 	</tr>
 	<tr>
-		<td><b>EVEX.NDS.256.66.0F.WIG 68 /r VPUNPCKHBW ymm1 {k1}{z}, ymm2, ymm3/m256</b></td>
-		<td><b>C</b></td>
-		<td><b>V/V</b></td>
-		<td><b>AVX512VL AVX512BW</b></td>
-		<td><b>Interleave high-order bytes from ymm2 and ymm3/m256 into ymm1 register using k1 write mask.</b></td>
+		<td>EVEX.NDS.256.66.0F.WIG 68 /r VPUNPCKHBW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>C</td>
+		<td>V/V</td>
+		<td>AVX512VL AVX512BW</td>
+		<td>Interleave high-order bytes from ymm2 and ymm3/m256 into ymm1 register using k1 write mask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.66.0F.WIG 69 /r VPUNPCKHWD ymm1 {k1}{z}, ymm2, ymm3/m256</td>
@@ -172,15 +172,15 @@
 		<td>EVEX.NDS.512.66.0F.WIG 68/r VPUNPCKHBW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Interleave high-order bytes from zmm2 and</td>
-		<td>zmm3/m512 into zmm1 register.</td>
+		<td>AVX512BW</td>
+		<td>Interleave high-order bytes from zmm2 and zmm3/m512 into zmm1 register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.WIG 69/r VPUNPCKHWD zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW Interleave high-order words from zmm2 and</td>
-		<td>zmm3/m512 into zmm1 register.</td>
+		<td>AVX512BW</td>
+		<td>Interleave high-order words from zmm2 and zmm3/m512 into zmm1 register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.66.0F.W0 6A /r VPUNPCKHDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
