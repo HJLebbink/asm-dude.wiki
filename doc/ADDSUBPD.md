@@ -9,22 +9,22 @@
 	</tr>
 	<tr>
 		<td>66 0F D0 /r ADDSUBPD xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSE3</td>
 		<td>Add/subtract double-precision floating-point values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.128.66.0F.WIG D0 /r VADDSUBPD xmm1, xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add/subtract packed double-precision floating-point values from xmm3/mem to xmm2 and stores result in xmm1.</td>
 	</tr>
 	<tr>
 		<td>VEX.NDS.256.66.0F.WIG D0 /r VADDSUBPD ymm1, ymm2, ymm3/m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add / subtract packed double-precision floating-point values from ymm3/mem to ymm2 and stores result in ymm1.</td>
 	</tr>
@@ -68,9 +68,7 @@ operand.
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15).
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
- is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
-YMM register destination are unmodified. See Figure 3-3.
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding YMM register destination are unmodified. See Figure 3-3.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
 operand is an XMM register. The upper bits (MAXVL-1:128) of the corresponding YMM register destination are
@@ -121,12 +119,12 @@ DEST[255:192] ← SRC1[255:192] + SRC2[255:192]
 ADDSUBPD:
 __m128d _mm_addsub_pd(__m128d a, __m128d b)
 VADDSUBPD:
-__m256d _mm256_addsub_pd (__m256d a, __m256d b)
+__m256d _mm256_addsub_pd(__m256d a, __m256d b)
 ```
 ### Exceptions
 
 When the source operand is a memory operand, it must be aligned on a 16-byte boundary or a general-protection
-exception (<p>#GP) will be generated.
+exception (\#GP) will be generated.
 
 ### SIMD Floating-Point Exceptions
 
