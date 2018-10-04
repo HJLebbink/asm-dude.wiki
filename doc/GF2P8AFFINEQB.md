@@ -99,8 +99,6 @@ first register. The “b” vector is constant for all calculations and containe
 The EVEX encoded form of this instruction does not support memory fault suppression. The SSE encoded forms of
 the instruction require16B alignment on their memory operations.
 
-2-7
-
 ### Operation
 
 ```java
@@ -157,7 +155,6 @@ GF2P8AFFINEQB __m256i _mm256_maskz_gf2p8affine_epi64_epi8(__mmask32, __m256i, __
 GF2P8AFFINEQB __m512i _mm512_gf2p8affine_epi64_epi8(__m512i, __m512i, int);
 GF2P8AFFINEQB __m512i _mm512_mask_gf2p8affine_epi64_epi8(__m512i, __mmask64, __m512i, __m512i, int);
 GF2P8AFFINEQB __m512i _mm512_maskz_gf2p8affine_epi64_epi8(__mmask64, __m512i, __m512i, int);
-2-8
 ```
 ### SIMD Floating-Point Exceptions
 None.
@@ -167,7 +164,6 @@ None.
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
-2-9
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
