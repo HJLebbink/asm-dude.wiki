@@ -101,7 +101,6 @@ values in the first register. The “b” vector is constant for all calculation
 The EVEX encoded form of this instruction does not support memory fault suppression. The SSE encoded forms of
 the instruction require 16B alignment on their memory operations.
 
-2-4
 The inverse of each byte is given by the following table. The upper nibble is on the vertical axis and the lower nibble
 is on the horizontal axis. For example, the inverse of 0x95 is 0x8A.
 
@@ -459,7 +458,6 @@ FOR b ← 0 to 7:
         DEST.qword[j].byte[b] ← 0
     *ELSE DEST.qword[j].byte[b] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
-                            2-5
 ```
 #### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (128b and 256b VEX encoded versions)
 ```java
@@ -494,8 +492,6 @@ None.
 
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
-
-2-6
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
