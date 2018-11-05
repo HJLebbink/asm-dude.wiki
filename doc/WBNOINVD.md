@@ -11,8 +11,8 @@
 		<td>F3 0F 09 WBNOINVD</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>WBNOINVD Write back and do not flush internal caches;</td>
-		<td>initiate writing-back without flushing of external caches.</td>
+		<td>WBNOINVD</td>
+		<td>Write back and do not flush internal caches; initiate writing-back without flushing of external caches.</td>
 	</tr>
 </table>
 
@@ -63,7 +63,7 @@ The WBNOINVD instruction is implementation dependent, and its function may be im
 future Intel 64 and IA-32 processors.
 
 ### Operation
-
+```java
 WriteBack(InternalCaches);
 Continue; (* Continue execution *)
 ```
@@ -87,8 +87,6 @@ If the LOCK prefix is used.
 <p>#UD
 If the LOCK prefix is used.
 
-2-70
-
 ### Virtual-8086 Mode Exceptions
 <p>#GP(0)
 WBNOINVD cannot be executed at the virtual-8086 mode.
@@ -100,8 +98,6 @@ Same exceptions as in protected mode.
 ### 64-Bit Mode Exceptions
 
 Same exceptions as in protected mode.
-
-2-71
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
