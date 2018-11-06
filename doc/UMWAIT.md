@@ -95,24 +95,18 @@ where the upper 30 bits come from this field and the lower two bits are zero.
 
  * IA32_UMWAIT_CONTROL[1] — Reserved.
 
- * IA32_UMWAIT_CONTROL[0] — C0.2 is not allowed by the OS. Value of “1” means all C0.2 requests revert to
-C0.1.
+ * IA32_UMWAIT_CONTROL[0] — C0.2 is not allowed by the OS. Value of “1” means all C0.2 requests revert to C0.1.
 
-If the processor that executed a UMWAIT instruction wakes due to the expiration of the operating system time-
-limit, the instructions sets RFLAGS.CF; otherwise, that flag is cleared.
+If the processor that executed a UMWAIT instruction wakes due to the expiration of the operating system time-limit, the instructions sets RFLAGS.CF; otherwise, that flag is cleared.
 
 The UMWAIT instruction causes a transactional abort when used inside a transactional region.
 
 The UMWAIT instruction operates with the UMONITOR instruction. The two instructions allow the definition of an
 address at which to wait (UMONITOR) and an implementation-dependent optimized operation to perform while
-waiting (UMWAIT). The execution of UMWAIT is a hint to the processor that it can enter an implementation-depen-
-dent-optimized state while waiting for an event or a store operation to the address range armed by UMONITOR.
+waiting (UMWAIT). The execution of UMWAIT is a hint to the processor that it can enter an implementation-dependent-optimized state while waiting for an event or a store operation to the address range armed by UMONITOR.
 
 The following additional events cause the processor to exit the implementation-dependent optimized state: a store
-to the address range armed by the UMONITOR instruction, an NMI or SMI, a debug exception, a machine check
-
-2-27
-exception, the BINIT\# signal, the INIT\# signal, and the RESET\# signal. Other implementation-dependent events
+to the address range armed by the UMONITOR instruction, an NMI or SMI, a debug exception, a machine check exception, the BINIT\# signal, the INIT\# signal, and the RESET\# signal. Other implementation-dependent events
 may also cause the processor to exit the implementation-dependent optimized state.
 
 In addition, an external interrupt causes the processor to exit the implementation-dependent optimized state
@@ -169,8 +163,6 @@ If src[31:1] != 0.
 <p>#UD
 If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
 If MODRM.MOD != 0b11.
-
-2-28
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
