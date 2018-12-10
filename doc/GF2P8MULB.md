@@ -99,8 +99,6 @@ This instruction does not support broadcasting.
 The EVEX encoded form of this instruction supports memory fault suppression. The SSE encoded forms of the
 instruction require16B alignment on their memory operations.
 
-2-10
-
 ### Operation
 
 ```java
@@ -159,8 +157,6 @@ None.
 
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
-
-2-11
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
