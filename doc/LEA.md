@@ -11,24 +11,24 @@
 	<tr>
 		<td>8D /r</td>
 		<td>LEA r16,m</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store effective address for m in register r16.</td>
 	</tr>
 	<tr>
 		<td>8D /r</td>
 		<td>LEA r32,m</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store effective address for m in register r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 8D /r</td>
 		<td>LEA r64,m</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Store effective address for m in register r64.</td>
 	</tr>
@@ -57,8 +57,8 @@
 ### Description
 Computes the effective address of the second operand (the source operand) and stores it in the first operand
 (destination operand). The source operand is a memory address (offset part) specified with one of the processors
-addressing modes; the destination operand is a general-purpose register. The address-size and operand-size attri-
-butes affect the action performed by this instruction, as shown in the following table. The operand-size attribute of
+addressing modes; the destination operand is a general-purpose register. The address-size and operand-size attributes
+affect the action performed by this instruction, as shown in the following table. The operand-size attribute of
 the instruction is determined by the chosen register; the address-size attribute is determined by the attribute of
 the code segment.
 
