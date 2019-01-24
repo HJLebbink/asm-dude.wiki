@@ -14,7 +14,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>AX← AL ∗ r/m byte.</td>
+		<td>AX ← AL ∗ r/m byte.</td>
 	</tr>
 	<tr>
 		<td>F7 /5</td>
