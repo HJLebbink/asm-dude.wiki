@@ -176,7 +176,7 @@ extended operand-size-truncated product, otherwise the CF and OF flags are clear
 
 The three forms of the IMUL instruction are similar in that the length of the product is calculated to twice the length
 of the operands. With the one-operand form, the product is stored exactly in the destination. With the two- and
-three- operand forms, however, the result is truncated to the length of the destination before it is stored in the
+three-operand forms, however, the result is truncated to the length of the destination before it is stored in the
 destination register. Because of this truncation, the CF or OF flag should be tested to ensure that no significant bits
 are lost.
 
@@ -188,7 +188,7 @@ In 64-bit mode, the instruction’s default operation size is 32 bits. Use of th
  registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. Use of REX.W modifies the three
 forms of the instruction as follows.
 
- *  One-operand form —The source operand (in a 64-bit general-purpose register or memory location) is
+ *  One-operand form — The source operand (in a 64-bit general-purpose register or memory location) is
 multiplied by the value in the RAX register and the product is stored in the RDX:RAX registers.
 
  *  Two-operand form — The source operand is promoted to 64 bits if it is a register or a memory location. The
