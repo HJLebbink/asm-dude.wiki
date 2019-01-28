@@ -1,4 +1,3 @@
-SGX INSTRUCTION REFERENCES
 <b>EACCEPTCOPY</b> — Initialize a Pending Page
 <table>
 	<tr>
@@ -100,9 +99,6 @@ Table 40-57.  EACCEPTCOPY Return Value in RAX
 		<td>The attributes of the target EPC page do not match the expected values.</td>
 	</tr>
 </table>
-
-Vol. 3D 40-89
-SGX INSTRUCTION REFERENCES
 
 Concurrency Restrictions
 
@@ -227,8 +223,6 @@ IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:
     (EPCM(DS:RBX &~FFFH).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RBX &~FFFH).ENCLAVEADDRESS ≠ DS:RBX) )
     THEN #PF(DS:RBX); FI;
-40-90 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
 (* Copy 64 bytes of contents *)
 SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
@@ -272,8 +266,6 @@ RFLAGS.ZF ← 0;
 RAX ← 0;
 DONE:
 RFLAGS.CF,PF,AF,OF,SF ← 0;
-                            Vol. 3D 40-91
-SGX INSTRUCTION REFERENCES
 ```
 ### Flags Affected
 Sets ZF if page is not modifiable, otherwise cleared. Clears CF, PF, AF, OF, SF
@@ -299,8 +291,6 @@ If a memory operand is locked.
 If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 If EPC page has incorrect page type or security attributes.
-
-40-92 Vol. 3D
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
