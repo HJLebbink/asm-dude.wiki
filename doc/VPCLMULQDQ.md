@@ -111,7 +111,6 @@ The first source operand and the destination operand are the same and must be a 
 second source operand can be a ZMM/YMM/XMM register or a 512/256/128-bit memory location. Bits (VL_MAX-
 1:128) of the corresponding YMM destination register remain unchanged.
 
-2-37
 Compilers and assemblers may implement the following pseudo-op syntax to simply programming and emit the
 required encoding for imm8.
 
@@ -186,7 +185,6 @@ FOR i= 0 to KL-1:
         TEMP2 ← SRC2.xmm[i].qword[1]
     DEST.xmm[i] ← PCLMUL128(TEMP1, TEMP2)
 DEST[MAXVL-1:VL] ← 0
-2-38
 ```
 #### VPCLMULQDQ (EVEX encoded version)
 ```java
@@ -215,8 +213,6 @@ None.
 
 VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
-
-2-39
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
