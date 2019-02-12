@@ -40,8 +40,7 @@
 The instruction zeros the bits in position 128 and higher of all YMM registers. The lower 128-bits of the registers
 (the corresponding XMM registers) are unmodified.
 
-This instruction is recommended when transitioning between AVX and legacy SSE code - it will eliminate perfor-
-mance penalties caused by false dependencies.
+This instruction is recommended when transitioning between AVX and legacy SSE code - it will eliminate performance penalties caused by false dependencies.
 
 Note: VEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD. In Compatibility and legacy 32-bit
 mode only the lower 8 registers are modified.
