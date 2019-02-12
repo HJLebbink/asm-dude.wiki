@@ -47,12 +47,11 @@ mode only the lower 8 registers are modified.
 
 ### Operation
 
-```java
 simd_reg_file[][] is a two dimensional array representing the SIMD register file containing all the overlapping xmm, ymm and zmm 
 registers present in that implementation. The major dimension is the register number: 0 for xmm0, ymm0 and zmm0; 1 for xmm1, 
 ymm1, and zmm1; etc. The minor dimension size is the width of the implemented SIMD state measured in bits. On a machine 
 supporting Intel AVX-512, the width is 512. On a machine supporting Intel AVX but not Intel AVX-512, the width is “MAXVL”.
-```
+
 #### VZEROUPPER
 ```java
 IF (64-bit mode)
