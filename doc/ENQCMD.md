@@ -83,7 +83,6 @@ ware thread. The MSR’s valid bit, IA32_PASID[31], must be 1. The PASID MSR is 
 1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a
 67H prefix).
 
-2-2
 An enqueue store is not ordered relative to older stores to WB or WC memory (including non-temporal stores) or
 to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Soft-
 ware can enforce such ordering by executing a fencing instruction such as SFENCE or MFENCE before the enqueue
@@ -156,7 +155,6 @@ If the PASID Valid field (bit 31) is 0 in IA32_PASID MSR.
 If CPUID.07H.0H:ECX.ENQCMD[bit 29] = 0.
 If the LOCK prefix is used.
 
-2-3
 
 ### Virtual-8086 Mode Exceptions
 Same exceptions as in real address mode. Additionally:
@@ -181,7 +179,6 @@ For a page fault.
 If CPUID.07H.0H:ECX.ENQCMD[bit 29].
 If the LOCK prefix is used.
 
-2-4
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

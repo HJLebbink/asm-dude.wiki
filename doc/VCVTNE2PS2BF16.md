@@ -83,7 +83,6 @@ FOR i ← 0 to KL-1:
     ELSE:  // merge masking, dest element unchanged
         dest.word[ i ] ← origdest.word[ i ]
 DEST[MAXVL-1:VL] ← 0
-2-30
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -103,8 +102,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4NF.
-
-2-31
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

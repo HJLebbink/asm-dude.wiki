@@ -80,8 +80,6 @@ MODRM.REG field is used to form the basis of the register pair. The low bit of t
 to create the first register of the pair.
 EVEX.aaa and EVEX.z must be zero.
 
-2-36
-
 ### Operation
 
 
@@ -128,8 +126,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4NF.
-
-2-37
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

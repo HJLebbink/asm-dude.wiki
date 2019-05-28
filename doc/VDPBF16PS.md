@@ -67,7 +67,6 @@ Define make_fp32(x):
     dword ← 0
     dword[31:16] ← x
     RETURN dword
-2-34
 ```
 #### VDPBF16PS srcdest, src1, src2
 ```java
@@ -107,8 +106,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4.
-
-2-35
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

@@ -79,7 +79,6 @@ Define convert_fp32_to_bfloat16(x):
         temp[31:0] ← x[31:0] + rounding_bias // integer add
         dest[15:0] ← temp[31:16]
     RETURN dest
-2-32
 ```
 #### VCVTNEPS2BF16 dest, src
 ```java
@@ -117,8 +116,6 @@ None.
 ### Other Exceptions
 
 See Exceptions Type E4.
-
-2-33
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

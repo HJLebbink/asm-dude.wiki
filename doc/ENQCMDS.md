@@ -89,8 +89,6 @@ have queued it for later execution.)
 1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a
 67H prefix).
 
-2-5
-
  *  ZF = 1 (retry) reports that the command data was not accepted. This status is returned if the destination
 
 address is an enqueue register but the command was not accepted due to capacity or other temporal reasons.
@@ -164,8 +162,6 @@ For a page fault.
 <p>#UD
 If CPUID.07H.0H:ECX.ENQCMD[bit 29].
 If the LOCK prefix is used.
-
-2-6
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
