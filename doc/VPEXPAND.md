@@ -130,7 +130,6 @@ writemask operand.
 
 Note: EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-2-51
 Moves 128, 256 or 512 bits of packed byte integer values from the source operand (memory operand) to the destination
  operand (register operand). This instruction is used to load from an int8 vector register or memory location
 while inserting the data into sparse elements of destination vector register using the active elements pointed out
@@ -175,7 +174,6 @@ FOR j ← 0 TO KL-1:
                              ; zeroing-masking
                     DEST.word[j] ← 0
 DEST[MAX_VL-1:VL] ← 0
-2-52
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -211,8 +209,6 @@ None.
 
 See Exceptions Type E4.
 
-2-53
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

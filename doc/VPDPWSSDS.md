@@ -1,4 +1,4 @@
-<b>VPDPWSSDS</b> —  Multiply and Add Word Integers with Saturation
+<b>VPDPWSSDS</b> —  Multiply and Add Signed Word Integers with Saturation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,21 +8,21 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W0 53 /r VPDPWSSDS xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F38.W0 53 /r VPDPWSSDS xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
 		<td>Multiply groups of 2 pairs of signed words in xmm3/m128/m32bcst with corresponding signed words of xmm2, summing those products and adding them to doubleword result in xmm1, with signed saturation, under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W0 53 /r VPDPWSSDS ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 53 /r VPDPWSSDS ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI AVX512VL</td>
 		<td>Multiply groups of 2 pairs of signed words in ymm3/m256/m32bcst with corresponding signed words of ymm2, summing those products and adding them to doubleword result in ymm1, with signed saturation, under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W0 53 /r VPDPWSSDS zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>EVEX.512.66.0F38.W0 53 /r VPDPWSSDS zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VNNI</td>
@@ -103,5 +103,4 @@ None.
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

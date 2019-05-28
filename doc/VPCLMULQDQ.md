@@ -8,28 +8,28 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.WIG 44 /r /ib VPCLMULQDQ ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>VEX.256.66.0F3A.WIG 44 /r /ib VPCLMULQDQ ymm1, ymm2, ymm3/m256, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>VPCLMULQDQ</td>
 		<td>Carry-less multiplication of one quadword of ymm2 by one quadword of ymm3/m256, stores the 128-bit result in ymm1. The immediate is used to determine which quadwords of ymm2 and ymm3/m256 should be used.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.WIG 44 /r /ib VPCLMULQDQ xmm1, xmm2, xmm3/m128, imm8</td>
+		<td>EVEX.128.66.0F3A.WIG 44 /r /ib VPCLMULQDQ xmm1, xmm2, xmm3/m128, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL VPCLMULQDQ</td>
 		<td>Carry-less multiplication of one quadword of xmm2 by one quadword of xmm3/m128, stores the 128-bit result in xmm1. The immediate is used to determine which quadwords of xmm2 and xmm3/m128 should be used.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.WIG 44 /r /ib VPCLMULQDQ ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>EVEX.256.66.0F3A.WIG 44 /r /ib VPCLMULQDQ ymm1, ymm2, ymm3/m256, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512VL VPCLMULQDQ</td>
 		<td>Carry-less multiplication of one quadword of ymm2 by one quadword of ymm3/m256, stores the 128-bit result in ymm1. The immediate is used to determine which quadwords of ymm2 and ymm3/m256 should be used.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.WIG 44 /r /ib VPCLMULQDQ zmm1, zmm2, zmm3/m512, imm8</td>
+		<td>EVEX.512.66.0F3A.WIG 44 /r /ib VPCLMULQDQ zmm1, zmm2, zmm3/m512, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512F VPCLMULQDQ</td>
@@ -74,7 +74,7 @@ use according to the table below, other bits of the immediate byte are ignored.
 
 The EVEX encoded form of this instruction does not support memory fault suppression.
 
-Table 2-9.  PCLMULQDQ Quadword Selection of Immediate Byte
+Table 2-7.  PCLMULQDQ Quadword Selection of Immediate Byte
 <table>
 	<tr>
 		<td><b>imm[4]</b></td>
@@ -114,7 +114,7 @@ second source operand can be a ZMM/YMM/XMM register or a 512/256/128-bit memory 
 Compilers and assemblers may implement the following pseudo-op syntax to simply programming and emit the
 required encoding for imm8.
 
-Table 2-10.  Pseudo-Op and PCLMULQDQ Implementation
+Table 2-8.  Pseudo-Op and PCLMULQDQ Implementation
 <table>
 	<tr>
 		<td><b>Pseudo-Op</b></td>
@@ -215,5 +215,4 @@ VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

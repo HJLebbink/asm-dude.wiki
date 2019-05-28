@@ -310,7 +310,6 @@ if (in VMX non-root mode)
     else
     { 
         #UD
-2-18
     }
 }
 (* #GP(0) for an unsupported leaf *)
@@ -354,7 +353,6 @@ if (EAX == 0)
     if(NUM_BITS(TMP_KEY_PROGRAM_STRUCT.KEYID_CTRL.ENC_ALG) != 1 || 
         (TMP_KEY_PROGRAM_STRUCT.KEYID_CTRL.ENC_ALG & 
             IA32_TME_ACTIVATE. MK_TME_CRYPTO_ALGS == 0))
-                            2-19
     {
         RFLAGS.ZF = 1;
         RAX = INVALID_ENC_ALG;
@@ -405,7 +403,6 @@ if (EAX == 0)
             TWEAK_KEY=TMP_RND_TWEAK_KEY,
             ENCRYPTION_MODE=ENCRYPT_WITH_KEYID_KEY,
             to MKTME_KEY_TABLE at index TMP_KEY_PROGRAM_STRUCT.KEYID
-2-20
         >>
         break;
     case KEYID_CLEAR_KEY:
@@ -456,7 +453,6 @@ If current privilege level is not 0.
 If CPUID.7.0:EDX[bit 18] = 0
 If in VMX non-root mode and VMCS.PCONFIG_ENABLE = 0.
 
-2-21
 Real Address Mode Exceptions
 <p>#GP
 If input value in EAX encodes an unsupported leaf.
@@ -496,8 +492,6 @@ If the current privilege level is not 0.
 If CPUID.7.0:EDX.PCONFIG[bit 18] = 0.
 If in VMX non-root mode and VMCS.PCONFIG_ENABLE = 0.
 
-2-22
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

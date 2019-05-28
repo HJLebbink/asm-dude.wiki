@@ -15,35 +15,35 @@
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1, xmm2, xmm3/m128, imm8</td>
+		<td>VEX.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1, xmm2, xmm3/m128, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>VEX.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1, ymm2, ymm3/m256, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
+		<td>EVEX.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
+		<td>EVEX.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
+		<td>EVEX.512.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F GFNI</td>
@@ -494,5 +494,4 @@ Legacy-encoded and VEX-encoded: Exceptions Type 4.
 EVEX-encoded: See Exceptions Type E4NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

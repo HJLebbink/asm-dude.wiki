@@ -164,9 +164,9 @@ FOR j ← 0 TO KL-1:
     IF k1[j] OR *no writemask*:
         DEST.byte[k] ← SRC.byte[j]
         k ← k + 1
-    IF *merging-masking*:
-        *DEST[VL-1:k*8] remains unchanged*
-        ELSE DEST[VL-1:k*8] ← 0
+IF *merging-masking*:
+    *DEST[VL-1:k*8] remains unchanged*
+    ELSE DEST[VL-1:k*8] ← 0
 DEST[MAX_VL-1:VL] ← 0
 ```
 #### VPCOMPRESSW store form
@@ -186,9 +186,9 @@ FOR j ← 0 TO KL-1:
     IF k1[j] OR *no writemask*:
         DEST.word[k] ← SRC.word[j]
         k ← k + 1
-    IF *merging-masking*:
-        *DEST[VL-1:k*16] remains unchanged*
-        ELSE DEST[VL-1:k*16] ← 0
+IF *merging-masking*:
+    *DEST[VL-1:k*16] remains unchanged*
+    ELSE DEST[VL-1:k*16] ← 0
 DEST[MAX_VL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -220,5 +220,4 @@ None.
 See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

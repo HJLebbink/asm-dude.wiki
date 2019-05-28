@@ -15,35 +15,35 @@
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 CF /r VGF2P8MULB xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.W0 CF /r VGF2P8MULB xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 CF /r VGF2P8MULB ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.W0 CF /r VGF2P8MULB ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W0 CF /r VGF2P8MULB xmm1{k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F38.W0 CF /r VGF2P8MULB xmm1{k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W0 CF /r VGF2P8MULB ymm1{k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F38.W0 CF /r VGF2P8MULB ymm1{k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512VL GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W0 CF /r VGF2P8MULB zmm1{k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F38.W0 CF /r VGF2P8MULB zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
 		<td>AVX512F GFNI</td>
@@ -156,8 +156,7 @@ None.
 ### Other Exceptions
 
 Legacy-encoded and VEX-encoded: Exceptions Type 4.
-EVEX-encoded: See Exceptions Type E4NF.
+EVEX-encoded: See Exceptions Type E4.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>

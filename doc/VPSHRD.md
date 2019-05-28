@@ -8,63 +8,63 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W1 72 /r /ib VPSHRDW xmm1{k1}{z}, xmm2, xmm3/m128, imm8</td>
+		<td>EVEX.128.66.0F3A.W1 72 /r /ib VPSHRDW xmm1{k1}{z}, xmm2, xmm3/m128, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W1 72 /r /ib VPSHRDW ymm1{k1}{z}, ymm2, ymm3/m256, imm8</td>
+		<td>EVEX.256.66.0F3A.W1 72 /r /ib VPSHRDW ymm1{k1}{z}, ymm2, ymm3/m256, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W1 72 /r /ib VPSHRDW zmm1{k1}{z}, zmm2, zmm3/m512, imm8</td>
+		<td>EVEX.512.66.0F3A.W1 72 /r /ib VPSHRDW zmm1{k1}{z}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into zmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W0 73 /r /ib VPSHRDD xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
+		<td>EVEX.128.66.0F3A.W0 73 /r /ib VPSHRDD xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W0 73 /r /ib VPSHRDD ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
+		<td>EVEX.256.66.0F3A.W0 73 /r /ib VPSHRDD ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W0 73 /r /ib VPSHRDD zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
+		<td>EVEX.512.66.0F3A.W0 73 /r /ib VPSHRDD zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into zmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W1 73 /r /ib VPSHRDQ xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
+		<td>EVEX.128.66.0F3A.W1 73 /r /ib VPSHRDQ xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W1 73 /r /ib VPSHRDQ ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
+		<td>EVEX.256.66.0F3A.W1 73 /r /ib VPSHRDQ ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2 AVX512VL</td>
 		<td>Concatenate destination and source operands, extract result shifted to the right by constant value in imm8 into ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W1 73 /r /ib VPSHRDQ zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
+		<td>EVEX.512.66.0F3A.W1 73 /r /ib VPSHRDQ zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX512_VBMI2</td>
@@ -191,5 +191,4 @@ See Type E4.
 
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
