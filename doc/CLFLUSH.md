@@ -56,7 +56,7 @@ respect to PREFETCHh instructions or any of the speculative fetching mechanisms 
 the cache line).
 
 Executions of the CLFLUSH instruction are ordered with respect to each other and with respect to writes, locked
-read-modify-write instructions, fence instructions, and executions of CLFLUSHOPT to the same cache line.1 They
+read-modify-write instructions, fence instructions, and executions of CLFLUSHOPT to the same cache line.<sup>1</sup> They
 are not ordered with respect to executions of CLFLUSHOPT to different cache lines.
 
 The CLFLUSH instruction can be used at all privilege levels and is subject to all permission checking and faults 
@@ -73,6 +73,8 @@ flag, it can be implemented in IA-32 processors that do not include the SSE2 ext
 
 CLFLUSH operation is the same in non-64-bit modes and 64-bit mode.
 
+<sup>1</sup>. Earlier versions of this manual specified that executions of the CLFLUSH instruction were ordered only by the MFENCE instruction. All processors implementing the CLFLUSH instruction also order it relative to the other operations enumerated above.
+
 ### Operation
 
 ```java
@@ -80,10 +82,7 @@ Flush_Cache_Line(SRC);
 ```
 #### Intel C/C++ Compiler Intrinsic Equivalents
 ```java
-CLFLUSH:
-            void _mm_clflush(void const *p)
-1. Earlier versions of this manual specified that executions of the CLFLUSH instruction were ordered only by the MFENCE instruction. 
-    All processors implementing the CLFLUSH instruction also order it relative to the other operations enumerated above.
+CLFLUSH:    void _mm_clflush(void const *p)
 ```
 ### Protected Mode Exceptions
 <p>#GP(0)
