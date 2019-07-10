@@ -47,16 +47,14 @@ monitoring hardware. The state of monitor hardware is used by UMWAIT.
 The content of the source register is an effective address. By default, the DS segment is used to create a linear
 address that is monitored. Segment overrides can be used. The address range must use memory of the write-back
 type. Only write-back memory is guaranteed to correctly trigger the monitoring hardware. Additional information
-on determining what address range to use in order to prevent false wake-ups is described in Chapter 8, “Multiple-
-Processor Management” of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+on determining what address range to use in order to prevent false wake-ups is described in Chapter 8, “Multiple-Processor Management” of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
 The UMONITOR instruction is ordered as a load operation with respect to other memory transactions. The instruction
  is subject to the permission checking and faults associated with a byte load. Like a load, UMONITOR sets the
 A-bit but not the D-bit in page tables.
 
 UMONITOR and UMWAIT are available when CPUID.7.0:ECX.WAITPKG[bit 5] is enumerated as 1. UMONITOR and
-UMWAIT may be executed at any privilege level. Except for the width of the source register, the instruction’s oper-
-ation is the same in non-64-bit modes and in 64-bit mode.
+UMWAIT may be executed at any privilege level. Except for the width of the source register, the instruction’s operation is the same in non-64-bit modes and in 64-bit mode.
 
 UMONITOR does not interoperate with the legacy MWAIT instruction. If UMONITOR was executed prior to
 executing MWAIT and following the most recent execution of the legacy MONITOR instruction, MWAIT will not enter
