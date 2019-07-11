@@ -30,7 +30,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>RDX:RAX← sign-extend of RAX.</td>
+		<td>RDX:RAX ← sign-extend of RAX.</td>
 	</tr>
 </table>
 
