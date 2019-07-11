@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>WAITPKG</td>
-		<td>Sets up a linear address range to be monitored by hardware and activates the monitor. The address range should be a write- back memory caching type. The address is contained in r16/r32/r64.</td>
+		<td>Sets up a linear address range to be monitored by hardware and activates the monitor. The address range should be a write-back memory caching type. The address is contained in r16/r32/r64.</td>
 	</tr>
 </table>
 
