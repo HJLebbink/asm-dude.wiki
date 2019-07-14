@@ -66,12 +66,10 @@ The width of the source register (16b, 32b or 64b) is determined by the effectiv
 affected in the standard way by the machine mode settings and 67 prefix.
 
 ### Operation
-
-```java
 UMONITOR sets up an address range for the monitor hardware using the content of source register as an effective 
 address and puts the monitor hardware in armed state. A store to the specified address range will trigger the 
 monitor hardware.
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 UMONITOR void _umonitor(void *address);
