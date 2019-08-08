@@ -60,8 +60,7 @@ byte in the source operand to be copied to more than one location in the destina
 Only the low 6(EVEX.512)/5(EVEX.256)/4(EVEX.128) bits of each byte index is used to select the location of the
 source byte from the second source operand.
 
-The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
-ister, a 512/256/128-bit memory location. The destination operand is a ZMM/YMM/XMM register updated at byte
+The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination operand is a ZMM/YMM/XMM register updated at byte
 granularity by the writemask k1.
 
 ### Operation
