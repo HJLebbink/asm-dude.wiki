@@ -100,14 +100,11 @@ value returned is rounded according to the rounding control bits in the MXCSR re
 The second source operand can be a general-purpose register or a 32/64-bit memory location. The first source and
 destination operands are XMM registers.
 
-128-bit Legacy SSE version: Use of the REX.W prefix promotes the instruction to 64-bit operands. The “convert-
-from” source operand (the second operand) is a general-purpose register or memory location. The destination is
+128-bit Legacy SSE version: Use of the REX.W prefix promotes the instruction to 64-bit operands. The “convert-from” source operand (the second operand) is a general-purpose register or memory location. The destination is
 an XMM register Bits (MAXVL-1:64) of the corresponding destination register remain unchanged.
 
-VEX.128 and EVEX encoded versions: The “convert-from” source operand (the third operand) can be a general-
-purpose register or a memory location. The first source and destination operands are XMM registers. Bits (127:64)
-of the XMM register destination are copied from the corresponding bits in the first source operand. Bits (MAXVL-
-1:128) of the destination register are zeroed.
+VEX.128 and EVEX encoded versions: The “convert-from” source operand (the third operand) can be a general-purpose register or a memory location. The first source and destination operands are XMM registers. Bits (127:64)
+of the XMM register destination are copied from the corresponding bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
 
 EVEX.W0 version: attempt to encode this instruction with EVEX embedded rounding is ignored.
 
@@ -163,7 +160,7 @@ VCVTSI2SD __m128d _mm_cvti32_sd(__m128d s, int a);
 VCVTSI2SD __m128d _mm_cvti64_sd(__m128d s, __int64 a);
 VCVTSI2SD __m128d _mm_cvt_roundi64_sd(__m128d s, __int64 a, int r);
 CVTSI2SD __m128d _mm_cvtsi64_sd(__m128d s, __int64 a);
-CVTSI2SD __m128d_mm_cvtsi32_sd(__m128d a, int b)
+CVTSI2SD __m128d _mm_cvtsi32_sd(__m128d a, int b)
 ```
 ### SIMD Floating-Point Exceptions
 Precision
@@ -176,4 +173,3 @@ EVEX-encoded instructions, see Exceptions Type E3NF if W1, else Type E10NF.
 
  --- 
 <p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
