@@ -40,8 +40,7 @@
 
 ### Description
 SWAPGS exchanges the current GS base register value with the value contained in MSR address C0000102H
-(IA32_KERNEL_GS_BASE). The SWAPGS instruction is a privileged instruction intended for use by system soft-
-ware.
+(IA32_KERNEL_GS_BASE). The SWAPGS instruction is a privileged instruction intended for use by system software.
 
 When using SYSCALL to implement system calls, there is no kernel stack at the OS entry point. Neither is there a
 straightforward method to obtain a pointer to kernel structures from which the kernel stack pointer could be read.
