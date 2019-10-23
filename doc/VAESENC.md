@@ -72,8 +72,7 @@ This instruction performs a single round of an AES encryption flow using a round
 operand, operating on 128-bit data (state) from the first source operand, and store the result in the destination
 operand.
 
-Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENC-
-CLAST instruction.
+Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENCCLAST instruction.
 
 VEX and EVEX encoded versions of the instruction allows 3-operand (non-destructive) operation. The legacy
 encoded versions of the instruction require that the first source operand and the destination operand are the same
