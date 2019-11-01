@@ -65,12 +65,10 @@ the ES segment (the segment cannot be overridden).<sup>1</sup> The destination l
 operation of an enqueue store disregards the memory type f the destination memory address.
 
 An enqueue store is not ordered relative to older stores to WB or WC memory (including non-temporal stores) or
-to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Soft-
-ware can enforce such ordering by executing a fencing instruction such as SFENCE or MFENCE before the enqueue
+to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Software can enforce such ordering by executing a fencing instruction such as SFENCE or MFENCE before the enqueue
 store.
 
-An enqueue store does not write the data into the cache hierarchy, nor does it fetch any data into the cache hier-
-archy. An enqueue store’s command data is never combined with that of any other store to the same address.
+An enqueue store does not write the data into the cache hierarchy, nor does it fetch any data into the cache hierarchy. An enqueue store’s command data is never combined with that of any other store to the same address.
 
 Unlike other stores, an enqueue store returns a status, which the ENQCMDS instruction loads into the ZF flag in the
 RFLAGS register:
