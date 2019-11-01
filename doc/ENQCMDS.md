@@ -61,7 +61,7 @@ PASIDs.
 (The instruction ignores bits 30:20 of the source operand.)
 
 The ENQCMDS instruction then uses an enqueue store (defined below) to write these command data to the destination operand. The address of the destination operand is specified in a general purpose register as an offset into
-the ES segment (the segment cannot be overridden).<sup> 1 </sub> The destination linear address must be 64-byte aligned. The
+the ES segment (the segment cannot be overridden).<sup>1</sup> The destination linear address must be 64-byte aligned. The
 operation of an enqueue store disregards the memory type f the destination memory address.
 
 An enqueue store is not ordered relative to older stores to WB or WC memory (including non-temporal stores) or
@@ -85,7 +85,7 @@ memory address); in these cases, the store is dropped and is written neither to 
 The ENQCMDS instruction may be executed only if CPL = 0. Availability of the ENQCMDS instruction is indicated by
 the presence of the CPUID feature flag ENQCMD (bit 29 of the ECX register, see “CPUID Instruction” in Chapter 1).
 
-1. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D =1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a 67H prefix).
+<sup>1</sup>. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D =1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a 67H prefix).
 
 
 ### Operation
