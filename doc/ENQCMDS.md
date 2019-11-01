@@ -61,8 +61,8 @@ PASIDs.
 (The instruction ignores bits 30:20 of the source operand.)
 
 The ENQCMDS instruction then uses an enqueue store (defined below) to write these command data to the destination operand. The address of the destination operand is specified in a general purpose register as an offset into
-the ES segment (the segment cannot be overridden).1 The destination linear address must be 64-byte aligned. The
-operation of an enqueue store disregards the memory type of the destination memory address.
+the ES segment (the segment cannot be overridden).<sup> 1 </sub> The destination linear address must be 64-byte aligned. The
+operation of an enqueue store disregards the memory type f the destination memory address.
 
 An enqueue store is not ordered relative to older stores to WB or WC memory (including non-temporal stores) or
 to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Soft-
