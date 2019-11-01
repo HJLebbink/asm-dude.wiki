@@ -42,8 +42,7 @@
 The ENQCMDS instruction allows system software to write commands to enqueue registers, which are special
 device registers accessed using memory-mapped I/O (MMIO).
 
-Enqueue registers expect writes to have the format given in Figure 2-1 and explained in the section on “ENQCMD
-— Enqueue Command.”
+Enqueue registers expect writes to have the format given in Figure 2-1 and explained in the section on “ENQCMD — Enqueue Command.”
 
 The ENQCMDS instruction begins by reading 64 bytes of command data from its source memory operand. (The
 source operand is a normal memory operand; ModR/M.mod ≠ 11b.) This is an ordinary load with cacheability and
@@ -52,20 +51,16 @@ guarantee that all 64 bytes are loaded atomically.
 ENQCMDS formats its source data differently from ENQCMD. Specifically, it formats them into command data as
 follows:
 
- *  Command[19:0] get bits 19:0 of the source operand that was read from memory. These 20 bits communicate
-
-a process address-space identifier (PASID). Chapter 3 provides more details regarding how ENQCMDS uses
+ *  Command[19:0] get bits 19:0 of the source operand that was read from memory. These 20 bits communicate a process address-space identifier (PASID). Chapter 3 provides more details regarding how ENQCMDS uses
 PASIDs.
 
  *  Command[30:20] are zero.
 
- *  Command[511:31] get bits 511:31 of the source operand that was read from memory. Bit 31 communicates a
-
-privilege identification (0 = user; 1 = supervisor)
+ *  Command[511:31] get bits 511:31 of the source operand that was read from memory. Bit 31 communicates a privilege identification (0 = user; 1 = supervisor)
 
 (The instruction ignores bits 30:20 of the source operand.)
-The ENQCMDS instruction then uses an enqueue store (defined below) to write these command data to the destination
- operand. The address of the destination operand is specified in a general purpose register as an offset into
+
+The ENQCMDS instruction then uses an enqueue store (defined below) to write these command data to the destination operand. The address of the destination operand is specified in a general purpose register as an offset into
 the ES segment (the segment cannot be overridden).1 The destination linear address must be 64-byte aligned. The
 operation of an enqueue store disregards the memory type of the destination memory address.
 
@@ -80,23 +75,18 @@ archy. An enqueue store’s command data is never combined with that of any othe
 Unlike other stores, an enqueue store returns a status, which the ENQCMDS instruction loads into the ZF flag in the
 RFLAGS register:
 
- *  ZF = 0 (success) reports that the 64-byte command data was written atomically to a device’s enqueue register
-
-and has been accepted by the device. (It does not guarantee that the device has acted on the command; it may
+ *  ZF = 0 (success) reports that the 64-byte command data was written atomically to a device’s enqueue register and has been accepted by the device. (It does not guarantee that the device has acted on the command; it may
 have queued it for later execution.)
 
-1. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D =
-1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a
-67H prefix).
-
- *  ZF = 1 (retry) reports that the command data was not accepted. This status is returned if the destination
-
-address is an enqueue register but the command was not accepted due to capacity or other temporal reasons.
+ *  ZF = 1 (retry) reports that the command data was not accepted. This status is returned if the destination address is an enqueue register but the command was not accepted due to capacity or other temporal reasons.
 This status is also returned if the destination address was not an enqueue register (including the case of a
 memory address); in these cases, the store is dropped and is written neither to MMIO nor to memory.
 
 The ENQCMDS instruction may be executed only if CPL = 0. Availability of the ENQCMDS instruction is indicated by
 the presence of the CPUID feature flag ENQCMD (bit 29 of the ECX register, see “CPUID Instruction” in Chapter 1).
+
+1. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D =1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a 67H prefix).
+
 
 ### Operation
 
