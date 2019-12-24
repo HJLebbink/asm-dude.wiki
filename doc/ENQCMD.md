@@ -51,10 +51,8 @@ Enqueue registers expect writes to have the following format:
 
 Figure 2-1.  64-Byte Data Written to Enqueue Registers
 
-Bits 19:0 conveys the process address space identifier (PASID), a value which system software may assign to indi-
-vidual software threads. Bit 31 contains privilege identification (0 = user; 1 = supervisor). Devices implementing
-enqueue registers may use these two values along with a device-specific command in the upper 60 bytes. Chapter
-3 provides more details regarding how ENQCMD uses PASIDs.
+Bits 19:0 conveys the process address space identifier (PASID), a value which system software may assign to individual software threads. Bit 31 contains privilege identification (0 = user; 1 = supervisor). Devices implementing
+enqueue registers may use these two values along with a device-specific command in the upper 60 bytes. Chapter 3 provides more details regarding how ENQCMD uses PASIDs.
 
 The ENQCMD instruction begins by reading 64 bytes of command data from its source memory operand. (The
 source operand is a normal memory operand; ModR/M.mod ≠ 11b.) This is an ordinary load with cacheability and
@@ -77,31 +75,21 @@ operand. The address of the destination operand is specified in a general purpos
 segment (the segment cannot be overridden).2 The destination linear address must be 64-byte aligned. The oper-
 ation of an enqueue store disregards the memory type of the destination memory address.
 
-1. It is expected that system software will load the IA32_PASID MSR so that bits 19:0 contain the PASID of the current soft-
-ware thread. The MSR’s valid bit, IA32_PASID[31], must be 1. The PASID MSR is discussed in more detail in Section 3.1.
-2. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D =
-1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a
-67H prefix).
+1. It is expected that system software will load the IA32_PASID MSR so that bits 19:0 contain the PASID of the current software thread. The MSR’s valid bit, IA32_PASID[31], must be 1. The PASID MSR is discussed in more detail in Section 3.1.
+2. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D = 1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a 67H prefix).
 
 An enqueue store is not ordered relative to older stores to WB or WC memory (including non-temporal stores) or
-to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Soft-
-ware can enforce such ordering by executing a fencing instruction such as SFENCE or MFENCE before the enqueue
-store.
+to executions of the CLFLUSHOPT or CLWB (when applied to addresses other than that of the enqueue store). Software can enforce such ordering by executing a fencing instruction such as SFENCE or MFENCE before the enqueue store.
 
-An enqueue store does not write the data into the cache hierarchy, nor does it fetch any data into the cache hier-
-archy. An enqueue store’s command data is never combined with that of any other store to the same address.
+An enqueue store does not write the data into the cache hierarchy, nor does it fetch any data into the cache hierarchy. An enqueue store’s command data is never combined with that of any other store to the same address.
 
 Unlike other stores, an enqueue store returns a status, which the ENQCMD instruction loads into the ZF flag in the
 RFLAGS register:
 
- *  ZF = 0 (success) reports that the 64-byte command data was written atomically to a device’s enqueue register
-
-and has been accepted by the device. (It does not guarantee that the device has acted on the command; it may
+ *  ZF = 0 (success) reports that the 64-byte command data was written atomically to a device’s enqueue register and has been accepted by the device. (It does not guarantee that the device has acted on the command; it may
 have queued it for later execution.)
 
- *  ZF = 1 (retry) reports that the command data was not accepted. This status is returned if the destination
-
-address is an enqueue register but the command was not accepted due to capacity or other temporal reasons.
+ *  ZF = 1 (retry) reports that the command data was not accepted. This status is returned if the destination address is an enqueue register but the command was not accepted due to capacity or other temporal reasons.
 This status is also returned if the destination address was not an enqueue register (including the case of a
 memory address); in these cases, the store is dropped and is written neither to MMIO nor to memory.
 
