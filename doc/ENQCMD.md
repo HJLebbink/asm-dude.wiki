@@ -72,8 +72,7 @@ Figure 2-1:
 (The instruction ignores bits 31:0 of the source operand.)
 The ENQCMD instruction uses an enqueue store (defined below) to write these command data to the destination
 operand. The address of the destination operand is specified in a general purpose register as an offset into the ES
-segment (the segment cannot be overridden).2 The destination linear address must be 64-byte aligned. The oper-
-ation of an enqueue store disregards the memory type of the destination memory address.
+segment (the segment cannot be overridden).2 The destination linear address must be 64-byte aligned. The operation of an enqueue store disregards the memory type of the destination memory address.
 
 1. It is expected that system software will load the IA32_PASID MSR so that bits 19:0 contain the PASID of the current software thread. The MSR’s valid bit, IA32_PASID[31], must be 1. The PASID MSR is discussed in more detail in Section 3.1.
 2. In 64-bit mode, the width of the register operand is 64 bits (32 bits with a 67H prefix). Outside 64-bit mode when CS.D = 1, the width is 32 bits (16 bits with a 67H prefix). Outside 64-bit mode when CS.D=0, the width is 16 bits (32 bits with a 67H prefix).
