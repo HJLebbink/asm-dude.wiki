@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 2D id</td>
-		<td>SUB RAX, imm32</td>
+		<td>SUB RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,18 +42,10 @@
 	</tr>
 	<tr>
 		<td>80 /5 ib</td>
-		<td>SUB r/m8, imm8</td>
+		<td>SUB r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Subtract imm8 from r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 80 /5 ib</td>
-		<td>SUB r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Subtract imm8 from r/m8.</td>
 	</tr>
 	<tr>
@@ -98,7 +90,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 83 /5 ib</td>
-		<td>SUB r/m64, imm8</td>
+		<td>SUB r/m64, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -106,18 +98,10 @@
 	</tr>
 	<tr>
 		<td>28 /r</td>
-		<td>SUB r/m8, r8</td>
+		<td>SUB r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
-		<td>Valid</td>
-		<td>Valid</td>
-		<td>Subtract r8 from r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 28 /r</td>
-		<td>SUB r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Subtract r8 from r/m8.</td>
 	</tr>
 	<tr>
@@ -138,7 +122,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 29 /r</td>
-		<td>SUB r/m64, r64</td>
+		<td>SUB r/m64, r64<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -146,47 +130,40 @@
 	</tr>
 	<tr>
 		<td>2A /r</td>
-		<td>SUB r8, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>SUB r8, r/m8<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Subtract r/m8 from r8.</td>
-	</tr>
-	<tr>
-		<td>REX + 2A /r</td>
-		<td>SUB r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>N.E.</td>
+		<td>Valid</td>
 		<td>Subtract r/m8 from r8.</td>
 	</tr>
 	<tr>
 		<td>2B /r</td>
 		<td>SUB r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Subtract r/m16 from r16.</td>
 	</tr>
 	<tr>
 		<td>2B /r</td>
 		<td>SUB r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Subtract r/m32 from r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 2B /r</td>
 		<td>SUB r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Subtract r/m64 from r64.</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -201,43 +178,44 @@
 		<td>I</td>
 		<td>AL/AX/EAX/RAX</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Subtracts the second operand (source operand) from the first operand (destination operand) and stores the result
 in the destination operand. The destination operand can be a register or a memory location; the source operand
 can be an immediate, register, or memory location. (However, two memory operands cannot be used in one
 instruction.) When an immediate value is used as an operand, it is sign-extended to the length of the destination
 operand format.
+
 The SUB instruction performs integer subtraction. It evaluates the result for both signed and unsigned integer
 operands and sets the OF and CF flags to indicate an overflow in the signed or unsigned result, respectively. The SF
 flag indicates the sign of the signed result.
-
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
 the summary chart at the beginning of this section for encoding data and limits.
@@ -310,5 +288,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

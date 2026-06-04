@@ -3,8 +3,8 @@
 	<tr>
 		<td><b>Opcode</b></td>
 		<td><b>Instruction</b></td>
-		<td><b>64-Bit Mode Compat/</b></td>
-		<td><b>Leg Mode</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -32,23 +32,24 @@
 
 
 ### Description
+
 FISTTP converts the value in ST into a signed integer using truncation (chop) as rounding mode, transfers the
 result to the destination, and pop ST. FISTTP accepts word, short integer, and long integer destinations.
 
 The following table shows the results obtained when storing various classes of numbers in integer format.
 
-Table 3-28.  FISTTP Results
+Table 3-30. FISTTP Results
 <table>
 	<tr>
 		<td><b>ST(0)</b></td>
 		<td><b>DEST</b></td>
 	</tr>
 	<tr>
-		<td>− ∞  or  Value Too Large for DEST Format</td>
+		<td>− ∞ or Value Too Large for DEST Format</td>
 		<td>*</td>
 	</tr>
 	<tr>
-		<td>F ≤  − 1</td>
+		<td>F ≤ − 1</td>
 		<td>− I</td>
 	</tr>
 	<tr>
@@ -60,7 +61,7 @@ Table 3-28.  FISTTP Results
 		<td>+ I</td>
 	</tr>
 	<tr>
-		<td>+ ∞  or Value Too Large for DEST Format</td>
+		<td>+ ∞ or Value Too Large for DEST Format</td>
 		<td>*</td>
 	</tr>
 	<tr>
@@ -78,7 +79,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ### Operation
 
 ```java
-DEST ←  ST;
+DEST ← ST;
 pop ST;
 ```
 ### Flags Affected
@@ -105,16 +106,17 @@ current privilege level is 3.
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
 <p>#UD
-If CPUID.01H:ECX.SSE3[bit 0] = 0.
+If CPUID.01H:ECX.SSE3[0] = 0.
 If the LOCK prefix is used.
 Real Address Mode Exceptions
+
 GP(0)
 If any part of the operand would lie outside of the effective address space from 0 to 0FFFFH.
 <p>#NM
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
 <p>#UD
-If CPUID.01H:ECX.SSE3[bit 0] = 0.
+If CPUID.01H:ECX.SSE3[0] = 0.
 If the LOCK prefix is used.
 
 ### Virtual 8086 Mode Exceptions
@@ -125,7 +127,7 @@ If any part of the operand would lie outside of the effective address space from
 If CR0.EM[bit 2] = 1.
 If CR0.TS[bit 3] = 1.
 <p>#UD
-If CPUID.01H:ECX.SSE3[bit 0] = 0.
+If CPUID.01H:ECX.SSE3[0] = 0.
 If the LOCK prefix is used.
 <p>#PF(fault-code)
 For a page fault.
@@ -154,5 +156,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

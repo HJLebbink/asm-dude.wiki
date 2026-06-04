@@ -12,46 +12,48 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
-		<td>Move double quadword from m128 to xmm1 using non- temporal hint if WC memory type.</td>
+		<td>Move double quadword from m128 to xmm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.WIG 2A /r VMOVNTDQA xmm1, m128</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Move double quadword from m128 to xmm using non- temporal hint if WC memory type.</td>
+		<td>Move double quadword from m128 to xmm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.WIG 2A /r VMOVNTDQA ymm1, m256</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
-		<td>Move 256-bit data from m256 to ymm using non-temporal hint if WC memory type.</td>
+		<td>Move 256-bit data from m256 to ymm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 2A /r VMOVNTDQA xmm1, m128</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move 128-bit data from m128 to xmm using non-temporal hint if WC memory type.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move 128-bit data from m128 to xmm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 2A /r VMOVNTDQA ymm1, m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move 256-bit data from m256 to ymm using non-temporal hint if WC memory type.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move 256-bit data from m256 to ymm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 2A /r VMOVNTDQA zmm1, m512</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Move 512-bit data from m512 to zmm using non-temporal hint if WC memory type.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Move 512-bit data from m512 to zmm1 using non-temporal hint if WC memory type.</td>
 	</tr>
 </table>
 
-Instruction Operand Encoding1
+1
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -63,68 +65,58 @@ Instruction Operand Encoding1
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 MOVNTDQA loads a double quadword from the source operand (second operand) to the destination operand (first
 operand) using a non-temporal hint if the memory source is WC (write combining) memory type. For WC memory
-type, the nontemporal hint may be implemented by loading a temporary internal buffer with the equivalent of an
+type, the non-temporal hint may be implemented by loading a temporary internal buffer with the equivalent of an
 aligned cache line without filling this data to the cache. Any memory-type aliased lines in the cache will be snooped
 and flushed. Subsequent MOVNTDQA reads to unread portions of the WC cache line will receive data from the
 temporary internal buffer if data is available. The temporary internal buffer may be flushed by the processor at any
 time for any reason, for example:
 
-
- *  A load operation other than a MOVNTDQA which references memory already resident in a temporary internal
+ * A load operation other than a MOVNTDQA which references memory already resident in a temporary internal
 buffer.
 
+ * A non-WC reference to memory already resident in a temporary internal buffer.
 
- *  A non-WC reference to memory already resident in a temporary internal buffer.
+ * Interleaving of reads and writes to a single temporary internal buffer.
 
+ * Repeated (V)MOVNTDQA loads of a particular 16-byte item in a streaming line.
 
- *  Interleaving of reads and writes to a single temporary internal buffer.
-
-
- *  Repeated (V)MOVNTDQA loads of a particular 16-byte item in a streaming line.
-
-
- *  Certain micro-architectural conditions including resource shortages, detection of
-
-a mis-speculation condition, and various fault conditions
+ * Certain micro-architectural conditions including resource shortages, detection of a mis-speculation condition,
+and various fault conditions.
 
 The non-temporal hint is implemented by using a write combining (WC) memory type protocol when reading the
-data from memory. Using this protocol, the processor
-
-does not read the data into the cache hierarchy, nor does it fetch the corresponding cache line from memory into
-the cache hierarchy. The memory type of the region being read can override the non-temporal hint, if the memory
-address specified for the non-temporal read is not a WC memory region. Information on non-temporal reads and
-writes can be found in “Caching of Temporal vs. Non-Temporal Data” in Chapter 10 in the Intel® 64 and IA-32
-Architecture Software Developer’s Manual, Volume 3A.
+data from memory. Using this protocol, the processor does not read the data into the cache hierarchy, nor does it
+fetch the corresponding cache line from memory into the cache hierarchy. The memory type of the region being
+read can override the non-temporal hint, if the memory address specified for the non-temporal read is not a WC
+memory region. Information on non-temporal reads and writes can be found in “Caching of Temporal vs. Non-Temporal Data” in Chapter 10 in the Intel® 64 and IA-32 Architecture Software Developer’s Manual, Volume 3A.
 
 Because the WC protocol uses a weakly-ordered memory consistency model, a fencing operation implemented with
 a MFENCE instruction should be used in conjunction with MOVNTDQA instructions if multiple processors might use
 different memory types for the referenced memory locations or to synchronize reads of a processor with writes by
-other agents in the system. A processor’s implementation of the streaming load hint does not override the effective
-memory type, but the implementation of the hint is processor dependent. For example, a processor implementa-
 
-1. ModRM.MOD = 011B required
-tion may choose to ignore the hint and process the instruction as a normal MOVDQA for any memory type. Alter-
-natively, another implementation may optimize cache reads generated by MOVNTDQA on WB memory type to
+1. ModRM.MOD != 011B
+other agents in the system. A processor’s implementation of the streaming load hint does not override the effective
+memory type, but the implementation of the hint is processor dependent. For example, a processor implementa-tion may choose to ignore the hint and process the instruction as a normal MOVDQA for any memory type. Alter-natively, another implementation may optimize cache reads generated by MOVNTDQA on WB memory type to
 reduce cache evictions.
 
 The 128-bit (V)MOVNTDQA addresses must be 16-byte aligned or the instruction will cause a \#GP.
@@ -136,25 +128,25 @@ The 512-bit VMOVNTDQA addresses must be 64-byte aligned or the instruction will 
 ### Operation
 
 
-#### MOVNTDQA (128bit- Legacy SSE form)
-```java
-DEST ←SRC
-DEST[MAXVL-1:128] (Unmodified)
-```
-#### VMOVNTDQA (VEX.128 and EVEX.128 encoded form)
+#### MOVNTDQA (128bit-Legacy SSE Form)
+
 ```java
 DEST ← SRC
-DEST[MAXVL-1:128] ← 0 
 ```
-#### VMOVNTDQA (VEX.256 and EVEX.256 encoded forms)
+#### VMOVNTDQA (VEX.128 and EVEX.128 Encoded Form)
+
+```java
+DEST ← SRC
+```
+#### VMOVNTDQA (VEX.256 and EVEX.256 Encoded Forms)
+
 ```java
 DEST[255:0] ← SRC[255:0]
-DEST[MAXVL-1:256] ← 0
 ```
-#### VMOVNTDQA (EVEX.512 encoded form)
+#### VMOVNTDQA (EVEX.512 Encoded Form)
+
 ```java
 DEST[511:0] ← SRC[511:0]
-DEST[MAXVL-1:512] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -164,15 +156,15 @@ VMOVNTDQA __m256i _mm256_stream_load_si256 (__m256i const* p);
 ```
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type1;
-EVEX-encoded instruction, see Exceptions Type E1NF.
+Non-EVEX-encoded instruction, see Table 2-18, “Type 1 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

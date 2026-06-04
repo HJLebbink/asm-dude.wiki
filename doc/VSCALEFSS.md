@@ -1,4 +1,4 @@
-<b>VSCALEFSS</b> — Scale Scalar Float32 Value With Float32 Value
+<b>VSCALEFSS</b> — Scale Scalar Float32 Value with Float32 Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,10 +8,10 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.66.0F38.W0 2D /r VSCALEFSS xmm1 {k1}{z}, xmm2, xmm3/m32{er}</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.LLIG.66.0F38.W0 2D /r VSCALEFSS xmm1 {k1}{z}, xmm2, xmm3/m32{er}</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Scale the scalar single-precision floating-point value in xmm2 using floating-point value from xmm3/m32. Under writemask k1.</td>
 	</tr>
 </table>
@@ -33,17 +33,20 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Performs a floating-point scale of the scalar single-precision floating-point value in the first source operand by
-multiplying it by 2 power of the float32 value in second source operand.
+
+Performs a floating-point scale of the scalar single precision floating-point value in the first source operand by
+multiplying it by 2 to the power of the float32 value in second source operand.
 
 The equation of this operation is given by:
-xmm1 := xmm2\*2floor(xmm3).
+floor(xmm3)
+.
+xmm1 := xmm2\*2
 Floor(xmm3) means maximum integer value ≤ xmm3.
 
 If the result cannot be represented in single precision, then the proper overflow response (for positive scaling
@@ -54,7 +57,7 @@ MXCSR (exception mask bits, FTZ bit), and on the SAE bit.
 EVEX encoded version: The first source operand is an XMM register. The second source operand is an XMM register
 or a memory location. The destination operand is an XMM register conditionally updated with writemask k1.
 
-Handling of special-case input values are listed in Table 5-30 and Table 5-32.
+Handling of special-case input values are listed in Table 5-37 and Table 5-41.
 
 ### Operation
 
@@ -69,26 +72,28 @@ IF (SRC1 is denormal AND MXCSR.DAZ) THEN TMP_SRC1=0
 /* SRC2 is a 32 bits floating-point value */
 DEST[31:0] ← TMP_SRC1[31:0] * POW(2, Floor(TMP_SRC2[31:0]))
 }
-VSCALEFSS (EVEX encoded version)
+```
+
+#### VSCALEFSS (EVEX encoded version)
+
+```java
 IF (EVEX.b= 1) and SRC2 *is a register*
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 IF k1[0] OR *no writemask*
     THEN DEST[31:0] ← SCALE(SRC1[31:0], SRC2[31:0])
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[31:0] ← 0
         FI
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAXVL-1:128] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -97,13 +102,13 @@ VSCALEFSS __m128 _mm_mask_scalef_round_ss(__m128 s, __mmask8 k, __m128 a, __m128
 VSCALEFSS __m128 _mm_maskz_scalef_round_ss(__mmask8 k, __m128 a, __m128 b, int);
 ```
 ### SIMD Floating-Point Exceptions
+
 Overflow, Underflow, Invalid, Precision, Denormal (for Src1).
 Denormal is not reported for Src2.
 
 ### Other Exceptions
 
-See Exceptions Type E3.
+See Table 2-49, “Type E3 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

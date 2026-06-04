@@ -67,9 +67,10 @@
 
 
 ### Description
+
 Subtracts the destination operand from the source operand and stores the difference in the destination location.
 The destination operand is always an FPU register; the source operand can be a register or a memory location.
-Source operands in memory can be in single-precision or double-precision floating-point format or in word or
+Source operands in memory can be in single precision or double precision floating-point format or in word or
 doubleword integer format.
 
 These instructions perform the reverse operations of the FSUB, FSUBP, and FISUB instructions. They are provided
@@ -80,8 +81,7 @@ stores the result in ST(1). The one-operand version subtracts the contents of th
 of a memory location (either a floating-point or an integer value) and stores the result in ST(0). The two-operand
 version, subtracts the contents of the ST(i) register from the ST(0) register or vice versa.
 
-The FSUBRP instructions perform the additional operation of popping the FPU register stack following the subtrac-
-tion. To pop the register stack, the processor marks the ST(0) register as empty and increments the stack pointer
+The FSUBRP instructions perform the additional operation of popping the FPU register stack following the subtraction. To pop the register stack, the processor marks the ST(0) register as empty and increments the stack pointer
 (TOP) by 1. The no-operand version of the floating-point reverse subtract instructions always results in the register
 stack being popped. In some assemblers, the mnemonic for this instruction is FSUBR rather than FSUBRP.
 
@@ -96,12 +96,11 @@ When the difference between two operands of like sign is 0, the result is +0, ex
 in which case the result is −0. This instruction also guarantees that +0 − (−0) = +0, and that −0 − (+0) = −0. When the
 source operand is an integer 0, it is treated as a +0.
 
-When one operand is ∞, the result is ∞ of the expected sign. If both operands are ∞ of the same sign, an invalid-
-operation exception is generated.
-Table 3-39.  FSUBR/FSUBRP/FISUBR Results
+When one operand is ∞, the result is ∞ of the expected sign. If both operands are ∞ of the same sign, an invalid-operation exception is generated.
+Table 3-41.  FSUBR/FSUBRP/FISUBR Results
 <table>
 	<tr>
-		<td colspan=7 rowspan=7><b>DEST − ∞ − F − 0 + 0 + F + ∞ NaN − ∞ * − ∞ − ∞ − ∞ − ∞ − ∞ NaN −F or −I + ∞ ±F or ±0 SRC SRC − F − ∞ NaN SRC −0 + ∞ +0 + ∞ −DEST −DEST + 0 ±0 ±0 − 0 −DEST − ∞ NaN +F or +I + ∞ + F SRC SRC −DEST ±F or ±0 − ∞ NaN − ∞ NaN + ∞ + ∞ + ∞ + ∞ + ∞ + ∞ * NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=7 rowspan=7><b>SRC −F or −I −0 +0 +F or +I NaN − ∞ + ∞ * NaN − ∞ + ∞ + ∞ + ∞ + ∞ + ∞ − F ±F or ±0 −DEST −DEST + F NaN − ∞ + ∞ DEST − 0 SRC ±0 + 0SRC NaN − ∞ + ∞ + 0 SRC − 0 ±0SRC NaN − ∞ + ∞ + F − F −DEST −DEST ±F or ±0 NaN − ∞ + ∞ *NaN + ∞ − ∞ − ∞ − ∞ − ∞ − ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
 		<td>±F or ±0</td>
@@ -114,16 +113,16 @@ Table 3-39.  FSUBR/FSUBRP/FISUBR Results
 	<tr>
 		<td>SRC</td>
 		<td>±0</td>
-		<td>+ 0</td>
-		<td>SRC</td>
+		<td>+ 0SRC</td>
+		<td></td>
 		<td>+ ∞</td>
 		<td>NaN</td>
 	</tr>
 	<tr>
 		<td>SRC</td>
 		<td>− 0</td>
-		<td>±0</td>
-		<td>SRC</td>
+		<td>±0SRC</td>
+		<td></td>
 		<td>+ ∞</td>
 		<td>NaN</td>
 	</tr>
@@ -140,8 +139,8 @@ Table 3-39.  FSUBR/FSUBRP/FISUBR Results
 		<td>− ∞</td>
 		<td>− ∞</td>
 		<td>− ∞</td>
-		<td>*</td>
-		<td>NaN</td>
+		<td>*NaN</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>NaN</td>
@@ -155,7 +154,7 @@ Table 3-39.  FSUBR/FSUBRP/FISUBR Results
 
 NOTES:
 F Means finite floating-point value.
-I Means integer.
+IMeans integer.
 \* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
@@ -168,8 +167,8 @@ IF Instruction = FISUBR
         DEST ← ConvertToDoubleExtendedPrecisionFP(SRC) − DEST;
     ELSE (* Source operand is floating-point value *)
         DEST ← SRC − DEST; FI;
-IF Instruction = FSUBRP 
-    THEN 
+IF Instruction = FSUBRP
+    THEN
         PopRegisterStack; FI;
 ```
 ### FPU Flags Affected
@@ -197,6 +196,7 @@ Result is too large for destination format.
 Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -262,5 +262,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

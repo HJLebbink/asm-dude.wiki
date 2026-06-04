@@ -39,11 +39,11 @@
 
 
 ### Description
-Compares the value in ST(0) with an integer source operand and sets the condition code flags C0, C2, and C3 in
-the FPU status word according to the results (see table below). The integer value is converted to double extended-
-precision floating-point format before the comparison is made.
 
-Table 3-26.  FICOM/FICOMP Results
+Compares the value in ST(0) with an integer source operand and sets the condition code flags C0, C2, and C3 in
+the FPU status word according to the results (see table below). The integer value is converted to double extended-precision floating-point format before the comparison is made.
+
+Table 3-28.  FICOM/FICOMP Results
 <table>
 	<tr>
 		<td><b>Condition</b></td>
@@ -80,7 +80,8 @@ Table 3-26.  FICOM/FICOMP Results
 These instructions perform an “unordered comparison.” An unordered comparison also checks the class of the
 numbers being compared (see “FXAM—Examine Floating-Point” in this chapter). If either operand is a NaN or is in
 an undefined format, the condition flags are set to “unordered.”
-The sign of zero is ignored, so that –0.0 ← +0.0.
+
+The sign of zero is ignored, so that –0.0 := +0.0.
 
 The FICOMP instructions pop the register stack following the comparison. To pop the register stack, the processor
 marks the ST(0) register empty and increments the stack pointer (TOP) by 1.
@@ -97,12 +98,12 @@ CASE (relation of operands) OF
                     C3, C2, C0 ← 001;
     ST(0) = SRC:
                     C3, C2, C0 ← 100;
-                    C3, C2, C0 ← 111;
     Unordered:
+                    C3, C2, C0 ← 111;
 ESAC;
-IF Instruction = FICOMP 
-    THEN 
-        PopRegisterStack; 
+IF Instruction = FICOMP
+    THEN
+        PopRegisterStack;
 FI;
 ```
 ### FPU Flags Affected
@@ -122,6 +123,7 @@ One or both operands are NaN values or have unsupported formats.
 One or both operands are denormal values.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
@@ -186,5 +188,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

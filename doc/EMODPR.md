@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EMODPR</b> — Restrict the Permissions of an EPC Page
 <table>
 	<tr>
@@ -37,6 +37,7 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function restricts the access rights associated with an EPC page in an initialized enclave. THE RWX bits of
 the SECINFO parameter are treated as a permissions mask; supplying a value that does not restrict the page
 permissions will have no effect. This instruction can only be executed when current privilege level is 0.
@@ -80,10 +81,10 @@ EMODPR Faulting Conditions
 
 The error codes are:
 
-Table 40-31.  EMODPR Return Value in RAX
+Table 41-30.  EMODPR Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -102,31 +103,29 @@ Table 40-31.  EMODPR Return Value in RAX
 
 Concurrency Restrictions
 
-Table 40-32.  Base Concurrency Restrictions of EMODPR
+Table 41-31.  Base Concurrency Restrictions of EMODPR
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td>EMODPR</td>
 		<td>Target [DS:RCX]</td>
 		<td>Shared</td>
 		<td>#GP</td>
-		<td></td>
 	</tr>
 </table>
 
-40-56 Vol. 3D
-SGX INSTRUCTION REFERENCES
+41-54 Vol. 3D
+INTEL® SGX INSTRUCTION REFERENCES
 
-Table 40-33.  Additional Concurrency Restrictions of EMODPR
+Table 41-32.  Additional Concurrency Restrictions of EMODPR
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -136,7 +135,7 @@ Table 40-33.  Additional Concurrency Restrictions of EMODPR
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -150,7 +149,7 @@ Table 40-33.  Additional Concurrency Restrictions of EMODPR
 		<td>EMODPR</td>
 		<td>Target [DS:RCX]</td>
 		<td>Exclusive</td>
-		<td>SGX_EPC_PAGE _CONFLICT</td>
+		<td>SGX_EP-C_PAGE_CON-FLICT</td>
 		<td>Concurrent</td>
 		<td></td>
 		<td>Concurrent</td>
@@ -163,7 +162,9 @@ Table 40-33.  Additional Concurrency Restrictions of EMODPR
 
 
 #### Temp Variables in EMODPR Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -185,11 +186,12 @@ Table 40-33.  Additional Concurrency Restrictions of EMODPR
 	</tr>
 </table>
 
+```java
 IF (DS:RBX is not 64Byte Aligned)
     THEN #GP(0); FI;
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
@@ -197,30 +199,32 @@ IF ( (SCRATCH_SECINFO reserved fields are not zero ) or
     (SCRATCH_SECINFO.FLAGS.R is 0 and SCRATCH_SECINFO.FLAGS.W is not 0) )
     THEN #GP(0); FI;
 (* Check concurrency with SGX1 or SGX2 instructions on the EPC page *)
-IF (SGX1 or other SGX2 instructions accessing EPC page) 
+IF (SGX1 or other SGX2 instructions accessing EPC page)
     THEN #GP(0); FI;
 IF (EPCM(DS:RCX).VALID is 0 )
     THEN #PF(DS:RCX); FI;
 (* Check the EPC page for concurrency *)
-IF (EPC page in use by another SGX2 instruction) 
-    THEN 
+IF (EPC page in use by another SGX2 instruction)
+    THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_EPC_PAGE_CONFLICT;
         GOTO DONE;
 FI;
 IF (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
-    THEN 
+    THEN
         RFLAGS.ZF ← 1;
+                            Vol. 3D 41-55
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
         RAX ← SGX_PAGE_NOT_MODIFIABLE;
-                            Vol. 3D 40-57
-SGX INSTRUCTION REFERENCES
         GOTO DONE;
 FI;
 IF (EPCM(DS:RCX).PT is not PT_REG)
     THEN #PF(DS:RCX); FI;
 TMP_SECS ← GET_SECS_ADDRESS
 IF (TMP_SECS.ATTRIBUTES.INIT = 0)
-  THEN #GP(0); FI;
+THEN #GP(0); FI;
 (* Set the PR bit to indicate that permission restriction is in progress *)
 EPCM(DS:RCX).PR ← 1;
 (* Update EPCM permissions *)
@@ -233,6 +237,7 @@ DONE:
 RFLAGS.CF,PF,AF,OF,SF ← 0;
 ```
 ### Flags Affected
+
 Sets ZF if page is not modifiable or if other SGX2 instructions are executing concurrently, otherwise cleared. Clears
 CF, PF, AF, OF, SF.
 
@@ -256,8 +261,7 @@ If a memory operand is locked.
 If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 
-40-58 Vol. 3D
+41-56 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

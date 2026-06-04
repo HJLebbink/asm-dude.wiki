@@ -9,17 +9,45 @@
 	</tr>
 	<tr>
 		<td>66 0F 38 DE /r AESDEC xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AES</td>
-		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, operating on a 128-bit data (state) from xmm1 with a 128-bit round key from xmm2/m128.</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using one 128-bit data (state) from xmm1 with one 128-bit round key from xmm2/m128.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG DE /r VAESDEC xmm1, xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
+		<td>VEX.128.66.0F38.WIG DE /r VAESDEC xmm1, xmm2, xmm3/m128</td>
+		<td>BV/V</td>
 		<td></td>
-		<td>Both AES and AVX flags</td>
-		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, operating on a 128-bit data (state) from xmm2 with a 128-bit round key from xmm3/m128; store the result in xmm1.</td>
+		<td>AES AVX</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using one 128-bit data (state) from xmm2 with one 128-bit round key from xmm3/m128; store the result in xmm1.</td>
+	</tr>
+	<tr>
+		<td>VEX.256.66.0F38.WIG DE /r VAESDEC ymm1, ymm2, ymm3/m256</td>
+		<td>B</td>
+		<td>V/V</td>
+		<td>VAES</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using two 128-bit data (state) from ymm2 with two 128-bit round keys from ymm3/m256; store the result in ymm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.128.66.0F38.WIG DE /r VAESDEC xmm1, xmm2, xmm3/m128</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512VL OR AVX10.1)</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using one 128-bit data (state) from xmm2 with one 128-bit round key from xmm3/m128; store the result in xmm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.256.66.0F38.WIG DE /r VAESDEC ymm1, ymm2, ymm3/m256</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512VL OR AVX10.1)</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using two 128-bit data (state) from ymm2 with two 128-bit round keys from ymm3/m256; store the result in ymm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.512.66.0F38.WIG DE /r VAESDEC zmm1, zmm2, zmm3/m512</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512F OR AVX10.1)</td>
+		<td>Perform one round of an AES decryption flow, using the Equivalent Inverse Cipher, using four 128-bit data (state) from zmm2 with four 128-bit round keys from zmm3/m512; store the result in zmm1.</td>
 	</tr>
 </table>
 
@@ -28,48 +56,58 @@
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
 		<td><b>Operand 1</b></td>
-		<td><b>Operand2</b></td>
-		<td><b>Operand3</b></td>
-		<td><b>Operand4</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
+	</tr>
+	<tr>
+		<td>C</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-This instruction performs a single round of the AES decryption flow using the Equivalent Inverse Cipher, with the
-round key from the second source operand, operating on a 128-bit data (state) from the first source operand, and
-store the result in the destination operand.
 
-Use the AESDEC instruction for all but the last decryption round. For the last decryption round, use the AESDE-
-CLAST instruction.
+This instruction performs a single round of the AES decryption flow using the Equivalent Inverse Cipher, using
+one/two/four (depending on vector length) 128-bit data (state) from the first source operand with one/two/four
+(depending on vector length) round key(s) from the second source operand, and stores the result in the destination operand.
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same and must be an
-XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-
-1:128) of the corresponding YMM destination register remain unchanged.
+Use the AESDEC instruction for all but the last decryption round. For the last decryption round, use the AESDE-CLAST instruction.
 
-VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
-source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM
-register are zeroed.
+VEX and EVEX encoded versions of the instruction allow 3-operand (non-destructive) operation. The legacy
+encoded versions of the instruction require that the first source operand and the destination operand are the same
+and must be an XMM register.
+
+The EVEX encoded form of this instruction does not support memory fault suppression.
 
 ### Operation
 
 
 #### AESDEC
+
 ```java
 STATE ← SRC1;
 RoundKey ← SRC2;
@@ -77,30 +115,44 @@ STATE ← InvShiftRows( STATE );
 STATE ← InvSubBytes( STATE );
 STATE ← InvMixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VAESDEC
+#### VAESDEC (128b and 256b VEX Encoded Versions)
+
 ```java
-STATE ← SRC1;
-RoundKey ← SRC2;
-STATE ← InvShiftRows( STATE );
-STATE ← InvSubBytes( STATE );
-STATE ← InvMixColumns( STATE );
-DEST[127:0] ← STATE XOR RoundKey;
-DEST[MAXVL-1:128] ← 0
+(KL,VL) = (1,128), (2,256)
+FOR i = 0 to KL-1:
+    STATE ← SRC1.xmm[i]
+    RoundKey ← SRC2.xmm[i]
+    STATE ← InvShiftRows( STATE )
+    STATE ← InvSubBytes( STATE )
+    STATE ← InvMixColumns( STATE )
+    DEST.xmm[i] ← STATE XOR RoundKey
+```
+#### VAESDEC (EVEX Encoded Version)
+
+```java
+(KL,VL) = (1,128), (2,256), (4,512)
+FOR i = 0 to KL-1:
+    STATE ← SRC1.xmm[i]
+    RoundKey ← SRC2.xmm[i]
+    STATE ← InvShiftRows( STATE )
+    STATE ← InvSubBytes( STATE )
+    STATE ← InvMixColumns( STATE )
+    DEST.xmm[i] ← STATE XOR RoundKey
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-(V)AESDEC:
-__m128i _mm_aesdec (__m128i, __m128i)
+(V)AESDEC __m128i _mm_aesdec (__m128i, __m128i)
+VAESDEC __m256i _mm256_aesdec_epi128(__m256i, __m256i);
+VAESDEC __m512i _mm512_aesdec_epi128(__m512i, __m512i);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

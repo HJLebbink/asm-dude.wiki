@@ -1,9 +1,9 @@
-<b>VGETMANTPS</b> — Extract Float32 Vector of Normalized Mantissas from Float32 Vector
+<b>VGETMANTPS</b> — Extract Float32 Vector of Normalized Mantissas From Float32 Vector
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -11,21 +11,21 @@
 		<td>EVEX.128.66.0F3A.W0 26 /r ib VGETMANTPS xmm1 {k1}{z}, xmm2/m128/m32bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Get normalized mantissa from float32 vector xmm2/m128/m32bcst and store the result in xmm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 26 /r ib VGETMANTPS ymm1 {k1}{z}, ymm2/m256/m32bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Get normalized mantissa from float32 vector ymm2/m256/m32bcst and store the result in ymm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W0 26 /r ib VGETMANTPS zmm1 {k1}{z}, zmm2/m512/m32bcst{sae}, imm8</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Get normalized mantissa from float32 vector zmm2/m512/m32bcst and store the result in zmm1, using imm8 for sign control and mantissa interval normalization, under writemask.</td>
 	</tr>
 </table>
@@ -46,23 +46,22 @@
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Convert single-precision floating values in the source operand (the second operand) to SP FP values with the
-mantissa normalization and sign control specified by the imm8 byte, see Figure 5-15. The converted results are
-written to the destination operand (the first operand) using writemask k1. The normalized mantissa is specified by
-interv (imm8[1:0]) and the sign control (sc) is specified by bits 3:2 of the immediate byte.
+
+Convert single precision floating values in the source operand (the second operand) to single precision floating-point values with the mantissa normalization and sign control specified by the imm8 byte, see Figure 5-15. The
+converted results are written to the destination operand (the first operand) using writemask k1. The normalized
+mantissa is specified by interv (imm8[1:0]) and the sign control (sc) is specified by bits 3:2 of the immediate byte.
 
 The destination operand is a ZMM/YMM/XMM register updated under the writemask. The source operand can be a
-ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector broadcasted from a 32-
-bit memory location.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector broadcasted from a 32-bit memory location.
 
-For each input SP FP value x, The conversion operation is:
+For each input single precision floating-point value x, The conversion operation is:
 
 GetMant(x) = ±2k|x.significand|
 
@@ -70,14 +69,11 @@ where:
 
 1 <= |x.significand| < 2
 
-Unbiased exponent k depends on the interval range defined by interv and whether the exponent of the source is
-even or odd. The sign of the final result is determined by sc and the source sign.
+Unbiased exponent k can be either 0 or -1, depending on the interval range defined by interv, the range of the
+significand and whether the exponent of the source is even or odd. The sign of the final result is determined by sc
+and the source sign. The encoded value of imm8[1:0] and sign control are shown in Figure 5-15.
 
-if interv != 0 then k = -1, otherwise K = 0. The encoded value of imm8[1:0] and sign control are shown
-in Figure 5-15.
-
-Each converted SP FP result is encoded according to the sign control, the unbiased exponent k (adding bias) and a
-mantissa normalized to the range specified by interv.
+Each converted single precision floating-point result is encoded according to the sign control, the unbiased exponent k (adding bias) and a mantissa normalized to the range specified by interv.
 
 The GetMant() function follows Table 5-16 when dealing with floating-point special numbers.
 
@@ -90,108 +86,79 @@ Note: EVEX.vvvv is reserved and must be 1111b, VEX.L must be 0; otherwise instru
 ### Operation
 
 ```java
-GetNormalizeMantissaSP(SRC[31:0] , SignCtrl[1:0], Interv[1:0])
-{
-    // Extracting the SRC sign, exponent and mantissa fields
-    Dst.sign ← SignCtrl[0] ? 0 : Src[31];
-                            // Get sign bit
-    Dst.exp ← SRC[30:23]; ; Get original exponent value
-    Dst.fraction ← SRC[22:0];; Get original fraction value
-    ZeroOperand ← (Dst.exp = 0) AND (Dst.fraction = 0);
-    DenormOperand ← (Dst.exp = 0h) AND (Dst.fraction != 0);
-    InfiniteOperand ← (Dst.exp = 0FFh) AND (Dst.fraction = 0);
-    NaNOperand ← (Dst.exp = 0FFh) AND (Dst.fraction != 0);
-    // Check for NAN operand
-    IF (NaNOperand) 
-    { 
-        IF (SRC = SNaN) {Set #IE;}
-        Return QNAN(SRC);
-    }
-    // Check for Zero and Infinite operands
-    IF ((ZeroOperand) OR (InfiniteOperand) 
-    {
-        Dst.exp ← 07Fh;
-                            // Override exponent with BIAS
-        Return ((Dst.sign<<31) | (Dst.exp<<23) | (Dst.fraction));
-    }
-    // Check for negative operand (including -0.0)
-    IF ((Src[31] = 1) AND SignCtrl[1]) 
-    {
-        Set #IE;
-        Return QNaN_Indefinite;
-    }
-    // Checking for denormal operands
-    IF (DenormOperand) 
-    {
-        IF (MXCSR.DAZ=1) Dst.fraction ← 0;// Zero out fraction
-        ELSE 
-        {
-            // Jbit is the hidden integral bit. Zero in case of denormal operand.
-            Src.Jbit ← 0;
-                            // Zero Src Jbit
-            Dst.exp ← 07Fh;
-                            // Override exponent with BIAS
-            WHILE (Src.Jbit = 0) {
-                            // normalize mantissa
-                Src.Jbit ← Dst.fraction[22];
-                            // Get the fraction MSB
-                Dst.fraction ← (Dst.fraction << 1);
-                            // Start normalizing the mantissa
-                Dst.exp--;
-                            // Adjust the exponent
-            }
-            SET #DE;
-                            // Set DE bit
-        }
-    } 
-            // At this point, Dst.fraction is normalized.
-    // Checking for exponent response
-    Unbiased.exp ← Dst.exp – 07Fh; 
-                            // subtract the bias from exponent
-    IsOddExp ← Unbiased.exp[0];
-                            // recognized unbiased ODD exponent
-    SignalingBit ← Dst.fraction[22];
-    CASE (interv[1:0]) 
-        00: Dst.exp ← 07Fh;
-                            // This is the bias
-        01: Dst.exp ← (IsOddExp) ? 07Eh : 07Fh;
-                            // either bias-1, or bias
-        10: Dst.exp ← 07Eh;
-                            // bias-1
-        11: Dst.exp ← (SignalingBit) ? 07Eh : 07Fh;
-                            // either bias-1, or bias
-    ESAC
-    // Form the final destination
-    DEST[31:0] ← (Dst.sign << 31) OR (Dst.exp << 23) OR (Dst.fraction);
-    Return (DEST);
-}
+def getmant_fp32(src, sign_control, normalization_interval):
+    bias ← 127
+    dst.sign ← sign_control[0] ? 0 : src.sign
+    signed_one ← sign_control[0] ? +1.0 : -1.0
+    dst.exp ← src.exp
+    dst.fraction ← src.fraction
+    zero ← (dst.exp = 0) and ((dst.fraction = 0) or (MXCSR.DAZ=1))
+    denormal ← (dst.exp = 0) and (dst.fraction != 0) and (MXCSR.DAZ=0)
+    infinity ← (dst.exp = 0xFF) and (dst.fraction = 0)
+    nan ← (dst.exp = 0xFF) and (dst.fraction != 0)
+    src_signaling ← src.fraction[22]
+    snan ← nan and (src_signaling = 0)
+    positive ← (src.sign = 0)
+    negative ← (src.sign = 1)
+    if nan:
+        if snan:
+            MXCSR.IE ← 1
+        return qnan(src)
+    if positive and (zero or infinity):
+        return 1.0
+    if negative:
+        if zero:
+            return signed_one
+        if infinity:
+            if sign_control[1]:
+                MXCSR.IE ← 1
+                return QNaN_Indefinite
+            return signed_one
+        if sign_control[1]:
+            MXCSR.IE ← 1
+            return QNaN_Indefinite
+    if denormal:
+        jbit ← 0
+        dst.exp ← bias
+        while jbit = 0:
+            jbit ← dst.fraction[22]
+            dst.fraction ← dst.fraction << 1
+            dst.exp : = dst.exp - 1
+        MXCSR.DE ← 1
+    unbiased_exp ← dst.exp - bias
+    odd_exp  ← unbiased_exp[0]
+    signaling_bit ← dst.fraction[22]
+    if normalization_interval = 0b00:
+        dst.exp ← bias
+    else if normalization_interval = 0b01:
+        dst.exp ← odd_exp ? bias-1 : bias
+    else if normalization_interval = 0b10:
+        dst.exp ← bias-1
+    else if normalization_interval = 0b11:
+        dst.exp ← signaling_bit ? bias-1 : bias
+```
+```java
+    return dst
 ```
 #### VGETMANTPS (EVEX encoded versions)
+
 ```java
-(KL, VL) = (4, 128), (8, 256), (16, 512)
-SignCtrl[1:0] ← IMM8[3:2];
-Interv[1:0] ← IMM8[1:0];
-FOR j ← 0 TO KL-1
-    i ← j * 32
-    IF k1[j] OR *no writemask*
-        THEN 
-            IF (EVEX.b = 1) AND (SRC *is memory*)
-                THEN
-                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[31:0], SignCtrl, Interv)
-                ELSE 
-                    DEST[i+31:i] ←GetNormalizedMantissaSP(SRC[i+31:i], SignCtrl, Interv)
-            FI;
-        ELSE 
-            IF *merging-masking*
-                            ; merging-masking
-                THEN *DEST[i+31:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
-                    DEST[i+31:i] ← 0
-            FI
-    FI;
-ENDFOR
-DEST[MAXVL-1:VL] ← 0
+VGETMANTPS dest{k1}, src, imm8
+VL = 128, 256, or 512
+KL ← VL / 32
+sign_control ← imm8[3:2]
+normalization_interval ← imm8[1:0]
+FOR i ← 0 to KL-1:
+    IF k1[i] or *no writemask*:
+        IF SRC is memory and (EVEX.b = 1):
+            tsrc ← src.float[0]
+        ELSE:
+            tsrc ← src.float[i]
+        DEST.float[i] ← getmant_fp32(tsrc, sign_control, normalization_interval)
+    ELSE IF *zeroing*:
+        DEST.float[i] ← 0
+    //else DEST.float[i] remains unchanged
+DEST[MAX_VL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -209,14 +176,15 @@ VGETMANTPS __m128 _mm_mask_getmant_ps(__m128 s, __mmask8 k, __m128 a, enum intv,
 VGETMANTPS __m128 _mm_maskz_getmant_ps( __mmask8 k, __m128 a, enum intv, enum sgn);
 ```
 ### SIMD Floating-Point Exceptions
-Denormal, Invalid
+
+Denormal, Invalid.
 
 ### Other Exceptions
 
-See Exceptions Type E2.
+See Table 2-48, “Type E2 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

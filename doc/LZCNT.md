@@ -44,20 +44,20 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Counts the number of leading most significant zero bits in a source operand (second operand) returning the result
-into a destination (first operand).
 
-LZCNT differs from BSR. For example, LZCNT will produce the operand size when the input operand is zero. It
-should be noted that on processors that do not support LZCNT, the instruction byte encoding is executed as BSR.
+LZCNT counts the number of leading most significant zero bits in a source operand (second operand) and returns
+the result in the destination (first operand). LZCNT is an extension of the BSR instruction. The key difference
+between the LZCNT and BSR instructions is that when the source operand is zero, LZCNT outputs the operand size
+to the destination operand, whereas BSR leaves the destination operand unmodified.
 
-In 64-bit mode 64-bit operand size requires REX.W=1.
+On processors that do not support LZCNT, the instruction byte encoding is executed as BSR.
 
 ### Operation
 
@@ -83,16 +83,16 @@ FI
 ### Flags Affected
 
 ZF flag is set to 1 in case of zero output (most significant bit of the source is set), and to 0 otherwise, CF flag is set
-to 1 if input was zero and cleared otherwise. OF, SF, PF and AF flags are undefined.
+to 1 if input was zero and cleared otherwise. OF, SF, PF, and AF flags are undefined.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-LZCNT:
-unsigned __int32 _lzcnt_u32(unsigned __int32 src);
-LZCNT:
-unsigned __int64 _lzcnt_u64(unsigned __int64 src);
+LZCNT unsigned __int32 _lzcnt_u32(unsigned __int32 src);
+LZCNT unsigned __int64 _lzcnt_u64(unsigned __int64 src);
 ```
+
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If the DS, ES, FS, or GS register is used to access memory and it contains a null segment
@@ -104,6 +104,8 @@ For a page fault.
 <p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+<p>#UD
+If LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
 
@@ -111,6 +113,8 @@ current privilege level is 3.
 If any part of the operand lies outside of the effective address space from 0 to 0FFFFH.
 <p>#SS(0)
 For an illegal address in the SS segment.
+<p>#UD
+If LOCK prefix is used.
 
 ### Virtual 8086 Mode Exceptions
 
@@ -123,6 +127,8 @@ For a page fault.
 <p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+<p>#UD
+If LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
 
@@ -139,7 +145,8 @@ For a page fault.
 <p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+<p>#UD
+If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

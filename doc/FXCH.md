@@ -25,6 +25,7 @@
 
 
 ### Description
+
 Exchanges the contents of registers ST(0) and ST(i). If no source operand is specified, the contents of ST(0) and
 ST(1) are exchanged.
 
@@ -32,10 +33,10 @@ This instruction provides a simple means of moving values in the FPU register st
 so that they can be operated on by those floating-point instructions that can only operate on values in ST(0). For
 example, the following instruction sequence takes the square root of the third register from the top of the register
 stack:
-
 FXCH ST(3);
 FSQRT;
 FXCH ST(3);
+
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
@@ -82,6 +83,7 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -89,5 +91,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

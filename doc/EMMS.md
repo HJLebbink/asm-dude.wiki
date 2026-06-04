@@ -30,18 +30,18 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/AN/A</td>
+		<td></td>
+		<td>N/AN/A</td>
+		<td></td>
 	</tr>
 </table>
 
 
 ### Description
+
 Sets the values of all the tags in the x87 FPU tag word to empty (all 1s). This operation marks the x87 FPU data
-registers (which are aliased to the MMX technology registers) as available for use by x87 FPU floating-point instructions
-. (See Figure 8-7 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the
+registers (which are aliased to the MMX technology registers) as available for use by x87 FPU floating-point instructions. (See Figure 8-7 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the
 format of the x87 FPU tag word.) All other MMX instructions (other than the EMMS instruction) set all the tags in
 x87 FPU tag word to valid (all 0s).
 
@@ -94,5 +94,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

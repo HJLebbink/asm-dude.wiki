@@ -1,33 +1,47 @@
-<b>VPMADD52LUQ</b> — Packed Multiply of Unsigned 52-bit Integers and Add the Low 52-bit Products
+<b>VPMADD52LUQ</b> — Packed Multiply of Unsigned 52-Bit Integers and Add the Low 52-Bit Products
 to Qword Accumulators
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/En</b></td>
-		<td><b>32/64 bit Mode Support</b></td>
-		<td><b>CPUID</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W1 B4 /r VPMADD52LUQ xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
+		<td>VEX.128.66.0F38.W1 B4 /r VPMADD52LUQ xmm1, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_IFMA AVX512VL</td>
+		<td>AVX_IFMA</td>
+		<td>Multiply unsigned 52-bit integers in xmm2 and xmm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in xmm1.</td>
+	</tr>
+	<tr>
+		<td>VEX.256.66.0F38.W1 B4 /r VPMADD52LUQ ymm1, ymm2, ymm3/m256</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX_IFMA</td>
+		<td>Multiply unsigned 52-bit integers in ymm2 and ymm3/m256 and add the low 52 bits of the 104-bit product to the qword unsigned integers in ymm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.128.66.0F38.W1 B4 /r VPMADD52LUQ xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
+		<td>B</td>
+		<td>V/V (AVX512_IFMA</td>
+		<td>AND AVX512VL) OR AVX10.1</td>
 		<td>Multiply unsigned 52-bit integers in xmm2 and xmm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W1 B4 /r VPMADD52LUQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512_IFMA AVX512VL</td>
-		<td>Multiply unsigned 52-bit integers in ymm2 and ymm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in ymm1 using writemask k1.</td>
+		<td>EVEX.256.66.0F38.W1 B4 /r VPMADD52LUQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>B</td>
+		<td>V/V (AVX512_IFMA</td>
+		<td>AND AVX512VL) OR AVX10.1</td>
+		<td>Multiply unsigned 52-bit integers in ymm2 and ymm3/m256 and add the low 52 bits of the 104-bit product to the qword unsigned integers in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W1 B4 /r VPMADD52LUQ zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512_IFMA</td>
-		<td>Multiply unsigned 52-bit integers in zmm2 and zmm3/m128 and add the low 52 bits of the 104-bit product to the qword unsigned integers in zmm1 using writemask k1.</td>
+		<td>EVEX.512.66.0F38.W1 B4 /r VPMADD52LUQ zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
+		<td>BV/V AVX512_IFMA</td>
+		<td></td>
+		<td>OR AVX10.1</td>
+		<td>Multiply unsigned 52-bit integers in zmm2 and zmm3/m512 and add the low 52 bits of the 104-bit product to the qword unsigned integers in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
@@ -44,31 +58,48 @@ to Qword Accumulators
 	</tr>
 	<tr>
 		<td>A</td>
+		<td>N/A</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>VEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
+	</tr>
+	<tr>
+		<td>B</td>
 		<td>Full</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m(r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Multiplies packed unsigned 52-bit integers in each qword element of the first source operand (the second oper-
-and) with the packed unsigned 52-bit integers in the corresponding elements of the second source operand (the
+
+Multiplies packed unsigned 52-bit integers in each qword element of the first source operand (the second operand) with the packed unsigned 52-bit integers in the corresponding elements of the second source operand (the
 third operand) to form packed 104-bit intermediate results. The low 52-bit, unsigned integer of each 104-bit
 product is added to the corresponding qword unsigned integer of the destination operand (the first operand)
 under the writemask k1.
 
-The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM reg-
-ister, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location
-. The destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1 at 64-bit
+The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1 at 64-bit
 granularity.
 
 ### Operation
 
 
+#### VPMADDLUQ srcdest, src1, src2 (VEX version)
+
+```java
+VL = (128,256)
+KL = VL/64
+FOR i in 0 .. KL-1:
+    temp128 ← zeroextend64(src1.qword[i][51:0]) *zeroextend64(src2.qword[i][51:0])
+    srcdest.qword[i] ← srcdest.qword[i] +zeroextend64(temp128[51:0])
+srcdest[MAXVL:VL] ← 0
+```
 #### VPMADD52LUQ (EVEX encoded)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -82,7 +113,7 @@ FOR j ← 0 TO KL-1
         Temp128[127:0] ← ZeroExtend64(src1[i+51:i]) * tsrc2[63:0];
         Temp2[63:0] ← DEST[i+63:i] + ZeroExtend64(temp128[51:0]) ;
         DEST[i+63:i] ← Temp2[63:0];
-    ELSE 
+    ELSE
         IF *zeroing-masking* THEN
             DEST[i+63:i] ← 0;
         ELSE *merge-masking*
@@ -94,27 +125,29 @@ DEST[MAX_VL-1:VL] ← 0;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
+VPMADD52LUQ __m128i _mm_madd52lo_avx_epu64 (__m128i __X, __m128i __Y, __m128i __Z);
+VPMADD52LUQ __m128i _mm_madd52lo_epu64( __m128i a, __m128i b, __m128i c);
+VPMADD52LUQ __m128i _mm_madd52lo_epu64 (__m128i __X, __m128i __Y, __m128i __Z);
+VPMADD52LUQ __m128i _mm_mask_madd52lo_epu64(__m128i s, __mmask8 k, __m128i a, __m128i b, __m128i c);
+VPMADD52LUQ __m128i _mm_maskz_madd52lo_epu64( __mmask8 k, __m128i a, __m128i b, __m128i c);
+VPMADD52LUQ __m256i _mm256_madd52lo_avx_epu64 (__m256i __X, __m256i __Y, __m256i __Z);
+VPMADD52LUQ __m256i _mm256_madd52lo_epu64( __m256i a, __m256i b, __m256i c);
+VPMADD52LUQ __m256i _mm256_madd52lo_epu64 (__m256i __X, __m256i __Y, __m256i __Z);
+VPMADD52LUQ __m256i _mm256_mask_madd52lo_epu64(__m256i s, __mmask8 k, __m256i a, __m256i b, __m256i c);
+VPMADD52LUQ __m256i _mm256_maskz_madd52lo_epu64( __mmask8 k, __m256i a, __m256i b, __m256i c);
 VPMADD52LUQ __m512i _mm512_madd52lo_epu64( __m512i a, __m512i b, __m512i c);
 VPMADD52LUQ __m512i _mm512_mask_madd52lo_epu64(__m512i s, __mmask8 k, __m512i a, __m512i b, __m512i c);
 VPMADD52LUQ __m512i _mm512_maskz_madd52lo_epu64( __mmask8 k, __m512i a, __m512i b, __m512i c);
-VPMADD52LUQ __m256i _mm256_madd52lo_epu64( __m256i a, __m256i b, __m256i c);
-VPMADD52LUQ __m256i _mm256_mask_madd52lo_epu64(__m256i s, __mmask8 k, __m256i a, __m256i b, __m256i c);
-VPMADD52LUQ __m256i _mm256_maskz_madd52lo_epu64( __mmask8 k, __m256i a, __m256i b, __m256i c);
-VPMADD52LUQ __m128i _mm_madd52lo_epu64( __m128i a, __m128i b, __m128i c);
-VPMADD52LUQ __m128i _mm_mask_madd52lo_epu64(__m128i s, __mmask8 k, __m128i a, __m128i b, __m128i c);
-VPMADD52LUQ __m128i _mm_maskz_madd52lo_epu64( __mmask8 k, __m128i a, __m128i b, __m128i c);
 ```
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E4.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

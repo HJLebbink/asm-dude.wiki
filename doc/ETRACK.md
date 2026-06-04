@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>ETRACK</b> — Activates EBLOCK Checks
 <table>
 	<tr>
@@ -35,6 +35,7 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function provides the mechanism for hardware to track that software has completed the required TLB
 address clears successfully. The instruction can only be executed when the current privilege level is 0.
 
@@ -54,10 +55,10 @@ ETRACK Memory Parameter Semantics
 
 The error codes are:
 
-Table 40-45.  ETRACK Return Value in RAX
+Table 41-41.  ETRACK Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -72,28 +73,26 @@ Table 40-45.  ETRACK Return Value in RAX
 
 Concurrency Restrictions
 
-Table 40-46.  Base Concurrency Restrictions of ETRACK
+Table 41-42. Base Concurrency Restrictions of ETRACK
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td>ETRACK</td>
 		<td>SECS [DS:RCX]</td>
 		<td>Shared</td>
 		<td>#GP</td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-47.  Additional Concurrency Restrictions of ETRACK
+Table 41-43.  Additional Concurrency Restrictions of ETRACK
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -103,7 +102,7 @@ Table 40-47.  Additional Concurrency Restrictions of ETRACK
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -121,12 +120,12 @@ Table 40-47.  Additional Concurrency Restrictions of ETRACK
 		<td>Concurrent</td>
 		<td></td>
 		<td>Exclusive</td>
-		<td>SGX_EPC_PAGE _CONFLICT</td>
+		<td>SGX_EP-C_PAGE_CON-FLICT</td>
 	</tr>
 </table>
 
-40-72 Vol. 3D
-SGX INSTRUCTION REFERENCES
+Vol. 3D 41-65
+INTEL® SGX INSTRUCTION REFERENCES
 
 ### Operation
 
@@ -136,44 +135,21 @@ IF (DS:RCX is not 4KByte Aligned)
 IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 (* Check concurrency with other Intel SGX instructions *)
-IF (Other Intel SGX instructions using tracking facility on this SECS) 
-    THEN 
-        IF (<<VMX non-root operation>> AND <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>>)
-            THEN
-                VMCS.Exit_reason ← SGX_CONFLICT;
-                VMCS.Exit_qualification.code ← TRACKING_RESOURCE_CONFLICT;
-                VMCS.Exit_qualification.error ← 0;
-                VMCS.Guest-physical_address ← SECS(TMP_SECS).ENCLAVECONTEXT;
-                VMCS.Guest-linear_address ← 0;
-        
-            Deliver VMEXIT;
- 
-            ELSE
-                #GP(0);
-        FI;
-FI;
+IF (Other Intel SGX instructions using tracking facility on this SECS)
+    THEN
+        #GP(0); FI;
 IF (EPCM(DS:RCX). VALID = 0)
     THEN #PF(DS:RCX); FI;
-IF (EPCM(DS:RCX).PT ≠ PT_SECS) 
+IF (EPCM(DS:RCX).PT ≠ PT_SECS)
     THEN #PF(DS:RCX); FI;
 (* All processors must have completed the previous tracking cycle*)
-IF ( (DS:RCX).TRACKING ≠ 0) ) 
-    THEN 
-        IF (<<VMX non-root operation>> AND <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>>)
-            THEN
-                VMCS.Exit_reason ← SGX_CONFLICT;
-                VMCS.Exit_qualification.code ← TRACKING_REFERENCE_CONFLICT;
-                VMCS.Exit_qualification.error ← 0;
-                VMCS.Guest-physical_address ← SECS(TMP_SECS).ENCLAVECONTEXT;
-                VMCS.Guest-linear_address ← 0;
-        
-            Deliver VMEXIT;
-        FI;
-    RFLAGS.ZF ← 1;
-        RAX← SGX_PREV_TRK_INCMPL;
+IF ( (DS:RCX).TRACKING ≠ 0) )
+    THEN
+        RFLAGS.ZF ← 1;
+        RAX ← SGX_PREV_TRK_INCMPL;
         GOTO DONE;
     ELSE
-        RAX← 0;
+        RAX ← 0;
         RFLAGS.ZF ← 0;
 FI;
 DONE:
@@ -182,9 +158,6 @@ RFLAGS.CF,PF,AF,OF,SF ← 0;
 ### Flags Affected
 
 Sets ZF if SECS is in use or invalid, otherwise cleared. Clears CF, PF, AF, OF, SF.
-
-Vol. 3D 40-73
-SGX INSTRUCTION REFERENCES
 
 ### Protected Mode Exceptions
 
@@ -206,8 +179,7 @@ If the specified EPC resource is in use.
 If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 
-40-74 Vol. 3D
+41-66 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

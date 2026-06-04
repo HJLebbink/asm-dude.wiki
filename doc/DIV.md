@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,19 +10,11 @@
 	</tr>
 	<tr>
 		<td>F6 /6</td>
-		<td>DIV r/m8</td>
+		<td>DIV r/m8<sup>1</sup></td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide AX by r/m8, with result stored in AL ← Quotient, AH ← Remainder.</td>
-	</tr>
-	<tr>
-		<td>REX + F6 /6</td>
-		<td>DIV r/m8*</td>
-		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Unsigned divide AX by r/m8, with result stored in AL ← Quotient, AH ← Remainder.</td>
+		<td>Unsigned divide AX by r/m8, with result stored in AL := Quotient, AH := Remainder.</td>
 	</tr>
 	<tr>
 		<td>F7 /6</td>
@@ -30,7 +22,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide DX:AX by r/m16, with result stored in AX ← Quotient, DX ← Remainder.</td>
+		<td>Unsigned divide DX:AX by r/m16, with result stored in AX := Quotient, DX := Remainder.</td>
 	</tr>
 	<tr>
 		<td>F7 /6</td>
@@ -38,7 +30,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide EDX:EAX by r/m32, with result stored in EAX ← Quotient, EDX ← Remainder.</td>
+		<td>Unsigned divide EDX:EAX by r/m32, with result stored in EAX := Quotient, EDX := Remainder.</td>
 	</tr>
 	<tr>
 		<td>REX.W + F7 /6</td>
@@ -46,11 +38,12 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Unsigned divide RDX:RAX by r/m64, with result stored in RAX ← Quotient, RDX ← Remainder.</td>
+		<td>Unsigned divide RDX:RAX by r/m64, with result stored in RAX := Quotient, RDX := Remainder.</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -64,30 +57,29 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Divides unsigned the value in the AX, DX:AX, EDX:EAX, or RDX:RAX registers (dividend) by the source operand
 (divisor) and stores the result in the AX (AH:AL), DX:AX, EDX:EAX, or RDX:RAX registers. The source operand can
 be a general-purpose register or a memory location. The action of this instruction depends on the operand size
 (dividend/divisor). Division using 64-bit operand is available only in 64-bit mode.
 
-Non-integral results are truncated (chopped) towards 0. The remainder is always less than the divisor in magni-
-tude. Overflow is indicated with the \#DE (divide error) exception rather than with the CF flag.
+Non-integral results are truncated (chopped) towards 0. The remainder is always less than the divisor in magnitude. Overflow is indicated with the \#DE (divide error) exception rather than with the CF flag.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
 applied, the instruction divides the unsigned value in RDX:RAX by the source operand and stores the quotient in
 RAX, the remainder in RDX.
 
-See the summary chart at the beginning of this section for encoding data and limits. See Table 3-15.
+See the summary chart at the beginning of this section for encoding data and limits. See Table 3-17.
 
-Table 3-15.  DIV Action
+Table 3-17.  DIV Action
 <table>
 	<tr>
 		<td><b>Operand Size</b></td>
@@ -136,12 +128,12 @@ Table 3-15.  DIV Action
 
 ```java
 IF SRC = 0
-    THEN #DE; FI; (* Divide Error *) 
+    THEN #DE; FI; (* Divide Error *)
 IF OperandSize = 8 (* Word/Byte Operation *)
     THEN
         temp ← AX / SRC;
         IF temp > FFH
-            THEN #DE; (* Divide error *) 
+            THEN #DE; (* Divide error *)
             ELSE
                 AL ← temp;
                 AH ← AX MOD SRC;
@@ -150,7 +142,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← DX:AX / SRC;
             IF temp > FFFFH
-                THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *)
             ELSE
                 AX ← temp;
                 DX ← DX:AX MOD SRC;
@@ -160,7 +152,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← EDX:EAX / SRC;
             IF temp > FFFFFFFFH
-                THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *)
             ELSE
                 EAX ← temp;
                 EDX ← EDX:EAX MOD SRC;
@@ -170,7 +162,7 @@ IF OperandSize = 8 (* Word/Byte Operation *)
         THEN
             temp ← RDX:RAX / SRC;
             IF temp > FFFFFFFFFFFFFFFFH
-                THEN #DE; (* Divide error *) 
+                THEN #DE; (* Divide error *)
             ELSE
                 RAX ← temp;
                 RDX ← RDX:RAX MOD SRC;
@@ -179,9 +171,11 @@ IF OperandSize = 8 (* Word/Byte Operation *)
 FI;
 ```
 ### Flags Affected
+
 The CF, OF, SF, ZF, AF, and PF flags are undefined.
 
 ### Protected Mode Exceptions
+
 <p>#DE
 If the source operand (divisor) is 0
 If the quotient is too large for the designated register.
@@ -249,5 +243,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

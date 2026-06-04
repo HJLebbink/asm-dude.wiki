@@ -30,20 +30,20 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adjusts the result of the subtraction of two unpacked BCD values to create a unpacked BCD result. The AL register
 is the implied source and destination operand for this instruction. The AAS instruction is only useful when it follows
 a SUB instruction that subtracts (binary subtraction) one unpacked BCD value from another and stores a byte
-result in the AL register. The AAA instruction then adjusts the contents of the AL register to contain the correct 1-
-digit unpacked BCD result.
+result in the AL register. The AAA instruction then adjusts the contents of the AL register to contain the correct 1-digit unpacked BCD result.
 
 If the subtraction produced a decimal carry, the AH register decrements by 1, and the CF and AF flags are set. If no
 decimal carry occurred, the CF and AF flags are cleared, and the AH register is unchanged. In either case, the AL
@@ -87,6 +87,7 @@ If the LOCK prefix is used.
 Same exceptions as protected mode.
 
 ### Virtual-8086 Mode Exceptions
+
 Same exceptions as protected mode.
 
 ### Compatibility Mode Exceptions
@@ -99,5 +100,4 @@ Same exceptions as protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

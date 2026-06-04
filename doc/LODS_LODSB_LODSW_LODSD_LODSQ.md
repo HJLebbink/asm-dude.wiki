@@ -86,22 +86,21 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads a byte, word, or doubleword from the source operand into the AL, AX, or EAX register, respectively. The
 source operand is a memory location, the address of which is read from the DS:ESI or the DS:SI registers
-(depending on the address-size attribute of the instruction, 32 or 16, respectively). The DS segment may be over-
-ridden with a segment override prefix.
+(depending on the address-size attribute of the instruction, 32 or 16, respectively). The DS segment may be over-ridden with a segment override prefix.
 
-At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the “no-
-operands” form. The explicit-operands form (specified with the LODS mnemonic) allows the source operand to be
+At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the “no-operands” form. The explicit-operands form (specified with the LODS mnemonic) allows the source operand to be
 specified explicitly. Here, the source operand should be a symbol that indicates the size and location of the source
 value. The destination operand is then automatically selected to match the size of the source operand (the AL
 register for byte operands, AX for word operands, and EAX for doubleword operands). This explicit-operands form
@@ -111,8 +110,7 @@ doubleword), but it does not have to specify the correct location. The location 
 registers, which must be loaded correctly before the load string instruction is executed.
 
 The no-operands form provides “short forms” of the byte, word, and doubleword versions of the LODS instructions.
-Here also DS:(E)SI is assumed to be the source operand and the AL, AX, or EAX register is assumed to be the destination
- operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
+Here also DS:(E)SI is assumed to be the source operand and the AL, AX, or EAX register is assumed to be the destination operand. The size of the source and destination operands is selected with the mnemonic: LODSB (byte
 loaded into register AL), LODSW (word loaded into AX), or LODSD (doubleword loaded into EAX).
 
 After the byte, word, or doubleword is transferred from the memory location into the AL, AX, or EAX register, the
@@ -126,8 +124,9 @@ the DF flag in the EFLAGS register.
 
 The LODS, LODSB, LODSW, and LODSD instructions can be preceded by the REP prefix for block loads of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
-further processing of the data moved into the register is  usually necessary before the next transfer can be made.
-See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel® 64 and IA-32
+further processing of the data moved into the register is usually necessary before the next transfer can be made.
+®
+See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel 64 and IA-32
 Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 ### Operation
@@ -136,32 +135,32 @@ Architectures Software Developer’s Manual, Volume 2B, for a description of the
 IF AL ← SRC; (* Byte load *)
     THEN AL ← SRC; (* Byte load *)
         IF DF = 0
-            THEN (E)SI ← (E)SI + 1; 
-            ELSE (E)SI ← (E)SI – 1; 
+            THEN (E)SI ← (E)SI + 1;
+            ELSE (E)SI ← (E)SI – 1;
         FI;
 ELSE IF AX ← SRC; (* Word load *)
     THEN IF DF = 0
-            THEN (E)SI ← (E)SI + 2; 
-            ELSE (E)SI ← (E)SI – 2; 
+            THEN (E)SI ← (E)SI + 2;
+            ELSE (E)SI ← (E)SI – 2;
         IF;
     FI;
 ELSE IF EAX ← SRC; (* Doubleword load *)
     THEN IF DF = 0
-            THEN (E)SI ← (E)SI + 4; 
-            ELSE (E)SI ← (E)SI – 4; 
+            THEN (E)SI ← (E)SI + 4;
+            ELSE (E)SI ← (E)SI – 4;
         FI;
     FI;
 ELSE IF RAX ← SRC; (* Quadword load *)
     THEN IF DF = 0
-            THEN (R)SI ← (R)SI + 8; 
-            ELSE (R)SI ← (R)SI – 8; 
+            THEN (R)SI ← (R)SI + 8;
+            ELSE (R)SI ← (R)SI – 8;
         FI;
     FI;
 FI;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -188,6 +187,7 @@ If a memory operand effective address is outside the SS segment limit.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -218,5 +218,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

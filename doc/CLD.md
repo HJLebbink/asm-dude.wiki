@@ -30,17 +30,17 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Clears the DF flag in the EFLAGS register. When the DF flag is set to 0, string operations increment the index registers
- (ESI and/or EDI). Operation is the same in all modes.
+
+Clears the DF flag in the EFLAGS register. When the DF flag is set to 0, string operations increment the index registers (ESI and/or EDI). Operation is the same in all modes.
 
 ### Operation
 
@@ -57,5 +57,4 @@ The DF flag is set to 0. The CF, OF, ZF, SF, AF, and PF flags are unaffected.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

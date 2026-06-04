@@ -14,7 +14,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Invalid</td>
-		<td>Return to compatibility mode from fast system call</td>
+		<td>Return to compatibility mode from fast system call.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F 07</td>
@@ -22,7 +22,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Invalid</td>
-		<td>Return to 64-bit mode from fast system call</td>
+		<td>Return to 64-bit mode from fast system call.</td>
 	</tr>
 </table>
 
@@ -38,31 +38,29 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-SYSRET is a companion instruction to the SYSCALL instruction. It returns from an OS system-call handler to user
-code at privilege level 3. It does so by loading RIP from RCX and loading RFLAGS from R11.1 With a 64-bit operand
-size, SYSRET remains in 64-bit mode; otherwise, it enters compatibility mode and only the low 32 bits of the registers
- are loaded.
 
-SYSRET loads the CS and SS selectors with values derived from bits 63:48 of the IA32_STAR MSR. However, the CS
-and SS descriptor caches are not loaded from the descriptors (in GDT or LDT) referenced by those selectors.
-Instead, the descriptor caches are loaded with fixed values. See the Operation section for details. It is the respon-
-sibility of OS software to ensure that the descriptors (in GDT or LDT) referenced by those selector values corre-
-spond to the fixed values loaded into the descriptor caches; the SYSRET instruction does not ensure this
+SYSRET is a companion instruction to the SYSCALL instruction. It returns from an OS system-call handler to user
+1
+code at privilege level 3. It does so by loading RIP from RCX and loading RFLAGS from R11. With a 64-bit operand
+size, SYSRET remains in 64-bit mode; otherwise, it enters compatibility mode and only the low 32 bits of the registers are loaded.
+
+SYSRET loads the CS and SS selectors with values derived from bits 63:48 of the IA32_STAR MSR. However, the
+CS and SS descriptor caches are not loaded from the descriptors (in GDT or LDT) referenced by those selectors.
+Instead, the descriptor caches are loaded with fixed values. See the Operation section for details. It is the respon-sibility of OS software to ensure that the descriptors (in GDT or LDT) referenced by those selector values corre-spond to the fixed values loaded into the descriptor caches; the SYSRET instruction does not ensure this
 correspondence.
 
-The SYSRET instruction does not modify the stack pointer (ESP or RSP). For that reason, it is necessary for software
-to switch to the user stack. The OS may load the user stack pointer (if it was saved after SYSCALL) before executing
-SYSRET; alternatively, user code may load the stack pointer (if it was saved before SYSCALL) after receiving control
-from SYSRET.
+The SYSRET instruction does not modify the stack pointer (ESP or RSP). For that reason, it is necessary for software to switch to the user stack. The OS may load the user stack pointer (if it was saved after SYSCALL) before
+executing SYSRET; alternatively, user code may load the stack pointer (if it was saved before SYSCALL) after
+receiving control from SYSRET.
 
 If the OS loads the stack pointer before executing SYSRET, it must ensure that the handler of any interrupt or
 exception delivered between restoring the stack pointer and successful execution of SYSRET is not invoked with the
@@ -71,13 +69,12 @@ user stack. It can do so using approaches such as the following:
  * External interrupts. The OS can prevent an external interrupt from being delivered by clearing EFLAGS.IF
 before loading the user stack pointer.
 
- *  Nonmaskable interrupts (NMIs). The OS can ensure that the NMI handler is invoked with the correct stack by
+ * Nonmaskable interrupts (NMIs). The OS can ensure that the NMI handler is invoked with the correct stack by
+using the interrupt stack table (IST) mechanism for gate 2 (NMI) in the IDT (see Section 7.14.5, “Interrupt
+®
+Stack Table,” in Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A).
 
-using the interrupt stack table (IST) mechanism for gate 2 (NMI) in the IDT (see Section 6.14.5, “Interrupt
-Stack Table,” in Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A).
-
- *  General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
-
+ * General-protection exceptions (\#GP). The SYSRET instruction generates \#GP(0) if the value of RCX is not
 canonical. The OS can address this possibility using one or more of the following approaches:
 
 — Confirming that the value of RCX is canonical before executing SYSRET.
@@ -86,17 +83,30 @@ canonical. The OS can address this possibility using one or more of the followin
 
 — Using the IST mechanism for gate 13 (\#GP) in the IDT.
 
+When shadow stacks are enabled at privilege level 3 the instruction loads SSP with value from IA32_PL3_SSP MSR.
+Refer to Chapter 6, “Procedure Calls, Interrupts, and Exceptions‚” and Chapter 18, “Control-flow Enforcement
+®
+Technology (CET)‚” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for additional
+CET details.
+
+The instruction cannot be executed when FRED transitions are enabled. An operating system that has enabled
+FRED transitions should use ERETU instead.
+
 1. Regardless of the value of R11, the RF and VM flags are always 0 in RFLAGS after execution of SYSRET. In addition, all reserved bits
 in RFLAGS retain the fixed values.
+Instruction ordering. Instructions following a SYSRET may be fetched from memory before earlier instructions
+complete execution, but they will not execute (even speculatively) until all instructions prior to the SYSRET have
+completed execution (the later instructions may execute before data stored by the earlier instructions have
+become globally visible).
 
 ### Operation
 
 ```java
-IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1)
-(* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER *)
+IF (CS.L ≠ 1 ) or (IA32_EFER.LMA ≠ 1) or (IA32_EFER.SCE ≠ 1) or (CR4.FRED = 1)
+(* Not in 64-Bit Mode or SYSCALL/SYSRET not enabled in IA32_EFER or FRED enabled *)
     THEN #UD; FI;
 IF (CPL ≠ 0) THEN #GP(0); FI;
-IF (operand size is 64-bit) 
+IF (operand size is 64-bit)
     THEN (* Return to 64-Bit Mode *)
         IF (RCX is not canonical) THEN #GP(0);
         RIP ← RCX;
@@ -104,8 +114,8 @@ IF (operand size is 64-bit)
         RIP ← ECX;
 FI;
 RFLAGS ← (R11 & 3C7FD7H) | 2;
-                            (* Clear RF, VM, reserved bits; set bit 2 *)
-IF (operand size is 64-bit) 
+                            (* Clear RF, VM, reserved bits; set bit 1 *)
+IF (operand size is 64-bit)
     THEN CS.Selector ← IA32_STAR[63:48]+16;
     ELSE CS.Selector ← IA32_STAR[63:48];
 FI;
@@ -121,7 +131,7 @@ CS.Type ← 11;
 CS.S ← 1;
 CS.DPL ← 3;
 CS.P ← 1;
-IF (operand size is 64-bit) 
+IF (operand size is 64-bit)
     THEN (* Return to 64-Bit Mode *)
         CS.L ← 1;
                             (* 64-bit code segment *)
@@ -136,6 +146,9 @@ FI;
 CS.G ← 1;
                             (* 4-KByte granularity *)
 CPL ← 3;
+IF ShadowStackEnabled(CPL)
+    SSP ← IA32_PL3_SSP;
+FI;
 SS.Selector ← (IA32_STAR[63:48]+8) OR 3;
                             (* RPL forced to 3 *)
 (* Set rest of SS to a fixed value *)
@@ -153,7 +166,9 @@ SS.B ← 1;
 SS.G ← 1;
                             (* 4-KByte granularity *)
 ```
+
 ### Flags Affected
+
 All.
 
 ### Protected Mode Exceptions
@@ -162,6 +177,7 @@ All.
 The SYSRET instruction is not recognized in protected mode.
 
 ### Real-Address Mode Exceptions
+
 <p>#UD
 The SYSRET instruction is not recognized in real-address mode.
 
@@ -180,10 +196,10 @@ The SYSRET instruction is not recognized in compatibility mode.
 <p>#UD
 If IA32_EFER.SCE = 0.
 If the LOCK prefix is used.
-If CPL ≠ 0.
+If CR4.FRED = 1.
 <p>#GP(0)
+If CPL ≠ 0.
 If the return is to 64-bit mode and RCX contains a non-canonical address.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

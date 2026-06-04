@@ -1,4 +1,4 @@
-<b>FCOS</b> —  Cosine
+<b>FCOS</b> — Cosine
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -18,11 +18,14 @@
 
 
 ### Description
+
 Computes the approximate cosine of the source operand in register ST(0) and stores the result in ST(0). The
-source operand must be given in radians and must be within the range −263 to +263. The following table shows the
+63
+63
+source operand must be given in radians and must be within the range −2 to +2 . The following table shows the
 results obtained when taking the cosine of various classes of numbers.
 
-Table 3-23.  FCOS Results
+Table 3-25.  FCOS Results
 <table>
 	<tr>
 		<td><b>ST(0) SRC</b></td>
@@ -59,17 +62,22 @@ Table 3-23.  FCOS Results
 </table>
 
 F Means finite floating-point value.
-\*  Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
+\* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 
 If the source operand is outside the acceptable range, the C2 flag in the FPU status word is set, and the value in
 register ST(0) remains unchanged. The instruction does not raise an exception when the source operand is out of
 range. It is up to the program to check the C2 flag for out-of-range conditions. Source values outside the range −
-263 to +263 can be reduced to the range of the instruction by subtracting an appropriate integer multiple of 2π.
-However, even within the range -263 to +263, inaccurate results can occur because the finite approximation of π
+63
+63
+2 to +2 can be reduced to the range of the instruction by subtracting an appropriate integer multiple of 2π.
+63
+63
+However, even within the range -2 to +2 , inaccurate results can occur because the finite approximation of π
 used internally for argument reduction is not sufficient in all cases. Therefore, for accurate results it is safe to apply
 FCOS only to arguments reduced accurately in software, to a value smaller in absolute value than 3π/8. See the
-sections titled “Approximation of Pi” and “Transcendental Instruction Accuracy” in Chapter 8 of the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 1, for a discussion of the proper value to use for π in
+®
+sections titled “Approximation of Pi” and “Transcendental Instruction Accuracy” in Chapter 8 of the Intel 64 and
+
 performing such reductions.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
@@ -77,7 +85,8 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 ### Operation
 
 ```java
-IF |ST(0)| < 263
+            63
+IF |ST(0)| < 2
 THEN
     C2 ← 0;
     ST(0) ← FCOS(ST(0)); // approximation of cosine
@@ -85,13 +94,18 @@ ELSE (* Source operand is out-of-range *)
     C2 ← 1;
 FI;
 ```
+
 ### FPU Flags Affected
+
 C1
 Set to 0 if stack underflow occurred.
 Set if result was rounded up; cleared otherwise.
 Undefined if C2 is 1.
-Set to 1 if outside range (−263 < source operand < +263); otherwise, set to 0.
+63
+63
 C2
+Set to 1 if outside range (−2
+< source operand < +2 ); otherwise, set to 0.
 C0, C3
 Undefined.
 
@@ -99,8 +113,8 @@ Undefined.
 
 <p>#IS
 Stack underflow occurred.
-Source operand is an SNaN value, ∞, or unsupported format.
 <p>#IA
+Source operand is an SNaN value, ∞, or unsupported format.
 <p>#D
 Source is a denormal value.
 <p>#P
@@ -132,5 +146,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

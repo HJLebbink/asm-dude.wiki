@@ -1,9 +1,9 @@
-<b>RORX</b> —  Rotate Right Logical Without Affecting Flags
+<b>RORX</b> — Rotate Right Logical without Affecting Flags
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32 -bit Mode</b></td>
+		<td><b>64/32-bit Mode</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -12,14 +12,14 @@
 		<td>RMI</td>
 		<td>V/V</td>
 		<td>BMI2</td>
-		<td>Rotate 32-bit r/m32 right imm8 times without affecting arithmetic flags.</td>
+		<td>Rotate 32-bit r/m32 right imm8 times and load into r32 without affecting arithmetic flags.</td>
 	</tr>
 	<tr>
 		<td>VEX.LZ.F2.0F3A.W1 F0 /r ib RORX r64, r/m64, imm8</td>
 		<td>RMI</td>
 		<td>V/N.E.</td>
 		<td>BMI2</td>
-		<td>Rotate 64-bit r/m64 right imm8 times without affecting arithmetic flags.</td>
+		<td>Rotate 64-bit r/m64 right imm8 times and load into r64 without affecting arithmetic flags.</td>
 	</tr>
 </table>
 
@@ -37,15 +37,16 @@
 		<td>RMI</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Rotates the bits of second operand right by the count value specified in imm8 without affecting arithmetic flags.
-The RORX instruction does not read or write the arithmetic flags.
+
+Rotates the bits of source operand right by the count value specified in imm8 without affecting arithmetic flags. The
+result is written to the destination operand.
 
 This instruction is not supported in real mode and virtual-8086 mode. The operand size is always 32 bits if not in
 64-bit mode. In 64-bit mode operand size 64 requires VEX.W1. VEX.W1 is ignored in non-64-bit modes. An
@@ -57,14 +58,14 @@ attempt to execute this instruction with VEX.L not equal to 0 will cause \#UD.
 IF (OperandSize = 32)
     y ← imm8 AND 1FH;
     DEST ← (SRC >> y) | (SRC << (32-y));
-ELSEIF (OperandSize = 64 ) 
+ELSEIF (OperandSize = 64)
     y ← imm8 AND 3FH;
     DEST ← (SRC >> y) | (SRC << (64-y));
-ENDIF
+FI;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -72,14 +73,11 @@ Auto-generated from high-level language.
 ```
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Section 2.5.1, “Exception Conditions for VEX-Encoded GPR Instructions”, Table 2-29; additionally
-<p>#UD
-If VEX.W = 1.
+See Table 2-29, “Type 13 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

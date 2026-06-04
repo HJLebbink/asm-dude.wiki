@@ -10,28 +10,28 @@
 	<tr>
 		<td>66 0F 1A /r BNDMOV bnd1, bnd2/m64</td>
 		<td>RM</td>
-		<td>NE/V</td>
+		<td>N.E./V</td>
 		<td>MPX</td>
 		<td>Move lower and upper bound from bnd2/m64 to bound register bnd1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 1A /r BNDMOV bnd1, bnd2/m128</td>
 		<td>RM</td>
-		<td>V/NE</td>
+		<td>V/N.E.</td>
 		<td>MPX</td>
 		<td>Move lower and upper bound from bnd2/m128 to bound register bnd1.</td>
 	</tr>
 	<tr>
 		<td>66 0F 1B /r BNDMOV bnd1/m64, bnd2</td>
 		<td>MR</td>
-		<td>NE/V</td>
+		<td>N.E./V</td>
 		<td>MPX</td>
 		<td>Move lower and upper bound from bnd2 to bnd1/m64.</td>
 	</tr>
 	<tr>
 		<td>66 0F 1B /r BNDMOV bnd1/m128, bnd2</td>
 		<td>MR</td>
-		<td>V/NE</td>
+		<td>V/N.E.</td>
 		<td>MPX</td>
 		<td>Move lower and upper bound from bnd2 to bound register bnd1/m128.</td>
 	</tr>
@@ -50,24 +50,25 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 BNDMOV moves a pair of lower and upper bound values from the source operand (the second operand) to the
 destination (the first operand). Each operation is 128-bit move. The exceptions are same as the MOV instruction.
 The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5.
 <table>
 	<tr>
-		<td colspan=15 rowspan=9><b>Upper Bound (UB) Lower Bound (LB) BNDMOV to memory in 64-bit mode 16 8 0 Byte offset Upper Bound (UB) Lower Bound (LB) BNDMOV to memory in 32-bit mode 16 8 4 0 Byte offset</b></td>
+		<td colspan=15 rowspan=9><b>BNDMOV to memory in 64-bit mode Upper Bound (UB) Lower Bound (LB) 0 Byte offset 16 8 BNDMOV to memory in 32-bit mode Upper Bound (UB) Lower Bound (LB) 0 Byte offset 16 8 4</b></td>
 	</tr>
 	<tr>
 		<td colspan=5>Upper Bound (UB)</td>
@@ -84,7 +85,7 @@ The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5
 	<tr>
 		<td colspan=5>Upper Bound (UB)</td>
 		<td colspan=4>Lower Bound (LB)</td>
-		<td colspan=5 rowspan=4>BNDMOV to memory in 32-bit mode 4 0 Byte offset</td>
+		<td colspan=5>BNDMOV to memory in 32-bit mode</td>
 	</tr>
 	<tr>
 	</tr>
@@ -93,13 +94,13 @@ The memory format for loading/store bounds in 64-bit mode is shown in Figure 3-5
 		<td colspan=3></td>
 		<td colspan=4></td>
 		<td></td>
-		<td colspan=2 rowspan=2></td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
 	</tr>
 </table>
 
-Figure 3-5.  Memory Layout of BNDMOV to/from Memory
+Figure 3-5. Memory Layout of BNDMOV to/from Memory
 
 This instruction does not change flags.
 
@@ -107,37 +108,41 @@ This instruction does not change flags.
 
 
 #### BNDMOV register to register
+
 ```java
-DEST.LB ← SRC.LB; 
-DEST.UB ← SRC.UB; 
+DEST.LB ← SRC.LB;
+DEST.UB ← SRC.UB;
 ```
+
 #### BNDMOV from memory
+
 ```java
 IF 64-bit mode THEN
-        DEST.LB ← LOAD_QWORD(SRC); 
-        DEST.UB ← LOAD_QWORD(SRC+8); 
+        DEST.LB ← LOAD_QWORD(SRC);
+        DEST.UB ← LOAD_QWORD(SRC+8);
     ELSE
-        DEST.LB ← LOAD_DWORD_ZERO_EXT(SRC); 
-        DEST.UB ← LOAD_DWORD_ZERO_EXT(SRC+4); 
+        DEST.LB ← LOAD_DWORD_ZERO_EXT(SRC);
+        DEST.UB ← LOAD_DWORD_ZERO_EXT(SRC+4);
 FI;
 ```
 #### BNDMOV to memory
+
 ```java
 IF 64-bit mode THEN
-        DEST[63:0] ← SRC.LB; 
-        DEST[127:64] ← SRC.UB; 
+        DEST[63:0] ← SRC.LB;
+        DEST[127:64] ← SRC.UB;
     ELSE
-        DEST[31:0] ← SRC.LB; 
-        DEST[63:32] ← SRC.UB; 
+        DEST[31:0] ← SRC.LB;
+        DEST[63:32] ← SRC.UB;
 FI;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-BNDMOV 
-void * _bnd_copy_ptr_bounds(const void *q, const void *r)
+BNDMOV void * _bnd_copy_ptr_bounds(const void *q, const void *r)
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -169,6 +174,7 @@ If the memory operand effective address is outside the CS, DS, ES, FS, or GS seg
 If the memory operand effective address is outside the SS segment limit.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#UD
 If the LOCK prefix is used but the destination is not a memory operand.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
@@ -201,5 +207,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

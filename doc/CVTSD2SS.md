@@ -1,4 +1,4 @@
-<b>CVTSD2SS</b> — Convert Scalar Double-Precision Floating-Point Value to Scalar Single-Precision
+<b>CVTSD2SS</b> — Convert Scalar Double Precision Floating-Point Value to Scalar Single Precision
 Floating-Point Value
 <table>
 	<tr>
@@ -13,21 +13,21 @@ Floating-Point Value
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Convert one double-precision floating-point value in xmm2/m64 to one single-precision floating-point value in xmm1.</td>
+		<td>Convert one double precision floating-point value in xmm2/m64 to one single precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.LIG.F2.0F.WIG 5A /r VCVTSD2SS xmm1,xmm2, xmm3/m64</td>
+		<td>VEX.LIG.F2.0F.WIG 5A /r VCVTSD2SS xmm1,xmm2, xmm3/m64</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Convert one double-precision floating-point value in xmm3/m64 to one single-precision floating-point value and merge with high bits in xmm2.</td>
+		<td>Convert one double precision floating-point value in xmm3/m64 to one single precision floating-point value and merge with high bits in xmm2.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F2.0F.W1 5A /r VCVTSD2SS xmm1 {k1}{z}, xmm2, xmm3/m64{er}</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert one double-precision floating-point value in xmm3/m64 to one single-precision floating-point value and merge with high bits in xmm2 under writemask k1.</td>
+		<td>EVEX.LLIG.F2.0F.W1 5A /r VCVTSD2SS xmm1 {k1}{z}, xmm2, xmm3/m64{er}</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one double precision floating-point value in xmm3/m64 to one single precision floating-point value and merge with high bits in xmm2 under writemask k1.</td>
 	</tr>
 </table>
 
@@ -44,36 +44,37 @@ Floating-Point Value
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
-		<td>ModRM:reg (w)</td>
+		<td>N/A</td>
+		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>VEX.vvvv</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Converts a double-precision floating-point value in the “convert-from” source operand (the second operand in
-SSE2 version, otherwise the third operand) to a single-precision floating-point value in the destination operand.
 
-When the “convert-from” operand is an XMM register, the double-precision floating-point value is contained in the
+Converts a double precision floating-point value in the “convert-from” source operand (the second operand in SSE2
+version, otherwise the third operand) to a single precision floating-point value in the destination operand.
+
+When the “convert-from” operand is an XMM register, the double precision floating-point value is contained in the
 low quadword of the register. The result is stored in the low doubleword of the destination operand. When the
 conversion is inexact, the value returned is rounded according to the rounding control bits in the MXCSR register.
 
@@ -83,8 +84,7 @@ operand is an XMM register.
 
 VEX.128 and EVEX encoded versions: The “convert-from” source operand (the third operand) can be an XMM
 register or a 64-bit memory location. The first source and destination operands are XMM registers. Bits (127:32) of
-the XMM register destination are copied from the corresponding bits in the first source operand. Bits (MAXVL-
-1:128) of the destination register are zeroed.
+the XMM register destination are copied from the corresponding bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
 
 EVEX encoded version: the converted result in written to the low doubleword element of the destination under the
 writemask.
@@ -95,38 +95,38 @@ unpredictable behavior across different processor generations.
 ### Operation
 
 
-#### VCVTSD2SS (EVEX encoded version)
+#### VCVTSD2SS (EVEX Encoded Version)
+
 ```java
-IF (SRC2 *is register*) AND (EVEX.b = 1) 
+IF (SRC2 *is register*) AND (EVEX.b = 1)
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 IF k1[0] or *no writemask*
     THEN
             DEST[31:0] ← Convert_Double_Precision_To_Single_Precision_Floating_Point(SRC2[63:0]);
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VCVTSD2SS (VEX.128 encoded version)
+#### VCVTSD2SS (VEX.128 Encoded Version)
+
 ```java
-DEST[31:0] ←Convert_Double_Precision_To_Single_Precision_Floating_Point(SRC2[63:0]);
-DEST[127:32] ←SRC1[127:32]
-DEST[MAXVL-1:128] ←0
+DEST[31:0] ← Convert_Double_Precision_To_Single_Precision_Floating_Point(SRC2[63:0]);
+DEST[127:32] ← SRC1[127:32]
 ```
-#### CVTSD2SS (128-bit Legacy SSE version)
+#### CVTSD2SS (128-bit Legacy SSE Version)
+
 ```java
-DEST[31:0] ←Convert_Double_Precision_To_Single_Precision_Floating_Point(SRC[63:0]);
+DEST[31:0] ← Convert_Double_Precision_To_Single_Precision_Floating_Point(SRC[63:0]);
 (* DEST[MAXVL-1:32] Unmodified *)
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -139,14 +139,10 @@ VCVTSD2SS __m128 _mm_maskz_cvt_roundsd_ss( __mmask8 k, __m128 a,__m128d b, int r
 CVTSD2SS __m128_mm_cvtsd_ss(__m128 a, __m128d b)
 ```
 ### SIMD Floating-Point Exceptions
-Overflow, Underflow, Invalid, Precision, Denormal
+
+Overflow, Underflow, Invalid, Precision, Denormal.
 
 ### Other Exceptions
 
-VEX-encoded instructions, see Exceptions Type 3.
-
-EVEX-encoded instructions, see Exceptions Type E3.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

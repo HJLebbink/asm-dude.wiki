@@ -1,7 +1,7 @@
 <b>OUT</b> — Output to Port
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
 		<td><b>Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
@@ -58,7 +58,8 @@
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See the IA-32 Architecture Compatibility section below.
 
 ### Instruction Operand Encoding
 <table>
@@ -72,21 +73,22 @@
 	<tr>
 		<td>I</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies the value from the second operand (source operand) to the I/O port specified with the destination operand
 (first operand). The source operand can be register AL, AX, or EAX, depending on the size of the port being
 accessed (8, 16, or 32 bits, respectively); the destination operand can be a byte-immediate or the DX register.
@@ -99,15 +101,14 @@ attribute of the instruction for a 16- or 32-bit I/O port.
 At the machine code level, I/O instructions are shorter when accessing 8-bit I/O ports. Here, the upper eight bits
 of the port address will be 0.
 
-This instruction is only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter 18,
-“Input/Output,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more information
- on accessing I/O ports in the I/O address space.
+This instruction is only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter 20,
+®
+“Input/Output,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more information on accessing I/O ports in the I/O address space.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-### IA-32 Architecture Compatibility
-
-After executing an OUT instruction, the Pentium® processor ensures that the EWBE\# pin has been sampled active
+®
+After executing an OUT instruction, the Pentium processor ensures that the EWBE\# pin has been sampled active
 before it begins to execute the next instruction. (Note that the instruction can be prefetched if EWBE\# is not active,
 but it will not be executed until the EWBE\# pin is sampled active.) Only the Pentium processor family has the
 EWBE\# pin.
@@ -120,7 +121,7 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
                 #GP(0);
-            ELSE ( * I/O operation is allowed *) 
+            ELSE ( * I/O operation is allowed *)
                 DEST ← SRC; (* Writes to selected I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode with CPL ≤ IOPL *)
@@ -128,7 +129,8 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
 FI;
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -161,5 +163,4 @@ Same as protected mode exceptions.
 Same as protected mode exceptions.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

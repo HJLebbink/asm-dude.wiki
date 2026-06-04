@@ -1,24 +1,21 @@
 <b>VERR / VERW</b> — Verify a Segment for Reading or Writing
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>0F 00 /4</td>
-		<td>VERR r/m16</td>
+		<td>0F 00 /4 VERR r/m16</td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Set ZF=1 if segment specified with r/m16 can be read.</td>
 	</tr>
 	<tr>
-		<td>0F 00 /5</td>
-		<td>VERW r/m16</td>
+		<td>0F 00 /5 VERW r/m16</td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
@@ -39,19 +36,20 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Verifies whether the code or data segment specified with the source operand is readable (VERR) or writable (VERW)
-from the current privilege level (CPL). The source operand is a 16-bit register or a memory location that contains
-the segment selector for the segment to be verified. If the segment is accessible and readable (VERR) or writable
-(VERW), the ZF flag is set; otherwise, the ZF flag is cleared. Code segments are never verified as writable. This
-check cannot be performed on system segments.
+
+Verifies whether the code or data segment specified with the source operand is readable (VERR) or writable
+(VERW) from the current privilege level (CPL). The source operand is a 16-bit register or a memory location that
+contains the segment selector for the segment to be verified. If the segment is accessible and readable (VERR) or
+writable (VERW), the ZF flag is set; otherwise, the ZF flag is cleared. Code segments are never verified as writable.
+This check cannot be performed on system segments.
 
 To set the ZF flag, the following conditions must be met:
 
@@ -81,19 +79,24 @@ IF SRC(Offset) > (GDTR(Limit) or (LDTR(Limit))
     THEN ZF ← 0; FI;
 Read segment descriptor;
 IF SegmentDescriptor(DescriptorType) = 0 (* System segment *)
-or (SegmentDescriptor(Type) ≠ conforming code segment) 
+or (SegmentDescriptor(Type) ≠ conforming code segment)
 and (CPL > DPL) or (RPL > DPL)
     THEN
         ZF ← 0;
     ELSE
         IF ((Instruction = VERR) and (Segment readable))
         or ((Instruction = VERW) and (Segment writable))
-            THEN 
+            THEN
                 ZF ← 1;
+            ELSE
+                ZF ← 0;
+```
+```java
         FI;
 FI;
 ```
 ### Flags Affected
+
 The ZF flag is set to 1 if the segment is accessible and readable (VERR) or writable (VERW); otherwise, it is set to 0.
 
 ### Protected Mode Exceptions
@@ -144,5 +147,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

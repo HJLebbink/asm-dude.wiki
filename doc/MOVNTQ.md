@@ -14,7 +14,7 @@
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Move quadword from mm to m64 using non- temporal hint.</td>
+		<td>Move quadword from mm to m64 using non-temporal hint.</td>
 	</tr>
 </table>
 
@@ -32,16 +32,16 @@
 		<td>MR</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Moves the quadword in the source operand (second operand) to the destination operand (first operand) using a
-non-temporal hint to minimize cache pollution during the write to memory. The source operand is an MMX tech-
-nology register, which is assumed to contain packed integer data (packed bytes, words, or doublewords). The
+non-temporal hint to minimize cache pollution during the write to memory. The source operand is an MMX technology register, which is assumed to contain packed integer data (packed bytes, words, or doublewords). The
 destination operand is a 64-bit memory location.
 
 The non-temporal hint is implemented by using a write combining (WC) memory type protocol when writing the
@@ -49,7 +49,8 @@ data to memory. Using this protocol, the processor does not write the data into 
 fetch the corresponding cache line from memory into the cache hierarchy. The memory type of the region being
 written to can override the non-temporal hint, if the memory address specified for the non-temporal store is in an
 uncacheable (UC) or write protected (WP) memory region. For more information on non-temporal stores, see
-“Caching of Temporal vs. Non-Temporal Data” in Chapter 10 in the Intel® 64 and IA-32 Architectures Software
+®
+“Caching of Temporal vs. Non-Temporal Data” in Chapter 10 in the Intel 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 1.
 
 Because the WC protocol uses a weakly-ordered memory consistency model, a fencing operation implemented with
@@ -65,18 +66,16 @@ DEST ← SRC;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-MOVNTQ:
-void _mm_stream_pi(__m64 * p, __m64 a)
+MOVNTQ void _mm_stream_pi(__m64 * p, __m64 a)
 ```
 ### SIMD Floating-Point Exceptions
 
 None.
 
 ### Other Exceptions
-
-See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without FP Exception,” in the Intel® 64
-and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+®
+See Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel
+64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

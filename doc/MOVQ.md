@@ -2,8 +2,8 @@
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/ En 64/32-bit</b></td>
-		<td><b>Mode</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64/32-bit Mode</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -39,7 +39,7 @@
 		<td>EVEX.128.F3.0F.W1 7E /r VMOVQ xmm1, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move quadword from xmm2/m64 to xmm1.</td>
 	</tr>
 	<tr>
@@ -60,7 +60,7 @@
 		<td>EVEX.128.66.0F.W1 D6 /r VMOVQ xmm1/m64, xmm2</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move quadword from xmm2 register to xmm1/m64.</td>
 	</tr>
 </table>
@@ -78,51 +78,50 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies a quadword from the source operand (second operand) to the destination operand (first operand). The
 source and destination operands can be MMX technology registers, XMM registers, or 64-bit memory locations.
-This instruction can be used to move a quadword between two MMX technology registers or between an MMX tech-
-nology register and a 64-bit memory location, or to move data between two XMM registers or between an XMM
+This instruction can be used to move a quadword between two MMX technology registers or between an MMX technology register and a 64-bit memory location, or to move data between two XMM registers or between an XMM
 register and a 64-bit memory location. The instruction cannot be used to transfer data between memory locations.
 
 When the source operand is an XMM register, the low quadword is moved; when the destination operand is an XMM
 register, the quadword is stored to the low quadword of the register, and the high quadword is cleared to all 0s.
 
-In 64-bit mode and if not encoded using VEX/EVEX, use of the REX prefix in the form of REX.R permits this instruction
- to access additional registers (XMM8-XMM15).
+In 64-bit mode and if not encoded using VEX/EVEX, use of the REX prefix in the form of REX.R permits this instruction to access additional registers (XMM8-XMM15).
 
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, otherwise instructions will \#UD.
 
@@ -132,61 +131,70 @@ If VMOVQ is encoded with VEX.L= 1, an attempt to execute the instruction encoded
 ### Operation
 
 
-#### MOVQ instruction when operating on MMX technology registers and memory locations
+#### MOVQ Instruction When Operating on MMX Technology Registers and Memory Locations
+
 ```java
     DEST ← SRC;
 ```
-#### MOVQ instruction when source and destination operands are XMM registers
+#### MOVQ Instruction When Source and Destination Operands are XMM Registers
+
 ```java
     DEST[63:0] ← SRC[63:0];
+```
+```java
     DEST[127:64] ← 0000000000000000H;
 ```
-#### MOVQ instruction when source operand is XMM register and destination
+#### MOVQ Instruction When Source Operand is XMM Register and Destination
+
 ```java
 operand is memory location:
     DEST ← SRC[63:0];
 ```
-#### MOVQ instruction when source operand is memory location and destination
+#### MOVQ Instruction When Source Operand is Memory Location and Destination
+
 ```java
 operand is XMM register:
     DEST[63:0] ← SRC;
     DEST[127:64] ← 0000000000000000H;
 ```
-#### VMOVQ (VEX.NDS.128.F3.0F 7E) with XMM register source and destination
+#### VMOVQ (VEX.128.F3.0F 7E) With XMM Register Source and Destination
+
 ```java
 DEST[63:0] ← SRC[63:0]
-DEST[MAXVL-1:64] ← 0
 ```
-#### VMOVQ (VEX.128.66.0F D6) with XMM register source and destination
+#### VMOVQ (VEX.128.66.0F D6) With XMM Register Source and Destination
+
 ```java
 DEST[63:0] ← SRC[63:0]
-DEST[MAXVL-1:64] ← 0
 ```
-#### VMOVQ (7E - EVEX encoded version) with XMM register source and destination
+#### VMOVQ (7E - EVEX Encoded Version) With XMM Register Source and Destination
+
 ```java
 DEST[63:0] ← SRC[63:0]
-DEST[MAXVL-1:64] ← 0
 ```
-#### VMOVQ (D6 - EVEX encoded version) with XMM register source and destination
+#### VMOVQ (D6 - EVEX Encoded Version) With XMM Register Source and Destination
+
 ```java
 DEST[63:0] ← SRC[63:0]
-DEST[MAXVL-1:64] ← 0
 ```
-#### VMOVQ (7E) with memory source
+#### VMOVQ (7E) With Memory Source
+
 ```java
 DEST[63:0] ← SRC[63:0]
-DEST[MAXVL-1:64] ← 0
 ```
-#### VMOVQ (7E - EVEX encoded version) with memory source
+#### VMOVQ (7E - EVEX Encoded Version) With Memory Source
+
 ```java
 DEST[63:0] ← SRC[63:0]
 DEST[:MAXVL-1:64] ← 0
 ```
-#### VMOVQ (D6) with memory dest
+#### VMOVQ (D6) With Memory DEST
+
 ```java
 DEST[63:0] ← SRC2[63:0]
 ```
 ### Flags Affected
+
 None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -196,13 +204,13 @@ VMOVQ void _mm_storeu_si64( void * d, __m128i s);
 MOVQ m128i _mm_move_epi64(__m128i a)
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
-
-See Table 22-8, “Exception Conditions for Legacy SIMD/MMX Instructions without FP Exception,” in the Intel® 64
-and IA-32 Architectures Software Developer’s Manual, Volume 3B.
+®
+See Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel
+64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

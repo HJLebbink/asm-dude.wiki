@@ -1,4 +1,4 @@
-<b>XTEST</b> —  Test If In Transactional Execution
+<b>XTEST</b> — Test if in Transactional Execution
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -9,10 +9,10 @@
 	</tr>
 	<tr>
 		<td>NP 0F 01 D6 XTEST</td>
-		<td>A</td>
+		<td>ZO</td>
 		<td>V/V</td>
 		<td>HLE or RTM</td>
-		<td>Test if executing in a transactional region</td>
+		<td>Test if executing in a transactional region.</td>
 	</tr>
 </table>
 
@@ -27,22 +27,24 @@
 		<td><b>Operand4</b></td>
 	</tr>
 	<tr>
-		<td>A</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>ZO</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The XTEST instruction queries the transactional execution status. If the instruction executes inside a transactionally executing RTM region or a transactionally executing HLE region, then the ZF flag is cleared, else it is set.
+
+The XTEST instruction queries the transactional execution status. If the instruction executes inside a transaction-ally executing RTM region or a transactionally executing HLE region, then the ZF flag is cleared, else it is set.
 
 ### Operation
 
 
 #### XTEST
+
 ```java
 IF (RTM_ACTIVE = 1 OR HLE_ACTIVE = 1)
     THEN
@@ -58,20 +60,16 @@ AF, flags are cleared.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-XTEST:
-int _xtest( void );
+XTEST int _xtest( void );
 ```
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-<p>#UD
-CPUID.(EAX=7, ECX=0):EBX.HLE[bit 4] = 0 and CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11] =
-0.
+<p>#UDCPUID.07H.00H:EBX.HLE[4] = 0 and CPUID.07H.00H:EBX.RTM[11] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

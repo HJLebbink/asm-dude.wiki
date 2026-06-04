@@ -38,19 +38,21 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adjusts two unpacked BCD digits (the least-significant digit in the AL register and the most-significant digit in the
 AH register) so that a division operation performed on the result will yield a correct unpacked BCD value. The AAD
 instruction is only useful when it precedes a DIV instruction that divides (binary division) the adjusted value in the
 AX register by an unpacked BCD value.
+
 The AAD instruction sets the value in the AL register to (AL + (10 \* AH)), and then clears the AH register to 00H.
 The value in the AX register is then equal to the binary equivalent of the original unpacked two-digit (base 10)
 number in registers AH and AL.
@@ -72,7 +74,7 @@ IF 64-Bit Mode
     ELSE
         tempAL ← AL;
         tempAH ← AH;
-        AL ← (tempAL + (tempAH ∗ imm8)) AND FFH; 
+        AL ← (tempAL + (tempAH ∗ imm8)) AND FFH;
         (* imm8 is set to 0AH for the AAD mnemonic.*)
         AH ← 0;
 FI;
@@ -93,6 +95,7 @@ If the LOCK prefix is used.
 Same exceptions as protected mode.
 
 ### Virtual-8086 Mode Exceptions
+
 Same exceptions as protected mode.
 
 ### Compatibility Mode Exceptions
@@ -105,5 +108,4 @@ Same exceptions as protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

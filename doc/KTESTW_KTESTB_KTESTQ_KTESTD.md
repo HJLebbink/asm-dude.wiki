@@ -11,28 +11,28 @@
 		<td>VEX.L0.0F.W0 99 /r KTESTW k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512DQ</td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of 16 bits mask register sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F.W0 99 /r KTESTB k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512DQ</td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of 8 bits mask register sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.0F.W1 99 /r KTESTQ k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of 64 bits mask register sources.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F.W1 99 /r KTESTD k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Set ZF and CF depending on sign bit AND and ANDN of 32 bits mask register sources.</td>
 	</tr>
 </table>
@@ -43,7 +43,7 @@
 	<tr>
 		<td><b>Op/En</b></td>
 		<td><b>Operand 1</b></td>
-		<td><b>Operand2</b></td>
+		<td><b>Operand 2</b></td>
 	</tr>
 	<tr>
 		<td>RR</td>
@@ -54,6 +54,7 @@
 
 
 ### Description
+
 Performs a bitwise comparison of the bits of the first source operand and corresponding bits in the second source
 operand. If the AND operation produces all zeros, the ZF is set else the ZF is clear. If the bitwise AND operation of
 the inverted first source operand with the second source operand produces all zeros the CF is set else the CF is
@@ -65,6 +66,7 @@ Note: In VEX-encoded versions, VEX.vvvv is reserved and must be 1111b, otherwise
 
 
 #### KTESTW
+
 ```java
 TEMP[15:0] ← SRC2[15:0] AND SRC1[15:0]
 IF (TEMP[15:0] = = 0)
@@ -79,6 +81,7 @@ FI;
 AF ← OF ← PF ← SF ← 0;
 ```
 #### KTESTB
+
 ```java
 TEMP[7:0] ← SRC2[7:0] AND SRC1[7:0]
 IF (TEMP[7:0] = = 0)
@@ -92,7 +95,9 @@ IF (TEMP[7:0] = = 0)
 FI;
 AF ← OF ← PF ← SF ← 0;
 ```
+
 #### KTESTQ
+
 ```java
 TEMP[63:0] ← SRC2[63:0] AND SRC1[63:0]
 IF (TEMP[63:0] = = 0)
@@ -107,6 +112,7 @@ FI;
 AF ← OF ← PF ← SF ← 0;
 ```
 #### KTESTD
+
 ```java
 TEMP[31:0] ← SRC2[31:0] AND SRC1[31:0]
 IF (TEMP[31:0] = = 0)
@@ -124,12 +130,12 @@ AF ← OF ← PF ← SF ← 0;
 ```c
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type K20.
+See Table 2-65, “TYPE K20 Exception Definition (VEX-Encoded OpMask Instructions w/o Memory Arg).”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>CVTSI2SD</b> — Convert Doubleword Integer to Scalar Double-Precision Floating-Point Value
+<b>CVTSI2SD</b> — Convert Signed Integer to Scalar Double Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,42 +12,42 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Convert one signed doubleword integer from r32/m32 to one double-precision floating-point value in xmm1.</td>
+		<td>Convert one signed doubleword integer from r32/m32 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
 		<td>F2 REX.W 0F 2A /r CVTSI2SD xmm1, r/m64</td>
 		<td>A</td>
 		<td>V/N.E.</td>
 		<td>SSE2</td>
-		<td>Convert one signed quadword integer from r/m64 to one double-precision floating-point value in xmm1.</td>
+		<td>Convert one signed quadword integer from r/m64 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.LIG.F2.0F.W0 2A /r VCVTSI2SD xmm1, xmm2, r/m32</td>
+		<td>VEX.LIG.F2.0F.W0 2A /r VCVTSI2SD xmm1, xmm2, r/m32</td>
 		<td>B</td>
-		<td>V/V</td>
+		<td>V/V<sup>1</sup></td>
 		<td>AVX</td>
-		<td>Convert one signed doubleword integer from r/m32 to one double-precision floating-point value in xmm1.</td>
+		<td>Convert one signed doubleword integer from r/m32 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.LIG.F2.0F.W1 2A /r VCVTSI2SD xmm1, xmm2, r/m64</td>
-		<td>B</td>
-		<td>V/N.E.1</td>
+		<td>VEX.LIG.F2.0F.W1 2A /r VCVTSI2SD xmm1, xmm2, r/m64</td>
+		<td>BV/N.E.</td>
+		<td>1</td>
 		<td>AVX</td>
-		<td>Convert one signed quadword integer from r/m64 to one double-precision floating-point value in xmm1.</td>
+		<td>Convert one signed quadword integer from r/m64 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F2.0F.W0 2A /r VCVTSI2SD xmm1, xmm2, r/m32</td>
+		<td>EVEX.LLIG.F2.0F.W0 2A /r VCVTSI2SD xmm1, xmm2, r/m32</td>
 		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert one signed doubleword integer from r/m32 to one double-precision floating-point value in xmm1.</td>
+		<td>V/V<sup>1</sup></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one signed doubleword integer from r/m32 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F2.0F.W1 2A /r VCVTSI2SD xmm1, xmm2, r/m64{er}</td>
-		<td>C</td>
-		<td>V/N.E.1</td>
-		<td>AVX512F</td>
-		<td>Convert one signed quadword integer from r/m64 to one double-precision floating-point value in xmm1.</td>
+		<td>EVEX.LLIG.F2.0F.W1 2A /r VCVTSI2SD xmm1, xmm2, r/m64{er}</td>
+		<td>CV/N.E.</td>
+		<td>1</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one signed quadword integer from r/m64 to one double precision floating-point value in xmm1.</td>
 	</tr>
 </table>
 
@@ -66,36 +66,37 @@ NOTES:
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>VEX.vvvv</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Converts a signed doubleword integer (or signed quadword integer if operand size is 64 bits) in the “convert-from”
-source operand to a double-precision floating-point value in the destination operand. The result is stored in the low
-quadword of the destination operand, and the high quadword left unchanged. When conversion is inexact, the
-value returned is rounded according to the rounding control bits in the MXCSR register.
+
+Converts a signed doubleword or quadword integer in the “convert-from” source operand to a double precision
+floating-point value in the destination operand. The result is stored in the low quadword of the destination operand,
+and the high quadword left unchanged. When conversion is inexact, the value returned is rounded according to the
+rounding control bits in the MXCSR register.
 
 The second source operand can be a general-purpose register or a 32/64-bit memory location. The first source and
 destination operands are XMM registers.
@@ -116,13 +117,14 @@ unpredictable behavior across different processor generations.
 ### Operation
 
 
-#### VCVTSI2SD (EVEX encoded version)
+#### VCVTSI2SD (EVEX Encoded Version)
+
 ```java
-IF (SRC2 *is register*) AND (EVEX.b = 1) 
+IF (SRC2 *is register*) AND (EVEX.b = 1)
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 IF 64-Bit Mode And OperandSize = 64
 THEN
@@ -131,28 +133,27 @@ ELSE
     DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC2[31:0]);
 FI;
 DEST[127:64] ← SRC1[127:64]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VCVTSI2SD (VEX.128 encoded version)
+#### VCVTSI2SD (VEX.128 Encoded Version)
+
 ```java
 IF 64-Bit Mode And OperandSize = 64
 THEN
-    DEST[63:0] ←Convert_Integer_To_Double_Precision_Floating_Point(SRC2[63:0]);
+    DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC2[63:0]);
 ELSE
-    DEST[63:0] ←Convert_Integer_To_Double_Precision_Floating_Point(SRC2[31:0]);
+    DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC2[31:0]);
 FI;
-DEST[127:64] ←SRC1[127:64]
-DEST[MAXVL-1:128] ←0
+DEST[127:64] ← SRC1[127:64]
 ```
 #### CVTSI2SD
+
 ```java
 IF 64-Bit Mode And OperandSize = 64
 THEN
-    DEST[63:0] ←Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:0]);
+    DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[63:0]);
 ELSE
-    DEST[63:0] ←Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0]);
+    DEST[63:0] ← Convert_Integer_To_Double_Precision_Floating_Point(SRC[31:0]);
 FI;
-DEST[MAXVL-1:64] (Unmodified)
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -160,16 +161,17 @@ VCVTSI2SD __m128d _mm_cvti32_sd(__m128d s, int a);
 VCVTSI2SD __m128d _mm_cvti64_sd(__m128d s, __int64 a);
 VCVTSI2SD __m128d _mm_cvt_roundi64_sd(__m128d s, __int64 a, int r);
 CVTSI2SD __m128d _mm_cvtsi64_sd(__m128d s, __int64 a);
-CVTSI2SD __m128d _mm_cvtsi32_sd(__m128d a, int b)
+CVTSI2SD __m128d_mm_cvtsi32_sd(__m128d a, int b)
 ```
 ### SIMD Floating-Point Exceptions
-Precision
+
+Precision.
 
 ### Other Exceptions
 
-VEX-encoded instructions, see Exceptions Type 3 if W1, else Type 5.
+5 Class Exception Conditions.”
 
-EVEX-encoded instructions, see Exceptions Type E3NF if W1, else Type E10NF.
+“Type E10NF Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

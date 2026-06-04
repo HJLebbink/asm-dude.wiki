@@ -1,14 +1,14 @@
 <b>PMAXSB / PMAXSW / PMAXSD / PMAXSQ</b> — Maximum of Packed Signed Integers
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode/ Instruction<sup>1</sup></b></td>
 		<td><b>Op / En</b></td>
 		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F EE /r1 PMAXSW mm1, mm2/m64</td>
+		<td>NP 0F EE /r PMAXSW mm1, mm2/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
@@ -36,129 +36,139 @@
 		<td>Compare packed signed dword integers in xmm1 and xmm2/m128 and store packed maximum values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG 3C /r VPMAXSB xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.WIG 3C /r VPMAXSB xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed byte integers in xmm2 and xmm3/m128 and store packed maximum values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG EE /r VPMAXSW xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG EE /r VPMAXSW xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed word integers in xmm3/m128 and xmm2 and store packed maximum values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG 3D /r VPMAXSD xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.WIG 3D /r VPMAXSD xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed dword integers in xmm2 and xmm3/m128 and store packed maximum values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.WIG 3C /r VPMAXSB ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.WIG 3C /r VPMAXSB ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed byte integers in ymm2 and ymm3/m256 and store packed maximum values in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG EE /r VPMAXSW ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG EE /r VPMAXSW ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed word integers in ymm3/m256 and ymm2 and store packed maximum values in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.WIG 3D /r VPMAXSD ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.WIG 3D /r VPMAXSD ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed dword integers in ymm2 and ymm3/m256 and store packed maximum values in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.WIG 3C /r VPMAXSB xmm1{k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F38.WIG 3C /r VPMAXSB xmm1{k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed byte integers in xmm2 and xmm3/m128 and store packed maximum values in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.WIG 3C /r VPMAXSB ymm1{k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F38.WIG 3C /r VPMAXSB ymm1{k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed byte integers in ymm2 and ymm3/m256 and store packed maximum values in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.WIG 3C /r VPMAXSB zmm1{k1}{z}, zmm2, zmm3/m512</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>EVEX.512.66.0F38.WIG 3C /r VPMAXSB zmm1{k1}{z}, zmm2, zmm3/m512</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Compare packed signed byte integers in zmm2 and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG EE /r VPMAXSW xmm1{k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F.WIG EE /r VPMAXSW xmm1{k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed word integers in xmm2 and xmm3/m128 and store packed maximum values in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG EE /r VPMAXSW ymm1{k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F.WIG EE /r VPMAXSW ymm1{k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed word integers in ymm2 and ymm3/m256 and store packed maximum values in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG EE /r VPMAXSW zmm1{k1}{z}, zmm2, zmm3/m512</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>EVEX.512.66.0F.WIG EE /r VPMAXSW zmm1{k1}{z}, zmm2, zmm3/m512</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Compare packed signed word integers in zmm2 and zmm3/m512 and store packed maximum values in zmm1 under writemask k1.</td>
 	</tr>
+</table>
+
+<table>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W0 3D /r VPMAXSD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>EVEX.128.66.0F38.W0 3D /r VPMAXSD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare packed signed dword integers in xmm2 and xmm3/m128/m32bcst and store packed maximum values in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W0 3D /r VPMAXSD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 3D /r VPMAXSD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare packed signed dword integers in ymm2 and ymm3/m256/m32bcst and store packed maximum values in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W0 3D /r VPMAXSD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>D</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W0 3D /r VPMAXSD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>DV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Compare packed signed dword integers in zmm2 and zmm3/m512/m32bcst and store packed maximum values in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 3D /r VPMAXSQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 3D /r VPMAXSQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare packed signed qword integers in xmm2 and xmm3/m128/m64bcst and store packed maximum values in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 3D /r VPMAXSQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 3D /r VPMAXSQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare packed signed qword integers in ymm2 and ymm3/m256/m64bcst and store packed maximum values in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 3D /r VPMAXSQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>D</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W1 3D /r VPMAXSQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>DV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Compare packed signed qword integers in zmm2 and zmm3/m512/m64bcst and store packed maximum values in zmm1 using writemask k1.</td>
 	</tr>
 </table>
@@ -176,19 +186,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -196,7 +206,7 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
@@ -204,12 +214,13 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a SIMD compare of the packed signed byte, word, dword or qword integers in the second source operand
 and the first source operand and returns the maximum value for each pair of integers to the destination operand.
 
@@ -217,8 +228,7 @@ Legacy SSE version PMAXSW: The source operand can be an MMX technology register 
 The destination operand can be an MMX technology register.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination
- register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination
@@ -239,7 +249,8 @@ based on writemask k1.
 ### Operation
 
 
-#### PMAXSW (64-bit operands)
+#### PMAXSW (64-bit Operands)
+
 ```java
     IF DEST[15:0] > SRC[15:0]) THEN
         DEST[15:0] ← DEST[15:0];
@@ -251,226 +262,227 @@ based on writemask k1.
     ELSE
         DEST[63:48] ← SRC[63:48]; FI;
 ```
-#### PMAXSB (128-bit Legacy SSE version)
+#### PMAXSB (128-bit Legacy SSE Version)
+
 ```java
-    IF DEST[7:0] >SRC[7:0] THEN
-        DEST[7:0] ←DEST[7:0];
+    IF DEST[7:0] > SRC[7:0] THEN
+        DEST[7:0] ← DEST[7:0];
     ELSE
-        DEST[7:0] ←SRC[7:0]; FI;
+        DEST[7:0] ← SRC[7:0]; FI;
     (* Repeat operation for 2nd through 15th bytes in source and destination operands *)
     IF DEST[127:120] >SRC[127:120] THEN
-        DEST[127:120] ←DEST[127:120];
+        DEST[127:120] ← DEST[127:120];
     ELSE
-        DEST[127:120] ←SRC[127:120]; FI;
-DEST[MAXVL-1:128] (Unmodified)
+        DEST[127:120] ← SRC[127:120]; FI;
 ```
-#### VPMAXSB (VEX.128 encoded version)
+#### VPMAXSB (VEX.128 Encoded Version)
+
 ```java
-    IF SRC1[7:0] >SRC2[7:0] THEN
-        DEST[7:0] ←SRC1[7:0];
+    IF SRC1[7:0] > SRC2[7:0] THEN
+        DEST[7:0] ← SRC1[7:0];
     ELSE
-        DEST[7:0] ←SRC2[7:0]; FI;
+        DEST[7:0] ← SRC2[7:0]; FI;
     (* Repeat operation for 2nd through 15th bytes in source and destination operands *)
     IF SRC1[127:120] >SRC2[127:120] THEN
-        DEST[127:120] ←SRC1[127:120];
+        DEST[127:120] ← SRC1[127:120];
     ELSE
-        DEST[127:120] ←SRC2[127:120]; FI;
-DEST[MAXVL-1:128] ←0
+        DEST[127:120] ← SRC2[127:120]; FI;
 ```
-#### VPMAXSB (VEX.256 encoded version)
+#### VPMAXSB (VEX.256 Encoded Version)
+
 ```java
-    IF SRC1[7:0] >SRC2[7:0] THEN
-        DEST[7:0] ←SRC1[7:0];
+    IF SRC1[7:0] > SRC2[7:0] THEN
+        DEST[7:0] ← SRC1[7:0];
     ELSE
-        DEST[7:0] ←SRC2[7:0]; FI;
+        DEST[7:0] ← SRC2[7:0]; FI;
     (* Repeat operation for 2nd through 31st bytes in source and destination operands *)
     IF SRC1[255:248] >SRC2[255:248] THEN
-        DEST[255:248] ←SRC1[255:248];
+        DEST[255:248] ← SRC1[255:248];
     ELSE
-        DEST[255:248] ←SRC2[255:248]; FI;
-DEST[MAXVL-1:256] ←0
+        DEST[255:248] ← SRC2[255:248]; FI;
 ```
-#### VPMAXSB (EVEX encoded versions)
+
+#### VPMAXSB (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask* THEN
-        IF SRC1[i+7:i] > SRC2[i+7:i] 
+        IF SRC1[i+7:i] > SRC2[i+7:i]
             THEN DEST[i+7:i] ← SRC1[i+7:i];
-            ELSE DEST[i+7:i] ← SRC2[i+7:i]; 
+            ELSE DEST[i+7:i] ← SRC2[i+7:i];
         FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+7:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### PMAXSW (128-bit Legacy SSE version)
+#### PMAXSW (128-bit Legacy SSE Version)
+
 ```java
     IF DEST[15:0] >SRC[15:0] THEN
-        DEST[15:0] ←DEST[15:0];
+        DEST[15:0] ← DEST[15:0];
     ELSE
-        DEST[15:0] ←SRC[15:0]; FI;
+        DEST[15:0] ← SRC[15:0]; FI;
     (* Repeat operation for 2nd through 7th words in source and destination operands *)
     IF DEST[127:112] >SRC[127:112] THEN
-        DEST[127:112] ←DEST[127:112];
+        DEST[127:112] ← DEST[127:112];
     ELSE
-        DEST[127:112] ←SRC[127:112]; FI;
-DEST[MAXVL-1:128] (Unmodified)
+        DEST[127:112] ← SRC[127:112]; FI;
 ```
-#### VPMAXSW (VEX.128 encoded version)
+#### VPMAXSW (VEX.128 Encoded Version)
+
 ```java
     IF SRC1[15:0] > SRC2[15:0] THEN
-        DEST[15:0] ←SRC1[15:0];
+        DEST[15:0] ← SRC1[15:0];
     ELSE
-        DEST[15:0] ←SRC2[15:0]; FI;
+        DEST[15:0] ← SRC2[15:0]; FI;
     (* Repeat operation for 2nd through 7th words in source and destination operands *)
     IF SRC1[127:112] >SRC2[127:112] THEN
-        DEST[127:112] ←SRC1[127:112];
+        DEST[127:112] ← SRC1[127:112];
     ELSE
-        DEST[127:112] ←SRC2[127:112]; FI;
-DEST[MAXVL-1:128] ←0
+        DEST[127:112] ← SRC2[127:112]; FI;
 ```
-#### VPMAXSW (VEX.256 encoded version)
+#### VPMAXSW (VEX.256 Encoded Version)
+
 ```java
     IF SRC1[15:0] > SRC2[15:0] THEN
-        DEST[15:0] ←SRC1[15:0];
+        DEST[15:0] ← SRC1[15:0];
     ELSE
-        DEST[15:0] ←SRC2[15:0]; FI;
+        DEST[15:0] ← SRC2[15:0]; FI;
     (* Repeat operation for 2nd through 15th words in source and destination operands *)
     IF SRC1[255:240] >SRC2[255:240] THEN
-        DEST[255:240] ←SRC1[255:240];
+        DEST[255:240] ← SRC1[255:240];
     ELSE
-        DEST[255:240] ←SRC2[255:240]; FI;
-DEST[MAXVL-1:256] ←0
+        DEST[255:240] ← SRC2[255:240]; FI;
 ```
-#### VPMAXSW (EVEX encoded versions)
+
+#### VPMAXSW (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask* THEN
-        IF SRC1[i+15:i] > SRC2[i+15:i] 
+        IF SRC1[i+15:i] > SRC2[i+15:i]
             THEN DEST[i+15:i] ← SRC1[i+15:i];
-            ELSE DEST[i+15:i] ← SRC2[i+15:i]; 
+            ELSE DEST[i+15:i] ← SRC2[i+15:i];
         FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### PMAXSD (128-bit Legacy SSE version)
+#### PMAXSD (128-bit Legacy SSE Version)
+
 ```java
     IF DEST[31:0] >SRC[31:0] THEN
-        DEST[31:0] ←DEST[31:0];
+        DEST[31:0] ← DEST[31:0];
     ELSE
-        DEST[31:0] ←SRC[31:0]; FI;
+        DEST[31:0] ← SRC[31:0]; FI;
     (* Repeat operation for 2nd through 7th words in source and destination operands *)
     IF DEST[127:96] >SRC[127:96] THEN
-        DEST[127:96] ←DEST[127:96];
+        DEST[127:96] ← DEST[127:96];
     ELSE
-        DEST[127:96] ←SRC[127:96]; FI;
-DEST[MAXVL-1:128] (Unmodified)
+        DEST[127:96] ← SRC[127:96]; FI;
 ```
-#### VPMAXSD (VEX.128 encoded version)
+#### VPMAXSD (VEX.128 Encoded Version)
+
 ```java
     IF SRC1[31:0] > SRC2[31:0] THEN
-        DEST[31:0] ←SRC1[31:0];
+        DEST[31:0] ← SRC1[31:0];
     ELSE
-        DEST[31:0] ←SRC2[31:0]; FI;
+        DEST[31:0] ← SRC2[31:0]; FI;
     (* Repeat operation for 2nd through 3rd dwords in source and destination operands *)
     IF SRC1[127:96] > SRC2[127:96] THEN
-        DEST[127:96] ←SRC1[127:96];
+        DEST[127:96] ← SRC1[127:96];
     ELSE
-        DEST[127:96] ←SRC2[127:96]; FI;
-DEST[MAXVL-1:128] ←0
+        DEST[127:96] ← SRC2[127:96]; FI;
 ```
-#### VPMAXSD (VEX.256 encoded version)
+#### VPMAXSD (VEX.256 Encoded Version)
+
 ```java
     IF SRC1[31:0] > SRC2[31:0] THEN
-        DEST[31:0] ←SRC1[31:0];
+        DEST[31:0] ← SRC1[31:0];
     ELSE
-        DEST[31:0] ←SRC2[31:0]; FI;
+        DEST[31:0] ← SRC2[31:0]; FI;
     (* Repeat operation for 2nd through 7th dwords in source and destination operands *)
     IF SRC1[255:224] > SRC2[255:224] THEN
-        DEST[255:224] ←SRC1[255:224];
+        DEST[255:224] ← SRC1[255:224];
     ELSE
-        DEST[255:224] ←SRC2[255:224]; FI;
-DEST[MAXVL-1:256] ←0
+        DEST[255:224] ← SRC2[255:224]; FI;
 ```
-#### VPMAXSD (EVEX encoded versions)
+
+#### VPMAXSD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                IF SRC1[i+31:i] > SRC2[31:0] 
+            THEN
+                IF SRC1[i+31:i] > SRC2[31:0]
                     THEN DEST[i+31:i] ← SRC1[i+31:i];
-                    ELSE DEST[i+31:i] ← SRC2[31:0]; 
+                    ELSE DEST[i+31:i] ← SRC2[31:0];
                 FI;
-            ELSE 
-                IF SRC1[i+31:i] > SRC2[i+31:i] 
+            ELSE
+                IF SRC1[i+31:i] > SRC2[i+31:i]
                     THEN DEST[i+31:i] ← SRC1[i+31:i];
-                    ELSE DEST[i+31:i] ← SRC2[i+31:i]; 
+                    ELSE DEST[i+31:i] ← SRC2[i+31:i];
             FI;
         FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE  DEST[i+31:i] ← 0 
+                ELSE  DEST[i+31:i] ← 0
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMAXSQ (EVEX encoded versions)
+#### VPMAXSQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask* THEN
         IF (EVEX.b = 1) AND (SRC2 *is memory*)
-            THEN 
-                IF SRC1[i+63:i] > SRC2[63:0] 
+            THEN
+                IF SRC1[i+63:i] > SRC2[63:0]
                     THEN DEST[i+63:i] ← SRC1[i+63:i];
-                    ELSE DEST[i+63:i] ← SRC2[63:0]; 
+                    ELSE DEST[i+63:i] ← SRC2[63:0];
                 FI;
-            ELSE 
-                IF SRC1[i+63:i] > SRC2[i+63:i] 
+            ELSE
+                IF SRC1[i+63:i] > SRC2[i+63:i]
                     THEN DEST[i+63:i] ← SRC1[i+63:i];
-                    ELSE DEST[i+63:i] ← SRC2[i+63:i]; 
+                    ELSE DEST[i+63:i] ← SRC2[i+63:i];
             FI;
         FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     THEN DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPMAXSB __m512i _mm512_max_epi8( __m512i a, __m512i b);
@@ -510,14 +522,12 @@ VPMAXSD __m256i _mm256_max_epi32 ( __m256i a, __m256i b);
 PMAXSW:__m64 _mm_max_pi16(__m64 a, __m64 b)
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-EVEX-encoded VPMAXSD/Q, see Exceptions Type E4.
-EVEX-encoded VPMAXSB/W, see Exceptions Type E4.nb.
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

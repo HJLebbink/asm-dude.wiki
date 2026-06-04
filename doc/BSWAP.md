@@ -38,25 +38,23 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>O</td>
-		<td>opcode + rd (r, w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>Oopcode + rd (r, w)</td>
+		<td></td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Reverses the byte order of a 32-bit or 64-bit (destination) register. This instruction is provided for converting little-
-endian values to big-endian format and vice versa. To swap bytes in a word value (16-bit register), use the XCHG
+
+Reverses the byte order of a 32-bit or 64-bit (destination) register. This instruction is provided for converting little-endian values to big-endian format and vice versa. To swap bytes in a word value (16-bit register), use the XCHG
 instruction. When the BSWAP instruction references a 16-bit register, the result is undefined.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
+In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.B permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
 the summary chart at the beginning of this section for encoding data and limits.
-
-IA-32 Architecture Legacy Compatibility
 
 The BSWAP instruction is not supported on IA-32 processors earlier than the Intel486™ processor family. For
 compatibility with this instruction, software should include functionally equivalent code for execution on Intel
@@ -93,5 +91,4 @@ None.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

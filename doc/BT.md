@@ -72,20 +72,21 @@
 		<td>MR</td>
 		<td>ModRM:r/m (r)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Selects the bit in a bit string (specified with the first operand, called the bit base) at the bit-position designated by
 the bit offset (specified by the second operand) and stores the value of the bit in the CF flag. The bit base operand
 can be a register or a memory location; the bit offset operand can be a register or an immediate value:
@@ -100,10 +101,7 @@ referenced by the offset operand depends on the operand size.
 
 See also: Bit(BitBase, BitOffset) on page 3-11.
 
-Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination
-with the displacement field of the memory operand. In this case, the low-order 3 or 5 bits (3 for 16-bit operands
-, 5 for 32-bit operands) of the immediate bit offset are stored in the immediate bit offset field, and the high-
-order bits are shifted and combined with the byte displacement in the addressing mode by the assembler. The
+Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination with the displacement field of the memory operand. In this case, the low-order 3 or 5 bits (3 for 16-bit operands, 5 for 32-bit operands) of the immediate bit offset are stored in the immediate bit offset field, and the high-order bits are shifted and combined with the byte displacement in the addressing mode by the assembler. The
 processor will ignore the high order bits if they are not zero.
 
 When accessing a bit in memory, the processor may access 4 bytes starting from the memory address for a 32-bit
@@ -116,21 +114,20 @@ Or, it may access 2 bytes starting from the memory address for a 16-bit operand,
 Effective Address + (2 ∗ (BitOffset DIV 16))
 
 It may do so even when only a single byte needs to be accessed to reach the given bit. When using this bit
-addressing mechanism, software should avoid referencing areas of memory close to address space holes. In partic-
-ular, it should avoid references to memory-mapped I/O registers. Instead, software should use the MOV instructions
- to load from or store to these addresses, and use the register form of these instructions to manipulate the
+addressing mechanism, software should avoid referencing areas of memory close to address space holes. In particular, it should avoid references to memory-mapped I/O registers. Instead, software should use the MOV instructions to load from or store to these addresses, and use the register form of these instructions to manipulate the
 data.
 
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
-access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit operands
-. See the summary chart at the beginning of this section for encoding data and limits.
+access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bit operands. See the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
 ```java
 CF ← Bit(BitBase, BitOffset);
 ```
+
 ### Flags Affected
+
 The CF flag contains the value of the selected bit. The ZF flag is unaffected. The OF, SF, AF, and PF flags are
 undefined.
 
@@ -190,5 +187,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

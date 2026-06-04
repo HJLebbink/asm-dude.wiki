@@ -1,4 +1,8 @@
-<b>VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD</b> — Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T1 Hint with Intent to Write
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+<b>VSCATTERPF1DPS / VSCATTERPF1QPS / VSCATTERPF1DPD / VSCATTERPF1QPD</b> — Sparse Prefetch
+
+Packed SP/DP Data Values With Signed Dword, Signed Qword Indices Using T1 Hint With Intent
+to Write
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,28 +16,28 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed dword indices, prefetch sparse byte memory locations containing single-precision data using writemask k1 and T1 hint with intent to write.</td>
+		<td>Using signed dword indices, prefetch sparse byte memory locations containing single precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C7 /6 /vsib VSCATTERPF1QPS vm64z {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed qword indices, prefetch sparse byte memory locations containing single-precision data using writemask k1 and T1 hint with intent to write.</td>
+		<td>Using signed qword indices, prefetch sparse byte memory locations containing single precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C6 /6 /vsib VSCATTERPF1DPD vm32y {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed dword indices, prefetch sparse byte memory locations containing double-precision data using writemask k1 and T1 hint with intent to write.</td>
+		<td>Using signed dword indices, prefetch sparse byte memory locations containing double precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C7 /6 /vsib VSCATTERPF1QPD vm64z {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed qword indices, prefetch sparse byte memory locations containing double-precision data using writemask k1 and T1 hint with intent to write.</td>
+		<td>Using signed qword indices, prefetch sparse byte memory locations containing double precision data using writemask k1 and T1 hint with intent to write.</td>
 	</tr>
 </table>
 
@@ -52,24 +56,25 @@
 		<td>A</td>
 		<td>Tuple1 Scalar</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The instruction conditionally prefetches up to sixteen 32-bit or eight 64-bit integer byte data elements. The
 elements are specified via the VSIB (i.e., the index register is an zmm, holding packed indices). Elements will only
 be prefetched if their corresponding mask bit is one.
 
 cache lines will be brought into exclusive state (RFO) specified by a locality hint (T1):
 
+
  *  T1 (temporal data)—prefetch data into the second level cache.
 
-[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction
- will prefetch eight values.
+[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction will prefetch eight values.
 
 [PD data] For dword and qword indices, the instruction will prefetch eight memory locations.
 
@@ -89,14 +94,85 @@ Note that:
 
 ### Operation
 
-BASE_ADDR stands for the memory operand base address (a GPR); may not exist
-VINDEX stands for the memory operand vector of indices (a vector register)
-SCALE stands for the memory operand scalar (1, 2, 4 or 8)
-DISP is the optional 1, 2 or 4 byte displacement
-PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
-for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
+```java
+BASE_ADDR stands for the memory operand base address (a GPR); may not exist.
+VINDEX stands for the memory operand vector of indices (a vector register).
+SCALE stands for the memory operand scalar (1, 2, 4 or 8).
+DISP is the optional 1, 2 or 4 byte displacement.
+PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request
+for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a
 hint for the processor and may be skipped depending on implementation.
+```
+```java
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+```
+#### VSCATTERPF1DPS (EVEX Encoded Version)
+
+```java
+(KL, VL) = (16, 512)
+FOR j ← 0 TO KL-1
+    i ← j * 32
+    IF k1[j]
+        Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+31:i]) * SCALE + DISP], Level=1, RFO = 1)
+    FI;
+ENDFOR
+```
+#### VSCATTERPF1DPD (EVEX Encoded Version)
+
+```java
+(KL, VL) = (8, 512)
+FOR j ← 0 TO KL-1
+    i ← j * 64
+    k ← j * 32
+    IF k1[j]
+        Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+31:k]) * SCALE + DISP], Level=1, RFO = 1)
+    FI;
+ENDFOR
+```
+#### VSCATTERPF1QPS (EVEX Encoded Version)
+
+```java
+(KL, VL) = (8, 512)
+FOR j ← 0 TO KL-1
+    i ← j * 64
+    IF k1[j]
+        Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+63:i]) * SCALE + DISP], Level=1, RFO = 1)
+    FI;
+ENDFOR
+```
+#### VSCATTERPF1QPD (EVEX Encoded Version)
+
+```java
+(KL, VL) = (8, 512)
+FOR j ← 0 TO KL-1
+    i ← j * 64
+    k ← j * 64
+    IF k1[j]
+        Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+63:k]) * SCALE + DISP], Level=1, RFO = 1)
+    FI;
+ENDFOR
+```
+### Intel C/C++ Compiler Intrinsic Equivalent
+```c
+VSCATTERPF1DPD void _mm512_prefetch_i32scatter_pd(void *base, __m256i vdx, int scale, int hint);
+VSCATTERPF1DPD void _mm512_mask_prefetch_i32scatter_pd(void *base, __mmask8 m, __m256i vdx, int scale, int hint);
+VSCATTERPF1DPS void _mm512_prefetch_i32scatter_ps(void *base, __m512i vdx, int scale, int hint);
+VSCATTERPF1DPS void _mm512_mask_prefetch_i32scatter_ps(void *base, __mmask16 m, __m512i vdx, int scale, int hint);
+VSCATTERPF1QPD void _mm512_prefetch_i64scatter_pd(void * base, __m512i vdx, int scale, int hint);
+VSCATTERPF1QPD void _mm512_mask_prefetch_i64scatter_pd(void * base, __mmask8 m, __m512i vdx, int scale, int hint);
+VSCATTERPF1QPS void _mm512_prefetch_i64scatter_ps(void *base, __m512i vdx, int scale, int hint);
+VSCATTERPF1QPS void _mm512_mask_prefetch_i64scatter_ps(void *base, __mmask8 m, __m512i vdx, int scale, int hint);
+```
+### SIMD Floating-Point Exceptions
+
+None.
+
+### Other Exceptions
+
+See Table 2-64, “Type E12NP Class Exception Conditions.”
+INSTRUCTION FORMATS AND ENCODINGS
+
+Table B-39.  Floating-Point Instruction Formats and Encodings (Contd.)
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

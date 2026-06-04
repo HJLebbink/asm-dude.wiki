@@ -1,14 +1,14 @@
 <b>PEXTRW</b> — Extract Word
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/ En 64/32 bit</b></td>
-		<td><b>Mode Support</b></td>
+		<td><b>Opcode/ Instruction<sup>1</sup></b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F C5 /r ib1 PEXTRW reg, mm, imm8</td>
+		<td>NP 0F C5 /r ib PEXTRW reg, mm, imm8<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
@@ -24,16 +24,16 @@
 	<tr>
 		<td>66 0F 3A 15 /r ib PEXTRW reg/m16, xmm, imm8</td>
 		<td>B</td>
-		<td>V/V</td>
+		<td>V/V<sup>2</sup></td>
 		<td>SSE4_1</td>
 		<td>Extract the word specified by imm8 from xmm and copy it to lowest 16 bits of reg or m16. Zero-extend the result in the destination, r32 or r64.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.W0 C5 /r ib VPEXTRW reg, xmm1, imm8</td>
-		<td>A</td>
-		<td>V2/V</td>
+		<td>AV /V</td>
+		<td>2</td>
 		<td>AVX</td>
-		<td>Extract the word specified by imm8 from xmm1 and move it to reg, bits 15:0. Zero- extend the result. The upper bits of r64/r32 is filled with zeros.</td>
+		<td>Extract the word specified by imm8 from xmm1 and move it to reg, bits 15:0. Zero-extend the result. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 15 /r ib VPEXTRW reg/m16, xmm2, imm8</td>
@@ -46,21 +46,23 @@
 		<td>EVEX.128.66.0F.WIG C5 /r ib VPEXTRW reg, xmm1, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Extract the word specified by imm8 from xmm1 and move it to reg, bits 15:0. Zero-extend the result. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.WIG 15 /r ib VPEXTRW reg/m16, xmm2, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Extract a word integer value from xmm2 at the source word offset specified by imm8 into reg or m16. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 </table>
 
-1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
-Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
-in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+NOTES:
+®
+1. See note in Section 2.5, “Intel® AVX and Intel® SSE Instruction Exception Classification,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A, and Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX
+®
+Registers,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 2. In 64-bit mode, VEX.W1 is ignored for VPEXTRW (similar to legacy REX.W=1 prefix in PEXTRW).
 
 ### Instruction Operand Encoding
@@ -75,19 +77,19 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -95,18 +97,18 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies the word in the source operand (second operand) specified by the count operand (third operand) to the
 destination operand (first operand). The source operand can be an MMX technology register or an XMM register.
 The destination operand can be the low word of a general-purpose register or a 16-bit memory address. The count
-operand is an 8-bit immediate. When specifying a word location in an MMX technology register, the 2 least-signifi-
-cant bits of the count operand specify the location; for an XMM register, the 3 least-significant bits specify the location
-. The content of the destination register above bit 16 is cleared (set to all 0s).
+operand is an 8-bit immediate. When specifying a word location in an MMX technology register, the 2 least-signifi-cant bits of the count operand specify the location; for an XMM register, the 3 least-significant bits specify the location. The content of the destination register above bit 16 is cleared (set to all 0s).
+
 In 64-bit mode, using a REX prefix in the form of REX.R permits this instruction to access additional registers
 (XMM8-XMM15, R8-15). If the destination operand is a general-purpose register, the default operand size is 64-bits
 in 64-bit mode.
@@ -133,7 +135,6 @@ ELSE IF (64-Bit Mode and destination is a general-purpose register)
             r64[63:16] ← ZERO_FILL; };
         FOR (PEXTRW instruction with 128-bit source operand)
             { SEL ← COUNT[2:0];
-         
             TEMP ← (SRC >> (SEL ∗ 16)) AND FFFFH;
             r64[15:0] ← TEMP[15:0];
             r64[63:16] ← ZERO_FILL; }
@@ -152,31 +153,33 @@ ELSE IF (64-Bit Mode and destination is a general-purpose register)
 FI;
 ```
 #### VPEXTRW ( dest=m16)
+
 ```java
-SRC_Offset ← Imm8[2:0]
+SRC_Offset ← imm8[2:0]
 Mem16 ← (Src >> Src_Offset*16)
 ```
 #### VPEXTRW ( dest=reg)
+
 ```java
 IF (64-Bit Mode )
 THEN
-    SRC_Offset ← Imm8[2:0]
+    SRC_Offset ← imm8[2:0]
     DEST[15:0] ← ((Src >> Src_Offset*16) AND 0FFFFh)
-    DEST[63:16] ←ZERO_FILL;
+    DEST[63:16] ← ZERO_FILL;
 ELSE
-    SRC_Offset ← Imm8[2:0]
+    SRC_Offset ← imm8[2:0]
     DEST[15:0] ← ((Src >> Src_Offset*16) AND 0FFFFh)
-    DEST[31:16] ←ZERO_FILL;
+    DEST[31:16] ← ZERO_FILL;
 FI
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-PEXTRW:
-int _mm_extract_pi16 (__m64 a, int n)
-PEXTRW:
-int _mm_extract_epi16 ( __m128i a, int imm) 
+PEXTRW int _mm_extract_pi16 (__m64 a, int n)
 ```
+PEXTRW int _mm_extract_epi16 ( __m128i a, int imm)
+
 ### Flags Affected
+
 None.
 
 ### Numeric Exceptions
@@ -185,12 +188,12 @@ None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 5;
-EVEX-encoded instruction, see Exceptions Type E9NF.
+Non-EVEX-encoded instruction, see Table 2-22, “Type 5 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.L = 1 or EVEX.L’L > 0.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

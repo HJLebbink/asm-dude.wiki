@@ -1,4 +1,4 @@
-<b>VPERM2I128</b> —  Permute Integer Values
+<b>VPERM2I128</b> — Permute Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.W0 46 /r ib VPERM2I128 ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>VEX.256.66.0F3A.W0 46 /r ib VPERM2I128 ymm1, ymm2, ymm3/m256, imm8</td>
 		<td>RVMI</td>
 		<td>V/V</td>
 		<td>AVX2</td>
@@ -29,14 +29,15 @@
 	<tr>
 		<td>RVMI</td>
 		<td>ModRM:reg (w)</td>
-		<td>VEX.vvvv</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
+		<td>imm8</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Permute 128 bit integer data from the first source operand (second operand) and second source operand (third
 operand) using bits in the 8-bit immediate and store results in the destination operand (first operand). The first
 source operand is a YMM register, the second source operand is a YMM register or a 256-bit memory location, and
@@ -73,14 +74,15 @@ VEX.L must be 1, otherwise the instruction will \#UD.
 
 
 #### VPERM2I128
+
 ```java
-CASE IMM8[1:0] of 
+CASE IMM8[1:0] of
 0: DEST[127:0] ← SRC1[127:0]
 1: DEST[127:0] ← SRC1[255:128]
 2: DEST[127:0] ← SRC2[127:0]
 3: DEST[127:0] ← SRC2[255:128]
 ESAC
-CASE IMM8[5:4] of 
+CASE IMM8[5:4] of
 0: DEST[255:128] ← SRC1[127:0]
 1: DEST[255:128] ← SRC1[255:128]
 2: DEST[255:128] ← SRC2[127:0]
@@ -98,15 +100,16 @@ FI
 VPERM2I128: __m256i _mm256_permute2x128_si256 (__m256i a, __m256i b, int control)
 ```
 ### SIMD Floating-Point Exceptions
+
 None
 
 ### Other Exceptions
 
-See Exceptions Type 6; additionally
+See Table 2-23, “Type 6 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If VEX.L = 0,
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

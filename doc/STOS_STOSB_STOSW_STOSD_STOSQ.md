@@ -11,7 +11,7 @@
 	<tr>
 		<td>AA</td>
 		<td>STOS m8</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>For legacy mode, store AL at address ES:(E)DI; For 64-bit mode store AL at address RDI or EDI.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>AB</td>
 		<td>STOS m16</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>For legacy mode, store AX at address ES:(E)DI; For 64-bit mode store AX at address RDI or EDI.</td>
@@ -27,7 +27,7 @@
 	<tr>
 		<td>AB</td>
 		<td>STOS m32</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>For legacy mode, store EAX at address ES:(E)DI; For 64-bit mode store EAX at address RDI or EDI.</td>
@@ -35,7 +35,7 @@
 	<tr>
 		<td>REX.W + AB</td>
 		<td>STOS m64</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Store RAX at address RDI or EDI.</td>
@@ -43,7 +43,7 @@
 	<tr>
 		<td>AA</td>
 		<td>STOSB</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>For legacy mode, store AL at address ES:(E)DI; For 64-bit mode store AL at address RDI or EDI.</td>
@@ -51,15 +51,15 @@
 	<tr>
 		<td>AB</td>
 		<td>STOSW</td>
-		<td>NA</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>ZO</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>For legacy mode, store AX at address ES:(E)DI; For 64-bit mode store AX at address RDI or EDI.</td>
 	</tr>
 	<tr>
 		<td>AB</td>
 		<td>STOSD</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>For legacy mode, store EAX at address ES:(E)DI; For 64-bit mode store EAX at address RDI or EDI.</td>
@@ -67,7 +67,7 @@
 	<tr>
 		<td>REX.W + AB</td>
 		<td>STOSQ</td>
-		<td>NA</td>
+		<td>ZO</td>
 		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Store RAX at address RDI or EDI.</td>
@@ -85,23 +85,23 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>ZO</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 In non-64-bit and default 64-bit mode; stores a byte, word, or doubleword from the AL, AX, or EAX register
 (respectively) into the destination operand. The destination operand is a memory location, the address of which is
 read from either the ES:EDI or ES:DI register (depending on the address-size attribute of the instruction and the
 mode of operation). The ES segment cannot be overridden with a segment override prefix.
 
-At the assembly-code level, two forms of the instruction are allowed: the “explicit-operands” form and the “no-
-operands” form. The explicit-operands form (specified with the STOS mnemonic) allows the destination operand to
+At the assembly-code level, two forms of the instruction are allowed: the “explicit-operands” form and the “no-operands” form. The explicit-operands form (specified with the STOS mnemonic) allows the destination operand to
 be specified explicitly. Here, the destination operand should be a symbol that indicates the size and location of the
 destination value. The source operand is then automatically selected to match the size of the destination operand
 (the AL register for byte operands, AX for word operands, EAX for doubleword operands). The explicit-operands
@@ -119,84 +119,95 @@ After the byte, word, or doubleword is transferred from the register to the memo
 incremented or decremented according to the setting of the DF flag in the EFLAGS register. If the DF flag is 0, the
 register is incremented; if the DF flag is 1, the register is decremented (the register is incremented or decremented
 by 1 for byte operations, by 2 for word operations, by 4 for doubleword operations).
-NOTE: To improve performance, more recent processors support modifications to the processor’s operation during
-the string store operations initiated with STOS and STOSB. See Section 7.3.9.3 in the Intel® 64 and IA-32 Archi-
-tectures Software Developer’s Manual, Volume 1 for additional information on fast-string operation.
 
+NOTE
+
+To improve performance, more recent processors support modifications to the processor’s
+operation during the string store operations initiated with STOS and STOSB. See Section 7.3.9.3 in
+®
+the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for additional
+information on fast-string operation.
 In 64-bit mode, the default address size is 64 bits, 32-bit address size is supported using the prefix 67H. Using a
 REX prefix in the form of REX.W promotes operation on doubleword operand to 64 bits. The promoted no-operand
 mnemonic is STOSQ. STOSQ (and its explicit operands variant) store a quadword from the RAX register into the
 destination addressed by RDI or EDI. See the summary chart at the beginning of this section for encoding data and
 limits.
 
-The STOS, STOSB, STOSW, STOSD, STOSQ instructions can be preceded by the REP prefix for block loads of ECX
+The STOS, STOSB, STOSW, STOSD, STOSQ instructions can be preceded by the REP prefix for block stores of ECX
 bytes, words, or doublewords. More often, however, these instructions are used within a LOOP construct because
 data needs to be moved into the AL, AX, or EAX register before it can be stored. See “REP/REPE/REPZ
-/REPNE/REPNZ—Repeat String Operation Prefix” in this chapter for a description of the REP prefix.
 
 ### Operation
 
+
+#### Non-64-bit Mode:
+
 ```java
-Non-64-bit Mode:
 IF (Byte store)
     THEN
         DEST ← AL;
             THEN IF DF = 0
-                THEN (E)DI ← (E)DI + 1; 
-                ELSE (E)DI ← (E)DI – 1; 
+                THEN (E)DI ← (E)DI + 1;
+                ELSE (E)DI ← (E)DI – 1;
             FI;
     ELSE IF (Word store)
         THEN
             DEST ← AX;
                 THEN IF DF = 0
-                    THEN (E)DI ← (E)DI + 2; 
-                    ELSE (E)DI ← (E)DI – 2; 
+                    THEN (E)DI ← (E)DI + 2;
+                    ELSE (E)DI ← (E)DI – 2;
                 FI;
         FI;
     ELSE IF (Doubleword store)
         THEN
             DEST ← EAX;
                 THEN IF DF = 0
-                    THEN (E)DI ← (E)DI + 4; 
-                    ELSE (E)DI ← (E)DI – 4; 
+                    THEN (E)DI ← (E)DI + 4;
+                    ELSE (E)DI ← (E)DI – 4;
                 FI;
         FI;
 FI;
-64-bit Mode:
+```
+#### 64-bit Mode:
+
+```java
 IF (Byte store)
     THEN
         DEST ← AL;
             THEN IF DF = 0
-                THEN (R|E)DI ← (R|E)DI + 1; 
-                ELSE (R|E)DI ← (R|E)DI – 1; 
+                THEN (R|E)DI ← (R|E)DI + 1;
+                ELSE (R|E)DI ← (R|E)DI – 1;
             FI;
     ELSE IF (Word store)
         THEN
             DEST ← AX;
                 THEN IF DF = 0
-                    THEN (R|E)DI ← (R|E)DI + 2; 
-                    ELSE (R|E)DI ← (R|E)DI – 2; 
+                    THEN (R|E)DI ← (R|E)DI + 2;
+                    ELSE (R|E)DI ← (R|E)DI – 2;
                 FI;
         FI;
     ELSE IF (Doubleword store)
+```
+```java
         THEN
             DEST ← EAX;
                 THEN IF DF = 0
-                    THEN (R|E)DI ← (R|E)DI + 4; 
-                    ELSE (R|E)DI ← (R|E)DI – 4; 
+                    THEN (R|E)DI ← (R|E)DI + 4;
+                    ELSE (R|E)DI ← (R|E)DI – 4;
                 FI;
         FI;
     ELSE IF (Quadword store using REX.W )
         THEN
             DEST ← RAX;
                 THEN IF DF = 0
-                    THEN (R|E)DI ← (R|E)DI + 8; 
-                    ELSE (R|E)DI ← (R|E)DI – 8; 
+                    THEN (R|E)DI ← (R|E)DI + 8;
+                    ELSE (R|E)DI ← (R|E)DI – 8;
                 FI;
         FI;
 FI;
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -236,6 +247,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#GP(0)
 If the memory address is in a non-canonical form.
 <p>#PF(fault-code)
@@ -247,5 +259,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

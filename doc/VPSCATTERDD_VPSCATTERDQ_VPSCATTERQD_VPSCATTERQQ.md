@@ -12,84 +12,84 @@ Qword with Signed Dword, Signed Qword Indices
 		<td>EVEX.128.66.0F38.W0 A0 /vsib VPSCATTERDD vm32x {k1}, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed dword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 A0 /vsib VPSCATTERDD vm32y {k1}, ymm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed dword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 A0 /vsib VPSCATTERDD vm32z {k1}, zmm1</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed dword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 A0 /vsib VPSCATTERDQ vm32x {k1}, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed dword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 A0 /vsib VPSCATTERDQ vm32x {k1}, ymm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed dword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 A0 /vsib VPSCATTERDQ vm32y {k1}, zmm1</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed dword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 A1 /vsib VPSCATTERQD vm64x {k1}, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 A1 /vsib VPSCATTERQD vm64y {k1}, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 A1 /vsib VPSCATTERQD vm64z {k1}, ymm1</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed qword indices, scatter dword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 A1 /vsib VPSCATTERQQ vm64x {k1}, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 A1 /vsib VPSCATTERQQ vm64y {k1}, ymm1</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 A1 /vsib VPSCATTERQQ vm64z {k1}, zmm1</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed qword indices, scatter qword values to memory using writemask k1.</td>
 	</tr>
 </table>
@@ -110,19 +110,18 @@ Qword with Signed Dword, Signed Qword Indices
 		<td>Tuple1 Scalar</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Stores up to 16 elements (8 elements for qword indices) in doubleword vector or 8 elements in quadword vector to
 the memory locations pointed by base address BASE_ADDR and index vector VINDEX, with scale SCALE. The
 elements are specified via the VSIB (i.e., the index register is a vector register, holding packed indices). Elements
-will only be stored if their corresponding mask bit is one. The entire mask register will be set to zero by this instruction
- unless it triggers an exception.
-
+will only be stored if their corresponding mask bit is one. The entire mask register will be set to zero by this instruction unless it triggers an exception.
 This instruction can be suspended by an exception if at least one element is already scattered (i.e., if the exception
 is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
 register and the mask register are partially updated. If any traps or interrupts are pending from already scattered
@@ -131,8 +130,7 @@ breakpoint is not re-triggered when the instruction is continued.
 
 Note that:
 
- *  Only writes to overlapping vector indices are guaranteed to be ordered with respect to each other (from LSB to
-
+ * Only writes to overlapping vector indices are guaranteed to be ordered with respect to each other (from LSB to
 MSB of the source registers). Note that this also include partially overlapping vector indices. Writes that are not
 overlapped may happen in any order. Memory ordering with other instructions follows the Intel-64 memory
 ordering model. Note that this does not account for non-overlapping indices that map into the same physical
@@ -152,7 +150,7 @@ left of the faulting one will be gathered.
 
  * This instruction does not perform AC checks, and so will never deliver an AC fault.
 
- *  Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
+ * Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
 
  * If this instruction overwrites itself and then takes a fault, only a subset of elements may be completed before
 the fault is delivered (as described above). If the fault handler completes and attempts to re-execute this
@@ -177,53 +175,58 @@ The instruction will \#UD fault if EVEX.Z = 1.
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
-DISP is the optional 1, 2 or 4 byte displacement
+DISP is the optional 1 or 4 byte displacement
 ```
 #### VPSCATTERDD (EVEX encoded versions)
+
 ```java
 (KL, VL)= (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN MEM[BASE_ADDR +SignExtend(VINDEX[i+31:i]) * SCALE + DISP] ←SRC[i+31:i]
+        THEN MEM[BASE_ADDR +SignExtend(VINDEX[i+31:i]) * SCALE + DISP] ← SRC[i+31:i]
             k1[j] ← 0
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 ```
+
 #### VPSCATTERDQ (EVEX encoded versions)
+
 ```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
     IF k1[j] OR *no writemask*
-        THEN MEM[BASE_ADDR +SignExtend(VINDEX[k+31:k]) * SCALE + DISP] ←SRC[i+63:i]
+        THEN MEM[BASE_ADDR +SignExtend(VINDEX[k+31:k]) * SCALE + DISP] ← SRC[i+63:i]
             k1[j] ← 0
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 ```
 #### VPSCATTERQD (EVEX encoded versions)
+
 ```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j] OR *no writemask*
-        THEN MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP] ←SRC[i+31:i]
+        THEN MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP] ← SRC[i+31:i]
             k1[j] ← 0
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
 ```
 #### VPSCATTERQQ (EVEX encoded versions)
+
 ```java
 (KL, VL)= (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN MEM[BASE_ADDR + (VINDEX[j+63:j]) * SCALE + DISP] ←SRC[i+63:i]
+        THEN MEM[BASE_ADDR + (VINDEX[j+63:j]) * SCALE + DISP] ← SRC[i+63:i]
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
@@ -248,19 +251,21 @@ VPSCATTERQD void _mm_i64scatter_epi32(void * base, __m128i vdx, __m128i a, int s
 VPSCATTERQD void _mm512_mask_i64scatter_epi32(void * base, __mmask8 k, __m512i vdx, __m256i a, int scale);
 VPSCATTERQD void _mm256_mask_i64scatter_epi32(void * base, __mmask8 k, __m256i vdx, __m128i a, int scale);
 VPSCATTERQD void _mm_mask_i64scatter_epi32(void * base, __mmask8 k, __m128i vdx, __m128i a, int scale);
+```
 VPSCATTERQQ void _mm512_i64scatter_epi64(void * base, __m512i vdx, __m512i a, int scale);
 VPSCATTERQQ void _mm256_i64scatter_epi64(void * base, __m256i vdx, __m256i a, int scale);
 VPSCATTERQQ void _mm_i64scatter_epi64(void * base, __m128i vdx, __m128i a, int scale);
 VPSCATTERQQ void _mm512_mask_i64scatter_epi64(void * base, __mmask8 k, __m512i vdx, __m512i a, int scale);
 VPSCATTERQQ void _mm256_mask_i64scatter_epi64(void * base, __mmask8 k, __m256i vdx, __m256i a, int scale);
 VPSCATTERQQ void _mm_mask_i64scatter_epi64(void * base, __mmask8 k, __m128i vdx, __m128i a, int scale);
-```
+
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
-See Exceptions Type E12.
+
+See Table 2-63, “Type E12 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -15,7 +15,7 @@ Quadword
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>AX ← sign-extend of AL.</td>
+		<td>AX := sign-extend of AL.</td>
 	</tr>
 	<tr>
 		<td>98</td>
@@ -23,7 +23,7 @@ Quadword
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>EAX ← sign-extend of AX.</td>
+		<td>EAX := sign-extend of AX.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 98</td>
@@ -31,7 +31,7 @@ Quadword
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>RAX ← sign-extend of EAX.</td>
+		<td>RAX := sign-extend of EAX.</td>
 	</tr>
 </table>
 
@@ -47,21 +47,20 @@ Quadword
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Double the size of the source operand by means of sign extension. The CBW (convert byte to word) instruction
-copies the sign (bit 7) in the source operand into every bit in the AH register. The CWDE (convert word to double-
-word) instruction copies the sign (bit 15) of the word in the AX register into the high 16 bits of the EAX register.
 
-CBW and CWDE reference the same opcode. The CBW instruction is intended for use when the operand-size attri-
-bute is 16; CWDE is intended for use when the operand-size attribute is 32. Some assemblers may force the
+Double the size of the source operand by means of sign extension. The CBW (convert byte to word) instruction
+copies the sign (bit 7) in the source operand into every bit in the AH register. The CWDE (convert word to doubleword) instruction copies the sign (bit 15) of the word in the AX register into the high 16 bits of the EAX register.
+
+CBW and CWDE reference the same opcode. The CBW instruction is intended for use when the operand-size attribute is 16; CWDE is intended for use when the operand-size attribute is 32. Some assemblers may force the
 operand size. Others may treat these two mnemonics as synonyms (CBW/CWDE) and use the setting of the
 operand-size attribute to determine the size of values to be converted.
 
@@ -73,7 +72,7 @@ this instruction (CDQE when promoted) to operate on 64-bit operands. In which ca
 
 ```java
 IF OperandSize = 16 (* Instruction = CBW *)
-    THEN 
+    THEN
         AX ← SignExtend(AL);
     ELSE IF (OperandSize = 32, Instruction = CWDE)
         EAX ← SignExtend(AX); FI;
@@ -91,5 +90,4 @@ None.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

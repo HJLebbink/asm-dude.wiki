@@ -18,13 +18,12 @@
 
 
 ### Description
-Loads the 16-bit source operand into the FPU control word. The source operand is a memory location. This instruction
- is typically used to establish or change the FPU’s mode of operation.
+
+Loads the 16-bit source operand into the FPU control word. The source operand is a memory location. This instruction is typically used to establish or change the FPU’s mode of operation.
 
 If one or more exception flags are set in the FPU status word prior to loading a new FPU control word and the new
 control word unmasks one or more of those exceptions, a floating-point exception will be generated upon execution
-of the next floating-point instruction (except for the no-wait floating-point instructions, see the section titled “Soft-
-ware Exception Handling” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual,
+of the next floating-point instruction (except for the no-wait floating-point instructions, see the section titled “Software Exception Handling” in Chapter 8 of the Intel 64 and IA-32 Architectures Software Developer’s Manual,
 Volume 1). To avoid raising exceptions when changing FPU operating modes, clear any pending exceptions (using
 the FCLEX or FNCLEX instruction) before loading the new control word.
 
@@ -74,6 +73,7 @@ CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -110,5 +110,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

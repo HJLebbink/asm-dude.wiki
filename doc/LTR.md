@@ -31,16 +31,16 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Loads the source operand into the segment selector field of the task register. The source operand (a general-
-purpose register or a memory location) contains a segment selector that points to a task state segment (TSS).
+
+Loads the source operand into the segment selector field of the task register. The source operand (a general-purpose register or a memory location) contains a segment selector that points to a task state segment (TSS).
 After the segment selector is loaded in the task register, the processor uses the segment selector to locate the
 segment descriptor for the TSS in the global descriptor table (GDT). It then loads the segment limit and base
 address for the TSS from the segment descriptor into the task register. The task pointed to by the task register is
@@ -63,20 +63,21 @@ IF SRC is a NULL selector
 IF SRC(Offset) > descriptor table limit OR IF SRC(type) ≠ global
     THEN #GP(segment selector); FI;
 Read segment descriptor;
-IF segment descriptor is not for an available TSS 
+IF segment descriptor is not for an available TSS
     THEN #GP(segment selector); FI;
-IF segment descriptor is not present 
+IF segment descriptor is not present
     THEN #NP(segment selector); FI;
-TSSsegmentDescriptor(busy) ← 1; 
+TSSsegmentDescriptor(busy) ← 1;
 (* Locked read-modify-write operation on the entire descriptor when setting busy flag *)
 TaskRegister(SegmentSelector) ← SRC;
 TaskRegister(SegmentDescriptor) ← TSSSegmentDescriptor;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -88,7 +89,7 @@ If the source selector points to a segment that is not a TSS or to one for a tas
 busy.
 If the selector points to LDT or is beyond the GDT limit.
 <p>#NP(selector)
-If the TSS is marked not present.
+If the TSS descriptor is marked not present.
 <p>#SS(0)
 If a memory operand effective address is outside the SS segment limit.
 <p>#PF(fault-code)
@@ -108,7 +109,9 @@ The LTR instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-Same exceptions as in protected mode.
+Same exceptions as in protected mode, as well as the following:
+<p>#GP(selector)
+If the source selector points to a 16-bit TSS.
 
 ### 64-Bit Mode Exceptions
 
@@ -119,17 +122,16 @@ If the current privilege level is not 0.
 If the memory address is in a non-canonical form.
 If the source operand contains a NULL segment selector.
 <p>#GP(selector)
-If the source selector points to a segment that is not a TSS or to one for a task that is already
-busy.
+If the source selector points to a segment that is not a TSS, to a 16-bit TSS, or to a TSS for a
+task that is already busy.
 If the selector points to LDT or is beyond the GDT limit.
 If the descriptor type of the upper 8-byte of the 16-byte descriptor is non-zero.
 <p>#NP(selector)
-If the TSS is marked not present.
+If the TSS descriptor is marked not present.
 <p>#PF(fault-code)
 If a page fault occurs.
 <p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

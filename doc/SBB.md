@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 1D id</td>
-		<td>SBB RAX, imm32</td>
+		<td>SBB RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,18 +42,10 @@
 	</tr>
 	<tr>
 		<td>80 /3 ib</td>
-		<td>SBB r/m8, imm8</td>
+		<td>SBB r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
-		<td>Valid</td>
-		<td>Valid</td>
-		<td>Subtract with borrow imm8 from r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 80 /3 ib</td>
-		<td>SBB r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Subtract with borrow imm8 from r/m8.</td>
 	</tr>
 	<tr>
@@ -98,7 +90,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 83 /3 ib</td>
-		<td>SBB r/m64, imm8</td>
+		<td>SBB r/m64, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -106,18 +98,10 @@
 	</tr>
 	<tr>
 		<td>18 /r</td>
-		<td>SBB r/m8, r8</td>
+		<td>SBB r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
-		<td>Valid</td>
-		<td>Valid</td>
-		<td>Subtract with borrow r8 from r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 18 /r</td>
-		<td>SBB r/m8*, r8</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Subtract with borrow r8 from r/m8.</td>
 	</tr>
 	<tr>
@@ -138,7 +122,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 19 /r</td>
-		<td>SBB r/m64, r64</td>
+		<td>SBB r/m64, r64<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -146,47 +130,40 @@
 	</tr>
 	<tr>
 		<td>1A /r</td>
-		<td>SBB r8, r/m8</td>
-		<td>RM Valid</td>
+		<td>SBB r8, r/m8<sup>1</sup></td>
+		<td>RM</td>
+		<td>Valid Valid</td>
 		<td></td>
-		<td>Valid</td>
-		<td>Subtract with borrow r/m8 from r8.</td>
-	</tr>
-	<tr>
-		<td>REX + 1A /r</td>
-		<td>SBB r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>N.E.</td>
 		<td>Subtract with borrow r/m8 from r8.</td>
 	</tr>
 	<tr>
 		<td>1B /r</td>
 		<td>SBB r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Subtract with borrow r/m16 from r16.</td>
 	</tr>
 	<tr>
 		<td>1B /r</td>
 		<td>SBB r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Subtract with borrow r/m32 from r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 1B /r</td>
 		<td>SBB r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Subtract with borrow r/m64 from r64.</td>
 	</tr>
 </table>
 
-\*  In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -201,34 +178,35 @@
 		<td>I</td>
 		<td>AL/AX/EAX/RAX</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (w)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adds the source operand (second operand) and the carry (CF) flag, and subtracts the result from the destination
 operand (first operand). The result of the subtraction is stored in the destination operand. The destination operand
 can be a register or a memory location; the source operand can be an immediate, a register, or a memory location.
@@ -237,7 +215,6 @@ from a previous subtraction.
 
 When an immediate value is used as an operand, it is sign-extended to the length of the destination operand
 format.
-
 The SBB instruction does not distinguish between signed or unsigned operands. Instead, the processor evaluates
 the result for both data types and sets the OF and CF flags to indicate a borrow in the signed or unsigned result,
 respectively. The SF flag indicates the sign of the signed result.
@@ -258,16 +235,11 @@ DEST ← (DEST – (SRC + CF));
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-SBB:
-extern unsigned char _subborrow_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *diff_out);
-SBB:
-extern unsigned char _subborrow_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short 
+SBB extern unsigned char _subborrow_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *diff_out);
+SBB extern unsigned char _subborrow_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short *diff_out);
+SBB extern unsigned char _subborrow_u32(unsigned char c_in, unsigned int src1, unsigned char int, unsigned int *diff_out);
+SBB extern unsigned char _subborrow_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64
 *diff_out);
-SBB:
-extern unsigned char _subborrow_u32(unsigned char c_in, unsigned int src1, unsigned char int, unsigned int *diff_out);
-SBB:
-extern unsigned char _subborrow_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned 
-__int64 *diff_out);
 ```
 ### Flags Affected
 
@@ -299,6 +271,7 @@ If a memory operand effective address is outside the SS segment limit.
 If the LOCK prefix is used but the destination is not a memory operand.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -329,5 +302,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

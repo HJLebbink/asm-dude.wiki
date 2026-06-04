@@ -15,38 +15,38 @@
 		<td>Multiply packed signed doubleword integers in xmm1 by packed signed doubleword integers in xmm2/m128, and store the quadword results in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG 28 /r VPMULDQ xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.WIG 28 /r VPMULDQ xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Multiply packed signed doubleword integers in xmm2 by packed signed doubleword integers in xmm3/m128, and store the quadword results in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.WIG 28 /r VPMULDQ ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.WIG 28 /r VPMULDQ ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Multiply packed signed doubleword integers in ymm2 by packed signed doubleword integers in ymm3/m256, and store the quadword results in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 28 /r VPMULDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 28 /r VPMULDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Multiply packed signed doubleword integers in xmm2 by packed signed doubleword integers in xmm3/m128/m64bcst, and store the quadword results in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 28 /r VPMULDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 28 /r VPMULDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Multiply packed signed doubleword integers in ymm2 by packed signed doubleword integers in ymm3/m256/m64bcst, and store the quadword results in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 28 /r VPMULDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W1 28 /r VPMULDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Multiply packed signed doubleword integers in zmm2 by packed signed doubleword integers in zmm3/m512/m64bcst, and store the quadword results in zmm1 using writemask k1.</td>
 	</tr>
 </table>
@@ -64,41 +64,41 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>C</td>
-		<td>Full</td>
+		<td>CFull</td>
+		<td></td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Multiplies packed signed doubleword integers in the even-numbered (zero-based reference) elements of the first
 source operand with the packed signed doubleword integers in the corresponding elements of the second source
 operand and stores packed signed quadword results in the destination operand.
 
 128-bit Legacy SSE version: The input signed doubleword integers are taken from the even-numbered elements of
-the source operands, i.e. the first (low) and third doubleword element. For 128-bit memory operands, 128 bits are
+the source operands, i.e., the first (low) and third doubleword element. For 128-bit memory operands, 128 bits are
 fetched from memory, but only the first and third doublewords are used in the computation. The first source
-operand and the destination XMM operand is the same. The second source operand can be an XMM register or 128-
-bit memory location. Bits (MAXVL-1:128) of the corresponding destination register remain unchanged.
+operand and the destination XMM operand is the same. The second source operand can be an XMM register or 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination register remain unchanged.
 
 VEX.128 encoded version: The input signed doubleword integers are taken from the even-numbered elements of
 the source operands, i.e., the first (low) and third doubleword element. For 128-bit memory operands, 128 bits are
@@ -107,31 +107,29 @@ operand and the destination operand are XMM registers. The second source operand
 128-bit memory location. Bits (MAXVL-1:128) of the corresponding destination register are zeroed.
 
 VEX.256 encoded version: The input signed doubleword integers are taken from the even-numbered elements of
-the source operands, i.e. the first, 3rd, 5th, 7th doubleword element. For 256-bit memory operands, 256 bits are
+the source operands, i.e., the first, 3rd, 5th, 7th doubleword element. For 256-bit memory operands, 256 bits are
 fetched from memory, but only the four even-numbered doublewords are used in the computation. The first source
-operand and the destination operand are YMM registers. The second source operand can be a YMM register or 256-
-bit memory location. Bits (MAXVL-1:256) of the corresponding destination ZMM register are zeroed.
+operand and the destination operand are YMM registers. The second source operand can be a YMM register or 256-bit memory location. Bits (MAXVL-1:256) of the corresponding destination ZMM register are zeroed.
 EVEX encoded version: The input signed doubleword integers are taken from the even-numbered elements of the
 source operands. The first source operand is a ZMM/YMM/XMM registers. The second source operand can be an
-ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit
- memory location. The destination is a ZMM/YMM/XMM register, and updated according to the writemask at 64-bit
- granularity.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination is a ZMM/YMM/XMM register, and updated according to the writemask at 64-bit granularity.
 
 ### Operation
 
 
-#### VPMULDQ (EVEX encoded versions)
+#### VPMULDQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[31:0])
                 ELSE DEST[i+63:i] ← SignExtend64( SRC1[i+31:i]) * SignExtend64( SRC2[i+31:i])
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
@@ -141,28 +139,28 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMULDQ (VEX.256 encoded version)
+#### VPMULDQ (VEX.256 Encoded Version)
+
 ```java
-DEST[63:0] ←SignExtend64( SRC1[31:0]) * SignExtend64( SRC2[31:0])
-DEST[127:64] ←SignExtend64( SRC1[95:64]) * SignExtend64( SRC2[95:64])
-DEST[191:128] ←SignExtend64( SRC1[159:128]) * SignExtend64( SRC2[159:128])
-DEST[255:192] ←SignExtend64( SRC1[223:192]) * SignExtend64( SRC2[223:192])
-DEST[MAXVL-1:256] ←0
+DEST[63:0] ← SignExtend64( SRC1[31:0]) * SignExtend64( SRC2[31:0])
+DEST[127:64] ← SignExtend64( SRC1[95:64]) * SignExtend64( SRC2[95:64])
+DEST[191:128] ← SignExtend64( SRC1[159:128]) * SignExtend64( SRC2[159:128])
+DEST[255:192] ← SignExtend64( SRC1[223:192]) * SignExtend64( SRC2[223:192])
 ```
-#### VPMULDQ (VEX.128 encoded version)
+#### VPMULDQ (VEX.128 Encoded Version)
+
 ```java
-DEST[63:0] ←SignExtend64( SRC1[31:0]) * SignExtend64( SRC2[31:0])
-DEST[127:64] ←SignExtend64( SRC1[95:64]) * SignExtend64( SRC2[95:64])
-DEST[MAXVL-1:128] ←0
+DEST[63:0] ← SignExtend64( SRC1[31:0]) * SignExtend64( SRC2[31:0])
+DEST[127:64] ← SignExtend64( SRC1[95:64]) * SignExtend64( SRC2[95:64])
 ```
-#### PMULDQ (128-bit Legacy SSE version)
+#### PMULDQ (128-bit Legacy SSE Version)
+
 ```java
-DEST[63:0] ←SignExtend64( DEST[31:0]) * SignExtend64( SRC[31:0])
-DEST[127:64] ←SignExtend64( DEST[95:64]) * SignExtend64( SRC[95:64])
-DEST[MAXVL-1:128] (Unmodified)
+DEST[63:0] ← SignExtend64( DEST[31:0]) * SignExtend64( SRC[31:0])
+DEST[127:64] ← SignExtend64( DEST[95:64]) * SignExtend64( SRC[95:64])
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPMULDQ __m512i _mm512_mul_epi32(__m512i a, __m512i b);
@@ -176,13 +174,12 @@ VPMULDQ __m128i _mm_mask_mul_epi32( __mmask8 k, __m128i a, __m128i b);
 VPMULDQ __m256i _mm256_mul_epi32( __m256i a, __m256i b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-EVEX-encoded instruction, see Exceptions Type E4.
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

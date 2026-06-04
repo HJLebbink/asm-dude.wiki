@@ -18,10 +18,12 @@
 
 
 ### Description
+
 Computes the remainder obtained from dividing the value in the ST(0) register (the dividend) by the value in the
 ST(1) register (the divisor or modulus), and stores the result in ST(0). The remainder represents the following
 value:
-Remainder ← ST(0) − (Q ∗ ST(1))
+
+Remainder := ST(0) − (Q ∗ ST(1))
 
 Here, Q is an integer value that is obtained by truncating the floating-point number quotient of [ST(0) / ST(1)]
 toward zero. The sign of the remainder is the same as the sign of the dividend. The magnitude of the remainder is
@@ -31,15 +33,15 @@ This instruction produces an exact result; the inexact-result exception does not
 no effect. The following table shows the results obtained when computing the remainder of various classes of
 numbers, assuming that underflow does not occur.
 
-Table 3-31.  FPREM Results
+Table 3-33. FPREM Results
 <table>
 	<tr>
-		<td colspan=7 rowspan=7><b>ST(1) ST(0) -∞ -F -0 +0 +F +∞ NaN -∞ * ST(0) -0 +0 ST(0) * NaN -F * -F or -0 -0 +0 +F or +0 * NaN -0 * ** * * ** * +0 * ** * * ** * NaN NaN +F * -F or -0 -0 +0 +F or +0 * NaN +∞ * ST(0) -0 +0 ST(0) * NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=7 rowspan=7><b>ST(1) NaN -F -0 +0 +F +∞ -∞ NaN * * * *** -∞ ST(0) NaN -F ST(0) -F or -0 * * -F or -0 ST(0) NaN -0 -0 -0 * * -0 -0 NaN +0 +0 +0 * * +0 +0 NaN +F ST(0) +F or +0 * * +F or +0 ST(0) NaN +∞ * * * *** NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
 		<td>-F or -0</td>
-		<td>**</td>
-		<td>**</td>
+		<td>*</td>
+		<td>*</td>
 		<td>-F or -0</td>
 		<td>ST(0)</td>
 		<td>NaN</td>
@@ -62,8 +64,8 @@ Table 3-31.  FPREM Results
 	</tr>
 	<tr>
 		<td>+F or +0</td>
-		<td>**</td>
-		<td>**</td>
+		<td>*</td>
+		<td>*</td>
 		<td>+F or +0</td>
 		<td>ST(0)</td>
 		<td>NaN</td>
@@ -71,9 +73,9 @@ Table 3-31.  FPREM Results
 	<tr>
 		<td>*</td>
 		<td>*</td>
-		<td>*</td>
-		<td>*</td>
-		<td>*</td>
+		<td>***</td>
+		<td></td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
@@ -89,7 +91,6 @@ Table 3-31.  FPREM Results
 NOTES:
 F Means finite floating-point value.
 \* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
-\*\* Indicates floating-point zero-divide (\#Z) exception.
 
 When the result is 0, its sign is the same as that of the dividend. When the modulus is ∞, the result is equal to the
 value in ST(0).
@@ -105,8 +106,7 @@ less than the modulus, the operation is complete and the C2 flag in the FPU stat
 is set, and the result in ST(0) is called the partial remainder. The exponent of the partial remainder will be less
 than the exponent of the original dividend by at least 32. Software can re-execute the instruction (using the partial
 remainder in ST(0) as the dividend) until C2 is cleared. (Note that while executing such a remainder-computation
-loop, a higher-priority interrupting routine that needs the FPU can force a context switch in-between the instructions
- in the loop.)
+loop, a higher-priority interrupting routine that needs the FPU can force a context switch in-between the instructions in the loop.)
 
 An important use of the FPREM instruction is to reduce the arguments of periodic functions. When reduction is
 complete, the instruction stores the three least-significant bits of the quotient in the C3, C1, and C0 flags of the FPU
@@ -128,8 +128,12 @@ IF D < 64
     ELSE
         C2 ← 1;
         N ← An implementation-dependent number between 32 and 63;
-        QQ ← Integer(TruncateTowardZero((ST(0)  / ST(1)) / 2(D − N)));
-        ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2(D − N)); 
+                            (D − N)
+        QQ ← Integer(TruncateTowardZero((ST(0)  / ST(1)) / 2
+                            ));
+                            (D − N)
+        ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2
+                            );
 FI;
 ```
 ### FPU Flags Affected
@@ -147,8 +151,8 @@ Set to bit 1 (Q1) of the quotient.
 
 <p>#IS
 Stack underflow occurred.
-Source operand is an SNaN value, modulus is 0, dividend is ∞, or unsupported format.
 <p>#IA
+Source operand is an SNaN value, modulus is 0, dividend is ∞, or unsupported format.
 <p>#D
 Source operand is a denormal value.
 <p>#U
@@ -180,5 +184,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

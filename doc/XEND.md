@@ -1,4 +1,4 @@
-<b>XEND</b> —  Transactional End
+<b>XEND</b> — Transactional End
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -28,32 +28,38 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The instruction marks the end of an RTM code region. If this corresponds to the outermost scope (that is, including
 this XEND instruction, the number of XBEGIN instructions is the same as number of XEND instructions), the logical
-processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor will
-rollback all architectural register and memory updates performed during the RTM execution. The logical processor
-will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX register
-is updated to reflect RTM abort information.
+processor will attempt to commit the logical processor state atomically. If the commit fails, the logical processor
+will rollback all architectural register and memory updates performed during the RTM execution. The logical
+processor will resume execution at the fallback address computed from the outermost XBEGIN instruction. The EAX
+register is updated to reflect RTM abort information.
 
-XEND executed outside a transactional region will cause a \#GP (General Protection Fault).
+Execution of XEND outside a transactional region causes a general-protection exception (\#GP). Execution of XEND
+while in a suspend read address tracking region causes a transactional abort.
 
 ### Operation
 
 
 #### XEND
+
 ```java
 IF (RTM_ACTIVE = 0) THEN
     SIGNAL #GP
 ELSE
+    IF SUSLDTRK_ACTIVE = 1
+        THEN GOTO RTM_ABORT_PROCESSING;
+    FI;
     RTM_NEST_COUNT--
     IF (RTM_NEST_COUNT = 0) THEN
         Try to commit transaction
@@ -72,8 +78,11 @@ RTM_ABORT_PROCESSING:
     Update EAX with status
     RTM_NEST_COUNT ← 0
     RTM_ACTIVE ← 0
+    SUSLDTRK_ACTIVE ← 0
     IF 64-bit Mode
         THEN
+```
+```java
             RIP ← fallbackRIP
         ELSE
             EIP ← fallbackEIP
@@ -81,25 +90,22 @@ RTM_ABORT_PROCESSING:
 END
 ```
 ### Flags Affected
-None
+None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-XEND:
-void _xend( void );
+XEND void _xend( void );
 ```
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-<p>#UD
-CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11] = 0.
-If LOCK or 66H or F2H or F3H prefix is used.
+<p>#UDCPUID.07H.00H:EBX.RTM[11] = 0.
+If LOCK prefix is used.
 <p>#GP(0)
 If RTM_ACTIVE = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

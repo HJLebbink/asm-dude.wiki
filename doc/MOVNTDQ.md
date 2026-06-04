@@ -12,46 +12,48 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Move packed integer values in xmm1 to m128 using non- temporal hint.</td>
+		<td>Move packed integer values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG E7 /r VMOVNTDQ m128, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Move packed integer values in xmm1 to m128 using non- temporal hint.</td>
+		<td>Move packed integer values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F.WIG E7 /r VMOVNTDQ m256, ymm1</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Move packed integer values in ymm1 to m256 using non- temporal hint.</td>
+		<td>Move packed integer values in ymm1 to m256 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W0 E7 /r VMOVNTDQ m128, xmm1</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move packed integer values in xmm1 to m128 using non- temporal hint.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move packed integer values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W0 E7 /r VMOVNTDQ m256, ymm1</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move packed integer values in zmm1 to m256 using non- temporal hint.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move packed integer values in zmm1 to m256 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W0 E7 /r VMOVNTDQ m512, zmm1</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Move packed integer values in zmm1 to m512 using non- temporal hint.</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Move packed integer values in zmm1 to m512 using non-temporal hint.</td>
 	</tr>
 </table>
 
-Instruction Operand Encoding1
+1
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -63,28 +65,28 @@ Instruction Operand Encoding1
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Moves the packed integers in the source operand (second operand) to the destination operand (first operand) using
 a non-temporal hint to prevent caching of the data during the write to memory. The source operand is an XMM
-register, YMM register or ZMM register, which is assumed to contain integer data (packed bytes, words, double-
-words, or quadwords). The destination operand is a 128-bit, 256-bit or 512-bit memory location. The memory
+register, YMM register or ZMM register, which is assumed to contain integer data (packed bytes, words, doublewords, or quadwords). The destination operand is a 128-bit, 256-bit or 512-bit memory location. The memory
 operand must be aligned on a 16-byte (128-bit version), 32-byte (VEX.256 encoded version) or 64-byte (512-bit
 version) boundary otherwise a general-protection exception (\#GP) will be generated.
 
@@ -97,8 +99,7 @@ uncacheable (UC) or write protected (WP) memory region. For more information on 
 Manual, Volume 1.
 
 Because the WC protocol uses a weakly-ordered memory consistency model, a fencing operation implemented with
-the SFENCE or MFENCE instruction should be used in conjunction with VMOVNTDQ instructions if multiple proces-
-sors might use different memory types to read/write the destination memory locations.
+the SFENCE or MFENCE instruction should be used in conjunction with VMOVNTDQ instructions if multiple processors might use different memory types to read/write the destination memory locations.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; otherwise instructions will
 \#UD.
@@ -106,14 +107,15 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; ot
 ### Operation
 
 
-#### VMOVNTDQ(EVEX encoded versions)
+#### VMOVNTDQ(EVEX Encoded Versions)
+
 ```java
 VL = 128, 256, 512
-DEST[VL-1:0] ← SRC[VL-1:0]
-DEST[MAXVL-1:VL] ← 0
-1. ModRM.MOD = 011B required
+1. ModRM.MOD != 011B
 ```
-#### MOVNTDQ (Legacy and VEX versions)
+
+#### MOVNTDQ (Legacy and VEX Versions)
+
 ```java
 DEST ← SRC
 ```
@@ -124,15 +126,16 @@ VMOVNTDQ void _mm256_stream_si256 (__m256i * p, __m256i a);
 MOVNTDQ void _mm_stream_si128 (__m128i * p, __m128i a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type1.SSE2;
-EVEX-encoded instruction, see Exceptions Type E1NF.
+Non-EVEX-encoded instruction, see Exceptions Type1.SSE2 in Table 2-18, “Type 1 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

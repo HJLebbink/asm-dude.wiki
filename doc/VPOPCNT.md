@@ -1,4 +1,4 @@
-<b>VPOPCNTB / VPOPCNTW / VPOPCNTD / VPOPCNTQ </b> —  Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD
+<b>VPOPCNT</b> — Return the Count of Number of Bits Set to 1 in BYTE/WORD/DWORD/QWORD
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -11,84 +11,84 @@
 		<td>EVEX.128.66.0F38.W0 54 /r VPOPCNTB xmm1{k1}{z}, xmm2/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in xmm2/m128 and puts the result in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 54 /r VPOPCNTB ymm1{k1}{z}, ymm2/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in ymm2/m256 and puts the result in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 54 /r VPOPCNTB zmm1{k1}{z}, zmm2/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG</td>
+		<td>AVX512_BITALG OR AVX10.1</td>
 		<td>Counts the number of bits set to one in zmm2/m512 and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 54 /r VPOPCNTW xmm1{k1}{z}, xmm2/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in xmm2/m128 and puts the result in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 54 /r VPOPCNTW ymm1{k1}{z}, ymm2/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in ymm2/m256 and puts the result in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 54 /r VPOPCNTW zmm1{k1}{z}, zmm2/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG</td>
+		<td>AVX512_BITALG OR AVX10.1</td>
 		<td>Counts the number of bits set to one in zmm2/m512 and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 55 /r VPOPCNTD xmm1{k1}{z}, xmm2/m128/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ AVX512VL</td>
+		<td>(AVX512_VPOPCNTDQ AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in xmm2/m128/m32bcst and puts the result in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 55 /r VPOPCNTD ymm1{k1}{z}, ymm2/m256/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ AVX512VL</td>
+		<td>(AVX512_VPOPCNTDQ AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in ymm2/m256/m32bcst and puts the result in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 55 /r VPOPCNTD zmm1{k1}{z}, zmm2/m512/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ</td>
+		<td>AVX512_VPOPCNTDQ OR AVX10.1</td>
 		<td>Counts the number of bits set to one in zmm2/m512/m32bcst and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 55 /r VPOPCNTQ xmm1{k1}{z}, xmm2/m128/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ AVX512VL</td>
+		<td>(AVX512_VPOPCNTDQ AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in xmm2/m128/m32bcst and puts the result in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 55 /r VPOPCNTQ ymm1{k1}{z}, ymm2/m256/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ AVX512VL</td>
+		<td>(AVX512_VPOPCNTDQ AND AVX512VL) OR AVX10.1</td>
 		<td>Counts the number of bits set to one in ymm2/m256/m32bcst and puts the result in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 55 /r VPOPCNTQ zmm1{k1}{z}, zmm2/m512/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VPOPCNTDQ</td>
+		<td>AVX512_VPOPCNTDQ OR AVX10.1</td>
 		<td>Counts the number of bits set to one in zmm2/m512/m64bcst and puts the result in zmm1 with writemask k1.</td>
 	</tr>
 </table>
@@ -109,30 +109,31 @@
 		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction counts the number of bits set to one in each byte, word, dword or qword element of its source (e.g.,
 zmm2 or memory) and places the results in the destination register (zmm1). This instruction supports memory
 fault suppression.
-
 
 ### Operation
 
 
 #### VPOPCNTB
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1:
@@ -145,6 +146,7 @@ FOR j ← 0 TO KL-1:
 DEST[MAX_VL-1:VL] ← 0
 ```
 #### VPOPCNTW
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1:
@@ -157,6 +159,7 @@ FOR j ← 0 TO KL-1:
 DEST[MAX_VL-1:VL] ← 0
 ```
 #### VPOPCNTD
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1:
@@ -172,7 +175,9 @@ FOR j ← 0 TO KL-1:
         DEST..dword[j] ← 0
 DEST[MAX_VL-1:VL] ← 0
 ```
+
 #### VPOPCNTQ
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1:
@@ -227,13 +232,14 @@ VPOPCNTB __m512i  _mm512_popcnt_epi8(__m512i);
 VPOPCNTB __m512i  _mm512_mask_popcnt_epi8(__m512i, __mmask64, __m512i);
 VPOPCNTB __m512i  _mm512_maskz_popcnt_epi8(__mmask64, __m512i);
 ```
+
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Type E4.
-
+See Table 2-51, “Type E4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

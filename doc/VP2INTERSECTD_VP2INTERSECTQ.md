@@ -1,5 +1,5 @@
-<b>VP2INTERSECTD / VP2INTERSECTQ</b> —  Compute Intersection Between DWORDS/QUADWORDS to
-a Pair of Mask Registers
+<b>VP2INTERSECTD / VP2INTERSECTQ</b> — Compute Intersection Between DWORDS/QUADWORDS to a
+Pair of Mask Registers
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -10,43 +10,43 @@ a Pair of Mask Registers
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.F2.0F38.W0 68 /r VP2INTERSECTD k1+1, xmm2, xmm3/m128/m32bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512VL AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between dwords in xmm3/m128/m32bcst and xmm2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.F2.0F38.W0 68 /r VP2INTERSECTD k1+1, ymm2, ymm3/m256/m32bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512VL AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between dwords in ymm3/m256/m32bcst and ymm2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.F2.0F38.W0 68 /r VP2INTERSECTD k1+1, zmm2, zmm3/m512/m32bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512F AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between dwords in zmm3/m512/m32bcst and zmm2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.128.F2.0F38.W1 68 /r VP2INTERSECTQ k1+1, xmm2, xmm3/m128/m64bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512VL AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between quadwords in xmm3/m128/m64bcst and xmm2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.256.F2.0F38.W1 68 /r VP2INTERSECTQ k1+1, ymm2, ymm3/m256/m64bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512VL AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between quadwords in ymm3/m256/m64bcst and ymm2.</td>
 	</tr>
 	<tr>
 		<td>EVEX.NDS.512.F2.0F38.W1 68 /r VP2INTERSECTQ k1+1, zmm2, zmm3/m512/m64bcst</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512F AVX512_VP2INTERSECT</td>
 		<td>Store, in an even/odd pair of mask registers, the indicators of the locations of value matches between quadwords in zmm3/m512/m64bcst and zmm2.</td>
 	</tr>
@@ -69,12 +69,13 @@ a Pair of Mask Registers
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction writes an even/odd pair of mask registers. The mask register destination indicated in the
 MODRM.REG field is used to form the basis of the register pair. The low bit of that field is masked off (set to zero)
 to create the first register of the pair.
@@ -84,6 +85,7 @@ EVEX.aaa and EVEX.z must be zero.
 
 
 #### VP2INTERSECTD destmask, src1, src2
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 // dest_mask_reg_id is the register id specified in the instruction for destmask
@@ -98,6 +100,7 @@ FOR i ← 0 to KL-1:
         maskregs[dest_base+1].bit[j] |= match
 ```
 #### VP2INTERSECTQ destmask, src1, src2
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 // dest_mask_reg_id is the register id specified in the instruction for destmask
@@ -121,11 +124,12 @@ VP2INTERSECTQ void _mm256_2intersect_epi64(__m256i, __m256i, __mmask8 *, __mmask
 VP2INTERSECTQ void _mm512_2intersect_epi64(__m512i, __m512i, __mmask8 *, __mmask8 *);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Exceptions Type E4NF.
+See Table 2-52, “Type E4NF Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

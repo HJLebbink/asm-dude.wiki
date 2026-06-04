@@ -1,4 +1,4 @@
-<b>GF2P8MULB</b> —  Galois Field Multiply Bytes
+<b>GF2P8MULB</b> — Galois Field Multiply Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -16,15 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F38.W0 CF /r VGF2P8MULB xmm1, xmm2, xmm3/m128</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F38.W0 CF /r VGF2P8MULB ymm1, ymm2, ymm3/m256</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
@@ -32,21 +32,21 @@
 		<td>EVEX.128.66.0F38.W0 CF /r VGF2P8MULB xmm1{k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 CF /r VGF2P8MULB ymm1{k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 CF /r VGF2P8MULB zmm1{k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F GFNI</td>
+		<td>(AVX512F OR AVX10.1) GFNI</td>
 		<td>Multiplies elements in the finite field GF(2^8).</td>
 	</tr>
 </table>
@@ -64,19 +64,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv (r)</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -84,15 +84,20 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The instruction multiplies elements in the finite field GF(28), operating on a byte (field element) in the first source
-operand and the corresponding byte in a second source operand. The field GF(28) is represented in polynomial
-representation with the reduction polynomial x8 + x4 + x3 + x + 1.
+8
+The instruction multiplies elements in the finite field GF(2 ), operating on a byte (field element) in the first source
+8
+operand and the corresponding byte in a second source operand. The field GF(2 ) is represented in polynomial
+8
+4
+3
+representation with the reduction polynomial x + x + x + x + 1.
 
 This instruction does not support broadcasting.
 
@@ -109,40 +114,43 @@ define gf2p8mul_byte(src1byte, src2byte):
             tword ← tword XOR (src1byte<< i)
         * carry out polynomial reduction by the characteristic polynomial p*
     FOR i ← 14 downto 8:
-        p ← 0x11B << (i-8) 
+        p ← 0x11B << (i-8)
                             *0x11B = 0000_0001_0001_1011 in binary*
         IF tword.bit[i]:
             tword ← tword XOR p
 return tword.byte[0]
 ```
-#### VGF2P8MULB dest, src1, src2 (EVEX encoded version)
+#### VGF2P8MULB dest, src1, src2 (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1:
     IF k1[j] OR *no writemask*:
         DEST.byte[j] ← gf2p8mul_byte(SRC1.byte[j], SRC2.byte[j])
-    ELSE iF *zeroing*:
+    ELSE IF *zeroing*:
         DEST.byte[j] ← 0
     * ELSE DEST.byte[j] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### VGF2P8MULB dest, src1, src2 (128b and 256b VEX encoded versions)
+#### VGF2P8MULB dest, src1, src2 (128b and 256b VEX Encoded Versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256)
 FOR j ← 0 TO KL-1:
     DEST.byte[j] ← gf2p8mul_byte(SRC1.byte[j], SRC2.byte[j])
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### GF2P8MULB srcdest, src1 (128b SSE encoded version)
+#### GF2P8MULB srcdest, src1 (128b SSE Encoded Version)
+
 ```java
 FOR j ← 0 TO 15:
-    SRCDEST.byte[j] ← gf2p8mul_byte(SRCDEST.byte[j], SRC1.byte[j])
+    SRCDEST.byte[j] ←gf2p8mul_byte(SRCDEST.byte[j], SRC1.byte[j])
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VGF2P8MULB __m128i _mm_gf2p8mul_epi8(__m128i, __m128i);
-VGF2P8MULB __m128i _mm_mask_gf2p8mul_epi8(__m128i, __mmask16, __m128i, __m128i);
-VGF2P8MULB __m128i _mm_maskz_gf2p8mul_epi8(__mmask16, __m128i, __m128i);
+(V)GF2P8MULB __m128i _mm_gf2p8mul_epi8(__m128i, __m128i);
+(V)GF2P8MULB __m128i _mm_mask_gf2p8mul_epi8(__m128i, __mmask16, __m128i, __m128i);
+(V)GF2P8MULB __m128i _mm_maskz_gf2p8mul_epi8(__mmask16, __m128i, __m128i);
 VGF2P8MULB __m256i _mm256_gf2p8mul_epi8(__m256i, __m256i);
 VGF2P8MULB __m256i _mm256_mask_gf2p8mul_epi8(__m256i, __mmask32, __m256i, __m256i);
 VGF2P8MULB __m256i _mm256_maskz_gf2p8mul_epi8(__mmask32, __m256i, __m256i);
@@ -151,12 +159,12 @@ VGF2P8MULB __m512i _mm512_mask_gf2p8mul_epi8(__m512i, __mmask64, __m512i, __m512
 VGF2P8MULB __m512i _mm512_maskz_gf2p8mul_epi8(__mmask64, __m512i, __m512i);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-Legacy-encoded and VEX-encoded: Exceptions Type 4.
-EVEX-encoded: See Exceptions Type E4.
+Legacy-encoded and VEX-encoded: See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

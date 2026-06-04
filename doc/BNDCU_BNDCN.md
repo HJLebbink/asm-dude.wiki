@@ -10,28 +10,28 @@
 	<tr>
 		<td>F2 0F 1A /r BNDCU bnd, r/m32</td>
 		<td>RM</td>
-		<td>NE/V</td>
+		<td>N.E./V</td>
 		<td>MPX</td>
 		<td>Generate a #BR if the address in r/m32 is higher than the upper bound in bnd.UB (bnb.UB in 1's complement form).</td>
 	</tr>
 	<tr>
 		<td>F2 0F 1A /r BNDCU bnd, r/m64</td>
 		<td>RM</td>
-		<td>V/NE</td>
+		<td>V/N.E.</td>
 		<td>MPX</td>
 		<td>Generate a #BR if the address in r/m64 is higher than the upper bound in bnd.UB (bnb.UB in 1's complement form).</td>
 	</tr>
 	<tr>
 		<td>F2 0F 1B /r BNDCN bnd, r/m32</td>
 		<td>RM</td>
-		<td>NE/V</td>
+		<td>N.E./V</td>
 		<td>MPX</td>
 		<td>Generate a #BR if the address in r/m32 is higher than the upper bound in bnd.UB (bnb.UB not in 1's complement form).</td>
 	</tr>
 	<tr>
 		<td>F2 0F 1B /r BNDCN bnd, r/m64</td>
 		<td>RM</td>
-		<td>V/NE</td>
+		<td>V/N.E.</td>
 		<td>MPX</td>
 		<td>Generate a #BR if the address in r/m64 is higher than the upper bound in bnd.UB (bnb.UB not in 1's complement form).</td>
 	</tr>
@@ -50,18 +50,18 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Compare the address in the second operand with the upper bound in bnd. The second operand can be either a
 register or a memory operand. If the address is higher than the upper bound in bnd.UB, it will set BNDSTATUS to
 01H and signal a \#BR exception.
 
-BNDCU perform 1’s complement operation on the upper bound of bnd first before proceeding with address compar-
-ison. BNDCN perform address comparison directly using the upper bound in bnd that is already reverted out of 1’s
+BNDCU perform 1’s complement operation on the upper bound of bnd first before proceeding with address comparison. BNDCN perform address comparison directly using the upper bound in bnd that is already reverted out of 1’s
 complement form.
 
 This instruction does not cause any memory access, and does not read or write any flags.
@@ -72,33 +72,38 @@ Effective address computation of m32/64 has identical behavior to LEA
 
 
 #### BNDCU BND, reg
+
 ```java
 IF reg > NOT(BND.UB) Then
-    BNDSTATUS ← 01H; 
-    #BR; 
+    BNDSTATUS ← 01H;
+    #BR;
 FI;
 ```
 #### BNDCU BND, mem
+
 ```java
-TEMP ← LEA(mem); 
+TEMP ← LEA(mem);
 IF TEMP > NOT(BND.UB) Then
-    BNDSTATUS ← 01H; 
-    #BR; 
+    BNDSTATUS ← 01H;
+    #BR;
 FI;
 ```
 #### BNDCN BND, reg
+
 ```java
 IF reg > BND.UB Then
-    BNDSTATUS ← 01H; 
-    #BR; 
+    BNDSTATUS ← 01H;
+    #BR;
 FI;
 ```
+
 #### BNDCN BND, mem
+
 ```java
-TEMP ← LEA(mem); 
+TEMP ← LEA(mem);
 IF TEMP > BND.UB Then
-    BNDSTATUS ← 01H; 
-    #BR; 
+    BNDSTATUS ← 01H;
+    #BR;
 FI;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
@@ -106,6 +111,7 @@ FI;
 BNDCU .void   _bnd_chk_ptr_ubounds(const void *q)
 ```
 ### Flags Affected
+
 None
 
 ### Protected Mode Exceptions
@@ -147,5 +153,4 @@ If ModRM.r/m and REX encodes BND4-BND15 when Intel MPX is enabled.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

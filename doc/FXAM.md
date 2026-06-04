@@ -18,10 +18,11 @@
 
 
 ### Description
+
 Examines the contents of the ST(0) register and sets the condition code flags C0, C2, and C3 in the FPU status word
 to indicate the class of value or number in the register (see the table below).
 
-Table 3-42.  FXAM Results
+Table 3-44.  FXAM Results
 .
 <table>
 	<tr>
@@ -32,44 +33,44 @@ Table 3-42.  FXAM Results
 	</tr>
 	<tr>
 		<td>Unsupported</td>
-		<td>0</td>
-		<td>0</td>
+		<td>00</td>
+		<td></td>
 		<td>0</td>
 	</tr>
 	<tr>
 		<td>NaN</td>
-		<td>0</td>
-		<td>0</td>
+		<td>00</td>
+		<td></td>
 		<td>1</td>
 	</tr>
 	<tr>
 		<td>Normal finite number</td>
-		<td>0</td>
-		<td>1</td>
+		<td>01</td>
+		<td></td>
 		<td>0</td>
 	</tr>
 	<tr>
 		<td>Infinity</td>
-		<td>0</td>
-		<td>1</td>
+		<td>01</td>
+		<td></td>
 		<td>1</td>
 	</tr>
 	<tr>
 		<td>Zero</td>
-		<td>1</td>
-		<td>0</td>
+		<td>10</td>
+		<td></td>
 		<td>0</td>
 	</tr>
 	<tr>
 		<td>Empty</td>
-		<td>1</td>
-		<td>0</td>
+		<td>10</td>
+		<td></td>
 		<td>1</td>
 	</tr>
 	<tr>
 		<td>Denormal number</td>
-		<td>1</td>
-		<td>1</td>
+		<td>11</td>
+		<td></td>
 		<td>0</td>
 	</tr>
 </table>
@@ -84,18 +85,18 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 C1 ← sign bit of ST; (* 0 for positive, 1 for negative *)
 CASE (class of value or number in ST(0)) OF
     Unsupported:C3, C2, C0 ← 000;
-                C3, C2, C0 ← 001;
     NaN:
-                C3, C2, C0 ← 010;
+                C3, C2, C0 ← 001;
     Normal:
-                C3, C2, C0 ← 011;
+                C3, C2, C0 ← 010;
     Infinity:
-                C3, C2, C0 ← 100;
+                C3, C2, C0 ← 011;
     Zero:
-                C3, C2, C0 ← 101;
+                C3, C2, C0 ← 100;
     Empty:
-                C3, C2, C0 ← 110;
+                C3, C2, C0 ← 101;
     Denormal:
+                C3, C2, C0 ← 110;
 ESAC;
 ```
 ### FPU Flags Affected
@@ -103,11 +104,11 @@ ESAC;
 C1
 Sign of value in ST(0).
 C0, C2, C3
-See Table 3-42.
+See Table 3-44.
 
 ### Floating-Point Exceptions
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -123,6 +124,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### Virtual-8086 Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
@@ -134,5 +136,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

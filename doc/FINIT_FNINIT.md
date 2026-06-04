@@ -9,21 +9,22 @@
 	</tr>
 	<tr>
 		<td>9B DB E3</td>
-		<td>FINIT</td>
+		<td>FINIT<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Initialize FPU after checking for pending unmasked floating-point exceptions.</td>
 	</tr>
 	<tr>
 		<td>DB E3</td>
-		<td>FNINIT*</td>
+		<td>FNINIT<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Initialize FPU without checking for pending unmasked floating-point exceptions.</td>
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See IA-32 Architecture Compatibility section below.
 
 ### Description
 
@@ -41,13 +42,12 @@ either of these instructions, the save EIP points to the instruction that caused
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-### IA-32 Architecture Compatibility
-
 When operating a Pentium or Intel486 processor in MS-DOS compatibility mode, it is possible (under unusual
-circumstances) for an FNINIT instruction to be interrupted prior to being executed to handle a pending FPU excep-
-tion. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel®
+circumstances) for an FNINIT instruction to be interrupted prior to being executed to handle a pending FPU exception. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel
 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of these circumstances. An
-FNINIT instruction cannot be interrupted in this way on later Intel processors, except for the Intel QuarkTM X1000
+TM
+X1000
+FNINIT instruction cannot be interrupted in this way on later Intel processors, except for the Intel Quark
 processor.
 
 In the Intel387 math coprocessor, the FINIT/FNINIT instruction does not clear the instruction and data pointers.
@@ -70,9 +70,10 @@ C0, C1, C2, C3 set to 0.
 
 ### Floating-Point Exceptions
 
-None
+None.
 
 ### Protected Mode Exceptions
+
 <p>#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 <p>#MF
@@ -97,5 +98,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -30,21 +30,23 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Reads the current value of the processor’s time-stamp counter (a 64-bit MSR) into the EDX:EAX registers. The EDX
 register is loaded with the high-order 32 bits of the MSR and the EAX register is loaded with the low-order 32 bits.
 (On processors that support the Intel 64 architecture, the high-order 32 bits of each of RAX and RDX are cleared.)
 
 The processor monotonically increments the time-stamp counter MSR every clock cycle and resets it to 0 whenever
-the processor is reset. See “Time Stamp Counter” in Chapter 17 of the Intel® 64 and IA-32 Architectures Software
+®
+the processor is reset. See “Time-Stamp Counter” in Chapter 20 of the Intel 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 3B, for specific details of the time stamp counter behavior.
 
 The time stamp disable (TSD) flag in register CR4 restricts the use of the RDTSC instruction as follows. When the
@@ -58,7 +60,8 @@ have been executed before reading the counter. Similarly, subsequent instruction
 read operation is performed. The following items may guide software seeking to order executions of RDTSC:
 
  * If software requires RDTSC to be executed only after all previous instructions have executed and all previous
-loads are globally visible,1 it can execute LFENCE immediately before RDTSC.
+1
+loads are globally visible, it can execute LFENCE immediately before RDTSC.
 
  * If software requires RDTSC to be executed only after all previous instructions have executed and all previous
 loads and stores are globally visible, it can execute the sequence MFENCE;LFENCE immediately before RDTSC.
@@ -67,15 +70,14 @@ loads and stores are globally visible, it can execute the sequence MFENCE;LFENCE
 memory accesses), it can execute the sequence LFENCE immediately after RDTSC.
 
 This instruction was introduced by the Pentium processor.
-
-See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 25 of the Intel® 64 and IA-32 Archi-
-tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
+®
+See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 27 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
 ### Operation
 
 ```java
-IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0) 
+IF (CR4.TSD = 0) or (CPL = 0) or (CR0.PE = 0)
     THEN EDX:EAX ← TimeStampCounter;
     ELSE (* CR4.TSD = 1 and (CPL = 1, 2, or 3) and CR0.PE = 1 *)
         #GP(0);
@@ -88,6 +90,7 @@ None.
 1. A load is considered to become globally visible when the value to be loaded is determined.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the TSD flag in register CR4 is set and the CPL is greater than 0.
 <p>#UD
@@ -114,5 +117,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

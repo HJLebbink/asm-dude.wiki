@@ -47,16 +47,16 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Stores the machine status word (bits 0 through 15 of control register CR0) into the destination operand. The destination
- operand can be a general-purpose register or a memory location.
+
+Stores the machine status word (bits 0 through 15 of control register CR0) into the destination operand. The destination operand can be a general-purpose register or a memory location.
 
 In non-64-bit modes, when the destination operand is a 32-bit register, the low-order 16 bits of register CR0 are
 copied into the low-order 16 bits of the register and the high-order 16 bits are undefined. When the destination
@@ -65,31 +65,30 @@ regardless of the operand size.
 
 In 64-bit mode, the behavior of the SMSW instruction is defined by the following examples:
 
- *  SMSW r16 operand size 16, store CR0[15:0] in r16
+ * SMSW r16 operand size 16, store CR0[15:0] in r16
 
- *  SMSW r32 operand size 32, zero-extend CR0[31:0], and store in r32
+ * SMSW r32 operand size 32, zero-extend CR0[31:0], and store in r32
 
- *  SMSW r64 operand size 64, zero-extend CR0[63:0], and store in r64
+ * SMSW r64 operand size 64, zero-extend CR0[63:0], and store in r64
 
- *  SMSW m16 operand size 16, store CR0[15:0] in m16
+ * SMSW m16 operand size 16, store CR0[15:0] in m16
 
- *  SMSW m16 operand size 32, store CR0[15:0] in m16 (not m32)
+ * SMSW m16 operand size 32, store CR0[15:0] in m16 (not m32)
 
- *  SMSW m16 operands size 64, store CR0[15:0] in m16 (not m64)
+ * SMSW m16 operands size 64, store CR0[15:0] in m16 (not m64)
 
 SMSW is only useful in operating-system software. However, it is not a privileged instruction and can be used in
 application programs if CR4.UMIP = 0. It is provided for compatibility with the Intel 286 processor. Programs and
 procedures intended to run on IA-32 and Intel 64 processors beginning with the Intel386 processors should use the
 MOV CR instruction to load the machine status word.
-
-See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 25 of the Intel® 64 and IA-32 Archi-
-tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
+®
+See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 27 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
 ### Operation
 
 ```java
-DEST ← CR0[15:0]; 
+DEST ← CR0[15:0];
 (* Machine status word *)
 ```
 ### Flags Affected
@@ -97,6 +96,7 @@ DEST ← CR0[15:0];
 None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -154,5 +154,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,8 +1,8 @@
 <b>RCL / RCR / ROL / ROR</b> — Rotate
 <table>
 	<tr>
-		<td><b>Opcode**</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
+		<td><b>Instruction<sup>2</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,50 +10,26 @@
 	</tr>
 	<tr>
 		<td>D0 /2</td>
-		<td>RCL r/m8, 1</td>
+		<td>RCL r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) left once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /2</td>
-		<td>RCL r/m8*, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) left once.</td>
 	</tr>
 	<tr>
 		<td>D2 /2</td>
-		<td>RCL r/m8, CL</td>
+		<td>RCL r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) left CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /2</td>
-		<td>RCL r/m8*, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) left CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /2 ib</td>
-		<td>RCL r/m8, imm8</td>
+		<td>RCL r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) left imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /2 ib</td>
-		<td>RCL r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) left imm8 times.</td>
 	</tr>
 	<tr>
@@ -122,7 +98,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + C1 /2 ib</td>
-		<td>RCL r/m64, imm8</td>
+		<td>RCL r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -130,50 +106,26 @@
 	</tr>
 	<tr>
 		<td>D0 /3</td>
-		<td>RCR r/m8, 1</td>
+		<td>RCR r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) right once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /3</td>
-		<td>RCR r/m8*, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) right once.</td>
 	</tr>
 	<tr>
 		<td>D2 /3</td>
-		<td>RCR r/m8, CL</td>
+		<td>RCR r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) right CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /3</td>
-		<td>RCR r/m8*, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) right CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /3 ib</td>
-		<td>RCR r/m8, imm8</td>
+		<td>RCR r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 9 bits (CF, r/m8) right imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /3 ib</td>
-		<td>RCR r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 9 bits (CF, r/m8) right imm8 times.</td>
 	</tr>
 	<tr>
@@ -242,7 +194,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + C1 /3 ib</td>
-		<td>RCR r/m64, imm8</td>
+		<td>RCR r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -250,50 +202,26 @@
 	</tr>
 	<tr>
 		<td>D0 /0</td>
-		<td>ROL r/m8, 1</td>
+		<td>ROL r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Rotate 8 bits r/m8 left once.</td>
 	</tr>
 	<tr>
-		<td>REX + D0 /0</td>
-		<td>ROL r/m8*, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Rotate 8 bits r/m8 left once</td>
-	</tr>
-	<tr>
 		<td>D2 /0</td>
-		<td>ROL r/m8, CL</td>
+		<td>ROL r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 8 bits r/m8 left CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /0</td>
-		<td>ROL r/m8*, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 8 bits r/m8 left CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /0 ib</td>
-		<td>ROL r/m8, imm8</td>
+		<td>ROL r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 8 bits r/m8 left imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /0 ib</td>
-		<td>ROL r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 8 bits r/m8 left imm8 times.</td>
 	</tr>
 	<tr>
@@ -344,6 +272,17 @@
 		<td>Valid</td>
 		<td>Rotate 32 bits r/m32 left CL times.</td>
 	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode<sup>1</sup></b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
+	</tr>
 	<tr>
 		<td>REX.W + D3 /0</td>
 		<td>ROL r/m64, CL</td>
@@ -362,7 +301,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + C1 /0 ib</td>
-		<td>ROL r/m64, imm8</td>
+		<td>ROL r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -370,50 +309,26 @@
 	</tr>
 	<tr>
 		<td>D0 /1</td>
-		<td>ROR r/m8, 1</td>
+		<td>ROR r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 8 bits r/m8 right once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /1</td>
-		<td>ROR r/m8*, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 8 bits r/m8 right once.</td>
 	</tr>
 	<tr>
 		<td>D2 /1</td>
-		<td>ROR r/m8, CL</td>
+		<td>ROR r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 8 bits r/m8 right CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /1</td>
-		<td>ROR r/m8*, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 8 bits r/m8 right CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /1 ib</td>
-		<td>ROR r/m8, imm8</td>
+		<td>ROR r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Rotate 8 bits r/m16 right imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /1 ib</td>
-		<td>ROR r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Rotate 8 bits r/m16 right imm8 times.</td>
 	</tr>
 	<tr>
@@ -490,8 +405,9 @@
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
-\*\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See the IA-32 Architecture Compatibility section below.
+2. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -506,27 +422,28 @@
 		<td>M1</td>
 		<td>ModRM:r/m (w)</td>
 		<td>1</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MC</td>
 		<td>ModRM:r/m (w)</td>
 		<td>CL</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (w)</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Shifts (rotates) the bits of the first operand (destination operand) the number of bit positions specified in the
 second operand (count operand) and stores the result in the destination operand. The destination operand can be
 a register or a memory location; the count operand is an unsigned integer that can be an immediate or a value in
@@ -539,10 +456,8 @@ for the least-significant bit, which is rotated to the most-significant bit loca
 
 The RCL and RCR instructions include the CF flag in the rotation. The RCL instruction shifts the CF flag into the
 least-significant bit and shifts the most-significant bit into the CF flag. The RCR instruction shifts the CF flag into the
-most-significant bit and shifts the least-significant bit into the CF flag. For the ROL and ROR instructions, the orig-
-inal value of the CF flag is not a part of the result, but the CF flag receives a copy of the bit that was shifted from
+most-significant bit and shifts the least-significant bit into the CF flag. For the ROL and ROR instructions, the orig-inal value of the CF flag is not a part of the result, but the CF flag receives a copy of the bit that was shifted from
 one end to the other.
-
 The OF flag is defined only for the 1-bit rotates; it is undefined in all other cases (except RCL and RCR instructions
 only: a zero-bit rotate does nothing, that is affects no flags). For left rotates, the OF flag is set to the exclusive OR
 of the CF bit (after the rotate) and the most-significant bit of the result. For right rotates, the OF flag is set to the
@@ -551,16 +466,16 @@ exclusive OR of the two most-significant bits of the result.
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). Use of
 REX.W promotes the first operand to 64 bits and causes the count operand to become a 6-bit counter.
 
-### IA-32 Architecture Compatibility
-
 The 8086 does not mask the rotation count. However, all other IA-32 processors (starting with the Intel 286
 processor) do mask the rotation count to 5 bits, resulting in a maximum count of 31. This masking is done in all
 operating modes (including the virtual-8086 mode) to reduce the maximum execution time of the instructions.
 
 ### Operation
 
+
+#### (\* RCL and RCR Instructions \*)
+
 ```java
-(* RCL and RCR instructions *)
 SIZE ← OperandSize;
 CASE (determine count) OF
     SIZE ← 8:
@@ -572,73 +487,102 @@ CASE (determine count) OF
     SIZE ← 64:
                 tempCOUNT ← COUNT AND 3FH;
 ESAC;
-(* RCL instruction operation *)
-WHILE (tempCOUNT ≠ 0)
-    DO
-        tempCF ← MSB(DEST);
-        DEST ← (DEST ∗ 2) + CF;
-        CF ← tempCF;
-        tempCOUNT ← tempCOUNT – 1;
-    OD;
-ELIHW;
-IF (COUNT & COUNTMASK) = 1
-    THEN OF ← MSB(DEST) XOR CF;
-    ELSE OF is undefined;
-FI;
-(* RCR instruction operation *)
-IF (COUNT & COUNTMASK) = 1
-    THEN OF ← MSB(DEST) XOR CF;
-    ELSE OF is undefined;
-FI;
-WHILE (tempCOUNT ≠ 0)
-    DO
-        tempCF ← LSB(SRC);
-        DEST ← (DEST / 2) + (CF * 2SIZE);
-        CF ← tempCF;
-        tempCOUNT ← tempCOUNT – 1;
-    OD;
-(* ROL and ROR instructions *)
 IF OperandSize = 64
     THEN COUNTMASK = 3FH;
     ELSE COUNTMASK = 1FH;
 FI;
-(* ROL instruction operation *)
-tempCOUNT ← (COUNT & COUNTMASK) MOD SIZE
+```
+#### (\* RCL Instruction Operation \*)
+
+```java
+tempDEST ← DEST;
 WHILE (tempCOUNT ≠ 0)
     DO
-        tempCF ← MSB(DEST);
-        DEST ← (DEST ∗ 2) + tempCF;
+        tempCF ← MSB(tempDEST);
+        tempDEST ← (tempDEST ∗ 2) + CF;
+        CF ← tempCF;
         tempCOUNT ← tempCOUNT – 1;
     OD;
 ELIHW;
-IF (COUNT & COUNTMASK) ≠ 0
-    THEN CF ← LSB(DEST);
-FI;
 IF (COUNT & COUNTMASK) = 1
-    THEN OF ← MSB(DEST) XOR CF;
+    THEN OF ← MSB(tempDEST) XOR CF;
     ELSE OF is undefined;
 FI;
-(* ROR instruction operation *)
-tempCOUNT ← (COUNT & COUNTMASK) MOD SIZE
+DEST ← tempDEST;
+```
+
+#### (\* RCR Instruction Operation \*)
+
+```java
+tempDEST ← DEST;
+IF (COUNT & COUNTMASK) = 1
+    THEN OF ← MSB(tempDEST) XOR CF;
+    ELSE OF is undefined;
+FI;
 WHILE (tempCOUNT ≠ 0)
     DO
         tempCF ← LSB(SRC);
-        DEST ← (DEST / 2) + (tempCF ∗ 2SIZE);
+                            SIZE
+        tempDEST ← (tempDEST / 2) + (CF * 2
+                            );
+        CF ← tempCF;
+        tempCOUNT ← tempCOUNT – 1;
+    OD;
+DEST ← tempDEST;
+```
+#### (\* ROL Instruction Operation \*)
+
+```java
+tempCOUNT ← (COUNT & COUNTMASK) MOD SIZE
+tempDEST ← DEST;
+WHILE (tempCOUNT ≠ 0)
+    DO
+        tempCF ← MSB(tempDEST);
+        tempDEST ← (tempDEST ∗ 2) + tempCF;
         tempCOUNT ← tempCOUNT – 1;
     OD;
 ELIHW;
 IF (COUNT & COUNTMASK) ≠ 0
-    THEN CF ← MSB(DEST);
+    THEN CF ← LSB(tempDEST);
 FI;
 IF (COUNT & COUNTMASK) = 1
-    THEN OF ← MSB(DEST) XOR MSB − 1(DEST);
+    THEN OF ← MSB(tempDEST) XOR CF;
     ELSE OF is undefined;
 FI;
+DEST ← tempDEST;
 ```
+#### (\* ROR Instruction Operation \*)
+
+```java
+tempCOUNT ← (COUNT & COUNTMASK) MOD SIZE
+tempDEST ← DEST;
+WHILE (tempCOUNT ≠ 0)
+    DO
+        tempCF ← LSB(SRC);
+                            SIZE
+        tempDEST ← (tempDEST / 2) + (tempCF ∗ 2
+                            );
+        tempCOUNT ← tempCOUNT – 1;
+    OD;
+ELIHW;
+IF (COUNT & COUNTMASK) ≠ 0
+    THEN CF ← MSB(tempDEST);
+FI;
+IF (COUNT & COUNTMASK) = 1
+    THEN OF ← MSB(tempDEST) XOR MSB − 1(tempDEST);
+    ELSE OF is undefined;
+FI;
+DEST ← tempDEST;
+```
+
 ### Flags Affected
-If the masked count is 0, the flags are not affected. If the masked count is 1, then the OF flag is affected, otherwise
-(masked count is greater than 1) the OF flag is undefined. The CF flag is affected when the masked count is non-
-zero. The SF, ZF, AF, and PF flags are always unaffected.
+
+For RCL and RCR instructions, a zero-bit rotate does nothing, i.e., affects no flags. For ROL and ROR instructions, if
+the masked count is 0, the flags are not affected. If the masked count is 1, then the OF flag is affected, otherwise
+(masked count is greater than 1) the OF flag is undefined.
+
+For all instructions, the CF flag is affected when the masked count is non-zero. The SF, ZF, AF, and PF flags are
+always unaffected.
 
 ### Protected Mode Exceptions
 
@@ -698,5 +642,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -305,12 +305,12 @@
 		<td>Jump near if above or equal (CF=0).</td>
 	</tr>
 	<tr>
-		<td>0F 82 cw</td>
-		<td>JB rel16</td>
-		<td>D</td>
-		<td>N.S.</td>
-		<td>Valid</td>
-		<td>Jump near if below (CF=1). Not supported in 64-bit mode.</td>
+		<td><b>0F 82 cw</b></td>
+		<td><b>JB rel16</b></td>
+		<td><b>D</b></td>
+		<td><b>N.S.</b></td>
+		<td><b>Valid</b></td>
+		<td><b>Jump near if below (CF=1). Not supported in 64-bit mode.</b></td>
 	</tr>
 	<tr>
 		<td>0F 82 cd</td>
@@ -537,12 +537,12 @@
 		<td>Jump near if not equal (ZF=0). Not supported in 64-bit mode.</td>
 	</tr>
 	<tr>
-		<td>0F 85 cd</td>
-		<td>JNE rel32</td>
-		<td>D</td>
-		<td>Valid</td>
-		<td>Valid</td>
-		<td>Jump near if not equal (ZF=0).</td>
+		<td><b>0F 85 cd</b></td>
+		<td><b>JNE rel32</b></td>
+		<td><b>D</b></td>
+		<td><b>Valid</b></td>
+		<td><b>Valid</b></td>
+		<td><b>Jump near if not equal (ZF=0).</b></td>
 	</tr>
 	<tr>
 		<td>0F 8E cw</td>
@@ -742,7 +742,7 @@
 		<td>D</td>
 		<td>N.S.</td>
 		<td>Valid</td>
-		<td>Jump near if sign (SF=1). Not supported in 64- bit mode.</td>
+		<td>Jump near if sign (SF=1). Not supported in 64-bit mode.</td>
 	</tr>
 	<tr>
 		<td>0F 88 cd</td>
@@ -781,24 +781,24 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>D</td>
-		<td>Offset</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>DOffset</td>
+		<td></td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Checks the state of one or more of the status flags in the EFLAGS register (CF, OF, PF, SF, and ZF) and, if the flags
 are in the specified state (condition), performs a jump to the target instruction specified by the destination
 operand. A condition code (cc) is associated with each instruction to indicate the condition being tested for. If the
 condition is not satisfied, the jump is not performed and execution continues with the instruction following the Jcc
 instruction.
 
-The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction
- pointer in the EIP register). A relative offset (rel8, rel16, or rel32) is generally specified as a label in assembly
+The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction pointer in the EIP register). A relative offset (rel8, rel16, or rel32) is generally specified as a label in assembly
 code, but at the machine code level, it is encoded as a signed, 8-bit or 32-bit immediate value, which is added to
 the instruction pointer. Instruction coding is most efficient for offsets of –128 to +127. If the operand-size attribute
 is 16, the upper two bytes of the EIP register are cleared, resulting in a maximum instruction pointer size of 16 bits.
@@ -815,21 +815,23 @@ The Jcc instruction does not support far jumps (jumps to other code segments). W
 jump is in a different segment, use the opposite condition from the condition being tested for the Jcc instruction,
 and then access the target with an unconditional far jump (JMP instruction) to the other segment. For example, the
 following conditional far jump is illegal:
-
 JZ FARLABEL;
-To accomplish this far jump, use the following two instructions:
 
+To accomplish this far jump, use the following two instructions:
 JNZ BEYOND;
 JMP FARLABEL;
 BEYOND:
-The JRCXZ, JECXZ and JCXZ instructions differ from other Jcc instructions because they do not check status flags.
+
+The JRCXZ, JECXZ, and JCXZ instructions differ from other Jcc instructions because they do not check status flags.
 Instead, they check RCX, ECX or CX for 0. The register checked is determined by the address-size attribute. These
 instructions are useful when used at the beginning of a loop that terminates with a conditional loop instruction
 (such as LOOPNE). They can be used to prevent an instruction sequence from entering a loop when RCX, ECX or
-CX is 0. This would cause the loop to execute 264, 232 or 64K times (not zero times).
+64
+32
+CX is 0. This would cause the loop to execute 2 , 2
+or 64K times (not zero times).
 
-All conditional jumps are converted to code fetches of one or two cache lines, regardless of jump address or cache-
-ability.
+All conditional jumps are converted to code fetches of one or two cache lines, regardless of jump address or cache-ability.
 
 In 64-bit mode, operand size is fixed at 64 bits. JMP Short is RIP = RIP + 8-bit offset sign extended to 64 bits. JMP
 Near is RIP = RIP + 32-bit offset sign extended to 64 bits.
@@ -840,22 +842,18 @@ Near is RIP = RIP + 32-bit offset sign extended to 64 bits.
 IF condition
     THEN
         tempEIP ← EIP + SignExtend(DEST);
- 
- 
         IF OperandSize = 16
             THEN tempEIP ← tempEIP AND 0000FFFFH;
- 
-        FI;
+FI;
     IF tempEIP is not within code segment limit
         THEN #GP(0);
         ELSE EIP ← tempEIP
- 
- 
-    FI;
+FI;
 FI;
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -867,8 +865,7 @@ If the LOCK prefix is used.
 ### Real-Address Mode Exceptions
 
 <p>#GP
-If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
-tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
+If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
 <p>#UD
 If the LOCK prefix is used.
@@ -889,5 +886,4 @@ If the memory address is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

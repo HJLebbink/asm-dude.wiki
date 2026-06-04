@@ -9,21 +9,22 @@
 	</tr>
 	<tr>
 		<td>9B DD /6</td>
-		<td>FSAVE m94/108byte</td>
+		<td>FSAVE m94/108byte<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store FPU state to m94byte or m108byte after checking for pending unmasked floating-point exceptions. Then re-initialize the FPU.</td>
 	</tr>
 	<tr>
 		<td>DD /6</td>
-		<td>FNSAVE* m94/108byte</td>
+		<td>FNSAVE m94/108byte<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Store FPU environment to m94byte or m108byte without checking for pending unmasked floating- point exceptions. Then re-initialize the FPU.</td>
+		<td>Store FPU environment to m94byte or m108byte without checking for pending unmasked floating-point exceptions. Then re-initialize the FPU.</td>
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See IA-32 Architecture Compatibility section below.
 
 ### Description
 
@@ -32,7 +33,8 @@ and then re-initializes the FPU. The FSAVE instruction checks for and handles pe
 exceptions before storing the FPU state; the FNSAVE instruction does not.
 
 The FPU operating environment consists of the FPU control word, status word, tag word, instruction pointer, data
-pointer, and last opcode. Figures 8-9 through 8-12 in the Intel® 64 and IA-32 Architectures Software Developer’s
+®
+pointer, and last opcode. Figures 8-9 through 8-12 in the Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 1, show the layout in memory of the stored environment, depending on the operating mode of the
 processor (protected or real) and the current operand-size attribute (16-bit or 32-bit). In virtual-8086 mode, the
 real mode layouts are used. The contents of the FPU register stack are stored in the 80 bytes immediately follow
@@ -53,17 +55,16 @@ either of these instructions, the save EIP points to the instruction that caused
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-### IA-32 Architecture Compatibility
-
 For Intel math coprocessors and FPUs prior to the Intel Pentium processor, an FWAIT instruction should be
 executed before attempting to read from the memory image stored with a prior FSAVE/FNSAVE instruction. This
 FWAIT instruction helps ensure that the storage operation has been completed.
 
 When operating a Pentium or Intel486 processor in MS-DOS compatibility mode, it is possible (under unusual
-circumstances) for an FNSAVE instruction to be interrupted prior to being executed to handle a pending FPU excep-
-tion. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel®
+circumstances) for an FNSAVE instruction to be interrupted prior to being executed to handle a pending FPU exception. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the Intel
 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of these circumstances. An
-FNSAVE instruction cannot be interrupted in this way on later Intel processors, except for the Intel QuarkTM X1000
+TM
+X1000
+FNSAVE instruction cannot be interrupted in this way on later Intel processors, except for the Intel Quark
 processor.
 
 ### Operation
@@ -93,6 +94,7 @@ FPUInstructionPointer ← 0;
 FPULastInstructionOpcode ← 0;
 ```
 ### FPU Flags Affected
+
 The C0, C1, C2, and C3 flags are saved and then cleared.
 
 ### Floating-Point Exceptions
@@ -130,6 +132,7 @@ CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -164,5 +167,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

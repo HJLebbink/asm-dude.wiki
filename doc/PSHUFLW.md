@@ -32,21 +32,21 @@
 		<td>EVEX.128.F2.0F.WIG 70 /r ib VPSHUFLW xmm1 {k1}{z}, xmm2/m128, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Shuffle the low words in xmm2/m128 based on the encoding in imm8 and store the result in xmm1 under write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F2.0F.WIG 70 /r ib VPSHUFLW ymm1 {k1}{z}, ymm2/m256, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Shuffle the low words in ymm2/m256 based on the encoding in imm8 and store the result in ymm1 under write mask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F2.0F.WIG 70 /r ib VPSHUFLW zmm1 {k1}{z}, zmm2/m512, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Shuffle the low words in zmm2/m512 based on the encoding in imm8 and store the result in zmm1 under write mask k1.</td>
 	</tr>
 </table>
@@ -64,24 +64,25 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies words from the low quadword of a 128-bit lane of the source operand and inserts them in the low quadword
 of the destination operand at word locations (of the respective lane) selected with the immediate operand. The
 256-bit operation is similar to the in-lane operation used by the 256-bit VPSHUFD instruction, which is illustrated
@@ -108,32 +109,32 @@ VEX.256 encoded version: The destination operand is an YMM register. The source 
 or a 256-bit memory location.
 
 EVEX encoded version: The destination operand is a ZMM/YMM/XMM registers. The source operand can be a
-ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination is updated according to the
-writemask.
+ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination is updated according to the writemask.
 Note: In VEX encoded versions, VEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 ### Operation
 
 
-#### PSHUFLW (128-bit Legacy SSE version)
+#### PSHUFLW (128-bit Legacy SSE Version)
+
 ```java
 DEST[15:0] ← (SRC >> (imm[1:0] *16))[15:0]
 DEST[31:16] ← (SRC >> (imm[3:2] * 16))[15:0]
 DEST[47:32] ← (SRC >> (imm[5:4] * 16))[15:0]
 DEST[63:48] ← (SRC >> (imm[7:6] * 16))[15:0]
 DEST[127:64] ← SRC[127:64]
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VPSHUFLW (VEX.128 encoded version)
+#### VPSHUFLW (VEX.128 Encoded Version)
+
 ```java
 DEST[15:0] ← (SRC1 >> (imm[1:0] *16))[15:0]
 DEST[31:16] ← (SRC1 >> (imm[3:2] * 16))[15:0]
 DEST[47:32] ← (SRC1 >> (imm[5:4] * 16))[15:0]
 DEST[63:48] ← (SRC1 >> (imm[7:6] * 16))[15:0]
 DEST[127:64] ← SRC[127:64]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VPSHUFLW (VEX.256 encoded version)
+#### VPSHUFLW (VEX.256 Encoded Version)
+
 ```java
 DEST[15:0] ← (SRC1 >> (imm[1:0] *16))[15:0]
 DEST[31:16] ← (SRC1 >> (imm[3:2] * 16))[15:0]
@@ -145,9 +146,9 @@ DEST[159:144] ← (SRC1 >> (imm[3:2] * 16))[143:128]
 DEST[175:160] ← (SRC1 >> (imm[5:4] * 16))[143:128]
 DEST[191:176] ← (SRC1 >> (imm[7:6] * 16))[143:128]
 DEST[255:192] ← SRC1[255:192]
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPSHUFLW (EVEX.U1.512 encoded version)
+#### VPSHUFLW (EVEX.U1.512 Encoded Version)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL >= 128
@@ -170,6 +171,8 @@ IF VL >= 512
     TMP_DEST[303:288] ← (SRC1 >> (imm[5:4] * 16))[271:256]
     TMP_DEST[319:304] ← (SRC1 >> (imm[7:6] * 16))[271:256]
     TMP_DEST[383:320] ← SRC1[383:320]
+```
+```java
     TMP_DEST[399:384] ← (SRC1 >> (imm[1:0] *16))[399:384]
     TMP_DEST[415:400] ← (SRC1 >> (imm[3:2] * 16))[399:384]
     TMP_DEST[431:416] ← (SRC1 >> (imm[5:4] * 16))[399:384]
@@ -180,7 +183,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TMP_DEST[i+15:i];
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
@@ -190,7 +193,6 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0 
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -205,6 +207,7 @@ VPSHUFLW __m128i _mm_maskz_shufflelo_epi16( __mmask8 k, __m128i a, int n );
 VPSHUFLW:__m256i _mm256_shufflelo_epi16(__m256i a, const int n)
 ```
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
@@ -213,11 +216,11 @@ None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4;
-EVEX-encoded instruction, see Exceptions Type E4NF.nb
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.vvvv != 1111B, or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

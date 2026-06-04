@@ -1,4 +1,7 @@
-<b>VGATHERPF0DPS / VGATHERPF0QPS / VGATHERPF0DPD / VGATHERPF0QPD</b> — Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+<b>VGATHERPF0DPS / VGATHERPF0QPS / VGATHERPF0DPD / VGATHERPF0QPD</b> — Sparse Prefetch
+
+Packed SP/DP Data Values With Signed Dword, Signed Qword Indices Using T0 Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,28 +15,28 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed dword indices, prefetch sparse byte memory locations containing single-precision data using opmask k1 and T0 hint.</td>
+		<td>Using signed dword indices, prefetch sparse byte memory locations containing single precision data using opmask k1 and T0 hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 C7 /1 /vsib VGATHERPF0QPS vm64z {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed qword indices, prefetch sparse byte memory locations containing single-precision data using opmask k1 and T0 hint.</td>
+		<td>Using signed qword indices, prefetch sparse byte memory locations containing single precision data using opmask k1 and T0 hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C6 /1 /vsib VGATHERPF0DPD vm32y {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed dword indices, prefetch sparse byte memory locations containing double-precision data using opmask k1 and T0 hint.</td>
+		<td>Using signed dword indices, prefetch sparse byte memory locations containing double precision data using opmask k1 and T0 hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 C7 /1 /vsib VGATHERPF0QPD vm64z {k1}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512PF</td>
-		<td>Using signed qword indices, prefetch sparse byte memory locations containing double-precision data using opmask k1 and T0 hint.</td>
+		<td>Using signed qword indices, prefetch sparse byte memory locations containing double precision data using opmask k1 and T0 hint.</td>
 	</tr>
 </table>
 
@@ -52,14 +55,15 @@
 		<td>A</td>
 		<td>Tuple1 Scalar</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The instruction conditionally prefetches up to sixteen 32-bit or eight 64-bit integer byte data elements. The
 elements are specified via the VSIB (i.e., the index register is an zmm, holding packed indices). Elements will only
 be prefetched if their corresponding mask bit is one.
@@ -69,8 +73,7 @@ Lines prefetched are loaded into to a location in the cache hierarchy specified 
 
  *  T0 (temporal data)—prefetch data into the first level cache.
 
-[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction
- will prefetch eight values.
+[PS data] For dword indices, the instruction will prefetch sixteen memory locations. For qword indices, the instruction will prefetch eight values.
 
 [PD data] For dword and qword indices, the instruction will prefetch eight memory locations.
 
@@ -91,53 +94,59 @@ Note that:
 ### Operation
 
 ```java
-BASE_ADDR stands for the memory operand base address (a GPR); may not exist
-VINDEX stands for the memory operand vector of indices (a vector register)
-SCALE stands for the memory operand scalar (1, 2, 4 or 8)
-DISP is the optional 1, 2 or 4 byte displacement
-PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request 
-for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a 
+BASE_ADDR stands for the memory operand base address (a GPR); may not exist.
+VINDEX stands for the memory operand vector of indices (a vector register).
+SCALE stands for the memory operand scalar (1, 2, 4 or 8).
+DISP is the optional 1, 2 or 4 byte displacement.
+PREFETCH(mem, Level, State) Prefetches a byte memory location pointed by ‘mem’ into the cache level specified by ‘Level’; a request
+for exclusive/ownership is done if ‘State’ is 1. Note that the memory location ignore cache line splits. This operation is considered a
 hint for the processor and may be skipped depending on implementation.
+```
+```java
                             INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### VGATHERPF0DPS (EVEX encoded version)
+#### VGATHERPF0DPS (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
-    IF k1[j] 
+    IF k1[j]
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+31:i]) * SCALE + DISP], Level=0, RFO = 0)
     FI;
 ENDFOR
 ```
-#### VGATHERPF0DPD (EVEX encoded version)
+#### VGATHERPF0DPD (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 32
-    IF k1[j] 
+    IF k1[j]
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+31:k]) * SCALE + DISP], Level=0, RFO = 0)
     FI;
 ENDFOR
 ```
-#### VGATHERPF0QPS (EVEX encoded version)
+#### VGATHERPF0QPS (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (8, 256)
 FOR j ← 0 TO KL-1
     i ← j * 64
-    IF k1[j] 
+    IF k1[j]
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[i+63:i]) * SCALE + DISP], Level=0, RFO = 0)
     FI;
 ENDFOR
 ```
-#### VGATHERPF0QPD (EVEX encoded version)
+#### VGATHERPF0QPD (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     k ← j * 64
-    IF k1[j] 
+    IF k1[j]
         Prefetch( [BASE_ADDR + SignExtend(VINDEX[k+63:k]) * SCALE + DISP], Level=0, RFO = 0)
     FI;
 ENDFOR
@@ -150,12 +159,12 @@ VGATHERPF0QPD void _mm512_mask_prefetch_i64gather_pd(__m512i vdx, __mmask8 m, vo
 VGATHERPF0QPS void _mm512_mask_prefetch_i64gather_ps(__m512i vdx, __mmask8 m, void * base, int scale, int hint);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E12NP.
+See Table 2-64, “Type E12NP Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

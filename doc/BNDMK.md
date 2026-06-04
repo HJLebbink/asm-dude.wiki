@@ -10,14 +10,14 @@
 	<tr>
 		<td>F3 0F 1B /r BNDMK bnd, m32</td>
 		<td>RM</td>
-		<td>NE/V</td>
+		<td>N.E./V</td>
 		<td>MPX</td>
 		<td>Make lower and upper bounds from m32 and store them in bnd.</td>
 	</tr>
 	<tr>
 		<td>F3 0F 1B /r BNDMK bnd, m64</td>
 		<td>RM</td>
-		<td>V/NE</td>
+		<td>V/N.E.</td>
 		<td>MPX</td>
 		<td>Make lower and upper bounds from m64 and store them in bnd.</td>
 	</tr>
@@ -36,12 +36,13 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Makes bounds from the second operand and stores the lower and upper bounds in the bound register bnd. The
 second operand must be a memory operand. The content of the base register from the memory operand is stored
 in the lower bound bnd.LB. The 1's complement of the effective address of m32/m64 is stored in the upper bound
@@ -59,18 +60,18 @@ The instruction causes an invalid-opcode exception (\#UD) if executed in 64-bit 
 ```java
 BND.LB ← SRCMEM.base;
 IF 64-bit mode Then
-    BND.UB ← NOT(LEA.64_bits(SRCMEM)); 
+    BND.UB ← NOT(LEA.64_bits(SRCMEM));
 ELSE
     BND.UB ← Zero_Extend.64_bits(NOT(LEA.32_bits(SRCMEM)));
 FI;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size); 
+BNDMKvoid * _bnd_set_ptr_bounds(const void * q, size_t size);
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -88,6 +89,7 @@ If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
 If 16-bit addressing is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#UD
 If the LOCK prefix is used.
 If ModRM.r/m encodes BND4-BND7 when Intel MPX is enabled.
@@ -110,5 +112,4 @@ If the memory address is in a non-canonical form.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

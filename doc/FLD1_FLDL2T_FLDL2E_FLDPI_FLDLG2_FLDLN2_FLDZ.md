@@ -67,13 +67,10 @@ register stack. The constants that can be loaded with these instructions include
 and loge2. For each constant, an internal 66-bit constant is rounded (as specified by the RC field in the FPU control
 word) to double extended-precision floating-point format. The inexact-result exception (\#P) is not generated as a
 result of the rounding, nor is the C1 flag set in the x87 FPU status word if the value is rounded up.
-
-See the section titled “Approximation of Pi” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 1, for a description of the π constant.
+®
+See the section titled “Approximation of Pi” in Chapter 8 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the π constant.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
-### IA-32 Architecture Compatibility
 
 When the RC field is set to round-to-nearest, the FPU produces the same constants that is produced by the Intel
 8087 and Intel 287 math coprocessors.
@@ -114,6 +111,7 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### Virtual-8086 Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
@@ -125,5 +123,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

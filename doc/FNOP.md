@@ -18,6 +18,7 @@
 
 
 ### Description
+
 Performs no FPU operation. This instruction takes up space in the instruction stream but does not affect the FPU or
 machine context, except the EIP register and the FPU Instruction Pointer.
 
@@ -29,7 +30,7 @@ C0, C1, C2, C3 undefined.
 
 ### Floating-Point Exceptions
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -57,5 +58,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

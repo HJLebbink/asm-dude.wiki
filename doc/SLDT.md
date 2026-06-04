@@ -12,17 +12,9 @@
 		<td>0F 00 /0</td>
 		<td>SLDT r/m16</td>
 		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Stores segment selector from LDTR in r/m16.</td>
-	</tr>
-	<tr>
-		<td>REX.W + 0F 00 /0</td>
-		<td>SLDT r64/m16</td>
-		<td>M</td>
-		<td>Valid</td>
-		<td>Valid</td>
-		<td>Stores segment selector from LDTR in r64/m16.</td>
 	</tr>
 </table>
 
@@ -39,23 +31,22 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The destination
- operand can be a general-purpose register or a memory location. The segment selector stored with this
+
+Stores the segment selector from the local descriptor table register (LDTR) in the destination operand. The destination operand can be a general-purpose register or a memory location. The segment selector stored with this
 instruction points to the segment descriptor (located in the GDT) for the current LDT. This instruction can only be
 executed in protected mode.
 
 Outside IA-32e mode, when the destination operand is a 32-bit register, the 16-bit segment selector is copied into
 the low-order 16 bits of the register. The high-order 16 bits of the register are cleared for the Pentium 4, Intel Xeon,
-and P6 family processors. They are undefined for Pentium, Intel486, and Intel386 processors. When the destination
- operand is a memory location, the segment selector is written to memory as a 16-bit quantity, regardless of
+and P6 family processors. They are undefined for Pentium, Intel486, and Intel386 processors. When the destination operand is a memory location, the segment selector is written to memory as a 16-bit quantity, regardless of
 the operand size.
 
 In compatibility mode, when the destination operand is a 32-bit register, the 16-bit segment selector is copied into
@@ -64,8 +55,7 @@ operand is a memory location, the segment selector is written to memory as a 16-
 operand size.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). The
-behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector and store it in the register. If the destination
- is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
+behavior of SLDT with a 64-bit register is to zero-extend the 16-bit selector and store it in the register. If the destination is memory and operand size is 64, SLDT will write the 16-bit selector to memory as a 16-bit quantity,
 regardless of the operand size.
 
 ### Operation
@@ -95,6 +85,7 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
+
 <p>#UD
 The SLDT instruction is not recognized in real-address mode.
 
@@ -122,5 +113,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

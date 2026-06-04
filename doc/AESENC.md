@@ -9,17 +9,45 @@
 	</tr>
 	<tr>
 		<td>66 0F 38 DC /r AESENC xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>A</td>
+		<td>V/V</td>
 		<td>AES</td>
-		<td>Perform one round of an AES encryption flow, operating on a 128-bit data (state) from xmm1 with a 128-bit round key from xmm2/m128.</td>
+		<td>Perform one round of an AES encryption flow, using one 128-bit data (state) from xmm1 with one 128-bit round key from xmm2/m128.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG DC /r VAESENC xmm1, xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
+		<td>VEX.128.66.0F38.WIG DC /r VAESENC xmm1, xmm2, xmm3/m128</td>
+		<td>BV/V</td>
 		<td></td>
-		<td>Both AES and AVX flags</td>
-		<td>Perform one round of an AES encryption flow, operating on a 128-bit data (state) from xmm2 with a 128-bit round key from the xmm3/m128; store the result in xmm1.</td>
+		<td>AES AVX</td>
+		<td>Perform one round of an AES encryption flow, using one 128-bit data (state) from xmm2 with one 128-bit round key from the xmm3/m128; store the result in xmm1.</td>
+	</tr>
+	<tr>
+		<td>VEX.256.66.0F38.WIG DC /r VAESENC ymm1, ymm2, ymm3/m256</td>
+		<td>B</td>
+		<td>V/V</td>
+		<td>VAES</td>
+		<td>Perform one round of an AES encryption flow, using two 128-bit data (state) from ymm2 with two 128-bit round keys from the ymm3/m256; store the result in ymm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.128.66.0F38.WIG DC /r VAESENC xmm1, xmm2, xmm3/m128</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512VL OR AVX10.1)</td>
+		<td>Perform one round of an AES encryption flow, using one 128-bit data (state) from xmm2 with one 128-bit round key from the xmm3/m128; store the result in xmm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.256.66.0F38.WIG DC /r VAESENC ymm1, ymm2, ymm3/m256</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512VL OR AVX10.1)</td>
+		<td>Perform one round of an AES encryption flow, using two 128-bit data (state) from ymm2 with two 128-bit round keys from the ymm3/m256; store the result in ymm1.</td>
+	</tr>
+	<tr>
+		<td>EVEX.512.66.0F38.WIG DC /r VAESENC zmm1, zmm2, zmm3/m512</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>VAES (AVX512F OR AVX10.1)</td>
+		<td>Perform one round of an AES encryption flow, using four 128-bit data (state) from zmm2 with four 128-bit round keys from the zmm3/m512; store the result in zmm1.</td>
 	</tr>
 </table>
 
@@ -28,48 +56,58 @@
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
 		<td><b>Operand 1</b></td>
-		<td><b>Operand2</b></td>
-		<td><b>Operand3</b></td>
-		<td><b>Operand4</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>RM</td>
+		<td>A</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>RVM</td>
+		<td>B</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
+	</tr>
+	<tr>
+		<td>C</td>
+		<td>Full Mem</td>
+		<td>ModRM:reg (w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-This instruction performs a single round of an AES encryption flow using a round key from the second source
-operand, operating on 128-bit data (state) from the first source operand, and store the result in the destination
-operand.
 
-Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENC-
-CLAST instruction.
+This instruction performs a single round of an AES encryption flow using one/two/four (depending on vector
+length) 128-bit data (state) from the first source operand with one/two/four (depending on vector length) round
+key(s) from the second source operand, and stores the result in the destination operand.
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same and must be an
-XMM register. The second source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-
-1:128) of the corresponding YMM destination register remain unchanged.
+Use the AESENC instruction for all but the last encryption rounds. For the last encryption round, use the AESENC-CLAST instruction.
 
-VEX.128 encoded version: The first source operand and the destination operand are XMM registers. The second
-source operand can be an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the destination YMM
-register are zeroed.
+VEX and EVEX encoded versions of the instruction allow 3-operand (non-destructive) operation. The legacy
+encoded versions of the instruction require that the first source operand and the destination operand are the same
+and must be an XMM register.
+
+The EVEX encoded form of this instruction does not support memory fault suppression.
 
 ### Operation
 
 
 #### AESENC
+
 ```java
 STATE ← SRC1;
 RoundKey ← SRC2;
@@ -77,30 +115,44 @@ STATE ← ShiftRows( STATE );
 STATE ← SubBytes( STATE );
 STATE ← MixColumns( STATE );
 DEST[127:0] ← STATE XOR RoundKey;
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VAESENC
+#### VAESENC (128b and 256b VEX Encoded Versions)
+
 ```java
-STATE ← SRC1;
-RoundKey ← SRC2;
-STATE ← ShiftRows( STATE );
-STATE ← SubBytes( STATE );
-STATE ← MixColumns( STATE );
-DEST[127:0] ← STATE XOR RoundKey;
-DEST[MAXVL-1:128] ← 0
+(KL,VL) = (1,128), (2,256)
+FOR I ← 0 to KL-1:
+    STATE ← SRC1.xmm[i]
+    RoundKey ← SRC2.xmm[i]
+    STATE ← ShiftRows( STATE )
+    STATE ← SubBytes( STATE )
+    STATE ← MixColumns( STATE )
+    DEST.xmm[i] ← STATE XOR RoundKey
+```
+#### VAESENC (EVEX Encoded Version)
+
+```java
+(KL,VL) = (1,128), (2,256), (4,512)
+FOR i ← 0 to KL-1:
+    STATE ← SRC1.xmm[i] // xmm[i] is the i’th xmm word in the SIMD register
+    RoundKey ← SRC2.xmm[i]
+    STATE ← ShiftRows( STATE )
+    STATE ← SubBytes( STATE )
+    STATE ← MixColumns( STATE )
+    DEST.xmm[i] ← STATE XOR RoundKey
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-(V)AESENC:
-__m128i _mm_aesenc (__m128i, __m128i)
+(V)AESENC __m128i _mm_aesenc (__m128i, __m128i)
+VAESENC __m256i _mm256_aesenc_epi128(__m256i, __m256i);
+VAESENC __m512i _mm512_aesenc_epi128(__m512i, __m512i);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

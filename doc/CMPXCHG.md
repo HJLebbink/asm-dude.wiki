@@ -1,42 +1,40 @@
 <b>CMPXCHG</b> — Compare and Exchange
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Compat/ Leg Mode<sup>2</sup></b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>0F B0/r CMPXCHG r/m8, r8</td>
+		<td>0F B0/r</td>
+		<td>CMPXCHG r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
-		<td>Valid*</td>
+		<td>Valid<sup>2</sup></td>
 		<td>Compare AL with r/m8. If equal, ZF is set and r8 is loaded into r/m8. Else, clear ZF and load r/m8 into AL.</td>
 	</tr>
 	<tr>
-		<td>REX + 0F B0/r CMPXCHG r/m8**,r8</td>
+		<td>0F B1/r</td>
+		<td>CMPXCHG r/m16, r16</td>
 		<td>MR</td>
 		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Compare AL with r/m8. If equal, ZF is set and r8 is loaded into r/m8. Else, clear ZF and load r/m8 into AL.</td>
-	</tr>
-	<tr>
-		<td>0F B1/r CMPXCHG r/m16, r16</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>Valid*</td>
+		<td>Valid<sup>2</sup></td>
 		<td>Compare AX with r/m16. If equal, ZF is set and r16 is loaded into r/m16. Else, clear ZF and load r/m16 into AX.</td>
 	</tr>
 	<tr>
-		<td>0F B1/r CMPXCHG r/m32, r32</td>
+		<td>0F B1/r</td>
+		<td>CMPXCHG r/m32, r32</td>
 		<td>MR</td>
 		<td>Valid</td>
-		<td>Valid*</td>
+		<td>Valid<sup>2</sup></td>
 		<td>Compare EAX with r/m32. If equal, ZF is set and r32 is loaded into r/m32. Else, clear ZF and load r/m32 into EAX.</td>
 	</tr>
 	<tr>
-		<td>REX.W + 0F B1/r CMPXCHG r/m64, r64</td>
+		<td>REX.W + 0F B1/r</td>
+		<td>CMPXCHG r/m64, r64</td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -44,8 +42,9 @@
 	</tr>
 </table>
 
-\* See the IA-32 Architecture Compatibility section below.
-\*\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
+2. See the IA-32 Architecture Compatibility section below.
 
 ### Instruction Operand Encoding
 <table>
@@ -60,13 +59,14 @@
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Compares the value in the AL, AX, EAX, or RAX register with the first operand (destination operand). If the two
 values are equal, the second operand (source operand) is loaded into the destination operand. Otherwise, the
 destination operand is loaded into the AL, AX, EAX or RAX register. RAX register is available only in 64-bit mode.
@@ -76,11 +76,8 @@ interface to the processor’s bus, the destination operand receives a write cyc
 comparison. The destination operand is written back if the comparison fails; otherwise, the source operand is
 written into the destination. (The processor never produces a locked read without also producing a locked write.)
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
-
-### IA-32 Architecture Compatibility
 
 This instruction is not supported on Intel processors earlier than the Intel486 processors.
 
@@ -99,7 +96,9 @@ IF accumulator = TEMP
         DEST ← TEMP;
 FI;
 ```
+
 ### Flags Affected
+
 The ZF flag is set if the values in the destination operand and register AL, AX, or EAX are equal; otherwise it is
 cleared. The CF, PF, AF, SF, and OF flags are set according to the results of the comparison operation.
 
@@ -160,5 +159,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

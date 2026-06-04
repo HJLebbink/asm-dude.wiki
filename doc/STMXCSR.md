@@ -36,14 +36,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Stores the contents of the MXCSR control and status register to the destination operand. The destination operand
 is a 32-bit memory location. The reserved bits in the MXCSR register are stored as 0s.
 
@@ -68,11 +69,10 @@ None.
 
 ### Other Exceptions
 
-See Exceptions Type 5; additionally
+See Table 2-22, “Type 5 Class Exception Conditions,” additionally:
 <p>#UD
 If VEX.L= 1,
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

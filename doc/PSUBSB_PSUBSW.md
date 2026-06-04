@@ -1,28 +1,28 @@
 <b>PSUBSB / PSUBSW</b> — Subtract Packed Signed Integers with Signed Saturation
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode/ Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F E8 /r1 PSUBSB mm, mm/m64</td>
+		<td>NP 0F E8 /r PSUBSB mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Subtract signed packed bytes in mm/m64 from signed packed bytes in mm and saturate results.</td>
 	</tr>
 	<tr>
-		<td>66 0F E8 /r PSUBSB xmm1, xmm2/m128</td>
+		<td>66 0F E8 /r PSUBSB xmm1, xmm2/m128<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
 		<td>Subtract packed signed byte integers in xmm2/m128 from packed signed byte integers in xmm1 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>NP 0F E9 /r1 PSUBSW mm, mm/m64</td>
+		<td>NP 0F E9 /r PSUBSW mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
@@ -36,80 +36,80 @@
 		<td>Subtract packed signed word integers in xmm2/m128 from packed signed word integers in xmm1 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG E8 /r VPSUBSB xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG E8 /r VPSUBSB xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Subtract packed signed byte integers in xmm3/m128 from packed signed byte integers in xmm2 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG E9 /r VPSUBSW xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG E9 /r VPSUBSW xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Subtract packed signed word integers in xmm3/m128 from packed signed word integers in xmm2 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG E8 /r VPSUBSB ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG E8 /r VPSUBSB ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Subtract packed signed byte integers in ymm3/m256 from packed signed byte integers in ymm2 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG E9 /r VPSUBSW ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG E9 /r VPSUBSW ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Subtract packed signed word integers in ymm3/m256 from packed signed word integers in ymm2 and saturate results.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E8 /r VPSUBSB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F.WIG E8 /r VPSUBSB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Subtract packed signed byte integers in xmm3/m128 from packed signed byte integers in xmm2 and saturate results and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E8 /r VPSUBSB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F.WIG E8 /r VPSUBSB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Subtract packed signed byte integers in ymm3/m256 from packed signed byte integers in ymm2 and saturate results and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E8 /r VPSUBSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F.WIG E8 /r VPSUBSB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Subtract packed signed byte integers in zmm3/m512 from packed signed byte integers in zmm2 and saturate results and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG E9 /r VPSUBSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F.WIG E9 /r VPSUBSW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Subtract packed signed word integers in xmm3/m128 from packed signed word integers in xmm2 and saturate results and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG E9 /r VPSUBSW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F.WIG E9 /r VPSUBSW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Subtract packed signed word integers in ymm3/m256 from packed signed word integers in ymm2 and saturate results and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG E9 /r VPSUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F.WIG E9 /r VPSUBSW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Subtract packed signed word integers in zmm3/m512 from packed signed word integers in zmm2 and saturate results and store in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
-1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software
-Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers”
-in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+NOTES:
+®
+1. See note in Section 2.5, “Intel® AVX and Intel® SSE Instruction Exception Classification,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A, and Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
 ### Instruction Operand Encoding
 <table>
@@ -123,19 +123,19 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -143,17 +143,18 @@ in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a SIMD subtract of the packed signed integers of the source operand (second operand) from the packed
 signed integers of the destination operand (first operand), and stores the packed integer results in the destination
-operand. See Figure 9-4 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an
-illustration of a SIMD operation. Overflow is handled with signed saturation, as described in the following para-
-graphs.
+®
+operand. See Figure 9-4 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an
+illustration of a SIMD operation. Overflow is handled with signed saturation, as described in the following para-graphs.
 
 The (V)PSUBSB instruction subtracts packed signed byte integers. When an individual byte result is beyond the
 range of a signed byte integer (that is, greater than 7FH or less than 80H), the saturated value of 7FH or 80H,
@@ -170,8 +171,7 @@ Legacy SSE version 64-bit operand: The destination operand must be an MMX techno
 operand can be either an MMX technology register or a 64-bit memory location.
 
 128-bit Legacy SSE version: The second source operand is an XMM register or a 128-bit memory location. The first
-source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination
- register remain unchanged.
+source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The second source operand is an XMM register or a 128-bit memory location. The first
 source operand and destination operands are XMM registers. Bits (MAXVL-1:128) of the destination YMM register
@@ -182,32 +182,35 @@ source operand and destination operands are YMM registers. Bits (MAXVL-1:256) of
 register are zeroed.
 
 EVEX encoded version: The second source operand is an ZMM/YMM/XMM register or an 512/256/128-bit memory
-location. The first source operand and destination operands are ZMM/YMM/XMM registers. The destination is condi-
-tionally updated with writemask k1.
+location. The first source operand and destination operands are ZMM/YMM/XMM registers. The destination is conditionally updated with writemask k1.
 
 ### Operation
 
 
-#### PSUBSB (with 64-bit operands)
+#### PSUBSB (With 64-bit Operands)
+
 ```java
     DEST[7:0] ← SaturateToSignedByte (DEST[7:0] − SRC (7:0]);
     (* Repeat subtract operation for 2nd through 7th bytes *)
     DEST[63:56] ← SaturateToSignedByte (DEST[63:56] − SRC[63:56] );
 ```
-#### PSUBSW (with 64-bit operands)
+
+#### PSUBSW (With 64-bit Operands)
+
 ```java
     DEST[15:0] ← SaturateToSignedWord (DEST[15:0] − SRC[15:0] );
     (* Repeat subtract operation for 2nd and 7th words *)
     DEST[63:48] ← SaturateToSignedWord (DEST[63:48] − SRC[63:48] );
 ```
-#### VPSUBSB (EVEX encoded versions)
+#### VPSUBSB (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8;
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SaturateToSignedByte (SRC1[i+7:i] - SRC2[i+7:i])
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*
@@ -217,16 +220,16 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPSUBSW (EVEX encoded versions)
+#### VPSUBSW (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SaturateToSignedWord (SRC1[i+15:i] - SRC2[i+15:i])
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
@@ -236,51 +239,52 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0;
 ```
-#### VPSUBSB (VEX.256 encoded version)
+#### VPSUBSB (VEX.256 Encoded Version)
+
 ```java
 DEST[7:0] ← SaturateToSignedByte (SRC1[7:0] - SRC2[7:0]);
 (* Repeat subtract operation for 2nd through 31th bytes *)
 DEST[255:248] ← SaturateToSignedByte (SRC1[255:248] - SRC2[255:248]);
-DEST[MAXVL-1:256] ←0;
 ```
-#### VPSUBSB (VEX.128 encoded version)
+#### VPSUBSB (VEX.128 Encoded Version)
+
 ```java
 DEST[7:0] ← SaturateToSignedByte (SRC1[7:0] - SRC2[7:0]);
 (* Repeat subtract operation for 2nd through 14th bytes *)
 DEST[127:120] ← SaturateToSignedByte (SRC1[127:120] - SRC2[127:120]);
-DEST[MAXVL-1:128] ← 0;
 ```
 #### PSUBSB (128-bit Legacy SSE Version)
+
 ```java
 DEST[7:0] ← SaturateToSignedByte (DEST[7:0] - SRC[7:0]);
 (* Repeat subtract operation for 2nd through 14th bytes *)
 DEST[127:120] ← SaturateToSignedByte (DEST[127:120] - SRC[127:120]);
-DEST[MAXVL-1:128] (Unmodified);
 ```
-#### VPSUBSW (VEX.256 encoded version)
+
+#### VPSUBSW (VEX.256 Encoded Version)
+
 ```java
 DEST[15:0] ← SaturateToSignedWord (SRC1[15:0] - SRC2[15:0]);
 (* Repeat subtract operation for 2nd through 15th words *)
 DEST[255:240] ← SaturateToSignedWord (SRC1[255:240] - SRC2[255:240]);
-DEST[MAXVL-1:256] ← 0;
 ```
-#### VPSUBSW (VEX.128 encoded version)
+#### VPSUBSW (VEX.128 Encoded Version)
+
 ```java
 DEST[15:0] ← SaturateToSignedWord (SRC1[15:0] - SRC2[15:0]);
 (* Repeat subtract operation for 2nd through 7th words *)
 DEST[127:112] ← SaturateToSignedWord (SRC1[127:112] - SRC2[127:112]);
-DEST[MAXVL-1:128] ← 0;
 ```
 #### PSUBSW (128-bit Legacy SSE Version)
+
 ```java
 DEST[15:0] ← SaturateToSignedWord (DEST[15:0] - SRC[15:0]);
 (* Repeat subtract operation for 2nd through 7th words *)
 DEST[127:112] ← SaturateToSignedWord (DEST[127:112] - SRC[127:112]);
-DEST[MAXVL-1:128] (Unmodified);
 ```
 #### Intel C/C++ Compiler Intrinsic Equivalents
+
 ```java
 VPSUBSB __m512i _mm512_subs_epi8(__m512i a, __m512i b);
 VPSUBSB __m512i _mm512_mask_subs_epi8(__m512i s, __mmask64 k, __m512i a, __m512i b);
@@ -296,14 +300,15 @@ VPSUBSW __m256i _mm256_mask_subs_epi16(__m256i s, __mmask16 k, __m256i a, __m256
 VPSUBSW __m256i _mm256_maskz_subs_epi16( __mmask16 k, __m256i a, __m256i b);
 VPSUBSW __m128i _mm_mask_subs_epi16(__m128i s, __mmask8 k, __m128i a, __m128i b);
 VPSUBSW __m128i _mm_maskz_subs_epi16( __mmask8 k, __m128i a, __m128i b);
-PSUBSB:__m64 _mm_subs_pi8(__m64 m1, __m64 m2)
-(V)PSUBSB:__m128i _mm_subs_epi8(__m128i m1, __m128i m2)
-VPSUBSB:__m256i _mm256_subs_epi8(__m256i m1, __m256i m2)
-PSUBSW:__m64 _mm_subs_pi16(__m64 m1, __m64 m2)
-(V)PSUBSW:__m128i _mm_subs_epi16(__m128i m1, __m128i m2)
-VPSUBSW:__m256i _mm256_subs_epi16(__m256i m1, __m256i m2)
+PSUBSB __m64 _mm_subs_pi8(__m64 m1, __m64 m2)
+(V)PSUBSB __m128i _mm_subs_epi8(__m128i m1, __m128i m2)
+VPSUBSB __m256i _mm256_subs_epi8(__m256i m1, __m256i m2)
+PSUBSW __m64 _mm_subs_pi16(__m64 m1, __m64 m2)
+(V)PSUBSW __m128i _mm_subs_epi16(__m128i m1, __m128i m2)
+VPSUBSW __m256i _mm256_subs_epi16(__m256i m1, __m256i m2)
 ```
 ### Flags Affected
+
 None.
 
 ### Numeric Exceptions
@@ -312,9 +317,7 @@ None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-EVEX-encoded instruction, see Exceptions Type E4.nb.
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

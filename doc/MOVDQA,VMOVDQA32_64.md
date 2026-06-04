@@ -1,4 +1,4 @@
-<b>MOVDQA / VMOVDQA / VMOVDQA32 / VMOVDQA64</b> — Move Aligned Packed Integer Values
+<b>MOVDQA,VMOVDQA32 / 64</b> — Move Aligned Packed Integer Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -53,84 +53,84 @@
 		<td>EVEX.128.66.0F.W0 6F /r VMOVDQA32 xmm1 {k1}{z}, xmm2/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W0 6F /r VMOVDQA32 ymm1 {k1}{z}, ymm2/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W0 6F /r VMOVDQA32 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W0 7F /r VMOVDQA32 xmm2/m128 {k1}{z}, xmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W0 7F /r VMOVDQA32 ymm2/m256 {k1}{z}, ymm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W0 7F /r VMOVDQA32 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move aligned packed doubleword integer values from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 6F /r VMOVDQA64 xmm1 {k1}{z}, xmm2/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move aligned quadword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move aligned packed quadword integer values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 6F /r VMOVDQA64 ymm1 {k1}{z}, ymm2/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move aligned quadword integer values from ymm2/m256 to ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move aligned packed quadword integer values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 6F /r VMOVDQA64 zmm1 {k1}{z}, zmm2/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move aligned packed quadword integer values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 7F /r VMOVDQA64 xmm2/m128 {k1}{z}, xmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed quadword integer values from xmm1 to xmm2/m128 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 7F /r VMOVDQA64 ymm2/m256 {k1}{z}, ymm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Move aligned packed quadword integer values from ymm1 to ymm2/m256 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 7F /r VMOVDQA64 zmm2/m512 {k1}{z}, zmm1</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Move aligned packed quadword integer values from zmm1 to zmm2/m512 using writemask k1.</td>
 	</tr>
 </table>
@@ -148,40 +148,41 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
 		<td>Full Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
 EVEX encoded versions:
@@ -225,168 +226,175 @@ VEX.128 encoded version: Bits (MAXVL-1:128) of the destination register are zero
 ### Operation
 
 
-#### VMOVDQA32 (EVEX encoded versions, register-copy form)
+#### VMOVDQA32 (EVEX Encoded Versions, Register-Copy Form)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE  DEST[i+31:i] ← 0 
+                ELSE  DEST[i+31:i] ← 0
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VMOVDQA32 (EVEX encoded versions, store-form)
+#### VMOVDQA32 (EVEX Encoded Versions, Store-Form)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN DEST[i+31:i]← SRC[i+31:i]
+        THEN DEST[i+31:i] ← SRC[i+31:i]
         ELSE *DEST[i+31:i] remains unchanged*
                             ; merging-masking
     FI;
 ENDFOR;
 ```
-#### VMOVDQA32 (EVEX encoded versions, load-form)
+#### VMOVDQA32 (EVEX Encoded Versions, Load-Form)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← SRC[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE  DEST[i+31:i] ← 0 
+                ELSE  DEST[i+31:i] ← 0
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VMOVDQA64 (EVEX encoded versions, register-copy form)
+#### VMOVDQA64 (EVEX Encoded Versions, Register-Copy Form)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE  DEST[i+63:i] ← 0 
+                ELSE  DEST[i+63:i] ← 0
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VMOVDQA64 (EVEX encoded versions, store-form)
+
+#### VMOVDQA64 (EVEX Encoded Versions, Store-Form)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN DEST[i+63:i]← SRC[i+63:i]
+        THEN DEST[i+63:i] ← SRC[i+63:i]
         ELSE *DEST[i+63:i] remains unchanged*
                             ; merging-masking
     FI;
 ENDFOR;
 ```
-#### VMOVDQA64 (EVEX encoded versions, load-form)
+#### VMOVDQA64 (EVEX Encoded Versions, Load-Form)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← SRC[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE  DEST[i+63:i] ← 0 
+                ELSE  DEST[i+63:i] ← 0
                             ; zeroing-masking
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VMOVDQA (VEX.256 encoded version, load - and register copy)
-```java
-DEST[255:0] ← SRC[255:0]
-DEST[MAXVL-1:256] ← 0
-```
-#### VMOVDQA (VEX.256 encoded version, store-form)
+#### VMOVDQA (VEX.256 Encoded Version, Load - and Register Copy)
+
 ```java
 DEST[255:0] ← SRC[255:0]
 ```
-#### VMOVDQA (VEX.128 encoded version)
+#### VMOVDQA (VEX.256 Encoded Version, Store-Form)
+
 ```java
-DEST[127:0] ← SRC[127:0]
-DEST[MAXVL-1:128] ← 0
+DEST[255:0] ← SRC[255:0]
 ```
-#### VMOVDQA (128-bit load- and register-copy- form Legacy SSE version)
-```java
-DEST[127:0] ← SRC[127:0]
-DEST[MAXVL-1:128] (Unmodified)
-```
-#### (V)MOVDQA (128-bit store-form version)
+#### VMOVDQA (VEX.128 Encoded Version)
+
 ```java
 DEST[127:0] ← SRC[127:0]
 ```
+#### VMOVDQA (128-bit Load- and Register-Copy-Form Legacy SSE Version)
+
+```java
+DEST[127:0] ← SRC[127:0]
+```
+#### (V)MOVDQA (128-bit Store-Form Version)
+
+```java
+DEST[127:0] ← SRC[127:0]
+```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VMOVDQA32 __m512i _mm512_load_epi32( void * sa); 
-VMOVDQA32 __m512i _mm512_mask_load_epi32(__m512i s, __mmask16 k, void * sa); 
-VMOVDQA32 __m512i _mm512_maskz_load_epi32( __mmask16 k, void * sa); 
-VMOVDQA32 void _mm512_store_epi32(void * d, __m512i a); 
-VMOVDQA32 void _mm512_mask_store_epi32(void * d, __mmask16 k, __m512i a); 
-VMOVDQA32 __m256i _mm256_mask_load_epi32(__m256i s, __mmask8 k, void * sa); 
-VMOVDQA32 __m256i _mm256_maskz_load_epi32( __mmask8 k, void * sa); 
-VMOVDQA32 void _mm256_store_epi32(void * d, __m256i a); 
-VMOVDQA32 void _mm256_mask_store_epi32(void * d, __mmask8 k, __m256i a); 
-VMOVDQA32 __m128i _mm_mask_load_epi32(__m128i s, __mmask8 k, void * sa); 
-VMOVDQA32 __m128i _mm_maskz_load_epi32( __mmask8 k, void * sa); 
-VMOVDQA32 void _mm_store_epi32(void * d, __m128i a); 
-VMOVDQA32 void _mm_mask_store_epi32(void * d, __mmask8 k, __m128i a); 
-VMOVDQA64 __m512i _mm512_load_epi64( void * sa); 
-VMOVDQA64 __m512i _mm512_mask_load_epi64(__m512i s, __mmask8 k, void * sa); 
-VMOVDQA64 __m512i _mm512_maskz_load_epi64( __mmask8 k, void * sa); 
-VMOVDQA64 void _mm512_store_epi64(void * d, __m512i a); 
-VMOVDQA64 void _mm512_mask_store_epi64(void * d, __mmask8 k, __m512i a); 
-VMOVDQA64 __m256i _mm256_mask_load_epi64(__m256i s, __mmask8 k, void * sa); 
-VMOVDQA64 __m256i _mm256_maskz_load_epi64( __mmask8 k, void * sa); 
-VMOVDQA64 void _mm256_store_epi64(void * d, __m256i a); 
-VMOVDQA64 void _mm256_mask_store_epi64(void * d, __mmask8 k, __m256i a); 
-VMOVDQA64 __m128i _mm_mask_load_epi64(__m128i s, __mmask8 k, void * sa); 
-VMOVDQA64 __m128i _mm_maskz_load_epi64( __mmask8 k, void * sa); 
-VMOVDQA64 void _mm_store_epi64(void * d, __m128i a); 
-VMOVDQA64 void _mm_mask_store_epi64(void * d, __mmask8 k, __m128i a); 
+VMOVDQA32 __m512i _mm512_load_epi32( void * sa);
+VMOVDQA32 __m512i _mm512_mask_load_epi32(__m512i s, __mmask16 k, void * sa);
+VMOVDQA32 __m512i _mm512_maskz_load_epi32( __mmask16 k, void * sa);
+VMOVDQA32 void _mm512_store_epi32(void * d, __m512i a);
+VMOVDQA32 void _mm512_mask_store_epi32(void * d, __mmask16 k, __m512i a);
+VMOVDQA32 __m256i _mm256_mask_load_epi32(__m256i s, __mmask8 k, void * sa);
+VMOVDQA32 __m256i _mm256_maskz_load_epi32( __mmask8 k, void * sa);
+VMOVDQA32 void _mm256_store_epi32(void * d, __m256i a);
+VMOVDQA32 void _mm256_mask_store_epi32(void * d, __mmask8 k, __m256i a);
+VMOVDQA32 __m128i _mm_mask_load_epi32(__m128i s, __mmask8 k, void * sa);
+VMOVDQA32 __m128i _mm_maskz_load_epi32( __mmask8 k, void * sa);
+VMOVDQA32 void _mm_store_epi32(void * d, __m128i a);
+VMOVDQA32 void _mm_mask_store_epi32(void * d, __mmask8 k, __m128i a);
+VMOVDQA64 __m512i _mm512_load_epi64( void * sa);
+VMOVDQA64 __m512i _mm512_mask_load_epi64(__m512i s, __mmask8 k, void * sa);
+VMOVDQA64 __m512i _mm512_maskz_load_epi64( __mmask8 k, void * sa);
+VMOVDQA64 void _mm512_store_epi64(void * d, __m512i a);
+VMOVDQA64 void _mm512_mask_store_epi64(void * d, __mmask8 k, __m512i a);
+VMOVDQA64 __m256i _mm256_mask_load_epi64(__m256i s, __mmask8 k, void * sa);
+VMOVDQA64 __m256i _mm256_maskz_load_epi64( __mmask8 k, void * sa);
+VMOVDQA64 void _mm256_store_epi64(void * d, __m256i a);
+VMOVDQA64 void _mm256_mask_store_epi64(void * d, __mmask8 k, __m256i a);
+VMOVDQA64 __m128i _mm_mask_load_epi64(__m128i s, __mmask8 k, void * sa);
+VMOVDQA64 __m128i _mm_maskz_load_epi64( __mmask8 k, void * sa);
+VMOVDQA64 void _mm_store_epi64(void * d, __m128i a);
+VMOVDQA64 void _mm_mask_store_epi64(void * d, __mmask8 k, __m128i a);
 MOVDQA void __m256i _mm256_load_si256 (__m256i * p);
 MOVDQA _mm256_store_si256(_m256i *p, __m256i a);
 MOVDQA __m128i _mm_load_si128 (__m128i * p);
 MOVDQA void _mm_store_si128(__m128i *p, __m128i a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type1.SSE2;
-EVEX-encoded instruction, see Exceptions Type E1.
+Non-EVEX-encoded instruction, see Exceptions Type1.SSE2 in Table 2-18, “Type 1 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B or VEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

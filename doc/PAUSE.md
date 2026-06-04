@@ -30,15 +30,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Improves the performance of spin-wait loops. When executing a “spin-wait loop,” processors will suffer a severe
 performance penalty when exiting the loop because it detects a possible memory order violation. The PAUSE
 instruction provides a hint to the processor that the code sequence is a spin-wait loop. The processor uses this hint
@@ -47,8 +48,7 @@ reason, it is recommended that a PAUSE instruction be placed in all spin-wait lo
 
 An additional function of the PAUSE instruction is to reduce the power consumed by a processor while executing a
 spin loop. A processor can execute a spin-wait loop extremely quickly, causing the processor to consume a lot of
-power while it waits for the resource it is spinning on to become available. Inserting a pause instruction in a spin-
-wait loop greatly reduces the processor’s power consumption.
+power while it waits for the resource it is spinning on to become available. Inserting a pause instruction in a spin-wait loop greatly reduces the processor’s power consumption.
 
 This instruction was introduced in the Pentium 4 processors, but is backward compatible with all IA-32 processors.
 In earlier IA-32 processors, the PAUSE instruction operates like a NOP instruction. The Pentium 4 and Intel Xeon
@@ -73,5 +73,4 @@ None.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -38,15 +38,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Pops doublewords (POPAD) or words (POPA) from the stack into the general-purpose registers. The registers are
 loaded in the following order: EDI, ESI, EBP, EBX, EDX, ECX, and EAX (if the operand-size attribute is 32) and DI,
 SI, BP, BX, DX, CX, and AX (if the operand-size attribute is 16). (These instructions reverse the operation of the
@@ -54,8 +55,7 @@ PUSHA/PUSHAD instructions.) The value on the stack for the ESP or SP register is
 register is incremented after each register is loaded.
 
 The POPA (pop all) and POPAD (pop all double) mnemonics reference the same opcode. The POPA instruction is
-intended for use when the operand-size attribute is 16 and the POPAD instruction for when the operand-size attri-
-bute is 32. Some assemblers may force the operand size to 16 when POPA is used and to 32 when POPAD is used
+intended for use when the operand-size attribute is 16 and the POPAD instruction for when the operand-size attribute is 32. Some assemblers may force the operand size to 16 when POPA is used and to 32 when POPAD is used
 (using the operand-size override prefix [66H] if necessary). Others may treat these mnemonics as synonyms
 (POPA/POPAD) and use the current setting of the operand-size attribute to determine the size of values to be
 popped from the stack, regardless of the mnemonic used. (The D flag in the current code segment’s segment
@@ -92,7 +92,9 @@ ELSE
     FI;
 FI;
 ```
+
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -135,5 +137,4 @@ Same as for protected mode exceptions.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

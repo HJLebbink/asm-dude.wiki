@@ -1,4 +1,4 @@
-<b>CLI</b> —  Clear Interrupt Flag
+<b>CLI</b> — Clear Interrupt Flag
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -30,25 +30,25 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 In most cases, CLI clears the IF flag in the EFLAGS register and no other flags are affected. Clearing the IF flag
 causes the processor to ignore maskable external interrupts. The IF flag and the CLI and STI instruction have no
 effect on the generation of exceptions and NMI interrupts.
 
 Operation is different in two modes defined as follows:
 
- *  PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
+ * PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
 
-
- *  VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
+ * VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
 
 If IOPL < 3 and either VME mode or PVI mode is active, CLI clears the VIF flag in the EFLAGS register, leaving IF
 unaffected.
@@ -59,16 +59,16 @@ Table 3-7.  Decision Table for CLI Results
 <table>
 	<tr>
 		<td><b>Mode</b></td>
-		<td><b>IOPL</b></td>
+		<td><b>IOPL<sup>1</sup></b></td>
 		<td><b>CLI Result</b></td>
 	</tr>
 	<tr>
 		<td>Real-address</td>
-		<td>X1</td>
+		<td>X<sup>1</sup></td>
 		<td>IF = 0</td>
 	</tr>
 	<tr>
-		<td rowspan=2>Protected, not PVI2</td>
+		<td rowspan=2>Protected, not PVI<sup>2</sup></td>
 		<td>≥ CPL</td>
 		<td>IF = 0</td>
 	</tr>
@@ -77,27 +77,27 @@ Table 3-7.  Decision Table for CLI Results
 		<td>#GP fault</td>
 	</tr>
 	<tr>
-		<td rowspan=2>Protected, PVI3</td>
-		<td>3</td>
-		<td>IF = 0</td>
+		<td rowspan=2>Protected, PVI<sup>3</sup></td>
+		<td>3IF = 0</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>0–2</td>
 		<td>VIF = 0</td>
 	</tr>
 	<tr>
-		<td rowspan=2>Virtual-8086, not VME3</td>
-		<td>3</td>
-		<td>IF = 0</td>
+		<td rowspan=2>Virtual-8086, not VME<sup>3</sup></td>
+		<td>3IF = 0</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>0–2</td>
 		<td>#GP fault</td>
 	</tr>
 	<tr>
-		<td rowspan=2>Virtual-8086, VME3</td>
-		<td>3</td>
-		<td>IF = 0</td>
+		<td rowspan=2>Virtual-8086, VME<sup>3</sup></td>
+		<td>3IF = 0</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>0–2</td>
@@ -127,6 +127,7 @@ IF CR0.PE = 0
 FI;
 ```
 ### Flags Affected
+
 Either the IF flag or the VIF flag is cleared to 0. Other flags are unaffected.
 
 ### Protected Mode Exceptions
@@ -158,5 +159,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

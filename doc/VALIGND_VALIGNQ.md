@@ -3,50 +3,50 @@
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W0 03 /r ib VALIGND xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
+		<td>EVEX.128.66.0F3A.W0 03 /r ib VALIGND xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift right and merge vectors xmm2 and xmm3/m128/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W1 03 /r ib VALIGNQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
+		<td>EVEX.128.66.0F3A.W1 03 /r ib VALIGNQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift right and merge vectors xmm2 and xmm3/m128/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in xmm1, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W0 03 /r ib VALIGND ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
+		<td>EVEX.256.66.0F3A.W0 03 /r ib VALIGND ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift right and merge vectors ymm2 and ymm3/m256/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W1 03 /r ib VALIGNQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
+		<td>EVEX.256.66.0F3A.W1 03 /r ib VALIGNQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift right and merge vectors ymm2 and ymm3/m256/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in ymm1, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W0 03 /r ib VALIGND zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F3A.W0 03 /r ib VALIGND zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst, imm8</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Shift right and merge vectors zmm2 and zmm3/m512/m32bcst with double-word granularity using imm8 as number of elements to shift, and store the final result in zmm1, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W1 03 /r ib VALIGNQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F3A.W1 03 /r ib VALIGNQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Shift right and merge vectors zmm2 and zmm3/m512/m64bcst with quad-word granularity using imm8 as number of elements to shift, and store the final result in zmm1, under writemask.</td>
 	</tr>
 </table>
@@ -66,14 +66,15 @@
 		<td>A</td>
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Concatenates and shifts right doubleword/quadword elements of the first source operand (the second operand)
 and the second source operand (the third operand) into a 1024/512/256-bit intermediate vector. The low
 512/256/128-bit of the intermediate vector is written to the destination operand (the first operand) using the
@@ -88,13 +89,14 @@ values (merging-masking) or are set to 0 (zeroing-masking).
 ### Operation
 
 
-#### VALIGND (EVEX encoded versions)
+#### VALIGND (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
-    THEN 
+    THEN
         FOR j ← 0 TO KL-1
-            i ←j * 32
+            i ← j * 32
             src[i+31:i] ← SRC2[31:0]
         ENDFOR;
     ELSE src ← SRC2
@@ -105,7 +107,7 @@ tmp[2VL-1:VL] ← SRC1[VL-1:0]
 ; Shift right doubleword elements
 IF VL = 128
     THEN SHIFT = imm8[1:0]
-    ELSE 
+    ELSE
         IF VL = 256
             THEN SHIFT = imm8[2:0]
             ELSE SHIFT = imm8[3:0]
@@ -114,28 +116,27 @@ FI;
 tmp[2VL-1:0] ← tmp[2VL-1:0] >> (32*SHIFT)
 ; Apply writemask
 FOR j ← 0 TO KL-1
-    i ←j * 32
+    i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← tmp[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VALIGNQ (EVEX encoded versions)
+#### VALIGNQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256),(8, 512)
 IF (SRC2 *is memory*) (AND EVEX.b = 1)
-    THEN 
+    THEN
         FOR j ← 0 TO KL-1
-            i ←j * 64
+            i ← j * 64
             src[i+63:i] ← SRC2[63:0]
         ENDFOR;
     ELSE src ← SRC2
@@ -144,9 +145,11 @@ FI
 tmp[VL-1:0] ← src[VL-1:0]
 tmp[2VL-1:VL] ← SRC1[VL-1:0]
 ; Shift right quadword elements
+```
+```java
 IF VL = 128
     THEN SHIFT = imm8[0]
-    ELSE 
+    ELSE
         IF VL = 256
             THEN SHIFT = imm8[1:0]
             ELSE SHIFT = imm8[2:0]
@@ -155,20 +158,18 @@ FI;
 tmp[2VL-1:0] ← tmp[2VL-1:0] >> (64*SHIFT)
 ; Apply writemask
 FOR j ← 0 TO KL-1
-    i ←j * 64
+    i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← tmp[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -188,8 +189,8 @@ VALIGNQ __m128i _mm_mask_alignr_epi64(__m128i s, __mmask8 k, __m128i a, __m128i 
 VALIGNQ __m128i _mm_maskz_alignr_epi64( __mmask8 k, __m128i a, __m128i b, int cnt);
 ```
 ### Exceptions
-See Exceptions Type E4NF.
+
+See Table 2-52, “Type E4NF Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

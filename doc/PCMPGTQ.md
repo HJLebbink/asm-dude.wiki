@@ -1,4 +1,4 @@
-<b>PCMPGTQ</b> —  Compare Packed Data for Greater Than
+<b>PCMPGTQ</b> — Compare Packed Data for Greater Than
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,38 +15,38 @@
 		<td>Compare packed signed qwords in xmm2/m128 and xmm1 for greater than.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG 37 /r VPCMPGTQ xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.WIG 37 /r VPCMPGTQ xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Compare packed signed qwords in xmm2 and xmm3/m128 for greater than.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.WIG 37 /r VPCMPGTQ ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.WIG 37 /r VPCMPGTQ ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Compare packed signed qwords in ymm2 and ymm3/m256 for greater than.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare Greater between int64 vector xmm2 and int64 vector xmm3/m128/m64bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Compare Greater between int64 vector ymm2 and int64 vector ymm3/m256/m64bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, zmm2, zmm3/m512/m64bcst</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W1 37 /r VPCMPGTQ k1 {k2}, zmm2, zmm3/m512/m64bcst</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Compare Greater between int64 vector zmm2 and int64 vector zmm3/m512/m64bcst, and set vector mask k1 to reflect the zero/nonzero status of each element of the result, under writemask.</td>
 	</tr>
 </table>
@@ -64,19 +64,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -84,12 +84,13 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs an SIMD signed compare for the packed quadwords in the destination operand (first operand) and the
 source operand (second operand). If the data element in the first (destination) operand is greater than the
 corresponding element in the second (source) operand, the corresponding data element in the destination is set
@@ -115,32 +116,34 @@ according to the writemask k2.
 
 
 #### COMPARE_QWORDS_GREATER (SRC1, SRC2)
+
 ```java
     IF SRC1[63:0] > SRC2[63:0]
-    THEN DEST[63:0] ←FFFFFFFFFFFFFFFFH;
-    ELSE DEST[63:0] ←0; FI;
+    THEN DEST[63:0] ← FFFFFFFFFFFFFFFFH;
+    ELSE DEST[63:0] ← 0; FI;
     IF SRC1[127:64] > SRC2[127:64]
-    THEN DEST[127:64] ←FFFFFFFFFFFFFFFFH;
-    ELSE DEST[127:64] ←0; FI;
+    THEN DEST[127:64] ← FFFFFFFFFFFFFFFFH;
+    ELSE DEST[127:64] ← 0; FI;
 ```
-#### VPCMPGTQ (VEX.128 encoded version)
+#### VPCMPGTQ (VEX.128 Encoded Version)
+
 ```java
-DEST[127:0] ←COMPARE_QWORDS_GREATER(SRC1,SRC2)
-DEST[MAXVL-1:128] ← 0
+DEST[127:0] ← COMPARE_QWORDS_GREATER(SRC1,SRC2)
 ```
-#### VPCMPGTQ (VEX.256 encoded version)
+#### VPCMPGTQ (VEX.256 Encoded Version)
+
 ```java
-DEST[127:0] ←COMPARE_QWORDS_GREATER(SRC1[127:0],SRC2[127:0])
-DEST[255:128] ←COMPARE_QWORDS_GREATER(SRC1[255:128],SRC2[255:128])
-DEST[MAXVL-1:256] ← 0
+DEST[127:0] ← COMPARE_QWORDS_GREATER(SRC1[127:0],SRC2[127:0])
+DEST[255:128] ← COMPARE_QWORDS_GREATER(SRC1[255:128],SRC2[255:128])
 ```
-#### VPCMPGTQ (EVEX encoded versions)
+#### VPCMPGTQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k2[j] OR *no writemask*
-        THEN 
+        THEN
             /* signed comparison */
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN CMP ← SRC1[i+63:i] > SRC2[63:0];
@@ -149,7 +152,7 @@ FOR j ← 0 TO KL-1
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-        ELSE 
+        ELSE
                 DEST[j] ← 0
                             ; zeroing-masking only
     FI;
@@ -164,12 +167,11 @@ VPCMPGTQ __mmask8 _mm256_cmpgt_epi64_mask( __m256i a, __m256i b);
 VPCMPGTQ __mmask8 _mm256_mask_cmpgt_epi64_mask(__mmask8 k, __m256i a, __m256i b);
 VPCMPGTQ __mmask8 _mm_cmpgt_epi64_mask( __m128i a, __m128i b);
 VPCMPGTQ __mmask8 _mm_mask_cmpgt_epi64_mask(__mmask8 k, __m128i a, __m128i b);
-(V)PCMPGTQ: 
-__m128i _mm_cmpgt_epi64(__m128i a, __m128i b)
-VPCMPGTQ:
-__m256i _mm256_cmpgt_epi64( __m256i a, __m256i b);
+(V)PCMPGTQ __m128i _mm_cmpgt_epi64(__m128i a, __m128i b)
+VPCMPGTQ __m256i _mm256_cmpgt_epi64( __m256i a, __m256i b);
 ```
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
@@ -177,9 +179,8 @@ None.
 None.
 
 ### Other Exceptions
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-EVEX-encoded VPCMPGTQ, see Exceptions Type E4.
+
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

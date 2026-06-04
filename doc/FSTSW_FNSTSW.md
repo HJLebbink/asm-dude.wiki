@@ -16,28 +16,29 @@
 	</tr>
 	<tr>
 		<td>9B DF E0</td>
-		<td>FSTSW AX</td>
+		<td>FSTSW AX<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store FPU status word in AX register after checking for pending unmasked floating-point exceptions.</td>
 	</tr>
 	<tr>
 		<td>DD /7</td>
-		<td>FNSTSW* m2byte</td>
+		<td>FNSTSW m2byte<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store FPU status word at m2byte without checking for pending unmasked floating-point exceptions.</td>
 	</tr>
 	<tr>
 		<td>DF E0</td>
-		<td>FNSTSW* AX</td>
+		<td>FNSTSW AX<sup>1</sup></td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Store FPU status word in AX register without checking for pending unmasked floating-point exceptions.</td>
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See IA-32 Architecture Compatibility section below.
 
 ### Description
 
@@ -47,8 +48,7 @@ unmasked floating-point exceptions before storing the status word; the FNSTSW in
 
 The FNSTSW AX form of the instruction is used primarily in conditional branching (for instance, after an FPU
 comparison instruction or an FPREM, FPREM1, or FXAM instruction), where the direction of the branch depends on
-the state of the FPU condition code flags. (See the section titled “Branching and Conditional Moves on FPU Condi-
-tion Codes” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1.) This
+the state of the FPU condition code flags. (See the section titled “Branching and Conditional Moves on FPU Condition Codes” in Chapter 8 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1.) This
 instruction can also be used to invoke exception handlers (by examining the exception flags) in environments that
 do not use interrupts. When the FNSTSW AX instruction is executed, the AX register is updated before the
 processor executes any further instructions. The status stored in the AX register is thus guaranteed to be from the
@@ -60,14 +60,14 @@ either of these instructions, the save EIP points to the instruction that caused
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-### IA-32 Architecture Compatibility
-
 When operating a Pentium or Intel486 processor in MS-DOS compatibility mode, it is possible (under unusual
 circumstances) for an FNSTSW instruction to be interrupted prior to being executed to handle a pending FPU
 exception. See the section titled “No-Wait FPU Instructions Can Get FPU Interrupt in Window” in Appendix D of the
-Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of these circum-
-stances. An FNSTSW instruction cannot be interrupted in this way on later Intel processors, except for the Intel
-QuarkTM X1000 processor.
+®
+Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of these circumstances. An FNSTSW instruction cannot be interrupted in this way on later Intel processors, except for the Intel
+TM
+Quark
+X1000 processor.
 
 ### Operation
 
@@ -80,9 +80,10 @@ The C0, C1, C2, and C3 are undefined.
 
 ### Floating-Point Exceptions
 
-None
+None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -147,5 +148,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

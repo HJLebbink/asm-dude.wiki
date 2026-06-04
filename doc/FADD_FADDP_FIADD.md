@@ -67,16 +67,17 @@
 
 
 ### Description
+
 Adds the destination and source operands and stores the sum in the destination location. The destination operand
 is always an FPU register; the source operand can be a register or a memory location. Source operands in memory
-can be in single-precision or double-precision floating-point format or in word or doubleword integer format.
+can be in single precision or double precision floating-point format or in word or doubleword integer format.
 
-The no-operand version of the instruction adds the contents of the ST(0) register to the ST(1) register. The one-
-operand version adds the contents of a memory location (either a floating-point or an integer value) to the contents
-of the ST(0) register. The two-operand version, adds the contents of the ST(0) register to the ST(i) register or vice
-versa. The value in ST(0) can be doubled by coding:
+The no-operand version of the instruction adds the contents of the ST(0) register to the ST(1) register. The one-operand version adds the contents of a memory location (either a floating-point or an integer value) to the
+contents of the ST(0) register. The two-operand version, adds the contents of the ST(0) register to the ST(i)
+register or vice versa. The value in ST(0) can be doubled by coding:
 
 FADD ST(0), ST(0);
+
 The FADDP instructions perform the additional operation of popping the FPU register stack after storing the result.
 To pop the register stack, the processor marks the ST(0) register as empty and increments the stack pointer (TOP)
 by 1. (The no-operand version of the floating-point add instructions always results in the register stack being
@@ -87,19 +88,19 @@ before performing the addition.
 
 The table on the following page shows the results obtained when adding various classes of numbers, assuming that
 neither overflow nor underflow occurs.
+
 When the sum of two operands with opposite signs is 0, the result is +0, except for the round toward −∞ mode, in
 which case the result is −0. When the source operand is an integer 0, it is treated as a +0.
 
-When both operand are infinities of the same sign, the result is ∞ of the expected sign. If both operands are infini-
-ties of opposite signs, an invalid-operation exception is generated. See Table 3-18.
-Table 3-18.  FADD/FADDP/FIADD Results
+When both operand are infinities of the same sign, the result is ∞ of the expected sign. If both operands are infini-ties of opposite signs, an invalid-operation exception is generated. See Table 3-20.
+Table 3-20.  FADD/FADDP/FIADD Results
 <table>
 	<tr>
-		<td colspan=8 rowspan=8><b>SRC − ∞ − F or − I −0 + 0 + F or + I + ∞ NaN − ∞ − ∞ − ∞ − ∞ − ∞ − ∞ * NaN − F − ∞ − F DEST DEST ± F or ± 0 + ∞ NaN − 0 − ∞ SRC − 0 ± 0 SRC + ∞ NaN DEST + 0 − ∞ SRC ± 0 + 0 SRC + ∞ NaN + F − ∞ ± F or ± 0 DEST DEST + F + ∞ NaN + ∞ * + ∞ + ∞ + ∞ + ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=8 rowspan=8><b>DEST − ∞− F − 0 + 0 + F NaN + ∞ *NaN − ∞− ∞− ∞− ∞ − ∞− ∞ − F or − I − ∞− FSRC SRC ± F or ± 0 NaN + ∞ SRC −0 DEST − 0 ± 0DEST NaN − ∞ + ∞ + 0 DEST ± 0 + 0DEST NaN − ∞ + ∞ + F or + I − ∞± F or ± 0SRC SRC + F NaN + ∞ * NaN + ∞ + ∞+ ∞+ ∞+ ∞+ ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
-		<td>− F</td>
-		<td>SRC</td>
+		<td></td>
+		<td></td>
 		<td>SRC</td>
 		<td>± F or ± 0</td>
 		<td>+ ∞</td>
@@ -108,33 +109,33 @@ Table 3-18.  FADD/FADDP/FIADD Results
 	<tr>
 		<td>DEST</td>
 		<td>− 0</td>
-		<td>± 0</td>
-		<td>DEST</td>
+		<td>± 0DEST</td>
+		<td></td>
 		<td>+ ∞</td>
 		<td colspan=2>NaN</td>
 	</tr>
 	<tr>
 		<td>DEST</td>
 		<td>± 0</td>
-		<td>+ 0</td>
-		<td>DEST</td>
+		<td>+ 0DEST</td>
+		<td></td>
 		<td>+ ∞</td>
 		<td colspan=2>NaN</td>
 	</tr>
 	<tr>
-		<td>± F or ± 0</td>
-		<td>SRC</td>
+		<td></td>
+		<td></td>
 		<td>SRC</td>
 		<td>+ F</td>
 		<td>+ ∞</td>
 		<td colspan=2>NaN</td>
 	</tr>
 	<tr>
-		<td>+ ∞</td>
-		<td>+ ∞</td>
-		<td>+ ∞</td>
-		<td>+ ∞</td>
-		<td>+ ∞</td>
+		<td>+ ∞+ ∞+ ∞+ ∞+ ∞</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
 		<td colspan=2>NaN</td>
 	</tr>
 	<tr>
@@ -149,7 +150,7 @@ Table 3-18.  FADD/FADDP/FIADD Results
 
 NOTES:
 F Means finite floating-point value.
-I Means integer.
+IMeans integer.
 \* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
@@ -163,8 +164,8 @@ IF Instruction = FIADD
     ELSE (* Source operand is floating-point value *)
         DEST ← DEST + SRC;
 FI;
-IF Instruction = FADDP 
-    THEN 
+IF Instruction = FADDP
+    THEN
         PopRegisterStack;
 FI;
 ```
@@ -193,6 +194,7 @@ Result is too large for destination format.
 Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register contains a NULL segment selector.
@@ -257,5 +259,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

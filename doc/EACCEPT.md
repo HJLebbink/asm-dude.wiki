@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EACCEPT</b> — Accept Changes to an EPC Page
 <table>
 	<tr>
@@ -37,12 +37,12 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
-This leaf function accepts changes to a page in the running enclave by verifying that the security attributes specified
- in the SECINFO match the security attributes of the page in the EPCM. This instruction leaf can only be
+
+This leaf function accepts changes to a page in the running enclave by verifying that the security attributes specified in the SECINFO match the security attributes of the page in the EPCM. This instruction leaf can only be
 executed when inside the enclave.
 
-RBX contains the effective address of a SECINFO structure while RCX contains the effective address of an EPC
-page. The table below provides additional information on the memory parameter of the EACCEPT leaf function.
+RBX contains the effective address of a SECINFO structure while RCX contains the effective address of an EPC page.
+The table below provides additional information on the memory parameter of the EACCEPT leaf function.
 
 EACCEPT Memory Parameter Semantics
 <table>
@@ -84,10 +84,10 @@ EACCEPT Faulting Conditions
 
 The error codes are:
 
-Table 40-54.  EACCEPT Return Value in RAX
+Table 41-50. EACCEPT Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -104,39 +104,36 @@ Table 40-54.  EACCEPT Return Value in RAX
 	</tr>
 </table>
 
-Vol. 3D 40-85
-SGX INSTRUCTION REFERENCES
+41-74 Vol. 3D
+INTEL® SGX INSTRUCTION REFERENCES
 
 Concurrency Restrictions
 
-Table 40-55.  Base Concurrency Restrictions of EACCEPT
+Table 41-51.  Base Concurrency Restrictions of EACCEPT
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td rowspan=2>EACCEPT</td>
 		<td>Target [DS:RCX]</td>
 		<td>Shared</td>
 		<td>#GP</td>
-		<td></td>
 	</tr>
 	<tr>
 		<td>SECINFO [DS:RBX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-56.  Additional Concurrency Restrictions of EACCEPT
+Table 41-52.  Additional Concurrency Restrictions of EACCEPT
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -146,7 +143,7 @@ Table 40-56.  Additional Concurrency Restrictions of EACCEPT
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -182,7 +179,9 @@ Table 40-56.  Additional Concurrency Restrictions of EACCEPT
 
 
 #### Temp Variables in EACCEPT Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -204,47 +203,68 @@ Table 40-56.  Additional Concurrency Restrictions of EACCEPT
 	</tr>
 </table>
 
+```java
 IF (DS:RBX is not 64Byte Aligned)
     THEN #GP(0); FI;
-IF (DS:RBX is not within CR_ELRANGE) 
+IF (DS:RBX is not within CR_ELRANGE)
     THEN #GP(0); FI;
-IF (DS:RBX does not resolve within an EPC) 
+IF (DS:RBX does not resolve within an EPC)
     THEN #PF(DS:RBX); FI;
-IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:RBX &~FFFH).PENDING ≠ 0) or 
-    (EPCM(DS:RBX &~FFFH).MODIFIED ≠ 0) or (EPCM(DS:RBX &~FFFH).BLOCKED ≠ 0) or 
+IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:RBX &~FFFH).PENDING ≠ 0) or
+    (EPCM(DS:RBX &~FFFH).MODIFIED ≠ 0) or (EPCM(DS:RBX &~FFFH).BLOCKED ≠ 0) or
     (EPCM(DS:RBX &~FFFH).PT ≠ PT_REG) or (EPCM(DS:RBX &~FFFH).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RBX &~FFFH).ENCLAVEADDRESS ≠ (DS:RBX & FFFH)) )
     THEN #PF(DS:RBX); FI;
 (* Copy 64 bytes of contents *)
-SCRATCH_SECINFO ← DS:RBX; 
+SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
 IF (SCRATCH_SECINFO reserved fields are not zero )
     THEN #GP(0); FI;
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
-40-86 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
-IF (DS:RCX is not within CR_ELRANGE) 
+                            Vol. 3D 41-75
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
+IF (DS:RCX is not within CR_ELRANGE)
     THEN #GP(0); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
-(* Check that the combination of requested PT, PENDING and MODIFIED is legal *)
-IF (NOT (((SCRATCH_SECINFO.FLAGS.PT is PT_REG) and
-    ((SCRATCH_SECINFO.FLAGS.PR is 1) or 
-    (SCRATCH_SECINFO.FLAGS.PENDING is 1)) and
-    (SCRATCH_SECINFO.FLAGS.MODIFIED is 0)) or
-    ((SCRATCH_SECINFO.FLAGS.PT is PT_TCS or PT_TRIM) and
-    (SCRATCH_SECINFO.FLAGS.PR is 0) and
-    (SCRATCH_SECINFO.FLAGS.PENDING is 0) and 
-    (SCRATCH_SECINFO.FLAGS.MODIFIED is 1) )))
-        THEN #GP(0); FI
+(* Check that the combination of requested PT, PENDING, and MODIFIED is legal *)
+IF (CPUID.12H.01H:EAX[6] = 0 )
+    THEN
+        IF (NOT (((SCRATCH_SECINFO.FLAGS.PT is PT_REG) and
+        ((SCRATCH_SECINFO.FLAGS.PR is 1) or
+        (SCRATCH_SECINFO.FLAGS.PENDING is 1)) and
+        (SCRATCH_SECINFO.FLAGS.MODIFIED is 0)) or
+        ((SCRATCH_SECINFO.FLAGS.PT is PT_TCS or PT_TRIM) and
+        (SCRATCH_SECINFO.FLAGS.PR is 0) and
+        (SCRATCH_SECINFO.FLAGS.PENDING is 0) and
+        (SCRATCH_SECINFO.FLAGS.MODIFIED is 1) )))
+            THEN #GP(0); FI
+    ELSE
+        IF (NOT (((SCRATCH_SECINFO.FLAGS.PT is PT_REG) AND
+        ((SCRATCH_SECINFO.FLAGS.PR is 1) OR
+        (SCRATCH_SECINFO.FLAGS.PENDING is 1)) AND
+        (SCRATCH_SECINFO.FLAGS.MODIFIED is 0)) OR
+        ((SCRATCH_SECINFO.FLAGS.PT is PT_TCS OR PT_TRIM) AND
+        (SCRATCH_SECINFO.FLAGS.PENDING is 0) AND
+        (SCRATCH_SECINFO.FLAGS.MODIFIED is 1) AND
+        (SCRATCH_SECINFO.FLAGS.PR is 0)) OR
+        ((SCRATCH_SECINFO.FLAGS.PT is PT_SS_FIRST or PT_SS_REST) AND
+        (SCRATCH_SECINFO.FLAGS.PENDING is 1) AND
+        (SCRATCH_SECINFO.FLAGS.MODIFIED is 0) AND
+        (SCRATCH_SECINFO.FLAGS.PR is 0))))
+            THEN #GP(0); FI;
+    FI;
 (* Check security attributes of the destination EPC page *)
-If ( (EPCM(DS:RCX).VALID is 0) or (EPCM(DS:RCX).BLOCKED is not 0) or
-    ((EPCM(DS:RCX).PT is not PT_REG) and (EPCM(DS:RCX).PT is not PT_TCS) and (EPCM(DS:RCX).PT is not PT_TRIM)) or
+IF ( (EPCM(DS:RCX).VALID is 0) or (EPCM(DS:RCX).BLOCKED is not 0) or
+    ((EPCM(DS:RCX).PT is not PT_REG) and (EPCM(DS:RCX).PT is not PT_TCS) and (EPCM(DS:RCX).PT is not PT_TRIM)
+    and (EPCM(DS:RCX).PT is not PT_SS_FIRST) and (EPCM(DS:RCX).PT is not PT_SS_REST)) or
     (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS))
     THEN #PF((DS:RCX); FI;
 (* Check the destination EPC page for concurrency *)
-IF ( EPC page in use ) 
+IF ( EPC page in use )
     THEN #GP(0); FI;
 (* Re-Check security attributes of the destination EPC page *)
 IF ( (EPCM(DS:RCX).VALID is 0) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) )
@@ -254,6 +274,10 @@ IF ( (EPCM(DS:RCX).ENCLAVEADDRESS ≠ DS:RCX) or (EPCM(DS:RCX).PENDING ≠ SCRAT
     (EPCM(DS:RCX).MODIFIED ≠ SCRATCH_SECINFO.FLAGS.MODIFIED) or (EPCM(DS:RCX).R ≠ SCRATCH_SECINFO.FLAGS.R) or
     (EPCM(DS:RCX).W ≠ SCRATCH_SECINFO.FLAGS.W) or (EPCM(DS:RCX).X ≠ SCRATCH_SECINFO.FLAGS.X) or
     (EPCM(DS:RCX).PT ≠ SCRATCH_SECINFO.FLAGS.PT) )
+    41-76 Vol. 3D
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
     THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_PAGE_ATTRIBUTES_MISMATCH;
@@ -269,18 +293,18 @@ FI;
 (* Get pointer to the SECS to which the EPC page belongs *)
 TMP_SECS = << Obtain physical address of SECS through EPCM(DS:RCX)>>
 (* For TCS pages, perform additional checks *)
-IF (SCRATCH_SECINFO.FLAGS.PT = PT_TCS) 
+IF (SCRATCH_SECINFO.FLAGS.PT = PT_TCS)
     THEN
-                            Vol. 3D 40-87
-SGX INSTRUCTION REFERENCES
         IF (DS:RCX.RESERVED ≠ 0) #GP(0); FI;
+    (* Check that TCS.FLAGS.DBGOPTIN, TCS stack, and TCS status are correctly initialized *)
+    (* check that TCS.PREVSSP is 0 *)
+IF ( ((DS:RCX).FLAGS.DBGOPTIN is not 0) or ((DS:RCX).CSSA ≥ (DS:RCX).NSSA) or ((DS:RCX).AEP is not 0) or ((DS:RCX).STATE is not 0) or
+((CPUID.07H.00H:ECX.CET_SS = 1) AND ((DS:RCX).PREVSSP != 0)))
+        THEN #GP(0); FI;
+    (* Check consistency of FS & GS Limit *)
+    IF ( (TMP_SECS.ATTRIBUTES.MODE64BIT is 0) and ((DS:RCX.FSLIMIT & FFFH ≠ FFFH) or (DS:RCX.GSLIMIT & FFFH ≠ FFFH)) )
+        THEN #GP(0); FI;
 FI;
-(* Check that TCS.FLAGS.DBGOPTIN, TCS stack, and TCS status are correctly initialized *)
-IF ( ((DS:RCX).FLAGS.DBGOPTIN is not 0) or ((DS:RCX).CSSA ≥ (DS:RCX).NSSA) or ((DS:RCX).AEP is not 0) or ((DS:RCX).STATE is not 0))
-    THEN #GP(0); FI;
-(* Check consistency of FS & GS Limit *)
-IF ( (TMP_SECS.ATTRIBUTES.MODE64BIT is 0) and ((DS:RCX.FSLIMIT & FFFH ≠ FFFH) or (DS:RCX.GSLIMIT & FFFH ≠ FFFH)) )
-    THEN #GP(0); FI;
 (* Clear PENDING/MODIFIED flags to mark accept operation complete *)
 EPCM(DS:RCX).PENDING ← 0;
 EPCM(DS:RCX).MODIFIED ← 0;
@@ -292,11 +316,16 @@ DONE:
 RFLAGS.CF,PF,AF,OF,SF ← 0;
 ```
 ### Flags Affected
+
 Sets ZF if page cannot be accepted, otherwise cleared. Clears CF, PF, AF, OF, SF
+
+Vol. 3D 41-77
+INTEL® SGX INSTRUCTION REFERENCES
 
 ### Protected Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand effective address is outside the DS segment limit.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
@@ -308,6 +337,7 @@ If EPC page has incorrect page type or security attributes.
 ### 64-Bit Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand is non-canonical form.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
@@ -316,8 +346,7 @@ If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 If EPC page has incorrect page type or security attributes.
 
-40-88 Vol. 3D
+41-78 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

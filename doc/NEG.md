@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,18 +10,10 @@
 	</tr>
 	<tr>
 		<td>F6 /3</td>
-		<td>NEG r/m8</td>
+		<td>NEG r/m8<sup>1</sup></td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Two's complement negate r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + F6 /3</td>
-		<td>NEG r/m8*</td>
-		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Two's complement negate r/m8.</td>
 	</tr>
 	<tr>
@@ -50,7 +42,8 @@
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -64,14 +57,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r, w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Replaces the value of operand (the destination operand) with its two's complement. (This operation is equivalent
 to subtracting the operand from 0.) The destination operand is located in a general-purpose register or a memory
 location.
@@ -85,9 +79,9 @@ the summary chart at the beginning of this section for encoding data and limits.
 ### Operation
 
 ```java
-IF DEST = 0 
+IF DEST = 0
     THEN CF ← 0;
-    ELSE CF ← 1; 
+    ELSE CF ← 1;
 FI;
 DEST ← [– (DEST)]
 ```
@@ -113,6 +107,7 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
 ### Real-Address Mode Exceptions
+
 <p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS
@@ -152,5 +147,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

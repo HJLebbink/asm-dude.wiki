@@ -28,15 +28,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Sets the AC flag bit in EFLAGS register. This may enable alignment checking of user-mode data accesses. This
 allows explicit supervisor-mode data accesses to user-mode pages even if the SMAP bit is set in the CR4 register.
 
@@ -57,13 +58,13 @@ AC set. Other flags are unaffected.
 <p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
-If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
+If CPUID.07H.00H:EBX.SMAP[20] = 0.
 
 ### Real-Address Mode Exceptions
 
 <p>#UD
 If the LOCK prefix is used.
-If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
+If CPUID.07H.00H:EBX.SMAP[20] = 0.
 
 ### Virtual-8086 Mode Exceptions
 
@@ -75,15 +76,14 @@ The STAC instruction is not recognized in virtual-8086 mode.
 <p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
-If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
+If CPUID.07H.00H:EBX.SMAP[20] = 0.
 
 ### 64-Bit Mode Exceptions
 
 <p>#UD
 If the LOCK prefix is used.
 If the CPL > 0.
-If CPUID.(EAX=07H, ECX=0H):EBX.SMAP[bit 20] = 0.
+If CPUID.07H.00H:EBX.SMAP[20] = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

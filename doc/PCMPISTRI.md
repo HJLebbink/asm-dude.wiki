@@ -1,4 +1,4 @@
-<b>PCMPISTRI</b> —  Packed Compare Implicit Length Strings, Return Index
+<b>PCMPISTRI</b> — Packed Compare Implicit Length Strings, Return Index
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -38,13 +38,14 @@
 		<td>ModRM:reg (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The instruction compares data from two strings based on the encoded value in the Imm8 Control Byte (see Section
+
+The instruction compares data from two strings based on the encoded value in the imm8 control byte (see Section
 4.1, “Imm8 Control Byte Operation for PCMPESTRI / PCMPESTRM / PCMPISTRI / PCMPISTRM”), and generates an
 index stored to ECX.
 
@@ -53,27 +54,27 @@ contains the data elements of the string (byte or word data). Each input byte/wo
 valid/invalid tag. A byte/word is considered valid only if it has a lower index than the least significant null
 byte/word. (The least significant null byte/word is also considered invalid.)
 
-The comparison and aggregation operations are performed according to the encoded value of Imm8 bit fields (see
+The comparison and aggregation operations are performed according to the encoded value of imm8 bit fields (see
 Section 4.1). The index of the first (or last, according to imm8[6]) set bit of IntRes2 is returned in ECX. If no bits
 are set in IntRes2, ECX is set to 16 (8).
 
-Note that the Arithmetic Flags are written in a non-standard manner in order to supply the most relevant information:
+Note that the Arithmetic Flags are written in a non-standard manner in order to supply the most relevant informa-tion:
 
-* CFlag – Reset if IntRes2 is equal to zero, set otherwise
-* ZFlag – Set if any byte/word of xmm2/mem128 is null, reset otherwise
-* SFlag – Set if any byte/word of xmm1 is null, reset otherwise
-* OFlag – IntRes2[0]
-* AFlag – Reset
-* PFlag – Reset
+CFlag – Reset if IntRes2 is equal to zero, set otherwise
+ZFlag – Set if any byte/word of xmm2/mem128 is null, reset otherwise
+SFlag – Set if any byte/word of xmm1 is null, reset otherwise
+OFlag –IntRes2[0]
+AFlag – Reset
+PFlag – Reset
 
 Note: In VEX.128 encoded version, VEX.vvvv is reserved and must be 1111b, VEX.L must be 0, otherwise the
 instruction will \#UD.
 
-### Effective Operand Size
+Effective Operand Size
 <table>
 	<tr>
 		<td><b>Operating mode/size</b></td>
-		<td><b>Operand1</b></td>
+		<td><b>Operand 1</b></td>
 		<td><b>Operand 2</b></td>
 		<td><b>Result</b></td>
 	</tr>
@@ -97,34 +98,28 @@ instruction will \#UD.
 	</tr>
 </table>
 
-### Intel C/C++ Compiler Intrinsic Equivalent For Returning Index
-```c
-int     _mm_cmpistri (__m128i a, __m128i b, const int mode);
-```
-### Intel C/C++ Compiler Intrinsics For Reading EFlag Results
-```c
-int     _mm_cmpistra (__m128i a, __m128i b, const int mode);
+Intel C/C++ Compiler Intrinsic Equivalent For Returning Index
 
-int     _mm_cmpistrc (__m128i a, __m128i b, const int mode);
+int _mm_cmpistri (__m128i a, __m128i b, const int mode);
+Intel C/C++ Compiler Intrinsics For Reading EFlag Results
 
-int     _mm_cmpistro (__m128i a, __m128i b, const int mode);
+int _mm_cmpistra (__m128i a, __m128i b, const int mode);
+int _mm_cmpistrc (__m128i a, __m128i b, const int mode);
+int _mm_cmpistro (__m128i a, __m128i b, const int mode);
+int _mm_cmpistrs (__m128i a, __m128i b, const int mode);
+int _mm_cmpistrz (__m128i a, __m128i b, const int mode);
 
-int     _mm_cmpistrs (__m128i a, __m128i b, const int mode);
-
-int     _mm_cmpistrz (__m128i a, __m128i b, const int mode);
-```
 ### SIMD Floating-Point Exceptions
 
 None.
 
 ### Other Exceptions
 
-See Exceptions Type 4; additionally, this instruction does not cause <p>#GP if the memory operand is not aligned to 16
-Byte boundary, and
+See Table 2-21, “Type 4 Class Exception Conditions,” additionally, this instruction does not cause <p>#GP if the
+memory operand is not aligned to 16 Byte boundary, and:
 <p>#UD
 If VEX.L = 1.
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

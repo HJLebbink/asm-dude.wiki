@@ -18,12 +18,13 @@
 
 
 ### Description
-Loads the complete x87 FPU operating environment from memory into the FPU registers. The source operand spec-
-ifies the first byte of the operating-environment data in memory. This data is typically written to the specified
+
+Loads the complete x87 FPU operating environment from memory into the FPU registers. The source operand specifies the first byte of the operating-environment data in memory. This data is typically written to the specified
 memory location by a FSTENV or FNSTENV instruction.
 
 The FPU operating environment consists of the FPU control word, status word, tag word, instruction pointer, data
-pointer, and last opcode. Figures 8-9 through 8-12 in the Intel® 64 and IA-32 Architectures Software Developer’s
+®
+pointer, and last opcode. Figures 8-9 through 8-12 in the Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 1, show the layout in memory of the loaded environment, depending on the operating mode of the
 processor (protected or real) and the current operand-size attribute (16-bit or 32-bit). In virtual-8086 mode, the
 real mode layouts are used.
@@ -33,9 +34,10 @@ instruction.
 
 If one or more unmasked exception flags are set in the new FPU status word, a floating-point exception will be
 generated upon execution of the next floating-point instruction (except for the no-wait floating-point instructions,
-see the section titled “Software Exception Handling” in Chapter 8 of the Intel® 64 and IA-32 Architectures Soft-
-ware Developer’s Manual, Volume 1). To avoid generating exceptions when loading a new environment, clear all
-the exception flags in the FPU status word that is being loaded.
+®
+see the section titled “Software Exception Handling” in Chapter 8 of the Intel 64 and IA-32 Architectures Software
+Developer’s Manual, Volume 1). To avoid generating exceptions when loading a new environment, clear all the
+exception flags in the FPU status word that is being loaded.
 
 If a page or limit fault occurs during the execution of this instruction, the state of the x87 FPU registers as seen by
 the fault handler may be different than the state being loaded from memory. In such situations, the fault handler
@@ -64,6 +66,7 @@ None; however, if an unmasked exception is loaded in the status word, it is gene
 “waiting” floating-point instruction.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -129,5 +132,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

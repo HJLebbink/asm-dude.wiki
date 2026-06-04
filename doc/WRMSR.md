@@ -30,15 +30,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Writes the contents of registers EDX:EAX into the 64-bit model specific register (MSR) specified in the ECX register.
 (On processors that support the Intel 64 architecture, the high-order 32 bits of RCX are ignored.) The contents of
 the EDX register are copied to high-order 32 bits of the selected MSR and the contents of the EAX register are
@@ -51,22 +52,23 @@ exception \#GP(0) is generated. Specifying a reserved or unimplemented MSR addre
 general protection exception. The processor will also generate a general protection exception if software attempts
 to write to bits in a reserved MSR.
 
-When the WRMSR instruction is used to write to an MTRR, the TLBs are invalidated. This includes global entries (see
-“Translation Lookaside Buffers (TLBs)” in Chapter 3 of the Intel® 64 and IA-32 Architectures Software Developer’s
-Manual, Volume 3A).
+When the WRMSR instruction is used to write to an MTRR, the TLBs are invalidated. This includes global entries
+®
+(see Section 5.10.2, “Translation Lookaside Buffers (TLBs)” of the Intel 64 and IA-32 Architectures Software
+Developer’s Manual, Volume 3A).
 
 MSRs control functions for testability, execution tracing, performance-monitoring and machine check errors.
-Chapter 2, “Model-Specific Registers (MSRs)” of the Intel® 64 and IA-32 Architectures Software Developer’s
+®
+Chapter 2, “Model-Specific Registers (MSRs),” of the Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 4, lists all MSRs that can be written with this instruction and their addresses. Note that each
 processor family has its own set of MSRs.
+®
+The WRMSR instruction is a serializing instruction (see “Serializing Instructions” in Chapter 9 of the Intel 64 and
 
-The WRMSR instruction is a serializing instruction (see “Serializing Instructions” in Chapter 8 of the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 3A). Note that WRMSR to the IA32_TSC_DEADLINE
-MSR (MSR index 6E0H) and the X2APIC MSRs (MSR indices 802H to 83FH) are not serializing.
+(MSR index 6E0H) and the X2APIC MSRs (MSR indices 802H to 83FH) are not serializing.
+
 The CPUID instruction should be used to determine whether MSRs are supported (CPUID.01H:EDX[5] = 1) before
 using this instruction.
-
-### IA-32 Architecture Compatibility
 
 The MSRs and the ability to read them with the WRMSR instruction were introduced into the IA-32 architecture with
 the Pentium processor. Execution of this instruction by an IA-32 processor earlier than the Pentium processor
@@ -82,13 +84,13 @@ MSR[ECX] ← EDX:EAX;
 None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the current privilege level is not 0.
 If the value in ECX specifies a reserved or unimplemented MSR address.
 If the value in EDX:EAX sets bits that are reserved in the MSR specified by ECX.
 If the source register contains a non-canonical address and ECX specifies one of the following
-MSRs: IA32_DS_AREA, IA32_FS_BASE, IA32_GS_BASE, IA32_KERNEL_GS_BASE,
-IA32_LSTAR, IA32_SYSENTER_EIP, IA32_SYSENTER_ESP.
+MSRs: IA32_DS_AREA, IA32_FS_BASE, IA32_GS_BASE, IA32_KERNEL_GS_BASE, IA32_L-STAR, IA32_SYSENTER_EIP, IA32_SYSENTER_ESP.
 <p>#UD
 If the LOCK prefix is used.
 
@@ -98,8 +100,7 @@ If the LOCK prefix is used.
 If the value in ECX specifies a reserved or unimplemented MSR address.
 If the value in EDX:EAX sets bits that are reserved in the MSR specified by ECX.
 If the source register contains a non-canonical address and ECX specifies one of the following
-MSRs: IA32_DS_AREA, IA32_FS_BASE, IA32_GS_BASE, IA32_KERNEL_GS_BASE,
-IA32_LSTAR, IA32_SYSENTER_EIP, IA32_SYSENTER_ESP.
+MSRs: IA32_DS_AREA, IA32_FS_BASE, IA32_GS_BASE, IA32_KERNEL_GS_BASE, IA32_L-STAR, IA32_SYSENTER_EIP, IA32_SYSENTER_ESP.
 <p>#UD
 If the LOCK prefix is used.
 
@@ -117,5 +118,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

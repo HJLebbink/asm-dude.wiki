@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EMODPE</b> — Extend an EPC Page Permissions
 <table>
 	<tr>
@@ -36,6 +36,7 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function extends the access rights associated with an existing EPC page in the running enclave. THE RWX
 bits of the SECINFO parameter are treated as a permissions mask; supplying a value that does not extend the page
 permissions will have no effect. This instruction leaf can only be executed when inside the enclave.
@@ -79,34 +80,31 @@ EMODPE Faulting Conditions
 
 Concurrency Restrictions
 
-Table 40-68.  Base Concurrency Restrictions of EMODPE
+Table 41-66.  Base Concurrency Restrictions of EMODPE
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td rowspan=2>EMODPE</td>
 		<td>Target [DS:RCX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 	<tr>
 		<td>SECINFO [DS:RBX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-69.  Additional Concurrency Restrictions of EMODPE
+Table 41-67.  Additional Concurrency Restrictions of EMODPE
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -116,7 +114,7 @@ Table 40-69.  Additional Concurrency Restrictions of EMODPE
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -147,14 +145,16 @@ Table 40-69.  Additional Concurrency Restrictions of EMODPE
 	</tr>
 </table>
 
-Vol. 3D 40-113
-SGX INSTRUCTION REFERENCES
+Vol. 3D 41-109
+INTEL® SGX INSTRUCTION REFERENCES
 
 ### Operation
 
 
 #### Temp Variables in EMODPE Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -170,15 +170,16 @@ SGX INSTRUCTION REFERENCES
 	</tr>
 </table>
 
+```java
 IF (DS:RBX is not 64Byte Aligned)
     THEN #GP(0); FI;
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
 IF ((DS:RBX is not within CR_ELRANGE) or (DS:RCX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
-IF (DS:RBX does not resolve within an EPC) 
+IF (DS:RBX does not resolve within an EPC)
     THEN #PF(DS:RBX); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 IF ( (EPCM(DS:RBX).VALID = 0) or (EPCM(DS:RBX).R = 0) or (EPCM(DS:RBX).PENDING ≠ 0) or (EPCM(DS:RBX).MODIFIED ≠ 0) or
     (EPCM(DS:RBX).BLOCKED ≠ 0) or (EPCM(DS:RBX).PT ≠ PT_REG) or (EPCM(DS:RBX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
@@ -186,36 +187,40 @@ IF ( (EPCM(DS:RBX).VALID = 0) or (EPCM(DS:RBX).R = 0) or (EPCM(DS:RBX).PENDING �
     THEN #PF(DS:RBX); FI;
 SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
-IF (SCRATCH_SECINFO reserved fields are not zero ) 
+IF (SCRATCH_SECINFO reserved fields are not zero )
     THEN #GP(0); FI;
 (* Check security attributes of the EPC page *)
-IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 0) or (EPCM(DS:RCX).MODIFIED ≠ 0) or 
+IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 0) or (EPCM(DS:RCX).MODIFIED ≠ 0) or
     (EPCM(DS:RCX).BLOCKED ≠ 0) or (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) )
     THEN #PF(DS:RCX); FI;
 (* Check the EPC page for concurrency *)
-IF (EPC page in use by another SGX2 instruction) 
+IF (EPC page in use by another SGX2 instruction)
     THEN #GP(0); FI;
 (* Re-Check security attributes of the EPC page *)
-IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 0) or (EPCM(DS:RCX).MODIFIED ≠ 0) or 
+IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 0) or (EPCM(DS:RCX).MODIFIED ≠ 0) or
     (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RCX).ENCLAVEADDRESS ≠ DS:RCX))
     THEN #PF(DS:RCX); FI;
 (* Check for misconfigured SECINFO flags*)
-IF ( (EPCM(DS:RCX).R = 0) and (SCRATCH_SECINFO.FLAGS.R = 0) and (SCRATCH_SECINFO.FLAGS.W ≠ 0) ) 
+IF ( (EPCM(DS:RCX).R = 0) and (SCRATCH_SECINFO.FLAGS.R = 0) and (SCRATCH_SECINFO.FLAGS.W ≠ 0) )
     THEN #GP(0); FI;
-40-114 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
+    41-110 Vol.
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 (* Update EPCM permissions *)
 EPCM(DS:RCX).R ← EPCM(DS:RCX).R | SCRATCH_SECINFO.FLAGS.R;
 EPCM(DS:RCX).W ← EPCM(DS:RCX).W | SCRATCH_SECINFO.FLAGS.W;
 EPCM(DS:RCX).X ← EPCM(DS:RCX).X | SCRATCH_SECINFO.FLAGS.X;
 ```
 ### Flags Affected
+
 None
 
 ### Protected Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand effective address is outside the DS segment limit.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
@@ -225,14 +230,14 @@ If a page fault occurs in accessing memory operands.
 ### 64-Bit Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand is non-canonical form.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
 <p>#PF(error code)
 If a page fault occurs in accessing memory operands.
 
-Vol. 3D 40-115
+Vol. 3D 41-111
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

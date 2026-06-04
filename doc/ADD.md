@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 05 id</td>
-		<td>ADD RAX, imm32</td>
+		<td>ADD RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,19 +42,11 @@
 	</tr>
 	<tr>
 		<td>80 /0 ib</td>
-		<td>ADD r/m8, imm8</td>
+		<td>ADD r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add imm8 to r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 80 /0 ib</td>
-		<td>ADD r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Add sign-extended imm8 to r/m8.</td>
 	</tr>
 	<tr>
 		<td>81 /0 iw</td>
@@ -98,7 +90,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 83 /0 ib</td>
-		<td>ADD r/m64, imm8</td>
+		<td>ADD r/m64, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -106,18 +98,10 @@
 	</tr>
 	<tr>
 		<td>00 /r</td>
-		<td>ADD r/m8, r8</td>
+		<td>ADD r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Add r8 to r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 00 /r</td>
-		<td>ADD r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Add r8 to r/m8.</td>
 	</tr>
 	<tr>
@@ -138,7 +122,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 01 /r</td>
-		<td>ADD r/m64, r64</td>
+		<td>ADD r/m64, r64<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -146,47 +130,40 @@
 	</tr>
 	<tr>
 		<td>02 /r</td>
-		<td>ADD r8, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>ADD r8, r/m8<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Add r/m8 to r8.</td>
-	</tr>
-	<tr>
-		<td>REX + 02 /r</td>
-		<td>ADD r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>N.E.</td>
+		<td>Valid</td>
 		<td>Add r/m8 to r8.</td>
 	</tr>
 	<tr>
 		<td>03 /r</td>
 		<td>ADD r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add r/m16 to r16.</td>
 	</tr>
 	<tr>
 		<td>03 /r</td>
 		<td>ADD r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add r/m32 to r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 03 /r</td>
 		<td>ADD r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Add r/m64 to r64.</td>
 	</tr>
 </table>
 
-\*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -201,45 +178,45 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>I</td>
 		<td>AL/AX/EAX/RAX</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adds the destination operand (first operand) and the source operand (second operand) and then stores the result
 in the destination operand. The destination operand can be a register or a memory location; the source operand
 can be an immediate, a register, or a memory location. (However, two memory operands cannot be used in one
 instruction.) When an immediate value is used as an operand, it is sign-extended to the length of the destination
 operand format.
 
-The ADD instruction performs integer addition. It evaluates the result for both signed and unsigned integer operands
- and sets the CF and OF flags to indicate a carry (overflow) in the signed or unsigned result, respectively. The
+The ADD instruction performs integer addition. It evaluates the result for both signed and unsigned integer operands and sets the OF and CF flags to indicate a carry (overflow) in the signed or unsigned result, respectively. The
 SF flag indicates the sign of the signed result.
-This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 
+This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
 the summary chart at the beginning of this section for encoding data and limits.
@@ -311,5 +288,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

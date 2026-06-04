@@ -72,20 +72,21 @@
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Selects the bit in a bit string (specified with the first operand, called the bit base) at the bit-position designated by
 the bit offset operand (second operand), stores the value of the bit in the CF flag, and complements the selected
 bit in the bit string. The bit base operand can be a register or a memory location; the bit offset operand can be a
@@ -101,15 +102,15 @@ referenced by the offset operand depends on the operand size.
 
 See also: Bit(BitBase, BitOffset) on page 3-11.
 
-Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination
-with the displacement field of the memory operand. See “BT—Bit Test” in this chapter for more information on
+Some assemblers support immediate bit offsets larger than 31 by using the immediate bit offset field in combination with the displacement field of the memory operand. See “BT—Bit Test” in this chapter for more information on
 this addressing mechanism.
 
 This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
-access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
-the summary chart at the beginning of this section for encoding data and limits.
+In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.B permits
+access to additional registers (R8-R15) for the bit base. Using a REX prefix in the form of REX.R permits access to
+
+64 bits. See the summary chart at the beginning of this section for encoding data and limits.
 
 ### Operation
 
@@ -123,6 +124,7 @@ The CF flag contains the value of the selected bit before it is complemented. Th
 AF, and PF flags are undefined.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the destination operand points to a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -178,5 +180,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

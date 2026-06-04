@@ -1,4 +1,4 @@
-<b>BLENDVPD</b> —  Variable Blend Packed Double Precision Floating-Point Values
+<b>BLENDVPD</b> — Variable Blend Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,25 +8,25 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F 38 15 /r BLENDVPD xmm1, xmm2/m128, XMM_ZERO</td>
+		<td>66 0F 38 15 /r BLENDVPD xmm1, xmm2/m128, <XMM0></td>
 		<td>RM0</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
-		<td>Select packed DP FP values from xmm1 and xmm2 from mask specified in XMM0 and store the values in xmm1.</td>
+		<td>Select packed double precision floating-point values from xmm1 and xmm2 from mask specified in XMM0 and store the values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F3A.W0 4B /r /is4 VBLENDVPD xmm1, xmm2, xmm3/m128, xmm4</td>
+		<td>VEX.128.66.0F3A.W0 4B /r /is4 VBLENDVPD xmm1, xmm2, xmm3/m128, xmm4</td>
 		<td>RVMR</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally copy double-precision floating-point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the mask operand, xmm4.</td>
+		<td>Conditionally copy double precision floating-point values from xmm2 or xmm3/m128 to xmm1, based on mask bits in the mask operand, xmm4.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.W0 4B /r /is4 VBLENDVPD ymm1, ymm2, ymm3/m256, ymm4</td>
+		<td>VEX.256.66.0F3A.W0 4B /r /is4 VBLENDVPD ymm1, ymm2, ymm3/m256, ymm4</td>
 		<td>RVMR</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally copy double-precision floating-point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the mask operand, ymm4.</td>
+		<td>Conditionally copy double precision floating-point values from ymm2 or ymm3/m256 to ymm1, based on mask bits in the mask operand, ymm4.</td>
 	</tr>
 </table>
 
@@ -45,7 +45,7 @@
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>implicit XMM0</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVMR</td>
@@ -58,7 +58,8 @@
 
 
 ### Description
-Conditionally copy each quadword data element of double-precision floating-point value from the second source
+
+Conditionally copy each quadword data element of double precision floating-point value from the second source
 operand and the first source operand depending on mask bits defined in the mask register operand. The mask bits
 are the most significant bit in each quadword element of the mask register.
 
@@ -92,25 +93,26 @@ mask and do not support non-destructive destination operation.
 ### Operation
 
 
-#### BLENDVPD (128-bit Legacy SSE version)
+#### BLENDVPD (128-bit Legacy SSE Version)
+
 ```java
 MASK ← XMM0
 IF (MASK[63] = 0) THEN DEST[63:0] ← DEST[63:0]
         ELSE DEST [63:0] ← SRC[63:0] FI
 IF (MASK[127] = 0) THEN DEST[127:64] ← DEST[127:64]
         ELSE DEST [127:64] ← SRC[127:64] FI
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VBLENDVPD (VEX.128 encoded version)
+#### VBLENDVPD (VEX.128 Encoded Version)
+
 ```java
 MASK ← SRC3
 IF (MASK[63] = 0) THEN DEST[63:0] ← SRC1[63:0]
         ELSE DEST [63:0] ← SRC2[63:0] FI
 IF (MASK[127] = 0) THEN DEST[127:64] ← SRC1[127:64]
         ELSE DEST [127:64] ← SRC2[127:64] FI
-DEST[MAXVL-1:128] ← 0
 ```
-#### VBLENDVPD (VEX.256 encoded version)
+#### VBLENDVPD (VEX.256 Encoded Version)
+
 ```java
 MASK ← SRC3
 IF (MASK[63] = 0) THEN DEST[63:0] ← SRC1[63:0]
@@ -124,22 +126,19 @@ IF (MASK[255] = 0) THEN DEST[255:192] ← SRC1[255:192]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-BLENDVPD:
-__m128d _mm_blendv_pd(__m128d v1, __m128d v2, __m128d v3);
-VBLENDVPD:
-__m128 _mm_blendv_pd (__m128d a, __m128d b, __m128d mask);
-VBLENDVPD:
-__m256 _mm256_blendv_pd (__m256d a, __m256d b, __m256d mask);
+BLENDVPD __m128d _mm_blendv_pd(__m128d v1, __m128d v2, __m128d v3);
+VBLENDVPD __m128 _mm_blendv_pd (__m128d a, __m128d b, __m128d mask);
+VBLENDVPD __m256 _mm256_blendv_pd (__m256d a, __m256d b, __m256d mask);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4; additionally
+See Table 2-21, “Type 4 Class Exception Conditions,” additionally:
 <p>#UD
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

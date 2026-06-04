@@ -18,12 +18,13 @@
 
 
 ### Description
+
 Loads the FPU state (operating environment and register stack) from the memory area specified with the source
-operand. This state data is typically written to the specified memory location by a previous FSAVE/FNSAVE instruction
-.
+operand. This state data is typically written to the specified memory location by a previous FSAVE/FNSAVE instruction.
 
 The FPU operating environment consists of the FPU control word, status word, tag word, instruction pointer, data
-pointer, and last opcode. Figures 8-9 through 8-12 in the Intel® 64 and IA-32 Architectures Software Developer’s
+®
+pointer, and last opcode. Figures 8-9 through 8-12 in the Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 1, show the layout in memory of the stored environment, depending on the operating mode of the
 processor (protected or real) and the current operand-size attribute (16-bit or 32-bit). In virtual-8086 mode, the
 real mode layouts are used. The contents of the FPU register stack are stored in the 80 bytes immediately following
@@ -33,8 +34,11 @@ The FRSTOR instruction should be executed in the same operating mode as the corr
 instruction.
 
 If one or more unmasked exception bits are set in the new FPU status word, a floating-point exception will be
-generated. To avoid raising exceptions when loading a new operating environment, clear all the exception flags in
-the FPU status word that is being loaded.
+generated upon execution of the next floating-point instruction (except for the no-wait floating-point instructions,
+®
+see the section titled “Software Exception Handling” in Chapter 8 of the Intel 64 and IA-32 Architectures Software
+Developer’s Manual, Volume 1). To avoid raising exceptions when loading a new operating environment, clear all
+the exception flags in the FPU status word that is being loaded.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -62,10 +66,11 @@ The C0, C1, C2, C3 flags are loaded.
 
 ### Floating-Point Exceptions
 
-None; however, this operation might unmask an existing exception that has been detected but not generated,
-because it was masked. Here, the exception is generated at the completion of the instruction.
+None; however, if an unmasked exception is loaded in the status word, it is generated upon execution of the next
+“waiting” floating-point instruction.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -129,5 +134,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

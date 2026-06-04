@@ -14,7 +14,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>DX:AX ← sign-extend of AX.</td>
+		<td>DX:AX := sign-extend of AX.</td>
 	</tr>
 	<tr>
 		<td>99</td>
@@ -22,7 +22,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>EDX:EAX ← sign-extend of EAX.</td>
+		<td>EDX:EAX := sign-extend of EAX.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 99</td>
@@ -30,7 +30,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>RDX:RAX ← sign-extend of RAX.</td>
+		<td>RDX:RAX:= sign-extend of RAX.</td>
 	</tr>
 </table>
 
@@ -46,20 +46,20 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Doubles the size of the operand in register AX, EAX, or RAX (depending on the operand size) by means of sign
 extension and stores the result in registers DX:AX, EDX:EAX, or RDX:RAX, respectively. The CWD instruction
 copies the sign (bit 15) of the value in the AX register into every bit position in the DX register. The CDQ instruction
-copies the sign (bit 31) of the value in the EAX register into every bit position in the EDX register. The CQO instruction
- (available in 64-bit mode only) copies the sign (bit 63) of the value in the RAX register into every bit position
+copies the sign (bit 31) of the value in the EAX register into every bit position in the EDX register. The CQO instruction (available in 64-bit mode only) copies the sign (bit 63) of the value in the RAX register into every bit position
 in the RDX register.
 
 The CWD instruction can be used to produce a doubleword dividend from a word before word division. The CDQ
@@ -79,7 +79,7 @@ opcode as CWD/CDQ. See the summary chart at the beginning of this section for en
 
 ```java
 IF OperandSize = 16 (* CWD instruction *)
-    THEN 
+    THEN
         DX ← SignExtend(AX);
     ELSE IF OperandSize = 32 (* CDQ instruction *)
         EDX ← SignExtend(EAX); FI;
@@ -89,7 +89,7 @@ FI;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Exceptions (All Operating Modes)
 
@@ -97,5 +97,4 @@ None
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

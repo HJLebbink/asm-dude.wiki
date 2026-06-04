@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EWB</b> — Invalidate an EPC Page and Write out to Main Memory
 <table>
 	<tr>
@@ -30,15 +30,16 @@ SGX INSTRUCTION REFERENCES
 	<tr>
 		<td>IR</td>
 		<td>EWB (In)</td>
-		<td>Error code (Out) Address of an PAGEINFO (In) Address of the EPC page (In)</td>
-		<td></td>
-		<td></td>
+		<td>Error code (Out)</td>
+		<td>Address of an PAGEINFO (In)</td>
+		<td>Address of the EPC page (In)</td>
 		<td>Address of a VA slot (In)</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This leaf function copies a page from the EPC to regular main memory. As part of the copying process, the page is
 cryptographically protected. This instruction can only be executed when current privilege level is 0.
 
@@ -64,10 +65,10 @@ EWB Memory Parameter Semantics
 
 The error codes are:
 
-Table 40-51.  EWB Return Value in RAX
+Table 41-47.  EWB Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -94,34 +95,31 @@ Table 40-51.  EWB Return Value in RAX
 
 Concurrency Restrictions
 
-Table 40-52.  Base Concurrency Restrictions of EWB
+Table 41-48.  Base Concurrency Restrictions of EWB
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td rowspan=2>EWB</td>
 		<td>Source [DS:RCX]</td>
 		<td>Exclusive</td>
 		<td>#GP</td>
-		<td>EPC_PAGE_CONFLICT_EXCEPTION</td>
 	</tr>
 	<tr>
 		<td>VA [DS:RDX]</td>
 		<td>Shared</td>
 		<td>#GP</td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-53.  Additional Concurrency Restrictions of EWB
+Table 41-49. Additional Concurrency Restrictions of EWB
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -131,7 +129,7 @@ Table 40-53.  Additional Concurrency Restrictions of EWB
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -162,20 +160,22 @@ Table 40-53.  Additional Concurrency Restrictions of EWB
 	</tr>
 </table>
 
-Vol. 3D 40-79
-SGX INSTRUCTION REFERENCES
+Vol. 3D 41-69
+INTEL® SGX INSTRUCTION REFERENCES
 
 ### Operation
 
 
 #### Temp Variables in EWB Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
 		<td><b>Type</b></td>
-		<td><b>Size (Bytes) Description</b></td>
-		<td><b></b></td>
+		<td><b>Size (Bytes)</b></td>
+		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>TMP_SRCPGE</td>
@@ -233,6 +233,7 @@ SGX INSTRUCTION REFERENCES
 	</tr>
 </table>
 
+```java
 IF ( (DS:RBX is not 32Byte Aligned) or (DS:RCX is not 4KByte Aligned) )
     THEN #GP(0); FI;
 IF (DS:RCX does not resolve within an EPC)
@@ -247,39 +248,29 @@ IF (DS:RCX and DS:RDX resolve to the same EPC page)
 TMP_SRCPGE ← DS:RBX.SRCPGE;
 (* Note PAGEINFO.PCMD is overlaid on top of PAGEINFO.SECINFO *)
 TMP_PCMD ← DS:RBX.PCMD;
-If (DS:RBX.LINADDR ≠ 0) OR (DS:RBX.SECS ≠ 0) 
+If (DS:RBX.LINADDR ≠ 0) OR (DS:RBX.SECS ≠ 0)
     THEN #GP(0); FI;
 IF ( (DS:TMP_PCMD is not 128Byte Aligned) or (DS:TMP_SRCPGE is not 4KByte Aligned) )
     THEN #GP(0); FI;
 (* Check for concurrent Intel SGX instruction access to the page *)
-IF (Other Intel SGX instruction is accessing page) 
-    THEN 
-        IF (<<VMX non-root operation>> AND <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>>)
-            THEN
-                VMCS.Exit_reason ← SGX_CONFLICT;
-                VMCS.Exit_qualification.code ← EPC_PAGE_CONFLICT_EXCEPTION;
-                VMCS.Exit_qualification.error ← 0;
-                VMCS.Guest-physical_address ← << translation of DS:RCX produced by paging >>;
-40-80 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
-                VMCS.Guest-linear_address ← DS:RCX;
-     
-            Deliver VMEXIT;
- 
-            ELSE
-                #GP(0);
-        FI;
-FI;
+IF (Other Intel SGX instruction is accessing page)
+    THEN
+        #GP(0); FI;
 (*Check if the VA Page is being removed or changed*)
 IF (VA Page is being modified)
     THEN #GP(0); FI;
+    41-70 Vol. 3D
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 (* Verify that EPCPAGE and VASLOT page are valid EPC pages and DS:RDX is VA *)
-IF (EPCM(DS:RCX).VALID = 0) 
+IF (EPCM(DS:RCX).VALID = 0)
     THEN #PF(DS:RCX); FI;
 IF ( (EPCM(DS:RDX & ~0FFFH).VALID = 0) or (EPCM(DS:RDX & ~FFFH).PT is not PT_VA) )
     THEN #PF(DS:RDX); FI;
 (* Perform page-type-specific exception checks *)
-IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX).PT is PT_TRIM ) )
+IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX).PT is PT_TRIM ) or
+    (EPCM(DS:RCX).PT is PT_SS_FIRST ) or (EPCM(DS:RCX).PT is PT_SS_REST))
     THEN
         TMP_SECS = Obtain SECS through EPCM(DS:RCX)
     (* Check that EBLOCK has occurred correctly *)
@@ -288,11 +279,14 @@ IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX)
 FI;
 RFLAGS.ZF,CF,PF,AF,OF,SF ← 0;
 RAX ← 0;
+(* Zero out TMP_HEADER*)
+TMP_HEADER[ sizeof(TMP_HEADER) - 1 : 0] ← 0;
 (* Perform page-type-specific checks *)
-IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX).PT is PT_TRIM ))
+IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX).PT is PT_TRIM )or
+    (EPCM(DS:RCX).PT is PT_SS_FIRST ) or (EPCM(DS:RCX).PT is PT_SS_REST))
     THEN
         (* check to see if the page is evictable *)
-        IF (EPCM(DS:RCX).BLOCKED = 0) 
+        IF (EPCM(DS:RCX).BLOCKED = 0)
             THEN
                 RAX ← SGX_PAGE NOT_BLOCKED;
                 RFLAGS.ZF ← 1;
@@ -310,26 +304,18 @@ IF ( (EPCM(DS:RCX).PT is PT_REG) or (EPCM(DS:RCX).PT is PT_TCS) or (EPCM(DS:RCX)
         (* Obtain EID as an enclave handle for software *)
         TMP_PCMD_ENCLAVEID ← TMP_SECS.EID;
     ELSE IF (EPCM(DS:RCX).PT is PT_SECS)
-                            Vol. 3D 40-81
-SGX INSTRUCTION REFERENCES
         (*check that there are no child pages inside the enclave *)
         IF (DS:RCX has an EPC page associated with it)
             THEN
                 RAX ← SGX_CHILD_PRESENT;
                 RFLAGS.ZF ← 1;
                 GOTO ERROR_EXIT;
+                            Vol. 3D 41-71
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
         FI:
-        (* treat SECS as having a child page when VIRTCHILDCNT is non-zero *)
-        IF (<<in VMX non-root operation>> AND 
-        <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>> AND 
-        (SECS(DS:RCX).VIRTCHILDCNT ≠ 0))
-            THEN
-                RFLAGS.ZF ← 1;
-   
-                RAX ← SGX_CHILD_PRESENT;
-                GOTO ERROR_EXIT;
-        FI;
-        TMP_HEADER.EID ← 0; 
+        TMP_HEADER.EID ← 0;
         (* Obtain EID as an enclave handle for software *)
         TMP_PCMD_ENCLAVEID ← (DS:RCX).EID;
     ELSE IF (EPCM(DS:RCX).PT is PT_VA)
@@ -337,8 +323,6 @@ SGX INSTRUCTION REFERENCES
         (* No enclave handle for VA pages*)
         TMP_PCMD_ENCLAVEID ← 0;
 FI;
-(* Zero out TMP_HEADER*)
-TMP_HEADER[ sizeof(TMP_HEADER)-1 : 0] ← 0;
 TMP_HEADER.LINADDR ← EPCM(DS:RCX).ENCLAVEADDRESS;
 TMP_HEADER.SECINFO.FLAGS.PT ← EPCM(DS:RCX).PT;
 TMP_HEADER.SECINFO.FLAGS.RWX ← EPCM(DS:RCX).RWX;
@@ -347,10 +331,10 @@ TMP_HEADER.SECINFO.FLAGS.MODIFIED ← EPCM(DS:RCX).MODIFIED;
 TMP_HEADER.SECINFO.FLAGS.PR ← EPCM(DS:RCX).PR;
 (* Encrypt the page, DS:RCX could be encrypted in place. AES-GCM produces 2 values, {ciphertext, MAC}. *)
 (* AES-GCM input parameters: key, GCM Counter, MAC_HDR, MAC_HDR_SIZE, SRC, SRC_SIZE)*)
-{DS:TMP_SRCPGE, DS:TMP_PCMD.MAC} ← AES_GCM_ENC(CR_BASE_PK), (TMP_VER << 32), 
+{DS:TMP_SRCPGE, DS:TMP_PCMD.MAC} ← AES_GCM_ENC(CR_BASE_PK), (TMP_VER << 32),
     TMP_HEADER, 128, DS:RCX, 4096);
 (* Write the output *)
-Zero out DS:TMP_PCMD.SECINFO 
+Zero out DS:TMP_PCMD.SECINFO
 DS:TMP_PCMD.SECINFO.FLAGS.PT ← EPCM(DS:RCX).PT;
 DS:TMP_PCMD.SECINFO.FLAGS.RWX ← EPCM(DS:RCX).RWX;
 DS:TMP_PCMD.SECINFO.FLAGS.PENDING ← EPCM(DS:RCX).PENDING;
@@ -360,20 +344,19 @@ DS:TMP_PCMD.RESERVED ← 0;
 DS:TMP_PCMD.ENCLAVEID ← TMP_PCMD_ENCLAVEID;
 DS:RBX.LINADDR ← EPCM(DS:RCX).ENCLAVEADDRESS;
 (*Check if version array slot was empty *)
-IF ([DS.RDX]) 
+IF ([DS.RDX])
     THEN
-40-82 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
         RAX ← SGX_VA_SLOT_OCCUPIED
         RFLAGS.CF ← 1;
 FI;
 (* Write version to Version Array slot *)
-[DS.RDX] ← TMP_VER; 
+[DS.RDX] ← TMP_VER;
 (* Free up EPCM Entry *)
 EPCM.(DS:RCX).VALID ← 0;
 ERROR_EXIT:
 ```
 ### Flags Affected
+
 ZF is set if page is not blocked, not tracked, or a child is present. Otherwise cleared.
 
 CF is set if VA slot is previously occupied, Otherwise cleared.
@@ -382,6 +365,10 @@ CF is set if VA slot is previously occupied, Otherwise cleared.
 
 <p>#GP(0)
 If a memory operand effective address is outside the DS segment limit.
+
+41-72 Vol. 3D
+INTEL® SGX INSTRUCTION REFERENCES
+
 If a memory operand is not properly aligned.
 If the EPC page and VASLOT resolve to the same EPC page.
 If another Intel SGX instruction is concurrently accessing either the target EPC, VA, or SECS
@@ -410,8 +397,18 @@ If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 If one of the EPC memory operands has incorrect page type.
 
-Vol. 3D 40-83
+41.4
+INTEL® SGX USER LEAF FUNCTION REFERENCE
+
+Leaf functions available with the ENCLU instruction mnemonic are covered in this section. In general, each instruction leaf requires EAX to specify the leaf function index and/or additional registers specifying leaf-specific input
+parameters. An instruction operand encoding table provides details of the implicitly-encoded register usage and
+associated input/output semantics.
+
+In many cases, an input parameter specifies an effective address associated with a memory object inside or
+outside the EPC, the memory addressing semantics of these memory objects are also summarized in a separate
+table.
+
+Vol. 3D 41-73
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

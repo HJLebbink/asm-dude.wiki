@@ -1,4 +1,4 @@
-<b>VPERMPD</b> — Permute Double-Precision Floating-Point Elements
+<b>VPERMPD</b> — Permute Double Precision Floating-Point Elements
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,35 +12,35 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
-		<td>Permute double-precision floating-point elements in ymm2/m256 using indices in imm8 and store the result in ymm1.</td>
+		<td>Permute double precision floating-point elements in ymm2/m256 using indices in imm8 and store the result in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 01 /r ib VPERMPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point elements in ymm2/m256/m64bcst using indexes in imm8 and store the result in ymm1 subject to writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point elements in ymm2/m256/m64bcst using indexes in imm8 and store the result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 01 /r ib VPERMPD zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute double-precision floating-point elements in zmm2/m512/m64bcst using indices in imm8 and store the result in zmm1 subject to writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute double precision floating-point elements in zmm2/m512/m64bcst using indices in imm8 and store the result in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 16 /r VPERMPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 16 /r VPERMPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point elements in ymm3/m256/m64bcst using indexes in ymm2 and store the result in ymm1 subject to writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point elements in ymm3/m256/m64bcst using indexes in ymm2 and store the result in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 16 /r VPERMPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 16 /r VPERMPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute double-precision floating-point elements in zmm3/m512/m64bcst using indices in zmm2 and store the result in zmm1 subject to writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute double precision floating-point elements in zmm3/m512/m64bcst using indices in zmm2 and store the result in zmm1 subject to writemask k1.</td>
 	</tr>
 </table>
 
@@ -57,19 +57,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -77,19 +77,18 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The imm8 version: Copies quadword elements of double-precision floating-point values from the source operand
-(the second operand) to the destination operand (the first operand) according to the indices specified by the imme-
-diate operand (the third operand). Each two-bit value in the immediate byte selects a qword element in the source
+
+The imm8 version: Copies quadword elements of double precision floating-point values from the source operand
+(the second operand) to the destination operand (the first operand) according to the indices specified by the immediate operand (the third operand). Each two-bit value in the immediate byte selects a qword element in the source
 operand.
 
-VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corresponding
- destination register are zeroed.
+VEX version: The source operand can be a YMM register or a memory location. Bits (MAXVL-1:256) of the corresponding destination register are zeroed.
 
 In EVEX.512 encoded version, The elements in the destination are updated using the writemask k1 and the imm8
 bits are reused as control bits for the upper 256-bit half when the control bits are coming from immediate. The
@@ -98,7 +97,7 @@ memory location.
 
 The imm8 versions: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructions will \#UD.
 
-The vector control version: Copies quadword elements of double-precision floating-point values from the second
+The vector control version: Copies quadword elements of double precision floating-point values from the second
 source operand (the third operand) to the destination operand (the first operand) according to the indices in the
 first source operand (the second operand). The first 3 bits of each 64 bit element in the index operand selects which
 quadword in the second source operand to copy. The first and second operands are ZMM registers, the third
@@ -115,6 +114,7 @@ If VPERMPD is encoded with VEX.L= 0, an attempt to execute the instruction encod
 
 
 #### VPERMPD (EVEX - imm8 control forms)
+
 ```java
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -138,20 +138,20 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ←0
 ```
+
 #### VPERMPD (EVEX - vector control forms)
+
 ```java
 (KL, VL) = (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -181,27 +181,26 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
                             ;zeroing-masking
             FI;
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ←0
 ```
 #### VPERMPD (VEX.256 encoded version)
+
 ```java
-DEST[63:0] ←(SRC[255:0] >> (IMM8[1:0] * 64))[63:0];
-DEST[127:64] ←(SRC[255:0] >> (IMM8[3:2] * 64))[63:0];
-DEST[191:128] ←(SRC[255:0] >> (IMM8[5:4] * 64))[63:0];
-DEST[255:192] ←(SRC[255:0] >> (IMM8[7:6] * 64))[63:0];
-DEST[MAXVL-1:256] ←0
+DEST[63:0] ← (SRC[255:0] >> (IMM8[1:0] * 64))[63:0];
+DEST[127:64] ← (SRC[255:0] >> (IMM8[3:2] * 64))[63:0];
+DEST[191:128] ← (SRC[255:0] >> (IMM8[5:4] * 64))[63:0];
+DEST[255:192] ← (SRC[255:0] >> (IMM8[7:6] * 64))[63:0];
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPERMPD __m512d _mm512_permutex_pd( __m512d a, int imm);
@@ -218,19 +217,19 @@ VPERMPD __m256d _mm256_mask_permutexvar_epi64(__m256i s, __mmask8 k, __m256i i, 
 VPERMPD __m256d _mm256_maskz_permutexvar_epi64( __mmask8 k, __m256i i, __m256d a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4; additionally
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions”; additionally:
 <p>#UD
 If VEX.L = 0.
 If VEX.vvvv != 1111B.
-EVEX-encoded instruction, see Exceptions Type E4NF.
+
 <p>#UD
 If encoded with EVEX.128.
 If EVEX.vvvv != 1111B and with imm8.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

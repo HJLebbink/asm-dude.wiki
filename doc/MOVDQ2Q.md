@@ -1,17 +1,19 @@
 <b>MOVDQ2Q</b> — Move Quadword from XMM to MMX Technology Register
 <table>
 	<tr>
-		<td><b>Opcode/Instruction</b></td>
-		<td><b></b></td>
+		<td><b>Opcode</b></td>
+		<td><b>Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F3 0F D6 /r MOVDQ2Q mm, xmm </td>
-		<td></td>
+		<td>F2 0F D6 /r</td>
+		<td>MOVDQ2Q mm, xmm</td>
 		<td>RM</td>
-		<td>SSE</td>
+		<td>Valid</td>
+		<td>Valid</td>
 		<td>Move low quadword from xmm to mmx register.</td>
 	</tr>
 </table>
@@ -20,12 +22,24 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En RM Operand 1 ModRM:reg (w) Operand 2 ModRM:r/m (r) Operand 3 NA Operand 4 NA</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>RM</td>
+		<td>ModRM:reg (w)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Moves the low quadword from the source operand (second operand) to the destination operand (first operand). The
 source operand is an XMM register and the destination operand is an MMX technology register.
 
@@ -42,8 +56,7 @@ DEST ← SRC[63:0];
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-MOVDQ2Q:
-__m64 _mm_movepi64_pi64 ( __m128i a)
+MOVDQ2Q __m64 _mm_movepi64_pi64 ( __m128i a)
 ```
 ### SIMD Floating-Point Exceptions
 
@@ -56,7 +69,7 @@ If CR0.TS[bit 3] = 1.
 <p>#UD
 If CR0.EM[bit 2] = 1.
 If CR4.OSFXSR[bit 9] = 0.
-If CPUID.01H:EDX.SSE2[bit 26] = 0.
+If CPUID.01H:EDX.SSE2[26] = 0.
 If the LOCK prefix is used.
 <p>#MF
 If there is a pending x87 FPU exception.
@@ -78,5 +91,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

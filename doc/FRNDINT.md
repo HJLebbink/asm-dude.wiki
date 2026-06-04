@@ -18,8 +18,10 @@
 
 
 ### Description
+
 Rounds the source value in the ST(0) register to the nearest integral value, depending on the current rounding
 mode (setting of the RC field of the FPU control word), and stores the result in ST(0).
+
 If the source value is ∞, the value is not changed. If the source value is not an integral value, the floating-point
 inexact-result exception (\#P) is generated.
 
@@ -75,5 +77,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

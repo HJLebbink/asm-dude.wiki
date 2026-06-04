@@ -1,4 +1,4 @@
-<b>LAR</b> — Load Access Rights Byte
+<b>LAR</b> — Load Access Rights
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -10,22 +10,32 @@
 	</tr>
 	<tr>
 		<td>0F 02 /r</td>
-		<td>LAR r16, r16/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>LAR r16, r16/m16<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>r16 ← access rights referenced by r16/m16</td>
+		<td>Valid</td>
+		<td>Load access rights from specified descriptor.</td>
 	</tr>
 	<tr>
 		<td>0F 02 /r</td>
-		<td>LAR reg, r32/m16*</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>LAR r32, r32/m16<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>reg ← access rights referenced by r32/m16</td>
+		<td>Valid</td>
+		<td>Load access rights from specified descriptor.</td>
+	</tr>
+	<tr>
+		<td>REX.W + 0F 02/r</td>
+		<td>1 LAR r32, r64/m16</td>
+		<td>RM</td>
+		<td>Valid</td>
+		<td>N.E.</td>
+		<td>Load access rights from specified descriptor.</td>
 	</tr>
 </table>
-Note: /* For all loads (regardless of source or destination sizing) only bits 16-0 are used. Other bits are ignored.
+
+NOTES:
+1. Regardless of operand size, only bits 15:0 of a register source operand are used. Other bits are ignored.
 
 ### Instruction Operand Encoding
 <table>
@@ -40,34 +50,33 @@ Note: /* For all loads (regardless of source or destination sizing) only bits 16
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Loads the access rights from the segment descriptor specified by the second operand (source operand) into the
-first operand (destination operand) and sets the ZF flag in the flag register. The source operand (which can be a
-register or a memory location) contains the segment selector for the segment descriptor being accessed. If the
-source operand is a memory address, only 16 bits of data are accessed. The destination operand is a general-
-purpose register.
 
-The processor performs access checks as part of the loading process. Once loaded in the destination register, soft-
-ware can perform additional checks on the access rights information.
+Loads the access rights from the segment descriptor specified by the second operand (source operand) into the
+first operand (destination operand) and sets the ZF flag in the EFLAGS register. The source operand (which can be
+a register or a memory location) contains the segment selector for the segment descriptor being accessed. If the
+source operand is a memory address, only 16 bits of data are accessed. The destination operand is a general-purpose register.
+
+The processor performs access checks as part of the loading process. Once loaded in the destination register, software can perform additional checks on the access rights information.
 
 The access rights for a segment descriptor include fields located in the second doubleword (bytes 4–7) of the
 segment descriptor. The following fields are loaded by the LAR instruction:
 
- *  Bits 7:0 are returned as 0
+ * Bits 7:0 are returned as 0
 
- *  Bits 11:8 return the segment type.
+ * Bits 11:8 return the segment type.
 
- *  Bit 12 returns the S flag.
+ * Bit 12 returns the S flag.
 
- *  Bits 14:13 return the DPL.
+ * Bits 14:13 return the DPL.
 
- *  Bit 15 returns the P flag.
+ * Bit 15 returns the P flag.
 
  * The following fields are returned only if the operand size is greater than 16 bits:
 
@@ -83,18 +92,19 @@ segment descriptor. The following fields are loaded by the LAR instruction:
 
 — Bits 31:24 are returned as 0.
 
+When the operand size is 16 bits, only the low 16 bits identified above are returned; the upper bits of the destination are unmodified. When the operand size is 32 bits, the 32-bit value identified above is loaded into the destination operand; the upper bits of the destination are cleared. When the operand is 64 bits, the 32-bit value is zero-extended to 64 bits and loaded into the destination operand. (The behavior with 32-bit and 64-bit operand sizes is
+identical.)
+
 This instruction performs the following checks before it loads the access rights in the destination register:
 
- *  Checks that the segment selector is not NULL.
+ * Checks that the segment selector is not NULL.
 
- *  Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
-
+ * Checks that the segment selector points to a descriptor that is within the limits of the GDT or LDT being
 accessed
 
- *  Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
-
+ * Checks that the descriptor type is valid for this instruction. All code and data segment descriptors are valid for
 (can be accessed with) the LAR instruction. The valid system segment and gate descriptor types are given in
-Table 3-52.
+Table 3-55.
 
  * If the segment is not a conforming code segment, it checks that the specified segment descriptor is visible at
 the CPL (that is, if the CPL and the RPL of the segment selector are less than or equal to the DPL of the segment
@@ -102,9 +112,10 @@ selector).
 
 If the segment descriptor cannot be accessed or is an invalid type for the instruction, the ZF flag is cleared and no
 access rights are loaded in the destination operand.
+
 The LAR instruction can only be executed in protected mode and IA-32e mode.
 
-Table 3-52.  Segment and Gate Types
+Table 3-55.  Segment and Gate Types
 <table>
 	<tr>
 		<td rowspan=2><b>Type</b></td>
@@ -131,8 +142,8 @@ Table 3-52.  Segment and Gate Types
 
 ```java
 IF Offset(SRC) > descriptor table limit
-    THEN 
-        ZF ← 0; 
+    THEN
+        ZF ← 0;
     ELSE
         SegmentDescriptor ← descriptor referenced by SRC;
         IF SegmentDescriptor(Type) ≠ conforming code segment
@@ -146,10 +157,13 @@ IF Offset(SRC) > descriptor table limit
         FI;
 FI;
 ```
+
 ### Flags Affected
+
 The ZF flag is set to 1 if the access rights are loaded successfully; otherwise, it is cleared to 0.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -194,5 +208,4 @@ the current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

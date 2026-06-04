@@ -1,7 +1,7 @@
 INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-<b>VRCP28PS</b> — Approximation to the Reciprocal of Packed Single-Precision Floating-Point Values
+<b>VRCP28PS</b> — Approximation to the Reciprocal of Packed Single Precision Floating-Point Values
 
-with Less Than 2^-28 Relative Error
+With Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +15,7 @@ with Less Than 2^-28 Relative Error
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
-		<td>Computes the approximate reciprocals ( < 2^-28 relative error) of the packed single-precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
+		<td>Computes the approximate reciprocals ( < 2^-28 relative error) of the packed single precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
 	</tr>
 </table>
 
@@ -35,13 +35,14 @@ with Less Than 2^-28 Relative Error
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Computes the reciprocal approximation of the float32 values in the source operand (the second operand) and store
 the results to the destination operand (the first operand) using the writemask k1. The approximate reciprocal is
 evaluated with less than 2^-28 of maximum relative error prior to final rounding. The final results are rounded to
@@ -58,13 +59,13 @@ memory location. The destination operand is a ZMM register, conditionally update
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/refer-
-ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
-#### VRCP28PS (EVEX encoded versions)
+#### VRCP28PS (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (16, 512)
 FOR j ← 0 TO KL-1
@@ -74,48 +75,51 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+31:i] ← RCP_28_SP(1.0/SRC[31:0]);
                 ELSE DEST[i+31:i] ← RCP_28_SP(1.0/SRC[i+31:i]);
             FI;
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[i+31:i] ← 0
         FI;
     FI;
 ENDFOR;
+```
+```java
                             INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 6-37. VRCP28PS Special Cases
+#### Table 8-5. VRCP28PS Special Cases
+
 ```java
+```
 <table>
 	<tr>
-		<td><b>Input value</b></td>
-		<td><b>Result value</b></td>
+		<td><b>Input Value</b></td>
+		<td><b>Result Value</b></td>
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>NAN</td>
+		<td>NAN -126</td>
 		<td>QNAN(input)</td>
 		<td>If (SRC = SNaN) then #I</td>
 	</tr>
 	<tr>
-		<td>0 ≤ X < 2-126</td>
+		<td>-126 0 ≤ X < 2 -126</td>
 		<td>INF</td>
 		<td>Positive input denormal or zero; #Z</td>
 	</tr>
 	<tr>
-		<td>-2-126 < X ≤ -0</td>
+		<td>-126 -2 < X ≤ -0 126</td>
 		<td>-INF</td>
 		<td>Negative input denormal or zero; #Z</td>
 	</tr>
 	<tr>
-		<td>X > 2126</td>
+		<td>126 X > 2 126</td>
 		<td>+0.0f</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>X < -2126</td>
+		<td>126 X < -2</td>
 		<td>-0.0f</td>
 		<td></td>
 	</tr>
@@ -125,23 +129,23 @@ ENDFOR;
 		<td></td>
 	</tr>
 	<tr>
-		<td>X = -∞</td>
-		<td>-0.0f</td>
+		<td>X = -∞ -n</td>
+		<td>-0.0f n</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>X = 2-n</td>
-		<td>2n</td>
+		<td>-n X = 2 -n</td>
+		<td>n 2 n</td>
 		<td>Exact result (unless input/output is a denormal)</td>
 	</tr>
 	<tr>
-		<td>X = -2-n</td>
-		<td>-2n</td>
+		<td>-n X = -2</td>
+		<td>n -2</td>
 		<td>Exact result (unless input/output is a denormal)</td>
 	</tr>
 </table>
 
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VRCP28PS _mm512_rcp28_round_ps ( __m512 a, int sae);
@@ -149,12 +153,12 @@ VRCP28PS __m512 _mm512_mask_rcp28_round_ps(__m512 s, __mmask16 m, __m512 a, int 
 VRCP28PS __m512 _mm512_maskz_rcp28_round_ps( __mmask16 m, __m512 a, int sae);
 ```
 ### SIMD Floating-Point Exceptions
-Invalid (if SNaN input), Divide-by-zero
+
+Invalid (if SNaN input), Divide-by-zero.
 
 ### Other Exceptions
 
-See Exceptions Type E2.
+See Table 2-48, “Type E2 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

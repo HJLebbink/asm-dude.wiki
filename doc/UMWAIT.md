@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F2 0F AE /6 UMWAIT r32</td>
+		<td>F2 0F AE /6 UMWAIT r32, <edx>, <eax></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>WAITPKG</td>
@@ -16,6 +16,7 @@
 	</tr>
 </table>
 
+1
 
 ### Instruction Operand Encoding
 <table>
@@ -29,35 +30,36 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 UMWAIT instructs the processor to enter an implementation-dependent optimized state while monitoring a range
 of addresses. The optimized state may be either a light-weight power/performance optimized state or an improved
 power/performance optimized state. The selection between the two states is governed by the explicit input register
 bit[0] source operand.
 
-UMWAIT is available when CPUID.7.0:ECX.WAITPKG[bit 5] is enumerated as 1. UMWAIT may be executed at any
+UMWAIT is available when CPUID.07H.00H:ECX.WAITPKG[5] is enumerated as 1. UMWAIT may be executed at any
 privilege level. This instruction’s operation is the same in non-64-bit modes and in 64-bit mode.
 
 The input register contains information such as the preferred optimized state the processor should enter as
 described in the following table. Bits other than bit 0 are reserved and will result in \#GP if nonzero.
 
-Table 2-8.  UMWAIT Input Register Bit Definitions
+Table 4-24. UMWAIT Input Register Bit Definitions
 <table>
 	<tr>
 		<td><b>Bit Value</b></td>
-		<td><b>State Name Wakeup Time</b></td>
-		<td><b></b></td>
-		<td><b>Power Savings Other Benefits</b></td>
-		<td><b></b></td>
+		<td><b>State Name</b></td>
+		<td><b>Wakeup Time</b></td>
+		<td><b>Power Savings</b></td>
+		<td><b>Other Benefits</b></td>
 	</tr>
 	<tr>
 		<td>bit[0] = 0</td>
@@ -71,13 +73,13 @@ Table 2-8.  UMWAIT Input Register Bit Definitions
 		<td>C0.1</td>
 		<td>Faster</td>
 		<td>Smaller</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>bits[31:1]</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 		<td>Reserved</td>
 	</tr>
 </table>
@@ -86,8 +88,7 @@ The instruction wakes up when the time-stamp counter reaches or exceeds the impl
 (if the monitoring hardware did not trigger beforehand).
 
 Prior to executing the UMWAIT instruction, an operating system may specify the maximum delay it allows the
-processor to suspend its operation. It can do so by writing TSC-quanta value to the following 32bit MSR
-(IA32_UMWAIT_CONTROL at MSR index E1H):
+processor to suspend its operation. It can do so by writing TSC-quanta value to the following 32bit MSR (IA32_UM-WAIT_CONTROL at MSR index E1H):
 
  * IA32_UMWAIT_CONTROL[31:2] — Determines the maximum time in TSC-quanta that the processor can reside
 in either C0.1 or C0.2. A zero value indicates no maximum time. The maximum time value is a 32-bit value
@@ -95,7 +96,8 @@ where the upper 30 bits come from this field and the lower two bits are zero.
 
  * IA32_UMWAIT_CONTROL[1] — Reserved.
 
- * IA32_UMWAIT_CONTROL[0] — C0.2 is not allowed by the OS. Value of “1” means all C0.2 requests revert to C0.1.
+ * IA32_UMWAIT_CONTROL[0] — C0.2 is not allowed by the OS. Value of “1” means all C0.2 requests revert to
+C0.1.
 
 If the processor that executed a UMWAIT instruction wakes due to the expiration of the operating system time-limit, the instructions sets RFLAGS.CF; otherwise, that flag is cleared.
 
@@ -104,9 +106,15 @@ The UMWAIT instruction causes a transactional abort when used inside a transacti
 The UMWAIT instruction operates with the UMONITOR instruction. The two instructions allow the definition of an
 address at which to wait (UMONITOR) and an implementation-dependent optimized operation to perform while
 waiting (UMWAIT). The execution of UMWAIT is a hint to the processor that it can enter an implementation-dependent-optimized state while waiting for an event or a store operation to the address range armed by UMONITOR.
+The UMWAIT instruction will not wait (will not enter an implementation-dependent optimized state) if any of the
+
+1. The Mod field of the ModR/M byte must have value 11B.
+following instructions were executed before UMWAIT and after the most recent execution of UMONITOR: IRET,
+MONITOR, SYSEXIT, SYSRET, and far RET (the last if it is changing CPL).
 
 The following additional events cause the processor to exit the implementation-dependent optimized state: a store
-to the address range armed by the UMONITOR instruction, an NMI or SMI, a debug exception, a machine check exception, the BINIT\# signal, the INIT\# signal, and the RESET\# signal. Other implementation-dependent events
+to the address range armed by the UMONITOR instruction, an NMI or SMI, a debug exception, a machine check
+exception, the BINIT\# signal, the INIT\# signal, and the RESET\# signal. Other implementation-dependent events
 may also cause the processor to exit the implementation-dependent optimized state.
 
 In addition, an external interrupt causes the processor to exit the implementation-dependent optimized state
@@ -127,12 +135,10 @@ will continue to the instruction following UMWAIT.
 A store to the address range armed by the UMONITOR instruction will cause the processor to exit UMWAIT if either
 the store was originated by other processor agents or the store was originated by a non-processor agent.
 
-MODRM.MOD must be 0b11 for this instruction.
-
 ### Operation
 
 ```java
-os_deadline ← TSC+(IA32_MWAIT_CONTROL[31:2]<<2)
+os_deadline ← TSC+(IA32_UMWAIT_CONTROL[31:2]<<2)
 instr_deadline ← UINT64(EDX:EAX)
 IF os_deadline < instr_deadline:
     deadline ← os_deadline
@@ -142,7 +148,7 @@ ELSE:
     using_os_deadline ← 0
 WHILE monitor hardware armed AND TSC < deadline:
     implementation_dependent_optimized_state(Source register, deadline, IA32_UMWAIT_CONTROL[0] )
-IF using_os_deadline AND TSC > deadline:
+IF using_os_deadline AND TSC ≥ deadline:
     RFLAGS.CF ← 1
 ELSE:
     RFLAGS.CF ← 0
@@ -154,16 +160,15 @@ UMWAIT uint8_t _umwait(uint32_t control, uint64_t counter);
 ```
 ### Numeric Exceptions
 
-None
+None.
 
 ### Exceptions (All Operating Modes)
 
 <p>#GP(0)
 If src[31:1] != 0.
+If CR4.TSD = 1 and CPL != 0.
 <p>#UD
-If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
-If MODRM.MOD != 0b11.
+If CPUID.07H.00H:ECX.WAITPKG[5] = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

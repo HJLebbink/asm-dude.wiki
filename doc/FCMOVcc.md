@@ -1,10 +1,10 @@
 <b>FCMOVcc</b> — Floating-Point Conditional Move
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
 		<td><b>Instruction</b></td>
 		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode*</b></td>
+		<td><b>Compat/ Leg Mode<sup>1</sup></b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -65,25 +65,23 @@
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See IA-32 Architecture Compatibility section below.
 
 ### Description
 
 Tests the status flags in the EFLAGS register and moves the source operand (second operand) to the destination
-operand (first operand) if the given test condition is true. The condition for each mnemonic os given in the Description column above and in Chapter 8 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume
+operand (first operand) if the given test condition is true. The condition for each mnemonic os given in the Description column above and in Chapter 8 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume
 1. The source operand is always in the ST(i) register and the destination operand is always ST(0).
 
-The FCMOVcc instructions are useful for optimizing small IF constructions. They also help eliminate branching over-
-head for IF operations and the possibility of branch mispredictions by the processor.
+The FCMOVcc instructions are useful for optimizing small IF constructions. They also help eliminate branching over-head for IF operations and the possibility of branch mispredictions by the processor.
 
 A processor may not support the FCMOVcc instructions. Software can check if the FCMOVcc instructions are
 supported by checking the processor’s feature information with the CPUID instruction (see “COMISS—Compare
-Scalar Ordered Single-Precision Floating-Point Values and Set EFLAGS” in this chapter). If both the CMOV and FPU
+Scalar Ordered Single Precision Floating-Point Values and Set EFLAGS” in this chapter). If both the CMOV and FPU
 feature bits are set, the FCMOVcc instructions are supported.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
-### IA-32 Architecture Compatibility
 
 The FCMOVcc instructions were introduced to the IA-32 Architecture in the P6 family processors and are not available in earlier IA-32 processors.
 
@@ -107,9 +105,11 @@ Undefined.
 Stack underflow occurred.
 
 Integer Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
+
 <p>#NM
 CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 <p>#UD
@@ -132,5 +132,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

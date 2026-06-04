@@ -11,7 +11,7 @@
 	<tr>
 		<td>E8 cw</td>
 		<td>CALL rel16</td>
-		<td>M</td>
+		<td>D</td>
 		<td>N.S.</td>
 		<td>Valid</td>
 		<td>Call near, relative, displacement relative to next instruction.</td>
@@ -19,7 +19,7 @@
 	<tr>
 		<td>E8 cd</td>
 		<td>CALL rel32</td>
-		<td>M</td>
+		<td>D</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Call near, relative, displacement relative to next instruction. 32-bit displacement sign extended to 64-bits in 64-bit mode.</td>
@@ -81,7 +81,7 @@
 		<td>In 64-bit mode: If selector points to a gate, then RIP = 64-bit displacement taken from gate; else RIP = zero extended 32-bit offset from far pointer referenced in the instruction.</td>
 	</tr>
 	<tr>
-		<td>REX.W + FF /3</td>
+		<td>REX.W FF /3</td>
 		<td>CALL m16:64</td>
 		<td>M</td>
 		<td>Valid</td>
@@ -103,28 +103,29 @@
 	<tr>
 		<td>D</td>
 		<td>Offset</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Saves procedure linking information on the stack and branches to the called procedure specified using the target
 operand. The target operand specifies the address of the first instruction in the called procedure. The operand can
 be an immediate value, a general-purpose register, or a memory location.
 
 This instruction can be used to execute four types of calls:
 
- *  Near Call —  A call to a procedure in the current code segment (the segment currently pointed to by the CS 
+ * Near Call — A call to a procedure in the current code segment (the segment currently pointed to by the CS
 register), sometimes referred to as an intra-segment call.
 
  * Far Call — A call to a procedure located in a different segment than the current code segment, sometimes
@@ -133,13 +134,15 @@ referred to as an inter-segment call.
  * Inter-privilege-level far call — A far call to a procedure in a segment at a different privilege level than that
 of the currently executing program or procedure.
 
- *  Task switch — A call to a procedure located in a different task.
+ * Task switch — A call to a procedure located in a different task.
 
 The latter two call types (inter-privilege-level call and task switch) can only be executed in protected mode. See
-“Calling Procedures Using Call and RET” in Chapter 6 of the Intel® 64 and IA-32 Architectures Software Developer’s
- Manual, Volume 1, for additional information on near, far, and inter-privilege-level calls. See Chapter 7,
-“Task Management,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for information
- on performing task switches with the CALL instruction.
+®
+“Calling Procedures Using Call and RET” in Chapter 6 of the Intel 64 and IA-32 Architectures Software Developer’s
+Manual, Volume 1, for additional information on near, far, and inter-privilege-level calls. See Chapter 10, “Task
+®
+Management,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for information
+on performing task switches with the CALL instruction.
 Near Call. When executing a near call, the processor pushes the value of the EIP register (which contains the offset
 of the instruction following the CALL instruction) on the stack (for use later as a return-instruction pointer). The
 processor then branches to the address in the current code segment specified by the target operand. The target
@@ -159,16 +162,14 @@ A relative offset (rel16 or rel32) is generally specified as a label in assembly
 is encoded as a signed, 16- or 32-bit immediate value. This value is added to the value in the EIP(RIP) register. In
 64-bit mode the relative offset is always a 32-bit immediate value which is sign extended to 64-bits before it is
 added to the value in the RIP register for the target calculation. As with absolute offsets, the operand-size attribute
-determines the size of the target operand (16, 32, or 64 bits). In 64-bit mode the target operand will always be 64-bit
-s because the operand size is forced to 64-bits for near branches.
+determines the size of the target operand (16, 32, or 64 bits). In 64-bit mode the target operand will always be 64-bits because the operand size is forced to 64-bits for near branches.
 
-Far Calls in Real-Address or Virtual-8086 Mode. When executing a far call in real- address or virtual-8086 mode, the
+Far Calls in Real-Address or Virtual-8086 Mode. When executing a far call in real-address or virtual-8086 mode, the
 processor pushes the current value of both the CS and EIP registers on the stack for use as a return-instruction
 pointer. The processor then performs a “far branch” to the code segment and offset specified with the target
 operand for the called procedure. The target operand specifies an absolute far address either directly with a pointer
 (ptr16:16 or ptr16:32) or indirectly with a memory location (m16:16 or m16:32). With the pointer method, the
-segment and offset of the called procedure is encoded in the instruction using a 4-byte (16-bit operand size) or 
-6-byte (32-bit operand size) far address immediate. With the indirect method, the target operand specifies a memory
+segment and offset of the called procedure is encoded in the instruction using a 4-byte (16-bit operand size) or 6-byte (32-bit operand size) far address immediate. With the indirect method, the target operand specifies a memory
 location that contains a 4-byte (16-bit operand size) or 6-byte (32-bit operand size) far address. The operand-size
 attribute determines the size of the offset (16 or 32 bits) in the far address. The far address is loaded directly into
 the CS and EIP registers. If the operand-size attribute is 16, the upper two bytes of the EIP register are cleared.
@@ -182,8 +183,7 @@ perform the following types of far calls:
 
  * Task switch (far call to another task)
 
-In protected mode, the processor always uses the segment selector part of the far address to access the corresponding
- descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
+In protected mode, the processor always uses the segment selector part of the far address to access the corresponding descriptor in the GDT or LDT. The descriptor type (code segment, call gate, task gate, or TSS) and access
 rights determine the type of call operation to be performed.
 
 If the selected descriptor is for a code segment, a far call to a code segment at the same privilege level is
@@ -191,7 +191,7 @@ performed. (If the selected code segment is at a different privilege level and t
 a general-protection exception is generated.) A far call to the same privilege level in protected mode is very similar
 to one carried out in real-address or virtual-8086 mode. The target operand specifies an absolute far address either
 directly with a pointer (ptr16:16 or ptr16:32) or indirectly with a memory location (m16:16 or m16:32). The
-operand- size attribute determines the size of the offset (16 or 32 bits) in the far address. The new code segment
+operand-size attribute determines the size of the offset (16 or 32 bits) in the far address. The new code segment
 selector and its descriptor are loaded into CS register; the offset from the instruction is loaded into the EIP register.
 
 A call gate (described in the next paragraph) can also be used to perform a far call to a code segment at the same
@@ -205,38 +205,38 @@ with a memory location (m16:16 or m16:32). The processor obtains the segment sel
 segment and the new instruction pointer (offset) from the call gate descriptor. (The offset from the target operand
 is ignored when a call gate is used.)
 On inter-privilege-level calls, the processor switches to the stack for the privilege level of the called procedure. The
-segment selector for the new stack segment is specified in the TSS for the currently running task. The branch to the
-new code segment occurs after the stack switch. (Note that when using a call gate to perform a far call to a
+segment selector for the new stack segment is specified in the TSS for the currently running task. The branch to
+the new code segment occurs after the stack switch. (Note that when using a call gate to perform a far call to a
 segment at the same privilege level, no stack switch occurs.) On the new stack, the processor pushes the segment
-selector and stack pointer for the calling procedure’s stack, an optional set of parameters from the calling 
-procedures stack, and the segment selector and instruction pointer for the calling procedure’s code segment. (A value in
+selector and stack pointer for the calling procedure’s stack, an optional set of parameters from the calling procedures stack, and the segment selector and instruction pointer for the calling procedure’s code segment. (A value in
 the call gate descriptor determines how many parameters to copy to the new stack.) Finally, the processor
 branches to the address of the procedure being called within the new code segment.
 
 Executing a task switch with the CALL instruction is similar to executing a call through a call gate. The target
 operand specifies the segment selector of the task gate for the new task activated by the switch (the offset in the
 target operand is ignored). The task gate in turn points to the TSS for the new task, which contains the segment
-selectors for the task’s code and stack segments. Note that the TSS also contains the EIP value for the next instruction
- that was to be executed before the calling task was suspended. This instruction pointer value is loaded into the
+selectors for the task’s code and stack segments. Note that the TSS also contains the EIP value for the next instruction that was to be executed before the calling task was suspended. This instruction pointer value is loaded into the
 EIP register to re-start the calling task.
 
 The CALL instruction can also specify the segment selector of the TSS directly, which eliminates the indirection of
-the task gate. See Chapter 7, “Task Management,” in the Intel® 64 and IA-32 Architectures Software Developer’s
+®
+the task gate. See Chapter 10, “Task Management,” in the Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 3A, for information on the mechanics of a task switch.
 
-When you execute at task switch with a CALL instruction, the nested task flag (NT) is set in the EFLAGS register and
-the new TSS’s previous task link field is loaded with the old task’s TSS selector. Code is expected to suspend this
-nested task by executing an IRET instruction which, because the NT flag is set, automatically uses the previous task
-link to return to the calling task. (See “Task Linking” in Chapter 7 of the Intel® 64 and IA-32 Architectures Software
-Developer’s Manual, Volume 3A, for information on nested tasks.) Switching tasks with the CALL instruction differs
-in this regard from JMP instruction. JMP does not set the NT flag and therefore does not expect an IRET instruction
-to suspend the task.
+When execution of a CALL instruction effects a task switch, the nested task flag (NT) is set in the EFLAGS register
+and the new TSS’s previous task link field is loaded with the old task’s TSS selector. Code is expected to suspend
+this nested task by executing an IRET instruction which, because the NT flag is set, automatically uses the previous
+®
+task link to return to the calling task. (See “Task Linking” in Chapter 10 of the Intel 64 and IA-32 Architectures
+Software Developer’s Manual, Volume 3A, for information on nested tasks.) Switching tasks with the CALL instruction differs in this regard from JMP instruction. JMP does not set the NT flag and therefore does not expect an IRET
+instruction to suspend the task.
 
 Mixing 16-Bit and 32-Bit Calls. When making far calls between 16-bit and 32-bit code segments, use a call gate. If
 the far call is from a 32-bit code segment to a 16-bit code segment, the call should be made from the first 64
 KBytes of the 32-bit code segment. This is because the operand-size attribute of the instruction is set to 16, so only
 a 16-bit return address offset can be saved. Also, the call should be made using a 16-bit call gate so that 16-bit
-values can be pushed on the stack. See Chapter 21, “Mixing 16-Bit and 32-Bit Code,” in the Intel® 64 and IA-32
+®
+values can be pushed on the stack. See Chapter 24, “Mixing 16-Bit and 32-Bit Code,” in the Intel 64 and IA-32
 Architectures Software Developer’s Manual, Volume 3B, for more information.
 
 Far Calls in Compatibility Mode. When the processor is operating in compatibility mode, the CALL instruction can be
@@ -248,11 +248,10 @@ used to perform the following types of far calls:
 
  * Far call to a different privilege level (inter-privilege level call), transitioning to 64-bit mode
 
-Note that a CALL instruction can not be used to cause a task switch in compatibility mode since task switches are
+Note that a CALL instruction cannot be used to cause a task switch in compatibility mode since task switches are
 not supported in IA-32e mode.
 
-In compatibility mode, the processor always uses the segment selector part of the far address to access the corresponding
- descriptor in the GDT or LDT. The descriptor type (code segment, call gate) and access rights determine
+In compatibility mode, the processor always uses the segment selector part of the far address to access the corresponding descriptor in the GDT or LDT. The descriptor type (code segment, call gate) and access rights determine
 the type of call operation to be performed.
 
 If the selected descriptor is for a code segment, a far call to a code segment at the same privilege level is
@@ -261,8 +260,7 @@ a general-protection exception is generated.) A far call to the same privilege l
 similar to one carried out in protected mode. The target operand specifies an absolute far address either directly
 with a pointer (ptr16:16 or ptr16:32) or indirectly with a memory location (m16:16 or m16:32). The operand-size
 attribute determines the size of the offset (16 or 32 bits) in the far address. The new code segment selector and its
-descriptor are loaded into CS register and the offset from the instruction is loaded into the EIP register. The 
-difference is that 64-bit mode may be entered. This specified by the L bit in the new code segment descriptor.
+descriptor are loaded into CS register and the offset from the instruction is loaded into the EIP register. The differ-ence is that 64-bit mode may be entered. This specified by the L bit in the new code segment descriptor.
 
 Note that a 64-bit call gate (described in the next paragraph) can also be used to perform a far call to a code
 segment at the same privilege level. However, using this mechanism requires that the target code segment
@@ -309,8 +307,7 @@ one carried out in compatibility mode. The target operand specifies an absolute 
 memory location (m16:16, m16:32 or m16:64). The form of CALL with a direct specification of absolute far
 address is not defined in 64-bit mode. The operand-size attribute determines the size of the offset (16, 32, or 64
 bits) in the far address. The new code segment selector and its descriptor are loaded into the CS register; the offset
-from the instruction is loaded into the EIP register. The new code segment may specify entry either into compatibility
- or 64-bit mode, based on the L bit value.
+from the instruction is loaded into the EIP register. The new code segment may specify entry either into compatibility or 64-bit mode, based on the L bit value.
 
 A 64-bit call gate (described in the next paragraph) can also be used to perform a far call to a code segment at the
 same privilege level. However, using this mechanism requires that the target code segment descriptor have the L
@@ -330,24 +327,41 @@ currently running task. The branch to the new code segment occurs after the stac
 Note that when using a call gate to perform a far call to a segment at the same privilege level, an implicit stack
 switch occurs as a result of entering 64-bit mode. The SS selector is unchanged, but stack segment accesses use
 a segment base of 0x0, the limit is ignored, and the default stack size is 64-bits. (The full value of RSP is used for
-the offset.) On the new stack, the processor pushes the segment selector and stack pointer for the calling procedure’s
- stack and the segment selector and instruction pointer for the calling procedure’s code segment. (Parameter
+the offset.) On the new stack, the processor pushes the segment selector and stack pointer for the calling procedure’s stack and the segment selector and instruction pointer for the calling procedure’s code segment. (Parameter
 copy is not supported in IA-32e mode.) Finally, the processor branches to the address of the procedure being called
 within the new code segment.
+Refer to Chapter 6, “Procedure Calls, Interrupts, and Exceptions‚” and Chapter 18, “Control-flow Enforcement
+®
+Technology (CET)‚” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for CET
+details.
+
+When FRED transitions are enabled, an execution of far CALL that references a call gate causes a general-protec-tion exception, as does an execution of far CALL that would enter compatibility mode when CPL is 0.
+
+Instruction ordering. Instructions following a far call may be fetched from memory before earlier instructions
+complete execution, but they will not execute (even speculatively) until all instructions prior to the far call have
+completed execution (the later instructions may execute before data stored by the earlier instructions have
+become globally visible).
+
+Instructions sequentially following a near indirect CALL instruction (i.e., those not at the target) may be executed
+speculatively. If software needs to prevent this (e.g., in order to prevent a speculative execution side channel),
+then an LFENCE instruction opcode can be placed after the near indirect CALL in order to block speculative execution.
 
 ### Operation
 
 ```java
 IF near call
     THEN IF near relative call
-        THEN 
+        THEN
             IF OperandSize = 64
                 THEN
-                    tempDEST ← SignExtend(DEST); (* DEST is rel32 *) 
+                    tempDEST ← SignExtend(DEST); (* DEST is rel32 *)
                     tempRIP ← RIP + tempDEST;
                     IF stack not large enough for a 8-byte return address
                         THEN #SS(0); FI;
                     Push(RIP);
+                    IF ShadowStackEnabled(CPL) AND DEST != 0
+                        ShadowStackPush8B(RIP);
+                    FI;
                     RIP ← tempRIP;
             FI;
             IF OperandSize = 32
@@ -357,51 +371,88 @@ IF near call
                     IF stack not large enough for a 4-byte return address
                         THEN #SS(0); FI;
                     Push(EIP);
+                    IF ShadowStackEnabled(CPL) AND DEST != 0
+                        ShadowStackPush4B(EIP);
+                    FI;
                     EIP ← tempEIP;
             FI;
             IF OperandSize = 16
                 THEN
                     tempEIP ← (EIP + DEST) AND 0000FFFFH; (* DEST is rel16 *)
                     IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                    IF stack not large enough for a 2-byte return address 
+                    IF stack not large enough for a 2-byte return address
                         THEN #SS(0); FI;
                     Push(IP);
+                    IF ShadowStackEnabled(CPL) AND DEST != 0
+                        (* IP is zero extended and pushed as a 32 bit value on shadow stack *)
+                        ShadowStackPush4B(IP);
+                    FI;
+```
+```java
                     EIP ← tempEIP;
             FI;
         ELSE (* Near absolute call *)
             IF OperandSize = 64
                 THEN
                     tempRIP ← DEST; (* DEST is r/m64 *)
-                    IF stack not large enough for a 8-byte return address 
+                    IF stack not large enough for a 8-byte return address
                         THEN #SS(0); FI;
-                    Push(RIP); 
+                    Push(RIP);
+                    IF ShadowStackEnabled(CPL)
+                        ShadowStackPush8B(RIP);
+                    FI;
                     RIP ← tempRIP;
             FI;
             IF OperandSize = 32
                 THEN
                     tempEIP ← DEST; (* DEST is r/m32 *)
                     IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                    IF stack not large enough for a 4-byte return address 
+                    IF stack not large enough for a 4-byte return address
                         THEN #SS(0); FI;
-                    Push(EIP); 
+                    Push(EIP);
+                    IF ShadowStackEnabled(CPL)
+                        ShadowStackPush4B(EIP);
+                    FI;
                     EIP ← tempEIP;
             FI;
             IF OperandSize = 16
                 THEN
                     tempEIP ← DEST AND 0000FFFFH; (* DEST is r/m16 *)
                     IF tempEIP is not within code segment limit THEN #GP(0); FI;
-                    IF stack not large enough for a 2-byte return address 
+                    IF stack not large enough for a 2-byte return address
                         THEN #SS(0); FI;
                     Push(IP);
+                    IF ShadowStackEnabled(CPL)
+                        (* IP is zero extended and pushed as a 32 bit value on shadow stack *)
+                        ShadowStackPush4B(IP);
+                    FI;
                     EIP ← tempEIP;
             FI;
     FI;rel/abs
+    IF (Call near indirect, absolute indirect)
+        IF EndbranchEnabledAndNotSuppressed(CPL)
+            IF CPL = 3
+                THEN
+                    IF ( no 3EH prefix OR IA32_U_CET.NO_TRACK_EN == 0 )
+                        THEN
+                            IA32_U_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                    FI;
+                ELSE
+                    IF ( no 3EH prefix OR IA32_S_CET.NO_TRACK_EN == 0 )
+                        THEN
+                            IA32_S_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                    FI;
+            FI;
+```
+```java
+        FI;
+    FI;
 FI; near
 IF far call and (PE = 0 or (PE = 1 and VM = 1)) (* Real-address or virtual-8086 mode *)
     THEN
         IF OperandSize = 32
             THEN
-                IF stack not large enough for a 6-byte return address 
+                IF stack not large enough for a 6-byte return address
                     THEN #SS(0); FI;
                 IF DEST[31:16] is not zero THEN #GP(0); FI;
                 Push(CS); (* Padded with 16 high-order bits *)
@@ -409,7 +460,7 @@ IF far call and (PE = 0 or (PE = 1 and VM = 1)) (* Real-address or virtual-8086 
                 CS ← DEST[47:32]; (* DEST is ptr16:32 or [m16:32] *)
                 EIP ← DEST[31:0]; (* DEST is ptr16:32 or [m16:32] *)
             ELSE (* OperandSize = 16 *)
-                IF stack not large enough for a 4-byte return address 
+                IF stack not large enough for a 4-byte return address
                     THEN #SS(0); FI;
                 Push(CS);
                 Push(IP);
@@ -419,19 +470,17 @@ IF far call and (PE = 0 or (PE = 1 and VM = 1)) (* Real-address or virtual-8086 
 FI;
 IF far call and (PE = 1 and VM = 0) (* Protected mode or IA-32e Mode, not virtual-8086 mode*)
     THEN
-        IF segment selector in target operand NULL 
+        IF segment selector in target operand NULL
             THEN #GP(0); FI;
         IF segment selector index not within descriptor table limits
             THEN #GP(new code segment selector); FI;
         Read type and access rights of selected segment descriptor;
         IF IA32_EFER.LMA = 0
             THEN
-                IF segment type is not a conforming or nonconforming code segment, call 
-                gate, task gate, or TSS 
+                IF segment type is not a conforming or nonconforming code segment, call gate, task gate, or TSS
                     THEN #GP(segment selector); FI;
-            ELSE 
-                IF segment type is not a conforming or nonconforming code segment or 
-                64-bit call gate, 
+            ELSE
+                IF segment type is not a conforming or nonconforming code segment or 64-bit call gate
                     THEN #GP(segment selector); FI;
         FI;
         Depending on type and access rights:
@@ -441,32 +490,47 @@ IF far call and (PE = 1 and VM = 0) (* Protected mode or IA-32e Mode, not virtua
             GO TO TASK-GATE;
             GO TO TASK-STATE-SEGMENT;
 FI;
-CONFORMING-CODE-SEGMENT:
-    IF L bit = 1 and D bit = 1 and IA32_EFER.LMA = 1 
+    IF L bit = 1 and D bit = 1 and IA32_EFER.LMA = 1
         THEN GP(new code segment selector); FI;
-    IF DPL > CPL 
+    IF DPL > CPL
         THEN #GP(new code segment selector); FI;
-    IF segment not present 
+    IF CR4.FRED = 1 and CPL = 0 and L bit = 0
+```
+```java
+        THEN GP(new code segment selector); FI;
+    IF segment not present
         THEN #NP(new code segment selector); FI;
     IF stack not large enough for return address
         THEN #SS(0); FI;
     tempEIP ← DEST(Offset);
     IF target mode = Compatibility mode
         THEN tempEIP ← tempEIP AND 00000000_FFFFFFFFH; FI;
-    
     IF OperandSize = 16
         THEN
             tempEIP ← tempEIP AND 0000FFFFH; FI; (* Clear upper 16 bits *)
-    IF (EFER.LMA = 0 or target mode = Compatibility mode) and (tempEIP outside new code
-    segment limit) 
+    IF (IA32_EFER.LMA = 0 or target mode = Compatibility mode) and (tempEIP outside new code segment limit)
         THEN #GP(0); FI;
-    IF tempEIP is non-canonical 
+    IF tempEIP is non-canonical
         THEN #GP(0); FI;
+    IF ShadowStackEnabled(CPL)
+        IF OperandSize = 32
+            THEN
+                tempPushLIP = CSBASE + EIP;
+            ELSE
+                IF OperandSize = 16
+                    THEN
+                        tempPushLIP = CSBASE + IP;
+                    ELSE (* OperandSize = 64 *)
+                        tempPushLIP = RIP;
+                FI;
+        FI;
+        tempPushCS = CS;
+    FI;
     IF OperandSize = 32
         THEN
             Push(CS); (* Padded with 16 high-order bits *)
             Push(EIP);
-            CS ← DEST(CodeSegmentSelector); 
+            CS ← DEST(CodeSegmentSelector);
             (* Segment descriptor information also loaded *)
             CS(RPL) ← CPL;
             EIP ← tempEIP;
@@ -475,45 +539,80 @@ CONFORMING-CODE-SEGMENT:
                 THEN
                     Push(CS);
                     Push(IP);
-                    CS ← DEST(CodeSegmentSelector); 
+                    CS ← DEST(CodeSegmentSelector);
                     (* Segment descriptor information also loaded *)
                     CS(RPL) ← CPL;
                     EIP ← tempEIP;
                 ELSE (* OperandSize = 64 *)
                     Push(CS); (* Padded with 48 high-order bits *)
                     Push(RIP);
-                    CS ← DEST(CodeSegmentSelector); 
+                    CS ← DEST(CodeSegmentSelector);
                     (* Segment descriptor information also loaded *)
                     CS(RPL) ← CPL;
                     RIP ← tempEIP;
             FI;
+```
+```java
+    FI;
+    IF ShadowStackEnabled(CPL)
+        IF (IA32_EFER.LMA and DEST(CodeSegmentSelector).L) = 0
+            (* If target is legacy or compatibility mode then the SSP must be in low 4GB *)
+            IF (SSP & 0xFFFFFFFF00000000 != 0)
+                THEN #GP(0); FI;
+        FI;
+        (* align to 8 byte boundary if not already aligned *)
+        tempSSP = SSP;
+        Shadow_stack_store 4 bytes of 0 to (SSP – 4)
+        SSP = SSP & 0xFFFFFFFFFFFFFFF8H
+        ShadowStackPush8B(tempPushCS); (* Padded with 48 high-order bits of 0 *)
+        ShadowStackPush8B(tempPushLIP); (* Padded with 32 high-order bits of 0 for 32 bit LIP*)
+        ShadowStackPush8B(tempSSP);
+    FI;
+    IF EndbranchEnabled(CPL)
+        IF CPL = 3
+            THEN
+                IA32_U_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                IA32_U_CET.SUPPRESS = 0
+            ELSE
+                IA32_S_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                IA32_S_CET.SUPPRESS = 0
+        FI;
     FI;
 END;
-NONCONFORMING-CODE-SEGMENT:
-    IF L-Bit = 1 and D-BIT = 1 and IA32_EFER.LMA = 1 
+    IF L-Bit = 1 and D-BIT = 1 and IA32_EFER.LMA = 1
         THEN GP(new code segment selector); FI;
-    IF (RPL > CPL) or (DPL ≠ CPL) 
+    IF (RPL > CPL) or (DPL ≠ CPL)
         THEN #GP(new code segment selector); FI;
-    IF segment not present 
+    IF CR4.FRED = 1 and CPL = 0 and L bit = 0
+        THEN GP(new code segment selector); FI;
+    IF segment not present
         THEN #NP(new code segment selector); FI;
-    IF stack not large enough for return address 
+    IF stack not large enough for return address
         THEN #SS(0); FI;
     tempEIP ← DEST(Offset);
     IF target mode = Compatibility mode
         THEN tempEIP ← tempEIP AND 00000000_FFFFFFFFH; FI;
-    
     IF OperandSize = 16
         THEN tempEIP ← tempEIP AND 0000FFFFH; FI; (* Clear upper 16 bits *)
-    IF (EFER.LMA = 0 or target mode = Compatibility mode) and (tempEIP outside new code
-    segment limit)
+    IF (IA32_EFER.LMA = 0 or target mode = Compatibility mode) and (tempEIP outside new code segment limit)
         THEN #GP(0); FI;
-    IF tempEIP is non-canonical 
+    IF tempEIP is non-canonical
         THEN #GP(0); FI;
+    IF ShadowStackEnabled(CPL)
+        IF IA32_EFER.LMA & CS.L
+            tempPushLIP = RIP
+        ELSE
+            tempPushLIP = CSBASE + EIP;
+        FI;
+        tempPushCS = CS;
+```
+```java
+    FI;
     IF OperandSize = 32
         THEN
             Push(CS); (* Padded with 16 high-order bits *)
             Push(EIP);
-            CS ← DEST(CodeSegmentSelector); 
+            CS ← DEST(CodeSegmentSelector);
             (* Segment descriptor information also loaded *)
             CS(RPL) ← CPL;
             EIP ← tempEIP;
@@ -522,24 +621,49 @@ NONCONFORMING-CODE-SEGMENT:
                 THEN
                     Push(CS);
                     Push(IP);
-                    CS ← DEST(CodeSegmentSelector); 
+                    CS ← DEST(CodeSegmentSelector);
                     (* Segment descriptor information also loaded *)
                     CS(RPL) ← CPL;
                     EIP ← tempEIP;
                 ELSE (* OperandSize = 64 *)
                     Push(CS); (* Padded with 48 high-order bits *)
                     Push(RIP);
-                    CS ← DEST(CodeSegmentSelector); 
+                    CS ← DEST(CodeSegmentSelector);
                     (* Segment descriptor information also loaded *)
                     CS(RPL) ← CPL;
                     RIP ← tempEIP;
             FI;
     FI;
+    IF ShadowStackEnabled(CPL)
+        IF (IA32_EFER.LMA and DEST(CodeSegmentSelector).L) = 0
+            (* If target is legacy or compatibility mode then the SSP must be in low 4GB *)
+            IF (SSP & 0xFFFFFFFF00000000 != 0)
+                THEN #GP(0); FI;
+        FI;
+    (* align to 8 byte boundary if not already aligned *)
+    tempSSP = SSP;
+    Shadow_stack_store 4 bytes of 0 to (SSP – 4)
+    SSP = SSP & 0xFFFFFFFFFFFFFFF8H
+    ShadowStackPush8B(tempPushCS); (* Padded with 48 high-order 0 bits *)
+    ShadowStackPush8B(tempPushLIP); (* Padded 32 high-order bits of 0 for 32 bit LIP*)
+    ShadowStackPush8B(tempSSP);
+    FI;
+    IF EndbranchEnabled(CPL)
+        IF CPL = 3
+            THEN
+                IA32_U_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                IA32_U_CET.SUPPRESS = 0
+            ELSE
+                IA32_S_CET.TRACKER = WAIT_FOR_ENDBRANCH
+                IA32_S_CET.SUPPRESS = 0
+        FI;
+    FI;
 END;
-CALL-GATE:
-    IF call gate (DPL < CPL) or (RPL > DPL)
+```
+```java
+    IF call gate (DPL < CPL) or (RPL > DPL) or (CR4.FRED = 1)
         THEN #GP(call-gate selector); FI;
-    IF call gate not present 
+    IF call gate not present
         THEN #NP(call-gate selector); FI;
     IF call-gate code-segment selector is NULL
         THEN #GP(0); FI;
@@ -547,27 +671,26 @@ CALL-GATE:
         THEN #GP(call-gate code-segment selector); FI;
     Read call-gate code-segment descriptor;
     IF call-gate code-segment descriptor does not indicate a code segment
-    or call-gate code-segment descriptor DPL > CPL 
+    or call-gate code-segment descriptor DPL > CPL
         THEN #GP(call-gate code-segment selector); FI;
-    IF IA32_EFER.LMA = 1 AND (call-gate code-segment descriptor is 
+    IF IA32_EFER.LMA = 1 AND (call-gate code-segment descriptor is
     not a 64-bit code segment or call-gate code-segment descriptor has both L-bit and D-bit set)
         THEN #GP(call-gate code-segment selector); FI;
-    IF call-gate code segment not present 
+    IF call-gate code segment not present
         THEN #NP(call-gate code-segment selector); FI;
     IF call-gate code segment is non-conforming and DPL < CPL
         THEN go to MORE-PRIVILEGE;
         ELSE go to SAME-PRIVILEGE;
     FI;
 END;
-MORE-PRIVILEGE:
     IF current TSS is 32-bit
-        THEN 
+        THEN
             TSSstackAddress ← (new code-segment DPL ∗ 8) + 4;
             IF (TSSstackAddress + 5) > current TSS limit
                 THEN #TS(current TSS selector); FI;
             NewSS ← 2 bytes loaded from (TSS base + TSSstackAddress + 4);
             NewESP ← 4 bytes loaded from (TSS base + TSSstackAddress);
-        ELSE 
+        ELSE
             IF current TSS is 16-bit
                 THEN
                     TSSstackAddress ← (new code-segment DPL ∗ 4) + 2
@@ -585,36 +708,38 @@ MORE-PRIVILEGE:
     FI;
     IF IA32_EFER.LMA = 0 and NewSS is NULL
         THEN #TS(NewSS); FI;
-    Read new stack-segment descriptor; 
+    Read new stack-segment descriptor;
     IF IA32_EFER.LMA = 0 and (NewSS RPL ≠ new code-segment DPL
     or new stack-segment DPL ≠ new code-segment DPL or new stack segment is not a
     writable data segment)
         THEN #TS(NewSS); FI
-    IF IA32_EFER.LMA = 0 and new stack segment not present 
+```
+```java
+    IF IA32_EFER.LMA = 0 and new stack segment not present
         THEN #SS(NewSS); FI;
     IF CallGateSize = 32
         THEN
             IF new stack does not have room for parameters plus 16 bytes
                 THEN #SS(NewSS); FI;
-            IF CallGate(InstructionPointer) not within new code-segment limit 
+            IF CallGate(InstructionPointer) not within new code-segment limit
                 THEN #GP(0); FI;
-            SS ← newSS;  (* Segment descriptor information also loaded *)
-            ESP ← newESP; 
-            CS:EIP ← CallGate(CS:InstructionPointer); 
+            SS ← newSS; (* Segment descriptor information also loaded *)
+            ESP ← newESP;
+            CS:EIP ← CallGate(CS:InstructionPointer);
             (* Segment descriptor information also loaded *)
             Push(oldSS:oldESP); (* From calling procedure *)
             temp ← parameter count from call gate, masked to 5 bits;
             Push(parameters from calling procedure’s stack, temp)
             Push(oldCS:oldEIP); (* Return address to calling procedure *)
-        ELSE 
+        ELSE
             IF CallGateSize = 16
                 THEN
                     IF new stack does not have room for parameters plus 8 bytes
                         THEN #SS(NewSS); FI;
                     IF (CallGate(InstructionPointer) AND FFFFH) not in new code-segment limit
                         THEN #GP(0); FI;
-                    SS ← newSS;  (* Segment descriptor information also loaded *)
-                    ESP ← newESP; 
+                    SS ← newSS; (* Segment descriptor information also loaded *)
+                    ESP ← newESP;
                     CS:IP ← CallGate(CS:InstructionPointer);
                     (* Segment descriptor information also loaded *)
                     Push(oldSS:oldESP); (* From calling procedure *)
@@ -624,54 +749,110 @@ MORE-PRIVILEGE:
                 ELSE (* CallGateSize = 64 *)
                     IF pushing 32 bytes on the stack would use a non-canonical address
                         THEN #SS(NewSS); FI;
-                    IF (CallGate(InstructionPointer) is non-canonical) 
+                    IF (CallGate(InstructionPointer) is non-canonical)
                         THEN #GP(0); FI;
                     SS ← NewSS; (* NewSS is NULL)
-                    RSP ← NewESP; 
+                    RSP ← NewESP;
                     CS:IP ← CallGate(CS:InstructionPointer);
                     (* Segment descriptor information also loaded *)
                     Push(oldSS:oldESP); (* From calling procedure *)
                     Push(oldCS:oldEIP); (* Return address to calling procedure *)
             FI;
     FI;
+    IF ShadowStackEnabled(CPL) AND CPL = 3
+        THEN
+            IF IA32_EFER.LMA = 0
+                THEN IA32_PL3_SSP ← SSP;
+                ELSE (* adjust so bits 63:N get the value of bit N–1, where N is the CPU’s maximum linear-address width *)
+                    IA32_PL3_SSP ← LA_adjust(SSP);
+            FI;
+    FI;
     CPL ← CodeSegment(DPL)
     CS(RPL) ← CPL
+```
+```java
+    IF ShadowStackEnabled(CPL)
+        oldSSP ← SSP
+        SSP ← IA32_PLi_SSP; (* where i is the CPL *)
+        IF SSP & 0x07 != 0 (* if SSP not aligned to 8 bytes then #GP *)
+            THEN #GP(0); FI;
+        (* Token and CS:LIP:oldSSP pushed on shadow stack must be contained in a naturally aligned 32-byte region*)
+        IF (SSP & ~0x1F) != ((SSP – 24) & ~0x1F)
+            #GP(0); FI;
+        IF ((IA32_EFER.LMA and CS.L) = 0 AND SSP[63:32] != 0)
+            THEN #GP(0); FI;
+        expected_token_value = SSP
+                            (* busy bit - bit position 0 - must be clear *)
+        new_token_value = SSP | BUSY_BIT
+                            (* Set the busy bit *)
+        IF shadow_stack_lock_cmpxchg8b(SSP, new_token_value, expected_token_value) != expected_token_value
+            THEN #GP(0); FI;
+        IF oldSS.DPL != 3
+            ShadowStackPush8B(oldCS); (* Padded with 48 high-order bits of 0 *)
+            ShadowStackPush8B(oldCSBASE+oldRIP); (* Padded with 32 high-order bits of 0 for 32 bit LIP*)
+            ShadowStackPush8B(oldSSP);
+        FI;
+    FI;
+    IF EndbranchEnabled (CPL)
+        IA32_S_CET.TRACKER = WAIT_FOR_ENDBRANCH
+        IA32_S_CET.SUPPRESS = 0
+    FI;
 END;
-SAME-PRIVILEGE:
     IF CallGateSize = 32
         THEN
             IF stack does not have room for 8 bytes
                 THEN #SS(0); FI;
-            IF CallGate(InstructionPointer) not within code segment limit 
+            IF CallGate(InstructionPointer) not within code segment limit
                 THEN #GP(0); FI;
             CS:EIP ← CallGate(CS:EIP) (* Segment descriptor information also loaded *)
             Push(oldCS:oldEIP); (* Return address to calling procedure *)
-        ELSE 
+        ELSE
             If CallGateSize = 16
                 THEN
                     IF stack does not have room for 4 bytes
                         THEN #SS(0); FI;
-                    IF CallGate(InstructionPointer) not within code segment limit 
+                    IF CallGate(InstructionPointer) not within code segment limit
                         THEN #GP(0); FI;
-                    CS:IP ← CallGate(CS:instruction pointer); 
+                    CS:IP ← CallGate(CS:instruction pointer);
                     (* Segment descriptor information also loaded *)
                     Push(oldCS:oldIP); (* Return address to calling procedure *)
                 ELSE (* CallGateSize = 64)
                     IF pushing 16 bytes on the stack touches non-canonical addresses
                         THEN #SS(0); FI;
-                    IF RIP non-canonical 
+                    IF RIP non-canonical
                         THEN #GP(0); FI;
-                    CS:IP ← CallGate(CS:instruction pointer); 
+                    CS:IP ← CallGate(CS:instruction pointer);
                     (* Segment descriptor information also loaded *)
                     Push(oldCS:oldIP); (* Return address to calling procedure *)
             FI;
+```
+```java
     FI;
     CS(RPL) ← CPL
+    IF ShadowStackEnabled(CPL)
+        (* Align to next 8 byte boundary *)
+        tempSSP = SSP;
+        Shadow_stack_store 4 bytes of 0 to (SSP – 4)
+        SSP = SSP & 0xFFFFFFFFFFFFFFF8H;
+        (* push cs:lip:ssp on shadow stack *)
+        ShadowStackPush8B(oldCS); (* Padded with 48 high-order bits of 0 *)
+        ShadowStackPush8B(oldCSBASE + oldRIP); (* Padded with 32 high-order bits of 0 for 32 bit LIP*)
+        ShadowStackPush8B(tempSSP);
+    FI;
+    IF EndbranchEnabled (CPL)
+        IF CPL = 3
+            THEN
+                IA32_U_CET.TRACKER = WAIT_FOR_ENDBRANCH;
+                IA32_U_CET.SUPPRESS = 0
+            ELSE
+                IA32_S_CET.TRACKER = WAIT_FOR_ENDBRANCH;
+                IA32_S_CET.SUPPRESS = 0
+        FI;
+    FI;
 END;
-TASK-GATE:
-    IF task gate DPL < CPL or RPL 
+    IF task gate DPL < CPL or RPL
         THEN #GP(task gate selector); FI;
-    IF task gate not present 
+    IF task gate not present
         THEN #NP(task gate selector); FI;
     Read the TSS segment selector in the task-gate descriptor;
     IF TSS segment selector local/global bit is set to local
@@ -679,30 +860,31 @@ TASK-GATE:
         THEN #GP(TSS selector); FI;
     Access TSS descriptor in GDT;
     IF descriptor is not a TSS segment
-              THEN #GP(TSS selector); FI;
+THEN #GP(TSS selector); FI;
     IF TSS descriptor specifies that the TSS is busy
-              THEN #GP(TSS selector); FI;
-    IF TSS not present 
+THEN #GP(TSS selector); FI;
+    IF TSS not present
         THEN #NP(TSS selector); FI;
-    SWITCH-TASKS (with nesting) to TSS;
-    IF EIP not within code segment limit 
+    IF EIP not within code segment limit
         THEN #GP(0); FI;
 END;
-TASK-STATE-SEGMENT:
     IF TSS DPL < CPL or RPL
     or TSS descriptor indicates TSS not available
         THEN #GP(TSS selector); FI;
-    IF TSS is not present 
+    IF TSS is not present
         THEN #NP(TSS selector); FI;
-    SWITCH-TASKS (with nesting) to TSS;
-    IF EIP not within code segment limit 
+    IF EIP not within code segment limit
         THEN #GP(0); FI;
+```
+```java
 END;
 ```
 ### Flags Affected
+
 All flags are affected if a task switch occurs; no flags are affected if a task switch does not occur.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the target offset in destination operand is beyond the new code segment limit.
 If the segment selector in the destination operand is NULL.
@@ -710,6 +892,15 @@ If the code segment selector in the gate is NULL.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
 selector.
+If target mode is compatibility mode and SSP is not in low 4GB.
+If SSP in IA32_PLi_SSP (where i is the new CPL) is not 8 byte aligned.
+If the token and the stack frame to be pushed on shadow stack are not contained in a naturally
+aligned 32-byte region of the shadow stack.
+If “supervisor Shadow Stack” token on new shadow stack is marked busy.
+If destination mode is 32-bit or compatibility mode, but SSP address in “supervisor shadow
+stack” token is beyond 4GB.
+If SSP address in “supervisor shadow stack” token does not match SSP address in
+IA32_PLi_SSP (where i is the new CPL).
 <p>#GP(selector)
 If a code segment or gate or TSS selector index is outside descriptor table limits.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
@@ -765,6 +956,7 @@ If the target offset is beyond the code segment limit.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the target offset is beyond the code segment limit.
@@ -780,6 +972,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 <p>#GP(selector)
 If a memory address accessed by the selector is in non-canonical space.
+If FRED transitions are enabled and the selector references a call gate.
 <p>#GP(0)
 If the target offset in the destination operand is non-canonical.
 
@@ -790,13 +983,22 @@ If a memory address is non-canonical.
 If target offset in destination operand is non-canonical.
 If the segment selector in the destination operand is NULL.
 If the code segment selector in the 64-bit gate is NULL.
+If target mode is compatibility mode and SSP is not in low 4GB.
+If SSP in IA32_PLi_SSP (where i is the new CPL) is not 8 byte aligned.
+If the token and the stack frame to be pushed on shadow stack are not contained in a naturally
+aligned 32-byte region of the shadow stack.
+If “supervisor Shadow Stack” token on new shadow stack is marked busy.
+If destination mode is 32-bit mode or compatibility mode, but SSP address in “super-visor
+shadow” stack token is beyond 4GB.
+If SSP address in “supervisor shadow stack” token does not match SSP address in
+IA32_PLi_SSP (where i is the new CPL).
 <p>#GP(selector)
 If code segment or 64-bit call gate is outside descriptor table limits.
 If code segment or 64-bit call gate overlaps non-canonical space.
 If the segment descriptor pointed to by the segment selector in the destination operand is not
 for a conforming-code segment, nonconforming-code segment, or 64-bit call gate.
 If the segment descriptor pointed to by the segment selector in the destination operand is a
-code segment and has both the D-bit and the L- bit set.
+code segment and has both the D-bit and the L-bit set.
 If the DPL for a nonconforming-code segment is not equal to the CPL, or the RPL for the
 segment’s segment selector is greater than the CPL.
 If the DPL for a conforming-code segment is greater than the CPL.
@@ -805,9 +1007,11 @@ If the upper type field of a 64-bit call gate is not 0x0.
 If the segment selector from a 64-bit call gate is beyond the descriptor table limits.
 If the DPL for a code-segment obtained from a 64-bit call gate is greater than the CPL.
 If the code segment descriptor pointed to by the selector in the 64-bit gate doesn't have the
-L-bit set and the D-bit clear.
+
 If the segment descriptor for a segment selector from the 64-bit call gate does not indicate it
 is a code segment.
+If FRED transitions are enabled and the selector references a call gate.
+If FRED transitions are enabled, CPL is 0, and the instruction would enter compatibility mode.
 <p>#SS(0)
 If pushing the return offset or CS selector onto the stack exceeds the bounds of the stack
 segment when no stack switch occurs.
@@ -830,5 +1034,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

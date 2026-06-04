@@ -1,4 +1,5 @@
-<b>VP4DPWSSD</b> —  Dot Product of Signed Words with Dword Accumulation (4-iterations)
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+<b>VP4DPWSSD</b> — Dot Product of Signed Words with Dword Accumulation (4-Iterations)
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,9 +9,9 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.F2.0F38.W0 52 /r VP4DPWSSD zmm1{k1}{z}, zmm2+3, m128</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>EVEX.512.F2.0F38.W0 52 /r VP4DPWSSD zmm1{k1}{z},zmm2+3, m128</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512_4VNNIW</td>
 		<td>Multiply signed words from source register block indicated by zmm2 by signed words from m128 and accumulate resulting signed dwords in zmm1.</td>
 	</tr>
@@ -20,17 +21,28 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Tuple1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Tuple1_4X</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction computes 4 sequential register source-block dot-products of two signed word operands with
-doubleword accumulation; see Figure 7-1 below. The memory operand is sequentially selected in each of the four
+doubleword accumulation; see Figure 8-1 below. The memory operand is sequentially selected in each of the four
 steps.
 
 In the above box, the notation of “+3”' is used to denote that the instruction accesses 4 source registers based on
@@ -43,7 +55,7 @@ The tuple type Tuple1_4X implies that four 32-bit elements (16 bytes) are refere
 portion of this instruction.
 <table>
 	<tr>
-		<td rowspan=3><b>16b a3 b1 16b a2 b0 32b c1 16b a1 b1 16b a0 b0 32b c0 c1=c1+a2*b0+a3*b1 c0=c0+a0*b0+a1*b1 32b 32b</b></td>
+		<td colspan=3 rowspan=3><b>16b 16b 16b 16b a3 a2 a1 a0 b1 b0 b1 b0 32b 32b c1 c0 c1=c1+a2*b0+a3*b1 c0=c0+a0*b0+a1*b1 32b 32b</b></td>
 	</tr>
 	<tr>
 	</tr>
@@ -51,11 +63,11 @@ portion of this instruction.
 	</tr>
 </table>
 
-Figure 7-1.  Register Source-Block Dot Product of Two Signed Word Operands with Doubleword Accumulation1
+Figure 8-1. Register Source-Block Dot Product of Two Signed Word Operands With Doubleword Accumulation
 
 NOTES:
-1. For illustration purposes, one source-block dot product instance is shown out of
-the four.
+1. For illustration purposes, one source-block dot product instance is shown out of the four.
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 
 ### Operation
 
@@ -91,12 +103,11 @@ None.
 
 ### Other Exceptions
 
-See Type E4; additionally
+See Type E4; additionally:
 <p>#UD
 If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

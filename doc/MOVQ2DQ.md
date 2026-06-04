@@ -1,19 +1,17 @@
 <b>MOVQ2DQ</b> — Move Quadword from MMX Technology to XMM Register
 <table>
 	<tr>
-		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode / Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64-Bit Mode</b></td>
-		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>64/32-bit Mode</b></td>
+		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>F3 0F D6 /r</td>
-		<td>MOVQ2DQ xmm, mm</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>Valid</td>
+		<td>F3 0F D6 /r MOVQ2DQ xmm, mm</td>
+		<td>RM</td>
+		<td>V/V</td>
+		<td>SSE2</td>
 		<td>Move quadword from mmx to low quadword of xmm.</td>
 	</tr>
 </table>
@@ -32,13 +30,14 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Moves the quadword from the source operand (second operand) to the low quadword of the destination operand
 (first operand). The source operand is an MMX technology register and the destination operand is an XMM register.
 
@@ -56,8 +55,7 @@ DEST[127:64] ← 00000000000000000H;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-MOVQ2DQ:
-__128i _mm_movpi64_epi64 ( __m64 a)
+MOVQ2DQ__128i _mm_movpi64_epi64 ( __m64 a)
 ```
 ### SIMD Floating-Point Exceptions
 
@@ -70,7 +68,7 @@ If CR0.TS[bit 3] = 1.
 <p>#UD
 If CR0.EM[bit 2] = 1.
 If CR4.OSFXSR[bit 9] = 0.
-If CPUID.01H:EDX.SSE2[bit 26] = 0.
+If CPUID.01H:EDX.SSE2[26] = 0.
 If the LOCK prefix is used.
 <p>#MF
 If there is a pending x87 FPU exception.
@@ -92,5 +90,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

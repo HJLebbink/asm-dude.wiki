@@ -67,35 +67,33 @@
 
 
 ### Description
+
 Multiplies the destination and source operands and stores the product in the destination location. The destination
 operand is always an FPU data register; the source operand can be an FPU data register or a memory location.
-Source operands in memory can be in single-precision or double-precision floating-point format or in word or
+Source operands in memory can be in single precision or double precision floating-point format or in word or
 doubleword integer format.
 
 The no-operand version of the instruction multiplies the contents of the ST(1) register by the contents of the ST(0)
 register and stores the product in the ST(1) register. The one-operand version multiplies the contents of the ST(0)
-register by the contents of a memory location (either a floating point or an integer value) and stores the product in
+register by the contents of a memory location (either a floating-point or an integer value) and stores the product in
 the ST(0) register. The two-operand version, multiplies the contents of the ST(0) register by the contents of the
-ST(i) register, or vice versa, with the result being stored in the register specified with the first operand (the destination
- operand).
+ST(i) register, or vice versa, with the result being stored in the register specified with the first operand (the destination operand).
 
 The FMULP instructions perform the additional operation of popping the FPU register stack after storing the
 product. To pop the register stack, the processor marks the ST(0) register as empty and increments the stack
 pointer (TOP) by 1. The no-operand version of the floating-point multiply instructions always results in the register
 stack being popped. In some assemblers, the mnemonic for this instruction is FMUL rather than FMULP.
 
-The FIMUL instructions convert an integer source operand to double extended-
-precision floating-point format before performing the multiplication.
+The FIMUL instructions convert an integer source operand to double extended-precision floating-point format before performing the multiplication.
 
-The sign of the result is always the exclusive-OR of the source signs, even if one or more of the values being multi-
-plied is 0 or ∞. When the source operand is an integer 0, it is treated as a +0.
+The sign of the result is always the exclusive-OR of the source signs, even if one or more of the values being multi-plied is 0 or ∞. When the source operand is an integer 0, it is treated as a +0.
 
 The following table shows the results obtained when multiplying various classes of numbers, assuming that neither
 overflow nor underflow occurs.
-Table 3-29.  FMUL/FMULP/FIMUL Results
+Table 3-31.  FMUL/FMULP/FIMUL Results
 <table>
 	<tr>
-		<td colspan=7 rowspan=9><b>DEST − F + ∞ + F + F + 0 − 0 − F − F − ∞ NaN − 0 * + 0 + 0 + 0 − 0 − 0 − 0 * + 0 * − 0 − 0 − 0 + 0 + 0 + 0 * NaN NaN + F − ∞ − F − F − 0 + 0 + F + F + ∞ NaN − ∞ + ∞ + ∞ + ∞ * * − ∞ − ∞ − ∞ NaN + ∞ − ∞ − ∞ − ∞ * * + ∞ + ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN SRC − ∞ − F − I − 0 + 0 + I + F + ∞ NaN</b></td>
+		<td colspan=7 rowspan=9><b>DEST − F − 0 + 0 + F NaN − ∞ + ∞ NaN ** − ∞ + ∞ + ∞ − ∞ − ∞ − F + F + 0 − 0 − F NaN + ∞ − ∞ − I + F + 0 − 0 − F NaN + ∞ − ∞ SRC − 0 + 0 + 0 − 0 − 0 NaN * * + 0 − 0 − 0 + 0 + 0 NaN * * + I − F − 0 + 0 + F NaN − ∞ + ∞ + F − F − 0 + 0 + F NaN − ∞ + ∞ NaN ** + ∞ + ∞ − ∞ − ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
 		<td>+ F</td>
@@ -147,8 +145,8 @@ Table 3-29.  FMUL/FMULP/FIMUL Results
 	</tr>
 	<tr>
 		<td>− ∞</td>
-		<td>*</td>
-		<td>*</td>
+		<td>**</td>
+		<td></td>
 		<td>+ ∞</td>
 		<td>+ ∞</td>
 		<td>NaN</td>
@@ -165,7 +163,7 @@ Table 3-29.  FMUL/FMULP/FIMUL Results
 
 NOTES:
 F Means finite floating-point value.
-I Means Integer.
+IMeans Integer.
 \* Indicates invalid-arithmetic-operand (\#IA) exception.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
@@ -179,8 +177,8 @@ IF Instruction = FIMUL
     ELSE (* Source operand is floating-point value *)
         DEST ← DEST ∗ SRC;
 FI;
-IF Instruction = FMULP 
-    THEN 
+IF Instruction = FMULP
+    THEN
         PopRegisterStack;
 FI;
 ```
@@ -199,7 +197,6 @@ Stack underflow occurred.
 <p>#IA
 Operand is an SNaN value or unsupported format.
 One operand is ±0 and the other is ±∞.
-
 <p>#D
 Source operand is a denormal value.
 <p>#U
@@ -210,6 +207,7 @@ Result is too large for destination format.
 Value cannot be represented exactly in destination format.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 If the DS, ES, FS, or GS register is used to access memory and it contains a NULL segment
@@ -275,5 +273,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

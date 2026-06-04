@@ -1,4 +1,4 @@
-<b>PBLENDVB</b> —  Variable Blend Packed Bytes
+<b>PBLENDVB</b> — Variable Blend Packed Bytes
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,16 +15,16 @@
 		<td>Select byte values from xmm1 and xmm2/m128 from mask specified in the high bit of each byte in XMM0 and store the values into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F3A.W0 4C /r /is4 VPBLENDVB xmm1, xmm2, xmm3/m128, xmm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F3A.W0 4C /r /is4 VPBLENDVB xmm1, xmm2, xmm3/m128, xmm4</td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Select byte values from xmm2 and xmm3/m128 using mask bits in the specified mask register, xmm4, and store the values into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.W0 4C /r /is4 VPBLENDVB ymm1, ymm2, ymm3/m256, ymm4</td>
-		<td>RVMR V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F3A.W0 4C /r /is4 VPBLENDVB ymm1, ymm2, ymm3/m256, ymm4</td>
+		<td>RVMR</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Select byte values from ymm2 and ymm3/m256 from mask specified in the high bit of each byte in ymm4 and store the values into ymm1.</td>
 	</tr>
@@ -45,7 +45,7 @@
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td><XMM0></td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVMR</td>
@@ -58,11 +58,12 @@
 
 
 ### Description
-Conditionally copies byte elements from the source operand (second operand) to the destination operand (first
-operand) depending on mask bits defined in the implicit third register argument, XMM0. The mask bits are the most
-significant bit in each byte element of the XMM0 register.
 
-If a mask bit is “1", then the corresponding byte element in the source operand is copied to the destination, else
+Conditionally copies byte elements from the source operand (second operand) to the destination operand (first
+operand) depending on mask bits defined in the implicit third register argument, XMM0. The mask bits are the
+most significant bit in each byte element of the XMM0 register.
+
+If a mask bit is “1”, then the corresponding byte element in the source operand is copied to the destination, else
 the byte element in the destination operand is left unchanged.
 
 The register assignment of the implicit third operand is defined to be the architectural register XMM0.
@@ -89,7 +90,8 @@ VEX prefix will cause a \#UD exception.
 ### Operation
 
 
-#### PBLENDVB (128-bit Legacy SSE version)
+#### PBLENDVB (128-bit Legacy SSE Version)
+
 ```java
 MASK ← XMM0
 IF (MASK[7] = 1) THEN DEST[7:0] ← SRC[7:0];
@@ -97,6 +99,8 @@ ELSE DEST[7:0] ← DEST[7:0];
 IF (MASK[15] = 1) THEN DEST[15:8] ← SRC[15:8];
 ELSE DEST[15:8] ← DEST[15:8];
 IF (MASK[23] = 1) THEN DEST[23:16] ← SRC[23:16]
+```
+```java
 ELSE DEST[23:16] ← DEST[23:16];
 IF (MASK[31] = 1) THEN DEST[31:24] ← SRC[31:24]
 ELSE DEST[31:24] ← DEST[31:24];
@@ -115,18 +119,18 @@ ELSE DEST[79:72] ← DEST[79:72];
 IF (MASK[87] = 1) THEN DEST[87:80] ← SRC[87:80]
 ELSE DEST[87:80] ← DEST[87:80];
 IF (MASK[95] = 1) THEN DEST[95:88] ← SRC[95:88]
-ELSE DEST[95:88] ←DEST[95:88];
+ELSE DEST[95:88] ← DEST[95:88];
 IF (MASK[103] = 1) THEN DEST[103:96] ← SRC[103:96]
-ELSE DEST[103:96] ←DEST[103:96];
+ELSE DEST[103:96] ← DEST[103:96];
 IF (MASK[111] = 1) THEN DEST[111:104] ← SRC[111:104]
 ELSE DEST[111:104] ← DEST[111:104];
 IF (MASK[119] = 1) THEN DEST[119:112] ← SRC[119:112]
 ELSE DEST[119:112] ← DEST[119:112];
 IF (MASK[127] = 1) THEN DEST[127:120] ← SRC[127:120]
 ELSE DEST[127:120] ← DEST[127:120])
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VPBLENDVB (VEX.128 encoded version)
+#### VPBLENDVB (VEX.128 Encoded Version)
+
 ```java
 MASK ← SRC3
 IF (MASK[7] = 1) THEN DEST[7:0] ← SRC2[7:0];
@@ -152,25 +156,27 @@ ELSE DEST[79:72] ← SRC1[79:72];
 IF (MASK[87] = 1) THEN DEST[87:80] ← SRC2[87:80]
 ELSE DEST[87:80] ← SRC1[87:80];
 IF (MASK[95] = 1) THEN DEST[95:88] ← SRC2[95:88]
-ELSE DEST[95:88] ←SRC1[95:88];
+```
+```java
+ELSE DEST[95:88] ← SRC1[95:88];
 IF (MASK[103] = 1) THEN DEST[103:96] ← SRC2[103:96]
-ELSE DEST[103:96] ←SRC1[103:96];
+ELSE DEST[103:96] ← SRC1[103:96];
 IF (MASK[111] = 1) THEN DEST[111:104] ← SRC2[111:104]
 ELSE DEST[111:104] ← SRC1[111:104];
 IF (MASK[119] = 1) THEN DEST[119:112] ← SRC2[119:112]
 ELSE DEST[119:112] ← SRC1[119:112];
 IF (MASK[127] = 1) THEN DEST[127:120] ← SRC2[127:120]
 ELSE DEST[127:120] ← SRC1[127:120])
-DEST[MAXVL-1:128] ← 0
 ```
-#### VPBLENDVB (VEX.256 encoded version)
+#### VPBLENDVB (VEX.256 Encoded Version)
+
 ```java
 MASK ← SRC3
 IF (MASK[7] == 1) THEN DEST[7:0] ← SRC2[7:0];
 ELSE DEST[7:0] ← SRC1[7:0];
-IF (MASK[15] == 1) THEN DEST[15:8] ←SRC2[15:8];
+IF (MASK[15] == 1) THEN DEST[15:8] ← SRC2[15:8];
 ELSE DEST[15:8] ← SRC1[15:8];
-IF (MASK[23] == 1) THEN DEST[23:16] ←SRC2[23:16]
+IF (MASK[23] == 1) THEN DEST[23:16] ← SRC2[23:16]
 ELSE DEST[23:16] ← SRC1[23:16];
 IF (MASK[31] == 1) THEN DEST[31:24] ← SRC2[31:24]
 ELSE DEST[31:24] ← SRC1[31:24];
@@ -180,9 +186,9 @@ IF (MASK[47] == 1) THEN DEST[47:40] ← SRC2[47:40]
 ELSE DEST[47:40] ← SRC1[47:40];
 IF (MASK[55] == 1) THEN DEST[55:48] ← SRC2[55:48]
 ELSE DEST[55:48] ← SRC1[55:48];
-IF (MASK[63] == 1) THEN DEST[63:56] ←SRC2[63:56]
+IF (MASK[63] == 1) THEN DEST[63:56] ← SRC2[63:56]
 ELSE DEST[63:56] ← SRC1[63:56];
-IF (MASK[71] == 1) THEN DEST[71:64] ←SRC2[71:64]
+IF (MASK[71] == 1) THEN DEST[71:64] ← SRC2[71:64]
 ELSE DEST[71:64] ← SRC1[71:64];
 IF (MASK[79] == 1) THEN DEST[79:72] ← SRC2[79:72]
 ELSE DEST[79:72] ← SRC1[79:72];
@@ -207,6 +213,8 @@ ELSE DEST[151:144] ← SRC1[151:144];
 IF (MASK[159] == 1) THEN DEST[159:152] ← SRC2[159:152]
 ELSE DEST[159:152] ← SRC1[159:152];
 IF (MASK[167] == 1) THEN DEST[167:160] ← SRC2[167:160]
+```
+```java
 ELSE DEST[167:160] ← SRC1[167:160];
 IF (MASK[175] == 1) THEN DEST[175:168] ← SRC2[175:168]
 ELSE DEST[175:168] ← SRC1[175:168];
@@ -233,12 +241,11 @@ ELSE DEST[255:248] ← SRC1[255:248]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-(V)PBLENDVB: 
-__m128i _mm_blendv_epi8 (__m128i v1, __m128i v2, __m128i mask);
-VPBLENDVB:
-__m256i _mm256_blendv_epi8 (__m256i v1, __m256i v2, __m256i mask);
+(V)PBLENDVB __m128i _mm_blendv_epi8 (__m128i v1, __m128i v2, __m128i mask);
+VPBLENDVB __m256i _mm256_blendv_epi8 (__m256i v1, __m256i v2, __m256i mask);
 ```
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
@@ -247,10 +254,9 @@ None.
 
 ### Other Exceptions
 
-See Exceptions Type 4; additionally
+See Table 2-21, “Type 4 Class Exception Conditions,” additionally:
 <p>#UD
 If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

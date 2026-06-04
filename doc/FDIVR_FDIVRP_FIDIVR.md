@@ -67,9 +67,9 @@
 
 
 ### Description
-Divides the source operand by the destination operand and stores the result in the destination location. The destination
- operand (divisor) is always in an FPU register; the source operand (dividend) can be a register or a memory
-location. Source operands in memory can be in single-precision or double-precision floating-point format, word or
+
+Divides the source operand by the destination operand and stores the result in the destination location. The destination operand (divisor) is always in an FPU register; the source operand (dividend) can be a register or a memory
+location. Source operands in memory can be in single precision or double precision floating-point format, word or
 doubleword integer format.
 
 These instructions perform the reverse operations of the FDIV, FDIVP, and FIDIV instructions. They are provided to
@@ -87,71 +87,72 @@ popped. In some assemblers, the mnemonic for this instruction is FDIVR rather th
 
 The FIDIVR instructions convert an integer source operand to double extended-precision floating-point format
 before performing the division.
+
 If an unmasked divide-by-zero exception (\#Z) is generated, no result is stored; if the exception is masked, an ∞ of
 the appropriate sign is stored in the destination operand.
 
 The following table shows the results obtained when dividing various classes of numbers, assuming that neither
 overflow nor underflow occurs.
-Table 3-25.  FDIVR/FDIVRP/FIDIVR Results
+Table 3-27.  FDIVR/FDIVRP/FIDIVR Results
 <table>
 	<tr>
-		<td colspan=8 rowspan=10><b>DEST − F + ∞ + F + F + 0 − 0 − F − F − ∞ NaN − 0 + ∞ ** ** * * ** ** − ∞ NaN + 0 − ∞ ** ** * * ** ** + ∞ NaN + F − ∞ − F − F − 0 + 0 + F + F + ∞ NaN − ∞ * + 0 + 0 + 0 − 0 − 0 − 0 * NaN + ∞ * − 0 − 0 − 0 + 0 + 0 + 0 * NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN SRC − ∞ − F − I − 0 + 0 + I + F + ∞ NaN</b></td>
+		<td colspan=8 rowspan=10><b>DEST − F − 0 + 0 + F NaN − ∞ + ∞ * *NaN − ∞ + ∞ + ∞ − ∞ − ∞ SRC − F + 0 + F** ** − F − 0NaN − I + 0 + F** ** − F − 0NaN − 0 + 0 + 0* * − 0 − 0NaN + 0 − 0 − 0* * + 0 + 0NaN + I − 0 − F** ** + F + 0NaN + F − 0 − F** ** + F + 0NaN * *NaN + ∞ − ∞ − ∞ + ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
-		<td>+ F</td>
-		<td>**</td>
+		<td>+ F**</td>
+		<td></td>
 		<td>**</td>
 		<td>− F</td>
-		<td>− 0</td>
-		<td colspan=2>NaN</td>
+		<td>− 0NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
-		<td>+ F</td>
-		<td>**</td>
+		<td>+ F**</td>
+		<td></td>
 		<td>**</td>
 		<td>− F</td>
-		<td>− 0</td>
-		<td colspan=2>NaN</td>
+		<td>− 0NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
-		<td>+ 0</td>
-		<td>*</td>
+		<td>+ 0*</td>
+		<td></td>
 		<td>*</td>
 		<td>− 0</td>
-		<td>− 0</td>
-		<td colspan=2>NaN</td>
+		<td>− 0NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
-		<td>− 0</td>
+		<td>− 0*</td>
+		<td></td>
 		<td>*</td>
-		<td>*</td>
 		<td>+ 0</td>
-		<td>+ 0</td>
-		<td colspan=2>NaN</td>
+		<td>+ 0NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
-		<td>− F</td>
-		<td>**</td>
-		<td>**</td>
-		<td>+ F</td>
-		<td>+ 0</td>
-		<td colspan=2>NaN</td>
-	</tr>
-	<tr>
-		<td>− F</td>
-		<td>**</td>
+		<td>− F**</td>
+		<td></td>
 		<td>**</td>
 		<td>+ F</td>
-		<td>+ 0</td>
-		<td colspan=2>NaN</td>
+		<td>+ 0NaN</td>
+		<td colspan=2></td>
+	</tr>
+	<tr>
+		<td>− F**</td>
+		<td></td>
+		<td>**</td>
+		<td>+ F</td>
+		<td>+ 0NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
 		<td>− ∞</td>
 		<td>− ∞</td>
 		<td>+ ∞</td>
 		<td>+ ∞</td>
-		<td>*</td>
-		<td colspan=2>NaN</td>
+		<td>*NaN</td>
+		<td colspan=2></td>
 	</tr>
 	<tr>
 		<td rowspan=2>NaN</td>
@@ -165,12 +166,11 @@ Table 3-25.  FDIVR/FDIVRP/FIDIVR Results
 
 NOTES:
 F Means finite floating-point value.
-I Means integer.
+IMeans integer.
 \* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
 \*\* Indicates floating-point zero-divide (\#Z) exception.
 
-When the source operand is an integer 0, it is treated as a +0. This instruction’s operation is the same in non-64-bit
-modes and 64-bit mode.
+When the source operand is an integer 0, it is treated as a +0. This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
@@ -186,8 +186,8 @@ IF DEST = 0
                 DEST ← SRC / DEST;
         FI;
 FI;
-IF Instruction = FDIVRP 
-    THEN 
+IF Instruction = FDIVRP
+    THEN
         PopRegisterStack;
 FI;
 ```
@@ -200,16 +200,16 @@ C0, C2, C3
 Undefined.
 
 ### Floating-Point Exceptions
+
 <p>#IS
 Stack underflow occurred.
 <p>#IA
 Operand is an SNaN value or unsupported format.
 ±∞ / ±∞; ±0 / ±0
-
 <p>#D
 Source is a denormal value.
-SRC / ±0, where SRC is not equal to ±0.
 <p>#Z
+SRC / ±0, where SRC is not equal to ±0.
 <p>#U
 Result is too small for destination format.
 <p>#O
@@ -283,5 +283,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -9,7 +9,7 @@
 	</tr>
 	<tr>
 		<td>F3 0F 09 WBNOINVD</td>
-		<td>A</td>
+		<td>ZO</td>
 		<td>V/V</td>
 		<td>WBNOINVD</td>
 		<td>Write back and do not flush internal caches; initiate writing-back without flushing of external caches.</td>
@@ -28,17 +28,18 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>ZO</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The WBNOINVD instruction writes back all modified cache lines in the processor’s internal cache to main memory
 but does not invalidate (flush) the internal caches.
 
@@ -50,19 +51,14 @@ logical processor interrupt/event response time.
 
 The WBNOINVD instruction is a privileged instruction. When the processor is running in protected mode, the CPL of
 a program or procedure must be 0 to execute this instruction. This instruction is also a serializing instruction (see
-“Serializing Instructions” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual,
+®
+“Serializing Instructions” in Chapter 9 of the Intel 64 and IA-32 Architectures Software Developer’s Manual,
 Volume 3A).
-
-In situations where cache coherency with main memory is not a concern, software can use the INVD instruction.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
-### IA-32 Architecture Compatibility
-
-The WBNOINVD instruction is implementation dependent, and its function may be implemented differently on
-future Intel 64 and IA-32 processors.
-
 ### Operation
+
 ```java
 WriteBack(InternalCaches);
 Continue; (* Continue execution *)
@@ -88,6 +84,7 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 WBNOINVD cannot be executed at the virtual-8086 mode.
 
@@ -100,4 +97,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -30,17 +30,18 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-In most cases, STI sets the interrupt flag (IF) in the EFLAGS register. This allows the processor to respond to maskable
-hardware interrupts.
+
+In most cases, STI sets the interrupt flag (IF) in the EFLAGS register. This allows the processor to respond to
+maskable hardware interrupts.
 
 If IF = 0, maskable hardware interrupts remain inhibited on the instruction boundary following an execution of STI.
 (The delayed effect of this instruction is provided to allow interrupts to be enabled just before returning from a
@@ -49,38 +50,37 @@ allowed to execute before external interrupts are recognized. No interrupts can 
 immediately follow such an execution of STI.) The inhibition ends after delivery of another event (e.g., exception)
 or the execution of the next instruction.
 
-The IF flag and the STI and CLI instructions do not prohibit the generation of exceptions and nonmaskable inter-
-rupts (NMIs). However, NMIs (and system-management interrupts) may be inhibited on the instruction boundary
+The IF flag and the STI and CLI instructions do not prohibit the generation of exceptions and nonmaskable interrupts (NMIs). However, NMIs (and system-management interrupts) may be inhibited on the instruction boundary
 following an execution of STI that begins with IF = 0.
 
 Operation is different in two modes defined as follows:
 
- *  PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
+ * PVI mode (protected-mode virtual interrupts): CR0.PE = 1, EFLAGS.VM = 0, CPL = 3, and CR4.PVI = 1;
 
- *  VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
+ * VME mode (virtual-8086 mode extensions): CR0.PE = 1, EFLAGS.VM = 1, and CR4.VME = 1.
 
 If IOPL < 3, EFLAGS.VIP = 1, and either VME mode or PVI mode is active, STI sets the VIF flag in the EFLAGS
 register, leaving IF unaffected.
 
-Table 4-19 indicates the action of the STI instruction depending on the processor operating mode, IOPL, CPL, and
+Table 4-22 indicates the action of the STI instruction depending on the processor operating mode, IOPL, CPL, and
 EFLAGS.VIP.
 
-Table 4-19.  Decision Table for STI Results
+Table 4-22.  Decision Table for STI Results
 <table>
 	<tr>
 		<td><b>Mode</b></td>
-		<td><b>IOPL</b></td>
+		<td><b>IOPL<sup>1</sup></b></td>
 		<td><b>EFLAGS.VIP</b></td>
 		<td><b>STI Result</b></td>
 	</tr>
 	<tr>
 		<td>Real-address</td>
-		<td>X1</td>
-		<td>X</td>
-		<td>IF = 1</td>
+		<td>X<sup>1</sup></td>
+		<td>XIF = 1</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td rowspan=2>Protected, not PVI2</td>
+		<td rowspan=2>Protected, not PVI<sup>2</sup></td>
 		<td>≥ CPL</td>
 		<td>X</td>
 		<td>IF = 1</td>
@@ -91,24 +91,24 @@ Table 4-19.  Decision Table for STI Results
 		<td>#GP fault</td>
 	</tr>
 	<tr>
-		<td rowspan=3>Protected, PVI3</td>
-		<td>3</td>
-		<td>X</td>
+		<td rowspan=3>Protected, PVI<sup>3</sup></td>
+		<td>3X</td>
+		<td></td>
 		<td>IF = 1</td>
 	</tr>
 	<tr>
 		<td rowspan=2>0–2</td>
-		<td>0</td>
-		<td>VIF = 1</td>
+		<td>0VIF = 1</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td>1</td>
-		<td>#GP fault</td>
+		<td>1#GP fault</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td rowspan=2>Virtual-8086, not VME3</td>
-		<td>3</td>
-		<td>X</td>
+		<td rowspan=2>Virtual-8086, not VME<sup>3</sup></td>
+		<td>3X</td>
+		<td></td>
 		<td>IF = 1</td>
 	</tr>
 	<tr>
@@ -117,19 +117,19 @@ Table 4-19.  Decision Table for STI Results
 		<td>#GP fault</td>
 	</tr>
 	<tr>
-		<td rowspan=3>Virtual-8086, VME3</td>
-		<td>3</td>
-		<td>X</td>
+		<td rowspan=3>Virtual-8086, VME<sup>3</sup></td>
+		<td>3X</td>
+		<td></td>
 		<td>IF = 1</td>
 	</tr>
 	<tr>
 		<td rowspan=2>0–2</td>
-		<td>0</td>
-		<td>VIF = 1</td>
+		<td>0VIF = 1</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td>1</td>
-		<td>#GP fault</td>
+		<td>1#GP fault</td>
+		<td></td>
 	</tr>
 </table>
 
@@ -151,9 +151,9 @@ IF CR0.PE = 0  (* Executing in real-address mode *)
                     THEN
                         IF EFLAGS.VIP = 0
                             THEN VIF ← 1; (* Set Virtual Interrupt Flag *)
-                            ELSE #GP(0); 
+                            ELSE #GP(0);
                         FI;
-                    ELSE #GP(0); 
+                    ELSE #GP(0);
                 FI;
         FI;
 FI;
@@ -192,5 +192,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

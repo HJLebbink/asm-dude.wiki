@@ -8,45 +8,45 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, xmm2, xmm3/m128, imm8</td>
+		<td>EVEX.128.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, xmm2, xmm3/m128, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed byte values in xmm3/m128 and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, ymm2, ymm3/m256, imm8</td>
+		<td>EVEX.256.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, ymm2, ymm3/m256, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed signed byte values in ymm3/m256 and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, zmm2, zmm3/m512, imm8</td>
+		<td>EVEX.512.66.0F3A.W0 3F /r ib VPCMPB k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Compare packed signed byte values in zmm3/m512 and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, xmm2, xmm3/m128, imm8</td>
+		<td>EVEX.128.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, xmm2, xmm3/m128, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed unsigned byte values in xmm3/m128 and xmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, ymm2, ymm3/m256, imm8</td>
+		<td>EVEX.256.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, ymm2, ymm3/m256, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Compare packed unsigned byte values in ymm3/m256 and ymm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, zmm2, zmm3/m512, imm8</td>
+		<td>EVEX.512.66.0F3A.W0 3E /r ib VPCMPUB k1 {k2}, zmm2, zmm3/m512, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Compare packed unsigned byte values in zmm3/m512 and zmm2 using bits 2:0 of imm8 as a comparison predicate with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 </table>
@@ -66,17 +66,17 @@
 		<td>A</td>
 		<td>Full Mem</td>
 		<td>ModRM:reg (w)</td>
-		<td>vvvv (r)</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a SIMD compare of the packed byte values in the second source operand and the first source operand and
-returns the results of the comparison to the mask destination operand. The comparison predicate operand (imme-
-diate byte) specifies the type of comparison performed on each pair of packed values in the two source operands.
+returns the results of the comparison to the mask destination operand. The comparison predicate operand (immediate byte) specifies the type of comparison performed on each pair of packed values in the two source operands.
 The result of each comparison is a single mask bit result of 1 (comparison true) or 0 (comparison false).
 
 VPCMPB performs a comparison between pairs of signed byte values.
@@ -89,9 +89,8 @@ register k1. Up to 64/32/16 comparisons are performed with results written to th
 writemask k2.
 The comparison predicate operand is an 8-bit immediate: bits 2:0 define the type of comparison to be performed.
 Bits 3 through 7 of the immediate are reserved. Compiler can implement the pseudo-op mnemonic listed in Table
-5-17.
 
-Table 5-17. Pseudo-Op and VPCMP\* Implementation
+Table 5-19.  Pseudo-Op and VPCMP\* Implementation
 :
 <table>
 	<tr>
@@ -129,46 +128,49 @@ Table 5-17. Pseudo-Op and VPCMP\* Implementation
 
 ```java
 CASE (COMPARISON PREDICATE) OF
-    0: OP ← EQ; 
-    1: OP ← LT; 
-    2: OP ← LE; 
+    0: OP ← EQ;
+    1: OP ← LT;
+    2: OP ← LE;
     3: OP ← FALSE;
     4: OP ← NEQ;
-    5: OP ← NLT; 
-    6: OP ← NLE; 
+    5: OP ← NLT;
+    6: OP ← NLE;
     7: OP ← TRUE;
 ESAC;
 ```
 #### VPCMPB (EVEX encoded versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k2[j] OR *no writemask*
-        THEN 
+        THEN
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-        ELSE 
+        ELSE
                 DEST[j] = 0
                             ; zeroing-masking onlyFI;
     FI;
 ENDFOR
 DEST[MAX_KL-1:KL] ← 0
 ```
+
 #### VPCMPUB (EVEX encoded versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k2[j] OR *no writemask*
-        THEN 
+        THEN
             CMP ← SRC1[i+7:i] OP SRC2[i+7:i];
             IF CMP = TRUE
                 THEN DEST[j] ← 1;
                 ELSE DEST[j] ← 0; FI;
-        ELSE 
+        ELSE
                 DEST[j] = 0
                             ; zeroing-masking onlyFI;
     FI;
@@ -203,12 +205,10 @@ VPCMPUB __mmask16 _mm_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __m128i a, __m128i b, i
 VPCMPUB __mmask16 _mm_mask_cmp[eq|ge|gt|le|lt|neq]_epu8_mask( __mmask16 m, __m128i a, __m128i b, int cmp);
 ```
 ### SIMD Floating-Point Exceptions
+
 None
 
 ### Other Exceptions
 
-EVEX-encoded instruction, see Exceptions Type E4.nb.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

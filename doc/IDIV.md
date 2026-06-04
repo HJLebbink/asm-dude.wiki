@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,19 +10,11 @@
 	</tr>
 	<tr>
 		<td>F6 /7</td>
-		<td>IDIV r/m8</td>
+		<td>IDIV r/m8<sup>1</sup></td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide AX by r/m8, with result stored in: AL ← Quotient, AH ← Remainder.</td>
-	</tr>
-	<tr>
-		<td>REX + F6 /7</td>
-		<td>IDIV r/m8*</td>
-		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Signed divide AX by r/m8, with result stored in AL ← Quotient, AH ← Remainder.</td>
+		<td>Signed divide AX by r/m8, with result stored in: AL := Quotient, AH := Remainder.</td>
 	</tr>
 	<tr>
 		<td>F7 /7</td>
@@ -30,7 +22,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide DX:AX by r/m16, with result stored in AX ← Quotient, DX ← Remainder.</td>
+		<td>Signed divide DX:AX by r/m16, with result stored in AX := Quotient, DX := Remainder.</td>
 	</tr>
 	<tr>
 		<td>F7 /7</td>
@@ -38,7 +30,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide EDX:EAX by r/m32, with result stored in EAX ← Quotient, EDX ← Remainder.</td>
+		<td>Signed divide EDX:EAX by r/m32, with result stored in EAX := Quotient, EDX := Remainder.</td>
 	</tr>
 	<tr>
 		<td>REX.W + F7 /7</td>
@@ -46,11 +38,12 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Signed divide RDX:RAX by r/m64, with result stored in RAX ← Quotient, RDX ← Remainder.</td>
+		<td>Signed divide RDX:RAX by r/m64, with result stored in RAX := Quotient, RDX := Remainder.</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -64,29 +57,28 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Divides the (signed) value in the AX, DX:AX, or EDX:EAX (dividend) by the source operand (divisor) and stores the
 result in the AX (AH:AL), DX:AX, or EDX:EAX registers. The source operand can be a general-purpose register or a
 memory location. The action of this instruction depends on the operand size (dividend/divisor).
 
-Non-integral results are truncated (chopped) towards 0. The remainder is always less than the divisor in magni-
-tude. Overflow is indicated with the \#DE (divide error) exception rather than with the CF flag.
+Non-integral results are truncated (chopped) towards 0. The remainder is always less than the divisor in magnitude. Overflow is indicated with the \#DE (divide error) exception rather than with the CF flag.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. In 64-bit mode when REX.W is
 applied, the instruction divides the signed value in RDX:RAX by the source operand. RAX contains a 64-bit
 quotient; RDX contains a 64-bit remainder.
 
-See the summary chart at the beginning of this section for encoding data and limits. See Table 3-50.
+See the summary chart at the beginning of this section for encoding data and limits. See Table 3-53.
 
-Table 3-50.  IDIV Results
+Table 3-53. IDIV Results
 <table>
 	<tr>
 		<td><b>Operand Size</b></td>
@@ -111,14 +103,14 @@ Table 3-50.  IDIV Results
 
 ```java
 IF SRC = 0
-    THEN #DE; (* Divide error *) 
+    THEN #DE; (* Divide error *)
 FI;
 IF OperandSize = 8 (* Word/byte operation *)
     THEN
         temp ← AX / SRC; (* Signed division *)
-        IF (temp > 7FH) or (temp < 80H) 
+        IF (temp > 7FH) or (temp < 80H)
         (* If a positive result is greater than 7FH or a negative result is less than 80H *)
-            THEN #DE; (* Divide error *) 
+            THEN #DE; (* Divide error *)
             ELSE
                 AL ← temp;
                 AH ← AX SignedModulus SRC;
@@ -126,11 +118,11 @@ IF OperandSize = 8 (* Word/byte operation *)
     ELSE IF OperandSize = 16 (* Doubleword/word operation *)
         THEN
             temp ← DX:AX / SRC; (* Signed division *)
-            IF (temp > 7FFFH) or (temp < 8000H) 
-            (* If a positive result is greater than 7FFFH 
+            IF (temp > 7FFFH) or (temp < 8000H)
+            (* If a positive result is greater than 7FFFH
             or a negative result is less than 8000H *)
                 THEN
-                    #DE; (* Divide error *) 
+                    #DE; (* Divide error *)
                 ELSE
                     AX ← temp;
                     DX ← DX:AX SignedModulus SRC;
@@ -138,11 +130,11 @@ IF OperandSize = 8 (* Word/byte operation *)
         FI;
     ELSE IF OperandSize = 32 (* Quadword/doubleword operation *)
             temp ← EDX:EAX / SRC; (* Signed division *)
-            IF (temp > 7FFFFFFFH) or (temp < 80000000H) 
-            (* If a positive result is greater than 7FFFFFFFH 
+            IF (temp > 7FFFFFFFH) or (temp < 80000000H)
+            (* If a positive result is greater than 7FFFFFFFH
             or a negative result is less than 80000000H *)
-                THEN 
-                    #DE; (* Divide error *) 
+                THEN
+                    #DE; (* Divide error *)
                 ELSE
                     EAX ← temp;
                     EDX ← EDXE:AX SignedModulus SRC;
@@ -150,11 +142,11 @@ IF OperandSize = 8 (* Word/byte operation *)
         FI;
     ELSE IF OperandSize = 64 (* Doublequadword/quadword operation *)
             temp ← RDX:RAX / SRC; (* Signed division *)
-            IF (temp > 7FFFFFFFFFFFFFFFH) or (temp < 8000000000000000H) 
-            (* If a positive result is greater than 7FFFFFFFFFFFFFFFH 
+            IF (temp > 7FFFFFFFFFFFFFFFH) or (temp < 8000000000000000H)
+            (* If a positive result is greater than 7FFFFFFFFFFFFFFFH
             or a negative result is less than 8000000000000000H *)
-                THEN 
-                    #DE; (* Divide error *) 
+                THEN
+                    #DE; (* Divide error *)
                 ELSE
                     RAX ← temp;
                     RDX ← RDE:RAX SignedModulus SRC;
@@ -162,7 +154,9 @@ IF OperandSize = 8 (* Word/byte operation *)
         FI;
 FI;
 ```
+
 ### Flags Affected
+
 The CF, OF, SF, ZF, AF, and PF flags are undefined.
 
 ### Protected Mode Exceptions
@@ -236,5 +230,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

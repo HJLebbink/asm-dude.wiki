@@ -1,4 +1,4 @@
-<b>IN</b> — Input from Port
+<b>IN</b> — Input From Port
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -71,34 +71,34 @@
 	<tr>
 		<td>I</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies the value from the I/O port specified with the second operand (source operand) to the destination operand
 (first operand). The source operand can be a byte-immediate or the DX register; the destination operand can be
 register AL, AX, or EAX, depending on the size of the port being accessed (8, 16, or 32 bits, respectively). Using the
-DX register as a source operand allows I/O port addresses from 0 to 65,535 to be accessed; using a byte immediate
-allows I/O port addresses 0 to 255 to be accessed.
+DX register as a source operand allows I/O port addresses from 0 to 65,535 to be accessed; using a byte immediate allows I/O port addresses 0 to 255 to be accessed.
 
 When accessing an 8-bit I/O port, the opcode determines the port size; when accessing a 16- and 32-bit I/O port,
 the operand-size attribute determines the port size. At the machine code level, I/O instructions are shorter when
 accessing 8-bit I/O ports. Here, the upper eight bits of the port address will be 0.
 
-This instruction is only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter 18,
-“Input/Output,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more information
- on accessing I/O ports in the I/O address space.
+This instruction is only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter 20,
+®
+“Input/Output,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more information on accessing I/O ports in the I/O address space.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -110,7 +110,7 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
                 #GP(0);
-            ELSE ( * I/O operation is allowed *) 
+            ELSE ( * I/O operation is allowed *)
                 DEST ← SRC; (* Read from selected I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode with CPL ≤ IOPL *)
@@ -119,12 +119,15 @@ FI;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
+<p>#PF(fault-code)
+If a page fault occurs.
 <p>#UD
 If the LOCK prefix is used.
 
@@ -151,9 +154,10 @@ Same exceptions as in protected mode.
 <p>#GP(0)
 If the CPL is greater than (has less privilege) the I/O privilege level (IOPL) and any of the
 corresponding I/O permission bits in TSS for the I/O port being accessed is 1.
+<p>#PF(fault-code)
+If a page fault occurs.
 <p>#UD
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

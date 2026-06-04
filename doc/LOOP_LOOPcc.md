@@ -47,14 +47,15 @@
 	<tr>
 		<td>D</td>
 		<td>Offset</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a loop operation using the RCX, ECX or CX register as a counter (depending on whether address size is 64
 bits, 32 bits, or 16 bits). Note that the LOOP instruction ignores REX.W; but 64-bit address size can be over-ridden
 using a 67H prefix.
@@ -64,14 +65,12 @@ Each time the LOOP instruction is executed, the count register is decremented, t
 the count is not zero, a near jump is performed to the destination (target) operand, which is presumably the
 instruction at the beginning of the loop.
 
-The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction
- pointer in the IP/EIP/RIP register). This offset is generally specified as a label in assembly code, but at the
+The target instruction is specified with a relative offset (a signed offset relative to the current value of the instruction pointer in the IP/EIP/RIP register). This offset is generally specified as a label in assembly code, but at the
 machine code level, it is encoded as a signed, 8-bit immediate value, which is added to the instruction pointer.
 Offsets of –128 to +127 are allowed with this instruction.
 
 Some forms of the loop instruction (LOOPcc) also accept the ZF flag as a condition for terminating the loop before
-the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruction
- to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
+the count reaches zero. With these forms of the instruction, a condition code (cc) is associated with each instruction to indicate the condition being tested for. Here, the LOOPcc instruction itself does not affect the state of the ZF
 flag; the ZF flag is changed by other instructions in the loop.
 
 ### Operation
@@ -81,7 +80,7 @@ IF (AddressSize = 32)
     THEN Count is ECX;
 ELSE IF (AddressSize = 64)
     Count is RCX;
-ELSE Count is CX; 
+ELSE Count is CX;
 FI;
 Count ← Count – 1;
 IF Instruction is not LOOP
@@ -96,6 +95,8 @@ IF Instruction is not LOOP
                     THEN BranchCond ← 1;
                     ELSE BranchCond ← 0;
                 FI;
+```
+```java
         FI;
     ELSE (* Instruction = LOOP *)
         IF (Count ≠ 0)
@@ -105,18 +106,21 @@ IF Instruction is not LOOP
 FI;
 IF BranchCond = 1
     THEN
-        IF OperandSize = 32
-            THEN EIP ← EIP + SignExtend(DEST);
-            ELSE IF OperandSize = 64
-                THEN RIP ← RIP + SignExtend(DEST);
+        IF in 64-bit mode (* OperandSize = 64 *)
+            THEN
+                tempRIP ← RIP + SignExtend(DEST);
+                IF tempRIP is not canonical
+                    THEN #GP(0);
+                ELSE RIP ← tempRIP;
                 FI;
-            ELSE IF OperandSize = 16
-                THEN EIP ← EIP AND 0000FFFFH;
+            ELSE
+                tempEIP ← EIP   SignExtend(DEST);
+                IF OperandSize   16
+                    THEN tempEIP ← tempEIP AND 0000FFFFH;
                 FI;
-        FI;
-        IF OperandSize = (32 or 64)
-            THEN IF (R/E)IP < CS.Base or (R/E)IP > CS.Limit
-                #GP; FI;
+                IF tempEIP is not within code segment limit
+                    THEN #GP(0);
+                    ELSE EIP ← tempEIP;
                 FI;
         FI;
     ELSE
@@ -124,7 +128,8 @@ IF BranchCond = 1
 FI;
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -136,8 +141,7 @@ If the LOCK prefix is used.
 ### Real-Address Mode Exceptions
 
 <p>#GP
-If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-
-tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
+If the offset being jumped to is beyond the limits of the CS segment or is outside of the effec-tive address space from 0 to FFFFH. This condition can occur if a 32-bit address size override
 prefix is used.
 <p>#UD
 If the LOCK prefix is used.
@@ -158,5 +162,4 @@ If the offset being jumped to is in a non-canonical form.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>PREFETCHW</b> — Prefetch Data into Caches in Anticipation of a Write
+<b>PREFETCHW</b> — Prefetch Data Into Caches in Anticipation of a Write
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -9,9 +9,9 @@
 	</tr>
 	<tr>
 		<td>0F 0D /1 PREFETCHW m8</td>
-		<td>A</td>
+		<td>M</td>
 		<td>V/V</td>
-		<td>PRFCHW</td>
+		<td>PREFETCHW</td>
 		<td>Move data from m8 closer to the processor in anticipation of a write.</td>
 	</tr>
 </table>
@@ -29,14 +29,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Fetches the cache line of data from memory that contains the byte specified with the source operand to a location
 in the 1st or 2nd level cache and invalidates other cached instances of the line.
 
@@ -71,7 +72,7 @@ FETCH_WITH_EXCLUSIVE_OWNERSHIP (m8);
 ```
 ### Flags Affected
 
-All flags are affected
+None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -88,6 +89,7 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#UD
 If the LOCK prefix is used.
 
@@ -102,5 +104,4 @@ If the LOCK prefix is used.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

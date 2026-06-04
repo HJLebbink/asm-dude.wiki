@@ -1,7 +1,7 @@
 <b>FPATAN</b> — Partial Arctangent
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
 		<td><b>Instruction</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -16,7 +16,8 @@
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See IA-32 Architecture Compatibility section below.
 
 ### Description
 
@@ -33,17 +34,17 @@ between π/2 and π, while a point (X,−Y) is in the fourth quadrant, resulting
 The following table shows the results obtained when computing the arctangent of various classes of numbers,
 assuming that underflow does not occur.
 
-Table 3-30.  FPATAN Results
+Table 3-32. FPATAN Results
 <table>
 	<tr>
-		<td colspan=7 rowspan=7><b>ST(1) − ∞ − F − 0 + 0 + F + ∞ NaN − ∞ − 3π/4* -p -p +p +p +3π/4* NaN ST(0) − F − π/2 −π to −π/2 -p + p +π to +π/2 +π/2 − 0 − π/2 −π/2 -p* + π* + π/2 +π/2 + 0 − π/2 −π/2 − 0* + 0* +π/2 +π/2 + F − π/2 −π/2 to −0 − 0 + 0 +π/2 to +0 + π/2 NaN NaN NaN NaN + ∞ − π/4* - 0 − 0 + 0 + 0 + π/4* NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=7 rowspan=7><b>ST(0) − F − 0 + 0 + F NaN − ∞ + ∞ − 3π/4* − π/4* − π/2 − π/2 − π/2 − π/2 NaN − ∞ ST(1) − F-p −π to −π/2 −π/2 −π/2 −π/2 to −0- 0 NaN − 0* − 0-p -p -p* − 0 − 0NaN + π* + 0* + 0+p + p + 0 + 0NaN + F+p +π to +π/2 + π/2 +π/2 +π/2 to +0 + 0NaN +3π/4* + π/4* +π/2 +π/2 +π/2 + π/2 NaN + ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
 		<td>−π to −π/2</td>
 		<td>−π/2</td>
 		<td>−π/2</td>
-		<td>−π/2 to −0</td>
-		<td>- 0</td>
+		<td>−π/2 to −0- 0</td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
@@ -51,24 +52,24 @@ Table 3-30.  FPATAN Results
 		<td>-p*</td>
 		<td>− 0*</td>
 		<td>− 0</td>
-		<td>− 0</td>
-		<td>NaN</td>
+		<td>− 0NaN</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>+ p</td>
 		<td>+ π*</td>
 		<td>+ 0*</td>
 		<td>+ 0</td>
-		<td>+ 0</td>
-		<td>NaN</td>
+		<td>+ 0NaN</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>+π to +π/2</td>
 		<td>+ π/2</td>
 		<td>+π/2</td>
 		<td>+π/2 to +0</td>
-		<td>+ 0</td>
-		<td>NaN</td>
+		<td>+ 0NaN</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>+π/2</td>
@@ -90,12 +91,9 @@ Table 3-30.  FPATAN Results
 
 NOTES:
 F Means finite floating-point value.
-\* Table 8-10 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, specifies that the ratios 0/0 and ∞/∞
-
-generate the floating-point invalid arithmetic-operation exception and, if this exception is masked, the floating-point QNaN indefi-
-nite value is returned. With the FPATAN instruction, the 0/0 or ∞/∞ value is actually not calculated using division. Instead, the arc-
-
-tangent of the two variables is derived from a standard mathematical formulation that is generalized to allow complex numbers as
+®
+\* Table 8-10 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, specifies that the ratios 0/0 and ∞/∞
+generate the floating-point invalid arithmetic-operation exception and, if this exception is masked, the floating-point QNaN indefi-nite value is returned. With the FPATAN instruction, the 0/0 or ∞/∞ value is actually not calculated using division. Instead, the arct-angent of the two variables is derived from a standard mathematical formulation that is generalized to allow complex numbers as
 arguments. In this complex variable formulation, arctangent(0,0) etc. has well defined values. These values are needed to develop
 a library to compute transcendental functions with complex arguments, based on the FPU functions that only allow floating-point
 values as arguments.
@@ -103,8 +101,6 @@ values as arguments.
 There is no restriction on the range of source operands that FPATAN can accept.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
-
-### IA-32 Architecture Compatibility
 
 The source operands for this instruction are restricted for the 80287 math coprocessor to the following range:
 
@@ -117,6 +113,7 @@ ST(1) ← arctan(ST(1) / ST(0));
 PopRegisterStack;
 ```
 ### FPU Flags Affected
+
 C1
 Set to 0 if stack underflow occurred.
 Set if result was rounded up; cleared otherwise.
@@ -162,5 +159,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

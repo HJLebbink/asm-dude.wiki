@@ -1,7 +1,7 @@
-<b>PUSHF / PUSHFD / PUSHFQ</b> — Push EFLAGS Register onto the Stack
+<b>PUSHF / PUSHFD / PUSHFQ</b> — Push EFLAGS Register Onto the Stack
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode</b></td>
 		<td><b>Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
@@ -46,23 +46,24 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Decrements the stack pointer by 4 (if the current operand-size attribute is 32) and pushes the entire contents of
 the EFLAGS register onto the stack, or decrements the stack pointer by 2 (if the operand-size attribute is 16) and
 pushes the lower 16 bits of the EFLAGS register (that is, the FLAGS register) onto the stack. These instructions
 reverse the operation of the POPF/POPFD instructions.
 
 When copying the entire EFLAGS register to the stack, the VM and RF flags (bits 16 and 17) are not copied; instead,
-the values for these flags are cleared in the EFLAGS image stored on the stack. See Chapter 3 of the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 1, for more information about the EFLAGS register.
+®
+the values for these flags are cleared in the EFLAGS image stored on the stack. See Chapter 3 of the Intel 64 and
 
 The PUSHF (push flags) and PUSHFD (push flags double) mnemonics reference the same opcode. The PUSHF
 instruction is intended for use when the operand-size attribute is 16 and the PUSHFD instruction for when the
@@ -84,10 +85,9 @@ in virtual-8086 mode with IOPL < 3.
 (The protected-mode virtual-interrupt feature — enabled by setting CR4.PVI — affects the CLI and STI instructions
 in the same manner as the virtual-8086 mode extensions. PUSHF, however, is not affected by CR4.PVI.)
 
-In the real-address mode, if the ESP or SP register is 1 when PUSHF/PUSHFD instruction executes: an \#SS excep-
-tion is generated but not delivered (the stack error reported prevents \#SS delivery). Next, the processor generates
-a \#DF exception and enters a shutdown state as described in the \#DF discussion in Chapter 6 of the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 3A.
+In the real-address mode, if the ESP or SP register is 1 when PUSHF/PUSHFD instruction executes: an \#SS exception is generated but not delivered (the stack error reported prevents \#SS delivery). Next, the processor generates
+®
+a \#DF exception and enters a shutdown state as described in the \#DF discussion in Chapter 7 of the Intel 64 and
 
 ### Operation
 
@@ -96,18 +96,20 @@ IF (PE = 0) or (PE = 1 and ((VM = 0) or (VM = 1 and IOPL = 3)))
 (* Real-Address Mode, Protected mode, or Virtual-8086 mode with IOPL equal to 3 *)
     THEN
         IF OperandSize = 32
-            THEN 
+            THEN
                 push (EFLAGS AND 00FCFFFFH);
                 (* VM and RF bits are cleared in image stored on the stack *)
-            ELSE 
+            ELSE
                 push (EFLAGS); (* Lower 16 bits only *)
+```
+```java
         FI;
     ELSE IF 64-bit MODE (* In 64-bit Mode *)
         IF OperandSize = 64
-            THEN 
+            THEN
                 push (RFLAGS AND 00000000_00FCFFFFH);
                 (* VM and RF bits are cleared in image stored on the stack; *)
-            ELSE 
+            ELSE
                 push (EFLAGS); (* Lower 16 bits only *)
         FI;
     ELSE (* In Virtual-8086 Mode with IOPL less than 3 *)
@@ -117,12 +119,13 @@ IF (PE = 0) or (PE = 1 and ((VM = 0) or (VM = 1 and IOPL = 3)))
                 tempFLAGS = EFLAGS[15:0];
                 tempFLAGS[9] = tempFLAGS[19];
                             (* VIF replaces IF *)
-                tempFlags[13:12] = 3;  (* IOPL is set to 3 in image stored on the stack *)
+                tempFlags[13:12] = 3; (* IOPL is set to 3 in image stored on the stack *)
                 push (tempFLAGS);
         FI;
 FI;
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -158,8 +161,6 @@ Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
 
-<p>#GP(0)
-If the memory address is in a non-canonical form.
 <p>#SS(0)
 If the stack address is in a non-canonical form.
 <p>#PF(fault-code)
@@ -170,5 +171,4 @@ If an unaligned memory reference is made while CPL = 3 and alignment checking is
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

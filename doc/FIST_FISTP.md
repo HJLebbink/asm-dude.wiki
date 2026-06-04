@@ -46,8 +46,8 @@
 
 
 ### Description
-The FIST instruction converts the value in the ST(0) register to a signed integer and stores the result in the destination
- operand. Values can be stored in word or doubleword integer format. The destination operand specifies the
+
+The FIST instruction converts the value in the ST(0) register to a signed integer and stores the result in the destination operand. Values can be stored in word or doubleword integer format. The destination operand specifies the
 address where the first byte of the destination value is to be stored.
 
 The FISTP instruction performs the same operation as the FIST instruction and then pops the register stack. To pop
@@ -56,7 +56,7 @@ The FISTP instruction also stores values in quadword integer format.
 
 The following table shows the results obtained when storing various classes of numbers in integer format.
 
-Table 3-27.  FIST/FISTP Results
+Table 3-29. FIST/FISTP Results
 <table>
 	<tr>
 		<td><b>ST(0)</b></td>
@@ -75,12 +75,12 @@ Table 3-27.  FIST/FISTP Results
 		<td>**</td>
 	</tr>
 	<tr>
-		<td>− 0</td>
-		<td>0</td>
+		<td>− 00</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td>+ 0</td>
-		<td>0</td>
+		<td>+ 00</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>+ 0 < F < + 1</td>
@@ -99,12 +99,12 @@ Table 3-27.  FIST/FISTP Results
 		<td>*</td>
 	</tr>
 	<tr>
-		<td colspan=2>NOTES: F Means finite floating-point value. I Means integer. * Indicates floating-point invalid-operation (#IA) exception. ** 0 or ±1, depending on the rounding mode.</td>
+		<td colspan=2>NOTES: F Means finite floating-point value. IMeans integer. * Indicates floating-point invalid-operation (#IA) exception. ** 0 or ±1, depending on the rounding mode.</td>
 	</tr>
 </table>
 
-If the source value is a non-integral value, it is rounded to an integer value, according to the rounding mode spec-
-ified by the RC field of the FPU control word.
+If the source value is a non-integral value, it is rounded to an integer value, according to the rounding mode specified by the RC field of the FPU control word.
+
 If the converted value is too large for the destination format, or if the source operand is an ∞, SNaN, QNAN, or is in
 an unsupported format, an invalid-arithmetic-operand condition is signaled. If the invalid-operation exception is
 not masked, an invalid-arithmetic-operand exception (\#IA) is generated and no value is stored in the destination
@@ -116,17 +116,17 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```java
 DEST ← Integer(ST(0));
-IF Instruction = FISTP 
-    THEN 
+IF Instruction = FISTP
+    THEN
         PopRegisterStack;
 FI;
 ```
 ### FPU Flags Affected
+
 C1
 Set to 0 if stack underflow occurred.
-Indicates rounding direction of if the inexact exception (\#P) is generated: 0 ← not roundup; 1
-← roundup.
-
+Indicates rounding direction of if the inexact exception (\#P) is generated: 0 := not roundup; 1
+:= roundup.
 Set to 0 otherwise.
 C0, C2, C3
 Undefined.
@@ -138,7 +138,6 @@ Stack underflow occurred.
 <p>#IA
 Converted value is too large for the destination format.
 Source operand is an SNaN, QNaN, ±∞, or unsupported format.
-
 <p>#P
 Value cannot be represented exactly in destination format.
 
@@ -192,6 +191,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
 <p>#GP(0)
@@ -209,5 +209,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

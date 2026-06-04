@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EMODT</b> — Change the Type of an EPC Page
 <table>
 	<tr>
@@ -37,6 +37,7 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function modifies the type of an EPC page. The security attributes are configured to prevent access to the
 EPC page at its new type until a corresponding invocation of the EACCEPT leaf confirms the modification. This
 instruction can only be executed when current privilege level is 0.
@@ -80,10 +81,10 @@ EMODT Faulting Conditions
 
 The error codes are:
 
-Table 40-34.  EMODT Return Value in RAX
+Table 41-33. EMODT Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -102,31 +103,29 @@ Table 40-34.  EMODT Return Value in RAX
 
 Concurrency Restrictions
 
-Table 40-35.  Base Concurrency Restrictions of EMODT
+Table 41-34.  Base Concurrency Restrictions of EMODT
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td>EMODT</td>
 		<td>Target [DS:RCX]</td>
 		<td>Exclusive</td>
-		<td>SGX_EPC_PAGE_ CONFLICT</td>
-		<td>EPC_PAGE_CONFLICT_ERROR</td>
+		<td>SGX_EPC_PAGE_CONFLICT</td>
 	</tr>
 </table>
 
-Vol. 3D 40-59
-SGX INSTRUCTION REFERENCES
+Vol. 3D 41-57
+INTEL® SGX INSTRUCTION REFERENCES
 
-Table 40-36.  Additional Concurrency Restrictions of EMODT
+Table 41-35. Additional Concurrency Restrictions of EMODT
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -136,7 +135,7 @@ Table 40-36.  Additional Concurrency Restrictions of EMODT
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -150,7 +149,7 @@ Table 40-36.  Additional Concurrency Restrictions of EMODT
 		<td>EMODT</td>
 		<td>Target [DS:RCX]</td>
 		<td>Exclusive</td>
-		<td>SGX_EPC_PAGE _CONFLICT</td>
+		<td>SGX_EP-C_PAGE_CON-FLICT</td>
 		<td>Concurrent</td>
 		<td></td>
 		<td>Concurrent</td>
@@ -163,7 +162,9 @@ Table 40-36.  Additional Concurrency Restrictions of EMODT
 
 
 #### Temp Variables in EMODT Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -185,11 +186,12 @@ Table 40-36.  Additional Concurrency Restrictions of EMODT
 	</tr>
 </table>
 
+```java
 IF (DS:RBX is not 64Byte Aligned)
     THEN #GP(0); FI;
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
@@ -197,7 +199,7 @@ IF ( (SCRATCH_SECINFO reserved fields are not zero ) or
     !(SCRATCH_SECINFO.FLAGS.PT is PT_TCS or SCRATCH_SECINFO.FLAGS.PT is PT_TRIM) )
     THEN #GP(0); FI;
 (* Check concurrency with SGX1 instructions on the EPC page *)
-IF (other SGX1 instructions accessing EPC page) 
+IF (other SGX1 instructions accessing EPC page)
     THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_EPC_PAGE_CONFLICT;
@@ -206,19 +208,21 @@ FI;
 IF (EPCM(DS:RCX).VALID is 0)
     THEN #PF(DS:RCX); FI;
 (* Check the EPC page for concurrency *)
-IF (EPC page in use by another SGX2 instruction) 
+IF (EPC page in use by another SGX2 instruction)
     THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_EPC_PAGE_CONFLICT;
         GOTO DONE;
-40-60 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
 FI;
+    41-58 Vol. 3D
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 IF (!(EPCM(DS:RCX).PT is PT_REG or
-    (EPCM(DS:RCX).PT is PT_TCS and SCRATCH_SECINFO.FLAGS.PT is PT_TRIM)))
+    ((EPCM(DS:RCX).PT is PT_TCS or PT_SS_FIRST or PT_SS_REST) and SCRATCH_SECINFO.FLAGS.PT is PT_TRIM)))
         THEN #PF(DS:RCX); FI;
 IF (EPCM(DS:RCX).PENDING is not 0 or (EPCM(DS:RCX).MODIFIED is not 0) )
-    THEN 
+    THEN
         RFLAGS.ZF ← 1;
         RAX ← SGX_PAGE_NOT_MODIFIABLE;
         GOTO DONE;
@@ -239,6 +243,7 @@ DONE:
 RFLAGS.CF,PF,AF,OF,SF ← 0;
 ```
 ### Flags Affected
+
 Sets ZF if page is not modifiable or if other SGX2 instructions are executing concurrently, otherwise cleared. Clears
 CF, PF, AF, OF, SF.
 
@@ -262,8 +267,7 @@ If a memory operand is locked.
 If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 
-Vol. 3D 40-61
+Vol. 3D 41-59
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

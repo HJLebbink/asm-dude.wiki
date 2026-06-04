@@ -12,7 +12,7 @@
 		<td>MR</td>
 		<td>V/V</td>
 		<td>MPX</td>
-		<td>Store the bounds in bnd and the pointer value in the index regis- ter of mib to a bound table entry (BTE) with address translation using the base of mib.</td>
+		<td>Store the bounds in bnd and the pointer value in the index register of mib to a bound table entry (BTE) with address translation using the base of mib.</td>
 	</tr>
 </table>
 
@@ -29,12 +29,13 @@
 		<td>MR</td>
 		<td>SIB.base (r): Address of pointer SIB.index(r)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 BNDSTX uses the linear address constructed from the displacement and base register of the SIB-addressing form
 of the memory operand (mib) to perform address translation to store to a bound table entry. The bounds in the
 source operand bnd are written to the lower and upper bounds in the BTE. The content of the index register of mib
@@ -63,38 +64,43 @@ implementation specific.
 base ← mib.SIB.base ? mib.SIB.base + Disp: 0;
 ptr_value ← mib.SIB.index ? mib.SIB.index : 0;
 ```
-#### Outside 64-bit mode
+#### Outside 64-bit Mode
+
 ```java
 A_BDE[31:0] ← (Zero_extend32(base[31:12] « 2) + (BNDCFG[31:12] «12 );
 A_BT[31:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H; 
-    #BR; 
+    BNDSTATUS ← A_BDE | 02H;
+    #BR;
 FI;
 A_DEST[31:0] ← (Zero_extend32(base[11:2] « 4) + (A_BT[31:2] « 2 ); // address of Bound table entry
-A_DEST[8][31:0] ← ptr_value; 
-A_DEST[0][31:0] ← BND.LB; 
-A_DEST[4][31:0] ← BND.UB; 
+A_DEST[8][31:0] ← ptr_value;
+A_DEST[0][31:0] ← BND.LB;
+A_DEST[4][31:0] ← BND.UB;
 ```
-#### In 64-bit mode
+
+#### In 64-bit Mode
+
 ```java
-A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:12] «12 );1
+                            1
+A_BDE[63:0] ← (Zero_extend64(base[47+MAWA:20] « 3) + (BNDCFG[63:12] «12 );
 A_BT[63:0] ← LoadFrom(A_BDE);
 IF A_BT[0] equal 0 Then
-    BNDSTATUS ← A_BDE | 02H; 
-    #BR; 
+    BNDSTATUS ← A_BDE | 02H;
+    #BR;
 FI;
 A_DEST[63:0] ← (Zero_extend64(base[19:3] « 5) + (A_BT[63:3] « 3 ); // address of Bound table entry
-A_DEST[16][63:0] ← ptr_value; 
-A_DEST[0][63:0] ← BND.LB; 
-A_DEST[8][63:0] ← BND.UB; 
+A_DEST[16][63:0] ← ptr_value;
+A_DEST[0][63:0] ← BND.LB;
+A_DEST[8][63:0] ← BND.UB;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val); 
+BNDSTX: _bnd_store_ptr_bounds(const void **ptr_addr, const void *ptr_val);
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -136,12 +142,11 @@ If a page fault occurs.
 
 Same exceptions as in protected mode.
 
-1.
-If CPL < 3, the supervisor MAWA (MAWAS) is used; this value is 0. If CPL = 3, the user MAWA (MAWAU) is used; this value is enumer-
-ated in CPUID.(EAX=07H,ECX=0H):ECX.MAWAU[bits 21:17]. See Section 17.3.1 of Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 1.
+1. If CPL < 3, the supervisor MAWA (MAWAS) is used; this value is 0. If CPL = 3, the user MAWA (MAWAU) is used; this value is enumerated in CPUID.07H.00H:ECX.MPX_MAWAU[21:17]. See Appendix E.3.1 of Intel 64 and IA-32 Architectures Software Developer’s
+Manual, Volume 1.
 
 ### 64-Bit Mode Exceptions
+
 <p>#BR
 If the bound directory entry is invalid.
 <p>#UD
@@ -155,5 +160,4 @@ If the destination operand points to a non-writable segment
 If a page fault occurs.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,15 +1,15 @@
-<b>XACQUIRE / XRELEASE</b> —  Hardware Lock Elision Prefix Hints
+<b>XACQUIRE / XRELEASE</b> — Hardware Lock Elision Prefix Hints
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
 		<td><b>64/32bit Mode Support</b></td>
-		<td><b>CPUID Feature Flag</b></td>
+		<td><b>CPUID Feature Flag<sup>1</sup></b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>F2 XACQUIRE</td>
 		<td>V/V</td>
-		<td>HLE</td>
+		<td>HLE<sup>1</sup></td>
 		<td>A hint used with an “XACQUIRE-enabled“ instruction to start lock elision on the instruction memory operand address.</td>
 	</tr>
 	<tr>
@@ -49,8 +49,8 @@ OR, SBB, SUB, XOR, XADD, and XCHG.
 
  * The “MOV mem, reg” (Opcode 88H/89H) and “MOV mem, imm” (Opcode C6H/C7H) instructions. In these
 cases, the XRELEASE is recognized without the presence of the LOCK prefix.
-
-The lock variables must satisfy the guidelines described in Intel® 64 and IA-32 Architectures Software Developer’s
+®
+The lock variables must satisfy the guidelines described in Intel 64 and IA-32 Architectures Software Developer’s
 Manual, Volume 1, Section 16.3.3, for elision to be successful, otherwise an HLE abort may be signaled.
 
 If an encoded byte sequence that meets XACQUIRE/XRELEASE requirements includes both prefixes, then the HLE
@@ -62,33 +62,33 @@ Intel 64 and IA-32 Compatibility
 
 The effect of the XACQUIRE/XRELEASE prefix hint is the same in non-64-bit modes and in 64-bit mode.
 
-For instructions that do not support the XACQUIRE hint, the presence of the F2H  prefix behaves the same way as
+For instructions that do not support the XACQUIRE hint, the presence of the F2H prefix behaves the same way as
 prior hardware, according to
 
- *  REPNE/REPNZ semantics for string instructions,
+ * REPNE/REPNZ semantics for string instructions,
 
- *  Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
+ * Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
 
- *  Cause \#UD if prepending the VEX prefix.
+ * Cause \#UD if prepending the VEX prefix.
 
- *  Undefined for non-string instructions or other situations.
+ * Undefined for non-string instructions or other situations.
 
-For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as in
-prior hardware, according to
+For instructions that do not support the XRELEASE hint, the presence of the F3H prefix behaves the same way as
+in prior hardware, according to
 
- *  REP/REPE/REPZ semantics for string instructions,
+ * REP/REPE/REPZ semantics for string instructions,
 
- *  Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
+ * Serve as SIMD prefix for legacy SIMD instructions operating on XMM register
 
- *  Cause \#UD if prepending the VEX prefix.
+ * Cause \#UD if prepending the VEX prefix.
 
-
- *  Undefined for non-string instructions or other situations.
+ * Undefined for non-string instructions or other situations.
 
 ### Operation
 
 
 #### XACQUIRE
+
 ```java
 IF XACQUIRE-enabled instruction
     THEN
@@ -97,33 +97,35 @@ IF XACQUIRE-enabled instruction
             IF (HLE_NEST_COUNT = 1) THEN
                 HLE_ACTIVE ← 1
                 IF 64-bit mode
-                    THEN 
+                    THEN
                         restartRIP ← instruction pointer of the XACQUIRE-enabled instruction
                     ELSE
                         restartEIP ← instruction pointer of the XACQUIRE-enabled instruction
                 FI;
                 Enter HLE Execution (* record register state, start tracking memory state *)
             FI; (* HLE_NEST_COUNT = 1*)
-            IF ElisionBufferAvailable 
+            IF ElisionBufferAvailable
                 THEN
                     Allocate elision buffer
                     Record address and data for forwarding and commit checking
                     Perform elision
-                ELSE 
+                ELSE
                     Perform lock acquire operation transactionally but without elision
             FI;
-        ELSE (* HLE_NEST_COUNT = MAX_HLE_NEST_COUNT *)
+        ELSE (* HLE_NEST_COUNT = MAX_HLE_NEST_COUNT*)
                 GOTO HLE_ABORT_PROCESSING
         FI;
     ELSE
         Treat instruction as non-XACQUIRE F2H prefixed legacy instruction
 FI;
 ```
+
 #### XRELEASE
+
 ```java
-IF XRELEASE-enabled instruction 
+IF XRELEASE-enabled instruction
     THEN
-        IF (HLE_NEST_COUNT > 0) 
+        IF (HLE_NEST_COUNT > 0)
             THEN
                 HLE_NEST_COUNT--
                 IF lock address matches in elision buffer THEN
@@ -133,12 +135,12 @@ IF XRELEASE-enabled instruction
                         GOTO HLE_ABORT_PROCESSING
                     FI;
                 FI;
-                IF (HLE_NEST_COUNT = 0) 
+                IF (HLE_NEST_COUNT = 0)
                     THEN
-                        IF NoAllocatedElisionBuffer 
+                        IF NoAllocatedElisionBuffer
                             THEN
                             Try to commit transactional execution
-                            IF fail to commit transactional execution 
+                            IF fail to commit transactional execution
                             THEN
                             GOTO HLE_ABORT_PROCESSING;
                             ELSE (* commit success *)
@@ -149,18 +151,18 @@ IF XRELEASE-enabled instruction
                         FI;
                 FI;
         FI; (* HLE_NEST_COUNT > 0 *)
-    ELSE 
+    ELSE
         Treat instruction as non-XRELEASE F3H prefixed legacy instruction
 FI;
 (* For any HLE abort condition encountered during HLE execution *)
 HLE_ABORT_PROCESSING:
-  HLE_ACTIVE ← 0
+HLE_ACTIVE ← 0
     HLE_NEST_COUNT ← 0
     Restore architectural register state
     Discard memory updates performed in transaction
     Free any allocated lock elision buffers
     IF 64-bit mode
-        THEN 
+        THEN
             RIP ← restartRIP
         ELSE
             EIP ← restartEIP
@@ -168,8 +170,10 @@ HLE_ABORT_PROCESSING:
     Execute and retire instruction at RIP (or EIP) and ignore any HLE hint
 END
 ```
+
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
@@ -177,5 +181,4 @@ None
 If the use of prefix causes instruction length to exceed 15 bytes.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

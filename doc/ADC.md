@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 15 id</td>
-		<td>ADC RAX, imm32</td>
+		<td>ADC RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,18 +42,10 @@
 	</tr>
 	<tr>
 		<td>80 /2 ib</td>
-		<td>ADC r/m8, imm8</td>
+		<td>ADC r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Add with carry imm8 to r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 80 /2 ib</td>
-		<td>ADC r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Add with carry imm8 to r/m8.</td>
 	</tr>
 	<tr>
@@ -98,7 +90,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 83 /2 ib</td>
-		<td>ADC r/m64, imm8</td>
+		<td>ADC r/m64, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -106,19 +98,11 @@
 	</tr>
 	<tr>
 		<td>10 /r</td>
-		<td>ADC r/m8, r8</td>
+		<td>ADC r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add with carry byte register to r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 10 /r</td>
-		<td>ADC r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Add with carry byte register to r/m64.</td>
 	</tr>
 	<tr>
 		<td>11 /r</td>
@@ -138,7 +122,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 11 /r</td>
-		<td>ADC r/m64, r64</td>
+		<td>ADC r/m64, r64<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -146,19 +130,11 @@
 	</tr>
 	<tr>
 		<td>12 /r</td>
-		<td>ADC r8, r/m8</td>
+		<td>ADC r8, r/m8<sup>1</sup></td>
 		<td>RM</td>
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Add with carry r/m8 to byte register.</td>
-	</tr>
-	<tr>
-		<td>REX + 12 /r</td>
-		<td>ADC r8*, r/m8*</td>
-		<td>RM</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Add with carry r/m64 to byte register.</td>
 	</tr>
 	<tr>
 		<td>13 /r</td>
@@ -186,7 +162,8 @@
 	</tr>
 </table>
 
-\*In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -201,46 +178,47 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>I</td>
 		<td>AL/AX/EAX/RAX</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adds the destination operand (first operand), the source operand (second operand), and the carry (CF) flag and
 stores the result in the destination operand. The destination operand can be a register or a memory location; the
 source operand can be an immediate, a register, or a memory location. (However, two memory operands cannot be
 used in one instruction.) The state of the CF flag represents a carry from a previous addition. When an immediate
 value is used as an operand, it is sign-extended to the length of the destination operand format.
+
 The ADC instruction does not distinguish between signed or unsigned operands. Instead, the processor evaluates
 the result for both data types and sets the OF and CF flags to indicate a carry in the signed or unsigned result,
 respectively. The SF flag indicates the sign of the signed result.
 
 The ADC instruction is usually executed as part of a multibyte or multiword addition in which an ADD instruction is
 followed by an ADC instruction.
-
 This instruction can be used with a LOCK prefix to allow the instruction to be executed atomically.
 
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
@@ -254,15 +232,10 @@ DEST ← DEST + SRC + CF;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-ADC:
-extern unsigned char _addcarry_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *sum_out);
-ADC:
-extern unsigned char _addcarry_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short 
-*sum_out);
-ADC:
-extern unsigned char _addcarry_u32(unsigned char c_in, unsigned int src1, unsigned char int, unsigned int *sum_out);
-ADC:
-extern unsigned char _addcarry_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64 
+ADC extern unsigned char _addcarry_u8(unsigned char c_in, unsigned char src1, unsigned char src2, unsigned char *sum_out);
+ADC extern unsigned char _addcarry_u16(unsigned char c_in, unsigned short src1, unsigned short src2, unsigned short *sum_out);
+ADC extern unsigned char _addcarry_u32(unsigned char c_in, unsigned int src1, unsigned char int, unsigned int *sum_out);
+ADC extern unsigned char _addcarry_u64(unsigned char c_in, unsigned __int64 src1, unsigned __int64 src2, unsigned __int64
 *sum_out);
 ```
 ### Flags Affected
@@ -309,6 +282,7 @@ If alignment checking is enabled and an unaligned memory reference is made.
 If the LOCK prefix is used but the destination is not a memory operand.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -326,5 +300,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

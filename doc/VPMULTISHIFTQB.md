@@ -1,4 +1,4 @@
-<b>VPMULTISHIFTQB</b> — Select Packed Unaligned Bytes from Quadword Sources
+<b>VPMULTISHIFTQB</b> — Select Packed Unaligned Bytes From Quadword Sources
 <table>
 	<tr>
 		<td><b>Opcode / Instruction</b></td>
@@ -8,24 +8,24 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 83 /r VPMULTISHIFTQB xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 83 /r VPMULTISHIFTQB xmm1 {k1}{z}, xmm2,xmm3/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI AVX512VL</td>
+		<td>(AVX512VL AND AVX512_VBMI) OR AVX10.1</td>
 		<td>Select unaligned bytes from qwords in xmm3/m128/m64bcst using control bytes in xmm2, write byte results to xmm1 under k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 83 /r VPMULTISHIFTQB ymm1 {k1}{z}, ymm2,ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 83 /r VPMULTISHIFTQB ymm1 {k1}{z}, ymm2,ymm3/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI AVX512VL</td>
+		<td>(AVX512VL AVX512_VBMI) OR AVX10.1</td>
 		<td>Select unaligned bytes from qwords in ymm3/m256/m64bcst using control bytes in ymm2, write byte results to ymm1 under k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 83 /r VPMULTISHIFTQB zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 83 /r VPMULTISHIFTQB zmm1 {k1}{z}, zmm2,zmm3/m512/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI</td>
+		<td>AVX512_VBMI OR AVX10.1</td>
 		<td>Select unaligned bytes from qwords in zmm3/m512/m64bcst using control bytes in zmm2, write byte results to zmm1 under k1.</td>
 	</tr>
 </table>
@@ -47,12 +47,13 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction selects eight unaligned bytes from each input qword element of the second source operand (the
 third operand) and writes eight assembled bytes for each qword element in the destination operand (the first
 operand). Each byte result is selected using a byte-granular shift control within the corresponding qword element
@@ -61,8 +62,7 @@ writemask k1.
 
 Only the low 6 bits of each control byte are used to select an 8-bit slot to extract the output byte from the qword
 data in the second source operand. The starting bit of the 8-bit slot can be unaligned relative to any byte boundary
-and is extracted from the input qword source at the location specified in the low 6-bit of the control byte. If the 8-
-bit slot would exceed the qword boundary, the out-of-bound portion of the 8-bit slot is wrapped back to start from
+and is extracted from the input qword source at the location specified in the low 6-bit of the control byte. If the 8-bit slot would exceed the qword boundary, the out-of-bound portion of the 8-bit slot is wrapped back to start from
 bit 0 of the input qword element.
 
 The first source operand is a ZMM/YMM/XMM register. The second source operand can be a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The destination operand is a ZMM/YMM/XMM register.
@@ -71,6 +71,7 @@ The first source operand is a ZMM/YMM/XMM register. The second source operand ca
 
 
 #### VPMULTISHIFTQB DEST, SRC1, SRC2 (EVEX encoded version)
+
 ```java
 (KL, VL) = (2, 128),(4, 256), (8, 512)
 FOR i ← 0 TO KL-1
@@ -79,9 +80,9 @@ FOR i ← 0 TO KL-1
     ELSE
             tcur ← src2.qword[i];
     FI;
-    FOR j ← 0 to 7 
+    FOR j ← 0 to 7
         ctrl ← src1.qword[i].byte[j] & 63;
-        FOR k ← 0 to 7 
+        FOR k ← 0 to 7
             res.bit[k] ← tcur.bit[ (ctrl+k) mod 64 ];
         ENDFOR
         IF k1[i*8+j] or no writemask THEN
@@ -105,12 +106,12 @@ VPMULTISHIFTQB __m128i _mm_mask_multishift_epi64_epi8(__m128i s, __mmask8 k, __m
 VPMULTISHIFTQB __m128i _mm_maskz_multishift_epi64_epi8( __mmask8 k, __m128i a, __m128i b);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Exceptions Type E4NF.
+See Table 2-52, “Type E4NF Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -31,17 +31,17 @@
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies words from the source operand (second operand) and inserts them in the destination operand (first
-operand) at word locations selected with the order operand (third operand). This operation is similar to the opera-
-tion used by the PSHUFD instruction, which is illustrated in Figure 4-16. For the PSHUFW instruction, each 2-bit
-field in the order operand selects the contents of one word location in the destination operand. The encodings of the
-order operand fields select words from the source operand to be copied to the destination operand.
+operand) at word locations selected with the order operand (third operand). This operation is similar to the operation used by the PSHUFD instruction, which is illustrated in Figure 4-16. For the PSHUFW instruction, each 2-bit
+field in the order operand selects the contents of one word location in the destination operand. The encodings of
+the order operand fields select words from the source operand to be copied to the destination operand.
 
 The source operand can be an MMX technology register or a 64-bit memory location. The destination operand is an
 MMX technology register. The order operand is an 8-bit immediate. Note that this instruction permits a word in the
@@ -60,8 +60,7 @@ DEST[63:48] ← (SRC >> (ORDER[7:6] * 16))[15:0];
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-PSHUFW:
-__m64 _mm_shuffle_pi16(__m64 a, int n)
+PSHUFW __m64 _mm_shuffle_pi16(__m64 a, int n)
 ```
 ### Flags Affected
 
@@ -72,10 +71,9 @@ None.
 None.
 
 ### Other Exceptions
-
-See Table 22-7, “Exception Conditions for SIMD/MMX Instructions with Memory Reference,” in the Intel® 64 and
-IA-32 Architectures Software Developer’s Manual, Volume 3A.
+®
+See Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel
+64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

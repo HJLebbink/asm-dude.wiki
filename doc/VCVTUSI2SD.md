@@ -1,31 +1,30 @@
-<b>VCVTUSI2SD</b> — Convert Unsigned Integer to Scalar Double-Precision Floating-Point Value
+<b>VCVTUSI2SD</b> — Convert Unsigned Integer to Scalar Double Precision Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F2.0F.W0 7B /r VCVTUSI2SD xmm1, xmm2, r/m32</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert one unsigned doubleword integer from r/m32 to one double-precision floating-point value in xmm1.</td>
+		<td>EVEX.LLIG.F2.0F.W0 7B /r VCVTUSI2SD xmm1, xmm2, r/m32</td>
+		<td>AV/V</td>
+		<td>1</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one unsigned doubleword integer from r/m32 to one double precision floating-point value in xmm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F2.0F.W1 7B /r VCVTUSI2SD xmm1, xmm2, r/m64{er}</td>
-		<td>A</td>
-		<td>V/N.E.1</td>
-		<td>AVX512F</td>
-		<td>Convert one unsigned quadword integer from r/m64 to one double-precision floating-point value in xmm1.</td>
+		<td>EVEX.LLIG.F2.0F.W1 7B /r VCVTUSI2SD xmm1, xmm2, r/m64{er}</td>
+		<td>AV/N.E.</td>
+		<td>1</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one unsigned quadword integer from r/m64 to one double precision floating-point value in xmm1.</td>
 	</tr>
 </table>
 
 NOTES:
-1. For this specific instruction, EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 version is
-used.
+1. For this specific instruction, EVEX.W in non-64 bit is ignored; the instruction behaves as if the W0 version is used.
 
 ### Instruction Operand Encoding
 <table>
@@ -41,22 +40,22 @@ used.
 		<td>A</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Converts an unsigned doubleword integer (or unsigned quadword integer if operand size is 64 bits) in the second
-source operand to a double-precision floating-point value in the destination operand. The result is stored in the low
+source operand to a double precision floating-point value in the destination operand. The result is stored in the low
 quadword of the destination operand. When conversion is inexact, the value returned is rounded according to the
 rounding control bits in the MXCSR register.
 
 The second source operand can be a general-purpose register or a 32/64-bit memory location. The first source and
-destination operands are XMM registers. Bits (127:64) of the XMM register destination are copied from corresponding
- bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
+destination operands are XMM registers. Bits (127:64) of the XMM register destination are copied from corresponding bits in the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
 
 EVEX.W1 version: promotes the instruction to use 64-bit input value in 64-bit mode.
 
@@ -65,13 +64,14 @@ EVEX.W0 version: attempt to encode this instruction with EVEX embedded rounding 
 ### Operation
 
 
-#### VCVTUSI2SD (EVEX encoded version)
+#### VCVTUSI2SD (EVEX Encoded Version)
+
 ```java
-IF (SRC2 *is register*) AND (EVEX.b = 1) 
+IF (SRC2 *is register*) AND (EVEX.b = 1)
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 IF 64-Bit Mode And OperandSize = 64
 THEN
@@ -80,21 +80,22 @@ ELSE
     DEST[63:0] ← Convert_UInteger_To_Double_Precision_Floating_Point(SRC2[31:0]);
 FI;
 DEST[127:64] ← SRC1[127:64]
-DEST[MAXVL-1:128] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a); 
+VCVTUSI2SD __m128d _mm_cvtu32_sd( __m128d s, unsigned a);
 VCVTUSI2SD __m128d _mm_cvtu64_sd( __m128d s, unsigned __int64 a);
 VCVTUSI2SD __m128d _mm_cvt_roundu64_sd( __m128d s, unsigned __int64 a, int r);
 ```
 ### SIMD Floating-Point Exceptions
-Precision
+
+Precision.
 
 ### Other Exceptions
 
-See Exceptions Type E3NF if W1, else type E10NF.
+See Table 2-50, “Type E3NF Class Exception Conditions” if W1; otherwise, see Table 2-61, “Type E10NF Class
+Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

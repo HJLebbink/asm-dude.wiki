@@ -11,48 +11,48 @@
 	<tr>
 		<td>0F A4 /r ib</td>
 		<td>SHLD r/m16, r16, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m16 to left imm8 places while shifting bits from r16 in from the right.</td>
 	</tr>
 	<tr>
 		<td>0F A5 /r</td>
 		<td>SHLD r/m16, r16, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m16 to left CL places while shifting bits from r16 in from the right.</td>
 	</tr>
 	<tr>
 		<td>0F A4 /r ib</td>
 		<td>SHLD r/m32, r32, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m32 to left imm8 places while shifting bits from r32 in from the right.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F A4 /r ib</td>
 		<td>SHLD r/m64, r64, imm8</td>
-		<td>MRI Valid</td>
-		<td></td>
+		<td>MRI</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to left imm8 places while shifting bits from r64 in from the right.</td>
 	</tr>
 	<tr>
 		<td>0F A5 /r</td>
 		<td>SHLD r/m32, r32, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Shift r/m32 to left CL places while shifting bits from r32 in from the right.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F A5 /r</td>
 		<td>SHLD r/m64, r64, CL</td>
-		<td>MRC Valid</td>
-		<td></td>
+		<td>MRC</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Shift r/m64 to left CL places while shifting bits from r64 in from the right.</td>
 	</tr>
@@ -73,19 +73,20 @@
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MRC</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>CL</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The SHLD instruction is used for multi-precision shifts of 64 bits or more.
 
 The instruction shifts the first operand (destination operand) to the left the number of bits specified by the third
@@ -110,39 +111,39 @@ limits.
 ### Operation
 
 ```java
-IF (In 64-Bit Mode and REX.W = 1) 
+IF (In 64-Bit Mode and REX.W = 1)
     THEN COUNT ← COUNT MOD 64;
     ELSE COUNT ← COUNT MOD 32;
 FI
 SIZE ← OperandSize;
-IF COUNT = 0
-    THEN 
-        No operation;
-    ELSE
-        IF COUNT > SIZE
-            THEN (* Bad parameters *)
-                DEST is undefined;
-                CF, OF, SF, ZF, AF, PF are undefined;
-            ELSE (* Perform the shift *)
-                CF ← BIT[DEST, SIZE – COUNT];
-                (* Last bit shifted out on exit *)
-                FOR i ← SIZE – 1 DOWN TO COUNT
-                    DO
-                        Bit(DEST, i) ← Bit(DEST, i – COUNT);
-                    OD;
-                FOR i ← COUNT – 1 DOWN TO 0
-                    DO
-                        BIT[DEST, i] ← BIT[SRC, i – COUNT + SIZE];
-                    OD;
-        FI;
+tempDEST ← DEST;
+IF COUNT > SIZE
+    THEN (* Bad parameters *)
+        tempDEST is undefined;
+```
+```java
+        CF, OF, SF, ZF, AF, PF are undefined;
+    ELSE IF COUNT > 0 (* Perform the shift *)
+        CF ← BIT[tempDEST, SIZE – COUNT];
+        (* Last bit shifted out on exit *)
+        FOR i ← SIZE – 1 DOWN TO COUNT
+            DO
+                Bit(tempDEST, i) ← Bit(tempDEST, i – COUNT);
+            OD;
+        FOR i ← COUNT – 1 DOWN TO 0
+            DO
+                BIT[tempDEST, i] ← BIT[SRC, i – COUNT + SIZE];
+            OD;
 FI;
+DEST ← tempDEST;
 ```
 ### Flags Affected
-If the count is 1 or greater, the CF flag is filled with the last bit shifted out of the destination operand and the SF, ZF,
-and PF flags are set according to the value of the result. For a 1-bit shift, the OF flag is set if a sign change occurred;
-otherwise, it is cleared. For shifts greater than 1 bit, the OF flag is undefined. If a shift occurs, the AF flag is unde-
-fined. If the count operand is 0, the flags are not affected. If the count is greater than the operand size, the flags
-are undefined.
+
+If the count is 1 or greater, the CF flag is filled with the last bit shifted out of the destination operand and the SF,
+ZF, and PF flags are set according to the value of the result. For a 1-bit shift, the OF flag is set if a sign change
+occurred; otherwise, it is cleared. For shifts greater than 1 bit, the OF flag is undefined. If a shift occurs, the AF flag
+is undefined. If the count operand is 0, the flags are not affected. If the count is greater than the operand size, the
+flags are undefined.
 
 ### Protected Mode Exceptions
 
@@ -187,6 +188,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
 <p>#GP(0)
@@ -200,5 +202,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

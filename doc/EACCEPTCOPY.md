@@ -1,3 +1,4 @@
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EACCEPTCOPY</b> — Initialize a Pending Page
 <table>
 	<tr>
@@ -31,13 +32,14 @@
 		<td>EACCEPTCOPY (In)</td>
 		<td>Return Error Code (Out)</td>
 		<td>Address of a SECINFO (In)</td>
-		<td>Address of the destina- tion EPC page (In)</td>
+		<td>Address of the destination EPC page (In)</td>
 		<td>Address of the source EPC page (In)</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This leaf function copies the contents of an existing EPC page into an uninitialized EPC page (created by EAUG).
 After initialization, the instruction may also modify the access rights associated with the destination EPC page. This
 instruction leaf can only be executed when inside the enclave.
@@ -84,10 +86,10 @@ EACCEPTCOPY Faulting Conditions
 
 The error codes are:
 
-Table 40-57.  EACCEPTCOPY Return Value in RAX
+Table 41-53. EACCEPTCOPY Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -100,42 +102,41 @@ Table 40-57.  EACCEPTCOPY Return Value in RAX
 	</tr>
 </table>
 
+Vol. 3D 41-79
+INTEL® SGX INSTRUCTION REFERENCES
+
 Concurrency Restrictions
 
-Table 40-58.  Base Concurrency Restrictions of EACCEPTCOPY
+Table 41-54.  Base Concurrency Restrictions of EACCEPTCOPY
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
-		<td rowspan=3>EACCEPTCOPY Target [DS:RCX]</td>
-		<td></td>
+		<td rowspan=3>EACCEPTCOPY</td>
+		<td>Target [DS:RCX]</td>
 		<td>Concurrent</td>
-		<td></td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>Source [DS:RDX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 	<tr>
 		<td>SECINFO [DS:RBX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-59.  Additional Concurrency Restrictions of EACCEPTCOPY
+Table 41-55. Additional Concurrency Restrictions of EACCEPTCOPY
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -145,7 +146,7 @@ Table 40-59.  Additional Concurrency Restrictions of EACCEPTCOPY
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -156,8 +157,8 @@ Table 40-59.  Additional Concurrency Restrictions of EACCEPTCOPY
 		<td>On Conflict</td>
 	</tr>
 	<tr>
-		<td rowspan=3>EACCEPTCOPY Target [DS:RCX]</td>
-		<td></td>
+		<td rowspan=3>EACCEPTCOPY</td>
+		<td>Target [DS:RCX]</td>
 		<td>Exclusive</td>
 		<td>#GP</td>
 		<td>Concurrent</td>
@@ -190,7 +191,9 @@ Table 40-59.  Additional Concurrency Restrictions of EACCEPTCOPY
 
 
 #### Temp Variables in EACCEPTCOPY Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -206,53 +209,58 @@ Table 40-59.  Additional Concurrency Restrictions of EACCEPTCOPY
 	</tr>
 </table>
 
+```java
 IF (DS:RBX is not 64Byte Aligned)
     THEN #GP(0); FI;
 IF ( (DS:RCX is not 4KByte Aligned) or (DS:RDX is not 4KByte Aligned) )
     THEN #GP(0); FI;
 IF ((DS:RBX is not within CR_ELRANGE) or (DS:RCX is not within CR_ELRANGE) or (DS:RDX is not within CR_ELRANGE))
     THEN #GP(0); FI;
-IF (DS:RBX does not resolve within an EPC) 
+IF (DS:RBX does not resolve within an EPC)
     THEN #PF(DS:RBX); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
-IF (DS:RDX does not resolve within an EPC) 
+IF (DS:RDX does not resolve within an EPC)
     THEN #PF(DS:RDX); FI;
-IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:RBX &~FFFH).PENDING ≠ 0) or 
-    (EPCM(DS:RBX &~FFFH).MODIFIED ≠ 0) or (EPCM(DS:RBX &~FFFH).BLOCKED ≠ 0) or (EPCM(DS:RBX &~FFFH).PT ≠ PT_REG) or 
+IF ( (EPCM(DS:RBX &~FFFH).VALID = 0) or (EPCM(DS:RBX &~FFFH).R = 0) or (EPCM(DS:RBX &~FFFH).PENDING ≠ 0) or
+    (EPCM(DS:RBX &~FFFH).MODIFIED ≠ 0) or (EPCM(DS:RBX &~FFFH).BLOCKED ≠ 0) or (EPCM(DS:RBX &~FFFH).PT ≠ PT_REG) or
     (EPCM(DS:RBX &~FFFH).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RBX &~FFFH).ENCLAVEADDRESS ≠ DS:RBX) )
     THEN #PF(DS:RBX); FI;
+    41-80 Vol. 3D
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 (* Copy 64 bytes of contents *)
 SCRATCH_SECINFO ← DS:RBX;
 (* Check for misconfigured SECINFO flags*)
 IF ( (SCRATCH_SECINFO reserved fields are not zero ) or (SCRATCH_SECINFO.FLAGS.R=0) AND(SCRATCH_SECINFO.FLAGS.W≠0 ) or
-    (SCRATCH_SECINFO.FLAGS.PT is not PT_REG) ) 
+    (SCRATCH_SECINFO.FLAGS.PT is not PT_REG) )
     THEN #GP(0); FI;
 (* Check security attributes of the source EPC page *)
-IF ( (EPCM(DS:RDX).VALID = 0) or (EPCM(DS:RCX).R = 0) or (EPCM(DS:RDX).PENDING ≠ 0) or (EPCM(DS:RDX).MODIFIED ≠ 0) or 
+IF ( (EPCM(DS:RDX).VALID = 0) or (EPCM(DS:RCX).R = 0) or (EPCM(DS:RDX).PENDING ≠ 0) or (EPCM(DS:RDX).MODIFIED ≠ 0) or
     (EPCM(DS:RDX).BLOCKED ≠ 0) or (EPCM(DS:RDX).PT ≠ PT_REG) or (EPCM(DS:RDX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RDX).ENCLAVEADDRESS ≠ DS:RDX))
     THEN #PF(DS:RDX); FI;
 (* Check security attributes of the destination EPC page *)
-IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 1) or (EPCM(DS:RCX).MODIFIED ≠ 0) or 
+IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 1) or (EPCM(DS:RCX).MODIFIED ≠ 0) or
     (EPCM(DS:RDX).BLOCKED ≠ 0) or (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) )
-    THEN 
+    THEN
         RFLAGS.ZF ← 1;
-        RAX ← SGX_PAGE_ATTRIBUTES_MISMATCH; 
+        RAX ← SGX_PAGE_ATTRIBUTES_MISMATCH;
         GOTO DONE;
 FI;
 (* Check the destination EPC page for concurrency *)
-IF (destination EPC page in use ) 
+IF (destination EPC page in use )
     THEN #GP(0); FI;
 (* Re-Check security attributes of the destination EPC page *)
-IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 1) or (EPCM(DS:RCX).MODIFIED ≠ 0) or 
-    (EPCM(DS:RCX).R ≠ 1) or (EPCM(DS:RCX).W ≠ 1) or (EPCM(DS:RCX).X ≠ 0) or 
+IF ( (EPCM(DS:RCX).VALID = 0) or (EPCM(DS:RCX).PENDING ≠ 1) or (EPCM(DS:RCX).MODIFIED ≠ 0) or
+    (EPCM(DS:RCX).R ≠ 1) or (EPCM(DS:RCX).W ≠ 1) or (EPCM(DS:RCX).X ≠ 0) or
     (EPCM(DS:RCX).PT ≠ SCRATCH_SECINFO.FLAGS.PT) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or
     (EPCM(DS:RCX).ENCLAVEADDRESS ≠ DS:RCX))
-    THEN 
+    THEN
         RFLAGS.ZF ← 1;
-        RAX ← SGX_PAGE_ATTRIBUTES_MISMATCH; 
+        RAX ← SGX_PAGE_ATTRIBUTES_MISMATCH;
         GOTO DONE;
 FI;
 (* Copy 4KBbytes form the source to destination EPC page*)
@@ -266,13 +274,19 @@ RFLAGS.ZF ← 0;
 RAX ← 0;
 DONE:
 RFLAGS.CF,PF,AF,OF,SF ← 0;
+                            Vol. 3D 41-81
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
 ```
 ### Flags Affected
-Sets ZF if page is not modifiable, otherwise cleared. Clears CF, PF, AF, OF, SF
+
+Sets ZF if page is not modifiable, otherwise cleared. Clears CF, PF, AF, OF, SF.
 
 ### Protected Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand effective address is outside the DS segment limit.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
@@ -284,6 +298,7 @@ If EPC page has incorrect page type or security attributes.
 ### 64-Bit Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If a memory operand is non-canonical form.
 If a memory operand is not properly aligned.
 If a memory operand is locked.
@@ -292,6 +307,7 @@ If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 If EPC page has incorrect page type or security attributes.
 
+41-82 Vol. 3D
+
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

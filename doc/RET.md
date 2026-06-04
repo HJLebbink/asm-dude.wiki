@@ -1,4 +1,4 @@
-<b>RET</b> — Return from Procedure
+<b>RET</b> — Return From Procedure
 <table>
 	<tr>
 		<td><b>Opcode*</b></td>
@@ -20,8 +20,8 @@
 		<td>CB</td>
 		<td>RET</td>
 		<td>ZO</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Far return to calling procedure.</td>
 	</tr>
 	<tr>
@@ -54,22 +54,23 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>I</td>
-		<td>imm16</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>Iimm16</td>
+		<td></td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Transfers program control to a return address located on the top of the stack. The address is usually placed on the
 stack by a CALL instruction, and the return is made to the instruction that follows the CALL instruction.
 
@@ -81,8 +82,7 @@ instruction must specify the same number of bytes as is specified in the word co
 
 The RET instruction can be used to execute three different types of returns:
 
- *  Near return — A return to a calling procedure within the current code segment (the segment currently pointed
-
+ * Near return — A return to a calling procedure within the current code segment (the segment currently pointed
 to by the CS register), sometimes referred to as an intrasegment return.
 
  * Far return — A return to a calling procedure located in a different segment than the current code segment,
@@ -91,8 +91,7 @@ sometimes referred to as an intersegment return.
  * Inter-privilege-level far return — A far return to a different privilege level than that of the currently
 executing program or procedure.
 
-The inter-privilege-level return type can only be executed in protected mode. See the section titled “Calling Proce-
-dures Using Call and RET” in Chapter 6 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual,
+The inter-privilege-level return type can only be executed in protected mode. See the section titled “Calling Procedures Using Call and RET” in Chapter 6 of the Intel 64 and IA-32 Architectures Software Developer’s Manual,
 Volume 1, for detailed information on near, far, and inter-privilege-level returns.
 
 When executing a near return, the processor pops the return instruction pointer (offset) from the top of the stack
@@ -103,8 +102,7 @@ register, then pops the segment selector from the top of the stack into the CS r
 program execution in the new code segment at the new instruction pointer.
 
 The mechanics of an inter-privilege-level far return are similar to an intersegment return, except that the
-processor examines the privilege levels and access rights of the code and stack segments being returned to deter-
-mine if the control transfer is allowed to be made. The DS, ES, FS, and GS segment registers are cleared by the RET
+processor examines the privilege levels and access rights of the code and stack segments being returned to determine if the control transfer is allowed to be made. The DS, ES, FS, and GS segment registers are cleared by the RET
 instruction during an inter-privilege-level return if they refer to segments that are not allowed to be accessed at the
 new privilege level. Since a stack switch also occurs on an inter-privilege level return, the ESP and SS registers are
 loaded from the stack.
@@ -113,26 +111,51 @@ If parameters are passed to the called procedure during an inter-privilege level
 must be used with the RET instruction to release the parameters on the return. Here, the parameters are released
 both from the called procedure’s stack and the calling procedure’s stack (that is, the stack being returned to).
 
-In 64-bit mode, the default operation size of this instruction is the stack-address size, i.e. 64 bits. This applies to
+In 64-bit mode, the default operation size of this instruction is the stack-address size, i.e., 64 bits. This applies to
 near returns, not far returns; the default operation size of far returns is 32 bits.
+Refer to Chapter 6, “Procedure Calls, Interrupts, and Exceptions‚” and Chapter 18, “Control-flow Enforcement
+®
+Technology (CET)‚” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for CET
+details.
+
+When FRED transitions are enabled, an execution of far RET that would change CPL causes a general-protection
+exception, as does an execution of far RET that would enter compatibility mode when CPL is 0.
+
+Instruction ordering. Instructions following a far return may be fetched from memory before earlier instructions
+complete execution, but they will not execute (even speculatively) until all instructions prior to the far return have
+completed execution (the later instructions may execute before data stored by the earlier instructions have
+become globally visible).
+
+Unlike near indirect CALL and near indirect JMP, the processor will not speculatively execute the next sequential
+instruction after a near RET unless that instruction is also the target of a jump or is a target in a branch predictor.
 
 ### Operation
 
 ```java
 (* Near return *)
-IF instruction = near return 
+IF instruction = near return
     THEN;
         IF OperandSize = 32
             THEN
                 IF top 4 bytes of stack not within stack limits
                     THEN #SS(0); FI;
                 EIP ← Pop();
+                IF ShadowStackEnabled(CPL)
+                    tempSsEIP = ShadowStackPop4B();
+                    IF EIP != TempSsEIP
+                        THEN #CP(NEAR_RET); FI;
+                FI;
             ELSE
                 IF OperandSize = 64
                     THEN
                         IF top 8 bytes of stack not within stack limits
                             THEN #SS(0); FI;
                         RIP ← Pop();
+                        IF ShadowStackEnabled(CPL)
+                            tempSsEIP = ShadowStackPop8B();
+                            IF RIP != tempSsEIP
+                            THEN #CP(NEAR_RET); FI;
+                        FI;
                     ELSE (* OperandSize = 16 *)
                         IF top 2 bytes of stack not within stack limits
                             THEN #SS(0); FI;
@@ -141,22 +164,29 @@ IF instruction = near return
                         IF tempEIP not within code segment limits
                             THEN #GP(0); FI;
                         EIP ← tempEIP;
+                        IF ShadowStackEnabled(CPL)
+                            tempSsEip = ShadowStackPop4B();
+                            IF EIP != tempSsEIP
+                            THEN #CP(NEAR_RET); FI;
+                        FI;
                 FI;
         FI;
-    IF instruction has immediate operand
-        THEN (* Release parameters from stack *)
-            IF StackAddressSize = 32
-                THEN 
-                    ESP ← ESP + SRC;
-                ELSE
-                    IF StackAddressSize = 64
-                        THEN 
+        IF instruction has immediate operand
+```
+```java
+            THEN (* Release parameters from stack *)
+                IF StackAddressSize = 32
+                    THEN
+                        ESP ← ESP + SRC;
+                    ELSE
+                        IF StackAddressSize = 64
+                            THEN
                             RSP ← RSP + SRC;
-                        ELSE (* StackAddressSize = 16 *)
+                            ELSE (* StackAddressSize = 16 *)
                             SP ← SP + SRC;
-                    FI;
-            FI;
-    FI;
+                        FI;
+                FI;
+        FI;
 FI;
 (* Real-address mode or virtual-8086 mode *)
 IF ((PE = 0) or (PE = 1 AND VM = 1)) and instruction = far return
@@ -165,19 +195,19 @@ IF ((PE = 0) or (PE = 1 AND VM = 1)) and instruction = far return
             THEN
                 IF top 8 bytes of stack not within stack limits
                     THEN #SS(0); FI;
-                EIP ← Pop(); 
+                EIP ← Pop();
                 CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
             ELSE (* OperandSize = 16 *)
                 IF top 4 bytes of stack not within stack limits
                     THEN #SS(0); FI;
-                tempEIP ← Pop(); 
+                tempEIP ← Pop();
                 tempEIP ← tempEIP AND 0000FFFFH;
                 IF tempEIP not within code segment limits
                     THEN #GP(0); FI;
                 EIP ← tempEIP;
                 CS ← Pop(); (* 16-bit pop *)
         FI;
-    IF instruction has immediate operand 
+    IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             SP ← SP + (SRC AND FFFFH);
     FI;
@@ -186,37 +216,36 @@ FI;
 IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 0) and instruction = far return
     THEN
         IF OperandSize = 32
-            THEN 
+            THEN
                 IF second doubleword on stack is not within stack limits
                     THEN #SS(0); FI;
             ELSE (* OperandSize = 16 *)
                 IF second word on stack is not within stack limits
                     THEN #SS(0); FI;
         FI;
-    IF return code segment selector is NULL
-        THEN #GP(0); FI;
-    IF return code segment selector addresses descriptor beyond descriptor table limit 
-        THEN #GP(selector); FI;
-    Obtain descriptor to which return code segment selector points from descriptor table;
-    IF return code segment descriptor is not a code segment
-        THEN #GP(selector); FI;
-    IF return code segment selector RPL < CPL
-        THEN #GP(selector); FI;
-    IF return code segment descriptor is conforming
-    and return code segment DPL > return code segment selector RPL
-        THEN #GP(selector); FI;
-    IF return code segment descriptor is non-conforming and return code 
-    segment DPL ≠ return code segment selector RPL
-        THEN #GP(selector); FI;
-    IF return code segment descriptor is not present
-        THEN #NP(selector); FI:
-    IF return code segment selector RPL > CPL 
-        THEN GOTO RETURN-TO-OUTER-PRIVILEGE-LEVEL;
-        ELSE GOTO RETURN-TO-SAME-PRIVILEGE-LEVEL;
-    FI;
-FI; 
-RETURN-TO-SAME-PRIVILEGE-LEVEL:
-    IF the return instruction pointer is not within the return code segment limit 
+        IF return code segment selector is NULL
+            THEN #GP(0); FI;
+        IF return code segment selector addresses descriptor beyond descriptor table limit
+```
+```java
+            THEN #GP(selector); FI;
+        Obtain descriptor to which return code segment selector points from descriptor table;
+        IF return code segment descriptor is not a code segment
+            THEN #GP(selector); FI;
+        IF return code segment selector RPL < CPL
+            THEN #GP(selector); FI;
+        IF return code segment descriptor is conforming and return code segment DPL > return code segment selector RPL
+            THEN #GP(selector); FI;
+        IF return code segment descriptor is non-conforming and return code segment DPL ≠ return code segment selector RPL
+            THEN #GP(selector); FI;
+        IF return code segment descriptor is not present
+            THEN #NP(selector); FI:
+        IF return code segment selector RPL > CPL
+            THEN GOTO RETURN-TO-OUTER-PRIVILEGE-LEVEL;
+            ELSE GOTO RETURN-TO-SAME-PRIVILEGE-LEVEL;
+        FI;
+FI;
+    IF the return instruction pointer is not within the return code segment limit
         THEN #GP(0); FI;
     IF OperandSize = 32
         THEN
@@ -230,14 +259,38 @@ RETURN-TO-SAME-PRIVILEGE-LEVEL:
     IF instruction has immediate operand
         THEN (* Release parameters from stack *)
             IF StackAddressSize = 32
-                THEN 
+                THEN
                     ESP ← ESP + SRC;
                 ELSE (* StackAddressSize = 16 *)
                     SP ← SP + SRC;
             FI;
     FI;
-RETURN-TO-OUTER-PRIVILEGE-LEVEL:
-    IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32) 
+    IF ShadowStackEnabled(CPL)
+        (* SSP must be 8 byte aligned *)
+        IF SSP AND 0x7 != 0
+            THEN #CP(FAR-RET/IRET); FI;
+        tempSsCS = shadow_stack_load 8 bytes from SSP+16;
+        tempSsLIP = shadow_stack_load 8 bytes from SSP+8;
+        prevSSP = shadow_stack_load 8 bytes from SSP;
+        SSP = SSP + 24;
+        (* do a 64 bit-compare to check if any bits beyond bit 15 are set *)
+        tempCS = CS; (* zero pad to 64 bit *)
+        IF tempCS != tempSsCS
+            THEN #CP(FAR-RET/IRET); FI;
+        (* do a 64 bit-compare; pad CSBASE+RIP with 0 for 32 bit LIP*)
+        IF CSBASE + RIP != tempSsLIP
+            THEN #CP(FAR-RET/IRET); FI;
+```
+```java
+        (* prevSSP must be 4 byte aligned *)
+        IF prevSSP AND 0x3 != 0
+            THEN #CP(FAR-RET/IRET); FI;
+        (* In legacy mode SSP must be in low 4GB *)
+        IF prevSSP[63:32] != 0
+            THEN #GP(0); FI;
+        SSP ← prevSSP
+    FI;
+    IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32)
     or top (8 + SRC) bytes of stack are not within stack limits (OperandSize = 16)
             THEN #SS(0); FI;
     Read return segment selector;
@@ -254,16 +307,15 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
         THEN #SS(StackSegmentSelector); FI;
     IF the return instruction pointer is not within the return code segment limit
         THEN #GP(0); FI;
-    CPL ← ReturnCodeSegmentSelector(RPL);
     IF OperandSize = 32
         THEN
             EIP ← Pop();
             CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded; segment descriptor loaded *)
-            CS(RPL) ← CPL;
+            CS(RPL) ← ReturnCodeSegmentSelector(RPL);
             IF instruction has immediate operand
                 THEN (* Release parameters from called procedure’s stack *)
                     IF StackAddressSize = 32
-                        THEN 
+                        THEN
                             ESP ← ESP + SRC;
                         ELSE (* StackAddressSize = 16 *)
                             SP ← SP + SRC;
@@ -271,31 +323,73 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
             FI;
             tempESP ← Pop();
             tempSS ← Pop(); (* 32-bit pop, high-order 16 bits discarded; seg. descriptor loaded *)
-            ESP ← tempESP;
-            SS ← tempSS;
         ELSE (* OperandSize = 16 *)
             EIP ← Pop();
             EIP ← EIP AND 0000FFFFH;
             CS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-            CS(RPL) ← CPL;
+            CS(RPL) ← ReturnCodeSegmentSelector(RPL);
             IF instruction has immediate operand
                 THEN (* Release parameters from called procedure’s stack *)
                     IF StackAddressSize = 32
-                        THEN 
+                        THEN
                             ESP ← ESP + SRC;
                         ELSE (* StackAddressSize = 16 *)
+```
+```java
                             SP ← SP + SRC;
                     FI;
             FI;
             tempESP ← Pop();
             tempSS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-            ESP ← tempESP;
-            SS ← tempSS;
+        FI;
+    IF ShadowStackEnabled(CPL)
+        (* check if 8 byte aligned *)
+        IF SSP AND 0x7 != 0
+            THEN #CP(FAR-RET/IRET); FI;
+        IF ReturnCodeSegmentSelector(RPL) !=3
+            THEN
+                tempSsCS = shadow_stack_load 8 bytes from SSP+16;
+                tempSsLIP = shadow_stack_load 8 bytes from SSP+8;
+                tempSSP = shadow_stack_load 8 bytes from SSP;
+                SSP = SSP + 24;
+                (* Do 64 bit compare to detect bits beyond 15 being set *)
+                tempCS = CS; (* zero extended to 64 bit *)
+                IF tempCS != tempSsCS
+                    THEN #CP(FAR-RET/IRET); FI;
+                (* Do 64 bit compare; pad CSBASE+RIP with 0 for 32 bit LA *)
+                IF CSBASE + RIP != tempSsLIP
+                    THEN #CP(FAR-RET/IRET); FI;
+                (* check if 4 byte aligned *)
+                IF tempSSP AND 0x3 != 0
+                    THEN #CP(FAR-RET/IRET); FI;
+        FI;
+    FI;
+        tempOldCPL = CPL;
+        CPL ← ReturnCodeSegmentSelector(RPL);
+        ESP ← tempESP;
+        SS ← tempSS;
+        tempOldSSP = SSP;
+        IF ShadowStackEnabled(CPL)
+            IF CPL = 3
+                THEN tempSSP ← IA32_PL3_SSP; FI;
+            IF tempSSP[63:32] != 0
+                THEN #GP(0); FI;
+            SSP ← tempSSP
+        FI;
+        (* Now past all faulting points; safe to free the token. The token free is done using the old SSP
+        * and using a supervisor override as old CPL was a supervisor privilege level *)
+        IF ShadowStackEnabled(tempOldCPL)
+            expected_token_value = tempOldSSP | BUSY_BIT (* busy bit - bit position 0 - must be set *)
+            new_token_value = tempOldSSP                      (* clear the busy bit *)
+            shadow_stack_lock_cmpxchg8b(tempOldSSP, new_token_value, expected_token_value)
+        FI;
     FI;
     FOR each SegReg in (ES, FS, GS, and DS)
         DO
             tempDesc ← descriptor cache for SegReg (* hidden part of segment register *)
             IF (SegmentSelector == NULL) OR (tempDesc(DPL) < CPL AND tempDesc(Type) is (data or non-conforming code)))
+```
+```java
                 THEN (* Segment register invalid *)
                     SegmentSelector ← 0; (*Segment selector becomes null*)
             FI;
@@ -303,7 +397,7 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     IF instruction has immediate operand
         THEN (* Release parameters from calling procedure’s stack *)
             IF StackAddressSize = 32
-                THEN 
+                THEN
                     ESP ← ESP + SRC;
                 ELSE (* StackAddressSize = 16 *)
                     SP ← SP + SRC;
@@ -313,12 +407,12 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
     IF (PE = 1 and VM = 0 and IA32_EFER.LMA = 1) and instruction = far return
         THEN
             IF OperandSize = 32
-                THEN 
+                THEN
                     IF second doubleword on stack is not within stack limits
                         THEN #SS(0); FI;
                     IF first or second doubleword on stack is not in canonical space
                         THEN #SS(0); FI;
-                ELSE 
+                ELSE
                     IF OperandSize = 16
                         THEN
                             IF second word on stack is not within stack limits
@@ -326,38 +420,39 @@ RETURN-TO-OUTER-PRIVILEGE-LEVEL:
                             IF first or second word on stack is not in canonical space
                             THEN #SS(0); FI;
                         ELSE (* OperandSize = 64 *)
-                            IF first or second quadword on stack is not in canonical space 
+                            IF first or second quadword on stack is not in canonical space
                             THEN #SS(0); FI;
                     FI
             FI;
         IF return code segment selector is NULL
             THEN GP(0); FI;
-        IF return code segment selector addresses descriptor beyond descriptor table limit 
+        IF return code segment selector addresses descriptor beyond descriptor table limit
             THEN GP(selector); FI;
         IF return code segment selector addresses descriptor in non-canonical space
             THEN GP(selector); FI;
         Obtain descriptor to which return code segment selector points from descriptor table;
-        IF return code segment descriptor is not a code segment 
+        IF return code segment descriptor is not a code segment
             THEN #GP(selector); FI;
-        IF return code segment descriptor has L-bit = 1 and D-bit = 1 
+        IF return code segment descriptor has L-bit = 1 and D-bit = 1
             THEN #GP(selector); FI;
-        IF return code segment selector RPL < CPL 
+        IF return code segment selector RPL < CPL or (CR4.FRED = 1 and return code segment selector RPL > CPL)
             THEN #GP(selector); FI;
-        IF return code segment descriptor is conforming
-        and return code segment DPL > return code segment selector RPL
+        IF return code segment descriptor is conforming and return code segment DPL > return code segment selector RPL
             THEN #GP(selector); FI;
-        IF return code segment descriptor is non-conforming
-        and return code segment DPL ≠ return code segment selector RPL
+        IF return code segment descriptor is non-conforming and return code segment DPL ≠ return code segment selector RPL
             THEN #GP(selector); FI;
-        IF return code segment descriptor is not present 
+        IF CR4.FRED = 1 and CPL = 0 and L-bit is 0 in return code segment descriptor
+```
+```java
+            THEN #GP(selector); FI;
+        IF return code segment descriptor is not present
             THEN #NP(selector); FI:
-        IF return code segment selector RPL > CPL 
+        IF return code segment selector RPL > CPL
             THEN GOTO IA-32E-MODE-RETURN-TO-OUTER-PRIVILEGE-LEVEL;
             ELSE GOTO IA-32E-MODE-RETURN-TO-SAME-PRIVILEGE-LEVEL;
-        FI; 
+        FI;
     FI;
-IA-32E-MODE-RETURN-TO-SAME-PRIVILEGE-LEVEL:
-IF the return instruction pointer is not within the return code segment limit 
+IF the return instruction pointer is not within the return code segment limit
     THEN #GP(0); FI;
 IF the return instruction pointer is not within canonical address space
     THEN #GP(0); FI;
@@ -365,7 +460,7 @@ IF OperandSize = 32
     THEN
         EIP ← Pop();
         CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded *)
-    ELSE 
+    ELSE
         IF OperandSize = 16
             THEN
                 EIP ← Pop();
@@ -375,11 +470,11 @@ IF OperandSize = 32
                 RIP ← Pop();
                 CS ← Pop(); (* 64-bit pop, high-order 48 bits discarded *)
         FI;
-FI; 
+FI;
 IF instruction has immediate operand
     THEN (* Release parameters from stack *)
         IF StackAddressSize = 32
-            THEN 
+            THEN
                 ESP ← ESP + SRC;
             ELSE
                 IF StackAddressSize = 16
@@ -390,18 +485,38 @@ IF instruction has immediate operand
                 FI;
         FI;
 FI;
-IA-32E-MODE-RETURN-TO-OUTER-PRIVILEGE-LEVEL:
-IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32) 
+IF ShadowStackEnabled(CPL)
+    IF SSP AND 0x7 != 0 (* check if aligned to 8 bytes *)
+        THEN #CP(FAR-RET/IRET); FI;
+    tempSsCS = shadow_stack_load 8 bytes from SSP+16;
+    tempSsLIP = shadow_stack_load 8 bytes from SSP+8;
+    tempSSP = shadow_stack_load 8 bytes from SSP;
+    SSP = SSP + 24;
+    tempCS = CS; (* zero padded to 64 bit *)
+    IF tempCS != tempSsCS (* 64 bit compare; CS zero padded to 64 bits *)
+        THEN #CP(FAR-RET/IRET); FI;
+    IF CSBASE + RIP != tempSsLIP (* 64 bit compare *)
+```
+```java
+        THEN #CP(FAR-RET/IRET); FI;
+    IF tempSSP AND 0x3 != 0 (* check if aligned to 4 bytes *)
+        THEN #CP(FAR-RET/IRET); FI;
+    IF (CS.L = 0 AND tempSSP[63:32] != 0) OR
+        (CS.L = 1 AND tempSSP is not canonical relative to the current paging mode)
+        THEN #GP(0); FI;
+    SSP ← tempSSP
+FI;
+IF top (16 + SRC) bytes of stack are not within stack limits (OperandSize = 32)
 or top (8 + SRC) bytes of stack are not within stack limits (OperandSize = 16)
     THEN #SS(0); FI;
-IF top (16 + SRC) bytes of stack are not in canonical address space (OperandSize = 32) 
+IF top (16 + SRC) bytes of stack are not in canonical address space (OperandSize =32)
 or top (8 + SRC) bytes of stack are not in canonical address space (OperandSize = 16)
 or top (32 + SRC) bytes of stack are not in canonical address space (OperandSize = 64)
     THEN #SS(0); FI;
 Read return stack segment selector;
 IF stack segment selector is NULL
     THEN
-        IF new CS descriptor L-bit = 0 
+        IF new CS descriptor L-bit = 0
             THEN #GP(selector);
         IF stack segment selector RPL = 3
             THEN #GP(selector);
@@ -415,27 +530,28 @@ IF stack segment selector RPL ≠ RPL of the return code segment selector
 or stack segment is not a writable data segment
 or stack segment descriptor DPL ≠ RPL of the return code segment selector
     THEN #GP(selector); FI;
-IF stack segment not present 
+IF stack segment not present
     THEN #SS(StackSegmentSelector); FI;
-IF the return instruction pointer is not within the return code segment limit 
+IF the return instruction pointer is not within the return code segment limit
     THEN #GP(0); FI:
-IF the return instruction pointer is not within canonical address space 
+IF the return instruction pointer is not within canonical address space
     THEN #GP(0); FI;
-CPL ← ReturnCodeSegmentSelector(RPL);
 IF OperandSize = 32
     THEN
         EIP ← Pop();
         CS ← Pop(); (* 32-bit pop, high-order 16 bits discarded, segment descriptor loaded *)
-        CS(RPL) ← CPL;
+        CS(RPL) ← ReturnCodeSegmentSelector(RPL);
         IF instruction has immediate operand
             THEN (* Release parameters from called procedure’s stack *)
                 IF StackAddressSize = 32
-                    THEN 
+                    THEN
                         ESP ← ESP + SRC;
                     ELSE
                         IF StackAddressSize = 16
                             THEN
                             SP ← SP + SRC;
+```
+```java
                             ELSE (* StackAddressSize = 64 *)
                             RSP ← RSP + SRC;
                         FI;
@@ -443,19 +559,17 @@ IF OperandSize = 32
         FI;
         tempESP ← Pop();
         tempSS ← Pop(); (* 32-bit pop, high-order 16 bits discarded, segment descriptor loaded *)
-        ESP ← tempESP;
-        SS ← tempSS;
-    ELSE 
+    ELSE
         IF OperandSize = 16
             THEN
                 EIP ← Pop();
                 EIP ← EIP AND 0000FFFFH;
                 CS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-                CS(RPL) ← CPL;
+                CS(RPL) ← ReturnCodeSegmentSelector(RPL);
                 IF instruction has immediate operand
                     THEN (* Release parameters from called procedure’s stack *)
                         IF StackAddressSize = 32
-                            THEN 
+                            THEN
                             ESP ← ESP + SRC;
                             ELSE
                             IF StackAddressSize = 16
@@ -468,21 +582,63 @@ IF OperandSize = 32
                 FI;
                 tempESP ← Pop();
                 tempSS ← Pop(); (* 16-bit pop; segment descriptor loaded *)
-                ESP ← tempESP;
-                SS ← tempSS;
             ELSE (* OperandSize = 64 *)
                 RIP ← Pop();
                 CS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. descriptor loaded *)
-                CS(RPL) ← CPL;
+                CS(RPL) ← ReturnCodeSegmentSelector(RPL);
                 IF instruction has immediate operand
                     THEN (* Release parameters from called procedure’s stack *)
                         RSP ← RSP + SRC;
                 FI;
                 tempESP ← Pop();
                 tempSS ← Pop(); (* 64-bit pop; high-order 48 bits discarded; seg. desc. loaded *)
-                ESP ← tempESP;
-                SS ← tempSS;
         FI;
+FI;
+IF ShadowStackEnabled(CPL)
+    (* check if 8 byte aligned *)
+    IF SSP AND 0x7 != 0
+        THEN #CP(FAR-RET/IRET); FI;
+    IF ReturnCodeSegmentSelector(RPL) !=3
+        THEN
+            tempSsCS = shadow_stack_load 8 bytes from SSP+16;
+            tempSsLIP = shadow_stack_load 8 bytes from SSP+8;
+            tempSSP = shadow_stack_load 8 bytes from SSP;
+            SSP = SSP + 24;
+            (* Do 64 bit compare to detect bits beyond 15 being set *)
+```
+```java
+            tempCS = CS; (* zero padded to 64 bit *)
+            IF tempCS != tempSsCS
+                THEN #CP(FAR-RET/IRET); FI;
+            (* Do 64 bit compare; pad CSBASE+RIP with 0 for 32 bit LIP *)
+            IF CSBASE + RIP != tempSsLIP
+                THEN #CP(FAR-RET/IRET); FI;
+            (* check if 4 byte aligned *)
+            IF tempSSP AND 0x3 != 0
+                THEN #CP(FAR-RET/IRET); FI;
+    FI;
+FI;
+tempOldCPL = CPL;
+CPL ← ReturnCodeSegmentSelector(RPL);
+ESP ← tempESP;
+SS ← tempSS;
+tempOldSSP = SSP;
+IF ShadowStackEnabled(CPL)
+    IF CPL = 3
+        THEN tempSSP ← IA32_PL3_SSP; FI;
+    IF (CS.L = 0 AND tempSSP[63:32] != 0) OR
+        (CS.L = 1 AND tempSSP is not canonical relative to the current paging mode)
+        THEN #GP(0); FI;
+    SSP ← tempSSP
+FI;
+(* Now past all faulting points; safe to free the token. The token free is done using the old SSP
+* and using a supervisor override as old CPL was a supervisor privilege level *)
+IF ShadowStackEnabled(tempOldCPL)
+    expected_token_value = tempOldSSP | BUSY_BIT
+                            (* busy bit - bit position 0 - must be set *)
+    new_token_value = tempOldSSP
+                            (* clear the busy bit *)
+    shadow_stack_lock_cmpxchg8b(tempOldSSP, new_token_value, expected_token_value)
 FI;
 FOR each of segment register (ES, FS, GS, and DS)
     DO
@@ -494,7 +650,7 @@ FOR each of segment register (ES, FS, GS, and DS)
 IF instruction has immediate operand
     THEN (* Release parameters from calling procedure’s stack *)
         IF StackAddressSize = 32
-            THEN 
+            THEN
                 ESP ← ESP + SRC;
             ELSE
                 IF StackAddressSize = 16
@@ -506,14 +662,18 @@ IF instruction has immediate operand
         FI;
 FI;
 ```
+
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
 
 <p>#GP(0)
 If the return code or stack segment selector is NULL.
-If the return instruction pointer is not within the return code segment limit
+If the return instruction pointer is not within the return code segment limit.
+If returning to 32-bit or compatibility mode and the previous SSP from shadow stack (when
+returning to CPL <3) or from IA32_PL3_SSP (returning to CPL 3) is beyond 4GB.
 <p>#GP(selector)
 If the RPL of the return code segment selector is less then the CPL.
 If the return code or stack segment selector index is not within its descriptor table limits.
@@ -535,6 +695,9 @@ If the return code segment is not present.
 If a page fault occurs.
 <p>#AC(0)
 If an unaligned memory access occurs when the CPL is 3 and alignment checking is enabled.
+<p>#CP(Far-RET/IRET) If the previous SSP from shadow stack (when returning to CPL <3) or from IA32_PL3_SSP
+(returning to CPL 3) is not 4 byte aligned.
+If return instruction pointer from stack and shadow stack do not match.
 
 ### Real-Address Mode Exceptions
 
@@ -544,6 +707,7 @@ If the return instruction pointer is not within the return code segment limit
 If the top bytes of stack are not within stack limits.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If the return instruction pointer is not within the return code segment limit
 <p>#SS(0)
@@ -566,12 +730,16 @@ If the stack segment selector is NULL going back to compatibility mode.
 If the stack segment selector is NULL going back to CPL3 64-bit mode.
 If a NULL stack segment selector RPL is not equal to CPL going back to non-CPL3 64-bit mode.
 If the return code segment selector is NULL.
+If returning to 32-bit or compatibility mode and the previous SSP from shadow stack (when
+returning to CPL <3) or from IA32_PL3_SSP (returning to CPL 3) is beyond 4GB.
 <p>#GP(selector)
 If the proposed segment descriptor for a code segment does not indicate it is a code segment.
 If the proposed new code segment descriptor has both the D-bit and L-bit set.
 If the DPL for a nonconforming-code segment is not equal to the RPL of the code segment
 selector.
 If CPL is greater than the RPL of the code segment selector.
+If FRED transitions are enabled and CPL is less than the RPL of the code segment selector.
+If FRED transitions are enabled and CPL = 0 and far RET would enter compatibility mode.
 If the DPL of a conforming-code segment is greater than the return code segment selector
 RPL.
 If a segment selector index is outside its descriptor table limits.
@@ -590,7 +758,9 @@ If a page fault occurs.
 <p>#AC(0)
 If alignment checking is enabled and an unaligned memory reference is made while the
 current privilege level is 3.
+<p>#CP(Far-RET/IRET) If the previous SSP from shadow stack (when returning to CPL <3) or from IA32_PL3_SSP
+(returning to CPL 3) is not 4 byte aligned.
+If return instruction pointer from stack and shadow stack do not match.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EBLOCK</b> — Mark a page in EPC as Blocked
 <table>
 	<tr>
@@ -35,6 +35,7 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function causes an EPC page to be marked as BLOCKED. This instruction can only be executed when
 current privilege level is 0.
 
@@ -57,10 +58,10 @@ EBLOCK Memory Parameter Semantics
 
 The error codes are:
 
-Table 40-12.  EBLOCK Return Value in RAX
+Table 41-11. EBLOCK Return Value in RAX
 <table>
 	<tr>
-		<td><b>Error Code (see Table 40-4)</b></td>
+		<td><b>Error Code (see Table 41-3)</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -91,31 +92,29 @@ Table 40-12.  EBLOCK Return Value in RAX
 
 Concurrency Restrictions
 
-Table 40-13.  Base Concurrency Restrictions of EBLOCK
+Table 41-12.  Base Concurrency Restrictions of EBLOCK
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td>EBLOCK</td>
 		<td>Target [DS:RCX]</td>
 		<td>Shared</td>
-		<td>SGX_EPC_PAGE_ CONFLICT</td>
-		<td></td>
+		<td>SGX_EPC_PAGE_CONFLICT</td>
 	</tr>
 </table>
 
-Vol. 3D 40-25
-SGX INSTRUCTION REFERENCES
+41-22 Vol. 3D
+INTEL® SGX INSTRUCTION REFERENCES
 
-Table 40-14.  Additional Concurrency Restrictions of EBLOCK
+Table 41-13.  Additional Concurrency Restrictions of EBLOCK
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -125,7 +124,7 @@ Table 40-14.  Additional Concurrency Restrictions of EBLOCK
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -152,7 +151,9 @@ Table 40-14.  Additional Concurrency Restrictions of EBLOCK
 
 
 #### Temp Variables in EBLOCK Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -168,49 +169,54 @@ Table 40-14.  Additional Concurrency Restrictions of EBLOCK
 	</tr>
 </table>
 
+```java
 IF (DS:RCX is not 4KByte Aligned)
     THEN #GP(0); FI;
 IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 RFLAGS.ZF,CF,PF,AF,OF,SF ← 0;
-RAX← 0;
+RAX ← 0;
 (* Check the EPC page for concurrency*)
 IF (EPC page in use)
     THEN
         RFLAGS.ZF ← 1;
-        RAX← SGX_EPC_PAGE_CONFLICT;
+        RAX ← SGX_EPC_PAGE_CONFLICT;
         GOTO DONE;
 FI;
 IF (EPCM(DS:RCX). VALID = 0)
-    THEN 
+    THEN
         RFLAGS.ZF ← 1;
-        RAX← SGX_PG_INVLD;
+        RAX ← SGX_PG_INVLD;
         GOTO DONE;
 FI;
-IF ( (EPCM(DS:RCX).PT ≠ PT_REG) and (EPCM(DS:RCX).PT ≠ PT_TCS) and (EPCM(DS:RCX).PT ≠ PT_TRIM) )
-    THEN 
+IF ( (EPCM(DS:RCX).PT ≠ PT_REG) and (EPCM(DS:RCX).PT ≠ PT_TCS) and (EPCM(DS:RCX).PT ≠ PT_TRIM)
+    and EPCM(DS:RCX).PT ≠ PT_SS_FIRST) and (EPCM(DS:RCX).PT ≠ PT_SS_REST))
+    THEN
         RFLAGS.CF ← 1;
-        IF (EPCM(DS:RCX).PT = PT_SECS) 
-            THEN RAX← SGX_PG_IS_SECS;
-            ELSE RAX← SGX_NOTBLOCKABLE;
+        IF (EPCM(DS:RCX).PT = PT_SECS)
+            THEN RAX ← SGX_PG_IS_SECS;
+            ELSE RAX ← SGX_NOTBLOCKABLE;
         FI;
         GOTO DONE;
 FI;
 (* Check if the page is already blocked and report blocked state *)
 TMP_BLKSTATE ← EPCM(DS:RCX).BLOCKED;
-40-26 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
+                            Vol. 3D 41-23
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
 (* at this point, the page must be valid and PT_TCS or PT_REG or PT_TRIM*)
-IF (TMP_BLKSTATE = 1) 
-    THEN 
+IF (TMP_BLKSTATE = 1)
+    THEN
         RFLAGS.CF ← 1;
-        RAX← SGX_BLKSTATE;
+        RAX ← SGX_BLKSTATE;
     ELSE
         EPCM(DS:RCX).BLOCKED ← 1
 FI;
 DONE:
 ```
 ### Flags Affected
+
 Sets ZF if SECS is in use or invalid, otherwise cleared. Sets CF if page is BLOCKED or not blockable, otherwise
 cleared. Clears PF, AF, OF, SF.
 
@@ -234,8 +240,7 @@ If the specified EPC resource is in use.
 If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 
-Vol. 3D 40-27
+41-24 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

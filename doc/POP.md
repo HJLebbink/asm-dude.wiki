@@ -1,4 +1,4 @@
-<b>POP</b> — Pop a Value from the Stack
+<b>POP</b> — Pop a Value From the Stack
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -143,60 +143,78 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>O</td>
 		<td>opcode + rd (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the value from the top of the stack to the location specified with the destination operand (or explicit opcode)
 and then increments the stack pointer. The destination operand can be a general-purpose register, memory location, or segment register.
 
 Address and operand sizes are determined and used as follows:
 
- *  Address size. The D flag in the current code-segment descriptor determines the default address size; it may be overridden by an instruction prefix (67H). The address size is used only when writing to a destination operand in memory.
+ * Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
+overridden by an instruction prefix (67H).
 
- *  Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may be overridden by instruction prefixes (66H or REX.W). The operand size (16, 32, or 64 bits) determines the amount by which the stack pointer is incremented (2, 4
+The address size is used only when writing to a destination operand in memory.
+
+ * Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
+be overridden by instruction prefixes (66H or REX.W).
+
+The operand size (16, 32, or 64 bits) determines the amount by which the stack pointer is incremented (2, 4
 or 8).
 
- *  Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the size of the stack pointer (16 or 32 bits); in 64-bit mode, the size of the stack pointer is always 64 bits. The stack-address size determines the width of the stack pointer when reading from the stack in memory and
+ * Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
+size of the stack pointer (16 or 32 bits); in 64-bit mode, the size of the stack pointer is always 64 bits.
+
+The stack-address size determines the width of the stack pointer when reading from the stack in memory and
 when incrementing the stack pointer. (As stated above, the amount by which the stack pointer is incremented
 is determined by the operand size.)
 
-If the destination operand is one of the segment registers DS, ES, FS, GS, or SS, the value loaded into the register must be a valid segment selector. In protected mode, popping a segment selector into a segment register automatically causes the descriptor information associated with that segment selector to be loaded into the hidden (shadow) part of the segment register and causes the selector and the descriptor information to be validated (see the “Operation” section below).
+If the destination operand is one of the segment registers DS, ES, FS, GS, or SS, the value loaded into the register
+must be a valid segment selector. In protected mode, popping a segment selector into a segment register automat-ically causes the descriptor information associated with that segment selector to be loaded into the hidden
+(shadow) part of the segment register and causes the selector and the descriptor information to be validated (see
+the “Operation” section below).
 
 A NULL value (0000-0003) may be popped into the DS, ES, FS, or GS register without causing a general protection
 fault. However, any subsequent attempt to reference a segment whose corresponding segment register is loaded
-with a NULL value causes a general protection exception (\#GP). In this situation, no memory reference occurs and the saved value of the segment register is NULL.
+with a NULL value causes a general protection exception (\#GP). In this situation, no memory reference occurs and
+the saved value of the segment register is NULL.
 
 The POP instruction cannot pop a value into the CS register. To load the CS register from the stack, use the RET
 instruction.
 
-If the ESP register is used as a base register for addressing a destination operand in memory, the POP instruction computes the effective address of the operand after it increments the ESP register. For the case of a 16-bit stack where ESP wraps to 0H as a result of the POP instruction, the resulting location of the memory write is processor-family-specific.
+If the ESP register is used as a base register for addressing a destination operand in memory, the POP instruction
+computes the effective address of the operand after it increments the ESP register. For the case of a 16-bit stack
+where ESP wraps to 0H as a result of the POP instruction, the resulting location of the memory write is processor-family-specific.
 
-The POP ESP instruction increments the stack pointer (ESP) before data at the old top of stack is written into the destination.
+The POP ESP instruction increments the stack pointer (ESP) before data at the old top of stack is written into the
+destination.
 
 Loading the SS register with a POP instruction suppresses or inhibits some debug exceptions and inhibits interrupts
 on the following instruction boundary. (The inhibition ends after delivery of an exception or the execution of the
 next instruction.) This behavior allows a stack pointer to be loaded into the ESP register with the next instruction
-(POP ESP) before an event can be delivered. See Section 6.8.3, “Masking Exceptions and Interrupts When
-Switching Stacks,” in Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A. Intel recommends that software use the LSS instruction to load the SS register and ESP together.
+(POP ESP) before an event can be delivered. See Section 7.8.3, “Masking Exceptions and Interrupts When
+®
+Switching Stacks,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A. Intel recommends that software use the LSS instruction to load the SS register and ESP together.
 
 In 64-bit mode, using a REX prefix in the form of REX.R permits access to additional registers (R8-R15). When in
 64-bit mode, POPs using 32-bit operands are not encodable and POPs to DS, ES, SS are not valid. See the
@@ -232,12 +250,14 @@ IF StackAddrSize = 32
                 THEN
                     DEST ← SS:SP; (* Copy a word *)
                     SP ← SP + 2;
+```
+```java
                 ELSE (* OperandSize = 32 *)
                     DEST ← SS:SP; (* Copy a doubleword *)
                     SP ← SP + 4;
             FI;
 FI;
-Loading a segment register while in protected mode results in special actions, as described in the following listing. 
+Loading a segment register while in protected mode results in special actions, as described in the following listing.
 These checks are performed on the segment selector and the segment descriptor it points to.
 64-BIT_MODE
 IF FS, or GS is loaded with non-NULL selector;
@@ -245,7 +265,7 @@ IF FS, or GS is loaded with non-NULL selector;
         IF segment selector index is outside descriptor table limits
             OR segment is not a data or readable code segment
             OR ((segment is a data or nonconforming code segment)
-                AND (both RPL and CPL > DPL))
+                AND ((RPL > DPL) or (CPL > DPL))
                     THEN #GP(selector);
             IF segment not marked present
                 THEN #NP(selector);
@@ -263,35 +283,37 @@ PREOTECTED MODE OR COMPATIBILITY MODE;
 IF SS is loaded;
     THEN
         IF segment selector is NULL
-            THEN #GP(0); 
+            THEN #GP(0);
         FI;
-        IF segment selector index is outside descriptor table limits 
+        IF segment selector index is outside descriptor table limits
             or segment selector's RPL ≠ CPL
             or segment is not a writable data segment
             or DPL ≠ CPL
-                THEN #GP(selector); 
+                THEN #GP(selector);
         FI;
-        IF segment not marked present 
-            THEN #SS(selector); 
+        IF segment not marked present
+            THEN #SS(selector);
             ELSE
                 SS ← segment selector;
-                SS ← segment descriptor; 
+                SS ← segment descriptor;
         FI;
 FI;
 IF DS, ES, FS, or GS is loaded with non-NULL selector;
     THEN
+```
+```java
         IF segment selector index is outside descriptor table limits
             or segment is not a data or readable code segment
             or ((segment is a data or nonconforming code segment)
-            and (both RPL and CPL > DPL))
-                THEN #GP(selector); 
+            and ((RPL > DPL) or (CPL > DPL))
+                THEN #GP(selector);
         FI;
         IF segment not marked present
             THEN #NP(selector);
             ELSE
                 SegmentRegister ← segment selector;
                 SegmentRegister ← segment descriptor;
-         FI;
+        FI;
 FI;
 IF DS, ES, FS, or GS is loaded with a NULL selector
     THEN
@@ -300,6 +322,7 @@ IF DS, ES, FS, or GS is loaded with a NULL selector
 FI;
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -378,7 +401,7 @@ If a page fault occurs.
 If the FS or GS register is being loaded and the segment pointed to is marked not present.
 <p>#UD
 If the LOCK prefix is used.
+If the DS, ES, or SS register is being loaded.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

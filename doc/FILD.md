@@ -32,6 +32,7 @@
 
 
 ### Description
+
 Converts the signed-integer source operand into double extended-precision floating-point format and pushes the
 value onto the FPU register stack. The source operand can be a word, doubleword, or quadword integer. It is loaded
 without rounding errors. The sign of the source operand is preserved.
@@ -100,6 +101,7 @@ If alignment checking is enabled and an unaligned memory reference is made.
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -121,5 +123,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

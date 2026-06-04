@@ -1,4 +1,4 @@
-<b>MOVNTPD</b> — Store Packed Double-Precision Floating-Point Values Using Non-Temporal Hint
+<b>MOVNTPD</b> — Store Packed Double Precision Floating-Point Values Using Non-Temporal Hint
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,46 +12,48 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Move packed double-precision values in xmm1 to m128 using non-temporal hint.</td>
+		<td>Move packed double precision values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F.WIG 2B /r VMOVNTPD m128, xmm1</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Move packed double-precision values in xmm1 to m128 using non-temporal hint.</td>
+		<td>Move packed double precision values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F.WIG 2B /r VMOVNTPD m256, ymm1</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Move packed double-precision values in ymm1 to m256 using non-temporal hint.</td>
+		<td>Move packed double precision values in ymm1 to m256 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F.W1 2B /r VMOVNTPD m128, xmm1</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move packed double-precision values in xmm1 to m128 using non-temporal hint.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move packed double precision values in xmm1 to m128 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F.W1 2B /r VMOVNTPD m256, ymm1</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Move packed double-precision values in ymm1 to m256 using non-temporal hint.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Move packed double precision values in ymm1 to m256 using non-temporal hint.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F.W1 2B /r VMOVNTPD m512, zmm1</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Move packed double-precision values in zmm1 to m512 using non-temporal hint.</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Move packed double precision values in zmm1 to m512 using non-temporal hint.</td>
 	</tr>
 </table>
 
-Instruction Operand Encoding1
+1
+
+### Instruction Operand Encoding
 <table>
 	<tr>
 		<td><b>Op/En</b></td>
@@ -63,29 +65,29 @@ Instruction Operand Encoding1
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Moves the packed double-precision floating-point values in the source operand (second operand) to the destination
+
+Moves the packed double precision floating-point values in the source operand (second operand) to the destination
 operand (first operand) using a non-temporal hint to prevent caching of the data during the write to memory. The
-source operand is an XMM register, YMM register or ZMM register, which is assumed to contain packed double-
-precision, floating-pointing data. The destination operand is a 128-bit, 256-bit or 512-bit memory location. The
-memory operand must be aligned on a 16-byte (128-bit version), 32-byte (VEX.256 encoded version) or 64-byte
+source operand is an XMM register, YMM register or ZMM register, which is assumed to contain packed double precision, floating-pointing data. The destination operand is a 128-bit, 256-bit or 512-bit memory location. The memory
+operand must be aligned on a 16-byte (128-bit version), 32-byte (VEX.256 encoded version) or 64-byte
 (EVEX.512 encoded version) boundary otherwise a general-protection exception (\#GP) will be generated.
 
 The non-temporal hint is implemented by using a write combining (WC) memory type protocol when writing the
@@ -106,14 +108,15 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b, VEX.L must be 0; ot
 ### Operation
 
 
-#### VMOVNTPD (EVEX encoded versions)
+#### VMOVNTPD (EVEX Encoded Versions)
+
 ```java
 VL = 128, 256, 512
-DEST[VL-1:0] ← SRC[VL-1:0]
-DEST[MAXVL-1:VL] ← 0
-1. ModRM.MOD = 011B required
+1. ModRM.MOD != 011B
 ```
-#### MOVNTPD (Legacy and VEX versions)
+
+#### MOVNTPD (Legacy and VEX Versions)
+
 ```java
 DEST ← SRC
 ```
@@ -124,15 +127,16 @@ VMOVNTPD void _mm256_stream_pd (double * p, __m256d a);
 MOVNTPD void _mm_stream_pd (double * p, __m128d a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type1.SSE2;
-EVEX-encoded instruction, see Exceptions Type E1NF.
+Non-EVEX-encoded instruction, see Exceptions Type1.SSE2 in Table 2-18, “Type 1 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

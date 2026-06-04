@@ -18,46 +18,46 @@
 
 
 ### Description
+
 Truncates the value in the source operand (toward 0) to an integral value and adds that value to the exponent of
 the destination operand. The destination and source operands are floating-point values located in registers ST(0)
 and ST(1), respectively. This instruction provides rapid multiplication or division by integral powers of 2. The
-following table shows the results obtained when scaling various classes of numbers, assuming that neither over-
-flow nor underflow occurs.
+following table shows the results obtained when scaling various classes of numbers, assuming that neither overflow nor underflow occurs.
 
-Table 3-34.  FSCALE Results
+Table 3-36.  FSCALE Results
 <table>
 	<tr>
-		<td colspan=5 rowspan=7><b>ST(0) ST(1) − ∞ − F − 0 + 0 + F + ∞ NaN − ∞ NaN − 0 − 0 + 0 + 0 NaN NaN − F − ∞ − F − 0 + 0 + F + ∞ NaN − 0 − ∞ − F − 0 + 0 + F + ∞ NaN + 0 − ∞ − F − 0 + 0 + F + ∞ NaN + F − ∞ − F − 0 + 0 + F + ∞ NaN + ∞ − ∞ − ∞ NaN NaN + ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=5 rowspan=7><b>ST(1) NaN − F − 0 + 0 + F − ∞ + ∞ NaN NaN − ∞ − ∞ − ∞ − ∞ − ∞ − ∞ ST(0) NaN − 0 − F − F − F − F − ∞ − F − 0 − 0 NaN NaN − 0 − 0 − 0 − 0 NaN NaN + 0 + 0 + 0 + 0 + 0 + 0 NaN + F + 0 + F + F + F + F + ∞ NaN NaN + ∞ + ∞ + ∞ + ∞ + ∞ + ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
 		<td>− F</td>
 		<td>− F</td>
 		<td>− F</td>
-		<td>− F − ∞ NaN</td>
+		<td>NaN − F − ∞</td>
 	</tr>
 	<tr>
 		<td>− 0</td>
 		<td>− 0</td>
 		<td>− 0</td>
-		<td>− 0 NaN NaN</td>
+		<td>NaN NaN − 0</td>
 	</tr>
 	<tr>
 		<td>+ 0</td>
 		<td>+ 0</td>
 		<td>+ 0</td>
-		<td>+ 0 NaN NaN</td>
+		<td>NaN NaN + 0</td>
 	</tr>
 	<tr>
 		<td>+ F</td>
 		<td>+ F</td>
 		<td>+ F</td>
-		<td>+ F + ∞ NaN</td>
+		<td>NaN + F + ∞</td>
 	</tr>
 	<tr>
 		<td>+ ∞</td>
 		<td>+ ∞</td>
 		<td>+ ∞</td>
-		<td>+ ∞ + ∞ NaN</td>
+		<td>NaN + ∞ + ∞</td>
 	</tr>
 	<tr>
 		<td>NaN</td>
@@ -76,22 +76,23 @@ differ from the source’s mantissa.
 
 The FSCALE instruction can also be used to reverse the action of the FXTRACT instruction, as shown in the following
 example:
-
 FXTRACT;
 FSCALE;
 FSTP ST(1);
+
 In this example, the FXTRACT instruction extracts the significand and exponent from the value in ST(0) and stores
 them in ST(0) and ST(1) respectively. The FSCALE then scales the significand in ST(0) by the exponent in ST(1),
 recreating the original value before the FXTRACT operation was performed. The FSTP ST(1) instruction overwrites
-the exponent (extracted by the FXTRACT instruction) with the recreated value, which returns the stack to its orig-
-inal state with only one register [ST(0)] occupied.
+the exponent (extracted by the FXTRACT instruction) with the recreated value, which returns the stack to its orig-inal state with only one register [ST(0)] occupied.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
 ```java
-ST(0) ← ST(0) ∗ 2RoundTowardZero(ST(1));
+                RoundTowardZero(ST(1))
+ST(0) ← ST(0) ∗ 2
+                            ;
 ```
 ### FPU Flags Affected
 
@@ -102,6 +103,7 @@ C0, C2, C3
 Undefined.
 
 ### Floating-Point Exceptions
+
 <p>#IS
 Stack underflow occurred.
 <p>#IA
@@ -141,5 +143,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

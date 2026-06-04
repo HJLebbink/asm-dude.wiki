@@ -1,4 +1,4 @@
-<b>FUCOM / FUCOMP / FUCOMPP</b> — Unordered Compare Floating Point Values
+<b>FUCOM / FUCOMP / FUCOMPP</b> — Unordered Compare Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -46,11 +46,12 @@
 
 
 ### Description
+
 Performs an unordered comparison of the contents of register ST(0) and ST(i) and sets condition code flags C0, C2,
 and C3 in the FPU status word according to the results (see the table below). If no operand is specified, the
 contents of registers ST(0) and ST(1) are compared. The sign of zero is ignored, so that –0.0 is equal to +0.0.
 
-Table 3-41.  FUCOM/FUCOMP/FUCOMPP Results
+Table 3-43.  FUCOM/FUCOMP/FUCOMPP Results
 <table>
 	<tr>
 		<td><b>Comparison Results*</b></td>
@@ -89,8 +90,7 @@ Table 3-41.  FUCOM/FUCOMP/FUCOMPP Results
 An unordered comparison checks the class of the numbers being compared (see “FXAM—Examine Floating-Point”
 in this chapter). The FUCOM/FUCOMP/FUCOMPP instructions perform the same operations as the
 FCOM/FCOMP/FCOMPP instructions. The only difference is that the FUCOM/FUCOMP/FUCOMPP instructions raise
-the invalid-arithmetic-operand exception (\#IA) only when either or both operands are an SNaN or are in an unsup-
-ported format; QNaNs cause the condition code flags to be set to unordered, but do not cause an exception to be
+the invalid-arithmetic-operand exception (\#IA) only when either or both operands are an SNaN or are in an unsup-ported format; QNaNs cause the condition code flags to be set to unordered, but do not cause an exception to be
 generated. The FCOM/FCOMP/FCOMPP instructions raise an invalid-operation exception when either or both of the
 operands are a NaN value of any kind or are in an unsupported format.
 
@@ -115,29 +115,30 @@ CASE (relation of operands) OF
                     C3, C2, C0 ← 100;
 ESAC;
 IF ST(0) or SRC = QNaN, but not SNaN or unsupported format
-    THEN 
+    THEN
         C3, C2, C0 ← 111;
     ELSE (* ST(0) or SRC is SNaN or unsupported format *)
-         #IA;
+        #IA;
         IF FPUControlWord.IM = 1
-            THEN 
+            THEN
                 C3, C2, C0 ← 111;
         FI;
 FI;
-IF Instruction = FUCOMP 
-    THEN 
+IF Instruction = FUCOMP
+    THEN
         PopRegisterStack;
 FI;
-IF Instruction = FUCOMPP 
-    THEN 
-        PopRegisterStack; 
+IF Instruction = FUCOMPP
+    THEN
+        PopRegisterStack;
 FI;
 ```
 ### FPU Flags Affected
+
 C1
 Set to 0 if stack underflow occurred.
 C0, C2, C3
-See Table 3-41.
+See Table 3-43.
 
 ### Floating-Point Exceptions
 
@@ -171,8 +172,8 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -14,7 +14,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Invalid</td>
-		<td>Exchanges the current GS base register value with the value contained in MSR address C0000102H.</td>
+		<td>Exchanges the current GS base register value with the IA32_KERNEL_GS_BASE MSR.</td>
 	</tr>
 </table>
 
@@ -30,17 +30,18 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-SWAPGS exchanges the current GS base register value with the value contained in MSR address C0000102H
-(IA32_KERNEL_GS_BASE). The SWAPGS instruction is a privileged instruction intended for use by system software.
+
+SWAPGS exchanges the current GS base register value with the IA32_KERNEL_GS_BASE MSR (MSR address
+C0000102H). The SWAPGS instruction is a privileged instruction intended for use by system software.
 
 When using SYSCALL to implement system calls, there is no kernel stack at the OS entry point. Neither is there a
 straightforward method to obtain a pointer to kernel structures from which the kernel stack pointer could be read.
@@ -56,10 +57,13 @@ The IA32_KERNEL_GS_BASE MSR itself is only accessible using RDMSR/WRMSR instruct
 are only accessible at privilege level 0. The WRMSR instruction ensures that the IA32_KERNEL_GS_BASE MSR
 contains a canonical address.
 
+The instruction cannot be executed when FRED transitions are enabled. FRED transitions perform the same swap
+when changing the CPL.
+
 ### Operation
 
 ```java
-IF CS.L ≠ 1 (* Not in 64-Bit Mode *)
+IF CS.L ≠ 1 (* Not in 64-Bit Mode *) OR CR4.FRED = 1
     THEN
         #UD; FI;
 IF CPL ≠ 0
@@ -70,34 +74,35 @@ IA32_KERNEL_GS_BASE ← tmp;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
 
-If Mode ≠ 64-Bit.
 <p>#UD
+The SWAPGS instruction is not recognized in protected mode.
 
 ### Real-Address Mode Exceptions
 
-If Mode ≠ 64-Bit.
 <p>#UD
+The SWAPGS instruction is not recognized in real-address mode.
 
 ### Virtual-8086 Mode Exceptions
 
-If Mode ≠ 64-Bit.
 <p>#UD
+The SWAPGS instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
-If Mode ≠ 64-Bit.
+
 <p>#UD
+The SWAPGS instruction is not recognized in compatibility mode.
 
 ### 64-Bit Mode Exceptions
 
-If CPL ≠ 0.
 <p>#GP(0)
+If CPL ≠ 0.
 <p>#UD
 If the LOCK prefix is used.
+If CR4.FRED = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

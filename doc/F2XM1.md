@@ -1,4 +1,5 @@
-<b>F2XM1</b> — Compute 2x–1
+x
+<b>F2XM1</b> — Compute 2 –1
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -18,6 +19,7 @@
 
 
 ### Description
+
 Computes the exponential value of 2 to the power of the source operand minus 1. The source operand is located in
 register ST(0) and the result is also stored in ST(0). The value of the source operand must lie in the range –1.0 to
 +1.0. If the source value is outside this range, the result is undefined.
@@ -25,7 +27,7 @@ register ST(0) and the result is also stored in ST(0). The value of the source o
 The following table shows the results obtained when computing the exponential value of various classes of
 numbers, assuming that neither overflow nor underflow occurs.
 
-Table 3-16.  Results Obtained from F2XM1
+Table 3-18.  Results Obtained from F2XM1
 <table>
 	<tr>
 		<td><b>ST(0) SRC</b></td>
@@ -50,15 +52,19 @@ Table 3-16.  Results Obtained from F2XM1
 </table>
 
 Values other than 2 can be exponentiated using the following formula:
-
-xy ← 2(y ∗ log2x)
+(y ∗ log x)
+y
+x := 2
+2
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
 
 ```java
-ST(0) ← (2ST(0) − 1);
+            ST(0)
+ST(0) ← (2
+                − 1);
 ```
 ### FPU Flags Affected
 
@@ -97,6 +103,7 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -104,5 +111,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

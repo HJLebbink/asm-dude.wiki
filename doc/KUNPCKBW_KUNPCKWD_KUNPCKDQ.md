@@ -8,25 +8,25 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.L1.66.0F.W0 4B /r KUNPCKBW k1, k2, k3</td>
+		<td>VEX.L1.66.0F.W0 4B /r KUNPCKBW k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Unpack and interleave 8 bits masks in k2 and k3 and write word result in k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Unpack 8-bit masks in k2 and k3 and write word result in k1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.L1.0F.W0 4B /r KUNPCKWD k1, k2, k3</td>
+		<td>VEX.L1.0F.W0 4B /r KUNPCKWD k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
-		<td>Unpack and interleave 16 bits in k2 and k3 and write double-word result in k1.</td>
+		<td>AVX512BW OR AVX10.1</td>
+		<td>Unpack 16-bit masks in k2 and k3 and write doubleword result in k1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.L1.0F.W1 4B /r KUNPCKDQ k1, k2, k3</td>
+		<td>VEX.L1.0F.W1 4B /r KUNPCKDQ k1, k2, k3</td>
 		<td>RVR</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
-		<td>Unpack and interleave 32 bits masks in k2 and k3 and write quadword result in k1.</td>
+		<td>AVX512BW OR AVX10.1</td>
+		<td>Unpack 32-bit masks in k2 and k3 and write quadword result in k1.</td>
 	</tr>
 </table>
 
@@ -49,6 +49,7 @@
 
 
 ### Description
+
 Unpacks the lower 8/16/32 bits of the second and third operands (source operands) into the low part of the first
 operand (destination operand), starting from the low bytes. The result is zero-extended in the destination.
 
@@ -56,18 +57,21 @@ operand (destination operand), starting from the low bytes. The result is zero-e
 
 
 #### KUNPCKBW
+
 ```java
 DEST[7:0] ← SRC2[7:0]
 DEST[15:8] ← SRC1[7:0]
 DEST[MAX_KL-1:16] ← 0
 ```
 #### KUNPCKWD
+
 ```java
 DEST[15:0] ← SRC2[15:0]
 DEST[31:16] ← SRC1[15:0]
 DEST[MAX_KL-1:32] ← 0
 ```
 #### KUNPCKDQ
+
 ```java
 DEST[31:0] ← SRC2[31:0]
 DEST[63:32] ← SRC1[31:0]
@@ -81,16 +85,15 @@ KUNPCKWD __mmask32 _mm512_kunpackw(__mmask32 a, __mmask32 b);
 ```
 ### Flags Affected
 
-None
+None.
 
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type K20.
+See Table 2-65, “TYPE K20 Exception Definition (VEX-Encoded OpMask Instructions w/o Memory Arg).”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

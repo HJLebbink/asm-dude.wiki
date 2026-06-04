@@ -1,4 +1,4 @@
-<b>PEXTRB / PEXTRD / PEXTRQ</b> —  Extract Byte/Dword/Qword
+<b>PEXTRB / PEXTRD / PEXTRQ</b> — Extract Byte/Dword/Qword
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -24,50 +24,50 @@
 	<tr>
 		<td>66 REX.W 0F 3A 16 /r ib PEXTRQ r/m64, xmm2, imm8</td>
 		<td>A</td>
-		<td>V/N.E.</td>
+		<td>V/N.E.<sup>1</sup></td>
 		<td>SSE4_1</td>
 		<td>Extract a qword integer value from xmm2 at the source qword offset specified by imm8 into r/m64.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 14 /r ib VPEXTRB reg/m8, xmm2, imm8</td>
-		<td>A</td>
-		<td>V1/V</td>
+		<td>AV /V</td>
+		<td>1</td>
 		<td>AVX</td>
 		<td>Extract a byte integer value from xmm2 at the source byte offset specified by imm8 into reg or m8. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 16 /r ib VPEXTRD r32/m32, xmm2, imm8</td>
 		<td>A</td>
-		<td>V/V</td>
+		<td>V/V<sup>2</sup></td>
 		<td>AVX</td>
 		<td>Extract a dword integer value from xmm2 at the source dword offset specified by imm8 into r32/m32.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W1 16 /r ib VPEXTRQ r64/m64, xmm2, imm8</td>
-		<td>A</td>
-		<td>V/I2</td>
+		<td>AV/I</td>
+		<td>2</td>
 		<td>AVX</td>
 		<td>Extract a qword integer value from xmm2 at the source dword offset specified by imm8 into r64/m64.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.WIG 14 /r ib VPEXTRB reg/m8, xmm2, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512BW </td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Extract a byte integer value from xmm2 at the source byte offset specified by imm8 into reg or m8. The upper bits of r64/r32 is filled with zeros.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 16 /r ib VPEXTRD r32/m32, xmm2, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512DQ </td>
+		<td>BV/V</td>
+		<td>2</td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Extract a dword integer value from xmm2 at the source dword offset specified by imm8 into r32/m32.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 16 /r ib VPEXTRQ r64/m64, xmm2, imm8</td>
-		<td>B</td>
-		<td>V/N.E.2</td>
-		<td>AVX512DQ </td>
+		<td>BV/N.E.</td>
+		<td>2</td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Extract a qword integer value from xmm2 at the source dword offset specified by imm8 into r64/m64.</td>
 	</tr>
 </table>
@@ -88,11 +88,11 @@ NOTES:
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
@@ -100,12 +100,13 @@ NOTES:
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Extract a byte/dword/qword integer value from the source XMM register at a byte/dword/qword offset determined
 from imm8[3:0]. The destination can be a register or byte/dword/qword memory location. If the destination is a
 register, the upper bits of the register are zero extended.
@@ -146,44 +147,46 @@ CASE of
 EASC:
 ```
 #### VPEXTRTD/VPEXTRQ
+
 ```java
 IF (64-Bit Mode and 64-bit dest operand)
 THEN
-    Src_Offset ← Imm8[0]
-    r64/m64 ←(Src >> Src_Offset * 64)
+    Src_Offset ← imm8[0]
+    r64/m64 ← (Src >> Src_Offset * 64)
 ELSE
-    Src_Offset ← Imm8[1:0]
+    Src_Offset ← imm8[1:0]
     r32/m32 ← ((Src >> Src_Offset *32) AND 0FFFFFFFFh);
 FI
 ```
 #### VPEXTRB ( dest=m8)
+
 ```java
-SRC_Offset ← Imm8[3:0]
+SRC_Offset ← imm8[3:0]
 Mem8 ← (Src >> Src_Offset*8)
 ```
 #### VPEXTRB ( dest=reg)
+
 ```java
 IF (64-Bit Mode )
 THEN
-    SRC_Offset ← Imm8[3:0] 
+    SRC_Offset ← imm8[3:0]
     DEST[7:0] ← ((Src >> Src_Offset*8) AND 0FFh)
-    DEST[63:8] ←ZERO_FILL;
+    DEST[63:8] ← ZERO_FILL;
 ELSE
-    SRC_Offset ←. Imm8[3:0];
+    SRC_Offset ← imm8[3:0];
     DEST[7:0] ← ((Src >> Src_Offset*8) AND 0FFh);
-    DEST[31:8] ←ZERO_FILL;
+    DEST[31:8] ← ZERO_FILL;
 FI
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-PEXTRB:
-int _mm_extract_epi8 (__m128i src, const int ndx);
-PEXTRD: 
-int _mm_extract_epi32 (__m128i src, const int ndx);
-PEXTRQ:
-__int64 _mm_extract_epi64 (__m128i src, const int ndx);
+PEXTRB int _mm_extract_epi8 (__m128i src, const int ndx);
+PEXTRD int _mm_extract_epi32 (__m128i src, const int ndx);
+PEXTRQ __int64 _mm_extract_epi64 (__m128i src, const int ndx);
 ```
+
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
@@ -192,12 +195,12 @@ None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 5;
-EVEX-encoded instruction, see Exceptions Type E9NF.
+Non-EVEX-encoded instruction, see Table 2-22, “Type 5 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.L = 1 or EVEX.L’L > 0.
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

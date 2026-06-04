@@ -30,15 +30,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Adjusts the sum of two unpacked BCD values to create an unpacked BCD result. The AL register is the implied
 source and destination operand for this instruction. The AAA instruction is only useful when it follows an ADD
 instruction that adds (binary addition) two unpacked BCD values and stores a byte result in the AL register. The
@@ -88,6 +89,7 @@ Same exceptions as protected mode.
 Same exceptions as protected mode.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -96,5 +98,4 @@ Same exceptions as protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -18,6 +18,7 @@
 
 
 ### Description
+
 Converts the value in the ST(0) register to an 18-digit packed BCD integer, stores the result in the destination
 operand, and pops the register stack. If the source value is a non-integral value, it is rounded to an integer value,
 according to rounding mode specified by the RC field of the FPU control word. To pop the register stack, the
@@ -28,7 +29,7 @@ The destination operand specifies the address where the first byte destination v
 
 The following table shows the results obtained when storing various classes of numbers in packed BCD format.
 
-Table 3-19.  FBSTP Results
+Table 3-21.  FBSTP Results
 <table>
 	<tr>
 		<td><b>ST(0)</b></td>
@@ -99,12 +100,12 @@ C0, C2, C3
 Undefined.
 
 ### Floating-Point Exceptions
+
 <p>#IS
 Stack underflow occurred.
 <p>#IA
 Converted value that exceeds 18 BCD digits in length.
 Source operand is an SNaN, QNaN, ±∞, or in an unsupported format.
-
 <p>#P
 Value cannot be represented exactly in destination format.
 
@@ -176,5 +177,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

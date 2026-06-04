@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/ En</b></td>
+		<td><b>Op/En</b></td>
 		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
@@ -15,59 +15,59 @@
 		<td>Multiply the packed dword signed integers in xmm1 and xmm2/m128 and store the low 32 bits of each product in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.WIG 40 /r VPMULLD xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.WIG 40 /r VPMULLD xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Multiply the packed dword signed integers in xmm2 and xmm3/m128 and store the low 32 bits of each product in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.WIG 40 /r VPMULLD ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.WIG 40 /r VPMULLD ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Multiply the packed dword signed integers in ymm2 and ymm3/m256 and store the low 32 bits of each product in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W0 40 /r VPMULLD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F38.W0 40 /r VPMULLD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Multiply the packed dword signed integers in xmm2 and xmm3/m128/m32bcst and store the low 32 bits of each product in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W0 40 /r VPMULLD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 40 /r VPMULLD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Multiply the packed dword signed integers in ymm2 and ymm3/m256/m32bcst and store the low 32 bits of each product in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W0 40 /r VPMULLD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>EVEX.512.66.0F38.W0 40 /r VPMULLD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Multiply the packed dword signed integers in zmm2 and zmm3/m512/m32bcst and store the low 32 bits of each product in zmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 40 /r VPMULLQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 40 /r VPMULLQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512DQ</td>
+		<td>(AVX512VL AND AVX512DQ) OR AVX10.1</td>
 		<td>Multiply the packed qword signed integers in xmm2 and xmm3/m128/m64bcst and store the low 64 bits of each product in xmm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 40 /r VPMULLQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 40 /r VPMULLQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512DQ</td>
+		<td>(AVX512VL AND AVX512DQ) OR AVX10.1</td>
 		<td>Multiply the packed qword signed integers in ymm2 and ymm3/m256/m64bcst and store the low 64 bits of each product in ymm1 under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 40 /r VPMULLQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 40 /r VPMULLQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512DQ </td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Multiply the packed qword signed integers in zmm2 and zmm3/m512/m64bcst and store the low 64 bits of each product in zmm1 under writemask k1.</td>
 	</tr>
 </table>
@@ -85,19 +85,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -105,19 +105,19 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a SIMD signed multiply of the packed signed dword/qword integers from each element of the first source
 operand with the corresponding element in the second source operand. The low 32/64 bits of each 64/128-bit
 intermediate results are stored to the destination operand.
 
 128-bit Legacy SSE version: The first source and destination operands are XMM registers. The second source
-operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding ZMM destination
- register remain unchanged.
+operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding ZMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source and destination operands are XMM registers. The second source
 operand is an XMM register or a 128-bit memory location. Bits (MAXVL-1:128) of the corresponding ZMM register
@@ -132,7 +132,8 @@ ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vec
 ### Operation
 
 
-#### VPMULLQ (EVEX encoded versions)
+#### VPMULLQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -143,19 +144,18 @@ FOR j ← 0 TO KL-1
                 ELSE Temp[127:0] ← SRC1[i+63:i] * SRC2[i+63:i]
             FI;
             DEST[i+63:i] ← Temp[63:0]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMULLD (EVEX encoded versions)
+#### VPMULLD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -166,19 +166,19 @@ FOR j ← 0 TO KL-1
                 ELSE Temp[63:0] ← SRC1[i+31:i] * SRC2[i+31:i]
             FI;
             DEST[i+31:i] ← Temp[31:0]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 *DEST[i+31:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMULLD (VEX.256 encoded version)
+
+#### VPMULLD (VEX.256 Encoded Version)
+
 ```java
 Temp0[63:0] ← SRC1[31:0] * SRC2[31:0]
 Temp1[63:0] ← SRC1[63:32] * SRC2[63:32]
@@ -196,9 +196,9 @@ DEST[159:128] ← Temp4[31:0]
 DEST[191:160] ← Temp5[31:0]
 DEST[223:192] ← Temp6[31:0]
 DEST[255:224] ← Temp7[31:0]
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMULLD (VEX.128 encoded version)
+#### VPMULLD (VEX.128 Encoded Version)
+
 ```java
 Temp0[63:0] ← SRC1[31:0] * SRC2[31:0]
 Temp1[63:0] ← SRC1[63:32] * SRC2[63:32]
@@ -208,9 +208,9 @@ DEST[31:0] ← Temp0[31:0]
 DEST[63:32] ← Temp1[31:0]
 DEST[95:64] ← Temp2[31:0]
 DEST[127:96] ← Temp3[31:0]
-DEST[MAXVL-1:128] ← 0
 ```
-#### PMULLD (128-bit Legacy SSE version)
+#### PMULLD (128-bit Legacy SSE Version)
+
 ```java
 Temp0[63:0] ← DEST[31:0] * SRC[31:0]
 Temp1[63:0] ← DEST[63:32] * SRC[63:32]
@@ -220,8 +220,8 @@ DEST[31:0] ← Temp0[31:0]
 DEST[63:32] ← Temp1[31:0]
 DEST[95:64] ← Temp2[31:0]
 DEST[127:96] ← Temp3[31:0]
-DEST[MAXVL-1:128] (Unmodified)
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPMULLD __m512i _mm512_mullo_epi32(__m512i a, __m512i b);
@@ -244,13 +244,12 @@ VPMULLQ __m128i _mm_mask_mullo_epi64(__m128i s, __mmask8 k, __m128i a, __m128i b
 VPMULLQ __m128i _mm_maskz_mullo_epi64( __mmask8 k, __m128i a, __m128i b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-EVEX-encoded instruction, see Exceptions Type E4.
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

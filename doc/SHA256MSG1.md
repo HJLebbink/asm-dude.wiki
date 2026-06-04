@@ -30,12 +30,13 @@ Dwords
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The SHA256MSG1 instruction is one of two SHA256 message scheduling instructions. The instruction performs an
 intermediate calculation for the next four SHA256 message dwords.
 
@@ -43,33 +44,33 @@ intermediate calculation for the next four SHA256 message dwords.
 
 
 #### SHA256MSG1
+
 ```java
-W4 ← SRC2[31: 0] ; 
-W3 ← SRC1[127:96] ; 
-W2 ← SRC1[95:64] ; 
-W1 ← SRC1[63: 32] ; 
-W0 ← SRC1[31: 0] ; 
-DEST[127:96] ← W3 + σ0( W4); 
-DEST[95:64] ← W2 + σ0( W3); 
-DEST[63:32] ← W1 + σ0( W2); 
-DEST[31:0] ← W0 + σ0( W1); 
+W4 ← SRC2[31: 0] ;
+W3 ← SRC1[127:96] ;
+W2 ← SRC1[95:64] ;
+W1 ← SRC1[63: 32] ;
+W0 ← SRC1[31: 0] ;
+DEST[127:96] ← W3 + σ0( W4);
+DEST[95:64] ← W2 + σ0( W3);
+DEST[63:32] ← W1 + σ0( W2);
+DEST[31:0] ← W0 + σ0( W1);
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-SHA256MSG1: __m128i _mm_sha256msg1_epu32(__m128i, __m128i);
+SHA256MSG1 __m128i _mm_sha256msg1_epu32(__m128i, __m128i);
 ```
 ### Flags Affected
 
-None
+None.
 
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

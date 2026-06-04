@@ -11,22 +11,22 @@
 		<td>EVEX.128.66.0F38.W1 4E /r VRSQRT14PD xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Computes the approximate reciprocal square roots of the packed double-precision floating-point values in xmm2/m128/m64bcst and stores the results in xmm1. Under writemask.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Computes the approximate reciprocal square roots of the packed double precision floating-point values in xmm2/m128/m64bcst and stores the results in xmm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 4E /r VRSQRT14PD ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Computes the approximate reciprocal square roots of the packed double-precision floating-point values in ymm2/m256/m64bcst and stores the results in ymm1. Under writemask.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Computes the approximate reciprocal square roots of the packed double precision floating-point values in ymm2/m256/m64bcst and stores the results in ymm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 4E /r VRSQRT14PD zmm1 {k1}{z}, zmm2/m512/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Computes the approximate reciprocal square roots of the packed double-precision floating-point values in zmm2/m512/m64bcst and stores the results in zmm1 under writemask.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Computes the approximate reciprocal square roots of the packed double precision floating-point values in zmm2/m512/m64bcst and stores the results in zmm1 under writemask.</td>
 	</tr>
 </table>
 
@@ -46,18 +46,20 @@
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-This instruction performs a SIMD computation of the approximate reciprocals of the square roots of the eight
-packed double-precision floating-point values in the source operand (the second operand) and stores the packed
-double-precision floating-point results in the destination operand (the first operand) according to the writemask.
-The maximum relative error for this approximation is less than 2-14.
 
+This instruction performs a SIMD computation of the approximate reciprocals of the square roots of the eight
+packed double precision floating-point values in the source operand (the second operand) and stores the packed
+double precision floating-point results in the destination operand (the first operand) according to the writemask.
+-14
+.
+The maximum relative error for this approximation is less than 2
 EVEX.512 encoded version: The source operand can be a ZMM register, a 512-bit memory location, or a 512-bit
 vector broadcasted from a 64-bit memory location. The destination operand is a ZMM register, conditionally
 updated using writemask k1.
@@ -81,13 +83,13 @@ MXCSR exception flags are not affected by this instruction and floating-point ex
 
 Note: EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-
-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
 #### VRSQRT14PD (EVEX encoded versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -97,20 +99,20 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[63:0]));
                 ELSE DEST[i+63:i] ← APPROXIMATE(1.0/ SQRT(SRC[i+63:i]));
             FI;
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### Table 5-26. VRSQRT14PD Special Cases
+#### Table 5-32.  VRSQRT14PD Special Cases
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -118,13 +120,13 @@ DEST[MAXVL-1:VL] ← 0
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>Any denormal</td>
-		<td>Normal</td>
+		<td>Any denormal -2n</td>
+		<td>Normal n</td>
 		<td>Cannot generate overflow</td>
 	</tr>
 	<tr>
-		<td>X = 2-2n</td>
-		<td>2n</td>
+		<td>-2n X = 2</td>
+		<td>n 2</td>
 		<td></td>
 	</tr>
 	<tr>
@@ -149,7 +151,7 @@ DEST[MAXVL-1:VL] ← 0
 	</tr>
 </table>
 
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VRSQRT14PD __m512d _mm512_rsqrt14_pd( __m512d a);
@@ -163,12 +165,12 @@ VRSQRT14PD __m128d _mm_mask_rsqrt14_pd(__m128d s, __mmask8 k, __m128d a);
 VRSQRT14PD __m128d _mm_maskz_rsqrt14_pd( __mmask8 k, __m128d a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E4.
+See Table 2-51, “Type E4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

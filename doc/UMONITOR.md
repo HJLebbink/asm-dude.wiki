@@ -16,6 +16,7 @@
 	</tr>
 </table>
 
+1
 
 ### Instruction Operand Encoding
 <table>
@@ -29,36 +30,37 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The UMONITOR instruction arms address monitoring hardware using an address specified in the source register
 (the address range that the monitoring hardware checks for store operations can be determined by using the
-CPUID monitor leaf function, EAX=05H). A store to an address within the specified address range triggers the
-monitoring hardware. The state of monitor hardware is used by UMWAIT.
+CPUID.05H). A store to an address within the specified address range triggers the monitoring hardware. The state
+of monitor hardware is used by UMWAIT.
 
 The content of the source register is an effective address. By default, the DS segment is used to create a linear
 address that is monitored. Segment overrides can be used. The address range must use memory of the write-back
 type. Only write-back memory is guaranteed to correctly trigger the monitoring hardware. Additional information
-on determining what address range to use in order to prevent false wake-ups is described in Chapter 8, “Multiple-Processor Management” of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
+on determining what address range to use in order to prevent false wake-ups is described in Chapter 11, “Multiple-
+®
+Processor Management‚” of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
-The UMONITOR instruction is ordered as a load operation with respect to other memory transactions. The instruction
- is subject to the permission checking and faults associated with a byte load. Like a load, UMONITOR sets the
-A-bit but not the D-bit in page tables.
+The UMONITOR instruction is ordered as a load operation with respect to other memory transactions. The instruction is subject to the permission checking and faults associated with a byte load. Like a load, UMONITOR sets the
 
-UMONITOR and UMWAIT are available when CPUID.7.0:ECX.WAITPKG[bit 5] is enumerated as 1. UMONITOR and
-UMWAIT may be executed at any privilege level. Except for the width of the source register, the instruction’s operation is the same in non-64-bit modes and in 64-bit mode.
+UMONITOR and UMWAIT are available when CPUID.07H.00H:ECX.WAITPKG[5] is enumerated as 1. UMONITOR
+and UMWAIT may be executed at any privilege level. Except for the width of the source register, the instruction’s
+operation is the same in non-64-bit modes and in 64-bit mode.
 
-UMONITOR does not interoperate with the legacy MWAIT instruction. If UMONITOR was executed prior to
-executing MWAIT and following the most recent execution of the legacy MONITOR instruction, MWAIT will not enter
-an optimized state. Execution will continue to the instruction following MWAIT.
+UMONITOR does not interoperate with the legacy MWAIT instruction. If UMONITOR was executed prior to executing
+MWAIT and following the most recent execution of the legacy MONITOR instruction, MWAIT will not enter an optimized state. Execution will continue to the instruction following MWAIT.
 
 The UMONITOR instruction causes a transactional abort when used inside a transactional region.
 
@@ -66,19 +68,24 @@ The width of the source register (16b, 32b or 64b) is determined by the effectiv
 affected in the standard way by the machine mode settings and 67 prefix.
 
 ### Operation
-UMONITOR sets up an address range for the monitor hardware using the content of source register as an effective 
-address and puts the monitor hardware in armed state. A store to the specified address range will trigger the 
-monitor hardware.
 
+```java
+UMONITOR sets up an address range for the monitor hardware using the content of source register as an effective
+address and puts the monitor hardware in armed state. A store to the specified address range will trigger the
+monitor hardware.
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 UMONITOR void _umonitor(void *address);
 ```
 ### Numeric Exceptions
 
-None
+None.
+
+1. The Mod field of the ModR/M byte must have value 11B.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the specified segment is not SS and the source register is outside the specified segment
 limit.
@@ -87,19 +94,19 @@ If the specified segment register contains a NULL segment selector.
 If the specified segment is SS and the source register is outside the SS segment limit.
 <p>#PF(fault-code)
 For a page fault.
-<p>#UD
-If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
-If MODRM.MOD != 0b11.
+<p>#UD If CPUID.07H.00H:ECX.WAITPKG[5]=0.
+If the LOCK prefix is used.
 
 Real Address Mode Exceptions
+
 <p>#GP
 If the specified segment is not SS and the source register is outside of the effective address
 space from 0 to FFFFH.
 <p>#SS
 If the specified segment is SS and the source register is outside of the effective address space
 from 0 to FFFFH.
-<p>#UD
-If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
+<p>#UD If CPUID.07H.00H:ECX.WAITPKG[5] =0.
+If the LOCK prefix is used.
 
 ### Virtual 8086 Mode Exceptions
 
@@ -120,9 +127,8 @@ If the specified segment is SS and the source register is in non-canonical form.
 <p>#PF(fault-code)
 For a page fault.
 <p>#UD
-If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
-If MODRM.MOD != 0b11.
+If CPUID.07H.00H:ECX.WAITPKG[5] =0.
+If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

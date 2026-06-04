@@ -1,9 +1,9 @@
-<b>VDPBF16PS</b> —  Dot Product of BF16 Pairs Accumulated into Packed Single Precision
+<b>VDPBF16PS</b> — Dot Product of BF16 Pairs Accumulated Into Packed Single Precision
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -11,21 +11,21 @@
 		<td>EVEX.128.F3.0F38.W0 52 /r VDPBF16PS xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512_BF16</td>
+		<td>(AVX512_BF16 AND AVX512VL) OR AVX10.1</td>
 		<td>Multiply BF16 pairs from xmm2 and xmm3/m128, and accumulate the resulting packed single precision results in xmm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 52 /r VDPBF16PS ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512_BF16</td>
+		<td>(AVX512_BF16 AND AVX512VL) OR AVX10.1</td>
 		<td>Multiply BF16 pairs from ymm2 and ymm3/m256, and accumulate the resulting packed single precision results in ymm1 with writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 52 /r VDPBF16PS zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F AVX512_BF16</td>
+		<td>(AVX512_BF16 AND AVX512F) OR AVX10.1</td>
 		<td>Multiply BF16 pairs from zmm2 and zmm3/m512, and accumulate the resulting packed single precision results in zmm1 with writemask k1.</td>
 	</tr>
 </table>
@@ -42,22 +42,58 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A</td>
-		<td>Full</td>
+		<td>AFull</td>
+		<td></td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction performs a SIMD dot-product of two BF16 pairs and accumulates into a packed single precision
 register.
 
-“Round to nearest even” rounding mode is used. Output denormals are always flushed to zero and input denormals
-are always treated as zero. MXCSR is not consulted nor updated.
+“Round to nearest even” rounding mode is used when doing each accumulation of the FMA. Output denormals are
+always flushed to zero and input denormals are always treated as zero. MXCSR is not consulted nor updated.
+
+NaN propagation priorities are described in Table 5-4.
+
+Table 5-4.  NaN Propagation Priorities
+<table>
+	<tr>
+		<td><b>NaN Priority</b></td>
+		<td><b>Description</b></td>
+		<td><b>Comments</b></td>
+	</tr>
+	<tr>
+		<td>1src1 low is NaN</td>
+		<td></td>
+		<td rowspan=2>Lower part has priority over upper part, i.e., it overrides the upper part.</td>
+	</tr>
+	<tr>
+		<td>2src2 low is NaN</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>3src1 high is NaN</td>
+		<td></td>
+		<td rowspan=2>Upper part may be overridden if lower has NaN.</td>
+	</tr>
+	<tr>
+		<td>4src2 high is NaN</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>5</td>
+		<td>srcdest is NaN</td>
+		<td>Dest is propagated if no NaN is encountered by src2.</td>
+	</tr>
+</table>
+
 
 ### Operation
 
@@ -68,7 +104,9 @@ Define make_fp32(x):
     dword[31:16] ← x
     RETURN dword
 ```
+
 #### VDPBF16PS srcdest, src1, src2
+
 ```java
 VL = (128, 256, 512)
 KL = VL/32
@@ -101,11 +139,12 @@ VDPBF16PS __m512 _mm512_mask_dpbf16_ps(__m512, __mmask16, __m512bh, __m512bh);
 VDPBF16PS __m512 _mm512_maskz_dpbf16_ps(__mmask16, __m512, __m512bh, __m512bh);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Exceptions Type E4.
+See Table 2-51, “Type E4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

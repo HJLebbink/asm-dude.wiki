@@ -48,21 +48,21 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Computes the effective address of the second operand (the source operand) and stores it in the first operand
 (destination operand). The source operand is a memory address (offset part) specified with one of the processors
-addressing modes; the destination operand is a general-purpose register. The address-size and operand-size attributes
-affect the action performed by this instruction, as shown in the following table. The operand-size attribute of
+addressing modes; the destination operand is a general-purpose register. The address-size and operand-size attributes affect the action performed by this instruction, as shown in the following table. The operand-size attribute of
 the instruction is determined by the chosen register; the address-size attribute is determined by the attribute of
 the code segment.
 
-Table 3-53.  Non-64-bit Mode LEA Operation with Address and Operand Size Attributes
+Table 3-57.  Non-64-bit Mode LEA Operation with Address and Operand Size Attributes
 <table>
 	<tr>
 		<td><b>Operand Size</b></td>
@@ -95,10 +95,9 @@ Different assemblers may use different algorithms based on the size attribute an
 operand.
 
 In 64-bit mode, the instruction’s destination operand is governed by operand size attribute, the default operand
-size is 32 bits. Address calculation is governed by address size attribute, the default address size is 64-bits. In 64-bit
- mode, address size of 16 bits is not encodable. See Table 3-54.
+size is 32 bits. Address calculation is governed by address size attribute, the default address size is 64-bits. In 64-bit mode, address size of 16 bits is not encodable. See Table 3-58.
 
-Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
+Table 3-58.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 <table>
 	<tr>
 		<td><b>Operand Size</b></td>
@@ -142,7 +141,7 @@ Table 3-54.  64-bit Mode LEA Operation with Address and Operand Size Attributes
 
 ```java
 IF OperandSize = 16 and AddressSize = 16
-    THEN 
+    THEN
         DEST ← EffectiveAddress(SRC); (* 16-bit address *)
     ELSE IF OperandSize = 16 and AddressSize = 32
         THEN
@@ -155,27 +154,28 @@ IF OperandSize = 16 and AddressSize = 16
             DEST ← ZeroExtend(temp); (* 32-bit address *)
         FI;
     ELSE IF OperandSize = 32 and AddressSize = 32
-        THEN 
+        THEN
             DEST ← EffectiveAddress(SRC); (* 32-bit address *)
         FI;
     ELSE IF OperandSize = 16 and AddressSize = 64
-        THEN 
+        THEN
             temp ← EffectiveAddress(SRC); (* 64-bit address *)
             DEST ← temp[0:15]; (* 16-bit address *)
         FI;
     ELSE IF OperandSize = 32 and AddressSize = 64
-        THEN 
+        THEN
             temp ← EffectiveAddress(SRC); (* 64-bit address *)
             DEST ← temp[0:31]; (* 16-bit address *)
         FI;
     ELSE IF OperandSize = 64 and AddressSize = 64
-        THEN 
+        THEN
             DEST ← EffectiveAddress(SRC); (* 64-bit address *)
         FI;
 FI;
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -200,5 +200,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

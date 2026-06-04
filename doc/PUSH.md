@@ -1,7 +1,7 @@
-<b>PUSH</b> — Push Word, Doubleword or Quadword Onto the Stack
+<b>PUSH</b> — Push Word, Doubleword, or Quadword Onto the Stack
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
 		<td><b>Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
@@ -36,8 +36,8 @@
 		<td>50+rw</td>
 		<td>PUSH r16</td>
 		<td>O</td>
-		<td>Valid</td>
-		<td>Valid</td>
+		<td>Valid Valid</td>
+		<td></td>
 		<td>Push r16.</td>
 	</tr>
 	<tr>
@@ -130,7 +130,8 @@
 	</tr>
 </table>
 
-\* See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See the IA-32 Architecture Compatibility section below.
 
 ### Instruction Operand Encoding
 <table>
@@ -144,62 +145,61 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>O</td>
 		<td>opcode + rd (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>I</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Decrements the stack pointer and then stores the source operand on the top of the stack. Address and operand
 sizes are determined and used as follows:
 
- *  Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
-
+ * Address size. The D flag in the current code-segment descriptor determines the default address size; it may be
 overridden by an instruction prefix (67H).
 
 The address size is used only when referencing a source operand in memory.
 
- *  Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
-
+ * Operand size. The D flag in the current code-segment descriptor determines the default operand size; it may
 be overridden by instruction prefixes (66H or REX.W).
 
 The operand size (16, 32, or 64 bits) determines the amount by which the stack pointer is decremented (2, 4
 or 8).
 
 If the source operand is an immediate of size less than the operand size, a sign-extended value is pushed on
-the  stack.  If  the  source  operand  is  a  segment  register  (16  bits)  and  the  operand  size  is  64-bits,  a  zero-
-extended value is pushed on the stack; if the operand size is 32-bits, either a zero-extended value is pushed
+the stack. If the source operand is a segment register (16 bits) and the operand size is 64-bits, a zero-extended value is pushed on the stack; if the operand size is 32-bits, either a zero-extended value is pushed
 on the stack or the segment selector is written on the stack using a 16-bit move. For the last case, all recent
-Core and Atom processors perform a 16-bit move, leaving the upper portion of the stack location unmodified.
+Intel Core and Intel Atom processors perform a 16-bit move, leaving the upper portion of the stack location
+unmodified.
 
- *  Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
-
+ * Stack-address size. Outside of 64-bit mode, the B flag in the current stack-segment descriptor determines the
 size of the stack pointer (16 or 32 bits); in 64-bit mode, the size of the stack pointer is always 64 bits.
+
 The stack-address size determines the width of the stack pointer when writing to the stack in memory and
-when  decrementing  the  stack  pointer.  (As  stated  above,  the  amount  by  which  the  stack  pointer  is
+when decrementing the stack pointer. (As stated above, the amount by which the stack pointer is
 decremented is determined by the operand size.)
 
 If the operand size is less than the stack-address size, the PUSH instruction may result in a misaligned stack
@@ -210,17 +210,17 @@ a PUSH instruction uses a memory operand in which the ESP register is used for c
 the address of the operand is computed before the ESP register is decremented.
 
 If the ESP or SP register is 1 when the PUSH instruction is executed in real-address mode, a stack-fault exception
-(\#SS) is generated (because the limit of the stack segment is violated). Its delivery encounters a second stack-
-fault exception (for the same reason), causing generation of a double-fault exception (\#DF). Delivery of the
+(\#SS) is generated (because the limit of the stack segment is violated). Its delivery encounters a second stack-fault exception (for the same reason), causing generation of a double-fault exception (\#DF). Delivery of the
 double-fault exception encounters a third stack-fault exception, and the logical processor enters shutdown mode.
-See the discussion of the double-fault exception in Chapter 6 of the Intel® 64 and IA-32 Architectures Software
+®
+See the discussion of the double-fault exception in Chapter 7 of the Intel 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 3A.
-
-### IA-32 Architecture Compatibility
 
 For IA-32 processors from the Intel 286 on, the PUSH ESP instruction pushes the value of the ESP register as it
 existed before the instruction was executed. (This is also true for Intel 64 architecture, real-address and virtual-
-8086 modes of IA-32 architecture.) For the Intel® 8086 processor, the PUSH SP instruction pushes the new value
+®
+8086 processor, the PUSH SP instruction pushes the new value
+8086 modes of IA-32 architecture.) For the Intel
 of the SP register (that is the value after it has been decremented by 2).
 
 ### Operation
@@ -261,6 +261,8 @@ ELSE IF StackAddrSize = 32
                 ESP ← ESP – 2;
                 Memory[SS:ESP] ← SRC;
                             (* push word *)
+```
+```java
         FI;
     ELSE (* StackAddrSize = 16 *)
         IF OperandSize = 32
@@ -276,6 +278,7 @@ ELSE IF StackAddrSize = 32
 FI;
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -337,5 +340,4 @@ If the LOCK prefix is used.
 If the PUSH is of CS, SS, DS, or ES.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -3,8 +3,8 @@
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32- bit Mode</b></td>
-		<td><b>CPUID Feature Flag</b></td>
+		<td><b>64/32-bit Mode</b></td>
+		<td><b>CPUID Fea-ture Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
@@ -50,14 +50,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the FS or GS segment base address with the general-purpose register indicated by the modR/M:r/m field.
 
 The source operand may be either a 32-bit or a 64-bit general-purpose register. The REX.W prefix indicates the
@@ -73,18 +74,14 @@ FS/GS segment base address ← SRC;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 ```c
-WRFSBASE:
- void _writefsbase_u32( unsigned int );
-WRFSBASE:
- _writefsbase_u64( unsigned __int64 );
-WRGSBASE:
- void _writegsbase_u32( unsigned int );
-WRGSBASE:
- _writegsbase_u64( unsigned __int64 );
+WRFSBASE  void _writefsbase_u32( unsigned int );
+WRFSBASE  _writefsbase_u64( unsigned __int64 );
+WRGSBASE  void _writegsbase_u32( unsigned int );
+WRGSBASE  _writegsbase_u64( unsigned __int64 );
 ```
 ### Protected Mode Exceptions
 
@@ -107,13 +104,13 @@ The WRFSBASE and WRGSBASE instructions are not recognized in virtual-8086 mode.
 The WRFSBASE and WRGSBASE instructions are not recognized in compatibility mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#UD
 If the LOCK prefix is used.
 If CR4.FSGSBASE[bit 16] = 0.
-If CPUID.07H.0H:EBX.FSGSBASE[bit 0] = 0
+If CPUID.07H.00H:EBX.FSGSBASE[0] = 0
 <p>#GP(0)
 If the source register contains a non-canonical address.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

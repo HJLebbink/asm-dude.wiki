@@ -8,94 +8,94 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 45 /r VPSRLVD xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.W0 45 /r VPSRLVD xmm1, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in xmm2 right by amount specified in the corresponding element of xmm3/m128 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W1 45 /r VPSRLVQ xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.W1 45 /r VPSRLVQ xmm1, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift quadwords in xmm2 right by amount specified in the corresponding element of xmm3/m128 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 45 /r VPSRLVD ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.W0 45 /r VPSRLVD ymm1, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift doublewords in ymm2 right by amount specified in the corresponding element of ymm3/m256 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W1 45 /r VPSRLVQ ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.W1 45 /r VPSRLVQ ymm1, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Shift quadwords in ymm2 right by amount specified in the corresponding element of ymm3/m256 while shifting in 0s.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 10 /r VPSRLVW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F38.W1 10 /r VPSRLVW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Shift words in xmm2 right by amount specified in the corresponding element of xmm3/m128 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 10 /r VPSRLVW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F38.W1 10 /r VPSRLVW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Shift words in ymm2 right by amount specified in the corresponding element of ymm3/m256 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 10 /r VPSRLVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>EVEX.512.66.0F38.W1 10 /r VPSRLVW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Shift words in zmm2 right by amount specified in the corresponding element of zmm3/m512 while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W0 45 /r VPSRLVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F38.W0 45 /r VPSRLVD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift doublewords in xmm2 right by amount specified in the corresponding element of xmm3/m128/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W0 45 /r VPSRLVD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 45 /r VPSRLVD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift doublewords in ymm2 right by amount specified in the corresponding element of ymm3/m256/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W0 45 /r VPSRLVD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W0 45 /r VPSRLVD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Shift doublewords in zmm2 right by amount specified in the corresponding element of zmm3/m512/m32bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 45 /r VPSRLVQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 45 /r VPSRLVQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift quadwords in xmm2 right by amount specified in the corresponding element of xmm3/m128/m64bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 45 /r VPSRLVQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 45 /r VPSRLVQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Shift quadwords in ymm2 right by amount specified in the corresponding element of ymm3/m256/m64bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 45 /r VPSRLVQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>EVEX.512.66.0F38.W1 45 /r VPSRLVQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Shift quadwords in zmm2 right by amount specified in the corresponding element of zmm3/m512/m64bcst while shifting in 0s using writemask k1.</td>
 	</tr>
 </table>
@@ -113,11 +113,11 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
@@ -125,7 +125,7 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -133,12 +133,13 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Shifts the bits in the individual data elements (words, doublewords or quadword) in the first source operand to the
 right by the count value of respective data elements in the second source operand. As the bits in the data elements
 are shifted right, the empty high-order bits are cleared (set to 0).
@@ -155,68 +156,67 @@ VEX.256 encoded version: The destination and first source operands are YMM regis
 either an YMM register or a 256-bit memory. Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 
 EVEX encoded VPSRLVD/Q: The destination and first source operands are ZMM/YMM/XMM registers. The count
-operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512-bit vector broad-
-casted from a 32/64-bit memory location. The destination is conditionally updated with writemask k1.
+operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512-bit vector broad-casted from a 32/64-bit memory location. The destination is conditionally updated with writemask k1.
 
 EVEX encoded VPSRLVW: The destination and first source operands are ZMM/YMM/XMM registers. The count
-operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination is condition-
-ally updated with writemask k1.
+operand can be either a ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination is conditionally updated with writemask k1.
 
 ### Operation
 
 
 #### VPSRLVW (EVEX encoded version)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← ZeroExtend(SRC1[i+15:i] >> SRC2[i+15:i])
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0;
 ```
+
 #### VPSRLVD (VEX.128 version)
+
 ```java
-COUNT_0 ←SRC2[31 : 0]
+COUNT_0 ← SRC2[31 : 0]
     (* Repeat Each COUNT_i for the 2nd through 4th dwords of SRC2*)
-COUNT_3 ←SRC2[127 : 96];
+COUNT_3 ← SRC2[127 : 96];
 IF COUNT_0 < 32 THEN
-    DEST[31:0] ←ZeroExtend(SRC1[31:0] >> COUNT_0);
+    DEST[31:0] ← ZeroExtend(SRC1[31:0] >> COUNT_0);
 ELSE
-    DEST[31:0] ←0;
+    DEST[31:0] ← 0;
     (* Repeat shift operation for 2nd through 4th dwords *)
 IF COUNT_3 < 32 THEN
-    DEST[127:96] ←ZeroExtend(SRC1[127:96] >> COUNT_3);
+    DEST[127:96] ← ZeroExtend(SRC1[127:96] >> COUNT_3);
 ELSE
-    DEST[127:96] ←0;
-DEST[MAXVL-1:128] ←0;
+    DEST[127:96] ← 0;
 ```
 #### VPSRLVD (VEX.256 version)
+
 ```java
-COUNT_0 ←SRC2[31 : 0];
+COUNT_0 ← SRC2[31 : 0];
     (* Repeat Each COUNT_i for the 2nd through 7th dwords of SRC2*)
-COUNT_7 ←SRC2[255 : 224];
+COUNT_7 ← SRC2[255 : 224];
 IF COUNT_0 < 32 THEN
-DEST[31:0] ←ZeroExtend(SRC1[31:0] >> COUNT_0);
+DEST[31:0] ← ZeroExtend(SRC1[31:0] >> COUNT_0);
 ELSE
-DEST[31:0] ←0;
+DEST[31:0] ← 0;
     (* Repeat shift operation for 2nd through 7th dwords *)
 IF COUNT_7 < 32 THEN
-    DEST[255:224] ←ZeroExtend(SRC1[255:224] >> COUNT_7);
+    DEST[255:224] ← ZeroExtend(SRC1[255:224] >> COUNT_7);
 ELSE
-    DEST[255:224] ←0;
-DEST[MAXVL-1:256] ←0;
+    DEST[255:224] ← 0;
 ```
 #### VPSRLVD (EVEX encoded version)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -226,49 +226,49 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[31:0])
                 ELSE DEST[i+31:i] ← ZeroExtend(SRC1[i+31:i] >> SRC2[i+31:i])
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0;
 ```
+
 #### VPSRLVQ (VEX.128 version)
+
 ```java
-COUNT_0 ←SRC2[63 : 0];
-COUNT_1 ←SRC2[127 : 64];
+COUNT_0 ← SRC2[63 : 0];
+COUNT_1 ← SRC2[127 : 64];
 IF COUNT_0 < 64 THEN
-    DEST[63:0] ←ZeroExtend(SRC1[63:0] >> COUNT_0);
+    DEST[63:0] ← ZeroExtend(SRC1[63:0] >> COUNT_0);
 ELSE
-    DEST[63:0] ←0;
+    DEST[63:0] ← 0;
 IF COUNT_1 < 64 THEN
-    DEST[127:64] ←ZeroExtend(SRC1[127:64] >> COUNT_1);
+    DEST[127:64] ← ZeroExtend(SRC1[127:64] >> COUNT_1);
 ELSE
-    DEST[127:64] ←0;
-DEST[MAXVL-1:128] ←0;
+    DEST[127:64] ← 0;
 ```
 #### VPSRLVQ (VEX.256 version)
+
 ```java
-COUNT_0 ←SRC2[63 : 0];
+COUNT_0 ← SRC2[63 : 0];
     (* Repeat Each COUNT_i for the 2nd through 4th dwords of SRC2*)
-COUNT_3 ←SRC2[255 : 192];
+COUNT_3 ← SRC2[255 : 192];
 IF COUNT_0 < 64 THEN
-DEST[63:0] ←ZeroExtend(SRC1[63:0] >> COUNT_0);
+DEST[63:0] ← ZeroExtend(SRC1[63:0] >> COUNT_0);
 ELSE
-DEST[63:0] ←0;
+DEST[63:0] ← 0;
     (* Repeat shift operation for 2nd through 4th dwords *)
 IF COUNT_3 < 64 THEN
-    DEST[255:192] ←ZeroExtend(SRC1[255:192] >> COUNT_3);
+    DEST[255:192] ← ZeroExtend(SRC1[255:192] >> COUNT_3);
 ELSE
-    DEST[255:192] ←0;
-DEST[MAXVL-1:256] ←0;
+    DEST[255:192] ← 0;
 ```
 #### VPSRLVQ (EVEX encoded version)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -278,18 +278,17 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[63:0])
                 ELSE DEST[i+63:i] ← ZeroExtend(SRC1[i+63:i] >> SRC2[i+63:i])
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0;
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPSRLVW __m512i _mm512_srlv_epi16(__m512i a, __m512i cnt);
@@ -319,15 +318,10 @@ VPSRLVD __m128i _mm_srlv_epi32( __m128i a, __m128i cnt);
 VPSRLVQ __m128i _mm_srlv_epi64( __m128i a, __m128i cnt);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-VEX-encoded instructions, see Exceptions Type 4.
-
-EVEX-encoded VPSRLVD/Q, see Exceptions Type E4.
-EVEX-encoded VPSRLVW, see Exceptions Type E4.nb.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,8 +1,8 @@
-<b>KORTESTW / KORTESTB / KORTESTQ / KORTESTD</b> — OR Masks And Set Flags
+<b>KORTESTW / KORTESTB / KORTESTQ / KORTESTD</b> — OR Masks and Set Flags
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
-		<td><b>Op/ En</b></td>
+		<td><b>Op/E n</b></td>
 		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
@@ -11,28 +11,28 @@
 		<td>VEX.L0.0F.W0 98 /r KORTESTW k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Bitwise OR 16 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F.W0 98 /r KORTESTB k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512DQ</td>
+		<td>AVX512DQ OR AVX10.1</td>
 		<td>Bitwise OR 8 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.0F.W1 98 /r KORTESTQ k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Bitwise OR 64 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 	<tr>
 		<td>VEX.L0.66.0F.W1 98 /r KORTESTD k1, k2</td>
 		<td>RR</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Bitwise OR 32 bits masks k1 and k2 and update ZF and CF accordingly.</td>
 	</tr>
 </table>
@@ -54,6 +54,7 @@
 
 
 ### Description
+
 Performs a bitwise OR between the vector mask register k2, and the vector mask register k1, and sets CF and ZF
 based on the operation result.
 
@@ -63,6 +64,7 @@ ZF flag is set if both sources are 0x0. CF is set if, after the OR operation is 
 
 
 #### KORTESTW
+
 ```java
 TMP[15:0] ← DEST[15:0] BITWISE OR SRC[15:0]
 IF(TMP[15:0]=0)
@@ -75,6 +77,7 @@ IF(TMP[15:0]=FFFFh)
 FI;
 ```
 #### KORTESTB
+
 ```java
 TMP[7:0] ← DEST[7:0] BITWISE OR SRC[7:0]
 IF(TMP[7:0]=0)
@@ -86,7 +89,9 @@ IF(TMP[7:0]==FFh)
     ELSE CF ← 0
 FI;
 ```
+
 #### KORTESTQ
+
 ```java
 TMP[63:0] ← DEST[63:0] BITWISE OR SRC[63:0]
 IF(TMP[63:0]=0)
@@ -99,6 +104,7 @@ IF(TMP[63:0]==FFFFFFFF_FFFFFFFFh)
 FI;
 ```
 #### KORTESTD
+
 ```java
 TMP[31:0] ← DEST[31:0] BITWISE OR SRC[31:0]
 IF(TMP[31:0]=0)
@@ -115,14 +121,14 @@ FI;
 KORTESTW __mmask16 _mm512_kortest[cz](__mmask16 a, __mmask16 b);
 ```
 ### Flags Affected
+
 The ZF flag is set if the result of OR-ing both sources is all 0s.
 The CF flag is set if the result of OR-ing both sources is all 1s.
 The OF, SF, AF, and PF flags are set to 0.
 
 ### Other Exceptions
 
-See Exceptions Type K20.
+See Table 2-65, “TYPE K20 Exception Definition (VEX-Encoded OpMask Instructions w/o Memory Arg).”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

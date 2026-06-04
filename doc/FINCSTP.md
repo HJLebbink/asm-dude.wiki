@@ -18,6 +18,7 @@
 
 
 ### Description
+
 Adds one to the TOP field of the FPU status word (increments the top-of-stack pointer). If the TOP field contains a
 7, it is set to 0. The effect of this instruction is to rotate the stack by one position. The contents of the FPU data
 registers and tag register are not affected. This operation is not equivalent to popping the stack, because the tag
@@ -39,7 +40,7 @@ The C1 flag is set to 0. The C0, C2, and C3 flags are undefined.
 
 ### Floating-Point Exceptions
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -67,5 +68,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

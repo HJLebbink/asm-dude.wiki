@@ -18,6 +18,7 @@
 
 
 ### Description
+
 Converts the BCD source operand into double extended-precision floating-point format and pushes the value onto
 the FPU stack. The source operand is loaded without rounding errors. The sign of the source operand is preserved,
 including that of −0.
@@ -31,7 +32,7 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```java
 TOP ← TOP − 1;
-ST(0) ← ConvertToDoubleExtendedPrecisionFP(SRC); 
+ST(0) ← ConvertToDoubleExtendedPrecisionFP(SRC);
 ```
 ### FPU Flags Affected
 
@@ -89,6 +90,7 @@ If alignment checking is enabled and an unaligned memory reference is made.
 If the LOCK prefix is used.
 
 ### Compatibility Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
@@ -110,5 +112,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

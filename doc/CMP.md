@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 3D id</td>
-		<td>CMP RAX, imm32</td>
+		<td>CMP RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,18 +42,10 @@
 	</tr>
 	<tr>
 		<td>80 /7 ib</td>
-		<td>CMP r/m8, imm8</td>
+		<td>CMP r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Compare imm8 with r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 80 /7 ib</td>
-		<td>CMP r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Compare imm8 with r/m8.</td>
 	</tr>
 	<tr>
@@ -98,7 +90,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 83 /7 ib</td>
-		<td>CMP r/m64, imm8</td>
+		<td>CMP r/m64, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -106,18 +98,10 @@
 	</tr>
 	<tr>
 		<td>38 /r</td>
-		<td>CMP r/m8, r8</td>
+		<td>CMP r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Compare r8 with r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 38 /r</td>
-		<td>CMP r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Compare r8 with r/m8.</td>
 	</tr>
 	<tr>
@@ -138,7 +122,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 39 /r</td>
-		<td>CMP r/m64,r64</td>
+		<td>CMP r/m64,r64<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -146,47 +130,40 @@
 	</tr>
 	<tr>
 		<td>3A /r</td>
-		<td>CMP r8, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>CMP r8, r/m8<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Compare r/m8 with r8.</td>
-	</tr>
-	<tr>
-		<td>REX + 3A /r</td>
-		<td>CMP r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>N.E.</td>
+		<td>Valid</td>
 		<td>Compare r/m8 with r8.</td>
 	</tr>
 	<tr>
 		<td>3B /r</td>
 		<td>CMP r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Compare r/m16 with r16.</td>
 	</tr>
 	<tr>
 		<td>3B /r</td>
 		<td>CMP r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Compare r/m32 with r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 3B /r</td>
 		<td>CMP r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Compare r/m64 with r64.</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -201,50 +178,52 @@
 		<td>RM</td>
 		<td>ModRM:reg (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>I</td>
 		<td>AL/AX/EAX/RAX (r)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Compares the first source operand with the second source operand and sets the status flags in the EFLAGS register
 according to the results. The comparison is performed by subtracting the second operand from the first operand
 and then setting the status flags in the same manner as the SUB instruction. When an immediate value is used as
 an operand, it is sign-extended to the length of the first operand.
 
 The condition codes used by the Jcc, CMOVcc, and SETcc instructions are based on the results of a CMP instruction.
-Appendix B, “EFLAGS Condition Codes,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual,
+®
+Appendix B, “EFLAGS Condition Codes,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual,
 Volume 1, shows the relationship of the status flags and the condition codes.
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation
 
 ```java
-temp ← SRC1 − SignExtend(SRC2); 
+temp ← SRC1 − SignExtend(SRC2);
 ModifyStatusFlags; (* Modify status flags in the same manner as the SUB instruction*)
 ```
 ### Flags Affected
@@ -305,5 +284,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

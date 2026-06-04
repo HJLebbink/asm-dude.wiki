@@ -11,63 +11,63 @@
 		<td>EVEX.128.F3.0F38.W0 35 /r VPMOVQD xmm1/m128 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 2 packed quad-word integers from xmm2 into 2 packed double-word integers in xmm1/m128 with truncation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 25 /r VPMOVSQD xmm1/m64 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 2 packed signed quad-word integers from xmm2 into 2 packed signed double-word integers in xmm1/m64 using signed saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 15 /r VPMOVUSQD xmm1/m64 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 2 packed unsigned quad-word integers from xmm2 into 2 packed unsigned double-word integers in xmm1/m64 using unsigned saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 35 /r VPMOVQD xmm1/m128 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed quad-word integers from ymm2 into 4 packed double-word integers in xmm1/m128 with truncation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 25 /r VPMOVSQD xmm1/m128 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed signed quad-word integers from ymm2 into 4 packed signed double-word integers in xmm1/m128 using signed saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 15 /r VPMOVUSQD xmm1/m128 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed unsigned quad-word integers from ymm2 into 4 packed unsigned double-word integers in xmm1/m128 using unsigned saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 35 /r VPMOVQD ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 8 packed quad-word integers from zmm2 into 8 packed double-word integers in ymm1/m256 with truncation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 25 /r VPMOVSQD ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 8 packed signed quad-word integers from zmm2 into 8 packed signed double-word integers in ymm1/m256 using signed saturation subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 15 /r VPMOVUSQD ymm1/m256 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 8 packed unsigned quad-word integers from zmm2 into 8 packed unsigned double-word integers in ymm1/m256 using unsigned saturation subject to writemask k1.</td>
 	</tr>
 </table>
@@ -88,23 +88,22 @@
 		<td>Half Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-VPMOVQW down converts 64-bit integer elements in the source operand (the second operand) into packed double-
-words using truncation. VPMOVSQW converts signed 64-bit integers into packed signed doublewords using signed
+
+VPMOVQW down converts 64-bit integer elements in the source operand (the second operand) into packed doublewords using truncation. VPMOVSQW converts signed 64-bit integers into packed signed doublewords using signed
 saturation. VPMOVUSQW convert unsigned quad-word values into unsigned double-word values using unsigned
 saturation.
 
 The source operand is a ZMM/YMM/XMM register. The destination operand is a YMM/XMM/XMM register or a
 256/128/64-bit memory location.
 
-Down-converted doubleword elements are written to the destination operand (the first operand) from the least-
-significant doubleword. Doubleword elements of the destination operand are updated according to the writemask.
+Down-converted doubleword elements are written to the destination operand (the first operand) from the least-significant doubleword. Doubleword elements of the destination operand are updated according to the writemask.
 Bits (MAXVL-1:256/128/64) of the register destination are zeroed.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
@@ -113,6 +112,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 
 #### VPMOVQD instruction (EVEX encoded version) reg-reg form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -126,9 +126,9 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                 FI
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/2] ← 0;
 ```
 #### VPMOVQD instruction (EVEX encoded version) memory form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -142,6 +142,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
     ENDFOR
 ```
 #### VPMOVSQD instruction (EVEX encoded version) reg-reg form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -149,7 +150,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 64
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateSignedQuadWordToDWord (SRC[m+63:m])
-            ELSE 
+            ELSE
                 IF *merging-masking*
                             ; merging-masking
                     THEN *DEST[i+31:i] remains unchanged*
@@ -159,9 +160,10 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                 FI
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/2] ← 0;
 ```
+
 #### VPMOVSQD instruction (EVEX encoded version) memory form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -175,6 +177,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
     ENDFOR
 ```
 #### VPMOVUSQD instruction (EVEX encoded version) reg-reg form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -182,7 +185,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 64
         IF k1[j] OR *no writemask*
             THEN DEST[i+31:i] ← SaturateUnsignedQuadWordToDWord (SRC[m+63:m])
-            ELSE 
+            ELSE
                 IF *merging-masking*
                             ; merging-masking
                     THEN *DEST[i+31:i] remains unchanged*
@@ -192,9 +195,9 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                 FI
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/2] ← 0;
 ```
 #### VPMOVUSQD instruction (EVEX encoded version) memory form
+
 ```java
     (KL, VL) = (2, 128), (4, 256), (8, 512)
     FOR j ← 0 TO KL-1
@@ -207,7 +210,9 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         FI;
     ENDFOR
 ```
+
 #### Intel C/C++ Compiler Intrinsic Equivalents
+
 ```java
 VPMOVQD __m256i _mm512_cvtepi64_epi32( __m512i a);
 VPMOVQD __m256i _mm512_mask_cvtepi64_epi32(__m256i s, __mmask8 k, __m512i a);
@@ -247,14 +252,14 @@ VPMOVQD __m128i _mm_maskz_cvtepi64_epi32( __mmask8 k, __m128i b);
 VPMOVQD void _mm_mask_cvtepi64_storeu_epi32(void * , __mmask8 k, __m128i b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-EVEX-encoded instruction, see Exceptions Type E6.
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

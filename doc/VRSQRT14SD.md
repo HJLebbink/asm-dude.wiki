@@ -8,11 +8,11 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.66.0F38.W1 4F /r VRSQRT14SD xmm1 {k1}{z}, xmm2, xmm3/m64</td>
+		<td>EVEX.LLIG.66.0F38.W1 4F /r VRSQRT14SD xmm1 {k1}{z}, xmm2, xmm3/m64</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Computes the approximate reciprocal square root of the scalar double-precision floating-point value in xmm3/m64 and stores the result in the low quadword element of xmm1 using writemask k1. Bits[127:64] of xmm2 is copied to xmm1[127:64].</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Computes the approximate reciprocal square root of the scalar double precision floating-point value in xmm3/m64 and stores the result in the low quadword element of xmm1 using writemask k1. Bits[127:64] of xmm2 is copied to xmm1[127:64].</td>
 	</tr>
 </table>
 
@@ -33,16 +33,19 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Computes the approximate reciprocal of the square roots of the scalar double-precision floating-point value in the
+
+Computes the approximate reciprocal of the square roots of the scalar double precision floating-point value in the
 low quadword element of the source operand (the second operand) and stores the result in the low quadword
 element of the destination operand (the first operand) according to the writemask. The maximum relative error for
-this approximation is less than 2-14. The source operand can be an XMM register or a 32-bit memory location. The
+-14
+. The source operand can be an XMM register or a 32-bit memory location. The
+this approximation is less than 2
 destination operand is an XMM register.
 
 Bits (127:64) of the XMM register destination are copied from corresponding bits in the first source operand. Bits
@@ -57,31 +60,32 @@ SNaN is converted to a QNaN or the source QNaN is returned.
 
 MXCSR exception flags are not affected by this instruction and floating-point exceptions are not reported.
 
-A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-
-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+A numerically exact implementation of VRSQRT14xx can be found at https://software.intel.com/en-us/arti-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
 #### VRSQRT14SD (EVEX version)
+
 ```java
 IF k1[0] or *no writemask*
     THEN
             DEST[63:0] ← APPROXIMATE(1.0/ SQRT(SRC2[63:0]))
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63:0] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 THEN DEST[63:0] ← 0
         FI;
 FI;
 DEST[127:64] ← SRC1[127:64]
-DEST[MAXVL-1:128] ← 0
 ```
-#### Table 5-27. VRSQRT14SD Special Cases
+
+#### Table 5-34.  VRSQRT14SD Special Cases
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Input value</b></td>
@@ -89,13 +93,13 @@ DEST[MAXVL-1:128] ← 0
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>Any denormal</td>
-		<td>Normal</td>
+		<td>Any denormal -2n</td>
+		<td>Normal n</td>
 		<td>Cannot generate overflow</td>
 	</tr>
 	<tr>
-		<td>X = 2-2n</td>
-		<td>2n</td>
+		<td>-2n X = 2</td>
+		<td>n 2</td>
 		<td></td>
 	</tr>
 	<tr>
@@ -120,7 +124,7 @@ DEST[MAXVL-1:128] ← 0
 	</tr>
 </table>
 
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VRSQRT14SD __m128d _mm_rsqrt14_sd( __m128d a, __m128d b);
@@ -128,12 +132,12 @@ VRSQRT14SD __m128d _mm_mask_rsqrt14_sd(__m128d s, __mmask8 k, __m128d a, __m128d
 VRSQRT14SD __m128d _mm_maskz_rsqrt14_sd( __mmask8d m, __m128d a, __m128d b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E5.
+See Table 2-53, “Type E5 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>HADDPD</b> — Packed Double-FP Horizontal Add
+<b>HADDPD</b> — Packed Double Precision Floating-Point Horizontal Add
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -9,24 +9,24 @@
 	</tr>
 	<tr>
 		<td>66 0F 7C /r HADDPD xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSE3</td>
-		<td>Horizontal add packed double-precision floating-point values from xmm2/m128 to xmm1.</td>
+		<td>Horizontal add packed double precision floating-point values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG 7C /r VHADDPD xmm1,xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F.WIG 7C /r VHADDPD xmm1,xmm2, xmm3/m128</td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Horizontal add packed double-precision floating-point values from xmm2 and xmm3/mem.</td>
+		<td>Horizontal add packed double precision floating-point values from xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG 7C /r VHADDPD ymm1, ymm2, ymm3/m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F.WIG 7C /r VHADDPD ymm1, ymm2, ymm3/m256</td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Horizontal add packed double-precision floating-point values from ymm2 and ymm3/mem.</td>
+		<td>Horizontal add packed double precision floating-point values from ymm2 and ymm3/mem.</td>
 	</tr>
 </table>
 
@@ -44,29 +44,30 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVM</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Adds the double-precision floating-point values in the high and low quadwords of the destination operand and
+
+Adds the double precision floating-point values in the high and low quadwords of the destination operand and
 stores the result in the low quadword of the destination operand.
 
-Adds the double-precision floating-point values in the high and low quadwords of the source operand and stores the
+Adds the double precision floating-point values in the high and low quadwords of the source operand and stores the
 result in the high quadword of the destination operand.
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-See Figure 3-16 for HADDPD; see Figure 3-17 for VHADDPD.
+See Figure 3-12 for HADDPD; see Figure 3-13 for VHADDPD.
 
 HADDPD xmm1, xmm2/m128
 
@@ -74,11 +75,9 @@ xmm2
 [127:64]
 [63:0]
 /m128
-
 xmm1
 [127:64]
 [63:0]
-
 Result:
 xmm2/m128[63:0] +
 xmm1[63:0] + xmm1[127:64]
@@ -90,7 +89,13 @@ xmm2/m128[127:64]
 
 OM15993
 
-Figure 3-16.  HADDPD—Packed Double-FP Horizontal Add
+Figure 3-12.  HADDPD—Packed Double Precision Floating-Point Horizontal Add
+<table>
+</table>
+
+<table>
+</table>
+
 <table>
 	<tr>
 		<td><b>X3</b></td>
@@ -118,10 +123,9 @@ Figure 3-16.  HADDPD—Packed Double-FP Horizontal Add
 	</tr>
 </table>
 
-Figure 3-17.  VHADDPD operation
+Figure 3-13.  VHADDPD Operation
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
- is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
@@ -134,19 +138,20 @@ register or a 256-bit memory location. The destination operand is a YMM register
 ### Operation
 
 
-#### HADDPD (128-bit Legacy SSE version)
+#### HADDPD (128-bit Legacy SSE Version)
+
 ```java
 DEST[63:0] ← SRC1[127:64] + SRC1[63:0]
 DEST[127:64] ← SRC2[127:64] + SRC2[63:0]
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VHADDPD (VEX.128 encoded version)
+#### VHADDPD (VEX.128 Encoded Version)
+
 ```java
 DEST[63:0] ← SRC1[127:64] + SRC1[63:0]
 DEST[127:64] ← SRC2[127:64] + SRC2[63:0]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VHADDPD (VEX.256 encoded version)
+#### VHADDPD (VEX.256 Encoded Version)
+
 ```java
 DEST[63:0] ← SRC1[127:64] + SRC1[63:0]
 DEST[127:64] ← SRC2[127:64] + SRC2[63:0]
@@ -155,22 +160,20 @@ DEST[255:192] ← SRC2[255:192] + SRC2[191:128]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-VHADDPD: __m256d _mm256_hadd_pd (__m256d a, __m256d b);
-HADDPD:
-__m128d _mm_hadd_pd (__m128d a, __m128d b);
+VHADDPD __m256d _mm256_hadd_pd (__m256d a, __m256d b);
+HADDPD __m128d _mm_hadd_pd (__m128d a, __m128d b);
 ```
 ### Exceptions
 
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (<p>#GP) will be generated.
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-protection exception (\#GP) will be generated.
 
 ### Numeric Exceptions
-Overflow, Underflow, Invalid, Precision, Denormal
+
+Overflow, Underflow, Invalid, Precision, Denormal.
 
 ### Other Exceptions
 
-See Exceptions Type 2.
+See Table 2-19, “Type 2 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

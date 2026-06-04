@@ -18,11 +18,11 @@
 
 
 ### Description
-Complements the sign bit of ST(0). This operation changes a positive value into a negative value of equal magni-
-tude or vice versa. The following table shows the results obtained when changing the sign of various classes of
+
+Complements the sign bit of ST(0). This operation changes a positive value into a negative value of equal magnitude or vice versa. The following table shows the results obtained when changing the sign of various classes of
 numbers.
 
-Table 3-20.  FCHS Results
+Table 3-22.  FCHS Results
 <table>
 	<tr>
 		<td><b>ST(0) SRC</b></td>
@@ -99,8 +99,8 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

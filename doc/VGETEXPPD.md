@@ -1,9 +1,10 @@
-<b>VGETEXPPD</b> — Convert Exponents of Packed DP FP Values to DP FP Values
+<b>VGETEXPPD</b> — Convert Exponents of Packed Double Precision Floating-Point Values to Double
+Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op/ En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -11,22 +12,22 @@
 		<td>EVEX.128.66.0F38.W1 42 /r VGETEXPPD xmm1 {k1}{z}, xmm2/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Convert the exponent of packed double-precision floating-point values in the source operand to DP FP results representing unbiased integer exponents and stores the results in the destination register.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Convert the exponent of packed double precision floating-point values in the source operand to double precision floating-point results representing unbiased integer exponents and stores the results in the destination register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 42 /r VGETEXPPD ymm1 {k1}{z}, ymm2/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Convert the exponent of packed double-precision floating-point values in the source operand to DP FP results representing unbiased integer exponents and stores the results in the destination register.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Convert the exponent of packed double precision floating-point values in the source operand to double precision floating-point results representing unbiased integer exponents and stores the results in the destination register.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 42 /r VGETEXPPD zmm1 {k1}{z}, zmm2/m512/m64bcst{sae}</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert the exponent of packed double-precision floating-point values in the source operand to DP FP results representing unbiased integer exponents and stores the results in the destination under writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert the exponent of packed double precision floating-point values in the source operand to double precision floating-point results representing unbiased integer exponents and stores the results in the destination under writemask k1.</td>
 	</tr>
 </table>
 
@@ -46,18 +47,19 @@
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Extracts the biased exponents from the normalized DP FP representation of each qword data element of the source
-operand (the second operand) as unbiased signed integer value, or convert the denormal representation of input
-data to unbiased negative integer values. Each integer value of the unbiased exponent is converted to double-
-precision FP value and written to the corresponding qword elements of the destination operand (the first operand)
-as DP FP numbers.
+
+Extracts the biased exponents from the normalized double precision floating-point representation of each qword
+data element of the source operand (the second operand) as unbiased signed integer value, or convert the
+denormal representation of input data to unbiased negative integer values. Each integer value of the unbiased
+exponent is converted to double precision floating-point value and written to the corresponding qword elements of
+the destination operand (the first operand) as double precision floating-point numbers.
 
 The destination operand is a ZMM/YMM/XMM register and updated under the writemask. The source operand can
 be a ZMM/YMM/XMM register, a 512/256/128-bit memory location, or a 512/256/128-bit vector broadcasted from
@@ -65,14 +67,15 @@ a 64-bit memory location.
 
 EVEX.vvvv is reserved and must be 1111b, otherwise instructions will \#UD.
 
-Each GETEXP operation converts the exponent value into a FP number (permitting input value in denormal repre-
-sentation). Special cases of input values are listed in Table 5-14.
+Each GETEXP operation converts the exponent value into a floating-point number (permitting input value in
+denormal representation). Special cases of input values are listed in Table 5-13.
 
 The formula is:
 GETEXP(x) = floor(log2(|x|))
+
 Notation floor(x) stands for the greatest integer not exceeding real number x.
 
-Table 5-14. VGETEXPPD/SD Special Cases
+Table 5-13. VGETEXPPD/SD Special Cases
 <table>
 	<tr>
 		<td><b>Input Operand</b></td>
@@ -104,9 +107,11 @@ Table 5-14. VGETEXPPD/SD Special Cases
 ```java
 NormalizeExpTinyDPFP(SRC[63:0])
 {
-    // Jbit is the hidden integral bit of a FP number. In case of denormal number it has the value of ZERO.
+```
+```java
+    // Jbit is the hidden integral bit of a floating-point number. In case of denormal number it has the value of ZERO.
     Src.Jbit ← 0;
-    Dst.exp ← 1; 
+    Dst.exp ← 1;
     Dst.fraction ← SRC[51:0];
     WHILE(Src.Jbit = 0)
     {
@@ -131,20 +136,20 @@ ConvertExpDPFP(SRC[63:0])
     Src.exp ← SRC[62:52];
     Src.fraction ← SRC[51:0];
     // Check for NaN
-    IF (SRC = NaN) 
+    IF (SRC = NaN)
     {
         IF ( SRC = SNAN ) SET IE;
         Return QNAN(SRC);
     }
     // Check for +INF
-    IF (SRC = +INF) Return (SRC);
+    IF (Src = +INF) RETURN (Src);
     // check if zero operand
     IF ((Src.exp = 0) AND ((Src.fraction = 0) OR (MXCSR.DAZ = 1))) Return (-INF);
     }
-    ELSE 
+    ELSE
                 // check if denormal operand (notice that MXCSR.DAZ = 0)
     {
-        IF ((Src.exp = 0) AND (Src.fraction != 0)) 
+        IF ((Src.exp = 0) AND (Src.fraction != 0))
         {
             TMP[63:0] ← NormalizeExpTinyDPFP(SRC[63:0]) ;
                             // Get Normalized Exponent
@@ -160,36 +165,37 @@ ConvertExpDPFP(SRC[63:0])
         TMP ← TMP – 1023;
                             // Subtract Bias
         Return CvtI2D(TMP);
-                            // Convert INT to Double-Precision FP number
+                            // Convert INT to double precision floating-point number
     }
 }
 ```
 #### VGETEXPPD (EVEX encoded versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
+```
+```java
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC *is memory*)
                 THEN
                     DEST[i+63:i] ←
             ConvertExpDPFP(SRC[63:0])
-                ELSE 
+                ELSE
                     DEST[i+63:i] ←
             ConvertExpDPFP(SRC[i+63:i])
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -207,14 +213,15 @@ VGETEXPPD __m128d _mm_mask_getexp_pd(__m128d s, __mmask8 k, __m128d a);
 VGETEXPPD __m128d _mm_maskz_getexp_pd( __mmask8 k, __m128d a);
 ```
 ### SIMD Floating-Point Exceptions
-Invalid, Denormal
+
+Invalid, Denormal.
 
 ### Other Exceptions
 
-See Exceptions Type E2.
+See Table 2-48, “Type E2 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

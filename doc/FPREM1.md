@@ -18,10 +18,12 @@
 
 
 ### Description
+
 Computes the IEEE remainder obtained from dividing the value in the ST(0) register (the dividend) by the value in
 the ST(1) register (the divisor or modulus), and stores the result in ST(0). The remainder represents the following
 value:
-Remainder ← ST(0) − (Q ∗ ST(1))
+
+Remainder := ST(0) − (Q ∗ ST(1))
 
 Here, Q is an integer value that is obtained by rounding the floating-point number quotient of [ST(0) / ST(1)]
 toward the nearest integer value. The magnitude of the remainder is less than or equal to half the magnitude of the
@@ -31,49 +33,49 @@ This instruction produces an exact result; the precision (inexact) exception doe
 has no effect. The following table shows the results obtained when computing the remainder of various classes of
 numbers, assuming that underflow does not occur.
 
-Table 3-32.  FPREM1 Results
+Table 3-34.  FPREM1 Results
 <table>
 	<tr>
-		<td colspan=7 rowspan=7><b>ST(1) ST(0) − ∞ − F − 0 + 0 + F + ∞ NaN − ∞ * ST(0) − 0 + 0 ST(0) * NaN − F * ±F or −0 − 0 + 0 ± F or + 0 * NaN − 0 * ** * * ** * + 0 * ** * * ** * NaN NaN + F * ± F or − 0 − 0 + 0 ± F or + 0 * NaN + ∞ * ST(0) -0 +0 ST(0) * NaN NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
+		<td colspan=7 rowspan=7><b>ST(1) − F − 0 + 0 + F NaN − ∞ + ∞ * * * *** NaN − ∞ ST(0) − FST(0) ±F or −0* * ± F or − 0ST(0) NaN − 0 − 0 − 0* * − 0-0 NaN + 0 + 0 + 0* * + 0+0 NaN + FST(0) ± F or + 0* * ± F or + 0ST(0) NaN * * * *** NaN + ∞ NaN NaN NaN NaN NaN NaN NaN NaN</b></td>
 	</tr>
 	<tr>
-		<td>±F or −0</td>
-		<td>**</td>
-		<td>**</td>
-		<td>± F or − 0</td>
-		<td>ST(0)</td>
+		<td>±F or −0*</td>
+		<td></td>
+		<td>*</td>
+		<td>± F or − 0ST(0)</td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
-		<td>− 0</td>
+		<td>− 0*</td>
+		<td></td>
 		<td>*</td>
-		<td>*</td>
-		<td>− 0</td>
-		<td>-0</td>
+		<td>− 0-0</td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
-		<td>+ 0</td>
+		<td>+ 0*</td>
+		<td></td>
 		<td>*</td>
-		<td>*</td>
-		<td>+ 0</td>
-		<td>+0</td>
+		<td>+ 0+0</td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
-		<td>± F or + 0</td>
-		<td>**</td>
-		<td>**</td>
-		<td>± F or + 0</td>
-		<td>ST(0)</td>
+		<td>± F or + 0*</td>
+		<td></td>
+		<td>*</td>
+		<td>± F or + 0ST(0)</td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
 		<td>*</td>
 		<td>*</td>
-		<td>*</td>
-		<td>*</td>
-		<td>*</td>
+		<td>***</td>
+		<td></td>
+		<td></td>
 		<td>NaN</td>
 	</tr>
 	<tr>
@@ -89,13 +91,11 @@ Table 3-32.  FPREM1 Results
 NOTES:
 F Means finite floating-point value.
 \* Indicates floating-point invalid-arithmetic-operand (\#IA) exception.
-\*\* Indicates floating-point zero-divide (\#Z) exception.
 
 When the result is 0, its sign is the same as that of the dividend. When the modulus is ∞, the result is equal to the
 value in ST(0).
 
-The FPREM1 instruction computes the remainder specified in IEEE Standard 754. This instruction operates differ-
-ently from the FPREM instruction in the way that it rounds the quotient of ST(0) divided by ST(1) to an integer (see
+The FPREM1 instruction computes the remainder specified in IEEE Standard 754. This instruction operates differ-ently from the FPREM instruction in the way that it rounds the quotient of ST(0) divided by ST(1) to an integer (see
 the “Operation” section below).
 
 Like the FPREM instruction, FPREM1 computes the remainder through iterative subtraction, but can reduce the
@@ -111,7 +111,6 @@ An important use of the FPREM1 instruction is to reduce the arguments of periodi
 complete, the instruction stores the three least-significant bits of the quotient in the C3, C1, and C0 flags of the FPU
 status word. This information is important in argument reduction for the tangent function (using a modulus of π/4),
 because it locates the original angle in the correct one of eight sectors of the unit circle.
-
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ### Operation
@@ -127,8 +126,12 @@ IF D < 64
     ELSE
         C2 ← 1;
         N ← An implementation-dependent number between 32 and 63;
-        QQ ← Integer(TruncateTowardZero((ST(0)  / ST(1)) / 2(D − N)));
-        ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2(D − N)); 
+                            (D − N)
+        QQ ← Integer(TruncateTowardZero((ST(0)  / ST(1)) / 2
+                            ));
+                            (D − N)
+        ST(0) ← ST(0) – (ST(1) ∗ QQ ∗ 2
+                            );
 FI;
 ```
 ### FPU Flags Affected
@@ -146,8 +149,8 @@ Set to bit 1 (Q1) of the quotient.
 
 <p>#IS
 Stack underflow occurred.
-Source operand is an SNaN value, modulus (divisor) is 0, dividend is ∞, or unsupported
 <p>#IA
+Source operand is an SNaN value, modulus (divisor) is 0, dividend is ∞, or unsupported
 format.
 <p>#D
 Source operand is a denormal value.
@@ -180,5 +183,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

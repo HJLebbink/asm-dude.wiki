@@ -1,4 +1,4 @@
-<b>PBLENDW</b> —  Blend Packed Words
+<b>PBLENDW</b> — Blend Packed Words
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,16 +15,16 @@
 		<td>Select words from xmm1 and xmm2/m128 from mask specified in imm8 and store the values into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F3A.WIG 0E /r ib VPBLENDW xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F3A.WIG 0E /r ib VPBLENDW xmm1, xmm2, xmm3/m128, imm8</td>
+		<td>RVMI</td>
+		<td>V/V</td>
 		<td>AVX</td>
 		<td>Select words from xmm2 and xmm3/m128 from mask specified in imm8 and store the values into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.WIG 0E /r ib VPBLENDW ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>RVMI V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F3A.WIG 0E /r ib VPBLENDW ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>RVMI</td>
+		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Select words from ymm2 and ymm3/m256 from mask specified in imm8 and store the values into ymm1.</td>
 	</tr>
@@ -45,7 +45,7 @@
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVMI</td>
@@ -58,10 +58,11 @@
 
 
 ### Description
+
 Words from the source operand (second operand) are conditionally written to the destination operand (first
 operand) depending on bits in the immediate operand (third operand). The immediate bits (bits 7:0) form a mask
 that determines whether the corresponding word in the destination is copied from the source. If a bit in the mask,
-corresponding to a word, is “1", then the word is copied, else the word element in the destination operand is
+corresponding to a word, is “1”, then the word is copied, else the word element in the destination operand is
 unchanged.
 
 128-bit Legacy SSE version: The second source operand can be an XMM register or a 128-bit memory location. The
@@ -78,7 +79,8 @@ or a 256-bit memory location. The destination operand is a YMM register.
 ### Operation
 
 
-#### PBLENDW (128-bit Legacy SSE version)
+#### PBLENDW (128-bit Legacy SSE Version)
+
 ```java
 IF (imm8[0] = 1) THEN DEST[15:0] ← SRC[15:0]
 ELSE DEST[15:0] ← DEST[15:0]
@@ -95,9 +97,12 @@ ELSE DEST[95:80] ← DEST[95:80]
 IF (imm8[6] = 1) THEN DEST[111:96] ← SRC[111:96]
 ELSE DEST[111:96] ← DEST[111:96]
 IF (imm8[7] = 1) THEN DEST[127:112] ← SRC[127:112]
+```
+```java
 ELSE DEST[127:112] ← DEST[127:112]
 ```
-#### VPBLENDW (VEX.128 encoded version)
+#### VPBLENDW (VEX.128 Encoded Version)
+
 ```java
 IF (imm8[0] = 1) THEN DEST[15:0] ← SRC2[15:0]
 ELSE DEST[15:0] ← SRC1[15:0]
@@ -115,9 +120,9 @@ IF (imm8[6] = 1) THEN DEST[111:96] ← SRC2[111:96]
 ELSE DEST[111:96] ← SRC1[111:96]
 IF (imm8[7] = 1) THEN DEST[127:112] ← SRC2[127:112]
 ELSE DEST[127:112] ← SRC1[127:112]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VPBLENDW (VEX.256 encoded version)
+#### VPBLENDW (VEX.256 Encoded Version)
+
 ```java
 IF (imm8[0] == 1) THEN DEST[15:0] ← SRC2[15:0]
 ELSE DEST[15:0] ← SRC1[15:0]
@@ -152,14 +157,14 @@ ELSE DEST[239:224] ← SRC1[239:224]
 IF (imm8[7] == 1) THEN DEST[255:240] ← SRC2[255:240]
 ELSE DEST[255:240] ← SRC1[255:240]
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-(V)PBLENDW:
- __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
-VPBLENDW:
-__m256i _mm256_blend_epi16 (__m256i v1, __m256i v2, const int mask)
+(V)PBLENDW __m128i _mm_blend_epi16 (__m128i v1, __m128i v2, const int mask);
+VPBLENDW __m256i _mm256_blend_epi16 (__m256i v1, __m256i v2, const int mask)
 ```
 ### Flags Affected
+
 None.
 
 ### SIMD Floating-Point Exceptions
@@ -168,10 +173,9 @@ None.
 
 ### Other Exceptions
 
-See Exceptions Type 4; additionally
+See Table 2-21, “Type 4 Class Exception Conditions,” additionally:
 <p>#UD
 If VEX.L = 1 and AVX2 = 0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

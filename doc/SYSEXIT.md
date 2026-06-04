@@ -38,17 +38,17 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Executes a fast return to privilege level 3 user code. SYSEXIT is a companion instruction to the SYSENTER instruction
-. The instruction is optimized to provide the maximum performance for returns from system procedures
+
+Executes a fast return to privilege level 3 user code. SYSEXIT is a companion instruction to the SYSENTER instruction. The instruction is optimized to provide the maximum performance for returns from system procedures
 executing at protections levels 0 to user procedures executing at protection level 3. It must be executed from code
 executing at privilege level 0.
 
@@ -62,13 +62,9 @@ registers:
  * IA32_SYSENTER_CS (MSR address 174H) — Contains a 32-bit value that is used to determine the segment
 selectors for the privilege level 3 code and stack segments (see the Operation section)
 
- *  RDX — The canonical address in this register is loaded into RIP (thus, this value references the first instruction
+ * to be executed in the user code). If the return is not to 64-bit mode, only bits 31:0 are loaded.
 
-to be executed in the user code). If the return is not to 64-bit mode, only bits 31:0 are loaded.
-
- *  ECX — The canonical address in this register is loaded into RSP (thus, this value contains the stack pointer for
-
-the privilege level 3 stack). If the return is not to 64-bit mode, only bits 31:0 are loaded.
+ * the privilege level 3 stack). If the return is not to 64-bit mode, only bits 31:0 are loaded.
 
 The IA32_SYSENTER_CS MSR can be read from and written to using RDMSR and WRMSR.
 
@@ -89,18 +85,32 @@ present. For example:
 
 IF CPUID SEP bit is set
 THEN IF (Family = 6) and (Model < 3) and (Stepping < 3)
-
 THEN
 SYSENTER/SYSEXIT_Not_Supported; FI;
 ELSE
 SYSENTER/SYSEXIT_Supported; FI;
 FI;
+
 When the CPUID instruction is executed on the Pentium Pro processor (model 1), the processor returns a the SEP
 flag as set, but does not support the SYSENTER/SYSEXIT instructions.
+When shadow stacks are enabled at privilege level 3 the instruction loads SSP with value from IA32_PL3_SSP MSR.
+Refer to Chapter 7, “Interrupt and Exception Handling‚” and Chapter 18, “Control-flow Enforcement Technology
+®
+(CET)‚” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for additional CET details.
+
+The instruction cannot be executed when FRED transitions are enabled. An operating system that has enabled
+FRED transitions should use ERETU instead.
+
+Instruction ordering. Instructions following a SYSEXIT may be fetched from memory before earlier instructions
+complete execution, but they will not execute (even speculatively) until all instructions prior to the SYSEXIT have
+completed execution (the later instructions may execute before data stored by the earlier instructions have
+become globally visible).
 
 ### Operation
 
 ```java
+IF CR4.FRED = 1
+    THEN #UD; FI;
 IF IA32_SYSENTER_CS[15:2] = 0 OR CR0.PE = 0 OR CPL ≠ 0 THEN #GP(0); FI;
 IF operand size is 64-bit
     THEN
@@ -145,6 +155,9 @@ FI;
 CS.G ← 1;
                             (* 4-KByte granularity *)
 CPL ← 3;
+IF ShadowStackEnabled(CPL)
+    THEN SSP ← IA32_PL3_SSP;
+FI;
 SS.Selector ← CS.Selector + 8;
                             (* SS just above CS *)
 (* Set rest of SS to a fixed value *)
@@ -152,6 +165,8 @@ SS.Base ← 0;
                             (* Flat segment *)
 SS.Limit ← FFFFFH;
                             (* With 4-KByte granularity, implies a 4-GByte limit *)
+```
+```java
 SS.Type ← 3;
                             (* Read/write data, accessed *)
 SS.S ← 1;
@@ -163,6 +178,7 @@ SS.G ← 1;
                             (* 4-KByte granularity *)
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -170,11 +186,11 @@ None.
 <p>#GP(0)
 If IA32_SYSENTER_CS[15:2] = 0.
 If CPL ≠ 0.
-
 <p>#UD
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
+
 <p>#GP
 The SYSEXIT instruction is not recognized in real-address mode.
 <p>#UD
@@ -187,18 +203,22 @@ The SYSEXIT instruction is not recognized in virtual-8086 mode.
 
 ### Compatibility Mode Exceptions
 
-Same exceptions as in protected mode.
+<p>#GP(0)
+If IA32_SYSENTER_CS[15:2] = 0.
+If CPL ≠ 0.
+<p>#UD
+If the LOCK prefix is used.
+If CR4.FRED = 1.
 
 ### 64-Bit Mode Exceptions
 
 <p>#GP(0)
 If IA32_SYSENTER_CS = 0.
 If CPL ≠ 0.
-
 If RCX or RDX contains a non-canonical address.
 <p>#UD
 If the LOCK prefix is used.
+If CR4.FRED = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,11 +10,11 @@
 	</tr>
 	<tr>
 		<td>F6 /5</td>
-		<td>IMUL r/m8*</td>
-		<td>M</td>
+		<td>IMUL r/m8<sup>1</sup></td>
+		<td>MValid</td>
+		<td></td>
 		<td>Valid</td>
-		<td>Valid</td>
-		<td>AX ← AL ∗ r/m byte.</td>
+		<td>AX:= AL ∗ r/m byte.</td>
 	</tr>
 	<tr>
 		<td>F7 /5</td>
@@ -22,7 +22,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>DX:AX ← AX ∗ r/m word.</td>
+		<td>DX:AX := AX ∗ r/m word.</td>
 	</tr>
 	<tr>
 		<td>F7 /5</td>
@@ -30,7 +30,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>EDX:EAX ← EAX ∗ r/m32.</td>
+		<td>EDX:EAX := EAX ∗ r/m32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + F7 /5</td>
@@ -38,7 +38,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>RDX:RAX ← RAX ∗ r/m64.</td>
+		<td>RDX:RAX := RAX ∗ r/m64.</td>
 	</tr>
 	<tr>
 		<td>0F AF /r</td>
@@ -46,7 +46,7 @@
 		<td>RM</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>word register ← word register ∗ r/m16.</td>
+		<td>Word register := word register ∗ r/m16.</td>
 	</tr>
 	<tr>
 		<td>0F AF /r</td>
@@ -54,7 +54,7 @@
 		<td>RM</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>doubleword register ← doubleword register ∗ r/m32.</td>
+		<td>Doubleword register := doubleword register ∗ r/m32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F AF /r</td>
@@ -62,7 +62,7 @@
 		<td>RM</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Quadword register ← Quadword register ∗ r/m64.</td>
+		<td>Quadword register := Quadword register ∗ r/m64.</td>
 	</tr>
 	<tr>
 		<td>6B /r ib</td>
@@ -70,7 +70,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>word register ← r/m16 ∗ sign-extended immediate byte.</td>
+		<td>Word register := r/m16 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>6B /r ib</td>
@@ -78,7 +78,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>doubleword register ← r/m32 ∗ sign-extended immediate byte.</td>
+		<td>Doubleword register := r/m32 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 6B /r ib</td>
@@ -86,7 +86,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Quadword register ← r/m64 ∗ sign-extended immediate byte.</td>
+		<td>Quadword register := r/m64 ∗ sign-extended immediate byte.</td>
 	</tr>
 	<tr>
 		<td>69 /r iw</td>
@@ -94,7 +94,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>word register ← r/m16 ∗ immediate word.</td>
+		<td>Word register := r/m16 ∗ immediate word.</td>
 	</tr>
 	<tr>
 		<td>69 /r id</td>
@@ -102,7 +102,7 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>doubleword register ← r/m32 ∗ immediate doubleword.</td>
+		<td>Doubleword register := r/m32 ∗ immediate doubleword.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 69 /r id</td>
@@ -110,11 +110,12 @@
 		<td>RMI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Quadword register ← r/m64 ∗ immediate doubleword.</td>
+		<td>Quadword register := r/m64 ∗ immediate doubleword.</td>
 	</tr>
 </table>
-NOTES: * In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
 
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -128,42 +129,43 @@ NOTES: * In 64-bit mode, r/m8 can not be encoded to access the following byte re
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r, w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RMI</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a signed multiplication of two operands. This instruction has three forms, depending on the number of
 operands.
 
- *  One-operand form — This form is identical to that used by the MUL instruction. Here, the source operand (in
+ * One-operand form — This form is identical to that used by the MUL instruction. Here, the source operand (in
 a general-purpose register or memory location) is multiplied by the value in the AL, AX, EAX, or RAX register
 (depending on the operand size) and the product (twice the size of the input operand) is stored in the AX,
 DX:AX, EDX:EAX, or RDX:RAX registers, respectively.
 
- *  Two-operand form — With this form the destination operand (the first operand) is multiplied by the source
+ * Two-operand form — With this form the destination operand (the first operand) is multiplied by the source
 operand (second operand). The destination operand is a general-purpose register and the source operand is an
 immediate value, a general-purpose register, or a memory location. The intermediate product (twice the size of
 the input operand) is truncated and stored in the destination operand location.
 
- *  Three-operand form — This form requires a destination operand (the first operand) and two source operands
+ * Three-operand form — This form requires a destination operand (the first operand) and two source operands
 (the second and the third operands). Here, the first source operand (which can be a general-purpose register
 or a memory location) is multiplied by the second source operand (an immediate value). The intermediate
 product (twice the size of the first source operand) is truncated and stored in the destination operand (a
@@ -184,17 +186,16 @@ The two- and three-operand forms may also be used with unsigned operands because
 is the same regardless if the operands are signed or unsigned. The CF and OF flags, however, cannot be used to
 determine if the upper half of the result is non-zero.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. Use of REX.W modifies the three
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. Use of REX.W modifies the three
 forms of the instruction as follows.
 
- *  One-operand form — The source operand (in a 64-bit general-purpose register or memory location) is
+ * One-operand form —The source operand (in a 64-bit general-purpose register or memory location) is
 multiplied by the value in the RAX register and the product is stored in the RDX:RAX registers.
 
- *  Two-operand form — The source operand is promoted to 64 bits if it is a register or a memory location. The
+ * Two-operand form — The source operand is promoted to 64 bits if it is a register or a memory location. The
 destination operand is promoted to 64 bits.
 
- *  Three-operand form — The first source operand (either a register or a memory location) and destination
+ * Three-operand form — The first source operand (either a register or a memory location) and destination
 operand are promoted to 64 bits. If the source operand is an immediate, it is sign extended to 64 bits.
 
 ### Operation
@@ -203,21 +204,21 @@ operand are promoted to 64 bits. If the source operand is an immediate, it is si
 IF (NumberOfOperands = 1)
     THEN IF (OperandSize = 8)
         THEN
-            TMP_XP ← AL ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *); 
+            TMP_XP ← AL ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *);
             AX ← TMP_XP[15:0];
             IF SignExtend(TMP_XP[7:0]) = TMP_XP
                 THEN CF ← 0; OF ← 0;
                 ELSE CF ← 1; OF ← 1; FI;
         ELSE IF OperandSize = 16
-            THEN 
-                TMP_XP ← AX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *) 
+            THEN
+                TMP_XP ← AX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *)
                 DX:AX ← TMP_XP[31:0];
                 IF SignExtend(TMP_XP[15:0]) = TMP_XP
                     THEN CF ← 0; OF ← 0;
                     ELSE CF ← 1; OF ← 1; FI;
-            ELSE IF OperandSize = 32 
-                THEN 
-                    TMP_XP ← EAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC*) 
+            ELSE IF OperandSize = 32
+                THEN
+                    TMP_XP ← EAX ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC*)
                     EDX:EAX ← TMP_XP[63:0];
                     IF SignExtend(TMP_XP[31:0]) = TMP_XP
                         THEN CF ← 0; OF ← 0;
@@ -230,8 +231,10 @@ IF (NumberOfOperands = 1)
                         ELSE CF ← 1; OF ← 1; FI;
                 FI;
         FI;
+```
+```java
     ELSE IF (NumberOfOperands = 2)
-        THEN 
+        THEN
             TMP_XP ← DEST ∗ SRC (* Signed multiplication; TMP_XP is a signed integer at twice the width of the SRC *)
             DEST ← TruncateToOperandSize(TMP_XP);
             IF SignExtend(DEST) ≠ TMP_XP
@@ -247,6 +250,7 @@ IF (NumberOfOperands = 1)
 FI;
 ```
 ### Flags Affected
+
 For the one operand form of the instruction, the CF and OF flags are set when significant bits are carried into the
 upper half of the result and cleared when the result fits exactly in the lower half of the result. For the two- and
 three-operand forms of the instruction, the CF and OF flags are set when the result must be truncated to fit in the
@@ -296,6 +300,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
 <p>#GP(0)
@@ -309,5 +314,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

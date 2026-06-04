@@ -1,4 +1,4 @@
-<b>HSUBPD</b> — Packed Double-FP Horizontal Subtract
+<b>HSUBPD</b> — Packed Double Precision Floating-Point Horizontal Subtract
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -9,24 +9,24 @@
 	</tr>
 	<tr>
 		<td>66 0F 7D /r HSUBPD xmm1, xmm2/m128</td>
-		<td>RM V/V</td>
-		<td></td>
+		<td>RM</td>
+		<td>V/V</td>
 		<td>SSE3</td>
-		<td>Horizontal subtract packed double-precision floating-point values from xmm2/m128 to xmm1.</td>
+		<td>Horizontal subtract packed double precision floating-point values from xmm2/m128 to xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG 7D /r VHSUBPD xmm1,xmm2, xmm3/m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F.WIG 7D /r VHSUBPD xmm1,xmm2, xmm3/m128</td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Horizontal subtract packed double-precision floating-point values from xmm2 and xmm3/mem.</td>
+		<td>Horizontal subtract packed double precision floating-point values from xmm2 and xmm3/mem.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG 7D /r VHSUBPD ymm1, ymm2, ymm3/m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F.WIG 7D /r VHSUBPD ymm1, ymm2, ymm3/m256</td>
+		<td>RVM</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Horizontal subtract packed double-precision floating-point values from ymm2 and ymm3/mem.</td>
+		<td>Horizontal subtract packed double precision floating-point values from ymm2 and ymm3/mem.</td>
 	</tr>
 </table>
 
@@ -44,31 +44,31 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVM</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The HSUBPD instruction subtracts horizontally the packed DP FP numbers of both operands.
 
-Subtracts the double-precision floating-point value in the high quadword of the destination operand from the low
+The HSUBPD instruction subtracts horizontally the packed double precision floating-point numbers of both operands.
+
+Subtracts the double precision floating-point value in the high quadword of the destination operand from the low
 quadword of the destination operand and stores the result in the low quadword of the destination operand.
 
-Subtracts the double-precision floating-point value in the high quadword of the source operand from the low quad-
-word of the source operand and stores the result in the high quadword of the destination operand.
+Subtracts the double precision floating-point value in the high quadword of the source operand from the low quadword of the source operand and stores the result in the high quadword of the destination operand.
 
 In 64-bit mode, use of the REX.R prefix permits this instruction to access additional registers (XMM8-XMM15).
 
-See Figure 3-20 for HSUBPD; see Figure 3-21 for VHSUBPD.
+See Figure 3-16 for HSUBPD; see Figure 3-17 for VHSUBPD.
 
 HSUBPD xmm1, xmm2/m128
 
@@ -76,11 +76,9 @@ xmm2
 [127:64]
 [63:0]
 /m128
-
 xmm1
 [127:64]
 [63:0]
-
 Result:
 xmm2/m128[63:0] -
 xmm1[63:0] - xmm1[127:64]
@@ -92,7 +90,13 @@ xmm2/m128[127:64]
 
 OM15995
 
-Figure 3-20.  HSUBPD—Packed Double-FP Horizontal Subtract
+Figure 3-16.  HSUBPD—Packed Double Precision Floating-Point Horizontal Subtract
+<table>
+</table>
+
+<table>
+</table>
+
 <table>
 	<tr>
 		<td><b>X3</b></td>
@@ -120,10 +124,9 @@ Figure 3-20.  HSUBPD—Packed Double-FP Horizontal Subtract
 	</tr>
 </table>
 
-Figure 3-21.  VHSUBPD operation
+Figure 3-17. VHSUBPD operation
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
- is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register or 128-bit memory location. The destination
@@ -136,44 +139,42 @@ register or a 256-bit memory location. The destination operand is a YMM register
 ### Operation
 
 
-#### HSUBPD (128-bit Legacy SSE version)
+#### HSUBPD (128-bit Legacy SSE Version)
+
 ```java
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
-DEST[MAXVL-1:128] (Unmodified)
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
 ```
-#### VHSUBPD (VEX.128 encoded version)
+#### VHSUBPD (VEX.128 Encoded Version)
+
 ```java
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
-DEST[MAXVL-1:128] ← 0
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
 ```
-#### VHSUBPD (VEX.256 encoded version)
+#### VHSUBPD (VEX.256 Encoded Version)
+
 ```java
-DEST[63:0] ← SRC1[63:0] - SRC1[127:64] 
-DEST[127:64] ← SRC2[63:0] - SRC2[127:64] 
+DEST[63:0] ← SRC1[63:0] - SRC1[127:64]
+DEST[127:64] ← SRC2[63:0] - SRC2[127:64]
 DEST[191:128] ← SRC1[191:128] - SRC1[255:192]
 DEST[255:192] ← SRC2[191:128] - SRC2[255:192]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-HSUBPD:
-__m128d _mm_hsub_pd(__m128d a, __m128d b)
-VHSUBPD:
-__m256d _mm256_hsub_pd (__m256d a, __m256d b);
+HSUBPD __m128d _mm_hsub_pd(__m128d a, __m128d b)
+VHSUBPD __m256d _mm256_hsub_pd (__m256d a, __m256d b);
 ```
 ### Exceptions
 
-When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-
-protection exception (<p>#GP) will be generated.
+When the source operand is a memory operand, the operand must be aligned on a 16-byte boundary or a general-protection exception (\#GP) will be generated.
 
 ### Numeric Exceptions
 
-Overflow, Underflow, Invalid, Precision, Denormal
+Overflow, Underflow, Invalid, Precision, Denormal.
 
 ### Other Exceptions
-See Exceptions Type 2.
+
+See Table 2-19, “Type 2 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

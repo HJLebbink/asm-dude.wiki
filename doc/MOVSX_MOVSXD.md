@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,71 +10,73 @@
 	</tr>
 	<tr>
 		<td>0F BE /r</td>
-		<td>MOVSX r16, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>MOVSX r16, r/m8<sup>1</sup></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Move byte to word with sign-extension.</td>
 	</tr>
 	<tr>
 		<td>0F BE /r</td>
-		<td>MOVSX r32, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>MOVSX r32, r/m8<sup>1</sup></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Move byte to doubleword with sign- extension.</td>
+		<td>Valid</td>
+		<td>Move byte to doubleword with sign-extension.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F BE /r</td>
-		<td>MOVSX r64, r/m8</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>MOVSX r64, r/m8<sup>1</sup></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move byte to quadword with sign-extension.</td>
 	</tr>
 	<tr>
 		<td>0F BF /r</td>
 		<td>MOVSX r32, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Move word to doubleword, with sign- extension.</td>
+		<td>Valid</td>
+		<td>Move word to doubleword, with sign-extension.</td>
 	</tr>
 	<tr>
-		<td>REX.W + 0F BF /r</td>
+		<td>REX.W + 0F BF /r<sup>2</sup></td>
 		<td>MOVSX r64, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Move word to quadword with sign-extension.</td>
 	</tr>
 	<tr>
-		<td>63 /r*</td>
+		<td>63 /r<sup>2</sup></td>
 		<td>MOVSXD r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
 		<td>Valid</td>
+		<td>N.E.</td>
 		<td>Move word to word with sign-extension.</td>
 	</tr>
 	<tr>
-		<td>63 /r*</td>
+		<td>63 /r<sup>2</sup></td>
 		<td>MOVSXD r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Move doubleword to doubleword with sign- extension.</td>
+		<td>N.E.</td>
+		<td>Move doubleword to doubleword with sign-extension.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 63 /r</td>
 		<td>MOVSXD r64, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Move doubleword to quadword with sign- extension.</td>
+		<td>Move doubleword to quadword with sign-extension.</td>
 	</tr>
 </table>
 
-\* The use of MOVSXD without REX.W in 64-bit mode is discouraged. Regular MOV should be used instead of using MOVSXD without
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
+2. The use of MOVSXD without REX.W in 64-bit mode is discouraged. Regular MOV should be used instead of using MOVSXD without
 REX.W.
 
 ### Instruction Operand Encoding
@@ -90,19 +92,19 @@ REX.W.
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Copies the contents of the source operand (register or memory location) to the destination operand (register) and
-sign extends the value to 16 or 32 bits (see Figure 7-6 in the Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 1). The size of the converted value depends on the operand-size attribute.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
+Copies the contents of the source operand (register or memory location) to the destination operand (register) and
+®
+sign extends the value to 16 or 32 bits (see Figure 7-6 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1). The size of the converted value depends on the operand-size attribute.
+
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits. See the summary chart at the
 beginning of this section for encoding data and limits.
 
 ### Operation
@@ -130,6 +132,7 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
 ### Real-Address Mode Exceptions
+
 <p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS
@@ -167,5 +170,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

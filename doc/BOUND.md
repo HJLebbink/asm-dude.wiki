@@ -40,16 +40,16 @@
 		<td>RM</td>
 		<td>ModRM:reg (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 BOUND determines if the first operand (array index) is within the bounds of an array specified the second operand
-(bounds operand). The array index is a signed integer located in a register. The bounds operand is a memory location
- that contains a pair of signed doubleword-integers (when the operand-size attribute is 32) or a pair of signed
+(bounds operand). The array index is a signed integer located in a register. The bounds operand is a memory location that contains a pair of signed doubleword-integers (when the operand-size attribute is 32) or a pair of signed
 word-integers (when the operand-size attribute is 16). The first doubleword (or word) is the lower bound of the
 array and the second doubleword (or word) is the upper bound of the array. The array index must be greater than
 or equal to the lower bound and less than or equal to the upper bound plus the operand size in bytes. If the index
@@ -58,8 +58,8 @@ saved return instruction pointer points to the BOUND instruction.
 
 The bounds limit data structure (two words or doublewords containing the lower and upper limits of the array) is
 usually placed just before the array itself, making the limits addressable via a constant offset from the beginning of
-the array. Because the address of the array already will be present in a register, this practice avoids extra bus cycles
-to obtain the effective address of the array bounds.
+the array. Because the address of the array already will be present in a register, this practice avoids extra bus
+cycles to obtain the effective address of the array bounds.
 
 This instruction executes as described in compatibility mode and legacy mode. It is not valid in 64-bit mode.
 
@@ -73,7 +73,7 @@ IF 64bit Mode
         IF (ArrayIndex < LowerBound OR ArrayIndex > UpperBound) THEN
         (* Below lower bound or above upper bound *)
             IF <equation for PL enabled> THEN BNDSTATUS ← 0
-            #BR; 
+            #BR;
         FI;
 FI;
 ```
@@ -82,6 +82,7 @@ FI;
 None.
 
 ### Protected Mode Exceptions
+
 <p>#BR
 If the bounds test fails.
 <p>#UD
@@ -136,5 +137,4 @@ Same exceptions as in protected mode.
 If in 64-bit mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

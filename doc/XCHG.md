@@ -50,7 +50,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + 90+rd</td>
-		<td>XCHG r64, RAX</td>
+		<td>XCHG r64, RAX<sup>1</sup></td>
 		<td>O</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -58,34 +58,18 @@
 	</tr>
 	<tr>
 		<td>86 /r</td>
-		<td>XCHG r/m8, r8</td>
+		<td>XCHG r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Exchange r8 (byte register) with byte from r/m8.</td>
-	</tr>
-	<tr>
-		<td>REX + 86 /r</td>
-		<td>XCHG r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Exchange r8 (byte register) with byte from r/m8.</td>
 	</tr>
 	<tr>
 		<td>86 /r</td>
-		<td>XCHG r8, r/m8</td>
-		<td>RM Valid</td>
+		<td>XCHG r8, r/m8<sup>1</sup></td>
+		<td>RM</td>
+		<td>Valid Valid</td>
 		<td></td>
-		<td>Valid</td>
-		<td>Exchange byte from r/m8 with r8 (byte register).</td>
-	</tr>
-	<tr>
-		<td>REX + 86 /r</td>
-		<td>XCHG r8*, r/m8*</td>
-		<td>RM Valid</td>
-		<td></td>
-		<td>N.E.</td>
 		<td>Exchange byte from r/m8 with r8 (byte register).</td>
 	</tr>
 	<tr>
@@ -99,8 +83,8 @@
 	<tr>
 		<td>87 /r</td>
 		<td>XCHG r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Exchange word from r/m16 with r16.</td>
 	</tr>
@@ -123,22 +107,23 @@
 	<tr>
 		<td>87 /r</td>
 		<td>XCHG r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Exchange doubleword from r/m32 with r32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 87 /r</td>
 		<td>XCHG r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Exchange quadword from r/m64 with r64.</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -153,42 +138,43 @@
 		<td>O</td>
 		<td>AX/EAX/RAX (r, w)</td>
 		<td>opcode + rd (r, w)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>O</td>
 		<td>opcode + rd (r, w)</td>
 		<td>AX/EAX/RAX (r, w)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Exchanges the contents of the destination (first) and source (second) operands. The operands can be two general-
-purpose registers or a register and a memory location. If a memory operand is referenced, the processor’s locking
+
+Exchanges the contents of the destination (first) and source (second) operands. The operands can be two general-purpose registers or a register and a memory location. If a memory operand is referenced, the processor’s locking
 protocol is automatically implemented for the duration of the exchange operation, regardless of the presence or
 absence of the LOCK prefix or of the value of the IOPL. (See the LOCK prefix description in this chapter for more
 information on the locking protocol.)
 
 This instruction is useful for implementing semaphores or similar data structures for process synchronization. (See
-“Bus Locking” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for
+®
+“Bus Locking” in Chapter 9 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for
 more information on bus locking.)
 
 The XCHG instruction can also be used instead of the BSWAP instruction for 16-bit operands.
@@ -196,6 +182,7 @@ The XCHG instruction can also be used instead of the BSWAP instruction for 16-bi
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
 the summary chart at the beginning of this section for encoding data and limits.
+
 NOTE
 
 XCHG (E)AX, (E)AX (encoded instruction byte is 90H) is an alias for NOP regardless of data size
@@ -269,5 +256,4 @@ current privilege level is 3.
 If the LOCK prefix is used but the destination is not a memory operand.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

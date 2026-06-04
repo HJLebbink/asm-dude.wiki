@@ -1,0 +1,103 @@
+<b>VSCALEFSH</b> — Scale Scalar FP16 Values with FP16 Values
+<table>
+	<tr>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>EVEX.LLIG.66.MAP6.W0 2D /r VSCALEFSH xmm1{k1}{z}, xmm2, xmm3/m16 {er}</td>
+		<td>A</td>
+		<td>V/V</td>
+		<td>AVX512_FP16 OR AVX10.1</td>
+		<td>Scale the FP16 values in xmm2 using the value from xmm3/m16 and store the result in xmm1 subject to writemask k1. Bits 127:16 from xmm2 are copied to xmm1[127:16].</td>
+	</tr>
+</table>
+
+
+### Instruction Operand Encoding
+<table>
+	<tr>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
+	</tr>
+	<tr>
+		<td>A</td>
+		<td>Scalar</td>
+		<td>ModRM:reg (w)</td>
+		<td>VEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
+	</tr>
+</table>
+
+
+### Description
+
+This instruction performs a floating-point scale of the low FP16 element in the first source operand by multiplying it
+by 2 to the power of the low FP16 element in second source operand, storing the result in the low element of the
+destination operand.
+
+Bits 127:16 of the destination operand are copied from the corresponding bits of the first source operand. Bits
+
+to the writemask.
+
+The equation of this operation is given by:
+floor(xmm3)
+.
+xmm1 := xmm2 \* 2
+Floor(xmm3) means maximum integer value ≤ xmm3.
+
+If the result cannot be represented in FP16, then the proper overflow response (for positive scaling operand), or
+the proper underflow response (for negative scaling operand), is issued. The overflow and underflow responses are
+dependent on the rounding mode (for IEEE-compliant rounding), as well as on other settings in MXCSR (exception
+mask bits, FTZ bit), and on the SAE bit.
+
+Handling of special-case input values are listed in Table 5-39 and Table 5-40.
+
+### Operation
+
+
+#### VSCALEFSH dest{k1}, src1, src2
+
+```java
+IF (EVEX.b = 1) and no memory operand:
+    SET_RM(EVEX.RC)
+ELSE
+    SET_RM(MXCSR.RC)
+IF k1[0] or *no writemask*:
+    dest.fp16[0] ← scale_fp16(src1.fp16[0], src2.fp16[0]) // see VSCALEFPH
+ELSE IF *zeroing*:
+    dest.fp16[0] ← 0
+//else DEST.fp16[0] remains unchanged
+DEST[127:16] ← src1[127:16]
+```
+
+### Intel C/C++ Compiler Intrinsic Equivalent
+```c
+VSCALEFSH __m128h _mm_mask_scalef_round_sh (__m128h src, __mmask8 k, __m128h a, __m128h b, const int rounding);
+VSCALEFSH __m128h _mm_maskz_scalef_round_sh (__mmask8 k, __m128h a, __m128h b, const int rounding);
+VSCALEFSH __m128h _mm_scalef_round_sh (__m128h a, __m128h b, const int rounding);
+VSCALEFSH __m128h _mm_mask_scalef_sh (__m128h src, __mmask8 k, __m128h a, __m128h b);
+VSCALEFSH __m128h _mm_maskz_scalef_sh (__mmask8 k, __m128h a, __m128h b);
+VSCALEFSH __m128h _mm_scalef_sh (__m128h a, __m128h b);
+```
+### SIMD Floating-Point Exceptions
+
+Invalid, Underflow, Overflow, Precision, Denormal.
+
+### Other Exceptions
+
+Denormal-operand exception (\#D) is checked and signaled for src1 operand, but not for src2 operand. The
+denormal-operand exception is checked for src1 operand only if the src2 operand is not NaN. If the src2 operand is
+NaN, the processor generates NaN and does not signal denormal-operand exception, even if src1 operand is
+denormal.
+
+ --- 
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

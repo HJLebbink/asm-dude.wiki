@@ -30,15 +30,16 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Orders processor execution relative to all memory stores prior to the SFENCE instruction. The processor ensures
 that every store prior to SFENCE is globally visible before any store after SFENCE becomes globally visible. The
 SFENCE instruction is ordered with respect to memory stores, other SFENCE instructions, MFENCE instructions,
@@ -69,9 +70,8 @@ void _mm_sfence(void)
 ### Exceptions (All Operating Modes)
 
 <p>#UD
-If CPUID.01H:EDX.SSE[bit 25] = 0.
+If CPUID.01H:EDX.SSE[25] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

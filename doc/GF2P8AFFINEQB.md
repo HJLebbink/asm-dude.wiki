@@ -1,4 +1,4 @@
-<b>GF2P8AFFINEQB</b> —  Galois Field Affine Transformation
+<b>GF2P8AFFINEQB</b> — Galois Field Affine Transformation
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -16,15 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W1 CE /r /ib VGF2P8AFFINEQB xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Computes affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W1 CE /r /ib VGF2P8AFFINEQB ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Computes affine transformation in the finite field GF(2^8).</td>
 	</tr>
@@ -32,21 +32,21 @@
 		<td>EVEX.128.66.0F3A.W1 CE /r /ib VGF2P8AFFINEQB xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Computes affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 CE /r /ib VGF2P8AFFINEQB ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Computes affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 CE /r /ib VGF2P8AFFINEQB zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F GFNI</td>
+		<td>(AVX512F OR AVX10.1) GFNI</td>
 		<td>Computes affine transformation in the finite field GF(2^8).</td>
 	</tr>
 </table>
@@ -64,17 +64,17 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8 (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv (r)</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8 (r)</td>
 	</tr>
@@ -90,7 +90,8 @@
 
 
 ### Description
-The AFFINEB instruction computes an affine transformation in the Galois Field 28. For this instruction, an affine
+8
+The AFFINEB instruction computes an affine transformation in the Galois Field 2 . For this instruction, an affine
 transformation is defined by A \* x + b where “A” is an 8 by 8 bit matrix, and “x” and “b” are 8-bit vectors. One SIMD
 register (operand 1) holds “x” as either 16, 32 or 64 8-bit vectors. A second SIMD (operand 2) register or memory
 operand contains 2, 4, or 8 “A” values, which are operated upon by the correspondingly aligned 8 “x” values in the
@@ -103,7 +104,7 @@ the instruction require16B alignment on their memory operations.
 
 ```java
 define parity(x):
-    t ← 0 
+    t ← 0
                     // single bit
     FOR i ← 0 to 7:
         t = t xor x.bit[i]
@@ -114,7 +115,9 @@ define affine_byte(tsrc2qw, src1byte, imm):
         retbyte.bit[i] ← parity(tsrc2qw.byte[7-i] AND src1byte) XOR imm8.bit[i]
     return retbyte
 ```
-#### VGF2P8AFFINEQB dest, src1, src2, imm8 (EVEX encoded version)
+
+#### VGF2P8AFFINEQB dest, src1, src2, imm8 (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1:
@@ -130,7 +133,8 @@ FOR j ← 0 TO KL-1:
         *ELSE DEST.qword[j].byte[b] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### VGF2P8AFFINEQB dest, src1, src2, imm8 (128b and 256b VEX encoded versions)
+#### VGF2P8AFFINEQB dest, src1, src2, imm8 (128b and 256b VEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256)
 FOR j ← 0 TO KL-1:
@@ -138,7 +142,8 @@ FOR j ← 0 TO KL-1:
         DEST.qword[j].byte[b] ← affine_byte(SRC2.qword[j], SRC1.qword[j].byte[b], imm8)
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### GF2P8AFFINEQB srcdest, src1, imm8 (128b SSE encoded version)
+#### GF2P8AFFINEQB srcdest, src1, imm8 (128b SSE Encoded Version)
+
 ```java
 FOR j ← 0 TO 1:
     FOR b ← 0 to 7:
@@ -146,24 +151,23 @@ FOR j ← 0 TO 1:
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-GF2P8AFFINEQB __m128i _mm_gf2p8affine_epi64_epi8(__m128i, __m128i, int);
-GF2P8AFFINEQB __m128i _mm_mask_gf2p8affine_epi64_epi8(__m128i, __mmask16, __m128i, __m128i, int);
-GF2P8AFFINEQB __m128i _mm_maskz_gf2p8affine_epi64_epi8(__mmask16, __m128i, __m128i, int);
-GF2P8AFFINEQB __m256i _mm256_gf2p8affine_epi64_epi8(__m256i, __m256i, int);
-GF2P8AFFINEQB __m256i _mm256_mask_gf2p8affine_epi64_epi8(__m256i, __mmask32, __m256i, __m256i, int);
-GF2P8AFFINEQB __m256i _mm256_maskz_gf2p8affine_epi64_epi8(__mmask32, __m256i, __m256i, int);
-GF2P8AFFINEQB __m512i _mm512_gf2p8affine_epi64_epi8(__m512i, __m512i, int);
-GF2P8AFFINEQB __m512i _mm512_mask_gf2p8affine_epi64_epi8(__m512i, __mmask64, __m512i, __m512i, int);
-GF2P8AFFINEQB __m512i _mm512_maskz_gf2p8affine_epi64_epi8(__mmask64, __m512i, __m512i, int);
+(V)GF2P8AFFINEQB __m128i _mm_gf2p8affine_epi64_epi8(__m128i, __m128i, int);
+(V)GF2P8AFFINEQB __m128i _mm_mask_gf2p8affine_epi64_epi8(__m128i, __mmask16, __m128i, __m128i, int);
+(V)GF2P8AFFINEQB __m128i _mm_maskz_gf2p8affine_epi64_epi8(__mmask16, __m128i, __m128i, int);
+VGF2P8AFFINEQB __m256i _mm256_gf2p8affine_epi64_epi8(__m256i, __m256i, int);
+VGF2P8AFFINEQB __m256i _mm256_mask_gf2p8affine_epi64_epi8(__m256i, __mmask32, __m256i, __m256i, int);
+VGF2P8AFFINEQB __m256i _mm256_maskz_gf2p8affine_epi64_epi8(__mmask32, __m256i, __m256i, int);
+VGF2P8AFFINEQB __m512i _mm512_gf2p8affine_epi64_epi8(__m512i, __m512i, int);
+VGF2P8AFFINEQB __m512i _mm512_mask_gf2p8affine_epi64_epi8(__m512i, __mmask64, __m512i, __m512i, int);
+VGF2P8AFFINEQB __m512i _mm512_maskz_gf2p8affine_epi64_epi8(__mmask64, __m512i, __m512i, int);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-Legacy-encoded and VEX-encoded: Exceptions Type 4.
-EVEX-encoded: See Exceptions Type E4NF.
-
+Legacy-encoded and VEX-encoded: See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

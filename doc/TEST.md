@@ -34,7 +34,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + A9 id</td>
-		<td>TEST RAX, imm32</td>
+		<td>TEST RAX, imm32<sup>1</sup></td>
 		<td>I</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -42,18 +42,10 @@
 	</tr>
 	<tr>
 		<td>F6 /0 ib</td>
-		<td>TEST r/m8, imm8</td>
+		<td>TEST r/m8, imm8<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>AND imm8 with r/m8; set SF, ZF, PF according to result.</td>
-	</tr>
-	<tr>
-		<td>REX + F6 /0 ib</td>
-		<td>TEST r/m8*, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>AND imm8 with r/m8; set SF, ZF, PF according to result.</td>
 	</tr>
 	<tr>
@@ -74,7 +66,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + F7 /0 id</td>
-		<td>TEST r/m64, imm32</td>
+		<td>TEST r/m64, imm32<sup>1</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -82,18 +74,10 @@
 	</tr>
 	<tr>
 		<td>84 /r</td>
-		<td>TEST r/m8, r8</td>
+		<td>TEST r/m8, r8<sup>1</sup></td>
 		<td>MR</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>AND r8 with r/m8; set SF, ZF, PF according to result.</td>
-	</tr>
-	<tr>
-		<td>REX + 84 /r</td>
-		<td>TEST r/m8*, r8*</td>
-		<td>MR</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>AND r8 with r/m8; set SF, ZF, PF according to result.</td>
 	</tr>
 	<tr>
@@ -122,7 +106,8 @@
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -137,27 +122,28 @@
 		<td>I</td>
 		<td>AL/AX/EAX/RAX</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8/16/32</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MR</td>
 		<td>ModRM:r/m (r)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Computes the bit-wise logical AND of first operand (source 1 operand) and the second operand (source 2 operand)
 and sets the SF, ZF, and PF status flags according to the result. The result is then discarded.
 
@@ -177,11 +163,14 @@ FI:
 PF ← BitwiseXNOR(TEMP[0:7]);
 CF ← 0;
 OF ← 0;
+```
+```java
 (* AF is undefined *)
 ```
 ### Flags Affected
-The OF and CF flags are set to 0. The SF, ZF, and PF flags are set according to the result (see the “Operation” section
-above). The state of the AF flag is undefined.
+
+The OF and CF flags are set to 0. The SF, ZF, and PF flags are set according to the result (see the “Operation”
+section above). The state of the AF flag is undefined.
 
 ### Protected Mode Exceptions
 
@@ -239,5 +228,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>VMASKMOVPS / VMASKMOVPD </b> — Conditional SIMD Packed Loads and Stores
+<b>VMASKMOV</b> — Conditional SIMD Packed Loads and Stores
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,60 +8,60 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 2C /r VMASKMOVPS xmm1, xmm2, m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F38.W0 2C /r VMASKMOVPS xmm1, xmm2, m128</td>
+		<td>RV M</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally load packed single-precision values from m128 using mask in xmm2 and store in xmm1.</td>
+		<td>Conditionally load packed single precision values from m128 using mask in xmm2 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 2C /r VMASKMOVPS ymm1, ymm2, m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F38.W0 2C /r VMASKMOVPS ymm1, ymm2, m256</td>
+		<td>RV M</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally load packed single-precision values from m256 using mask in ymm2 and store in ymm1.</td>
+		<td>Conditionally load packed single precision values from m256 using mask in ymm2 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 2D /r VMASKMOVPD xmm1, xmm2, m128</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F38.W0 2D /r VMASKMOVPD xmm1, xmm2, m128</td>
+		<td>RV M</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally load packed double-precision values from m128 using mask in xmm2 and store in xmm1.</td>
+		<td>Conditionally load packed double precision values from m128 using mask in xmm2 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 2D /r VMASKMOVPD ymm1, ymm2, m256</td>
-		<td>RVM V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F38.W0 2D /r VMASKMOVPD ymm1, ymm2, m256</td>
+		<td>RV M</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally load packed double-precision values from m256 using mask in ymm2 and store in ymm1.</td>
+		<td>Conditionally load packed double precision values from m256 using mask in ymm2 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 2E /r VMASKMOVPS m128, xmm1, xmm2</td>
-		<td>MVR V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F38.W0 2E /r VMASKMOVPS m128, xmm1, xmm2</td>
+		<td>MV R</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally store packed single-precision values from xmm2 using mask in xmm1.</td>
+		<td>Conditionally store packed single precision values from xmm2 using mask in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 2E /r VMASKMOVPS m256, ymm1, ymm2</td>
-		<td>MVR V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F38.W0 2E /r VMASKMOVPS m256, ymm1, ymm2</td>
+		<td>MV R</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally store packed single-precision values from ymm2 using mask in ymm1.</td>
+		<td>Conditionally store packed single precision values from ymm2 using mask in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 2F /r VMASKMOVPD m128, xmm1, xmm2</td>
-		<td>MVR V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F38.W0 2F /r VMASKMOVPD m128, xmm1, xmm2</td>
+		<td>MV R</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally store packed double-precision values from xmm2 using mask in xmm1.</td>
+		<td>Conditionally store packed double precision values from xmm2 using mask in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 2F /r VMASKMOVPD m256, ymm1, ymm2</td>
-		<td>MVR V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F38.W0 2F /r VMASKMOVPD m256, ymm1, ymm2</td>
+		<td>MV R</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Conditionally store packed double-precision values from ymm2 using mask in ymm1.</td>
+		<td>Conditionally store packed double precision values from ymm2 using mask in ymm1.</td>
 	</tr>
 </table>
 
@@ -80,19 +80,20 @@
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MVR</td>
 		<td>ModRM:r/m (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Conditionally moves packed data elements from the second source operand into the corresponding data element
 of the destination operand, depending on the mask bits associated with each data element. The mask bits are
 specified in the first source operand.
@@ -118,8 +119,7 @@ of all 1s.
 
 VMASKMOV should not be used to access memory mapped I/O and un-cached memory as the access and the
 ordering of the individual loads or stores it does is implementation specific.
-In cases where mask bits indicate data should not be loaded or stored paging A and D bits will be set in an imple-
-mentation dependent way. However, A and D bits are always set for pages where data is actually loaded/stored.
+In cases where mask bits indicate data should not be loaded or stored paging A and D bits will be set in an implementation dependent way. However, A and D bits are always set for pages where data is actually loaded/stored.
 
 Note: for load forms, the first source (the mask) is encoded in VEX.vvvv; the second source is encoded in rm_field,
 and the destination register is encoded in reg_field.
@@ -129,90 +129,38 @@ reg_field, and the destination memory location is encoded in rm_field.
 
 ### Operation
 
-
-#### VMASKMOVPS -128-bit load
 ```java
-DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0 
-DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0 
-DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0 
-DEST[127:97] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0 
-DEST[MAXVL-1:128] ← 0
-```
-#### VMASKMOVPS - 256-bit load
-```java
-DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0 
-DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0 
-DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0 
-DEST[127:96] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0 
-DEST[159:128] ← IF (SRC1[159]) Load_32(mem + 16) ELSE 0 
-DEST[191:160] ← IF (SRC1[191]) Load_32(mem + 20) ELSE 0 
-DEST[223:192] ← IF (SRC1[223]) Load_32(mem + 24) ELSE 0 
-DEST[255:224] ← IF (SRC1[255]) Load_32(mem + 28) ELSE 0 
-```
-#### VMASKMOVPD - 128-bit load
-```java
-DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0 
+DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0
+DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0
+DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0
+DEST[127:97] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0
+DEST[31:0] ← IF (SRC1[31]) Load_32(mem) ELSE 0
+DEST[63:32] ← IF (SRC1[63]) Load_32(mem + 4) ELSE 0
+DEST[95:64] ← IF (SRC1[95]) Load_32(mem + 8) ELSE 0
+DEST[127:96] ← IF (SRC1[127]) Load_32(mem + 12) ELSE 0
+DEST[159:128] ← IF (SRC1[159]) Load_32(mem + 16) ELSE 0
+DEST[191:160] ← IF (SRC1[191]) Load_32(mem + 20) ELSE 0
+DEST[223:192] ← IF (SRC1[223]) Load_32(mem + 24) ELSE 0
+DEST[255:224] ← IF (SRC1[255]) Load_32(mem + 28) ELSE 0
+DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0
 DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 16) ELSE 0
-DEST[MAXVL-1:128] ← 0
+DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0
+DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 8) ELSE 0
+DEST[195:128] ← IF (SRC1[191]) Load_64(mem + 16) ELSE 0
+DEST[255:196] ← IF (SRC1[255]) Load_64(mem + 24) ELSE 0
+IF (SRC1[31]) DEST[31:0] ← SRC2[31:0]
+IF (SRC1[63]) DEST[63:32] ← SRC2[63:32]
+IF (SRC1[95]) DEST[95:64] ← SRC2[95:64]
+IF (SRC1[127]) DEST[127:96] ← SRC2[127:96]
+IF (SRC1[31]) DEST[31:0] ← SRC2[31:0]
+IF (SRC1[63]) DEST[63:32] ← SRC2[63:32]
+IF (SRC1[95]) DEST[95:64] ← SRC2[95:64]
+IF (SRC1[127]) DEST[127:96] ← SRC2[127:96]
+IF (SRC1[159]) DEST[159:128] ←SRC2[159:128]
+IF (SRC1[191]) DEST[191:160] ← SRC2[191:160]
+IF (SRC1[223]) DEST[223:192] ← SRC2[223:192]
+IF (SRC1[255]) DEST[255:224] ← SRC2[255:224]
 ```
-#### VMASKMOVPD - 256-bit load
-```java
-DEST[63:0] ← IF (SRC1[63]) Load_64(mem) ELSE 0 
-DEST[127:64] ← IF (SRC1[127]) Load_64(mem + 8) ELSE 0 
-DEST[195:128] ← IF (SRC1[191]) Load_64(mem + 16) ELSE 0 
-DEST[255:196] ← IF (SRC1[255]) Load_64(mem + 24) ELSE 0 
-```
-#### VMASKMOVPS - 128-bit store
-```java
-IF (SRC1[31]) DEST[31:0] ← SRC2[31:0] 
-IF (SRC1[63]) DEST[63:32] ← SRC2[63:32] 
-IF (SRC1[95]) DEST[95:64] ← SRC2[95:64] 
-IF (SRC1[127]) DEST[127:96] ← SRC2[127:96] 
-```
-#### VMASKMOVPS - 256-bit store
-```java
-IF (SRC1[31]) DEST[31:0] ← SRC2[31:0] 
-IF (SRC1[63]) DEST[63:32] ← SRC2[63:32] 
-IF (SRC1[95]) DEST[95:64] ← SRC2[95:64] 
-IF (SRC1[127]) DEST[127:96] ← SRC2[127:96] 
-IF (SRC1[159]) DEST[159:128] ←SRC2[159:128] 
-IF (SRC1[191]) DEST[191:160] ← SRC2[191:160] 
-IF (SRC1[223]) DEST[223:192] ← SRC2[223:192] 
-IF (SRC1[255]) DEST[255:224] ← SRC2[255:224] 
-```
-#### VMASKMOVPD - 128-bit store
-```java
-IF (SRC1[63]) DEST[63:0] ← SRC2[63:0] 
-IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
-```
-#### VMASKMOVPD - 256-bit store
-```java
-IF (SRC1[63]) DEST[63:0] ← SRC2[63:0] 
-IF (SRC1[127]) DEST[127:64] ←SRC2[127:64] 
-IF (SRC1[191]) DEST[191:128] ← SRC2[191:128] 
-IF (SRC1[255]) DEST[255:192] ← SRC2[255:192] 
-```
-### Intel C/C++ Compiler Intrinsic Equivalent
-```c
-__m256  _mm256_maskload_ps(float const *a, __m256i mask)
-void    _mm256_maskstore_ps(float *a, __m256i mask, __m256 b)
-__m256d _mm256_maskload_pd(double *a, __m256i mask);
-void    _mm256_maskstore_pd(double *a, __m256i mask, __m256d b);
-__m128 _mm_maskload_ps(float const *a, __m128i mask)
-void    _mm_maskstore_ps(float *a, __m128i mask, __m128 b)
-__m128d _mm_maskload_pd(double const *a, __m128i mask);
-void    _mm_maskstore_pd(double *a, __m128i mask, __m128d b);
-```
-### SIMD Floating-Point Exceptions
-None
-
-### Other Exceptions
-
-See Exceptions Type 6 (No AC<p># reported for any mask bit combinations);
-additionally
-<p>#UD
-If VEX.W = 1.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

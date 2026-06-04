@@ -1,8 +1,8 @@
 <b>SAL / SAR / SHL / SHR</b> — Shift
 <table>
 	<tr>
-		<td><b>Opcode***</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
+		<td><b>Instruction<sup>2</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,50 +10,26 @@
 	</tr>
 	<tr>
 		<td>D0 /4</td>
-		<td>SAL r/m8, 1</td>
+		<td>SAL r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /4</td>
-		<td>SAL r/m8**, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, once.</td>
 	</tr>
 	<tr>
 		<td>D2 /4</td>
-		<td>SAL r/m8, CL</td>
+		<td>SAL r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /4</td>
-		<td>SAL r/m8**, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /4 ib</td>
-		<td>SAL r/m8, imm8</td>
+		<td>SAL r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /4 ib</td>
-		<td>SAL r/m8**, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, imm8 times.</td>
 	</tr>
 	<tr>
@@ -122,59 +98,35 @@
 	</tr>
 	<tr>
 		<td>REX.W + C1 /4 ib</td>
-		<td>SAL r/m64, imm8</td>
+		<td>SAL r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Multiply r/m64 by 2, imm8 times.</td>
+		<td>Multiply r/m64 by 2, imm8 times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D0 /7</td>
-		<td>SAR r/m8, 1</td>
+		<td>SAR r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m8 by 2, once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /7</td>
-		<td>SAR r/m8**, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Signed divide* r/m8 by 2, once.</td>
+		<td>Signed divide r/m8 by 2, once.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D2 /7</td>
-		<td>SAR r/m8, CL</td>
+		<td>SAR r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m8 by 2, CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /7</td>
-		<td>SAR r/m8**, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Signed divide* r/m8 by 2, CL times.</td>
+		<td>Signed divide r/m8 by 2, CL times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>C0 /7 ib</td>
-		<td>SAR r/m8, imm8</td>
+		<td>SAR r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m8 by 2, imm8 time.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /7 ib</td>
-		<td>SAR r/m8**, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Signed divide* r/m8 by 2, imm8 times.</td>
+		<td>Signed divide r/m8 by 2, imm8 times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D1 /7</td>
@@ -182,7 +134,7 @@
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m16 by 2, once.</td>
+		<td>Signed divide r/m16 by 2, once.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D3 /7</td>
@@ -190,7 +142,7 @@
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m16 by 2, CL times.</td>
+		<td>Signed divide r/m16 by 2, CL times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>C1 /7 ib</td>
@@ -198,7 +150,7 @@
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m16 by 2, imm8 times.</td>
+		<td>Signed divide r/m16 by 2, imm8 times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D1 /7</td>
@@ -206,7 +158,7 @@
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m32 by 2, once.</td>
+		<td>Signed divide r/m32 by 2, once.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>REX.W + D1 /7</td>
@@ -214,7 +166,7 @@
 		<td>M1</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Signed divide* r/m64 by 2, once.</td>
+		<td>Signed divide r/m64 by 2, once.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D3 /7</td>
@@ -222,7 +174,7 @@
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m32 by 2, CL times.</td>
+		<td>Signed divide r/m32 by 2, CL times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>REX.W + D3 /7</td>
@@ -230,7 +182,7 @@
 		<td>MC</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Signed divide* r/m64 by 2, CL times.</td>
+		<td>Signed divide r/m64 by 2, CL times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>C1 /7 ib</td>
@@ -238,62 +190,38 @@
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Signed divide* r/m32 by 2, imm8 times.</td>
+		<td>Signed divide r/m32 by 2, imm8 times.<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>REX.W + C1 /7 ib</td>
-		<td>SAR r/m64, imm8</td>
+		<td>SAR r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Signed divide* r/m64 by 2, imm8 times</td>
+		<td>Signed divide r/m64 by 2, imm8 times<sup>3</sup></td>
 	</tr>
 	<tr>
 		<td>D0 /4</td>
-		<td>SHL r/m8, 1</td>
+		<td>SHL r/m8, 1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /4</td>
-		<td>SHL r/m8**, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, once.</td>
 	</tr>
 	<tr>
 		<td>D2 /4</td>
-		<td>SHL r/m8, CL</td>
+		<td>SHL r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /4</td>
-		<td>SHL r/m8**, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /4 ib</td>
-		<td>SHL r/m8, imm8</td>
+		<td>SHL r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Multiply r/m8 by 2, imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /4 ib</td>
-		<td>SHL r/m8**, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Multiply r/m8 by 2, imm8 times.</td>
 	</tr>
 	<tr>
@@ -362,7 +290,7 @@
 	</tr>
 	<tr>
 		<td>REX.W + C1 /4 ib</td>
-		<td>SHL r/m64, imm8</td>
+		<td>SHL r/m64, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>N.E.</td>
@@ -370,50 +298,26 @@
 	</tr>
 	<tr>
 		<td>D0 /5</td>
-		<td>SHR r/m8,1</td>
+		<td>SHR r/m8,1<sup>2</sup></td>
 		<td>M1</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide r/m8 by 2, once.</td>
-	</tr>
-	<tr>
-		<td>REX + D0 /5</td>
-		<td>SHR r/m8**, 1</td>
-		<td>M1</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Unsigned divide r/m8 by 2, once.</td>
 	</tr>
 	<tr>
 		<td>D2 /5</td>
-		<td>SHR r/m8, CL</td>
+		<td>SHR r/m8, CL<sup>2</sup></td>
 		<td>MC</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide r/m8 by 2, CL times.</td>
-	</tr>
-	<tr>
-		<td>REX + D2 /5</td>
-		<td>SHR r/m8**, CL</td>
-		<td>MC</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Unsigned divide r/m8 by 2, CL times.</td>
 	</tr>
 	<tr>
 		<td>C0 /5 ib</td>
-		<td>SHR r/m8, imm8</td>
+		<td>SHR r/m8, imm8<sup>2</sup></td>
 		<td>MI</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned divide r/m8 by 2, imm8 times.</td>
-	</tr>
-	<tr>
-		<td>REX + C0 /5 ib</td>
-		<td>SHR r/m8**, imm8</td>
-		<td>MI</td>
-		<td>Valid</td>
-		<td>N.E.</td>
 		<td>Unsigned divide r/m8 by 2, imm8 times.</td>
 	</tr>
 	<tr>
@@ -423,6 +327,17 @@
 		<td>Valid</td>
 		<td>Valid</td>
 		<td>Unsigned divide r/m16 by 2, once.</td>
+	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode<sup>1</sup></b></td>
+		<td><b>Instruction</b></td>
+		<td><b>Op/ En</b></td>
+		<td><b>64-Bit Mode</b></td>
+		<td><b>Compat/ Leg Mode</b></td>
+		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>D3 /5</td>
@@ -490,9 +405,10 @@
 	</tr>
 </table>
 
-\* Not the same form of division as IDIV; rounding is toward negative infinity.
-\*\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
-\*\*\*See IA-32 Architecture Compatibility section below.
+NOTES:
+1. See the IA-32 Architecture Compatibility section below.
+2. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
+3. Not the same form of division as IDIV; rounding is toward negative infinity.
 
 ### Instruction Operand Encoding
 <table>
@@ -507,47 +423,52 @@
 		<td>M1</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>1</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MC</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>CL</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>MI</td>
 		<td>ModRM:r/m (r, w)</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Shifts the bits in the first operand (destination operand) to the left or right by the number of bits specified in the
 second operand (count operand). Bits shifted beyond the destination operand boundary are first shifted into the CF
 flag, then discarded. At the end of the shift operation, the CF flag contains the last bit shifted out of the destination
 operand.
 
 The destination operand can be a register or a memory location. The count operand can be an immediate value or
-the CL register. The count is masked to 5 bits (or 6 bits if in 64-bit mode and REX.W is used). The count range is
-limited to 0 to 31 (or 63 if 64-bit mode and REX.W is used). A special opcode encoding is provided for a count of 1.
+the CL register. The count is masked to 5 bits (or 6 bits with a 64-bit operand). The count range is limited to 0 to
+31 (or 63 with a 64-bit operand). A special opcode encoding is provided for a count of 1.
 
 The shift arithmetic left (SAL) and shift logical left (SHL) instructions perform the same operation; they shift the
 bits in the destination operand to the left (toward more significant bit locations). For each shift count, the most
 significant bit of the destination operand is shifted into the CF flag, and the least significant bit is cleared (see
-Figure 7-7 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1).
+®
+Figure 7-7 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1).
+
 The shift arithmetic right (SAR) and shift logical right (SHR) instructions shift the bits of the destination operand to
 the right (toward less significant bit locations). For each shift count, the least significant bit of the destination
 operand is shifted into the CF flag, and the most significant bit is either set or cleared depending on the instruction
-type. The SHR instruction clears the most significant bit (see Figure 7-8 in the Intel® 64 and IA-32 Architectures
+®
+type. The SHR instruction clears the most significant bit (see Figure 7-8 in the Intel 64 and IA-32 Architectures
 Software Developer’s Manual, Volume 1); the SAR instruction sets or clears the most significant bit to correspond
 to the sign (most significant bit) of the original value in the destination operand. In effect, the SAR instruction fills
-the empty bit position’s shifted value with the sign of the unshifted value (see Figure 7-9 in the Intel® 64 and IA-32
+®
+the empty bit position’s shifted value with the sign of the unshifted value (see Figure 7-9 in the Intel 64 and IA-32
 Architectures Software Developer’s Manual, Volume 1).
 
 The SAR and SHR instructions can be used to perform signed or unsigned division, respectively, of the destination
@@ -571,8 +492,6 @@ prefix in the form of REX.R permits access to additional registers (R8-R15). Usi
 promotes operation to 64-bits and sets the mask width for CL to 6 bits. See the summary chart at the beginning of
 this section for encoding data and limits.
 
-### IA-32 Architecture Compatibility
-
 The 8086 does not mask the shift count. However, all other IA-32 processors (starting with the Intel 286 processor)
 do mask the shift count to 5 bits, resulting in a maximum count of 31. This masking is done in all operating modes
 (including the virtual-8086 mode) to reduce the maximum execution time of the instructions.
@@ -580,31 +499,32 @@ do mask the shift count to 5 bits, resulting in a maximum count of 31. This mask
 ### Operation
 
 ```java
-IF 64-Bit Mode and using REX.W
+IF OperandSize = 64
     THEN
         countMASK ← 3FH;
     ELSE
         countMASK ← 1FH;
 FI
 tempCOUNT ← (COUNT AND countMASK);
+origDEST ← DEST;
 tempDEST ← DEST;
 WHILE (tempCOUNT ≠ 0)
 DO
     IF instruction is SAL or SHL
-        THEN 
-            CF ← MSB(DEST);
+        THEN
+            CF ← MSB(tempDEST);
         ELSE (* Instruction is SAR or SHR *)
-            CF ← LSB(DEST);
+            CF ← LSB(tempDEST);
     FI;
     IF instruction is SAL or SHL
-        THEN 
-            DEST ← DEST ∗ 2;
-        ELSE 
+        THEN
+            tempDEST ← tempDEST ∗ 2;
+        ELSE
             IF instruction is SAR
-                THEN 
-                    DEST ← DEST / 2; (* Signed divide, rounding toward negative infinity *)
+                THEN
+                    tempDEST ← tempDEST / 2; (* Signed divide, rounding toward negative infinity *)
                 ELSE (* Instruction is SHR *)
-                    DEST ← DEST / 2 ; (* Unsigned divide *)
+                    tempDEST ← tempDEST / 2 ; (* Unsigned divide *)
             FI;
     FI;
     tempCOUNT ← tempCOUNT – 1;
@@ -613,14 +533,16 @@ OD;
 IF (COUNT and countMASK) = 1
     THEN
         IF instruction is SAL or SHL
-            THEN 
-                OF ← MSB(DEST) XOR CF;
-            ELSE 
+```
+```java
+            THEN
+                OF ← MSB(tempDEST) XOR CF;
+            ELSE
                 IF instruction is SAR
-                    THEN 
+                    THEN
                         OF ← 0;
                     ELSE (* Instruction is SHR *)
-                        OF ← MSB(tempDEST);
+                        OF ← MSB(origDEST);
                 FI;
         FI;
     ELSE IF (COUNT AND countMASK) = 0
@@ -630,8 +552,10 @@ IF (COUNT and countMASK) = 1
             OF ← undefined;
     FI;
 FI;
+DEST ← tempDEST;
 ```
 ### Flags Affected
+
 The CF flag contains the value of the last bit shifted out of the destination operand; it is undefined for SHL and SHR
 instructions where the count is greater than or equal to the size (in bits) of the destination operand. The OF flag is
 affected only for 1-bit shifts (see “Description” above); otherwise, it is undefined. The SF, ZF, and PF flags are set
@@ -663,6 +587,7 @@ If a memory operand effective address is outside the SS segment limit.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -693,5 +618,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

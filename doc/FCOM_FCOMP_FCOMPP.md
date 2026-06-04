@@ -1,4 +1,4 @@
-<b>FCOM / FCOMP / FCOMPP</b> — Compare Floating Point Values
+<b>FCOM / FCOMP / FCOMPP</b> — Compare Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -74,12 +74,13 @@
 
 
 ### Description
+
 Compares the contents of register ST(0) and source value and sets condition code flags C0, C2, and C3 in the FPU
 status word according to the results (see the table below). The source operand can be a data register or a memory
 location. If no source operand is given, the value in ST(0) is compared with the value in ST(1). The sign of zero is
 ignored, so that –0.0 is equal to +0.0.
 
-Table 3-21.  FCOM/FCOMP/FCOMPP Results
+Table 3-23.  FCOM/FCOMP/FCOMPP Results
 <table>
 	<tr>
 		<td><b>Condition</b></td>
@@ -117,8 +118,7 @@ Table 3-21.  FCOM/FCOMP/FCOMPP Results
 
 This instruction checks the class of the numbers being compared (see “FXAM—Examine Floating-Point” in this
 chapter). If either operand is a NaN or is in an unsupported format, an invalid-arithmetic-operand exception (\#IA)
-is raised and, if the exception is masked, the condition flags are set to “unordered.” If the invalid-arithmetic-
-operand exception is unmasked, the condition code flags are not set.
+is raised and, if the exception is masked, the condition flags are set to “unordered.” If the invalid-arithmetic-operand exception is unmasked, the condition code flags are not set.
 
 The FCOMP instruction pops the register stack following the comparison operation and the FCOMPP instruction
 pops the register stack twice following the comparison operation. To pop the register stack, the processor marks
@@ -144,24 +144,25 @@ CASE (relation of operands) OF
                     C3, C2, C0 ← 100;
 ESAC;
 IF ST(0) or SRC = NaN or unsupported format
-    THEN 
+    THEN
         #IA
         IF FPUControlWord.IM = 1
-            THEN 
+            THEN
                 C3, C2, C0 ← 111;
         FI;
 FI;
-IF Instruction = FCOMP 
-    THEN 
+IF Instruction = FCOMP
+    THEN
         PopRegisterStack;
 FI;
-IF Instruction = FCOMPP 
-    THEN 
+IF Instruction = FCOMPP
+    THEN
         PopRegisterStack;
         PopRegisterStack;
 FI;
 ```
 ### FPU Flags Affected
+
 C1
 Set to 0.
 C0, C2, C3
@@ -206,6 +207,7 @@ CR0.EM[bit 2] or CR0.TS[bit 3] = 1.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS(0)
@@ -242,5 +244,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

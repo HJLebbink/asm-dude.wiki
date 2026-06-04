@@ -18,10 +18,11 @@
 
 
 ### Description
+
 Clears the sign bit of ST(0) to create the absolute value of the operand. The following table shows the results
 obtained when creating the absolute value of various classes of numbers.
 
-Table 3-17.  Results Obtained from FABS
+Table 3-19.  Results Obtained from FABS
 <table>
 	<tr>
 		<td><b>ST(0) SRC</b></td>
@@ -102,5 +103,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

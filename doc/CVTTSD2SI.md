@@ -1,4 +1,4 @@
-<b>CVTTSD2SI</b> — Convert with Truncation Scalar Double-Precision Floating-Point Value to Signed
+<b>CVTTSD2SI</b> — Convert with Truncation Scalar Double Precision Floating-Point Value to Signed
 Integer
 <table>
 	<tr>
@@ -13,50 +13,49 @@ Integer
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE2</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
-		<td>F2 REX.W 0F 2C /r CVTTSD2SI r64, xmm1/m64</td>
+		<td>F2 REX.W 0F 2C /r CVTTSD2SI r64, xmm1/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/N.E.</td>
 		<td>SSE2</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
-		<td>VEX.LIG.F2.0F.W0 2C /r 1 VCVTTSD2SI r32, xmm1/m64</td>
+		<td>VEX.LIG.F2.0F.W0 2C /r VCVTTSD2SI r32, xmm1/m64<sup>1</sup></td>
 		<td>A</td>
-		<td>V/V</td>
+		<td>V/V<sup>2</sup></td>
 		<td>AVX</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
-		<td>VEX.LIG.F2.0F.W1 2C /r 1 VCVTTSD2SI r64, xmm1/m64</td>
-		<td>B</td>
-		<td>V/N.E.2</td>
+		<td>VEX.LIG.F2.0F.W1 2C /r VCVTTSD2SI r64, xmm1/m64<sup>1</sup></td>
+		<td>BV/N.E.</td>
+		<td>2</td>
 		<td>AVX</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 	<tr>
-		<td>EVEX.LIG.F2.0F.W0 2C /r VCVTTSD2SI r32, xmm1/m64{sae}</td>
+		<td>EVEX.LLIG.F2.0F.W0 2C /r VCVTTSD2SI r32, xmm1/m64{sae}</td>
 		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
+		<td>V/V<sup>2</sup></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed doubleword integer in r32 using truncation.</td>
 	</tr>
 	<tr>
-		<td>EVEX.LIG.F2.0F.W1 2C /r VCVTTSD2SI r64, xmm1/m64{sae}</td>
-		<td>B</td>
-		<td>V/N.E.2</td>
-		<td>AVX512F</td>
-		<td>Convert one double-precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
+		<td>EVEX.LLIG.F2.0F.W1 2C /r VCVTTSD2SI r64, xmm1/m64{sae}</td>
+		<td>BV/N.E.</td>
+		<td>2</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert one double precision floating-point value from xmm1/m64 to one signed quadword integer in r64 using truncation.</td>
 	</tr>
 </table>
 
 NOTES:
-1. Software should ensure VCVTTSD2SI is encoded with VEX.L=0. Encoding VCVTTSD2SI with VEX.L=1 may
-encounter unpredictable behavior across different processor generations.
-2. For this specific instruction, VEX.W/EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 ver-
-sion is used.
+1. Software should ensure VCVTTSD2SI is encoded with VEX.L=0. Encoding VCVTTSD2SI with VEX.L=1 may encounter unpredictable
+behavior across different processor generations.
+2. For this specific instruction, VEX.W/EVEX.W in non-64 bit is ignored; the instructions behaves as if the W0 version is used.
 
 ### Instruction Operand Encoding
 <table>
@@ -70,40 +69,39 @@ sion is used.
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Tuple1 Fixed</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Converts a double-precision floating-point value in the source operand (the second operand) to a signed double-
-word integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand).
+
+Converts a double precision floating-point value in the source operand (the second operand) to a signed doubleword integer (or signed quadword integer if operand size is 64 bits) in the destination operand (the first operand).
 The source operand can be an XMM register or a 64-bit memory location. The destination operand is a general
-purpose register. When the source operand is an XMM register, the double-precision floating-point value is
+purpose register. When the source operand is an XMM register, the double precision floating-point value is
 contained in the low quadword of the register.
 
-When a conversion is inexact, the value returned is rounded according to the rounding control bits in the MXCSR
-register.
+When a conversion is inexact, a truncated (round toward zero) result is returned.
 
 If a converted result exceeds the range limits of signed doubleword integer (in non-64-bit modes or 64-bit mode
 with REX.W/VEX.W/EVEX.W=0), the floating-point invalid exception is raised, and if this exception is masked, the
-indefinite integer value (80000000H) is returned.
+indefinite integer value 80000000H is returned.
 
 If a converted result exceeds the range limits of signed quadword integer (in 64-bit mode and
 REX.W/VEX.W/EVEX.W = 1), the floating-point invalid exception is raised, and if this exception is masked, the
-indefinite integer value (80000000_00000000H) is returned.
+indefinite integer value 80000000_00000000H is returned.
 
 Legacy SSE instructions: In 64-bit mode, Use of the REX.W prefix promotes the instruction to 64-bit operation. See
 the summary chart at the beginning of this section for encoding data and limits.
@@ -117,7 +115,8 @@ encounter unpredictable behavior across different processor generations.
 ### Operation
 
 
-#### (V)CVTTSD2SI (All versions)
+#### (V)CVTTSD2SI (All Versions)
+
 ```java
 IF 64-Bit Mode and OperandSize = 64
 THEN
@@ -137,15 +136,12 @@ CVTTSD2SI __int64 _mm_cvttsd_si64( __m128d a);
 ```
 ### SIMD Floating-Point Exceptions
 
-Invalid, Precision
+Invalid, Precision.
 
 ### Other Exceptions
 
-VEX-encoded instructions, see Exceptions Type 3; additionally
 <p>#UD
 If VEX.vvvv != 1111B.
-EVEX-encoded instructions, see Exceptions Type E3NF.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

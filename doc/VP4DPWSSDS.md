@@ -1,6 +1,7 @@
-<b>VP4DPWSSDS</b> —  Dot Product of Signed Words with Dword Accumulation and Saturation
+INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+<b>VP4DPWSSDS</b> — Dot Product of Signed Words with Dword Accumulation and Saturation
 
-(4-iterations)
+(4-Iterations)
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -10,9 +11,9 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.F2.0F38.W0 53 /r VP4DPWSSDS zmm1{k1}{z}, zmm2+3, m128</td>
-		<td>A</td>
-		<td>V/V</td>
+		<td>EVEX.512.F2.0F38.W0 53 /r VP4DPWSSDS zmm1{k1}{z}, zmm2+3, m128</td>
+		<td>AV/V</td>
+		<td></td>
 		<td>AVX512_4VNNIW</td>
 		<td>Multiply signed words from source register block indicated by zmm2 by signed words from m128 and accumulate the resulting dword results with signed saturation in zmm1.</td>
 	</tr>
@@ -22,15 +23,26 @@
 ### Instruction Operand Encoding
 <table>
 	<tr>
-		<td><b>Op/En Tuple Operand 1 Operand 2 Operand 3 Operand 4</b></td>
+		<td><b>Op/En</b></td>
+		<td><b>Tuple</b></td>
+		<td><b>Operand 1</b></td>
+		<td><b>Operand 2</b></td>
+		<td><b>Operand 3</b></td>
+		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A Tuple1_4X ModRM:reg (r, w) EVEX.vvvv (r) ModRM:r/m (r) NA</td>
+		<td>A</td>
+		<td>Tuple1_4X</td>
+		<td>ModRM:reg (r, w)</td>
+		<td>EVEX.vvvv (r)</td>
+		<td>ModRM:r/m (r)</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 This instruction computes 4 sequential register source-block dot-products of two signed word operands with
 doubleword accumulation and signed saturation. The memory operand is sequentially selected in each of the four
 steps.
@@ -48,7 +60,10 @@ portion of this instruction.
 
 ```java
 src_reg_id is the 5 bit index of the vector register specified in the instruction as the src1 register.
-VP4DPWSSDS dest, src1, src2
+```
+#### VP4DPWSSDS dest, src1, src2
+
+```java
 (KL,VL) = (16,512)
 N ← 4
 ORIGDEST ← DEST
@@ -66,6 +81,9 @@ FOR i ← 0 to KL-1:
         DEST.dword[i] ← ORIGDEST.dword[i]
 DEST[MAX_VL-1:VL] ← 0
 ```
+```java
+                            INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
+```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VP4DPWSSDS __m512i _mm512_4dpwssds_epi32(__m512i, __m512ix4, __m128i *);
@@ -73,16 +91,16 @@ VP4DPWSSDS __m512i _mm512_mask_4dpwssds_epi32(__m512i, __mmask16, __m512ix4, __m
 VP4DPWSSDS __m512i _mm512_maskz_4dpwssds_epi32(__mmask16, __m512i, __m512ix4, __m128i *);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Type E4; additionally
+See Type E4; additionally:
 <p>#UD
 If the EVEX broadcast bit is set to 1.
 <p>#UD
 If the MODRM.mod = 0b11.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

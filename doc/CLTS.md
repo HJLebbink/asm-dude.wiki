@@ -30,28 +30,28 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Clears the task-switched (TS) flag in the CR0 register. This instruction is intended for use in operating-system
-procedures. It is a privileged instruction that can only be executed at a CPL of 0. It is allowed to be executed in real-
-address mode to allow initialization for protected mode.
+procedures. It is a privileged instruction that can only be executed at a CPL of 0. It is allowed to be executed in real-address mode to allow initialization for protected mode.
 
 The processor sets the TS flag every time a task switch occurs. The flag is used to synchronize the saving of FPU
 context in multitasking applications. See the description of the TS flag in the section titled “Control Registers” in
-Chapter 2 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for more information
+®
+Chapter 2 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A, for more information
 about this flag.
 
 CLTS operation is the same in non-64-bit modes and 64-bit mode.
-
-See Chapter 25, “VMX Non-Root Operation,” of the Intel® 64 and IA-32 Architectures Software Developer’s
-Manual, Volume 3C, for more information about the behavior of this instruction in VMX non-root operation.
+®
+See Chapter 27, “Virtual Machine Control Structures,” of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in VMX non-root operation.
 
 ### Operation
 
@@ -93,5 +93,4 @@ If the CPL is greater than 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

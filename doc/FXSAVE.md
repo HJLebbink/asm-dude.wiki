@@ -36,16 +36,16 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Saves the current state of the x87 FPU, MMX technology, XMM, and MXCSR registers to a 512-byte memory location
- specified in the destination operand. The content layout of the 512 byte region depends on whether the
+
+Saves the current state of the x87 FPU, MMX technology, XMM, and MXCSR registers to a 512-byte memory location specified in the destination operand. The content layout of the 512 byte region depends on whether the
 processor is operating in non-64-bit operating modes or 64-bit sub-mode of IA-32e mode.
 
 Bytes 464:511 are available to software use. The processor does not write to bytes 464:511 of an FXSAVE area.
@@ -54,10 +54,9 @@ The operation of FXSAVE in non-64-bit modes is described first.
 
 Non-64-Bit Mode Operation
 
-Table 3-43 shows the layout of the state information in memory when the processor is operating in legacy modes.
+Table 3-45 shows the layout of the state information in memory when the processor is operating in legacy modes.
 
-Table 3-43.  Non-64-bit-Mode Layout of FXSAVE and FXRSTOR
-Memory Region
+Table 3-45.  Non-64-Bit-Mode Layout of FXSAVE and FXRSTOR Memory Region
 <table>
 	<tr>
 		<td colspan=2><b>MXCSR_MASK</b></td>
@@ -127,8 +126,7 @@ Memory Region
 	</tr>
 </table>
 
-Table 3-43.  Non-64-bit-Mode Layout of FXSAVE and FXRSTOR
-Memory Region (Contd.)
+Table 3-45.  Non-64-Bit-Mode Layout of FXSAVE and FXRSTOR Memory Region (Contd.)
 <table>
 	<tr>
 		<td colspan=10><b>Reserved</b></td>
@@ -179,21 +177,21 @@ The FXSAVE instruction is used when an operating system needs to perform a conte
 handler needs to save and examine the current state of the x87 FPU, MMX technology, and/or XMM and MXCSR
 registers.
 
-The fields in Table 3-43 are defined in Table 3-44.
+The fields in Table 3-45 are defined in Table 3-46.
 
-Table 3-44.  Field Definitions
+Table 3-46.  Field Definitions
 <table>
 	<tr>
 		<td><b>Field</b></td>
-		<td><b>Definition</b></td>
+		<td><b>Definition ®</b></td>
 	</tr>
 	<tr>
 		<td>FCW</td>
-		<td>x87 FPU Control Word (16 bits). See Figure 8-6 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU control word.</td>
+		<td>® x87 FPU Control Word (16 bits). See Figure 8-6 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU control word. ®</td>
 	</tr>
 	<tr>
 		<td>FSW</td>
-		<td>x87 FPU Status Word (16 bits). See Figure 8-4 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU status word.</td>
+		<td>® x87 FPU Status Word (16 bits). See Figure 8-4 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU status word.</td>
 	</tr>
 	<tr>
 		<td>Abridged FTW</td>
@@ -201,39 +199,39 @@ Table 3-44.  Field Definitions
 	</tr>
 	<tr>
 		<td>FOP</td>
-		<td>x87 FPU Opcode (16 bits). The lower 11 bits of this field contain the opcode, upper 5 bits are reserved. See Figure 8-8 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU opcode field.</td>
+		<td>x87 FPU Opcode (16 bits). The lower 11 bits of this field contain the opcode, upper 5 bits are reserved. ® See Figure 8-8 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the x87 FPU opcode field.</td>
 	</tr>
 	<tr>
 		<td>FIP</td>
-		<td>x87 FPU Instruction Pointer Offset (64 bits). The contents of this field differ depending on the current addressing mode (32-bit, 16-bit, or 64-bit) of the processor when the FXSAVE instruction was executed: 32-bit mode — 32-bit IP offset. 16-bit mode — low 16 bits are IP offset; high 16 bits are reserved. 64-bit mode with REX.W — 64-bit IP offset. 64-bit mode without REX.W — 32-bit IP offset. See “x87 FPU Instruction and Operand (Data) Pointers” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the x87 FPU instruction pointer.</td>
+		<td>x87 FPU Instruction Pointer Offset (64 bits). The contents of this field differ depending on the current addressing mode (32-bit, 16-bit, or 64-bit) of the processor when the FXSAVE instruction was executed: 32-bit mode — 32-bit IP offset. 16-bit mode — low 16 bits are IP offset; high 16 bits are reserved. 64-bit mode with REX.W — 64-bit IP offset. 64-bit mode without REX.W — 32-bit IP offset. ® See “x87 FPU Instruction and Operand (Data) Pointers” in Chapter 8 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the x87 FPU instruction pointer.</td>
+	</tr>
+	<tr>
+		<td>FCS</td>
+		<td>x87 FPU Instruction Pointer Selector (16 bits). If CPUID.07H.00H:EBX[13] = 1, the processor deprecates FCS and FDS, and this field is saved as 0000H.</td>
 	</tr>
 </table>
 
-Table 3-44.  Field Definitions  (Contd.)
+Table 3-46. Field Definitions  (Contd.)
 <table>
 	<tr>
 		<td><b>Field</b></td>
 		<td><b>Definition</b></td>
 	</tr>
 	<tr>
-		<td>FCS</td>
-		<td>x87 FPU Instruction Pointer Selector (16 bits). If CPUID.(EAX=07H,ECX=0H):EBX[bit 13] = 1, the processor deprecates FCS and FDS, and this field is saved as 0000H.</td>
-	</tr>
-	<tr>
 		<td>FDP</td>
-		<td>x87 FPU Instruction Operand (Data) Pointer Offset (64 bits). The contents of this field differ depending on the current addressing mode (32-bit, 16-bit, or 64-bit) of the processor when the FXSAVE instruction was executed: 32-bit mode — 32-bit DP offset. 16-bit mode — low 16 bits are DP offset; high 16 bits are reserved. 64-bit mode with REX.W — 64-bit DP offset. 64-bit mode without REX.W — 32-bit DP offset. See “x87 FPU Instruction and Operand (Data) Pointers” in Chapter 8 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the x87 FPU operand pointer.</td>
+		<td>x87 FPU Instruction Operand (Data) Pointer Offset (64 bits). The contents of this field differ depending on the current addressing mode (32-bit, 16-bit, or 64-bit) of the processor when the FXSAVE instruction was executed: 32-bit mode — 32-bit DP offset. 16-bit mode — low 16 bits are DP offset; high 16 bits are reserved. 64-bit mode with REX.W — 64-bit DP offset. 64-bit mode without REX.W — 32-bit DP offset. ® See “x87 FPU Instruction and Operand (Data) Pointers” in Chapter 8 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the x87 FPU operand pointer.</td>
 	</tr>
 	<tr>
 		<td>FDS</td>
-		<td>x87 FPU Instruction Operand (Data) Pointer Selector (16 bits). If CPUID.(EAX=07H,ECX=0H):EBX[bit 13] = 1, the processor deprecates FCS and FDS, and this field is saved as 0000H.</td>
+		<td>x87 FPU Instruction Operand (Data) Pointer Selector (16 bits). If CPUID.07H.00H:EBX[13] = 1, the processor deprecates FCS and FDS, and this field is saved as 0000H. ®</td>
 	</tr>
 	<tr>
 		<td>MXCSR</td>
-		<td>MXCSR Register State (32 bits). See Figure 10-3 in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the MXCSR register. If the OSFXSR bit in control register CR4 is not set, the FXSAVE instruction may not save this register. This behavior is implementation dependent.</td>
+		<td>® MXCSR Register State (32 bits). See Figure 10-3 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for the layout of the MXCSR register. If the OSFXSR bit in control register CR4 is not set, the FXSAVE instruction may not save this register. This behavior is implementation dependent.</td>
 	</tr>
 	<tr>
 		<td>MXCSR_ MASK</td>
-		<td>MXCSR_MASK (32 bits). This mask can be used to adjust values written to the MXCSR register, ensuring that reserved bits are set to 0. Set the mask bits and flags in MXCSR to the mode of operation desired for SSE and SSE2 SIMD floating-point instructions. See “Guidelines for Writing to the MXCSR Register” in Chapter 11 of the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for instructions for how to determine and use the MXCSR_MASK value.</td>
+		<td>MXCSR_MASK (32 bits). This mask can be used to adjust values written to the MXCSR register, ensuring that reserved bits are set to 0. Set the mask bits and flags in MXCSR to the mode of operation desired for SSE and SSE2 SIMD floating-point instructions. See “Guidelines for Writing to the ® MXCSR Register” in Chapter 11 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for instructions for how to determine and use the MXCSR_MASK value.</td>
 	</tr>
 	<tr>
 		<td>ST0/MM0 through ST7/MM7</td>
@@ -252,19 +250,15 @@ valid or 0 for empty) is saved for each tag. For example, assume that the tag wo
 
 R7 R6 R5 R4 R3 R2 R1 R0
 11 xx xx xx 11 11 11 11
+
 Here, 11B indicates empty stack elements and “xx” indicates valid (00B), zero (01B), or special (10B).
 
 For this example, the FXSAVE instruction saves only the following 8 bits of information:
 
 R7 R6 R5 R4 R3 R2 R1 R0
-0
-1
-1
-1
-0
-0
-0
-0
+011100
+00
+
 Here, a 1 is saved for any valid, zero, or special tag, and a 0 is saved for any empty tag.
 
 The operation of the FXSAVE instruction differs from that of the FSAVE instruction, the as follows:
@@ -272,8 +266,7 @@ The operation of the FXSAVE instruction differs from that of the FSAVE instructi
  * FXSAVE instruction does not check for pending unmasked floating-point exceptions. (The FXSAVE operation in
 this regard is similar to the operation of the FNSAVE instruction).
 
- *  After the FXSAVE instruction has saved the state of the x87 FPU, MMX technology, XMM, and MXCSR registers,
-
+ * After the FXSAVE instruction has saved the state of the x87 FPU, MMX technology, XMM, and MXCSR registers,
 the processor retains the contents of the registers. Because of this behavior, the FXSAVE instruction cannot be
 used by an application program to pass a “clean” x87 FPU state to a procedure, since it retains the current
 state. To clean the x87 FPU state, an application must explicitly execute an FINIT instruction after an FXSAVE
@@ -286,10 +279,10 @@ the addressing mode and operating mode. Because of the different image formats, 
 with the FXSAVE instruction cannot be restored correctly with the FRSTOR instruction, and likewise the state
 saved with the FSAVE instruction cannot be restored correctly with the FXRSTOR instruction.
 
-The FSAVE format for FTW can be recreated from the FTW valid bits and the stored 80-bit FP data (assuming the
-stored data was not the contents of MMX technology registers) using Table 3-45.
+The FSAVE format for FTW can be recreated from the FTW valid bits and the stored 80-bit floating-point data
+(assuming the stored data was not the contents of MMX technology registers) using Table 3-47.
 
-Table 3-45.  Recreating FSAVE Format
+Table 3-47. Recreating FSAVE Format
 <table>
 	<tr>
 		<td><b>Exponent all 1’s</b></td>
@@ -300,57 +293,57 @@ Table 3-45.  Recreating FSAVE Format
 		<td><b>x87 FTW</b></td>
 	</tr>
 	<tr>
-		<td>0 0</td>
-		<td>0 0</td>
-		<td>0 0</td>
+		<td>000 000</td>
+		<td></td>
+		<td></td>
 		<td>0x 1x</td>
 		<td>1 1</td>
-		<td>Special Valid 10 00</td>
+		<td>Special Valid<sup>10</sup><sup>00</sup></td>
 	</tr>
 	<tr>
-		<td>0 0</td>
-		<td>0 0</td>
-		<td>1 1</td>
+		<td>001 001</td>
+		<td></td>
+		<td></td>
 		<td>00 10</td>
 		<td>1 1</td>
-		<td>Special Valid 10 00</td>
+		<td>Special Valid<sup>10</sup><sup>00</sup></td>
 	</tr>
 	<tr>
-		<td>0 0</td>
-		<td>1 1</td>
-		<td>0 0</td>
+		<td>010 010</td>
+		<td></td>
+		<td></td>
 		<td>0x 1x</td>
 		<td>1 1</td>
-		<td>Special Special 10 10</td>
+		<td>Special Special<sup>10</sup></td>
 	</tr>
 	<tr>
-		<td>0 0</td>
-		<td>1 1</td>
-		<td>1 1</td>
+		<td>011 011</td>
+		<td></td>
+		<td></td>
 		<td>00 10</td>
 		<td>1 1</td>
-		<td>Zero Special 01 10</td>
+		<td>Zero Special<sup>01</sup><sup>10</sup></td>
 	</tr>
 	<tr>
-		<td>1 1</td>
-		<td>0 0</td>
-		<td>0 0</td>
+		<td>100 100</td>
+		<td></td>
+		<td></td>
 		<td>1x 1x</td>
 		<td>1 1</td>
-		<td>Special Special 10 10</td>
+		<td>Special Special<sup>10</sup></td>
 	</tr>
 	<tr>
-		<td>1 1</td>
-		<td>0 0</td>
-		<td>1 1</td>
+		<td>101 101</td>
+		<td></td>
+		<td></td>
 		<td>00 10</td>
 		<td>1 1</td>
-		<td>Special Special 10 10</td>
+		<td>Special Special<sup>10</sup></td>
 	</tr>
 	<tr>
 		<td colspan=4>For all legal combinations above.</td>
 		<td>0</td>
-		<td>Empty 11</td>
+		<td>Empty<sup>11</sup></td>
 	</tr>
 </table>
 
@@ -358,17 +351,15 @@ The J-bit is defined to be the 1-bit binary integer to the left of the decimal p
 defined to be the most significant bit of the fractional portion of the significand (i.e., the bit immediately to the right
 of the decimal place).
 
-When the M-bit is the most significant bit of the fractional portion of the significand, it must be 0 if the fraction is all
-0’s.
+When the M-bit is the most significant bit of the fractional portion of the significand, it must be 0 if the fraction is
+all 0’s.
 
-IA-32e Mode Operation
 In compatibility sub-mode of IA-32e mode, legacy SSE registers, XMM0 through XMM7, are saved according to the
 legacy FXSAVE map. In 64-bit mode, all of the SSE registers, XMM0 through XMM15, are saved. Additionally, there
 are two different layouts of the FXSAVE map in 64-bit mode, corresponding to FXSAVE64 (which requires
-REX.W=1) and FXSAVE (REX.W=0). In the FXSAVE64 map (Table 3-46), the FPU IP and FPU DP pointers are 64-bit
-wide. In the FXSAVE map for 64-bit mode (Table 3-47), the FPU IP and FPU DP pointers are 32-bits.
-Table 3-46.  Layout of the 64-bit-mode FXSAVE64 Map
-(requires REX.W = 1)
+REX.W=1) and FXSAVE (REX.W=0). In the FXSAVE64 map (Table 3-48), the FPU IP and FPU DP pointers are 64-bit
+wide. In the FXSAVE map for 64-bit mode (Table 3-49), the FPU IP and FPU DP pointers are 32-bits.
+Table 3-48.  Layout of the 64-Bit Mode FXSAVE64 Map (Requires REX.W = 1)
 <table>
 	<tr>
 		<td colspan=2><b>MXCSR_MASK</b></td>
@@ -475,7 +466,7 @@ Table 3-46.  Layout of the 64-bit-mode FXSAVE64 Map
 	</tr>
 </table>
 
-Table 3-47.  Layout of the 64-bit-mode FXSAVE Map (REX.W = 0)
+Table 3-49.  Layout of the 64-Bit Mode FXSAVE Map (REX.W = 0)
 <table>
 	<tr>
 	</tr>
@@ -604,6 +595,7 @@ IF 64-Bit Mode
 FI;
 ```
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 For an illegal memory operand effective address in the CS, DS, ES, FS or GS segments.
 If a memory operand is not aligned on a 16-byte boundary, regardless of segment. (See the
@@ -616,18 +608,16 @@ For a page fault.
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
 <p>#UD
-If CPUID.01H:EDX.FXSR[bit 24] = 0.
+If CPUID.01H:EDX.FXSR[24] = 0.
 <p>#UD
 If the LOCK prefix is used.
 <p>#AC
-If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
+If this exception is disabled a general protection exception (\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
+exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
-check may also vary with implementation. For instance, for a given implementation, an align-
-ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
-tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
+check may also vary with implementation. For instance, for a given implementation, an alignment check exception might be signaled for a 2-byte misalignment, whereas a general protec-tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
 ### Real-Address Mode Exceptions
@@ -639,7 +629,7 @@ If any part of the operand lies outside the effective address space from 0 to FF
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
 <p>#UD
-If CPUID.01H:EDX.FXSR[bit 24] = 0.
+If CPUID.01H:EDX.FXSR[24] = 0.
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
@@ -657,6 +647,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#SS(0)
 If a memory address referencing the SS segment is in a non-canonical form.
 <p>#GP(0)
@@ -668,24 +659,22 @@ For a page fault.
 If CR0.TS[bit 3] = 1.
 If CR0.EM[bit 2] = 1.
 <p>#UD
-If CPUID.01H:EDX.FXSR[bit 24] = 0.
+If CPUID.01H:EDX.FXSR[24] = 0.
 If the LOCK prefix is used.
 <p>#AC
-If this exception is disabled a general protection exception (<p>#GP) is signaled if the memory
+If this exception is disabled a general protection exception (\#GP) is signaled if the memory
 operand is not aligned on a 16-byte boundary, as described above. If the alignment check
-exception (<p>#AC) is enabled (and the CPL is 3), signaling of <p>#AC is not guaranteed and may
+exception (\#AC) is enabled (and the CPL is 3), signaling of \#AC is not guaranteed and may
 vary with implementation, as follows. In all implementations where <p>#AC is not signaled, a
 general protection exception is signaled in its place. In addition, the width of the alignment
-check may also vary with implementation. For instance, for a given implementation, an align-
-ment check exception might be signaled for a 2-byte misalignment, whereas a general protec-
-tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
+check may also vary with implementation. For instance, for a given implementation, an alignment check exception might be signaled for a 2-byte misalignment, whereas a general protec-tion exception might be signaled for all other misalignments (4-, 8-, or 16-byte
 misalignments).
 
 Implementation Note
-The order in which the processor signals general-protection (<p>#GP) and page-fault (<p>#PF) exceptions when they both
-occur on an instruction boundary is given in Table 5-2 in the Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 3B. This order vary for FXSAVE for different processor implementations.
+
+The order in which the processor signals general-protection (\#GP) and page-fault (\#PF) exceptions when they both
+®
+occur on an instruction boundary is given in Table 5-2 in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B. This order vary for FXSAVE for different processor implementations.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

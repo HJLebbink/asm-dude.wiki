@@ -1,4 +1,4 @@
-<b>XABORT</b> —  Transactional Abort
+<b>XABORT</b> — Transactional Abort
 <table>
 	<tr>
 		<td><b>Opcode/Instruction</b></td>
@@ -12,7 +12,7 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>RTM</td>
-		<td>Causes an RTM abort if in RTM execution</td>
+		<td>Causes an RTM abort if in RTM execution.</td>
 	</tr>
 </table>
 
@@ -27,16 +27,17 @@
 		<td><b>Operand4</b></td>
 	</tr>
 	<tr>
-		<td>A</td>
-		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>Aimm8</td>
+		<td></td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 XABORT forces an RTM abort. Following an RTM abort, the logical processor resumes execution at the fallback
 address computed through the outermost XBEGIN instruction. The EAX register is updated to reflect an XABORT
 instruction caused the abort, and the imm8 argument will be provided in bits 31:24 of EAX.
@@ -45,9 +46,10 @@ instruction caused the abort, and the imm8 argument will be provided in bits 31:
 
 
 #### XABORT
+
 ```java
 IF RTM_ACTIVE = 0
-    THEN 
+    THEN
         Treat as NOP;
     ELSE
         GOTO RTM_ABORT_PROCESSING;
@@ -57,34 +59,32 @@ RTM_ABORT_PROCESSING:
     Restore architectural register state;
     Discard memory updates performed in transaction;
     Update EAX with status and XABORT argument;
-    RTM_NEST_COUNT ← 0;
-    RTM_ACTIVE ← 0;
+    RTM_NEST_COUNT← 0;
+    RTM_ACTIVE← 0;
+    SUSLDTRK_ACTIVE ← 0;
     IF 64-bit Mode
         THEN
-            RIP ← fallbackRIP;
+            RIP← fallbackRIP;
         ELSE
             EIP ← fallbackEIP;
     FI;
 END
 ```
 ### Flags Affected
-
-None
+None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-XABORT:
-void _xabort( unsigned int);
+XABORT void _xabort( unsigned int);
 ```
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
-<p>#UD
-CPUID.(EAX=7, ECX=0):EBX.RTM[bit 11] = 0.
+
+<p>#UDCPUID.07H.00H:EBX.RTM[11] = 0.
 If LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,35 +1,35 @@
 <b>PADDB / PADDW / PADDD / PADDQ</b> — Add Packed Integers
 <table>
 	<tr>
-		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Opcode/ Instruction<sup>1</sup></b></td>
 		<td><b>Op / En</b></td>
 		<td><b>64/32 bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>NP 0F FC /r1 PADDB mm, mm/m64</td>
+		<td>NP 0F FC /r PADDB mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Add packed byte integers from mm/m64 and mm.</td>
 	</tr>
 	<tr>
-		<td>NP 0F FD /r1 PADDW mm, mm/m64</td>
+		<td>NP 0F FD /r PADDW mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Add packed word integers from mm/m64 and mm.</td>
 	</tr>
 	<tr>
-		<td>NP 0F FE /r1 PADDD mm, mm/m64</td>
+		<td>NP 0F FE /r PADDD mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
 		<td>Add packed doubleword integers from mm/m64 and mm.</td>
 	</tr>
 	<tr>
-		<td>NP 0F D4 /r1 PADDQ mm, mm/m64</td>
+		<td>NP 0F D4 /r PADDQ mm, mm/m64<sup>1</sup></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>MMX</td>
@@ -64,148 +64,162 @@
 		<td>Add packed quadword integers from xmm2/m128 and xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG FC /r VPADDB xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG FC /r VPADDB xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed byte integers from xmm2, and xmm3/m128 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG FD /r VPADDW xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG FD /r VPADDW xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed word integers from xmm2, xmm3/m128 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG FE /r VPADDD xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG FE /r VPADDD xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed doubleword integers from xmm2, xmm3/m128 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F.WIG D4 /r VPADDQ xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F.WIG D4 /r VPADDQ xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
 		<td>Add packed quadword integers from xmm2, xmm3/m128 and store in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG FC /r VPADDB ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG FC /r VPADDB ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed byte integers from ymm2, and ymm3/m256 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG FD /r VPADDW ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG FD /r VPADDW ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed word integers from ymm2, ymm3/m256 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG FE /r VPADDD ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG FE /r VPADDD ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed doubleword integers from ymm2, ymm3/m256 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F.WIG D4 /r VPADDQ ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F.WIG D4 /r VPADDQ ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Add packed quadword integers from ymm2, ymm3/m256 and store in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG FC /r VPADDB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F.WIG FC /r VPADDB xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Add packed byte integers from xmm2, and xmm3/m128 and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.WIG FD /r VPADDW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F.WIG FD /r VPADDW xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Add packed word integers from xmm2, and xmm3/m128 and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W0 FE /r VPADDD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F.W0 FE /r VPADDD xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Add packed doubleword integers from xmm2, and xmm3/m128/m32bcst and store in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F.W1 D4 /r VPADDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F.W1 D4 /r VPADDQ xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Add packed quadword integers from xmm2, and xmm3/m128/m64bcst and store in xmm1 using writemask k1.</td>
 	</tr>
+</table>
+
+<table>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG FC /r VPADDB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
+	<tr>
+		<td>EVEX.256.66.0F.WIG FC /r VPADDB ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Add packed byte integers from ymm2, and ymm3/m256 and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.WIG FD /r VPADDW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F.WIG FD /r VPADDW ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Add packed word integers from ymm2, and ymm3/m256 and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W0 FE /r VPADDD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F.W0 FE /r VPADDD ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Add packed doubleword integers from ymm2, ymm3/m256/m32bcst and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F.W1 D4 /r VPADDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F.W1 D4 /r VPADDQ ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Add packed quadword integers from ymm2, ymm3/m256/m64bcst and store in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG FC /r VPADDB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F.WIG FC /r VPADDB zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Add packed byte integers from zmm2, and zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.WIG FD /r VPADDW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F.WIG FD /r VPADDW zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512BW </td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Add packed word integers from zmm2, and zmm3/m512 and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W0 FE /r VPADDD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>EVEX.512.66.0F.W0 FE /r VPADDD zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Add packed doubleword integers from zmm2, zmm3/m512/m32bcst and store in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F.W1 D4 /r VPADDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F.W1 D4 /r VPADDQ zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Add packed quadword integers from zmm2, zmm3/m512/m64bcst and store in zmm1 using writemask k1.</td>
 	</tr>
 </table>
-NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specification” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A and Section 22.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3A.
 
+NOTES:
+®
+1. See note in Section 2.5, “Intel® AVX and Intel® SSE Instruction Exception Classification,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 2A, and Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX
+®
+Registers,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
 ### Instruction Operand Encoding
 <table>
@@ -219,27 +233,27 @@ NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specific
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>C</td>
-		<td>Full Mem</td>
+		<td>CFull Mem</td>
+		<td></td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
@@ -247,15 +261,17 @@ NOTES: 1. See note in Section 2.4, “AVX and SSE Instruction Exception Specific
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs a SIMD add of the packed integers from the source operand (second operand) and the destination
 operand (first operand), and stores the packed integer results in the destination operand. See Figure 9-4 in the
-Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an illustration of a SIMD operation.
+®
+Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for an illustration of a SIMD operation.
 Overflow is handled with wraparound, as described in the following paragraphs.
 
 The PADDB and VPADDB instructions add packed byte integers from the first source operand and second source
@@ -279,14 +295,12 @@ large to be represented in 64 bits (overflow), the result is wrapped around and 
 destination operand (that is, the carry is ignored).
 
 Note that the (V)PADDB, (V)PADDW, (V)PADDD and (V)PADDQ instructions can operate on either unsigned or
-signed (two's complement notation) packed integers; however, it does not set bits in the EFLAGS register to indi-
-cate overflow and/or a carry. To prevent undetected overflow conditions, software must control the ranges of
+signed (two's complement notation) packed integers; however, it does not set bits in the EFLAGS register to indicate overflow and/or a carry. To prevent undetected overflow conditions, software must control the ranges of
 values operated on.
 
 EVEX encoded VPADDD/Q: The first source operand is a ZMM/YMM/XMM register. The second source operand is a
 ZMM/YMM/XMM register, a 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a
-32/64-bit memory location. The destination operand is a ZMM/YMM/XMM register updated according to the
-writemask.
+32/64-bit memory location. The destination operand is a ZMM/YMM/XMM register updated according to the writemask.
 
 EVEX encoded VPADDB/W: The first source operand is a ZMM/YMM/XMM register. The second source operand is a
 ZMM/YMM/XMM register, a 512/256/128-bit memory location. The destination operand is a ZMM/YMM/XMM
@@ -307,114 +321,125 @@ upper bits (MAXVL-1:128) of the corresponding ZMM register destination are unmod
 ### Operation
 
 
-#### PADDB (with 64-bit operands)
+#### PADDB (With 64-bit Operands)
+
 ```java
-    DEST[7:0] ← DEST[7:0] + SRC[7:0]; 
+    DEST[7:0] ← DEST[7:0] + SRC[7:0];
     (* Repeat add operation for 2nd through 7th byte *)
     DEST[63:56] ← DEST[63:56] + SRC[63:56];
 ```
-#### PADDW (with 64-bit operands)
+#### PADDW (With 64-bit Operands)
+
 ```java
     DEST[15:0] ← DEST[15:0] + SRC[15:0];
     (* Repeat add operation for 2nd and 3th word *)
     DEST[63:48] ← DEST[63:48] + SRC[63:48];
 ```
-#### PADDD (with 64-bit operands)
+#### PADDD (With 64-bit Operands)
+
 ```java
     DEST[31:0] ← DEST[31:0] + SRC[31:0];
     DEST[63:32] ← DEST[63:32] + SRC[63:32];
 ```
-#### PADDQ (with 64-Bit operands)
+#### PADDQ (With 64-Bit Operands)
+
 ```java
     DEST[63:0] ← DEST[63:0] + SRC[63:0];
 ```
-#### PADDB (Legacy SSE instruction)
+
+#### PADDB (Legacy SSE Instruction)
+
 ```java
-    DEST[7:0]← DEST[7:0] + SRC[7:0]; 
+    DEST[7:0] ← DEST[7:0] + SRC[7:0];
     (* Repeat add operation for 2nd through 15th byte *)
-    DEST[127:120]← DEST[127:120] + SRC[127:120];
-    DEST[MAXVL-1:128] (Unmodified)
+    DEST[127:120] ← DEST[127:120] + SRC[127:120];
 ```
-#### PADDW (Legacy SSE instruction)
+#### PADDW (Legacy SSE Instruction)
+
 ```java
     DEST[15:0] ← DEST[15:0] + SRC[15:0];
     (* Repeat add operation for 2nd through 7th word *)
-    DEST[127:112]← DEST[127:112] + SRC[127:112];
-    DEST[MAXVL-1:128] (Unmodified)
+    DEST[127:112] ← DEST[127:112] + SRC[127:112];
 ```
-#### PADDD (Legacy SSE instruction)
+#### PADDD (Legacy SSE Instruction)
+
 ```java
-    DEST[31:0]← DEST[31:0]  + SRC[31:0];
+    DEST[31:0] ← DEST[31:0] + SRC[31:0];
     (* Repeat add operation for 2nd and 3th doubleword *)
-    DEST[127:96]← DEST[127:96] + SRC[127:96];
-    DEST[MAXVL-1:128] (Unmodified)
+    DEST[127:96] ← DEST[127:96] + SRC[127:96];
 ```
-#### PADDQ (Legacy SSE instruction)
+#### PADDQ (Legacy SSE Instruction)
+
 ```java
-    DEST[63:0]← DEST[63:0]  + SRC[63:0];
-    DEST[127:64]← DEST[127:64] + SRC[127:64];
-    DEST[MAXVL-1:128] (Unmodified)
+    DEST[63:0] ← DEST[63:0] + SRC[63:0];
+    DEST[127:64] ← DEST[127:64] + SRC[127:64];
 ```
-#### VPADDB (VEX.128 encoded instruction)
+#### VPADDB (VEX.128 Encoded Instruction)
+
 ```java
-    DEST[7:0]← SRC1[7:0] + SRC2[7:0]; 
+    DEST[7:0] ← SRC1[7:0] + SRC2[7:0];
     (* Repeat add operation for 2nd through 15th byte *)
-    DEST[127:120]← SRC1[127:120] + SRC2[127:120];
-    DEST[MAXVL-1:128] ← 0;
+    DEST[127:120] ← SRC1[127:120] + SRC2[127:120];
 ```
-#### VPADDW (VEX.128 encoded instruction)
+#### VPADDW (VEX.128 Encoded Instruction)
+
 ```java
     DEST[15:0] ← SRC1[15:0] + SRC2[15:0];
     (* Repeat add operation for 2nd through 7th word *)
-    DEST[127:112]← SRC1[127:112] + SRC2[127:112];
-    DEST[MAXVL-1:128] ← 0;
+    DEST[127:112] ← SRC1[127:112] + SRC2[127:112];
 ```
-#### VPADDD (VEX.128 encoded instruction)
+#### VPADDD (VEX.128 Encoded Instruction)
+
 ```java
-    DEST[31:0]← SRC1[31:0]  + SRC2[31:0];
+    DEST[31:0] ← SRC1[31:0] + SRC2[31:0];
     (* Repeat add operation for 2nd and 3th doubleword *)
     DEST[127:96] ← SRC1[127:96] + SRC2[127:96];
-    DEST[MAXVL-1:128] ← 0;
 ```
-#### VPADDQ (VEX.128 encoded instruction)
+#### VPADDQ (VEX.128 Encoded Instruction)
+
 ```java
-    DEST[63:0]← SRC1[63:0]  + SRC2[63:0];
+    DEST[63:0] ← SRC1[63:0] + SRC2[63:0];
     DEST[127:64] ← SRC1[127:64] + SRC2[127:64];
-    DEST[MAXVL-1:128] ← 0;
 ```
-#### VPADDB (VEX.256 encoded instruction)
+#### VPADDB (VEX.256 Encoded Instruction)
+
 ```java
-    DEST[7:0]← SRC1[7:0] + SRC2[7:0]; 
+    DEST[7:0] ← SRC1[7:0] + SRC2[7:0];
     (* Repeat add operation for 2nd through 31th byte *)
-    DEST[255:248]← SRC1[255:248] + SRC2[255:248];
+    DEST[255:248] ← SRC1[255:248] + SRC2[255:248];
 ```
-#### VPADDW (VEX.256 encoded instruction)
+
+#### VPADDW (VEX.256 Encoded Instruction)
+
 ```java
     DEST[15:0] ← SRC1[15:0] + SRC2[15:0];
     (* Repeat add operation for 2nd through 15th word *)
-    DEST[255:240]← SRC1[255:240] + SRC2[255:240];
+    DEST[255:240] ← SRC1[255:240] + SRC2[255:240];
 ```
-#### VPADDD (VEX.256 encoded instruction)
+#### VPADDD (VEX.256 Encoded Instruction)
+
 ```java
-    DEST[31:0]← SRC1[31:0]  + SRC2[31:0];
+    DEST[31:0] ← SRC1[31:0] + SRC2[31:0];
     (* Repeat add operation for 2nd and 7th doubleword *)
     DEST[255:224] ← SRC1[255:224] + SRC2[255:224];
 ```
-#### VPADDQ (VEX.256 encoded instruction)
+#### VPADDQ (VEX.256 Encoded Instruction)
+
 ```java
-    DEST[63:0]← SRC1[63:0]  + SRC2[63:0];
+    DEST[63:0] ← SRC1[63:0] + SRC2[63:0];
     DEST[127:64] ← SRC1[127:64] + SRC2[127:64];
-    DEST[191:128]← SRC1[191:128]  + SRC2[191:128];
+    DEST[191:128] ← SRC1[191:128] + SRC2[191:128];
     DEST[255:192] ← SRC1[255:192] + SRC2[255:192];
 ```
-#### VPADDB (EVEX encoded versions)
+#### VPADDB (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (16, 128), (32, 256), (64, 512)
 FOR j ← 0 TO KL-1
     i ← j * 8
     IF k1[j] OR *no writemask*
         THEN DEST[i+7:i] ← SRC1[i+7:i] + SRC2[i+7:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+7:i] remains unchanged*
@@ -424,16 +449,16 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPADDW (EVEX encoded versions)
+#### VPADDW (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← SRC1[i+15:i] + SRC2[i+15:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
@@ -443,20 +468,21 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPADDD (EVEX encoded versions)
+
+#### VPADDD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN DEST[i+31:i] ← SRC1[i+31:i] + SRC2[31:0]
                 ELSE DEST[i+31:i] ← SRC1[i+31:i] + SRC2[i+31:i]
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
@@ -466,20 +492,20 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPADDQ (EVEX encoded versions)
+#### VPADDQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
                 THEN DEST[i+63:i] ← SRC1[i+63:i] + SRC2[63:0]
                 ELSE DEST[i+63:i] ← SRC1[i+63:i] + SRC2[i+63:i]
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
@@ -489,9 +515,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
 #### Intel C/C++ Compiler Intrinsic Equivalents
+
 ```java
 VPADDB__m512i _mm512_add_epi8 ( __m512i a, __m512i b)
 VPADDW__m512i _mm512_add_epi16 ( __m512i a, __m512i b)
@@ -505,6 +531,8 @@ VPADDB__m256i _mm256_maskz_add_epi8 (__mmask32 m, __m256i a, __m256i b)
 VPADDW__m256i _mm256_maskz_add_epi16 (__mmask16 m, __m256i a, __m256i b)
 VPADDB__m128i _mm_mask_add_epi8 (__m128i s, __mmask16 m, __m128i a, __m128i b)
 VPADDW__m128i _mm_mask_add_epi16 (__m128i s, __mmask8 m, __m128i a, __m128i b)
+```
+```java
 VPADDB__m128i _mm_maskz_add_epi8 (__mmask16 m, __m128i a, __m128i b)
 VPADDW__m128i _mm_maskz_add_epi16 (__mmask8 m, __m128i a, __m128i b)
 VPADDD __m512i _mm512_add_epi32( __m512i a, __m512i b);
@@ -535,16 +563,12 @@ PADDD __m64 _mm_add_pi32(__m64 m1, __m64 m2)
 PADDQ __m64 _mm_add_si64(__m64 m1, __m64 m2)
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4.
-
-EVEX-encoded VPADDD/Q, see Exceptions Type E4.
-
-EVEX-encoded VPADDB/W, see Exceptions Type E4.nb.
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -29,47 +29,47 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-The SHA1MSG1 instruction is one of two SHA1 message scheduling instructions. The instruction performs an inter-
-mediate calculation for the next four SHA1 message dwords.
+
+The SHA1MSG1 instruction is one of two SHA1 message scheduling instructions. The instruction performs an intermediate calculation for the next four SHA1 message dwords.
 
 ### Operation
 
 
 #### SHA1MSG1
+
 ```java
-W0 ← SRC1[127:96] ; 
-W1 ← SRC1[95:64] ; 
-W2 ← SRC1[63: 32] ; 
-W3 ← SRC1[31: 0] ; 
-W4 ← SRC2[127:96] ; 
-W5 ← SRC2[95:64] ; 
-DEST[127:96] ← W2 XOR W0; 
-DEST[95:64] ← W3 XOR W1; 
-DEST[63:32] ← W4 XOR W2; 
-DEST[31:0] ← W5 XOR W3; 
+W0 ← SRC1[127:96] ;
+W1 ← SRC1[95:64] ;
+W2 ← SRC1[63: 32] ;
+W3 ← SRC1[31: 0] ;
+W4 ← SRC2[127:96] ;
+W5 ← SRC2[95:64] ;
+DEST[127:96] ← W2 XOR W0;
+DEST[95:64] ← W3 XOR W1;
+DEST[63:32] ← W4 XOR W2;
+DEST[31:0] ← W5 XOR W3;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-SHA1MSG1: __m128i _mm_sha1msg1_epu32(__m128i, __m128i);
+SHA1MSG1 __m128i _mm_sha1msg1_epu32(__m128i, __m128i);
 ```
 ### Flags Affected
 
-None
+None.
 
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

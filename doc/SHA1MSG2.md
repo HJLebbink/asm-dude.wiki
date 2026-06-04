@@ -29,12 +29,13 @@
 		<td>RM</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The SHA1MSG2 instruction is one of two SHA1 message scheduling instructions. The instruction performs the final
 calculation to derive the next four SHA1 message dwords.
 
@@ -42,35 +43,35 @@ calculation to derive the next four SHA1 message dwords.
 
 
 #### SHA1MSG2
+
 ```java
-W13 ← SRC2[95:64] ; 
-W14 ← SRC2[63: 32] ; 
-W15 ← SRC2[31: 0] ; 
-W16 ← (SRC1[127:96] XOR W13 ) ROL 1; 
-W17 ← (SRC1[95:64] XOR W14) ROL 1; 
-W18 ← (SRC1[63: 32] XOR W15) ROL 1; 
-W19 ← (SRC1[31: 0] XOR W16) ROL 1; 
-DEST[127:96] ← W16; 
-DEST[95:64] ← W17; 
-DEST[63:32] ← W18; 
-DEST[31:0] ← W19; 
+W13 ← SRC2[95:64] ;
+W14 ← SRC2[63: 32] ;
+W15 ← SRC2[31: 0] ;
+W16 ← (SRC1[127:96] XOR W13 ) ROL 1;
+W17 ← (SRC1[95:64] XOR W14) ROL 1;
+W18 ← (SRC1[63: 32] XOR W15) ROL 1;
+W19 ← (SRC1[31: 0] XOR W16) ROL 1;
+DEST[127:96] ← W16;
+DEST[95:64] ← W17;
+DEST[63:32] ← W18;
+DEST[31:0] ← W19;
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-SHA1MSG2: __m128i _mm_sha1msg2_epu32(__m128i, __m128i);
+SHA1MSG2 __m128i _mm_sha1msg2_epu32(__m128i, __m128i);
 ```
 ### Flags Affected
 
-None
+None.
 
 ### SIMD Floating-Point Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

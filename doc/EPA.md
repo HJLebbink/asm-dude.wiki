@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EPA</b> — Add Version Array
 <table>
 	<tr>
@@ -36,10 +36,10 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function creates an empty version array in the EPC page whose logical address is given by DS:RCX, and
 sets up EPCM attributes for that page. At the time of execution of this instruction, the register RBX must be set to
 PT_VA.
-
 The table below provides additional information on the memory parameter of EPA leaf function.
 
 EPA Memory Parameter Semantics
@@ -54,28 +54,26 @@ EPA Memory Parameter Semantics
 
 Concurrency Restrictions
 
-Table 40-37.  Base Concurrency Restrictions of EPA
+Table 41-36.  Base Concurrency Restrictions of EPA
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td>EPA</td>
 		<td>VA [DS:RCX]</td>
 		<td>Exclusive</td>
 		<td>#GP</td>
-		<td>EPC_PAGE_CONFLICT_EXCEPTION</td>
 	</tr>
 </table>
 
-Table 40-38.  Additional Concurrency Restrictions of EPA
+Table 41-37. Additional Concurrency Restrictions of EPA
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -85,7 +83,7 @@ Table 40-38.  Additional Concurrency Restrictions of EPA
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -116,24 +114,13 @@ IF (RBX ≠ PT_VA or DS:RCX is not 4KByte Aligned)
 IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 (* Check concurrency with other Intel SGX instructions *)
-IF (Other Intel SGX instructions accessing the page) 
-    THEN 
-        IF (<<VMX non-root operation>> AND <<ENABLE_EPC_VIRTUALIZATION_EXTENSIONS>>)
-40-62 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
-            THEN
-                VMCS.Exit_reason ← SGX_CONFLICT;
-                VMCS.Exit_qualification.code ← EPC_PAGE_CONFLICT_EXCEPTION;
-                VMCS.Exit_qualification.error ← 0;
-                VMCS.Guest-physical_address ←<< translation of DS:RCX produced by paging >>;
-                VMCS.Guest-linear_address ← DS:RCX;
-        
-            Deliver VMEXIT;
- 
-            ELSE
-                #GP(0);
-        FI;
-FI;
+IF (Other Intel SGX instructions accessing the page)
+    THEN
+        #GP(0); FI;
+    41-60 Vol. 3D
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 (* Check EPC page must be empty *)
 IF (EPCM(DS:RCX). VALID ≠ 0)
     THEN #PF(DS:RCX); FI;
@@ -149,6 +136,7 @@ EPCM(DS:RCX).RWX ← 0;
 EPCM(DS:RCX).VALID ← 1;
 ```
 ### Flags Affected
+
 None
 
 ### Protected Mode Exceptions
@@ -175,8 +163,7 @@ If a page fault occurs in accessing memory operands.
 If a memory operand is not an EPC page.
 If the EPC page is valid.
 
-Vol. 3D 40-63
+Vol. 3D 41-61
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

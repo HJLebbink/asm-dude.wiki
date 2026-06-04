@@ -1,4 +1,4 @@
-<b>VPERMI2W / VPERMI2D / VPERMI2Q / VPERMI2PS / VPERMI2PD</b> — Full Permute From Two Tables Overwriting the Index
+<b>VPERMI2W / D / Q / PS / PD</b> — Full Permute From Two Tables Overwriting the Index
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,109 +8,119 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W1 75 /r VPERMI2W xmm1 {k1}{z}, xmm2, xmm3/m128</td>
+		<td>EVEX.128.66.0F38.W1 75 /r VPERMI2W xmm1 {k1}{z}, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Permute word integers from two tables in xmm3/m128 and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W1 75 /r VPERMI2W ymm1 {k1}{z}, ymm2, ymm3/m256</td>
+		<td>EVEX.256.66.0F38.W1 75 /r VPERMI2W ymm1 {k1}{z}, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Permute word integers from two tables in ymm3/m256 and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W1 75 /r VPERMI2W zmm1 {k1}{z}, zmm2, zmm3/m512</td>
+		<td>EVEX.512.66.0F38.W1 75 /r VPERMI2W zmm1 {k1}{z}, zmm2, zmm3/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Permute word integers from two tables in zmm3/m512 and zmm2 using indexes in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W0 76 /r VPERMI2D xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F38.W0 76 /r VPERMI2D xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Permute double-words from two tables in xmm3/m128/m32bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W0 76 /r VPERMI2D ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 76 /r VPERMI2D ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Permute double-words from two tables in ymm3/m256/m32bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W0 76 /r VPERMI2D zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>EVEX.512.66.0F38.W0 76 /r VPERMI2D zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Permute double-words from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W1 76 /r VPERMI2Q xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 76 /r VPERMI2Q xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Permute quad-words from two tables in xmm3/m128/m64bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W1 76 /r VPERMI2Q ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 76 /r VPERMI2Q ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Permute quad-words from two tables in ymm3/m256/m64bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W1 76 /r VPERMI2Q zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 76 /r VPERMI2Q zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Permute quad-words from two tables in zmm3/m512/m64bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W0 77 /r VPERMI2PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.66.0F38.W0 77 /r VPERMI2PS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute single-precision FP values from two tables in xmm3/m128/m32bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute single-precision floating-point values from two tables in xmm3/m128/m32bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W0 77 /r VPERMI2PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.66.0F38.W0 77 /r VPERMI2PS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute single-precision FP values from two tables in ymm3/m256/m32bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute single-precision floating-point values from two tables in ymm3/m256/m32bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W0 77 /r VPERMI2PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>EVEX.512.66.0F38.W0 77 /r VPERMI2PS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute single-precision FP values from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute single-precision floating-point values from two tables in zmm3/m512/m32bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
+	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.128.66.0F38.W1 77 /r VPERMI2PD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 77 /r VPERMI2PD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision FP values from two tables in xmm3/m128/m64bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values from two tables in xmm3/m128/m64bcst and xmm2 using indexes in xmm1 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.256.66.0F38.W1 77 /r VPERMI2PD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 77 /r VPERMI2PD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision FP values from two tables in ymm3/m256/m64bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values from two tables in ymm3/m256/m64bcst and ymm2 using indexes in ymm1 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.DDS.512.66.0F38.W1 77 /r VPERMI2PD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 77 /r VPERMI2PD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute double-precision FP values from two tables in zmm3/m512/m64bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute double precision floating-point values from two tables in zmm3/m512/m64bcst and zmm2 using indices in zmm1 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
@@ -126,12 +136,12 @@
 		<td><b>Operand 4</b></td>
 	</tr>
 	<tr>
-		<td>A</td>
-		<td>Full Mem</td>
+		<td>AFull Mem</td>
+		<td></td>
 		<td>ModRM:reg (r,w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
@@ -139,12 +149,13 @@
 		<td>ModRM:reg (r, w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Permutes 16-bit/32-bit/64-bit values in the second operand (the first source operand) and the third operand (the
 second source operand) using indices in the first operand to select elements from the second and third operands.
 The selected elements are written to the destination operand (the first operand) according to the writemask k1.
@@ -178,6 +189,7 @@ Bits (MAXVL-1:256/128) of the destination are zeroed for VL=256,128.
 
 
 #### VPERMI2W (EVEX encoded versions)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 IF VL = 128
@@ -189,27 +201,26 @@ FI;
 IF VL = 512
     id ← 4
 FI;
-TMP_DEST← DEST
+TMP_DEST ← DEST
 FOR j ← 0 TO KL-1
     i ← j * 16
     off ← 16*TMP_DEST[i+id:i]
     IF k1[j] OR *no writemask*
-        THEN 
-            DEST[i+15:i]=TMP_DEST[i+id+1] ? SRC2[off+15:off] 
-                       : SRC1[off+15:off]
-        ELSE 
+        THEN
+            DEST[i+15:i]=TMP_DEST[i+id+1] ? SRC2[off+15:off]
+                : SRC1[off+15:off]
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
 #### VPERMI2D/VPERMI2PS (EVEX encoded versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF VL = 128
@@ -221,33 +232,34 @@ FI;
 IF VL = 512
     id ← 3
 FI;
-TMP_DEST← DEST
+TMP_DEST ← DEST
 FOR j ← 0 TO KL-1
     i ← j * 32
     off ← 32*TMP_DEST[i+id:i]
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-                THEN 
-                    DEST[i+31:i]  ← TMP_DEST[i+id+1] ? SRC2[31:0] 
-                       : SRC1[off+31:off]
-            ELSE 
-                DEST[i+31:i] ← TMP_DEST[i+id+1] ? SRC2[off+31:off] 
-                       : SRC1[off+31:off]
-            FI 
-        ELSE 
+                THEN
+                    DEST[i+31:i]  ← TMP_DEST[i+id+1] ? SRC2[31:0]
+                : SRC1[off+31:off]
+            ELSE
+                DEST[i+31:i] ← TMP_DEST[i+id+1] ? SRC2[off+31:off]
+                : SRC1[off+31:off]
+```
+```java
+            FI
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+31:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
 #### VPERMI2Q/VPERMI2PD (EVEX encoded versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8 512)
 IF VL = 128
@@ -264,27 +276,26 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     off ← 64*TMP_DEST[i+id:i]
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             IF (EVEX.b = 1) AND (SRC2 *is memory*)
-                THEN 
-                    DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[63:0] 
-                       : SRC1[off+63:off]
-            ELSE 
-                DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[off+63:off] 
-                       : SRC1[off+63:off]
-            FI 
-        ELSE 
+                THEN
+                    DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[63:0]
+                : SRC1[off+63:off]
+            ELSE
+                DEST[i+63:i] ← TMP_DEST[i+id+1] ? SRC2[off+63:off]
+                : SRC1[off+63:off]
+            FI
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPERMI2D __m512i _mm512_permutex2var_epi32(__m512i a, __m512i idx, __m512i b);
@@ -335,6 +346,7 @@ VPERMI2Q __m128i _mm_permutex2var_epi64(__m128i a, __m128i idx, __m128i b);
 VPERMI2Q __m128i _mm_mask_permutex2var_epi64(__m128i a, __mmask8 k, __m128i idx, __m128i b);
 VPERMI2Q __m128i _mm_mask2_permutex2var_epi64(__m128i a, __m128i idx, __mmask8 k, __m128i b);
 VPERMI2Q __m128i _mm_maskz_permutex2var_epi64(__mmask8 k, __m128i a, __m128i idx, __m128i b);
+```
 VPERMI2W __m512i _mm512_permutex2var_epi16(__m512i a, __m512i idx, __m512i b);
 VPERMI2W __m512i _mm512_mask_permutex2var_epi16(__m512i a, __mmask32 k, __m512i idx, __m512i b);
 VPERMI2W __m512i _mm512_mask2_permutex2var_epi16(__m512i a, __m512i idx, __mmask32 k, __m512i b);
@@ -347,15 +359,15 @@ VPERMI2W __m128i _mm_permutex2var_epi16(__m128i a, __m128i idx, __m128i b);
 VPERMI2W __m128i _mm_mask_permutex2var_epi16(__m128i a, __mmask8 k, __m128i idx, __m128i b);
 VPERMI2W __m128i _mm_mask2_permutex2var_epi16(__m128i a, __m128i idx, __mmask8 k, __m128i b);
 VPERMI2W __m128i _mm_maskz_permutex2var_epi16(__mmask8 k, __m128i a, __m128i idx, __m128i b);
-```
+
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-VPERMI2D/Q/PS/PD: See Exceptions Type E4NF.
-VPERMI2W: See Exceptions Type E4NF.nb.
+VPERMI2D/Q/PS/PD: See Table 2-52, “Type E4NF Class Exception Conditions.”
+VPERMI2W: See Exceptions Type E4NF.nb in Table 2-52, “Type E4NF Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

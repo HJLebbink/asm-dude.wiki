@@ -18,10 +18,11 @@
 
 
 ### Description
+
 Compares the value in the ST(0) register with 0.0 and sets the condition code flags C0, C2, and C3 in the FPU
 status word according to the results (see table below).
 
-Table 3-40.  FTST Results
+Table 3-42. FTST Results
 <table>
 	<tr>
 		<td><b>Condition</b></td>
@@ -59,7 +60,8 @@ This instruction performs an “unordered comparison.” An unordered comparison
 numbers being compared (see “FXAM—Examine Floating-Point” in this chapter). If the value in register ST(0) is a
 NaN or is in an undefined format, the condition flags are set to “unordered” and the invalid operation exception is
 generated.
-The sign of zero is ignored, so that (– 0.0 ← +0.0).
+
+The sign of zero is ignored, so that (– 0.0 := +0.0).
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -67,8 +69,8 @@ This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
 ```java
 CASE (relation of operands) OF
-                    C3, C2, C0 ← 111;
     Not comparable:
+                    C3, C2, C0 ← 111;
     ST(0) > 0.0:
                     C3, C2, C0 ← 000;
     ST(0) < 0.0:
@@ -82,7 +84,7 @@ ESAC;
 C1
 Set to 0.
 C0, C2, C3
-See Table 3-40.
+See Table 3-42.
 
 ### Floating-Point Exceptions
 
@@ -106,17 +108,5 @@ If the LOCK prefix is used.
 
 Same exceptions as in protected mode.
 
-### Virtual-8086 Mode Exceptions
-Same exceptions as in protected mode.
-
-### Compatibility Mode Exceptions
-
-Same exceptions as in protected mode.
-
-### 64-Bit Mode Exceptions
-
-Same exceptions as in protected mode.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

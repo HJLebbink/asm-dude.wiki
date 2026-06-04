@@ -11,24 +11,24 @@
 	<tr>
 		<td>0F BC /r</td>
 		<td>BSF r16, r/m16</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Bit scan forward on r/m16.</td>
 	</tr>
 	<tr>
 		<td>0F BC /r</td>
 		<td>BSF r32, r/m32</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>Valid</td>
 		<td>Bit scan forward on r/m32.</td>
 	</tr>
 	<tr>
 		<td>REX.W + 0F BC /r</td>
 		<td>BSF r64, r/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
+		<td>Valid</td>
 		<td>N.E.</td>
 		<td>Bit scan forward on r/m64.</td>
 	</tr>
@@ -48,17 +48,19 @@
 		<td>RM</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Searches the source operand (second operand) for the least significant set bit (1 bit). If a least significant 1 bit is
 found, its bit index is stored in the destination operand (first operand). The source operand can be a register or a
 memory location; the destination operand is a register. The bit index is an unsigned offset from bit 0 of the source
-operand. If the content of the source operand is 0, the content of the destination operand is undefined.
+1
+operand. If the content of the source operand is zero, the destination operand is unmodified.
 
 In 64-bit mode, the instruction’s default operation size is 32 bits. Using a REX prefix in the form of REX.R permits
 access to additional registers (R8-R15). Using a REX prefix in the form of REX.W promotes operation to 64 bits. See
@@ -67,12 +69,8 @@ the summary chart at the beginning of this section for encoding data and limits.
 ### Operation
 
 ```java
-IF SRC = 0
+IF SRC <> 0
     THEN
-        ZF ← 1;
-        DEST is undefined;
-    ELSE
-        ZF ← 0;
         temp ← 0;
         WHILE Bit(SRC, temp) = 0
         DO
@@ -83,8 +81,10 @@ FI;
 ```
 ### Flags Affected
 
-The ZF flag is set to 1 if the source operand is 0; otherwise, the ZF flag is cleared. The CF, OF, SF, AF, and PF flags
-are undefined.
+The ZF flag is set to 1 if the source operand is 0; otherwise, the ZF flag is cleared. The PF flag is set to 1 if the
+number of bits set in the source operand is even; otherwise, it is cleared. The CF, OF, SF, and AF flags are all
+2
+cleared.
 
 ### Protected Mode Exceptions
 
@@ -101,7 +101,11 @@ current privilege level is 3.
 <p>#UD
 If the LOCK prefix is used.
 
+1. With a zero source operand on some older processors, use of a 32-bit operand size may clear the upper 32 bits of a 64-bit destination while leaving the lower 32 bits unmodified.
+2. On some older processors, the CF, OF, SF, AF, and PF flags are unmodified.
+
 ### Real-Address Mode Exceptions
+
 <p>#GP
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
 <p>#SS
@@ -141,5 +145,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

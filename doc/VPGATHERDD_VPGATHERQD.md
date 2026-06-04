@@ -1,5 +1,4 @@
-<b>VPGATHERDD / VPGATHERQD</b> —  Gather Packed Dword Values Using Signed Dword/Qword
-Indices
+<b>VPGATHERDD / VPGATHERQD</b> — Gather Packed Dword Values Using Signed Dword/Qword Indices
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -9,32 +8,32 @@ Indices
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.DDS.128.66.0F38.W0 90 /r VPGATHERDD xmm1, vm32x, xmm2</td>
+		<td>VEX.128.66.0F38.W0 90 /r VPGATHERDD xmm1, vm32x, xmm2</td>
 		<td>RMV</td>
 		<td>V/V</td>
 		<td>AVX2</td>
-		<td>Using dword indices specified in vm32x, gather dword val- ues from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
+		<td>Using dword indices specified in vm32x, gather dword values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.DDS.128.66.0F38.W0 91 /r VPGATHERQD xmm1, vm64x, xmm2</td>
+		<td>VEX.128.66.0F38.W0 91 /r VPGATHERQD xmm1, vm64x, xmm2</td>
 		<td>RMV</td>
 		<td>V/V</td>
 		<td>AVX2</td>
-		<td>Using qword indices specified in vm64x, gather dword val- ues from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
+		<td>Using qword indices specified in vm64x, gather dword values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.DDS.256.66.0F38.W0 90 /r VPGATHERDD ymm1, vm32y, ymm2</td>
+		<td>VEX.256.66.0F38.W0 90 /r VPGATHERDD ymm1, vm32y, ymm2</td>
 		<td>RMV</td>
 		<td>V/V</td>
 		<td>AVX2</td>
 		<td>Using dword indices specified in vm32y, gather dword from memory conditioned on mask specified by ymm2. Conditionally gathered elements are merged into ymm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.DDS.256.66.0F38.W0 91 /r VPGATHERQD xmm1, vm64y, xmm2</td>
+		<td>VEX.256.66.0F38.W0 91 /r VPGATHERQD xmm1, vm64y, xmm2</td>
 		<td>RMV</td>
 		<td>V/V</td>
 		<td>AVX2</td>
-		<td>Using qword indices specified in vm64y, gather dword val- ues from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
+		<td>Using qword indices specified in vm64y, gather dword values from memory conditioned on mask specified by xmm2. Conditionally gathered elements are merged into xmm1.</td>
 	</tr>
 </table>
 
@@ -53,33 +52,31 @@ Indices
 		<td>ModRM:reg (r,w)</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
 		<td>VEX.vvvv (r, w)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The instruction conditionally loads up to 4 or 8 dword values from memory addresses specified by the memory
 operand (the second operand) and using dword indices. The memory operand uses the VSIB form of the SIB byte
 to specify a general purpose register operand as the common base, a vector register for an array of indices relative
 to the base and a constant scale factor.
 
 The mask operand (the third operand) specifies the conditional load operation from each memory address and the
-corresponding update of each data element of the destination operand (the first operand). Conditionality is specified
- by the most significant bit of each data element of the mask register. If an element’s mask bit is not set, the
+corresponding update of each data element of the destination operand (the first operand). Conditionality is specified by the most significant bit of each data element of the mask register. If an element’s mask bit is not set, the
 corresponding element of the destination register is left unchanged. The width of data element in the destination
 register and mask register are identical. The entire mask register will be set to zero by this instruction unless the
 instruction causes an exception.
 
 Using qword indices, the instruction conditionally loads up to 2 or 4 qword values from the VSIB addressing
-memory operand, and updates the lower half of the destination register. The upper 128 or 256 bits of the destination
- register are zero’ed with qword indices.
+memory operand, and updates the lower half of the destination register. The upper 128 or 256 bits of the destination register are zero’ed with qword indices.
 
 This instruction can be suspended by an exception if at least one element is already gathered (i.e., if the exception
 is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
 register and the mask operand are partially updated; those elements that have been gathered are placed into the
-destination register and have their mask bits set to zero. If any traps or interrupts are pending from already gath-
-ered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction
+destination register and have their mask bits set to zero. If any traps or interrupts are pending from already gathered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction
 breakpoint is not re-triggered when the instruction is continued.
 
 If the data size and index size are different, part of the destination register and part of the mask register do not
@@ -87,17 +84,15 @@ correspond to any elements being gathered. This instruction sets those parts to 
 of those registers even if the instruction triggers an exception, and even if the instruction triggers the exception
 before gathering any elements.
 
-VEX.128 version: For dword indices, the instruction will gather four dword values. For qword indices, the instruction
- will gather two values and zero the upper 64 bits of the destination.
-VEX.256 version: For dword indices, the instruction will gather eight dword values. For qword indices, the instruction
- will gather four values and zero the upper 128 bits of the destination.
+VEX.128 version: For dword indices, the instruction will gather four dword values. For qword indices, the instruction will gather two values and zero the upper 64 bits of the destination.
+
+VEX.256 version: For dword indices, the instruction will gather eight dword values. For qword indices, the instruction will gather four values and zero the upper 128 bits of the destination.
 
 Note that:
 
  * If any pair of the index, mask, or destination registers are the same, this instruction results a UD fault.
 
- * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-
-64 memory-ordering model.
+ * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-64 memory-ordering model.
 
  * Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
 elements closer to the LSB of the destination will be completed (and non-faulting). Individual elements closer
@@ -119,8 +114,7 @@ left of the faulting one will be gathered.
 is implementation specific, and some implementations may use loads larger than the data element size or load
 elements an indeterminate number of times.
 
- * The scaled index may require more bits to represent than the address bits used by the processor (e.g., in 32-
-bit mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address
+ * The scaled index may require more bits to represent than the address bits used by the processor (e.g., in 32-bit mode, if the scale is greater than one). In this case, the most significant bits beyond the number of address
 bits are ignored.
 
 ### Operation
@@ -134,8 +128,9 @@ DISP: optional 1, 4 byte displacement;
 MASK ← SRC3;
 ```
 #### VPGATHERDD (VEX.128 version)
+
 ```java
-FOR j← 0 to 3
+FOR j ← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
         MASK[i +31:i] ← FFFFFFFFH; // extend from most significant bit
@@ -143,8 +138,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[MAXVL-1:128] ← 0;
-FOR j← 0 to 3 
+FOR j ← 0 to 3
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX[i+31:i])*SCALE + DISP;
     IF MASK[31+i] THEN
@@ -152,12 +146,12 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-DEST[MAXVL-1:128] ← 0;
-(non-masked elements of the mask register have the content of respective element cleared)
 ```
+
 #### VPGATHERQD (VEX.128 version)
+
 ```java
-FOR j← 0 to 3
+FOR j ← 0 to 3
     i ← j * 32;
     IF MASK[31+i] THEN
         MASK[i +31:i] ← FFFFFFFFH; // extend from most significant bit
@@ -165,8 +159,7 @@ FOR j← 0 to 3
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-MASK[MAXVL-1:128] ← 0;
-FOR j← 0 to 1 
+FOR j ← 0 to 1
     k ← j * 64;
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX1[k+63:k])*SCALE + DISP;
@@ -175,13 +168,11 @@ FOR j← 0 to 1
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-MASK[127:64] ← 0;
-DEST[MAXVL-1:64] ← 0;
-(non-masked elements of the mask register have the content of respective element cleared)
 ```
 #### VPGATHERDD (VEX.256 version)
+
 ```java
-FOR j← 0 to 7
+FOR j ← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
         MASK[i +31:i] ← FFFFFFFFH; // extend from most significant bit
@@ -189,7 +180,7 @@ FOR j← 0 to 7
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-FOR j← 0 to 7
+FOR j ← 0 to 7
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX1[i+31:i])*SCALE + DISP;
     IF MASK[31+i] THEN
@@ -197,11 +188,12 @@ FOR j← 0 to 7
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-(non-masked elements of the mask register have the content of respective element cleared)
 ```
+
 #### VPGATHERQD (VEX.256 version)
+
 ```java
-FOR j← 0 to 7
+FOR j ← 0 to 7
     i ← j * 32;
     IF MASK[31+i] THEN
         MASK[i +31:i] ← FFFFFFFFH; // extend from most significant bit
@@ -209,7 +201,7 @@ FOR j← 0 to 7
         MASK[i +31:i] ← 0;
     FI;
 ENDFOR
-FOR j← 0 to 3
+FOR j ← 0 to 3
     k ← j * 64;
     i ← j * 32;
     DATA_ADDR ← BASE_ADDR + (SignExtend(VINDEX1[k+63:k])*SCALE + DISP;
@@ -218,30 +210,27 @@ FOR j← 0 to 3
     FI;
     MASK[i +31:i] ← 0;
 ENDFOR
-MASK[MAXVL-1:128] ← 0;
-DEST[MAXVL-1:128] ← 0;
-(non-masked elements of the mask register have the content of respective element cleared)
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPGATHERDD: __m128i _mm_i32gather_epi32 (int const * base, __m128i index, const int scale);
 VPGATHERDD: __m128i _mm_mask_i32gather_epi32 (__m128i src, int const * base, __m128i index, __m128i mask, const int scale);
 VPGATHERDD: __m256i _mm256_i32gather_epi32 ( int const * base, __m256i index, const int scale);
-VPGATHERDD: __m256i _mm256_mask_i32gather_epi32 (__m256i src, int const * base, __m256i index, __m256i mask, const int 
+VPGATHERDD: __m256i _mm256_mask_i32gather_epi32 (__m256i src, int const * base, __m256i index, __m256i mask, const int
 scale);
 VPGATHERQD: __m128i _mm_i64gather_epi32 (int const * base, __m128i index, const int scale);
 VPGATHERQD: __m128i _mm_mask_i64gather_epi32 (__m128i src, int const * base, __m128i index, __m128i mask, const int scale);
 VPGATHERQD: __m128i _mm256_i64gather_epi32 (int const * base, __m256i index, const int scale);
-VPGATHERQD: __m128i _mm256_mask_i64gather_epi32 (__m128i src, int const * base, __m256i index, __m128i mask, const int 
+VPGATHERQD: __m128i _mm256_mask_i64gather_epi32 (__m128i src, int const * base, __m256i index, __m128i mask, const int
 scale);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 12.
+See Table 2-27, “Type 12 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

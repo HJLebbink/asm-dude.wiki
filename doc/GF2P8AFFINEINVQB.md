@@ -1,4 +1,4 @@
-<b>GF2P8AFFINEINVQB</b> —  Galois Field Affine Transformation Inverse
+<b>GF2P8AFFINEINVQB</b> — Galois Field Affine Transformation Inverse
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -16,15 +16,15 @@
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
+		<td>BV/V</td>
+		<td></td>
 		<td>AVX GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
@@ -32,21 +32,21 @@
 		<td>EVEX.128.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL GFNI</td>
+		<td>(AVX512VL OR AVX10.1) GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 CF /r /ib VGF2P8AFFINEINVQB zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst, imm8</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F GFNI</td>
+		<td>(AVX512F OR AVX10.1) GFNI</td>
 		<td>Computes inverse affine transformation in the finite field GF(2^8).</td>
 	</tr>
 </table>
@@ -64,17 +64,17 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8 (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv (r)</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8 (r)</td>
 	</tr>
@@ -90,9 +90,13 @@
 
 
 ### Description
-The AFFINEINVB instruction computes an affine transformation in the Galois Field 28. For this instruction, an affine
+8
+The AFFINEINVB instruction computes an affine transformation in the Galois Field 2 . For this instruction, an affine
 transformation is defined by A \* inv(x) + b where “A” is an 8 by 8 bit matrix, and “x” and “b” are 8-bit vectors. The
-inverse of the bytes in x is defined with respect to the reduction polynomial x8 + x4 + x3 + x + 1.
+8
+4
+3
+inverse of the bytes in x is defined with respect to the reduction polynomial x + x + x + x + 1.
 
 One SIMD register (operand 1) holds “x” as either 16, 32 or 64 8-bit vectors. A second SIMD (operand 2) register
 or memory operand contains 2, 4, or 8 “A” values, which are operated upon by the correspondingly aligned 8 “x”
@@ -103,21 +107,20 @@ the instruction require 16B alignment on their memory operations.
 
 The inverse of each byte is given by the following table. The upper nibble is on the vertical axis and the lower nibble
 is on the horizontal axis. For example, the inverse of 0x95 is 0x8A.
-
-Table 2-1.  Inverse Byte Listings
+Table 3-52.  Inverse Byte Listings
 <table>
 	<tr>
 		<td><b>-</b></td>
 		<td><b>0</b></td>
 		<td><b>1</b></td>
-		<td><b>2</b></td>
-		<td><b>3</b></td>
-		<td><b>4</b></td>
-		<td><b>5</b></td>
-		<td><b>6</b></td>
-		<td><b>7</b></td>
-		<td><b>8</b></td>
-		<td><b>9</b></td>
+		<td><b>234</b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b>567</b></td>
+		<td><b></b></td>
+		<td><b></b></td>
+		<td><b>89</b></td>
+		<td><b></b></td>
 		<td><b>A</b></td>
 		<td><b>B</b></td>
 		<td><b>C</b></td>
@@ -146,13 +149,13 @@ Table 2-1.  Inverse Byte Listings
 	</tr>
 	<tr>
 		<td>1</td>
-		<td>74</td>
-		<td>B4</td>
+		<td>74B4</td>
+		<td></td>
 		<td>AA</td>
-		<td>4B</td>
-		<td>99</td>
-		<td>2B</td>
-		<td>60</td>
+		<td>4B992B60</td>
+		<td></td>
+		<td></td>
+		<td></td>
 		<td>5F</td>
 		<td>58</td>
 		<td>3F</td>
@@ -184,19 +187,19 @@ Table 2-1.  Inverse Byte Listings
 	</tr>
 	<tr>
 		<td>3</td>
-		<td>2C</td>
-		<td>45</td>
+		<td>2C45</td>
+		<td></td>
 		<td>92</td>
 		<td>6C</td>
-		<td>F3</td>
-		<td>39</td>
+		<td>F339</td>
+		<td></td>
 		<td>66</td>
-		<td>42</td>
-		<td>F2</td>
-		<td>35</td>
-		<td>20</td>
-		<td>6F</td>
-		<td>77</td>
+		<td>42F235</td>
+		<td></td>
+		<td></td>
+		<td>206F77</td>
+		<td></td>
+		<td></td>
 		<td>BB</td>
 		<td>59</td>
 		<td>19</td>
@@ -206,15 +209,15 @@ Table 2-1.  Inverse Byte Listings
 		<td>1D</td>
 		<td>FE</td>
 		<td>37</td>
-		<td>67</td>
-		<td>2D</td>
-		<td>31</td>
+		<td>672D31</td>
+		<td></td>
+		<td></td>
 		<td>F5</td>
-		<td>69</td>
-		<td>A7</td>
-		<td>64</td>
-		<td>AB</td>
-		<td>13</td>
+		<td>69A764</td>
+		<td></td>
+		<td></td>
+		<td>AB13</td>
+		<td></td>
 		<td>54</td>
 		<td>25</td>
 		<td>E9</td>
@@ -243,33 +246,33 @@ Table 2-1.  Inverse Byte Listings
 		<td>6</td>
 		<td>16</td>
 		<td>5E</td>
-		<td>AF</td>
-		<td>D3</td>
+		<td>AFD3</td>
+		<td></td>
 		<td>49</td>
 		<td>A6</td>
-		<td>36</td>
-		<td>43</td>
+		<td>3643</td>
+		<td></td>
 		<td>F4</td>
-		<td>47</td>
-		<td>91</td>
+		<td>4791</td>
+		<td></td>
 		<td>DF</td>
-		<td>33</td>
-		<td>93</td>
+		<td>3393</td>
+		<td></td>
 		<td>21</td>
 		<td>3B</td>
 	</tr>
 	<tr>
 		<td>7</td>
-		<td>79</td>
-		<td>B7</td>
-		<td>97</td>
-		<td>85</td>
-		<td>10</td>
-		<td>B5</td>
+		<td>79B797</td>
+		<td></td>
+		<td></td>
+		<td>8510B5</td>
+		<td></td>
+		<td></td>
 		<td>BA</td>
 		<td>3C</td>
-		<td>B6</td>
-		<td>70</td>
+		<td>B670</td>
+		<td></td>
 		<td>D0</td>
 		<td>6</td>
 		<td>A1</td>
@@ -279,17 +282,17 @@ Table 2-1.  Inverse Byte Listings
 	</tr>
 	<tr>
 		<td>8</td>
-		<td>83</td>
-		<td>7E</td>
-		<td>7F</td>
-		<td>80</td>
+		<td>837E</td>
+		<td></td>
+		<td>7F80</td>
+		<td></td>
 		<td>96</td>
-		<td>73</td>
-		<td>BE</td>
+		<td>73BE</td>
+		<td></td>
 		<td>56</td>
-		<td>9B</td>
-		<td>9E</td>
-		<td>95</td>
+		<td>9B9E95</td>
+		<td></td>
+		<td></td>
 		<td>D9</td>
 		<td>F7</td>
 		<td>2</td>
@@ -303,11 +306,11 @@ Table 2-1.  Inverse Byte Listings
 		<td>32</td>
 		<td>6D</td>
 		<td>D8</td>
-		<td>8A</td>
-		<td>84</td>
-		<td>72</td>
-		<td>2A</td>
-		<td>14</td>
+		<td>8A84</td>
+		<td></td>
+		<td>722A14</td>
+		<td></td>
+		<td></td>
 		<td>9F</td>
 		<td>88</td>
 		<td>F9</td>
@@ -322,9 +325,9 @@ Table 2-1.  Inverse Byte Listings
 		<td>2E</td>
 		<td>C3</td>
 		<td>8F</td>
-		<td>B8</td>
-		<td>65</td>
-		<td>48</td>
+		<td>B86548</td>
+		<td></td>
+		<td></td>
 		<td>26</td>
 		<td>C8</td>
 		<td>12</td>
@@ -413,11 +416,11 @@ Table 2-1.  Inverse Byte Listings
 	<tr>
 		<td>F</td>
 		<td>5B</td>
-		<td>23</td>
-		<td>38</td>
-		<td>34</td>
-		<td>68</td>
-		<td>46</td>
+		<td>233834</td>
+		<td></td>
+		<td></td>
+		<td>6846</td>
+		<td></td>
 		<td>3</td>
 		<td>8C</td>
 		<td>DD</td>
@@ -442,7 +445,8 @@ define affine_inverse_byte(tsrc2qw, src1byte, imm):
         retbyte.bit[i] ← parity(tsrc2qw.byte[7-i] AND inverse(src1byte)) XOR imm8.bit[i]
     return retbyte
 ```
-#### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (EVEX encoded version)
+#### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (EVEX Encoded Version)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1:
@@ -459,7 +463,9 @@ FOR b ← 0 to 7:
     *ELSE DEST.qword[j].byte[b] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (128b and 256b VEX encoded versions)
+
+#### VGF2P8AFFINEINVQB dest, src1, src2, imm8 (128b and 256b VEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256)
 FOR j ← 0 TO KL-1:
@@ -467,7 +473,8 @@ FOR j ← 0 TO KL-1:
         DEST.qword[j].byte[b] ← affine_inverse_byte(SRC2.qword[j], SRC1.qword[j].byte[b], imm8)
 DEST[MAX_VL-1:VL] ← 0
 ```
-#### GF2P8AFFINEINVQB srcdest, src1, imm8 (128b SSE encoded version)
+#### GF2P8AFFINEINVQB srcdest, src1, imm8 (128b SSE Encoded Version)
+
 ```java
 FOR j ← 0 TO 1:
     FOR b ← 0 to 7:
@@ -475,23 +482,23 @@ FOR j ← 0 TO 1:
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-GF2P8AFFINEINVQB __m128i _mm_gf2p8affineinv_epi64_epi8(__m128i, __m128i, int);
-GF2P8AFFINEINVQB __m128i _mm_mask_gf2p8affineinv_epi64_epi8(__m128i, __mmask16, __m128i, __m128i, int);
-GF2P8AFFINEINVQB __m128i _mm_maskz_gf2p8affineinv_epi64_epi8(__mmask16, __m128i, __m128i, int);
-GF2P8AFFINEINVQB __m256i _mm256_gf2p8affineinv_epi64_epi8(__m256i, __m256i, int);
-GF2P8AFFINEINVQB __m256i _mm256_mask_gf2p8affineinv_epi64_epi8(__m256i, __mmask32, __m256i, __m256i, int);
-GF2P8AFFINEINVQB __m256i _mm256_maskz_gf2p8affineinv_epi64_epi8(__mmask32, __m256i, __m256i, int);
-GF2P8AFFINEINVQB __m512i _mm512_gf2p8affineinv_epi64_epi8(__m512i, __m512i, int);
-GF2P8AFFINEINVQB __m512i _mm512_mask_gf2p8affineinv_epi64_epi8(__m512i, __mmask64, __m512i, __m512i, int);
-GF2P8AFFINEINVQB __m512i _mm512_maskz_gf2p8affineinv_epi64_epi8(__mmask64, __m512i, __m512i, int);
+(V)GF2P8AFFINEINVQB __m128i _mm_gf2p8affineinv_epi64_epi8(__m128i, __m128i, int);
+(V)GF2P8AFFINEINVQB __m128i _mm_mask_gf2p8affineinv_epi64_epi8(__m128i, __mmask16, __m128i, __m128i, int);
+(V)GF2P8AFFINEINVQB __m128i _mm_maskz_gf2p8affineinv_epi64_epi8(__mmask16, __m128i, __m128i, int);
+VGF2P8AFFINEINVQB __m256i _mm256_gf2p8affineinv_epi64_epi8(__m256i, __m256i, int);
+VGF2P8AFFINEINVQB __m256i _mm256_mask_gf2p8affineinv_epi64_epi8(__m256i, __mmask32, __m256i, __m256i, int);
+VGF2P8AFFINEINVQB __m256i _mm256_maskz_gf2p8affineinv_epi64_epi8(__mmask32, __m256i, __m256i, int);
+VGF2P8AFFINEINVQB __m512i _mm512_gf2p8affineinv_epi64_epi8(__m512i, __m512i, int);
+VGF2P8AFFINEINVQB __m512i _mm512_mask_gf2p8affineinv_epi64_epi8(__m512i, __mmask64, __m512i, __m512i, int);
+VGF2P8AFFINEINVQB __m512i _mm512_maskz_gf2p8affineinv_epi64_epi8(__mmask64, __m512i, __m512i, int);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-Legacy-encoded and VEX-encoded: Exceptions Type 4.
-EVEX-encoded: See Exceptions Type E4NF.
+Legacy-encoded and VEX-encoded: See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -31,14 +31,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the source operand into the machine status word, bits 0 through 15 of register CR0. The source operand can
 be a 16-bit general-purpose register or a memory location. Only the low-order 4 bits of the source operand (which
 contains the PE, MP, EM, and TS flags) are loaded into CR0. The PG, CD, NW, AM, WP, NE, and ET flags of CR0 are
@@ -60,9 +61,8 @@ This instruction is a serializing instruction.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode. Note that the operand size is fixed
 at 16 bits.
-
-See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 25 of the Intel® 64 and IA-32 Archi-
-tectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
+®
+See “Changes to Instruction Behavior in VMX Non-Root Operation” in Chapter 27 of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 3C, for more information about the behavior of this instruction in
 VMX non-root operation.
 
 ### Operation
@@ -72,7 +72,7 @@ CR0[0:3] ← SRC[0:3];
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
 
@@ -96,6 +96,7 @@ If a memory operand effective address is outside the CS, DS, ES, FS, or GS segme
 If the LOCK prefix is used.
 
 ### Virtual-8086 Mode Exceptions
+
 <p>#GP(0)
 The LMSW instruction is not recognized in virtual-8086 mode.
 <p>#UD
@@ -118,5 +119,4 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

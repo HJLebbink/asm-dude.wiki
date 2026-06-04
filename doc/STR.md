@@ -31,14 +31,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (w)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Stores the segment selector from the task register (TR) in the destination operand. The destination operand can be
 a general-purpose register or a memory location. The segment selector stored with this instruction points to the
 task state segment (TSS) for the currently running task.
@@ -47,8 +48,8 @@ When the destination operand is a 32-bit register, the 16-bit segment selector i
 register and the upper 16 bits of the register are cleared. When the destination operand is a memory location, the
 segment selector is written to memory as a 16-bit quantity, regardless of operand size.
 
-In 64-bit mode, operation is the same. The size of the memory operand is fixed at 16 bits. In register stores, the 2-
-byte TR is zero extended if stored to a 64-bit register.
+In 64-bit mode, operation is the same. The size of the memory operand is fixed at 16 bits. In register stores, the
+2-byte TR is zero extended if stored to a 64-bit register.
 
 The STR instruction is useful only in operating-system software. It can only be executed in protected mode.
 
@@ -94,6 +95,7 @@ The STR instruction is not recognized in virtual-8086 mode.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 <p>#GP(0)
 If the memory address is in a non-canonical form.
 If CR4.UMIP = 1 and CPL > 0.
@@ -108,5 +110,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>GETSEC[WAKEUP]</b> — Wake up sleeping processors in measured environment
+<b>GETSEC[WAKEUP]</b> — Wake Up Sleeping Processors in Measured Environment
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -6,7 +6,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>0F 37 (EAX=8)</td>
+		<td>NP 0F 37 (EAX=8)</td>
 		<td>GETSEC[WAKEUP]</td>
 		<td>Wake up the responding logical processors from the SENTER sleep state.</td>
 	</tr>
@@ -14,6 +14,7 @@
 
 
 ### Description
+
 The GETSEC[WAKEUP] leaf function broadcasts a wake-up message to all logical processors currently in the
 SENTER sleep state. This GETSEC leaf must be executed only by the ILP, in order to wake-up the RLPs. Responding
 logical processors (RLPs) enter the SENTER sleep state after completion of the SENTER rendezvous sequence.
@@ -22,8 +23,7 @@ The GETSEC[WAKEUP] instruction may only be executed:
 
  * In a measured environment as initiated by execution of GETSEC[SENTER].
 
- *  Outside of authenticated code execution mode.
-
+ * Outside of authenticated code execution mode.
 
  * Execution is not allowed unless the processor is in protected mode with CPL = 0 and EFLAGS.VM = 0.
 
@@ -32,22 +32,34 @@ IA32_APIC_BASE.BSP = 1.
 
 If these conditions are not met, attempts to execute GETSEC[WAKEUP] result in a general protection violation.
 
-An RLP exits the SENTER sleep state and start execution in response to a WAKEUP signal initiated by ILP’s execution
-of GETSEC[WAKEUP]. The RLP retrieves a pointer to a data structure that contains information to enable execution
-from a defined entry point. This data structure is located using a physical address held in the Intel® TXT-capable
-chipset configuration register LT.MLE.JOIN. The register is publicly writable in the chipset by all processors and is
-not restricted by the Intel® TXT-capable chipset configuration register lock status. The format of this data structure
-is defined in Table 6-12.
+An RLP exits the SENTER sleep state and start execution in response to a WAKEUP signal initiated by ILP’s execution of GETSEC[WAKEUP]. The RLP retrieves a pointer to a data structure that contains information to enable
+®
+execution from a defined entry point. This data structure is located using a physical address held in the Intel TXT-capable chipset configuration register LT.MLE.JOIN. The register is publicly writable in the chipset by all processors
+®
+and is not restricted by the Intel TXT-capable chipset configuration register lock status. The format of this data
+structure is defined in Table 7-12.
 
-Table 6-12.  RLP MVMM JOIN Data Structure
+Table 7-12.  RLP MVMM JOIN Data Structure
 <table>
 	<tr>
-		<td><b>Offset</b></td>
-		<td><b>Field</b></td>
+		<td><b>Offset Field</b></td>
+		<td><b></b></td>
 	</tr>
 	<tr>
-		<td>0 4 8 12</td>
-		<td>GDT limit GDT base pointer Segment selector initializer EIP</td>
+		<td>0GDT limit</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>4GDT base pointer</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>8</td>
+		<td>Segment selector initializer</td>
+	</tr>
+	<tr>
+		<td>12</td>
+		<td>EIP</td>
 	</tr>
 </table>
 
@@ -57,12 +69,11 @@ using this data structure. The CS selector index is derived directly from the se
 SS, and ES selectors are initialized to CS+8. The segment descriptor fields are initialized implicitly with BASE = 0,
 LIMIT = FFFFFH, G = 1, D = 1, P = 1, S = 1; read/write/access for DS, SS, and ES; and execute/read/access for
 CS. It is the responsibility of external software to establish a GDT pointed to by the MLE JOIN data structure that
-contains descriptor entries consistent with the implicit settings initialized by the processor (see Table 6-6). Certain
-states from the content of Table 6-12 are checked for consistency by the processor prior to execution. A failure of
-any consistency check results in the RLP aborting entry into the protected environment and signaling an Intel® TXT
-shutdown condition. The specific checks performed are documented later in this section. After successful comple-
-tion of processor consistency checks and subsequent initialization, RLP execution in the measured environment
-begins from the entry point at offset 12 (as indicated in Table 6-12).
+contains descriptor entries consistent with the implicit settings initialized by the processor (see Table 7-6). Certain
+states from the content of Table 7-12 are checked for consistency by the processor prior to execution. A failure of
+any consistency check results in the RLP aborting entry into the protected environment and signaling an Intel®
+TXT shutdown condition. The specific checks performed are documented later in this section. After successful
+completion of processor consistency checks and subsequent initialization, RLP execution in the measured environment begins from the entry point at offset 12 (as indicated in Table 7-12).
 
 ### Operation
 
@@ -74,14 +85,15 @@ ELSE IF (in VMX non-root operation)
     THEN VM Exit (reason=”GETSEC instruction”);
 ELSE IF (GETSEC leaf unsupported)
     THEN #UD;
-ELSE IF ((CR0.PE=0) or (CPL>0) or (EFLAGS.VM=1) or (SENTERFLAG=0) or (ACMODEFLAG=1) or (IN_SMM=0) or (in VMX operation) or 
+ELSE IF ((CR0.PE=0) or (CPL>0) or (EFLAGS.VM=1) or (SENTERFLAG=0) or (ACMODEFLAG=1) or (IN_SMM=0) or (in VMX operation) or
 (IA32_APIC_BASE.BSP=0) or (TXT chipset not present))
     THEN #GP(0);
 ELSE
     SignalTXTMsg(WAKEUP);
 END;
 ```
-#### RLP_SIPI_WAKEUP_FROM_SENTER_ROUTINE: (RLP only)
+#### RLP_SIPI_WAKEUP_FROM_SENTER_ROUTINE: (RLP Only)
+
 ```java
 WHILE (no SignalWAKEUP event);
 IF (IA32_SMM_MONITOR_CTL[0] ≠ ILP.IA32_SMM_MONITOR_CTL[0])
@@ -94,52 +106,58 @@ Mask A20M, and NMI external pin events (unmask INIT);
 Mask SignalWAKEUP event;
 Invalidate processor TLB(s);
 Drain outgoing transactions;
-TempGDTRLIMIT← LOAD(LT.MLE.JOIN);
-TempGDTRBASE← LOAD(LT.MLE.JOIN+4);
-TempSegSel← LOAD(LT.MLE.JOIN+8);
-TempEIP← LOAD(LT.MLE.JOIN+12);
+TempGDTRLIMIT ← LOAD(LT.MLE.JOIN);
+TempGDTRBASE ← LOAD(LT.MLE.JOIN+4);
+TempSegSel ← LOAD(LT.MLE.JOIN+8);
+TempEIP ← LOAD(LT.MLE.JOIN+12);
 IF (TempGDTLimit & FFFF0000h)
     THEN TXT-SHUTDOWN(#BadJOINFormat);
 IF ((TempSegSel > TempGDTRLIMIT-15) or (TempSegSel < 8))
     THEN TXT-SHUTDOWN(#BadJOINFormat);
 IF ((TempSegSel.TI=1) or (TempSegSel.RPL≠0))
     THEN TXT-SHUTDOWN(#BadJOINFormat);
-CR0.[PG,CD,NW,AM,WP]← 0;
-CR0.[NE,PE]← 1;
-CR4← 00004000h;
-EFLAGS← 00000002h;
-IA32_EFER← 0;
-GDTR.BASE← TempGDTRBASE;
-GDTR.LIMIT← TempGDTRLIMIT;
-CS.SEL← TempSegSel;
-CS.BASE← 0;
-CS.LIMIT← FFFFFh;
-CS.G← 1;
-CS.D← 1;
-CS.AR← 9Bh;
-DS.SEL← TempSegSel+8;
-DS.BASE← 0;
-DS.LIMIT← FFFFFh;
-DS.G← 1;
-DS.D← 1;
-DS.AR← 93h;
-SS← DS;
-ES← DS;
-DR7← 00000400h;
-IA32_DEBUGCTL← 0;
-EIP← TempEIP;
+CR0.[PG,CD,NW,AM,WP] ← 0;
+CR0.[NE,PE] ← 1;
+CR4 ← 00004000h;
+EFLAGS ← 00000002h;
+IA32_EFER ← 0;
+GDTR.BASE ← TempGDTRBASE;
+GDTR.LIMIT ← TempGDTRLIMIT;
+CS.SEL ← TempSegSel;
+CS.BASE ← 0;
+CS.LIMIT ← FFFFFh;
+CS.G ← 1;
+CS.D ← 1;
+CS.AR ← 9Bh;
+DS.SEL ← TempSegSel+8;
+DS.BASE ← 0;
+DS.LIMIT ← FFFFFh;
+DS.G ← 1;
+```
+```java
+DS.D ← 1;
+DS.AR ← 93h;
+SS ← DS;
+ES ← DS;
+DR7 ← 00000400h;
+IA32_DEBUGCTL ← 0;
+EIP ← TempEIP;
 END;
 ```
 ### Flags Affected
+
 None.
 
 Use of Prefixes
+
 LOCK
 Causes \#UD.
 REP\*
 Cause \#UD (includes REPNE/REPNZ and REP/REPE/REPZ).
 Operand size
 Causes \#UD.
+NP
+66/F2/F3 prefixes are not allowed.
 Segment overrides Ignored.
 Address size
 Ignored.
@@ -179,10 +197,8 @@ All protected mode exceptions apply.
 
 All protected mode exceptions apply.
 
-VM-exit Condition
 Reason (GETSEC)
-IF in VMX non-root operation.
+If in VMX non-root operation.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

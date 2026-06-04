@@ -1,4 +1,4 @@
-<b>PMOVSXBW / PMOVSXBD / PMOVSXBQ / PMOVSXWD / PMOVSXWQ / PMOVSXDQ / VPMOVSXBW / VPMOVSXBD / VPMOVSXBQ / VPMOVSXWD / VPMOVSXWQ / VPMOVSXDQ</b> — Packed Move with Sign Extend
+<b>PMOVSX</b> — Packed Move with Sign Extend
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -133,130 +133,150 @@
 		<td>AVX2</td>
 		<td>Sign extend 4 packed 32-bit integers in the low 16 bytes of xmm2/m128 to 4 packed 64-bit integers in ymm1.</td>
 	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
+	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 20 /r VPMOVSXBW xmm1 {k1}{z}, xmm2/m64</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Sign extend 8 packed 8-bit integers in xmm2/m64 to 8 packed 16-bit integers in zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 20 /r VPMOVSXBW ymm1 {k1}{z}, xmm2/m128</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512BW</td>
+		<td>(AVX512VL AND AVX512BW) OR AVX10.1</td>
 		<td>Sign extend 16 packed 8-bit integers in xmm2/m128 to 16 packed 16-bit integers in ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 20 /r VPMOVSXBW zmm1 {k1}{z}, ymm2/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512BW</td>
+		<td>AVX512BW OR AVX10.1</td>
 		<td>Sign extend 32 packed 8-bit integers in ymm2/m256 to 32 packed 16-bit integers in zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 21 /r VPMOVSXBD xmm1 {k1}{z}, xmm2/m32</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 4 packed 8-bit integers in the low 4 bytes of xmm2/m32 to 4 packed 32-bit integers in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 21 /r VPMOVSXBD ymm1 {k1}{z}, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 8 packed 8-bit integers in the low 8 bytes of xmm2/m64 to 8 packed 32-bit integers in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 21 /r VPMOVSXBD zmm1 {k1}{z}, xmm2/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Sign extend 16 packed 8-bit integers in the low 16 bytes of xmm2/m128 to 16 packed 32-bit integers in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 22 /r VPMOVSXBQ xmm1 {k1}{z}, xmm2/m16</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 2 packed 8-bit integers in the low 2 bytes of xmm2/m16 to 2 packed 64-bit integers in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 22 /r VPMOVSXBQ ymm1 {k1}{z}, xmm2/m32</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 4 packed 8-bit integers in the low 4 bytes of xmm2/m32 to 4 packed 64-bit integers in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 22 /r VPMOVSXBQ zmm1 {k1}{z}, xmm2/m64</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Sign extend 8 packed 8-bit integers in the low 8 bytes of xmm2/m64 to 8 packed 64-bit integers in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 23 /r VPMOVSXWD xmm1 {k1}{z}, xmm2/m64</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 4 packed 16-bit integers in the low 8 bytes of ymm2/mem to 4 packed 32-bit integers in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 23 /r VPMOVSXWD ymm1 {k1}{z}, xmm2/m128</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 8 packed 16-bit integers in the low 16 bytes of ymm2/m128 to 8 packed 32-bit integers in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 23 /r VPMOVSXWD zmm1 {k1}{z}, ymm2/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Sign extend 16 packed 16-bit integers in the low 32 bytes of ymm2/m256 to 16 packed 32-bit integers in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.WIG 24 /r VPMOVSXWQ xmm1 {k1}{z}, xmm2/m32</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 2 packed 16-bit integers in the low 4 bytes of xmm2/m32 to 2 packed 64-bit integers in xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.WIG 24 /r VPMOVSXWQ ymm1 {k1}{z}, xmm2/m64</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 4 packed 16-bit integers in the low 8 bytes of xmm2/m64 to 4 packed 64-bit integers in ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.WIG 24 /r VPMOVSXWQ zmm1 {k1}{z}, xmm2/m128</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Sign extend 8 packed 16-bit integers in the low 16 bytes of xmm2/m128 to 8 packed 64-bit integers in zmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 25 /r VPMOVSXDQ xmm1 {k1}{z}, xmm2/m64</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 2 packed 32-bit integers in the low 8 bytes of xmm2/m64 to 2 packed 64-bit integers in zmm1 using writemask k1.</td>
+	</tr>
+</table>
+
+<table>
+	<tr>
+		<td><b>Opcode/ Instruction</b></td>
+		<td><b>Op / En</b></td>
+		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>CPUID Feature Flag</b></td>
+		<td><b>Description</b></td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 25 /r VPMOVSXDQ ymm1 {k1}{z}, xmm2/m128</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Sign extend 4 packed 32-bit integers in the low 16 bytes of xmm2/m128 to 4 packed 64-bit integers in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 25 /r VPMOVSXDQ zmm1 {k1}{z}, ymm2/m256</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Sign extend 8 packed 32-bit integers in the low 32 bytes of ymm2/m256 to 8 packed 64-bit integers in zmm1 using writemask k1.</td>
 	</tr>
 </table>
@@ -274,40 +294,41 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Half Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Quarter Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
 		<td>Eighth Mem</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Legacy and VEX encoded versions: Packed byte, word, or dword integers in the low bytes of the source operand
 (second operand) are sign extended to word, dword, or quadword integers and stored in packed signed bytes the
 destination operand.
@@ -330,46 +351,54 @@ Note: VEX.vvvv and EVEX.vvvv are reserved and must be 1111b otherwise instructio
 
 
 #### Packed_Sign_Extend_BYTE_to_WORD(DEST, SRC)
+
 ```java
-DEST[15:0] ←SignExtend(SRC[7:0]);
-DEST[31:16] ←SignExtend(SRC[15:8]);
-DEST[47:32] ←SignExtend(SRC[23:16]);
-DEST[63:48] ←SignExtend(SRC[31:24]);
-DEST[79:64] ←SignExtend(SRC[39:32]);
-DEST[95:80] ←SignExtend(SRC[47:40]);
-DEST[111:96] ←SignExtend(SRC[55:48]);
-DEST[127:112] ←SignExtend(SRC[63:56]);
+DEST[15:0] ← SignExtend(SRC[7:0]);
+DEST[31:16] ← SignExtend(SRC[15:8]);
+DEST[47:32] ← SignExtend(SRC[23:16]);
+DEST[63:48] ← SignExtend(SRC[31:24]);
+DEST[79:64] ← SignExtend(SRC[39:32]);
+DEST[95:80] ← SignExtend(SRC[47:40]);
+DEST[111:96] ← SignExtend(SRC[55:48]);
+DEST[127:112] ← SignExtend(SRC[63:56]);
 ```
+
 #### Packed_Sign_Extend_BYTE_to_DWORD(DEST, SRC)
+
 ```java
-DEST[31:0] ←SignExtend(SRC[7:0]);
-DEST[63:32] ←SignExtend(SRC[15:8]);
-DEST[95:64] ←SignExtend(SRC[23:16]);
-DEST[127:96] ←SignExtend(SRC[31:24]);
+DEST[31:0] ← SignExtend(SRC[7:0]);
+DEST[63:32] ← SignExtend(SRC[15:8]);
+DEST[95:64] ← SignExtend(SRC[23:16]);
+DEST[127:96] ← SignExtend(SRC[31:24]);
 ```
 #### Packed_Sign_Extend_BYTE_to_QWORD(DEST, SRC)
+
 ```java
-DEST[63:0] ←SignExtend(SRC[7:0]);
-DEST[127:64] ←SignExtend(SRC[15:8]);
+DEST[63:0] ← SignExtend(SRC[7:0]);
+DEST[127:64] ← SignExtend(SRC[15:8]);
 ```
 #### Packed_Sign_Extend_WORD_to_DWORD(DEST, SRC)
+
 ```java
-DEST[31:0] ←SignExtend(SRC[15:0]);
-DEST[63:32] ←SignExtend(SRC[31:16]);
-DEST[95:64] ←SignExtend(SRC[47:32]);
-DEST[127:96] ←SignExtend(SRC[63:48]);
+DEST[31:0] ← SignExtend(SRC[15:0]);
+DEST[63:32] ← SignExtend(SRC[31:16]);
+DEST[95:64] ← SignExtend(SRC[47:32]);
+DEST[127:96] ← SignExtend(SRC[63:48]);
 ```
 #### Packed_Sign_Extend_WORD_to_QWORD(DEST, SRC)
+
 ```java
-DEST[63:0] ←SignExtend(SRC[15:0]);
-DEST[127:64] ←SignExtend(SRC[31:16]);
+DEST[63:0] ← SignExtend(SRC[15:0]);
+DEST[127:64] ← SignExtend(SRC[31:16]);
 ```
 #### Packed_Sign_Extend_DWORD_to_QWORD(DEST, SRC)
+
 ```java
-DEST[63:0] ←SignExtend(SRC[31:0]);
-DEST[127:64] ←SignExtend(SRC[63:32]);
+DEST[63:0] ← SignExtend(SRC[31:0]);
+DEST[127:64] ← SignExtend(SRC[63:32]);
 ```
-#### VPMOVSXBW (EVEX encoded versions)
+#### VPMOVSXBW (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 Packed_Sign_Extend_BYTE_to_WORD(TMP_DEST[127:0], SRC[63:0])
@@ -384,7 +413,7 @@ FOR j ← 0 TO KL-1
     i ← j * 16
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ← TEMP_DEST[i+15:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
@@ -394,9 +423,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXBD (EVEX encoded versions)
+
+#### VPMOVSXBD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 Packed_Sign_Extend_BYTE_to_DWORD(TMP_DEST[127:0], SRC[31:0])
@@ -411,7 +441,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TEMP_DEST[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
@@ -421,9 +451,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXBQ (EVEX encoded versions)
+#### VPMOVSXBQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 Packed_Sign_Extend_BYTE_to_QWORD(TMP_DEST[127:0], SRC[15:0])
@@ -438,7 +468,7 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TEMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
@@ -448,9 +478,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXWD (EVEX encoded versions)
+
+#### VPMOVSXWD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 Packed_Sign_Extend_WORD_to_DWORD(TMP_DEST[127:0], SRC[63:0])
@@ -465,7 +496,7 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TEMP_DEST[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
@@ -475,9 +506,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXWQ (EVEX encoded versions)
+#### VPMOVSXWQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 Packed_Sign_Extend_WORD_to_QWORD(TMP_DEST[127:0], SRC[31:0])
@@ -492,7 +523,7 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TEMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
@@ -502,9 +533,10 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXDQ (EVEX encoded versions)
+
+#### VPMOVSXDQ (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 Packed_Sign_Extend_DWORD_to_QWORD(TEMP_DEST[127:0], SRC[63:0])
@@ -519,7 +551,7 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TEMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
@@ -529,103 +561,103 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VPMOVSXBW (VEX.256 encoded version)
+#### VPMOVSXBW (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_WORD(DEST[127:0], SRC[63:0])
 Packed_Sign_Extend_BYTE_to_WORD(DEST[255:128], SRC[127:64])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXBD (VEX.256 encoded version)
+#### VPMOVSXBD (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_DWORD(DEST[127:0], SRC[31:0])
 Packed_Sign_Extend_BYTE_to_DWORD(DEST[255:128], SRC[63:32])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXBQ (VEX.256 encoded version)
+#### VPMOVSXBQ (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_QWORD(DEST[127:0], SRC[15:0])
 Packed_Sign_Extend_BYTE_to_QWORD(DEST[255:128], SRC[31:16])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXWD (VEX.256 encoded version)
+#### VPMOVSXWD (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_WORD_to_DWORD(DEST[127:0], SRC[63:0])
 Packed_Sign_Extend_WORD_to_DWORD(DEST[255:128], SRC[127:64])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXWQ (VEX.256 encoded version)
+#### VPMOVSXWQ (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_WORD_to_QWORD(DEST[127:0], SRC[31:0])
 Packed_Sign_Extend_WORD_to_QWORD(DEST[255:128], SRC[63:32])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXDQ (VEX.256 encoded version)
+#### VPMOVSXDQ (VEX.256 Encoded Version)
+
 ```java
 Packed_Sign_Extend_DWORD_to_QWORD(DEST[127:0], SRC[63:0])
 Packed_Sign_Extend_DWORD_to_QWORD(DEST[255:128], SRC[127:64])
-DEST[MAXVL-1:256] ← 0
 ```
-#### VPMOVSXBW (VEX.128 encoded version)
+
+#### VPMOVSXBW (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_WORDDEST[127:0], SRC[127:0]()
-DEST[MAXVL-1:128] ←0
 ```
-#### VPMOVSXBD (VEX.128 encoded version)
+#### VPMOVSXBD (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_DWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] ←0
 ```
-#### VPMOVSXBQ (VEX.128 encoded version)
+#### VPMOVSXBQ (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_BYTE_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] ←0
 ```
-#### VPMOVSXWD (VEX.128 encoded version)
+#### VPMOVSXWD (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_WORD_to_DWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] ←0
 ```
-#### VPMOVSXWQ (VEX.128 encoded version)
+#### VPMOVSXWQ (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_WORD_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] ←0
 ```
-#### VPMOVSXDQ (VEX.128 encoded version)
+#### VPMOVSXDQ (VEX.128 Encoded Version)
+
 ```java
 Packed_Sign_Extend_DWORD_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] ←0
 ```
 #### PMOVSXBW
+
 ```java
 Packed_Sign_Extend_BYTE_to_WORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 #### PMOVSXBD
+
 ```java
 Packed_Sign_Extend_BYTE_to_DWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 #### PMOVSXBQ
+
 ```java
 Packed_Sign_Extend_BYTE_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 #### PMOVSXWD
+
 ```java
 Packed_Sign_Extend_WORD_to_DWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 #### PMOVSXWQ
+
 ```java
 Packed_Sign_Extend_WORD_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 #### PMOVSXDQ
+
 ```java
 Packed_Sign_Extend_DWORD_to_QWORD(DEST[127:0], SRC[127:0])
-DEST[MAXVL-1:128] (Unmodified)
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -633,6 +665,7 @@ VPMOVSXBW __m512i _mm512_cvtepi8_epi16(__m512i a);
 VPMOVSXBW __m512i _mm512_mask_cvtepi8_epi16(__m512i a, __mmask32 k, __m512i b);
 VPMOVSXBW __m512i _mm512_maskz_cvtepi8_epi16( __mmask32 k, __m512i b);
 VPMOVSXBD __m512i _mm512_cvtepi8_epi32(__m512i a);
+```
 VPMOVSXBD __m512i _mm512_mask_cvtepi8_epi32(__m512i a, __mmask16 k, __m512i b);
 VPMOVSXBD __m512i _mm512_maskz_cvtepi8_epi32( __mmask16 k, __m512i b);
 VPMOVSXBQ __m512i _mm512_cvtepi8_epi64(__m512i a);
@@ -683,17 +716,18 @@ PMOVSXBQ __m128i _mm_ cvtepi8_epi64 ( __m128i a);
 PMOVSXWD __m128i _mm_ cvtepi16_epi32 ( __m128i a);
 PMOVSXWQ __m128i _mm_ cvtepi16_epi64 ( __m128i a);
 PMOVSXDQ __m128i _mm_ cvtepi32_epi64 ( __m128i a);
-```
+
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 5.
-EVEX-encoded instruction, see Exceptions Type E5.
+Non-EVEX-encoded instruction, see Table 2-22, “Type 5 Class Exception Conditions.”
+
+Additionally:
 <p>#UD
 If VEX.vvvv != 1111B, or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

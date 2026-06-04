@@ -1,7 +1,7 @@
 INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-<b>VRCP28SD</b> — Approximation to the Reciprocal of Scalar Double-Precision Floating-Point Value
+<b>VRCP28SD</b> — Approximation to the Reciprocal of Scalar Double Precision Floating-Point Value
 
-with Less Than 2^-28 Relative Error
+With Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -11,11 +11,11 @@ with Less Than 2^-28 Relative Error
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.66.0F38.W1 CB /r VRCP28SD xmm1 {k1}{z}, xmm2, xmm3/m64 {sae}</td>
+		<td>EVEX.LLIG.66.0F38.W1 CB /r VRCP28SD xmm1 {k1}{z}, xmm2, xmm3/m64 {sae}</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
-		<td>Computes the approximate reciprocal ( < 2^-28 relative error) of the scalar double-precision floating-point value in xmm3/m64 and stores the results in xmm1. Under writemask. Also, upper double-precision floating-point value (bits[127:64]) from xmm2 is copied to xmm1[127:64].</td>
+		<td>Computes the approximate reciprocal ( < 2^-28 relative error) of the scalar double precision floating-point value in xmm3/m64 and stores the results in xmm1. Under writemask. Also, upper double precision floating-point value (bits[127:64]) from xmm2 is copied to xmm1[127:64].</td>
 	</tr>
 </table>
 
@@ -34,14 +34,15 @@ with Less Than 2^-28 Relative Error
 		<td>A</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Computes the reciprocal approximation of the low float64 value in the second source operand (the third operand)
 and store the result to the destination operand (the first operand). The approximate reciprocal is evaluated with
 less than 2^-28 of maximum relative error. The result is written into the low float64 element of the destination
@@ -57,60 +58,62 @@ If any source element is NaN, the quietized NaN source value is returned for tha
 The first source operand is an XMM register. The second source operand is an XMM register or a 64-bit memory
 location. The destination operand is a XMM register, conditionally updated using writemask k1.
 
-A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/refer-
-ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+A numerically exact implementation of VRCP28xx can be found at https://software.intel.com/en-us/articles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
-#### VRCP28SD ((EVEX encoded versions)
+#### VRCP28SD ((EVEX Encoded Versions)
+
 ```java
 IF k1[0] OR *no writemask* THEN
             DEST[63: 0] ← RCP_28_DP(1.0/SRC2[63: 0]);
-ELSE 
+ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[63: 0] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[63: 0] ← 0
         FI;
 FI;
 ENDFOR;
 DEST[127:64] ← SRC1[127: 64]
-DEST[MAXVL-1:128] ← 0
+```
+```java
                             INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 6-36. VRCP28SD Special Cases
+#### Table 8-4. VRCP28SD Special Cases
+
 ```java
+```
 <table>
 	<tr>
-		<td><b>Input value</b></td>
-		<td><b>Result value</b></td>
+		<td><b>Input Value</b></td>
+		<td><b>Result Value</b></td>
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>NAN</td>
+		<td>NAN -1022</td>
 		<td>QNAN(input)</td>
 		<td>If (SRC = SNaN) then #I</td>
 	</tr>
 	<tr>
-		<td>0 ≤ X < 2-1022</td>
+		<td>-1022 0 ≤ X < 2 -1022</td>
 		<td>INF</td>
 		<td>Positive input denormal or zero; #Z</td>
 	</tr>
 	<tr>
-		<td>-2-1022 < X ≤ -0</td>
+		<td>-1022 -2 < X ≤ -0 1022</td>
 		<td>-INF</td>
 		<td>Negative input denormal or zero; #Z</td>
 	</tr>
 	<tr>
-		<td>X > 21022</td>
+		<td>1022 X > 2 1022</td>
 		<td>+0.0f</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>X < -21022</td>
+		<td>1022 X < -2</td>
 		<td>-0.0f</td>
 		<td></td>
 	</tr>
@@ -120,23 +123,23 @@ DEST[MAXVL-1:128] ← 0
 		<td></td>
 	</tr>
 	<tr>
-		<td>X = -∞</td>
-		<td>-0.0f</td>
+		<td>X = -∞ -n</td>
+		<td>-0.0f n</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>X = 2-n</td>
-		<td>2n</td>
+		<td>-n X = 2 -n</td>
+		<td>n 2 n</td>
 		<td>Exact result (unless input/output is a denormal)</td>
 	</tr>
 	<tr>
-		<td>X = -2-n</td>
-		<td>-2n</td>
+		<td>-n X = -2</td>
+		<td>n -2</td>
 		<td>Exact result (unless input/output is a denormal)</td>
 	</tr>
 </table>
 
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VRCP28SD __m128d _mm_rcp28_round_sd ( __m128d a, __m128d b, int sae);
@@ -144,12 +147,12 @@ VRCP28SD __m128d _mm_mask_rcp28_round_sd(__m128d s, __mmask8 m, __m128d a, __m12
 VRCP28SD __m128d _mm_maskz_rcp28_round_sd(__mmask8 m, __m128d a, __m128d b, int sae);
 ```
 ### SIMD Floating-Point Exceptions
-Invalid (if SNaN input), Divide-by-zero
+
+Invalid (if SNaN input), Divide-by-zero.
 
 ### Other Exceptions
 
-See Exceptions Type E3.
+See Table 2-49, “Type E3 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

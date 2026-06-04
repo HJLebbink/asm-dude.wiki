@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EEXTEND</b> — Extend Uninitialized Enclave Measurement by 256 Bytes
 <table>
 	<tr>
@@ -36,9 +36,9 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function updates the MRENCLAVE measurement register of an SECS with the measurement of an EXTEND
-string compromising of “EEXTEND” || ENCLAVEOFFSET || PADDING || 256 bytes of the enclave page. This instruction
- can only be executed when current privilege level is 0 and the enclave is uninitialized.
+string compromising of “EEXTEND” || ENCLAVEOFFSET || PADDING || 256 bytes of the enclave page. This instruction can only be executed when current privilege level is 0 and the enclave is uninitialized.
 
 RBX contains the effective address of the SECS of the region to be measured. The address must be the same as the
 one used to add the page into the enclave.
@@ -88,37 +88,34 @@ EEXTEND Faulting Conditions
 
 Concurrency Restrictions
 
-Table 40-23.  Base Concurrency Restrictions of EEXTEND
+Table 41-22.  Base Concurrency Restrictions of EEXTEND
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td rowspan=2>EEXTEND</td>
 		<td>Target [DS:RCX]</td>
 		<td>Shared</td>
 		<td>#GP</td>
-		<td></td>
 	</tr>
 	<tr>
 		<td>SECS [DS:RBX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 </table>
 
-40-40 Vol. 3D
-SGX INSTRUCTION REFERENCES
+41-38 Vol. 3D
+INTEL® SGX INSTRUCTION REFERENCES
 
-Table 40-24.  Additional Concurrency Restrictions of EEXTEND
+Table 41-23.  Additional Concurrency Restrictions of EEXTEND
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -128,7 +125,7 @@ Table 40-24.  Additional Concurrency Restrictions of EEXTEND
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -164,7 +161,9 @@ Table 40-24.  Additional Concurrency Restrictions of EEXTEND
 
 
 #### Temp Variables in EEXTEND Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -192,41 +191,45 @@ Table 40-24.  Additional Concurrency Restrictions of EEXTEND
 	</tr>
 </table>
 
+```java
 TMP_MODE64 ← ((IA32_EFER.LMA = 1) && (CS.L = 1));
 IF (DS:RBX is not 4096 Byte Aligned)
     THEN #GP(0); FI;
-IF (DS:RBX does resolve to an EPC page) 
+IF (DS:RBX does not resolve to an EPC page)
     THEN #PF(DS:RBX); FI;
-IF (DS:RCX is not 256Byte Aligned) 
+IF (DS:RCX is not 256Byte Aligned)
     THEN #GP(0); FI;
 IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 (* make sure no other Intel SGX instruction is accessing EPCM *)
-IF (Other instructions accessing EPCM) 
+IF (Other instructions accessing EPCM)
     THEN #GP(0); FI;
 IF (EPCM(DS:RCX). VALID = 0)
     THEN #PF(DS:RCX); FI;
-(* make sure that DS:RCX (DST) is pointing to a PT_REG or PT_TCS *) 
-IF ( (EPCM(DS:RCX).PT ≠ PT_REG) and (EPCM(DS:RCX).PT ≠ PT_TCS) )
+(* make sure that DS:RCX (DST) is pointing to a PT_REG or PT_TCS or PT_SS_FIRST or PT_SS_REST *)
+IF ( (EPCM(DS:RCX).PT ≠ PT_REG) and (EPCM(DS:RCX).PT ≠ PT_TCS)
+    and (EPCM(DS:RCX).PT ≠ PT_SS_FIRST) and (EPCM(DS:RCX).PT ≠ PT_SS_REST))
     THEN #PF(DS:RCX); FI;
 TMP_SECS ← Get_SECS_ADDRESS();
 IF (DS:RBX does not resolve to TMP_SECS)
     THEN #GP(0); FI;
-(* make sure no other instruction is accessing MRENCLAVE or ATTRIBUTES.INIT *) 
-IF ( (Other instruction accessing MRENCLAVE) or (Other instructions checking or updating the initialized state of the SECS)) 
+(* make sure no other instruction is accessing MRENCLAVE or ATTRIBUTES.INIT *)
+IF ( (Other instruction accessing MRENCLAVE) or (Other instructions checking or updating the initialized state of the SECS))
+                            Vol. 3D 41-39
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
     THEN #GP(0); FI;
-                            Vol. 3D 40-41
-SGX INSTRUCTION REFERENCES
 (* Calculate enclave offset *)
-TMP_ENCLAVEOFFSET ←EPCM(DS:RCX).ENCLAVEADDRESS - TMP_SECS.BASEADDR;
-TMP_ENCLAVEOFFSET ←TMP_ENCLAVEOFFSET + (DS:RCX & 0FFFH)
+TMP_ENCLAVEOFFSET ← EPCM(DS:RCX).ENCLAVEADDRESS - TMP_SECS.BASEADDR;
+TMP_ENCLAVEOFFSET ← TMP_ENCLAVEOFFSET + (DS:RCX & 0FFFH)
 (* Add EEXTEND message and offset to MRENCLAVE *)
 TMPUPDATEFIELD[63:0] ← 00444E4554584545H; // “EEXTEND”
 TMPUPDATEFIELD[127:64] ← TMP_ENCLAVEOFFSET;
 TMPUPDATEFIELD[511:128] ← 0; // 48 bytes
 TMP_SECS.MRENCLAVE ← SHA256UPDATE(TMP_SECS.MRENCLAVE, TMPUPDATEFIELD)
 INC enclave’s MRENCLAVE update counter;
-(*Add 256 bytes to MRENCLAVE, 64 byte at a time *) 
+(*Add 256 bytes to MRENCLAVE, 64 byte at a time *)
 TMP_SECS.MRENCLAVE ← SHA256UPDATE(TMP_SECS.MRENCLAVE, DS:RCX[511:0] );
 TMP_SECS.MRENCLAVE ← SHA256UPDATE(TMP_SECS.MRENCLAVE, DS:RCX[1023: 512] );
 TMP_SECS.MRENCLAVE ← SHA256UPDATE(TMP_SECS.MRENCLAVE, DS:RCX[1535: 1024] );
@@ -234,6 +237,7 @@ TMP_SECS.MRENCLAVE ← SHA256UPDATE(TMP_SECS.MRENCLAVE, DS:RCX[2047: 1536] );
 INC enclave’s MRENCLAVE update counter by 4;
 ```
 ### Flags Affected
+
 None
 
 ### Protected Mode Exceptions
@@ -270,8 +274,7 @@ If the address in RCX points to a page which is not PT_TCS or PT_REG.
 If the address in RCX points to a non-EPC page.
 If the address in RCX points to an invalid EPC page.
 
-40-42 Vol. 3D
+41-40 Vol. 3D
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

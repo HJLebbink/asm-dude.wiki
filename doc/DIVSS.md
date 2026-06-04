@@ -1,4 +1,4 @@
-<b>DIVSS</b> — Divide Scalar Single-Precision Floating-Point Values
+<b>DIVSS</b> — Divide Scalar Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,21 +12,21 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
-		<td>Divide low single-precision floating-point value in xmm1 by low single-precision floating-point value in xmm2/m32.</td>
+		<td>Divide low single precision floating-point value in xmm1 by low single precision floating-point value in xmm2/m32.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.LIG.F3.0F.WIG 5E /r VDIVSS xmm1, xmm2, xmm3/m32</td>
+		<td>VEX.LIG.F3.0F.WIG 5E /r VDIVSS xmm1, xmm2, xmm3/m32</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Divide low single-precision floating-point value in xmm2 by low single-precision floating-point value in xmm3/m32.</td>
+		<td>Divide low single precision floating-point value in xmm2 by low single precision floating-point value in xmm3/m32.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.LIG.F3.0F.W0 5E /r VDIVSS xmm1 {k1}{z}, xmm2, xmm3/m32{er}</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Divide low single-precision floating-point value in xmm2 by low single-precision floating-point value in xmm3/m32.</td>
+		<td>EVEX.LLIG.F3.0F.W0 5E /r VDIVSS xmm1 {k1}{z}, xmm2, xmm3/m32{er}</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Divide low single precision floating-point value in xmm2 by low single precision floating-point value in xmm3/m32.</td>
 	</tr>
 </table>
 
@@ -43,42 +43,40 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
-		<td>VEX.vvvv</td>
+		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Divides the low single-precision floating-point value in the first source operand by the low single-precision floating-
-point value in the second source operand, and stores the single-precision floating-point result in the destination
+
+Divides the low single precision floating-point value in the first source operand by the low single precision floating-point value in the second source operand, and stores the single precision floating-point result in the destination
 operand. The second source operand can be an XMM register or a 32-bit memory location.
 
-128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-
-1:32) of the corresponding YMM destination register remain unchanged.
+128-bit Legacy SSE version: The first source operand and the destination operand are the same. Bits (MAXVL-1:32) of the corresponding YMM destination register remain unchanged.
 
 VEX.128 encoded version: The first source operand is an xmm register encoded by VEX.vvvv. The three high-order
-doublewords of the destination operand are copied from the first source operand. Bits (MAXVL-1:128) of the destination
- register are zeroed.
+doublewords of the destination operand are copied from the first source operand. Bits (MAXVL-1:128) of the destination register are zeroed.
 
 EVEX.128 encoded version: The first source operand is an xmm register encoded by EVEX.vvvv. The doubleword
 elements of the destination operand at bits 127:32 are copied from the first source operand. Bits (MAXVL-1:128)
@@ -86,45 +84,43 @@ of the destination register are zeroed.
 
 EVEX version: The low doubleword element of the destination is updated according to the writemask.
 
-Software should ensure VDIVSS is encoded with VEX.L=0. Encoding VDIVSS with VEX.L=1 may encounter 
-unpredictable behavior across different processor generations.
+Software should ensure VDIVSS is encoded with VEX.L=0. Encoding VDIVSS with VEX.L=1 may encounter unpredictable behavior across different processor generations.
 
 ### Operation
 
 
-#### VDIVSS (EVEX encoded version)
+#### VDIVSS (EVEX Encoded Version)
+
 ```java
 IF (EVEX.b = 1) AND SRC2 *is a register*
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 IF k1[0] or *no writemask*
     THEN
             DEST[31:0] ← SRC1[31:0] / SRC2[31:0]
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[31:0] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 THEN DEST[31:0] ← 0
         FI;
 FI;
 DEST[127:32] ← SRC1[127:32]
-DEST[MAXVL-1:128] ← 0
 ```
-#### VDIVSS (VEX.128 encoded version)
+#### VDIVSS (VEX.128 Encoded Version)
+
 ```java
-DEST[31:0] ←SRC1[31:0] / SRC2[31:0]
-DEST[127:32] ←SRC1[127:32]
-DEST[MAXVL-1:128] ←0
+DEST[31:0] ← SRC1[31:0] / SRC2[31:0]
+DEST[127:32] ← SRC1[127:32]
 ```
-#### DIVSS (128-bit Legacy SSE version)
+#### DIVSS (128-bit Legacy SSE Version)
+
 ```java
-DEST[31:0] ←DEST[31:0] / SRC[31:0]
-DEST[MAXVL-1:32] (Unmodified)
+DEST[31:0] ← DEST[31:0] / SRC[31:0]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -136,14 +132,10 @@ VDIVSS __m128 _mm_maskz_div_round_ss( __mmask8 k, __m128 a, __m128 b, int);
 DIVSS __m128 _mm_div_ss(__m128 a, __m128 b);
 ```
 ### SIMD Floating-Point Exceptions
-Overflow, Underflow, Invalid, Divide-by-Zero, Precision, Denormal
+
+Overflow, Underflow, Invalid, Divide-by-Zero, Precision, Denormal.
 
 ### Other Exceptions
 
-VEX-encoded instructions, see Exceptions Type 3.
-
-EVEX-encoded instructions, see Exceptions Type E3.
-
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

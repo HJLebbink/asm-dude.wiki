@@ -1,4 +1,4 @@
-<b>VSCALEFPD</b> — Scale Packed Float64 Values With Float64 Values
+<b>VSCALEFPD</b> — Scale Packed Float64 Values with Float64 Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,25 +8,25 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 2C /r VSCALEFPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 2C /r VSCALEFPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Scale the packed double-precision floating-point values in xmm2 using values from xmm3/m128/m64bcst. Under writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Scale the packed double precision floating-point values in xmm2 using values from xmm3/m128/m64bcst. Under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 2C /r VSCALEFPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 2C /r VSCALEFPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Scale the packed double-precision floating-point values in ymm2 using values from ymm3/m256/m64bcst. Under writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Scale the packed double precision floating-point values in ymm2 using values from ymm3/m256/m64bcst. Under writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 2C /r VSCALEFPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst{er}</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Scale the packed double-precision floating-point values in zmm2 using values from zmm3/m512/m64bcst. Under writemask k1.</td>
+		<td>EVEX.512.66.0F38.W1 2C /r VSCALEFPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst{er}</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Scale the packed double precision floating-point values in zmm2 using values from zmm3/m512/m64bcst. Under writemask k1.</td>
 	</tr>
 </table>
 
@@ -47,17 +47,20 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Performs a floating-point scale of the packed double-precision floating-point values in the first source operand by
-multiplying it by 2 power of the double-precision floating-point values in second source operand.
+
+Performs a floating-point scale of the packed double precision floating-point values in the first source operand by
+multiplying them by 2 to the power of the double precision floating-point values in second source operand.
 
 The equation of this operation is given by:
-zmm1 := zmm2\*2floor(zmm3).
+floor(zmm3)
+.
+zmm1 := zmm2\*2
 Floor(zmm3) means maximum integer value ≤ zmm3.
 
 If the result cannot be represented in double precision, then the proper overflow response (for positive scaling
@@ -69,9 +72,8 @@ The first source operand is a ZMM/YMM/XMM register. The second source operand is
 512/256/128-bit memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory location. The
 destination operand is a ZMM/YMM/XMM register conditionally updated with writemask k1.
 
-Handling of special-case input values are listed in Table 5-30 and Table 5-31.
-
-Table 5-30. \VSCALEFPD/SD/PS/SS Special Cases
+Handling of special-case input values are listed in Table 5-37 and Table 5-38.
+Table 5-37. VSCALEFPD/SD/PS/SS Special Cases
 <table>
 	<tr>
 		<td><b></b></td>
@@ -126,8 +128,8 @@ Table 5-30. \VSCALEFPD/SD/PS/SS Special Cases
 	</tr>
 	<tr>
 		<td></td>
-		<td>Denorm/Norm QNaN(Src2)</td>
-		<td></td>
+		<td>Denorm/Norm</td>
+		<td>QNaN(Src2)</td>
 		<td>±INF (Src1 sign)</td>
 		<td>±0 (Src1 sign)</td>
 		<td>Compute Result</td>
@@ -135,20 +137,20 @@ Table 5-30. \VSCALEFPD/SD/PS/SS Special Cases
 	</tr>
 </table>
 
-Table 5-31. Additional VSCALEFPD/SD Special Cases
+Table 5-38. Additional VSCALEFPD/SD Special Cases
 <table>
 	<tr>
-		<td><b>Special Case</b></td>
+		<td><b>Special Case -1074</b></td>
 		<td><b>Returned value</b></td>
 		<td><b>Faults</b></td>
 	</tr>
 	<tr>
-		<td>|result| < 2-1074</td>
+		<td>-1074 |result| < 2 1024</td>
 		<td>±0 or ±Min-Denormal (Src1 sign)</td>
 		<td>Underflow</td>
 	</tr>
 	<tr>
-		<td>|result| ≥ 21024</td>
+		<td>1024 |result| ≥ 2</td>
 		<td>±INF (Src1 sign) or ±Max-normal (Src1 sign)</td>
 		<td>Overflow</td>
 	</tr>
@@ -169,13 +171,14 @@ DEST[63:0] ← TMP_SRC1[63:0] * POW(2, Floor(TMP_SRC2[63:0]))
 }
 ```
 #### VSCALEFPD (EVEX encoded versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 IF (VL = 512) AND (EVEX.b = 1) AND (SRC2 *is register*)
     THEN
-        SET_RM(EVEX.RC);
-    ELSE 
-        SET_RM(MXCSR.RM);
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(EVEX.RC);
+    ELSE
+        SET_ROUNDING_MODE_FOR_THIS_INSTRUCTION(MXCSR.RC);
 FI;
 FOR j ← 0 TO KL-1
     i ← j * 64
@@ -184,18 +187,17 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+63:i] ← SCALE(SRC1[i+63:i], SRC2[63:0]);
                 ELSE DEST[i+63:i] ← SCALE(SRC1[i+63:i], SRC2[i+63:i]);
             FI;
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VSCALEFPD __m512d _mm512_scalef_round_pd(__m512d a, __m512d b, int rounding);
@@ -212,13 +214,13 @@ VSCALEFPD __m128d _mm_mask_scalef_pd(__m128d s, __mmask8 k, __m128d a, __m128d b
 VSCALEFPD __m128d _mm_maskz_scalef_pd(__mmask8 k, __m128d a, __m128d b);
 ```
 ### SIMD Floating-Point Exceptions
+
 Overflow, Underflow, Invalid, Precision, Denormal (for Src1).
 Denormal is not reported for Src2.
 
 ### Other Exceptions
 
-See Exceptions Type E2.
+See Table 2-48, “Type E2 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

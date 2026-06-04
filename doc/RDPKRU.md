@@ -30,20 +30,20 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Reads the value of PKRU into EAX and clears EDX. ECX must be 0 when RDPKRU is executed; otherwise, a general-
-protection exception (\#GP) occurs.
+
+Reads the value of PKRU into EAX and clears EDX. ECX must be 0 when RDPKRU is executed; otherwise, a general-protection exception (\#GP) occurs.
 
 RDPKRU can be executed only if CR4.PKE = 1; otherwise, an invalid-opcode exception (\#UD) occurs. Software can
-discover the value of CR4.PKE by examining CPUID.(EAX=07H,ECX=0H):ECX.OSPKE [bit 4].
+discover the value of CR4.PKE by examining CPUID.07H.00H:ECX.OSPKE[4].
 
 On processors that support the Intel 64 Architecture, the high-order 32-bits of RCX are ignored and the high-order
 32-bits of RDX and RAX are cleared.
@@ -51,11 +51,11 @@ On processors that support the Intel 64 Architecture, the high-order 32-bits of 
 ### Operation
 
 ```java
-IF (ECX = 0) 
+IF (ECX = 0)
     THEN
         EAX ← PKRU;
         EDX ← 0;
-    ELSE #GP(0); 
+    ELSE #GP(0);
 FI;
 ```
 ### Flags Affected
@@ -64,13 +64,12 @@ None.
 
 ### C/C++ Compiler Intrinsic Equivalent
 ```c
-RDPKRU:
-uint32_t _rdpkru_u32(void);
+RDPKRU uint32_t _rdpkru_u32(void);
 ```
 ### Protected Mode Exceptions
 
-If ECX ≠ 0.
 <p>#GP(0)
+If ECX ≠ 0.
 <p>#UD
 If the LOCK prefix is used.
 If CR4.PKE = 0.
@@ -88,8 +87,8 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
 ### 64-Bit Mode Exceptions
+
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

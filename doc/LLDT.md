@@ -31,14 +31,15 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the source operand into the segment selector field of the local descriptor table register (LDTR). The source
 operand (a general-purpose register or a memory location) contains a segment selector that points to a local
 descriptor table (LDT). After the segment selector is loaded in the LDTR, the processor uses the segment selector
@@ -61,13 +62,13 @@ In 64-bit mode, the operand size is fixed at 16 bits.
 ### Operation
 
 ```java
-IF SRC(Offset) > descriptor table limit 
+IF SRC(Offset) > descriptor table limit
     THEN #GP(segment selector); FI;
 IF segment selector is valid
     Read segment descriptor;
-    IF SegmentDescriptor(Type) ≠ LDT 
+    IF SegmentDescriptor(Type) ≠ LDT
         THEN #GP(segment selector); FI;
-    IF segment descriptor is not present 
+    IF segment descriptor is not present
         THEN #NP(segment selector); FI;
     LDTR(SegmentSelector) ← SRC;
     LDTR(SegmentDescriptor) ← GDTSegmentDescriptor;
@@ -76,9 +77,10 @@ FI;
 ```
 ### Flags Affected
 
-None
+None.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If the current privilege level is not 0.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -129,5 +131,4 @@ If a page fault occurs.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

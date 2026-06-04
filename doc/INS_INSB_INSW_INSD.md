@@ -14,7 +14,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input byte from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.*</td>
+		<td>Input byte from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>6D</td>
@@ -22,7 +22,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input word from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.1</td>
+		<td>Input word from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>6D</td>
@@ -30,7 +30,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input doubleword from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.1</td>
+		<td>Input doubleword from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>6C</td>
@@ -38,7 +38,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input byte from I/O port specified in DX into memory location specified with ES:(E)DI or RDI.1</td>
+		<td>Input byte from I/O port specified in DX into memory location specified with ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>6D</td>
@@ -46,7 +46,7 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input word from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.1</td>
+		<td>Input word from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 	<tr>
 		<td>6D</td>
@@ -54,11 +54,12 @@
 		<td>ZO</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Input doubleword from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.1</td>
+		<td>Input doubleword from I/O port specified in DX into memory location specified in ES:(E)DI or RDI.<sup>1</sup></td>
 	</tr>
 </table>
 
-\* In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
+NOTES:
+1. In 64-bit mode, only 64-bit (RDI) and 32-bit (EDI) address sizes are supported. In non-64-bit mode, only 32-bit (EDI) and 16-bit (DI)
 address sizes are supported.
 
 ### Instruction Operand Encoding
@@ -72,25 +73,24 @@ address sizes are supported.
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Copies the data from the I/O port specified with the source operand (second operand) to the destination operand
 (first operand). The source operand is an I/O port address (from 0 to 65,535) that is read from the DX register. The
 destination operand is a memory location, the address of which is read from either the ES:DI, ES:EDI or the RDI
 registers (depending on the address-size attribute of the instruction, 16, 32 or 64, respectively). (The ES segment
 cannot be overridden with a segment override prefix.) The size of the I/O port being accessed (that is, the size of
-the source and destination operands) is determined by the opcode for an 8-bit I/O port or by the operand-size attri-
-bute of the instruction for a 16- or 32-bit I/O port.
+the source and destination operands) is determined by the opcode for an 8-bit I/O port or by the operand-size attribute of the instruction for a 16- or 32-bit I/O port.
 
-At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the “no-
-operands” form. The explicit-operands form (specified with the INS mnemonic) allows the source and destination
+At the assembly-code level, two forms of this instruction are allowed: the “explicit-operands” form and the “no-operands” form. The explicit-operands form (specified with the INS mnemonic) allows the source and destination
 operands to be specified explicitly. Here, the source operand must be “DX,” and the destination operand should be
 a symbol that indicates the size of the I/O port and the destination address. This explicit-operands form is provided
 to allow documentation; however, note that the documentation provided by this form can be misleading. That is,
@@ -109,11 +109,13 @@ DF flag is 0, the (E)DI register is incremented; if the DF flag is 1, the (E)DI 
 register is incremented or decremented by 1 for byte operations, by 2 for word operations, or by 4 for doubleword
 operations.
 The INS, INSB, INSW, and INSD instructions can be preceded by the REP prefix for block input of ECX bytes, words,
-or doublewords. See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel®
+®
+or doublewords. See “REP/REPE/REPZ/REPNE/REPNZ—Repeat String Operation Prefix” in Chapter 4 of the Intel
 64 and IA-32 Architectures Software Developer’s Manual, Volume 2B, for a description of the REP prefix.
 
 These instructions are only useful for accessing I/O ports located in the processor’s I/O address space. See Chapter
-18, “Input/Output,” in the Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more
+®
+20, “Input/Output,” in the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for more
 information on accessing I/O ports in the I/O address space.
 
 In 64-bit mode, default address size is 64 bits, 32 bit address size is supported using the prefix 67H. The address
@@ -121,8 +123,7 @@ of the memory destination is specified by RDI or EDI. 16-bit address size is not
 operand size is not promoted.
 
 These instructions may read from the I/O port without writing to the memory location if an exception or VM exit
-occurs due to the write (e.g. \#PF). If this would be problematic, for example because the I/O port read has side-
-effects, software should ensure the write to the memory location does not cause an exception or VM exit.
+occurs due to the write (e.g. \#PF). If this would be problematic, for example because the I/O port read has side-effects, software should ensure the write to the memory location does not cause an exception or VM exit.
 
 ### Operation
 
@@ -132,7 +133,7 @@ IF ((PE = 1) and ((CPL > IOPL) or (VM = 1)))
         IF (Any I/O Permission Bit for I/O port being accessed = 1)
             THEN (* I/O operation is not allowed *)
                 #GP(0);
-            ELSE (* I/O operation is allowed *) 
+            ELSE (* I/O operation is allowed *)
                 DEST ← SRC; (* Read from I/O port *)
         FI;
     ELSE (Real Mode or Protected Mode with CPL IOPL *)
@@ -141,36 +142,38 @@ FI;
 Non-64-bit Mode:
 IF (Byte transfer)
     THEN IF DF = 0
-        THEN (E)DI ← (E)DI + 1; 
+        THEN (E)DI ← (E)DI + 1;
         ELSE (E)DI ← (E)DI – 1; FI;
     ELSE IF (Word transfer)
         THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 2; 
+            THEN (E)DI ← (E)DI + 2;
             ELSE (E)DI ← (E)DI – 2; FI;
         ELSE (* Doubleword transfer *)
             THEN IF DF = 0
-                THEN (E)DI ← (E)DI + 4; 
+                THEN (E)DI ← (E)DI + 4;
                 ELSE (E)DI ← (E)DI – 4; FI;
         FI;
 FI;
-FI64-bit Mode:
 IF (Byte transfer)
     THEN IF DF = 0
-        THEN (E|R)DI ← (E|R)DI + 1; 
+        THEN (E|R)DI ← (E|R)DI + 1;
         ELSE (E|R)DI ← (E|R)DI – 1; FI;
     ELSE IF (Word transfer)
         THEN IF DF = 0
-            THEN (E)DI ← (E)DI + 2; 
+            THEN (E)DI ← (E)DI + 2;
             ELSE (E)DI ← (E)DI – 2; FI;
         ELSE (* Doubleword transfer *)
             THEN IF DF = 0
-                THEN (E|R)DI ← (E|R)DI + 4; 
+                THEN (E|R)DI ← (E|R)DI + 4;
+```
+```java
                 ELSE (E|R)DI ← (E|R)DI – 4; FI;
         FI;
 FI;
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Protected Mode Exceptions
 
@@ -228,5 +231,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

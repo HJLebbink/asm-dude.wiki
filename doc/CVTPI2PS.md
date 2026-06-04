@@ -1,4 +1,4 @@
-<b>CVTPI2PS</b> — Convert Packed Dword Integers to Packed Single-Precision FP Values
+<b>CVTPI2PS</b> — Convert Packed Dword Integers to Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -9,10 +9,10 @@
 	</tr>
 	<tr>
 		<td>NP 0F 2A /r CVTPI2PS xmm, mm/m64</td>
-		<td>RM Valid</td>
-		<td></td>
+		<td>RM</td>
 		<td>Valid</td>
-		<td>Convert two signed doubleword integers from mm/m64 to two single-precision floating-point values in xmm.</td>
+		<td>Valid</td>
+		<td>Convert two signed doubleword integers from mm/m64 to two single precision floating-point values in xmm.</td>
 	</tr>
 </table>
 
@@ -28,17 +28,18 @@
 	</tr>
 	<tr>
 		<td>RM</td>
-		<td>ModRM:reg (w)</td>
+		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Converts two packed signed doubleword integers in the source operand (second operand) to two packed 
-single-precision floating-point values in the destination operand (first operand).
+
+Converts two packed signed doubleword integers in the source operand (second operand) to two packed single
+precision floating-point values in the destination operand (first operand).
 
 The source operand can be an MMX technology register or a 64-bit memory location. The destination operand is an
 XMM register. The results are stored in the low quadword of the destination operand, and the high quadword
@@ -60,18 +61,16 @@ DEST[63:32] ← Convert_Integer_To_Single_Precision_Floating_Point(SRC[63:32]);
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-CVTPI2PS:
-__m128 _mm_cvtpi32_ps(__m128 a, __m64 b)
+CVTPI2PS __m128 _mm_cvtpi32_ps(__m128 a, __m64 b)
 ```
 ### SIMD Floating-Point Exceptions
 
-Precision
+Precision.
 
 ### Other Exceptions
-
-See Table 22-5, “Exception Conditions for Legacy SIMD/MMX Instructions with XMM and FP Exception,” in the
-Intel® 64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
+®
+See Section 25.25.3, “Exception Conditions of Legacy SIMD Instructions Operating on MMX Registers” in the Intel
+64 and IA-32 Architectures Software Developer’s Manual, Volume 3B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -8,7 +8,7 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>66 0F AE /6 TPAUSE r32</td>
+		<td>66 0F AE /6 TPAUSE r32, <edx>, <eax></td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>WAITPKG</td>
@@ -16,6 +16,7 @@
 	</tr>
 </table>
 
+1
 
 ### Instruction Operand Encoding
 <table>
@@ -29,31 +30,32 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-TPAUSE instructs the processor to enter an implementation-dependent optimized state. There are two such optimized 
-states to choose from: light-weight power/performance optimized state, and improved power/performance
+
+TPAUSE instructs the processor to enter an implementation-dependent optimized state. There are two such optimized states to choose from: light-weight power/performance optimized state, and improved power/performance
 optimized state. The selection between the two is governed by the explicit input register bit[0] source operand.
 
-TPAUSE is available when CPUID.7.0:ECX.WAITPKG[bit 5] is enumerated as 1. TPAUSE may be executed at any
+TPAUSE is available when CPUID.07H.00H:ECX.WAITPKG[5] is enumerated as 1. TPAUSE may be executed at any
 privilege level. This instruction’s operation is the same in non-64-bit modes and in 64-bit mode.
 
 Unlike PAUSE, the TPAUSE instruction will not cause an abort when used inside a transactional region, described in
-the chapter “Programming with Intel Transactional Synchronization Extensions” of the Intel 64 and IA-32 Architectures
-Software Developer’s Manual, Volume 1.
+®
+the chapter Chapter 16, “Programming with Intel® AVX10,” of the Intel 64 and IA-32 Architectures Software
+Developer’s Manual, Volume 1.
 
 The input register contains information such as the preferred optimized state the processor should enter as
 described in the following table. Bits other than bit 0 are reserved and will result in \#GP if non-zero.
 
-Table 2-7.  TPAUSE Input Register Bit Definitions
+Table 4-23.  TPAUSE Input Register Bit Definitions
 <table>
 	<tr>
 		<td><b>Bit Value</b></td>
@@ -67,20 +69,20 @@ Table 2-7.  TPAUSE Input Register Bit Definitions
 		<td>C0.2</td>
 		<td>Slower</td>
 		<td>Larger</td>
-		<td>Improves performance of the other SMT thread(s).</td>
+		<td>Improves performance of the other SMT thread(s) on the same core.</td>
 	</tr>
 	<tr>
 		<td>bit[0] = 1</td>
 		<td>C0.1</td>
 		<td>Faster</td>
 		<td>Smaller</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>bits[31:1]</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 		<td>Reserved</td>
 	</tr>
 </table>
@@ -105,22 +107,17 @@ If the processor that executed a TPAUSE instruction wakes due to the expiration 
 the instructions sets RFLAGS.CF; otherwise, that flag is cleared.
 
 The following additional events cause the processor to exit the implementation-dependent optimized state: a store
-to the read-set range within the transactional region, an NMI or SMI, a debug exception, a machine check excep-
-tion, the BINIT\# signal, the INIT\# signal, and the RESET\# signal.
+to the read-set range within the transactional region, an NMI or SMI, a debug exception, a machine check exception, the BINIT\# signal, the INIT\# signal, and the RESET\# signal.
 
-Other implementation-dependent events may cause the processor to exit the implementation-dependent opti-
-mized state proceeding to the instruction following TPAUSE. In addition, an external interrupt causes the processor
+1. The Mod field of the ModR/M byte must have value 11B.
+Other implementation-dependent events may cause the processor to exit the implementation-dependent optimized state proceeding to the instruction following TPAUSE. In addition, an external interrupt causes the processor
 to exit the implementation-dependent optimized state regardless of whether maskable-interrupts are inhibited
-
-(EFLAGS.IF =0). It should be noted that if maskable-interrupts are inhibited execution will proceed to the instruction
- following TPAUSE.
-
-MODRM.MOD must be 0b11 for this instruction.
+(EFLAGS.IF =0). It should be noted that if maskable-interrupts are inhibited execution will proceed to the instruction following TPAUSE.
 
 ### Operation
 
 ```java
-os_deadline ← TSC+(IA32_MWAIT_CONTROL[31:2]<<2)
+os_deadline ← TSC+(IA32_UMWAIT_CONTROL[31:2]<<2)
 instr_deadline ← UINT64(EDX:EAX)
 IF os_deadline < instr_deadline:
     deadline ← os_deadline
@@ -130,7 +127,7 @@ ELSE:
     using_os_deadline ← 0
 WHILE TSC < deadline:
     implementation_dependent_optimized_state(Source register, deadline, IA32_UMWAIT_CONTROL[0])
-IF using_os_deadline AND TSC > deadline:
+IF using_os_deadline AND TSC ≥ deadline:
     RFLAGS.CF ← 1
 ELSE:
     RFLAGS.CF ← 0
@@ -148,10 +145,8 @@ None.
 
 <p>#GP(0)
 If src[31:1] != 0.
-<p>#UD
-If CPUID.7.0:ECX.WAITPKG[bit 5]=0.
-If MODRM.MOD != 0b11.
+If CR4.TSD = 1 and CPL != 0.
+<p>#UD If CPUID.07H.00H:ECX.WAITPKG[5]=0.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,4 +1,4 @@
-<b>VPSHUFBITQMB</b> —  Shuffle Bits from Quadword Elements Using Byte Indexes into Mask
+<b>VPSHUFBITQMB</b> — Shuffle Bits From Quadword Elements Using Byte Indexes Into Mask
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -11,21 +11,21 @@
 		<td>EVEX.128.66.0F38.W0 8F /r VPSHUFBITQMB k1{k2}, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Extract values in xmm2 using control bits of xmm3/m128 with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 8F /r VPSHUFBITQMB k1{k2}, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_BITALG AVX512VL</td>
+		<td>(AVX512_BITALG AND AVX512VL) OR AVX10.1</td>
 		<td>Extract values in ymm2 using control bits of ymm3/m256 with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 8F /r VPSHUFBITQMB k1{k2}, zmm2, zmm3/m512</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512_BITALG</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512_BITALG OR AVX10.1</td>
 		<td>Extract values in zmm2 using control bits of zmm3/m512 with writemask k2 and leave the result in mask register k1.</td>
 	</tr>
 </table>
@@ -47,12 +47,13 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 The VPSHUFBITQMB instruction performs a bit gather select using second source as control and first source as
 data. Each bit uses 6 control bits (2nd source operand) to select which data bit is going to be gathered (first source
 operand). A given bit can only access 64 different bits of data (first 64 destination bits can access first 64 data bits,
@@ -70,11 +71,12 @@ destination operand is a mask register.
 
 
 #### VPSHUFBITQMB DEST, SRC1, SRC2
+
 ```java
 (KL, VL) = (16,128), (32,256), (64, 512)
-FOR i ← 0 TO KL/8-1: 
+FOR i ← 0 TO KL/8-1:
                             //Qword
-    FOR j ← 0 to 7: 
+    FOR j ← 0 to 7:
                             // Byte
         IF k2[i*8+j] or *no writemask*:
             m ← SRC2.qword[i].byte[j] & 0x3F
@@ -83,6 +85,7 @@ FOR i ← 0 TO KL/8-1:
             k1[i*8+j] ← 0
 k1[MAX_KL-1:KL] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPSHUFBITQMB __mmask16 _mm_bitshuffle_epi64_mask(__m128i, __m128i);
@@ -92,5 +95,6 @@ VPSHUFBITQMB __mmask32 _mm256_mask_bitshuffle_epi64_mask(__mmask32, __m256i, __m
 VPSHUFBITQMB __mmask64 _mm512_bitshuffle_epi64_mask(__m512i, __m512i);
 VPSHUFBITQMB __mmask64 _mm512_mask_bitshuffle_epi64_mask(__mmask64, __m512i, __m512i);
 ```
+
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

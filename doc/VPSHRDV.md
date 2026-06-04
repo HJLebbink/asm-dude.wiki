@@ -1,4 +1,4 @@
-<b>VPSHRDVW / VPSHRDVD / VPSHRDVQ</b> —  Concatenate and Variable Shift Packed Data Right Logical
+<b>VPSHRDV</b> — Concatenate and Variable Shift Packed Data Right Logical
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -11,63 +11,63 @@
 		<td>EVEX.128.66.0F38.W1 72 /r VPSHRDVW xmm1{k1}{z}, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate xmm1 and xmm2, extract result shifted to the right by value in xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 72 /r VPSHRDVW ymm1{k1}{z}, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate ymm1 and ymm2, extract result shifted to the right by value in xmm3/m256 into ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 72 /r VPSHRDVW zmm1{k1}{z}, zmm2, zmm3/m512</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512_VBMI2</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512_VBMI2 OR AVX10.1</td>
 		<td>Concatenate zmm1 and zmm2, extract result shifted to the right by value in zmm3/m512 into zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W0 73 /r VPSHRDVD xmm1{k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate xmm1 and xmm2, extract result shifted to the right by value in xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 73 /r VPSHRDVD ymm1{k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate ymm1 and ymm2, extract result shifted to the right by value in xmm3/m256 into ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 73 /r VPSHRDVD zmm1{k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512_VBMI2</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512_VBMI2 OR AVX10.1</td>
 		<td>Concatenate zmm1 and zmm2, extract result shifted to the right by value in zmm3/m512 into zmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 73 /r VPSHRDVQ xmm1{k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate xmm1 and xmm2, extract result shifted to the right by value in xmm3/m128 into xmm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 73 /r VPSHRDVQ ymm1{k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512_VBMI2 AVX512VL</td>
+		<td>(AVX512_VBMI2 AND AVX512VL) OR AVX10.1</td>
 		<td>Concatenate ymm1 and ymm2, extract result shifted to the right by value in xmm3/m256 into ymm1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 73 /r VPSHRDVQ zmm1{k1}{z}, zmm2, zmm3/m512/m64bcst</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512_VBMI2</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512_VBMI2 OR AVX10.1</td>
 		<td>Concatenate zmm1 and zmm2, extract result shifted to the right by value in zmm3/m512 into zmm1.</td>
 	</tr>
 </table>
@@ -87,31 +87,32 @@
 		<td>A</td>
 		<td>Full Mem</td>
 		<td>ModRM:reg (r, w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Full</td>
 		<td>ModRM:reg (r, w)</td>
-		<td>EVEX.vvvv</td>
+		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Concatenate packed data, extract result shifted to the right by variable value.
 
 This instruction supports memory fault suppression.
-
 
 ### Operation
 
 
 #### VPSHRDVW DEST, SRC2, SRC3
+
 ```java
 (KL, VL) = (8, 128), (16, 256), (32, 512)
 FOR j ← 0 TO KL-1:
@@ -123,6 +124,7 @@ FOR j ← 0 TO KL-1:
 DEST[MAX_VL-1:VL] ← 0
 ```
 #### VPSHRDVD DEST, SRC2, SRC3
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1:
@@ -138,6 +140,7 @@ FOR j ← 0 TO KL-1:
 DEST[MAX_VL-1:VL] ← 0
 ```
 #### VPSHRDVQ DEST, SRC2, SRC3
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1:
@@ -152,6 +155,7 @@ FOR j ← 0 TO KL-1:
     *ELSE DEST.qword[j] remains unchanged*
 DEST[MAX_VL-1:VL] ← 0
 ```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPSHRDVQ __m128i  _mm_shrdv_epi64(__m128i, __m128i, __m128i);
@@ -183,12 +187,12 @@ VPSHRDVW __m512i _mm512_mask_shrdv_epi16(__m512i, __mmask32, __m512i, __m512i);
 VPSHRDVW __m512i _mm512_maskz_shrdv_epi16(__mmask32, __m512i, __m512i, __m512i);
 ```
 ### SIMD Floating-Point Exceptions
+
 None.
 
 ### Other Exceptions
 
-See Type E4.
-
+See Table 2-51, “Type E4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Instruction Set Extensions and Future Features Programming Reference (May 2019)<br>Generated: 28-5-2019</i></p>
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

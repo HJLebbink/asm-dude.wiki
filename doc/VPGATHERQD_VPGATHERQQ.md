@@ -11,42 +11,42 @@
 		<td>EVEX.128.66.0F38.W0 91 /vsib VPGATHERQD xmm1 {k1}, vm64x</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 91 /vsib VPGATHERQD xmm1 {k1}, vm64y</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 91 /vsib VPGATHERQD ymm1 {k1}, vm64z</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed qword indices, gather dword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F38.W1 91 /vsib VPGATHERQQ xmm1 {k1}, vm64x</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 91 /vsib VPGATHERQQ ymm1 {k1}, vm64y</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 91 /vsib VPGATHERQQ zmm1 {k1}, vm64z</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Using signed qword indices, gather quadword values from memory using writemask k1 for merging-masking.</td>
 	</tr>
 </table>
@@ -67,26 +67,25 @@
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>BaseReg (R): VSIB:base, VectorReg(R): VSIB:index</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 A set of 8 doubleword/quadword memory locations pointed to by base address BASE_ADDR and index vector
 VINDEX with scale SCALE are gathered. The result is written into a vector register. The elements are specified via
 the VSIB (i.e., the index register is a vector register, holding packed indices). Elements will only be loaded if their
 corresponding mask bit is one. If an element’s mask bit is not set, the corresponding element of the destination
-register is left unchanged. The entire mask register will be set to zero by this instruction unless it triggers an excep-
-tion.
+register is left unchanged. The entire mask register will be set to zero by this instruction unless it triggers an exception.
 
 This instruction can be suspended by an exception if at least one element is already gathered (i.e., if the exception
 is triggered by an element other than the rightmost one with its mask bit set). When this happens, the destination
 register and the mask register (k1) are partially updated; those elements that have been gathered are placed into
 the destination register and have their mask bits set to zero. If any traps or interrupts are pending from already
-gathered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction
- breakpoint is not re-triggered when the instruction is continued.
+gathered elements, they will be delivered in lieu of the exception; in this case, EFLAG.RF is set to one so an instruction breakpoint is not re-triggered when the instruction is continued.
 
 If the data element size is less than the index element size, the higher part of the destination register and the mask
 register do not correspond to any elements being gathered. This instruction sets those higher parts to zero. It may
@@ -95,8 +94,7 @@ even if the instruction triggers the exception before gathering any elements.
 
 Note that:
 
- * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-
-64 memory-ordering model.
+ * The values may be read from memory in any order. Memory ordering with other instructions follows the Intel-64 memory-ordering model.
 
  * Faults are delivered in a right-to-left manner. That is, if a fault is triggered by an element and delivered, all
 elements closer to the LSB of the destination zmm will be completed (and non-faulting). Individual elements
@@ -110,7 +108,7 @@ left of the faulting one will be gathered.
 
  * This instruction does not perform AC checks, and so will never deliver an AC fault.
 
- *  Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
+ * Not valid with 16-bit effective addresses. Will deliver a \#UD fault.
 
  * These instructions do not accept zeroing-masking since the 0 values in k1 are used to determine completion.
 
@@ -132,43 +130,44 @@ ignored.
 BASE_ADDR stands for the memory operand base address (a GPR); may not exist
 VINDEX stands for the memory operand vector of indices (a ZMM register)
 SCALE stands for the memory operand scalar (1, 2, 4 or 8)
-DISP is the optional 1, 2 or 4 byte displacement
+DISP is the optional 1 or 4 byte displacement
 ```
 #### VPGATHERQD (EVEX encoded version)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
     i ← j * 32
     k ← j * 64
     IF k1[j]
-        THEN DEST[i+31:i] ← MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP]), 1)
+        THEN DEST[i+31:i] ← MEM[BASE_ADDR + (VINDEX[k+63:k]) * SCALE + DISP]
             k1[j] ← 0
-        ELSE *DEST[i+31:i] ← remains unchanged*  
+        ELSE *DEST[i+31:i] ← remains unchanged*
                             ; Only merging masking is allowed
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAXVL-1:VL/2] ← 0
 ```
 #### VPGATHERQQ (EVEX encoded version)
+
 ```java
 (KL, VL) = (2, 64), (4, 128), (8, 256)
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j]
-        THEN DEST[i+63:i] ← 
-            MEM[BASE_ADDR + (VINDEX[i+63:i]) * SCALE + DISP])
+        THEN DEST[i+63:i] ←
+            MEM[BASE_ADDR + (VINDEX[i+63:i]) * SCALE + DISP]
             k1[j] ← 0
-        ELSE *DEST[i+63:i] ← remains unchanged*  
+        ELSE *DEST[i+63:i] ← remains unchanged*
                             ; Only merging masking is allowed
     FI;
 ENDFOR
 k1[MAX_KL-1:KL] ← 0
-DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VPGATHERQD __m256i _mm512_i64gather_epi32(__m512i vdx, void * base, int scale);
+```
 VPGATHERQD __m256i _mm512_mask_i64gather_epi32lo(__m256i s, __mmask8 k, __m512i vdx, void * base, int scale);
 VPGATHERQD __m128i _mm256_mask_i64gather_epi32lo(__m128i s, __mmask8 k, __m256i vdx, void * base, int scale);
 VPGATHERQD __m128i _mm_mask_i64gather_epi32(__m128i s, __mmask8 k, __m128i vdx, void * base, int scale);
@@ -176,14 +175,14 @@ VPGATHERQQ __m512i _mm512_i64gather_epi64( __m512i vdx, void * base, int scale);
 VPGATHERQQ __m512i _mm512_mask_i64gather_epi64(__m512i s, __mmask8 k, __m512i vdx, void * base, int scale);
 VPGATHERQQ __m256i _mm256_mask_i64gather_epi64(__m256i s, __mmask8 k, __m256i vdx, void * base, int scale);
 VPGATHERQQ __m128i _mm_mask_i64gather_epi64(__m128i s, __mmask8 k, __m128i vdx, void * base, int scale);
-```
+
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E12.
+See Table 2-63, “Type E12 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

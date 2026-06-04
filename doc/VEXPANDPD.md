@@ -1,9 +1,9 @@
-<b>VEXPANDPD</b> — Load Sparse Packed Double-Precision Floating-Point Values from Dense Memory
+<b>VEXPANDPD</b> — Load Sparse Packed Double Precision Floating-Point Values From Dense Memory
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -11,22 +11,22 @@
 		<td>EVEX.128.66.0F38.W1 88 /r VEXPANDPD xmm1 {k1}{z}, xmm2/m128</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Expand packed double-precision floating-point values from xmm2/m128 to xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Expand packed double precision floating-point values from xmm2/m128 to xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W1 88 /r VEXPANDPD ymm1 {k1}{z}, ymm2/m256</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Expand packed double-precision floating-point values from ymm2/m256 to ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Expand packed double precision floating-point values from ymm2/m256 to ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W1 88 /r VEXPANDPD zmm1 {k1}{z}, zmm2/m512</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Expand packed double-precision floating-point values from zmm2/m512 to zmm1 using writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Expand packed double precision floating-point values from zmm2/m512 to zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
@@ -46,22 +46,22 @@
 		<td>Tuple1 Scalar</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Expand (load) up to 8/4/2, contiguous, double-precision floating-point values of the input vector in the source
+
+Expand (load) up to 8/4/2, contiguous, double precision floating-point values of the input vector in the source
 operand (the second operand) to sparse elements in the destination operand (the first operand) selected by the
 writemask k1.
 
 The destination operand is a ZMM/YMM/XMM register, the source operand can be a ZMM/YMM/XMM register or a
 512/256/128-bit memory location.
 
-The input vector starts from the lowest element in the source operand. The writemask register k1 selects the destination
- elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
+The input vector starts from the lowest element in the source operand. The writemask register k1 selects the destination elements (a partial vector or sparse elements if less than 8 elements) to be replaced by the ascending
 elements in the input vector. Destination elements not selected by the writemask k1 are either unmodified or
 zeroed, depending on EVEX.z.
 
@@ -73,27 +73,26 @@ instead of the size of the full vector.
 ### Operation
 
 
-#### VEXPANDPD (EVEX encoded versions)
+#### VEXPANDPD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 k ← 0
 FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
-        THEN 
+        THEN
             DEST[i+63:i] ← SRC[k+63:k];
             k ← k + 64
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     THEN DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ←0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -111,14 +110,15 @@ VEXPANDPD __m128d _mm_mask_expandloadu_pd( __m128d s, __mmask8 k, void * a);
 VEXPANDPD __m128d _mm_maskz_expandloadu_pd( __mmask8 k, void * a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E4.nb.
+See Exceptions Type E4.nb in Table 2-51, “Type E4 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

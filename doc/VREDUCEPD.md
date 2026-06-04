@@ -11,22 +11,22 @@
 		<td>EVEX.128.66.0F3A.W1 56 /r ib VREDUCEPD xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512DQ</td>
-		<td>Perform reduction transformation on packed double-precision floating point values in xmm2/m128/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register under writemask k1.</td>
+		<td>(AVX512VL AND AVX512DQ) OR AVX10.1</td>
+		<td>Perform reduction transformation on packed double precision floating-point values in xmm2/m128/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in xmm1 register under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 56 /r ib VREDUCEPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512DQ</td>
-		<td>Perform reduction transformation on packed double-precision floating point values in ymm2/m256/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in ymm1 register under writemask k1.</td>
+		<td>(AVX512VL AND AVX512DQ) OR AVX10.1</td>
+		<td>Perform reduction transformation on packed double precision floating-point values in ymm2/m256/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in ymm1 register under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 56 /r ib VREDUCEPD zmm1 {k1}{z}, zmm2/m512/m64bcst{sae}, imm8</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512DQ</td>
-		<td>Perform reduction transformation on double-precision floating point values in zmm2/m512/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in zmm1 register under writemask k1.</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512DQ OR AVX10.1</td>
+		<td>Perform reduction transformation on double precision floating-point values in zmm2/m512/m32bcst by subtracting a number of fraction bits specified by the imm8 field. Stores the result in zmm1 register under writemask k1.</td>
 	</tr>
 </table>
 
@@ -46,42 +46,43 @@
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Perform reduction transformation of the packed binary encoded double-precision FP values in the source operand
-(the second operand) and store the reduced results in binary FP format to the destination operand (the first
-operand) under the writemask k1.
 
-The reduction transformation subtracts the integer part and the leading M fractional bits from the binary FP source
-value, where M is a unsigned integer specified by imm8[7:4], see Figure 5-28. Specifically, the reduction transfor-
-mation can be expressed as:
-dest = src – (ROUND(2M\*src))\*2-M;
+Perform reduction transformation of the packed binary encoded double precision floating-point values in the source
+operand (the second operand) and store the reduced results in binary floating-point format to the destination
+operand (the first operand) under the writemask k1.
 
-where “Round()” treats “src”, “2M”, and their product as binary FP numbers with normalized significand and bi-
-ased exponents.
-The magnitude of the reduced result can be expressed by considering src= 2p\*man2,
+The reduction transformation subtracts the integer part and the leading M fractional bits from the binary floating-point source value, where M is a unsigned integer specified by imm8[7:4], see Figure 5-28. Specifically, the reduc-tion transformation can be expressed as:
+M
+-M
+dest = src – (ROUND(2 \*src))\*2 ;
+M
+where “Round()” treats “src”, “2 ”, and their product as binary floating-point numbers with normalized significand and biased exponents.
+p
+The magnitude of the reduced result can be expressed by considering src= 2 \*man2,
 where ‘man2’ is the normalized significand and ‘p’ is the unbiased exponent
-Then if RC = RNE: 0<=|Reduced Result|<=2p-M-1
-
-Then if RC ≠ RNE: 0<=|Reduced Result|<2p-M
-
-This instruction might end up with a precision exception set. However, in case of SPE set (i.e. Suppress Precision
+p-M-1
+Then if RC = RNE: 0<=|Reduced Result|<=2
+p-M
+Then if RC ≠ RNE: 0<=|Reduced Result|<2
+This instruction might end up with a precision exception set. However, in case of SPE set (i.e., Suppress Precision
 Exception, which is imm8[3]=1), no precision exception is reported.
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 <table>
 	<tr>
-		<td colspan=6 rowspan=3><b>7 6 5 4 imm8 Fixed point length 3 SPE 2 RS 1 0 Round Control Override Imm8[7:4] : Number of fixed points to subtract Suppress Precision Exception: Imm8[3] Imm8[3] = 0b : Use MXCSR exception mask Imm8[3] = 1b : Suppress Round Select: Imm8[2] Imm8[2] = 0b : Use Imm8[1:0] Imm8[2] = 1b : Use MXCSR Imm8[1:0] = 00b : Round nearest even Imm8[1:0] = 01b : Round down Imm8[1:0] = 10b : Round up Imm8[1:0] = 11b : Truncate</b></td>
+		<td colspan=7 rowspan=3><b>7 6 53142 0 imm8 SPE RS Fixed point length Round Control Override Suppress Precision Exception: Imm8[3] Imm8[1:0] = 00b :Round nearest even Imm8[3] = 0b : Use MXCSR exceptionmask Round Select:Imm8[2] Imm8[7:4] : Numberof fixed points to subtract Imm8[1:0] = 01b :Round down Imm8[2] = 0b : Use Imm8[1:0] Imm8[3] = 1b : Suppress Imm8[1:0] = 10b :Round up Imm8[2] = 1b : Use MXCSR Imm8[1:0] = 11b :Truncate</b></td>
 	</tr>
 	<tr>
 		<td>Fixed point length</td>
 		<td>SPE</td>
-		<td>RS</td>
+		<td colspan=2>RS</td>
 		<td>Round Control Override</td>
 	</tr>
 	<tr>
@@ -89,36 +90,37 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 </table>
 
 Figure 5-28.  Imm8 Controls for VREDUCEPD/SD/PS/SS
-Handling of special case of input values are listed in Table 5-24.
 
-Table 5-24. VREDUCEPD/SD/PS/SS Special Cases
+Handling of special case of input values are listed in Table 5-27.
+
+Table 5-27.  VREDUCEPD/SD/PS/SS Special Cases
 <table>
 	<tr>
-		<td><b></b></td>
+		<td><b>-M-1</b></td>
 		<td><b>Round Mode</b></td>
 		<td><b>Returned value</b></td>
 	</tr>
 	<tr>
-		<td>|Src1| < 2-M-1</td>
+		<td>-M-1 |Src1| < 2</td>
 		<td>RNE</td>
-		<td>Src1</td>
+		<td>Src1 -M</td>
 	</tr>
 	<tr>
-		<td rowspan=4>|Src1| < 2-M</td>
+		<td rowspan=4>-M |Src1| < 2</td>
 		<td>RPI, Src1 > 0</td>
-		<td>Round (Src1-2-M) *</td>
+		<td>-M Round (Src1-2 ) *</td>
 	</tr>
 	<tr>
-		<td>RPI, Src1 ≤ 0</td>
-		<td>Src1</td>
+		<td>RPI, Src1 ≤ 0Src1</td>
+		<td></td>
 	</tr>
 	<tr>
-		<td>RNI, Src1 ≥ 0</td>
-		<td>Src1</td>
+		<td>RNI, Src1 ≥ 0Src1</td>
+		<td>-M</td>
 	</tr>
 	<tr>
 		<td>RNI, Src1 < 0</td>
-		<td>Round (Src1+2-M) *</td>
+		<td>-M Round (Src1+2 ) *</td>
 	</tr>
 	<tr>
 		<td rowspan=2>Src1 = ±0, or Dest = ±0 (Src1!=INF)</td>
@@ -154,13 +156,18 @@ ReduceArgumentDP(SRC[63:0], imm8[7:0])
     M ← imm8[7:4]; // Number of fraction bits of the normalized significand to be subtracted
     RC ← imm8[1:0];// Round Control for ROUND() operation
     RC source ← imm[2];
-    SPE ← 0;// Suppress Precision Exception
-    TMP[63:0] ← 2-M *{ROUND(2M*SRC[63:0], SPE, RC_source, RC)}; // ROUND() treats SRC and 2M as standard binary FP values
+    SPE ← imm[3];// Suppress Precision Exception
+                -M
+                            M
+                            M
+    TMP[63:0] ← 2 *{ROUND(2 *SRC[63:0], SPE, RC_source, RC)}; // ROUND() treats SRC and 2 as standard binary FP values
     TMP[63:0] ← SRC[63:0] – TMP[63:0]; // subtraction under the same RC,SPE controls
     RETURN TMP[63:0]; // binary encoded FP with biased exponent and normalized significand
 }
 ```
+
 #### VREDUCEPD
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -170,17 +177,15 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+63:i] ← ReduceArgumentDP(SRC[63:0], imm8[7:0]);
                 ELSE DEST[i+63:i] ← ReduceArgumentDP(SRC[i+63:i], imm8[7:0]);
             FI;
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[i+63:i] = 0
         FI;
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -195,16 +200,17 @@ VREDUCEPD __m128d _mm_mask_reduce_pd(__m128d s, __mmask8 k, __m128d a, int imm)
 VREDUCEPD __m128d _mm_maskz_reduce_pd(__mmask8 k, __m128d a, int imm)
 ```
 ### SIMD Floating-Point Exceptions
-Invalid, Precision
+
+Invalid, Precision.
 
 If SPE is enabled, precision exception is not reported (regardless of MXCSR exception mask).
 
 ### Other Exceptions
 
-See Exceptions Type E2, additionally
+See Table 2-48, “Type E2 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

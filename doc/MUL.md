@@ -2,7 +2,7 @@
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
-		<td><b>Instruction</b></td>
+		<td><b>Instruction<sup>1</sup></b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
 		<td><b>Compat/ Leg Mode</b></td>
@@ -10,19 +10,11 @@
 	</tr>
 	<tr>
 		<td>F6 /4</td>
-		<td>MUL r/m8</td>
+		<td>MUL r/m8<sup>1</sup></td>
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned multiply (AX ← AL ∗ r/m8).</td>
-	</tr>
-	<tr>
-		<td>REX + F6 /4</td>
-		<td>MUL r/m8*</td>
-		<td>M</td>
-		<td>Valid</td>
-		<td>N.E.</td>
-		<td>Unsigned multiply (AX ← AL ∗ r/m8).</td>
+		<td>Unsigned multiply (AX := AL ∗ r/m8).</td>
 	</tr>
 	<tr>
 		<td>F7 /4</td>
@@ -30,7 +22,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned multiply (DX:AX ← AX ∗ r/m16).</td>
+		<td>Unsigned multiply (DX:AX := AX ∗ r/m16).</td>
 	</tr>
 	<tr>
 		<td>F7 /4</td>
@@ -38,7 +30,7 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>Valid</td>
-		<td>Unsigned multiply (EDX:EAX ← EAX ∗ r/m32).</td>
+		<td>Unsigned multiply (EDX:EAX := EAX ∗ r/m32).</td>
 	</tr>
 	<tr>
 		<td>REX.W + F7 /4</td>
@@ -46,11 +38,12 @@
 		<td>M</td>
 		<td>Valid</td>
 		<td>N.E.</td>
-		<td>Unsigned multiply (RDX:RAX ← RAX ∗ r/m64).</td>
+		<td>Unsigned multiply (RDX:RAX := RAX ∗ r/m64).</td>
 	</tr>
 </table>
 
-\* In 64-bit mode, r/m8 can not be encoded to access the following byte registers if a REX prefix is used: AH, BH, CH, DH.
+NOTES:
+1. With a REX prefix in 64-bit mode, attempts to access AH, BH, CH, or DH will instead access SPL, DIL, BPL, or SIL, respectively.
 
 ### Instruction Operand Encoding
 <table>
@@ -64,26 +57,25 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Performs an unsigned multiplication of the first operand (destination operand) and the second operand (source
-operand) and stores the result in the destination operand. The destination operand is an implied operand located in
-register AL, AX or EAX (depending on the size of the operand); the source operand is located in a general-purpose
-register or a memory location. The action of this instruction and the location of the result depends on the opcode
-and the operand size as shown in Table 4-9.
+operand) and stores the result in the destination operand. The destination operand is an implied operand located
+in register AL, AX or EAX (depending on the size of the operand); the source operand is located in a general-purpose register or a memory location. The action of this instruction and the location of the result depends on the
+opcode and the operand size as shown in Table 4-9.
 
 The result is stored in register AX, register pair DX:AX, or register pair EDX:EAX (depending on the operand size),
 with the high-order bits of the product contained in register AH, DX, or EDX, respectively. If the high-order bits of
 the product are 0, the CF and OF flags are cleared; otherwise, the flags are set.
 
-In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional
- registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits.
+In 64-bit mode, the instruction’s default operation size is 32 bits. Use of the REX.R prefix permits access to additional registers (R8-R15). Use of the REX.W prefix promotes operation to 64 bits.
 
 See the summary chart at the beginning of this section for encoding data and limits.
 
@@ -126,20 +118,23 @@ Table 4-9.  MUL Results
 
 ```java
 IF (Byte operation)
-    THEN 
+    THEN
         AX ← AL ∗ SRC;
     ELSE (* Word or doubleword operation *)
         IF OperandSize = 16
-            THEN 
+            THEN
                 DX:AX ← AX ∗ SRC;
             ELSE IF OperandSize = 32
                 THEN EDX:EAX ← EAX ∗ SRC; FI;
             ELSE (* OperandSize = 64 *)
                 RDX:RAX ← RAX ∗ SRC;
         FI;
+```
+```java
 FI;
 ```
 ### Flags Affected
+
 The OF and CF flags are set to 0 if the upper half of the result is 0; otherwise, they are set to 1. The SF, ZF, AF, and
 PF flags are undefined.
 
@@ -197,5 +192,4 @@ If alignment checking is enabled and an unaligned memory reference is made while
 current privilege level is 3.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

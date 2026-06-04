@@ -1,7 +1,7 @@
 INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
-<b>VRSQRT28PD</b> — Approximation to the Reciprocal Square Root of Packed Double-Precision
+<b>VRSQRT28PD</b> — Approximation to the Reciprocal Square Root of Packed Double Precision
 
-Floating-Point Values with Less Than 2^-28 Relative Error
+Floating-Point Values With Less Than 2^-28 Relative Error
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -15,7 +15,7 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX512ER</td>
-		<td>Computes approximations to the Reciprocal square root (<2^- 28 relative error) of the packed double-precision floating-point values from zmm2/m512/m64bcst and stores result in zmm1with writemask k1.</td>
+		<td>Computes approximations to the Reciprocal square root (<2^- 28 relative error) of the packed double precision floating-point values from zmm2/m512/m64bcst and stores result in zmm1with writemask k1.</td>
 	</tr>
 </table>
 
@@ -35,13 +35,14 @@ Floating-Point Values with Less Than 2^-28 Relative Error
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Computes the reciprocal square root of the float64 values in the source operand (the second operand) and store
 the results to the destination operand (the first operand). The approximate reciprocal is evaluated with less than
 2^-28 of maximum relative error.
@@ -58,13 +59,13 @@ memory location. The destination operand is a ZMM register, conditionally update
 
 EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
-A numerically exact implementation of VRSQRT28xx can be found at https://software.intel.com/en-us/arti-
-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+A numerically exact implementation of VRSQRT28xx can be found at https://software.intel.com/en-us/arti-cles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
-#### VRSQRT28PD (EVEX encoded versions)
+#### VRSQRT28PD (EVEX Encoded Versions)
+
 ```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
@@ -74,34 +75,37 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+63:i] ← (1.0/ SQRT(SRC[63:0]));
                 ELSE DEST[i+63:i] ← (1.0/ SQRT(SRC[i+63:i]));
             FI;
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+63:i] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[i+63:i] ← 0
         FI;
     FI;
 ENDFOR;
+```
+```java
                             INSTRUCTION SET REFERENCE UNIQUE TO INTEL® XEON PHI™ PROCESSORS
 ```
-#### Table 6-39. VRSQRT28PD Special Cases
+#### Table 8-7. VRSQRT28PD Special Cases
+
 ```java
+```
 <table>
 	<tr>
-		<td><b>Input value</b></td>
-		<td><b>Result value</b></td>
+		<td><b>Input Value</b></td>
+		<td><b>Result Value</b></td>
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>NAN</td>
-		<td>QNAN(input)</td>
+		<td>NAN -2n</td>
+		<td>QNAN(input) n</td>
 		<td>If (SRC = SNaN) then #I</td>
 	</tr>
 	<tr>
-		<td>X = 2-2n</td>
-		<td>2n</td>
+		<td>-2n X = 2</td>
+		<td>n 2</td>
 		<td></td>
 	</tr>
 	<tr>
@@ -126,7 +130,7 @@ ENDFOR;
 	</tr>
 </table>
 
-```
+
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
 VRSQRT28PD __m512d _mm512_rsqrt28_round_pd(__m512d a, int sae);
@@ -134,12 +138,12 @@ VRSQRT28PD __m512d _mm512_mask_rsqrt28_round_pd(__m512d s, __mmask8 m,__m512d a,
 VRSQRT28PD __m512d _mm512_maskz_rsqrt28_round_pd(__mmask8 m,__m512d a, int sae);
 ```
 ### SIMD Floating-Point Exceptions
-Invalid (if SNaN input), Divide-by-zero
+
+Invalid (if SNaN input), Divide-by-zero.
 
 ### Other Exceptions
 
-See Exceptions Type E2.
+See Table 2-48, “Type E2 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

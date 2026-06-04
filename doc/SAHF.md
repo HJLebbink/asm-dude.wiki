@@ -1,7 +1,7 @@
-<b>SAHF</b> — Store AH into Flags
+<b>SAHF</b> — Store AH Into Flags
 <table>
 	<tr>
-		<td><b>Opcode*</b></td>
+		<td><b>Opcode<sup>1</sup></b></td>
 		<td><b>Instruction</b></td>
 		<td><b>Op/ En</b></td>
 		<td><b>64-Bit Mode</b></td>
@@ -14,11 +14,12 @@
 		<td>ZO</td>
 		<td>Invalid*</td>
 		<td>Valid</td>
-		<td>Loads SF, ZF, AF, PF, and CF from AH into EFLAGS register.</td>
+		<td>Loads SF, ZF, AF, PF, and CF from AH into the EFLAGS register.</td>
 	</tr>
 </table>
 
-\* Valid in specific steppings. See Description section.
+NOTES:
+1. Valid in specific steppings. See Description section.
 
 ### Instruction Operand Encoding
 <table>
@@ -31,28 +32,29 @@
 	</tr>
 	<tr>
 		<td>ZO</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the SF, ZF, AF, PF, and CF flags of the EFLAGS register with values from the corresponding bits in the AH
 register (bits 7, 6, 4, 2, and 0, respectively). Bits 1, 3, and 5 of register AH are ignored; the corresponding reserved
 bits (1, 3, and 5) in the EFLAGS register remain as shown in the “Operation” section below.
 
 This instruction executes as described above in compatibility mode and legacy mode. It is valid in 64-bit mode only
-if CPUID.80000001H:ECX.LAHF-SAHF[bit 0] = 1.
+if CPUID.80000001H:ECX.LAHF_SAHF_64[0] = 1.
 
 ### Operation
 
 ```java
 IF IA-64 Mode
     THEN
-        IF CPUID.80000001H.ECX[0] = 1;
+        IF CPUID.80000001H:ECX[0] = 1;
             THEN
                 RFLAGS(SF:ZF:0:AF:0:PF:1:CF) ← AH;
             ELSE
@@ -84,10 +86,9 @@ None.
 None.
 
 ### 64-Bit Mode Exceptions
-<p>#UD
-If CPUID.80000001H.ECX[0] = 0.
+
+<p>#UD If CPUID.80000001H:ECX.LAHF_SAHF_64[0] = 0.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

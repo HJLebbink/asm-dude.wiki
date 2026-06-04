@@ -11,21 +11,21 @@
 		<td>EVEX.128.66.0F38.W0 4C /r VRCP14PS xmm1 {k1}{z}, xmm2/m128/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in xmm2/m128/m32bcst and stores the results in xmm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F38.W0 4C /r VRCP14PS ymm1 {k1}{z}, ymm2/m256/m32bcst</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in ymm2/m256/m32bcst and stores the results in ymm1. Under writemask.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F38.W0 4C /r VRCP14PS zmm1 {k1}{z}, zmm2/m512/m32bcst</td>
-		<td>A</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Computes the approximate reciprocals of the packed single-precision floating-point values in zmm2/m512/m32bcst and stores the results in zmm1. Under writemask.</td>
 	</tr>
 </table>
@@ -46,25 +46,25 @@
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-This instruction performs a SIMD computation of the approximate reciprocals of the packed single-precision
-floating-point values in the source operand (the second operand) and stores the packed single-precision floating-
-point results in the destination operand (the first operand). The maximum relative error for this approximation is
-less than 2-14.
 
-The source operand can be a ZMM register, a 512-bit memory location or a 512-bit vector broadcasted from a 32-
-bit memory location. The destination operand is a ZMM register conditionally updated according to the writemask.
+This instruction performs a SIMD computation of the approximate reciprocals of the packed single precision
+floating-point values in the source operand (the second operand) and stores the packed single precision floating-point results in the destination operand (the first operand). The maximum relative error for this approximation is
+-14
+.
+less than 2
+The source operand can be a ZMM register, a 512-bit memory location or a 512-bit vector broadcasted from a 32-bit memory location. The destination operand is a ZMM register conditionally updated according to the writemask.
 
 The VRCP14PS instruction is not affected by the rounding control bits in the MXCSR register. When a source value
 is a 0.0, an ∞ with the sign of the source value is returned. A denormal source value will be treated as zero only in
-case of DAZ bit set in MXCSR. Otherwise it is treated correctly (i.e. not as a 0.0). Underflow results are flushed to
-zero only in case of FTZ bit set in MXCSR. Otherwise it will be treated correctly (i.e. correct underflow result is
+case of DAZ bit set in MXCSR. Otherwise it is treated correctly (i.e., not as a 0.0). Underflow results are flushed to
+zero only in case of FTZ bit set in MXCSR. Otherwise it will be treated correctly (i.e., correct underflow result is
 written) with the sign of the operand. When a source value is a SNaN or QNaN, the SNaN is converted to a QNaN
 or the source QNaN is returned.
 
@@ -72,54 +72,56 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 MXCSR exception flags are not affected by this instruction and floating-point exceptions are not reported.
 
-Table 5-23. VRCP14PS/VRCP14SS Special Cases
+Table 5-25.  VRCP14PS/VRCP14SS Special Cases
 <table>
 	<tr>
-		<td><b>Input value</b></td>
+		<td><b>Input value -128</b></td>
 		<td><b>Result value</b></td>
 		<td><b>Comments</b></td>
 	</tr>
 	<tr>
-		<td>0 ≤ X ≤ 2-128</td>
+		<td>-128 0 ≤ X ≤ 2 -128</td>
 		<td>INF</td>
 		<td>Very small denormal</td>
 	</tr>
 	<tr>
-		<td>-2-128 ≤ X ≤ -0</td>
+		<td>-128 -2 ≤ X ≤ -0 126</td>
 		<td>-INF</td>
-		<td>Very small denormal</td>
+		<td>Very small denormal<sup>1</sup></td>
 	</tr>
 	<tr>
-		<td>X > 2126</td>
+		<td>126 X > 2 126</td>
 		<td>Underflow</td>
-		<td>Up to 18 bits of fractions are returned*</td>
+		<td>Up to 18 bits of fractions are returned<sup>1</sup></td>
 	</tr>
 	<tr>
-		<td>X < -2126</td>
-		<td>-Underflow</td>
-		<td>Up to 18 bits of fractions are returned*</td>
+		<td>126 X < -2 -n</td>
+		<td>-Underflow n</td>
+		<td>Up to 18 bits of fractions are returned<sup>1</sup></td>
 	</tr>
 	<tr>
-		<td>X = 2-n</td>
-		<td>2n</td>
+		<td>-n X = 2 -n</td>
+		<td>n 2 n</td>
 		<td></td>
 	</tr>
 	<tr>
-		<td>X = -2-n</td>
-		<td>-2n</td>
+		<td>-n X = -2</td>
+		<td>n -2</td>
 		<td></td>
 	</tr>
 </table>
 
-\* in this case the mantissa is shifted right by one or two bits
+NOTES:
+1. In this case, the mantissa is shifted right by one or two bits.
+A numerically exact implementation of VRCP14xx can be found at:
 
-A numerically exact implementation of VRCP14xx can be found at https://software.intel.com/en-us/articles/refer-
-ence-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
+https://software.intel.com/en-us/articles/reference-implementations-for-IA-approximation-instructions-vrcp14-vrsqrt14-vrcp28-vrsqrt28-vexp2.
 
 ### Operation
 
 
 #### VRCP14PS (EVEX encoded versions)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -129,17 +131,15 @@ FOR j ← 0 TO KL-1
                 THEN DEST[i+31:i] ← APPROXIMATE(1.0/SRC[31:0]);
                 ELSE DEST[i+31:i] ← APPROXIMATE(1.0/SRC[i+31:i]);
             FI;
-    ELSE 
+    ELSE
         IF *merging-masking*
                             ; merging-masking
             THEN *DEST[i+31:i] remains unchanged*
-            ELSE 
-                            ; zeroing-masking
+            ELSE ; zeroing-masking
                 DEST[i+31:i] ← 0
         FI;
     FI;
 ENDFOR;
-DEST[MAXVL-1:VL] ← 0
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -154,12 +154,12 @@ VRCP14PS __m128 _mm_mask_rcp14_ps(__m128 s, __mmask8 k, __m128 a);
 VRCP14PS __m128 _mm_maskz_rcp14_ps( __mmask8 k, __m128 a);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type E4.
+See Table 2-51, “Type E4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

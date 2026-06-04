@@ -1,4 +1,4 @@
-SGX INSTRUCTION REFERENCES
+INTEL® SGX INSTRUCTION REFERENCES
 <b>EREPORT</b> — Create a Cryptographic Report of the Enclave
 <table>
 	<tr>
@@ -38,9 +38,9 @@ SGX INSTRUCTION REFERENCES
 
 
 ### Description
+
 This leaf function creates a cryptographic REPORT that describes the contents of the enclave. This instruction leaf
-can only be executed when inside the enclave. The cryptographic report can be used by other enclaves to deter-
-mine that the enclave is running on the same platform.
+can only be executed when inside the enclave. The cryptographic report can be used by other enclaves to determine that the enclave is running on the same platform.
 
 RBX contains the effective address of the MRENCLAVE value of the enclave that will authenticate the REPORT
 output, using the REPORT key delivered by EGETKEY command for that enclave. RCX contains the effective address
@@ -56,8 +56,8 @@ EREPORT Memory Parameter Semantics
 	</tr>
 	<tr>
 		<td>Read access by Enclave</td>
-		<td>Read access by Enclave</td>
-		<td>Read/Write access by Enclave</td>
+		<td>Read access by Enclave Read/Write access by Enclave</td>
+		<td></td>
 	</tr>
 </table>
 
@@ -99,45 +99,41 @@ EREPORT Faulting Conditions
 	</tr>
 </table>
 
-40-116 Vol. 3D
-SGX INSTRUCTION REFERENCES
+41-112 Vol.
+INTEL® SGX INSTRUCTION REFERENCES
 
 Concurrency Restrictions
 
-Table 40-70.  Base Concurrency Restrictions of EREPORT
+Table 41-68. Base Concurrency Restrictions of EREPORT
 <table>
 	<tr>
 		<td rowspan=2><b>Leaf</b></td>
 		<td rowspan=2><b>Parameter</b></td>
-		<td colspan=3><b>Base Concurrency Restrictions</b></td>
+		<td colspan=2><b>Base Concurrency Restrictions</b></td>
 	</tr>
 	<tr>
 		<td>Access</td>
 		<td>On Conflict</td>
-		<td>SGX_CONFLICT VM Exit Qualification</td>
 	</tr>
 	<tr>
 		<td rowspan=3>EREPORT</td>
 		<td>TARGETINFO [DS:RBX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 	<tr>
 		<td>REPORTDATA [DS:RCX]</td>
 		<td>Concurrent</td>
-		<td></td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>OUTPUTDATA [DS:RDX]</td>
 		<td>Concurrent</td>
 		<td></td>
-		<td></td>
 	</tr>
 </table>
 
-Table 40-71.  Additional Concurrency Restrictions of EREPORT
+Table 41-69.  Additional Concurrency Restrictions of EREPORT
 <table>
 	<tr>
 		<td rowspan=3><b>Leaf</b></td>
@@ -147,7 +143,7 @@ Table 40-71.  Additional Concurrency Restrictions of EREPORT
 	<tr>
 		<td colspan=2>vs. EACCEPT, EACCEPTCOPY, EMODPE, EMODPR, EMODT</td>
 		<td colspan=2>vs. EADD, EEXTEND, EINIT</td>
-		<td colspan=2>vs. ETRACK, ETRACKC</td>
+		<td colspan=2>vs. ETRACK</td>
 	</tr>
 	<tr>
 		<td>Access</td>
@@ -159,8 +155,8 @@ Table 40-71.  Additional Concurrency Restrictions of EREPORT
 	</tr>
 	<tr>
 		<td rowspan=3>EREPORT</td>
-		<td>TARGETINFO [DS:RBX] Concurrent</td>
-		<td></td>
+		<td>TARGETINFO [DS:RBX]</td>
+		<td>Concurrent</td>
 		<td></td>
 		<td>Concurrent</td>
 		<td></td>
@@ -192,7 +188,9 @@ Table 40-71.  Additional Concurrency Restrictions of EREPORT
 
 
 #### Temp Variables in EREPORT Operational Flow
+
 ```java
+```
 <table>
 	<tr>
 		<td><b>Name</b></td>
@@ -226,56 +224,62 @@ Table 40-71.  Additional Concurrency Restrictions of EREPORT
 	</tr>
 	<tr>
 		<td>TMP_REPORT</td>
-		<td></td>
 		<td>3712</td>
+		<td></td>
 		<td></td>
 	</tr>
 </table>
 
+```java
 TMP_MODE64 ← ((IA32_EFER.LMA = 1) && (CS.L = 1));
 (* Address verification for TARGETINFO (RBX) *)
 IF ( (DS:RBX is not 512Byte Aligned) or (DS:RBX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
-IF (DS:RBX does not resolve within an EPC) 
+IF (DS:RBX does not resolve within an EPC)
     THEN #PF(DS:RBX); FI;
 IF (EPCM(DS:RBX).VALID = 0)
     THEN #PF(DS:RBX); FI;
-IF (EPCM(DS:RBX).BLOCKED = 1) 
+IF (EPCM(DS:RBX).BLOCKED = 1)
     THEN #PF(DS:RBX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RBX).PT ≠ PT_REG) or (EPCM(DS:RBX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RBX).PENDING = 1) or
-    (EPCM(DS:RBX).MODIFIED = 1) or (EPCM(DS:RBX).ENCLAVEADDRESS ≠ (DS:RBX & ~0FFFH) ) or (EPCM(DS:RBX).R = 0) ) 
-                            Vol. 3D 40-117
-SGX INSTRUCTION REFERENCES
-    THEN #PF(DS:RBX); 
+    (EPCM(DS:RBX).MODIFIED = 1) or (EPCM(DS:RBX).ENCLAVEADDRESS ≠ (DS:RBX & ~0FFFH) ) or (EPCM(DS:RBX).R = 0) )
+                            Vol. 3D 41-113
+```
+```java
+INTEL® SGX INSTRUCTION REFERENCES
+    THEN #PF(DS:RBX);
 FI;
+(* Verify RESERVED spaces in TARGETINFO are valid *)
+IF (DS:RBX.RESERVED != 0)
+    THEN #GP(0); FI;
 (* Address verification for REPORTDATA (RCX) *)
 IF ( (DS:RCX is not 128Byte Aligned) or (DS:RCX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
-IF (DS:RCX does not resolve within an EPC) 
+IF (DS:RCX does not resolve within an EPC)
     THEN #PF(DS:RCX); FI;
 IF (EPCM(DS:RCX).VALID = 0)
     THEN #PF(DS:RCX); FI;
-IF (EPCM(DS:RCX).BLOCKED = 1) 
+IF (EPCM(DS:RCX).BLOCKED = 1)
     THEN #PF(DS:RCX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RCX).PT ≠ PT_REG) or (EPCM(DS:RCX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RCX).PENDING = 1) or
-    (EPCM(DS:RCX).MODIFIED = 1) or (EPCM(DS:RCX).ENCLAVEADDRESS ≠ (DS:RCX & ~0FFFH) ) or (EPCM(DS:RCX).R = 0) ) 
-    THEN #PF(DS:RCX); 
+    (EPCM(DS:RCX).MODIFIED = 1) or (EPCM(DS:RCX).ENCLAVEADDRESS ≠ (DS:RCX & ~0FFFH) ) or (EPCM(DS:RCX).R = 0) )
+    THEN #PF(DS:RCX);
 FI;
 (* Address verification for OUTPUTDATA (RDX) *)
 IF ( (DS:RDX is not 512Byte Aligned) or (DS:RDX is not within CR_ELRANGE) )
     THEN #GP(0); FI;
-IF (DS:RDX does not resolve within an EPC) 
+IF (DS:RDX does not resolve within an EPC)
     THEN #PF(DS:RDX); FI;
 IF (EPCM(DS:RDX).VALID = 0)
     THEN #PF(DS:RDX); FI;
-IF (EPCM(DS:RDX).BLOCKED = 1) 
+IF (EPCM(DS:RDX).BLOCKED = 1)
     THEN #PF(DS:RDX); FI;
 (* Check page parameters for correctness *)
 IF ( (EPCM(DS:RDX).PT ≠ PT_REG) or (EPCM(DS:RDX).ENCLAVESECS ≠ CR_ACTIVE_SECS) or (EPCM(DS:RCX).PENDING = 1) or
-    (EPCM(DS:RCX).MODIFIED = 1) or (EPCM(DS:RDX).ENCLAVEADDRESS ≠ (DS:RDX & ~0FFFH) ) or (EPCM(DS:RDX).W = 0) ) 
-    THEN #PF(DS:RDX); 
+    (EPCM(DS:RCX).MODIFIED = 1) or (EPCM(DS:RDX).ENCLAVEADDRESS ≠ (DS:RDX & ~0FFFH) ) or (EPCM(DS:RDX).W = 0) )
+    THEN #PF(DS:RDX);
 FI;
 (* REPORT MAC needs to be computed over data which cannot be modified *)
 TMP_REPORT.CPUSVN ← CR_CPUSVN;
@@ -286,14 +290,18 @@ TMP_REPORT.ISVSVN ← TMP_CURRENTSECS.ISVSVN;
 TMP_REPORT.ATTRIBUTES ← TMP_CURRENTSECS.ATTRIBUTES;
 TMP_REPORT.REPORTDATA ← DS:RCX[511:0];
 TMP_REPORT.MRENCLAVE ← TMP_CURRENTSECS.MRENCLAVE;
+    41-114 Vol.
+```
+```java
+                            INTEL® SGX INSTRUCTION REFERENCES
 TMP_REPORT.MRSIGNER ← TMP_CURRENTSECS.MRSIGNER;
 TMP_REPORT.MRRESERVED ← 0;
 TMP_REPORT.KEYID[255:0] ← CR_REPORT_KEYID;
 TMP_REPORT.MISCSELECT ← TMP_CURRENTSECS.MISCSELECT;
-40-118 Vol. 3D
-                            SGX INSTRUCTION REFERENCES
 TMP_REPORT.CONFIGID ← TMP_CURRENTSECS.CONFIGID;
 TMP_REPORT.CONFIGSVN ← TMP_CURRENTSECS.CONFIGSVN;
+IF (CPUID.12H.01H:EAX[6] = 1)
+    THEN TMP_REPORT.CET_ATTRIBUTES ← TMP_CURRENTSECS.CET_ATTRIBUTES; FI;
 (* Derive the report key *)
 TMP_KEYDEPENDENCIES.KEYNAME ← REPORT_KEY;
 TMP_KEYDEPENDENCIES.ISVFAMILYID ← 0;
@@ -314,35 +322,45 @@ TMP_KEYDEPENDENCIES.MISCMASK ← 0;
 TMP_KEYDEPENDENCIES.KEYPOLICY ← 0;
 TMP_KEYDEPENDENCIES.CONFIGID ← DS:RBX.CONFIGID;
 TMP_KEYDEPENDENCIES.CONFIGSVN ← DS:RBX.CONFIGSVN;
+IF (CPUID.12H.01H:EAX[6] = 1)
+    THEN
+        TMP_KEYDEPENDENCIES.CET_ATTRIBUTES ← DS:RBX.CET_ATTRIBUTES;
+        TMP_KEYDEPENDENCIES.CET_ATTRIBUTES _MASK ← 0;
+FI;
 (* Calculate the derived key*)
-TMP_REPORTKEY ← derive_key(TMP_KEYDEPENDENCIES);
+TMP_REPORTKEY ← derivekey(TMP_KEYDEPENDENCIES);
 (* call cryptographic CMAC function, CMAC data are not including MAC&KEYID *)
 TMP_REPORT.MAC ← cmac(TMP_REPORTKEY, TMP_REPORT[3071:0] );
 DS:RDX[3455: 0] ← TMP_REPORT;
 ```
 ### Flags Affected
+
 None
 
 ### Protected Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If the address in RCS is outside the DS segment limit.
 If a memory operand is not properly aligned.
 If a memory operand is not in the current enclave.
 <p>#PF(error code)
 If a page fault occurs in accessing memory operands.
 
+Vol. 3D 41-115
+INTEL® SGX INSTRUCTION REFERENCES
+
 ### 64-Bit Mode Exceptions
 
 <p>#GP(0)
+If executed outside an enclave.
 If RCX is non-canonical form.
 If a memory operand is not properly aligned.
 If a memory operand is not in the current enclave.
 <p>#PF(error code)
 If a page fault occurs in accessing memory operands.
 
-Vol. 3D 40-119
+41-116 Vol.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

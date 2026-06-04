@@ -1,4 +1,4 @@
-<b>UNPCKHPS</b> — Unpack and Interleave High Packed Single-Precision Floating-Point Values
+<b>UNPCKHPS</b> — Unpack and Interleave High Packed Single Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,42 +12,42 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>SSE</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of xmm1 and xmm2/m128.</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of xmm1 and xmm2/m128.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.0F.WIG 15 /r VUNPCKHPS xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.0F.WIG 15 /r VUNPCKHPS xmm1, xmm2, xmm3/m128</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of xmm2 and xmm3/m128.</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of xmm2 and xmm3/m128.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.0F.WIG 15 /r VUNPCKHPS ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.0F.WIG 15 /r VUNPCKHPS ymm1, ymm2, ymm3/m256</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of ymm2 and ymm3/m256.</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of ymm2 and ymm3/m256.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.0F.W0 15 /r VUNPCKHPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
+		<td>EVEX.128.0F.W0 15 /r VUNPCKHPS xmm1 {k1}{z}, xmm2, xmm3/m128/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of xmm2 and xmm3/m128/m32bcst and write result to xmm1 subject to writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of xmm2 and xmm3/m128/m32bcst and write result to xmm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.0F.W0 15 /r VUNPCKHPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
+		<td>EVEX.256.0F.W0 15 /r VUNPCKHPS ymm1 {k1}{z}, ymm2, ymm3/m256/m32bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of ymm2 and ymm3/m256/m32bcst and write result to ymm1 subject to writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of ymm2 and ymm3/m256/m32bcst and write result to ymm1 subject to writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.0F.W0 15 /r VUNPCKHPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
-		<td>C</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Unpacks and Interleaves single-precision floating-point values from high quadwords of zmm2 and zmm3/m512/m32bcst and write result to zmm1 subject to writemask k1.</td>
+		<td>EVEX.512.0F.W0 15 /r VUNPCKHPS zmm1 {k1}{z}, zmm2, zmm3/m512/m32bcst</td>
+		<td>CV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Unpacks and Interleaves single precision floating-point values from high quadwords of zmm2 and zmm3/m512/m32bcst and write result to zmm1 subject to writemask k1.</td>
 	</tr>
 </table>
 
@@ -64,37 +64,37 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
-		<td>C</td>
-		<td>Full</td>
+		<td>CFull</td>
+		<td></td>
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Performs an interleaved unpack of the high single-precision floating-point values from the first source operand and
+
+Performs an interleaved unpack of the high single precision floating-point values from the first source operand and
 the second source operand.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
- is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 ZMM register destination are unmodified. When unpacking from a memory operand, an implementation may fetch
 only the appropriate 64 bits; however, alignment to 16-byte boundary and normal segment checking will still be
 enforced.
@@ -107,7 +107,7 @@ VEX.256 encoded version: The second source operand is an YMM register or an 256-
 source operand and destination operands are YMM registers.
 <table>
 	<tr>
-		<td colspan=10 rowspan=7><b>SRC1 X7 SRC2 Y7 DEST Y7 X6 Y6 X7 X5 Y5 Y6 X4 Y4 X6 X3 Y3 Y3 X2 Y2 X3 X1 Y1 Y2 X0 Y0 X2</b></td>
+		<td colspan=10 rowspan=7><b>X7 X6 X5 X4 X3 X2 X1 X0 SRC1 SRC2 Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0 DEST Y7 X7 Y6 X6 Y3 X3 Y2 X2</b></td>
 	</tr>
 	<tr>
 		<td>X7</td>
@@ -150,21 +150,19 @@ source operand and destination operands are YMM registers.
 Figure 4-27.  VUNPCKHPS Operation
 
 EVEX.512 encoded version: The first source operand is a ZMM register. The second source operand is a ZMM
-register, a 512-bit memory location, or a 512-bit vector broadcasted from a 32-bit memory location. The destination
- operand is a ZMM register, conditionally updated using writemask k1.
+register, a 512-bit memory location, or a 512-bit vector broadcasted from a 32-bit memory location. The destination operand is a ZMM register, conditionally updated using writemask k1.
 
 EVEX.256 encoded version: The first source operand is a YMM register. The second source operand is a YMM
-register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destination
- operand is a YMM register, conditionally updated using writemask k1.
+register, a 256-bit memory location, or a 256-bit vector broadcasted from a 32-bit memory location. The destination operand is a YMM register, conditionally updated using writemask k1.
 
 EVEX.128 encoded version: The first source operand is a XMM register. The second source operand is a XMM
-register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destination
- operand is a XMM register, conditionally updated using writemask k1.
+register, a 128-bit memory location, or a 128-bit vector broadcasted from a 32-bit memory location. The destination operand is a XMM register, conditionally updated using writemask k1.
 
 ### Operation
 
 
-#### VUNPCKHPS (EVEX encoded version when SRC2 is a register)
+#### VUNPCKHPS (EVEX Encoded Version When SRC2 is a Register)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 IF VL >= 128
@@ -189,11 +187,13 @@ IF VL >= 512
     TMP_DEST[479:448] ← SRC1[511:480]
     TMP_DEST[511:480] ← SRC2[511:480]
 FI;
+```
+```java
 FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
@@ -203,9 +203,9 @@ FOR j ← 0 TO KL-1
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VUNPCKHPS (EVEX encoded version when SRC2 is memory)
+#### VUNPCKHPS (EVEX Encoded Version When SRC2 is Memory)
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -241,45 +241,46 @@ FOR j ← 0 TO KL-1
     i ← j * 32
     IF k1[j] OR *no writemask*
         THEN DEST[i+31:i] ← TMP_DEST[i+31:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+31:i] remains unchanged*
                 ELSE *zeroing-masking*
                             ; zeroing-masking
                     DEST[i+31:i] ← 0
-            FI
+```
+```java
+            FI;
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ← 0
 ```
-#### VUNPCKHPS (VEX.256 encoded version)
+#### VUNPCKHPS (VEX.256 Encoded Version)
+
 ```java
-DEST[31:0] ←SRC1[95:64]
-DEST[63:32] ←SRC2[95:64]
-DEST[95:64] ←SRC1[127:96]
-DEST[127:96] ←SRC2[127:96]
-DEST[159:128] ←SRC1[223:192]
-DEST[191:160] ←SRC2[223:192]
-DEST[223:192] ←SRC1[255:224]
-DEST[255:224] ←SRC2[255:224]
-DEST[MAXVL-1:256] ← 0
+DEST[31:0] ← SRC1[95:64]
+DEST[63:32] ← SRC2[95:64]
+DEST[95:64] ← SRC1[127:96]
+DEST[127:96] ← SRC2[127:96]
+DEST[159:128] ← SRC1[223:192]
+DEST[191:160] ← SRC2[223:192]
+DEST[223:192] ← SRC1[255:224]
+DEST[255:224] ← SRC2[255:224]
 ```
-#### VUNPCKHPS (VEX.128 encoded version)
+#### VUNPCKHPS (VEX.128 Encoded Version)
+
 ```java
-DEST[31:0] ←SRC1[95:64]
-DEST[63:32] ←SRC2[95:64]
-DEST[95:64] ←SRC1[127:96]
-DEST[127:96] ←SRC2[127:96]
-DEST[MAXVL-1:128] ←0
+DEST[31:0] ← SRC1[95:64]
+DEST[63:32] ← SRC2[95:64]
+DEST[95:64] ← SRC1[127:96]
+DEST[127:96] ← SRC2[127:96]
 ```
-#### UNPCKHPS (128-bit Legacy SSE version)
+#### UNPCKHPS (128-bit Legacy SSE Version)
+
 ```java
-DEST[31:0] ←SRC1[95:64]
-DEST[63:32] ←SRC2[95:64]
-DEST[95:64] ←SRC1[127:96]
-DEST[127:96] ←SRC2[127:96]
-DEST[MAXVL-1:128] (Unmodified)
+DEST[31:0] ← SRC1[95:64]
+DEST[63:32] ← SRC2[95:64]
+DEST[95:64] ← SRC1[127:96]
+DEST[127:96] ← SRC2[127:96]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -294,13 +295,12 @@ VUNPCKHPS __m128 _mm_mask_unpackhi_ps(__m128 s, __mmask8 k, __m128 a, __m128 b);
 VUNPCKHPS __m128 _mm_maskz_unpackhi_ps(__mmask8 k, __m128 a, __m128 b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instructions, see Exceptions Type 4.
-EVEX-encoded instructions, see Exceptions Type E4NF.
+Non-EVEX-encoded instructions, see Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

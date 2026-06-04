@@ -1,4 +1,4 @@
-<b>FLD</b> — Load Floating Point Value
+<b>FLD</b> — Load Floating-Point Value
 <table>
 	<tr>
 		<td><b>Opcode</b></td>
@@ -39,13 +39,19 @@
 
 
 ### Description
-Pushes the source operand onto the FPU register stack. The source operand can be in single-precision, double-
-precision, or double extended-precision floating-point format. If the source operand is in single-precision or
-double-precision floating-point format, it is automatically converted to the double extended-precision floating-
-point format before being pushed on the stack.
+
+Pushes the source operand onto the FPU register stack. The source operand can be in single precision, double
+precision, or double extended-precision floating-point format. If the source operand is in single precision or double
+precision floating-point format, it is automatically converted to the double extended-precision floating-point format
+before being pushed on the stack.
 
 The FLD instruction can also push the value in a selected FPU register [ST(i)] onto the stack. Here, pushing register
 ST(0) duplicates the stack top.
+
+NOTE
+
+When the FLD instruction loads a denormal value and the DM bit in the CW is not masked, an
+exception is flagged but the value is still pushed onto the x87 stack.
 
 This instruction’s operation is the same in non-64-bit modes and 64-bit mode.
 
@@ -76,13 +82,13 @@ Undefined.
 <p>#IS
 Stack underflow or overflow occurred.
 <p>#IA
-Source operand is an SNaN. Does not occur if the source operand is in double extended-precision
- floating-point format (FLD m80fp or FLD ST(i)).
+Source operand is an SNaN. Does not occur if the source operand is in double extended-precision floating-point format (FLD m80fp or FLD ST(i)).
 <p>#D
 Source operand is a denormal value. Does not occur if the source operand is in double
 extended-precision floating-point format.
 
 ### Protected Mode Exceptions
+
 <p>#GP(0)
 If destination is located in a non-writable segment.
 If a memory operand effective address is outside the CS, DS, ES, FS, or GS segment limit.
@@ -149,5 +155,4 @@ current privilege level is 3.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

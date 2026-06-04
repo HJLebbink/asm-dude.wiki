@@ -18,12 +18,13 @@
 
 
 ### Description
+
 Computes the square root of the source value in the ST(0) register and stores the result in ST(0).
 
 The following table shows the results obtained when taking the square root of various classes of numbers,
 assuming that neither overflow nor underflow occurs.
 
-Table 3-37.  FSQRT Results
+Table 3-39.  FSQRT Results
 <table>
 	<tr>
 		<td><b>SRC (ST(0))</b></td>
@@ -84,7 +85,6 @@ Stack underflow occurred.
 <p>#IA
 Source operand is an SNaN value or unsupported format.
 Source operand is a negative value (except for −0).
-
 <p>#D
 Source operand is a denormal value.
 <p>#P
@@ -104,6 +104,7 @@ If the LOCK prefix is used.
 Same exceptions as in protected mode.
 
 ### Virtual-8086 Mode Exceptions
+
 Same exceptions as in protected mode.
 
 ### Compatibility Mode Exceptions
@@ -115,5 +116,4 @@ Same exceptions as in protected mode.
 Same exceptions as in protected mode.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

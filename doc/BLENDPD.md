@@ -1,4 +1,4 @@
-<b>BLENDPD</b> —  Blend Packed Double Precision Floating-Point Values
+<b>BLENDPD</b> — Blend Packed Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -12,21 +12,21 @@
 		<td>RMI</td>
 		<td>V/V</td>
 		<td>SSE4_1</td>
-		<td>Select packed DP-FP values from xmm1 and xmm2/m128 from mask specified in imm8 and store the values into xmm1.</td>
+		<td>Select packed double precision floating-point values from xmm1 and xmm2/m128 from mask specified in imm8 and store the values into xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F3A.WIG 0D /r ib VBLENDPD xmm1, xmm2, xmm3/m128, imm8</td>
-		<td>RVMI V/V</td>
-		<td></td>
+		<td>VEX.128.66.0F3A.WIG 0D /r ib VBLENDPD xmm1, xmm2, xmm3/m128, imm8</td>
+		<td>RVMI</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Select packed double-precision floating-point Values from xmm2 and xmm3/m128 from mask in imm8 and store the values in xmm1.</td>
+		<td>Select packed double precision floating-point Values from xmm2 and xmm3/m128 from mask in imm8 and store the values in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F3A.WIG 0D /r ib VBLENDPD ymm1, ymm2, ymm3/m256, imm8</td>
-		<td>RVMI V/V</td>
-		<td></td>
+		<td>VEX.256.66.0F3A.WIG 0D /r ib VBLENDPD ymm1, ymm2, ymm3/m256, imm8</td>
+		<td>RVMI</td>
+		<td>V/V</td>
 		<td>AVX</td>
-		<td>Select packed double-precision floating-point Values from ymm2 and ymm3/m256 from mask in imm8 and store the values in ymm1.</td>
+		<td>Select packed double precision floating-point Values from ymm2 and ymm3/m256 from mask in imm8 and store the values in ymm1.</td>
 	</tr>
 </table>
 
@@ -45,7 +45,7 @@
 		<td>ModRM:reg (r, w)</td>
 		<td>ModRM:r/m (r)</td>
 		<td>imm8</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>RVMI</td>
@@ -58,15 +58,14 @@
 
 
 ### Description
-Double-precision floating-point values from the second source operand (third operand) are conditionally merged
+
+Double precision floating-point values from the second source operand (third operand) are conditionally merged
 with values from the first source operand (second operand) and written to the destination operand (first operand).
-The immediate bits [3:0] determine whether the corresponding double-precision floating-point value in the destination
- is copied from the second source or first source. If a bit in the mask, corresponding to a word, is ”1”, then
-the double-precision floating-point value in the second source operand is copied, else the value in the first source
+The immediate bits [3:0] determine whether the corresponding double precision floating-point value in the destination is copied from the second source or first source. If a bit in the mask, corresponding to a word, is ”1”, then
+the double precision floating-point value in the second source operand is copied, else the value in the first source
 operand is copied.
 
-128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination
- is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
+128-bit Legacy SSE version: The second source can be an XMM register or an 128-bit memory location. The destination is not distinct from the first source XMM register and the upper bits (MAXVL-1:128) of the corresponding
 YMM register destination are unmodified.
 
 VEX.128 encoded version: the first source operand is an XMM register. The second source operand is an XMM
@@ -79,23 +78,25 @@ register or a 256-bit memory location. The destination operand is a YMM register
 ### Operation
 
 
-#### BLENDPD (128-bit Legacy SSE version)
+#### BLENDPD (128-bit Legacy SSE Version)
+
 ```java
 IF (IMM8[0] = 0)THEN DEST[63:0] ← DEST[63:0]
         ELSE DEST [63:0] ← SRC[63:0] FI
 IF (IMM8[1] = 0) THEN DEST[127:64] ← DEST[127:64]
         ELSE DEST [127:64] ← SRC[127:64] FI
-DEST[MAXVL-1:128] (Unmodified)
 ```
-#### VBLENDPD (VEX.128 encoded version)
+#### VBLENDPD (VEX.128 Encoded Version)
+
 ```java
 IF (IMM8[0] = 0)THEN DEST[63:0] ← SRC1[63:0]
         ELSE DEST [63:0] ← SRC2[63:0] FI
 IF (IMM8[1] = 0) THEN DEST[127:64] ← SRC1[127:64]
         ELSE DEST [127:64] ← SRC2[127:64] FI
-DEST[MAXVL-1:128] ← 0
 ```
-#### VBLENDPD (VEX.256 encoded version)
+
+#### VBLENDPD (VEX.256 Encoded Version)
+
 ```java
 IF (IMM8[0] = 0)THEN DEST[63:0] ← SRC1[63:0]
         ELSE DEST [63:0] ← SRC2[63:0] FI
@@ -108,18 +109,16 @@ IF (IMM8[3] = 0) THEN DEST[255:192] ← SRC1[255:192]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
-BLENDPD:
-__m128d _mm_blend_pd (__m128d v1, __m128d v2, const int mask);
-VBLENDPD:
-__m256d _mm256_blend_pd (__m256d a, __m256d b, const int mask);
+BLENDPD __m128d _mm_blend_pd (__m128d v1, __m128d v2, const int mask);
+VBLENDPD __m256d _mm256_blend_pd (__m256d a, __m256d b, const int mask);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 4.
+See Table 2-21, “Type 4 Class Exception Conditions.”
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

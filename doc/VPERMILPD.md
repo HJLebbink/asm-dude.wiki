@@ -1,4 +1,4 @@
-<b>VPERMILPD</b> — Permute In-Lane of Pairs of Double-Precision Floating-Point Values
+<b>VPERMILPD</b> — Permute In-Lane of Pairs of Double Precision Floating-Point Values
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
@@ -8,74 +8,74 @@
 		<td><b>Description</b></td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.128.66.0F38.W0 0D /r VPERMILPD xmm1, xmm2, xmm3/m128</td>
+		<td>VEX.128.66.0F38.W0 0D /r VPERMILPD xmm1, xmm2, xmm3/m128</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Permute double-precision floating-point values in xmm2 using controls from xmm3/m128 and store result in xmm1.</td>
+		<td>Permute double precision floating-point values in xmm2 using controls from xmm3/m128 and store result in xmm1.</td>
 	</tr>
 	<tr>
-		<td>VEX.NDS.256.66.0F38.W0 0D /r VPERMILPD ymm1, ymm2, ymm3/m256</td>
+		<td>VEX.256.66.0F38.W0 0D /r VPERMILPD ymm1, ymm2, ymm3/m256</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Permute double-precision floating-point values in ymm2 using controls from ymm3/m256 and store result in ymm1.</td>
+		<td>Permute double precision floating-point values in ymm2 using controls from ymm3/m256 and store result in ymm1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.128.66.0F38.W1 0D /r VPERMILPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
+		<td>EVEX.128.66.0F38.W1 0D /r VPERMILPD xmm1 {k1}{z}, xmm2, xmm3/m128/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point values in xmm2 using control from xmm3/m128/m64bcst and store the result in xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values in xmm2 using control from xmm3/m128/m64bcst and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.256.66.0F38.W1 0D /r VPERMILPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
+		<td>EVEX.256.66.0F38.W1 0D /r VPERMILPD ymm1 {k1}{z}, ymm2, ymm3/m256/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point values in ymm2 using control from ymm3/m256/m64bcst and store the result in ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values in ymm2 using control from ymm3/m256/m64bcst and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
-		<td>EVEX.NDS.512.66.0F38.W1 0D /r VPERMILPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
+		<td>EVEX.512.66.0F38.W1 0D /r VPERMILPD zmm1 {k1}{z}, zmm2, zmm3/m512/m64bcst</td>
 		<td>C</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute double-precision floating-point values in zmm2 using control from zmm3/m512/m64bcst and store the result in zmm1 using writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute double precision floating-point values in zmm2 using control from zmm3/m512/m64bcst and store the result in zmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>VEX.128.66.0F3A.W0 05 /r ib VPERMILPD xmm1, xmm2/m128, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Permute double-precision floating-point values in xmm2/m128 using controls from imm8.</td>
+		<td>Permute double precision floating-point values in xmm2/m128 using controls from imm8.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W0 05 /r ib VPERMILPD ymm1, ymm2/m256, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
 		<td>AVX</td>
-		<td>Permute double-precision floating-point values in ymm2/m256 using controls from imm8.</td>
+		<td>Permute double precision floating-point values in ymm2/m256 using controls from imm8.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W1 05 /r ib VPERMILPD xmm1 {k1}{z}, xmm2/m128/m64bcst, imm8</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point values in xmm2/m128/m64bcst using controls from imm8 and store the result in xmm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values in xmm2/m128/m64bcst using controls from imm8 and store the result in xmm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W1 05 /r ib VPERMILPD ymm1 {k1}{z}, ymm2/m256/m64bcst, imm8</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
-		<td>Permute double-precision floating-point values in ymm2/m256/m64bcst using controls from imm8 and store the result in ymm1 using writemask k1.</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
+		<td>Permute double precision floating-point values in ymm2/m256/m64bcst using controls from imm8 and store the result in ymm1 using writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.66.0F3A.W1 05 /r ib VPERMILPD zmm1 {k1}{z}, zmm2/m512/m64bcst, imm8</td>
 		<td>D</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Permute double-precision floating-point values in zmm2/m512/m64bcst using controls from imm8 and store the result in zmm1 using writemask k1.</td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Permute double precision floating-point values in zmm2/m512/m64bcst using controls from imm8 and store the result in zmm1 using writemask k1.</td>
 	</tr>
 </table>
 
@@ -92,19 +92,19 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>VEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>C</td>
@@ -112,23 +112,24 @@
 		<td>ModRM:reg (w)</td>
 		<td>EVEX.vvvv (r)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>D</td>
 		<td>Full</td>
 		<td>ModRM:reg (w)</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-(variable control version)
 
-Permute pairs of double-precision floating-point values in the first source operand (second operand), each using a
+(Variable control version)
+
+Permute pairs of double precision floating-point values in the first source operand (second operand), each using a
 1-bit control field residing in the corresponding quadword element of the second source operand (third operand).
 Permuted results are stored in the destination operand (first operand).
 
@@ -141,7 +142,7 @@ memory location or a 512/256/128-bit vector broadcasted from a 64-bit memory loc
 written to the destination under the writemask.
 <table>
 	<tr>
-		<td colspan=6 rowspan=5><b>SRC1 X3 X2 X1 X0 DEST X2..X3 X2..X3 X0..X1 X0..X1</b></td>
+		<td colspan=6 rowspan=5><b>X3 X2 X1 X0 SRC1 X2..X3 X2..X3 X0..X1 X0..X1 DEST</b></td>
 	</tr>
 	<tr>
 		<td>X3</td>
@@ -166,7 +167,7 @@ Figure 5-23.  VPERMILPD Operation
 VEX.256 encoded version: Bits (MAXVL-1:256) of the corresponding ZMM register are zeroed.
 <table>
 	<tr>
-		<td colspan=7 rowspan=3><b>255 194 193 127 66 65 63 2 ignored sel d e r o n g i . . . ignored sel d e r o n g i ignored 1 sel Bit d e r o n g i Control Field 4 Control Field 2 Control Field1</b></td>
+		<td colspan=7 rowspan=3><b>Bit 194 193 127 255... ignored ignored ignored sel sel sel Control Field 4 Control Field 2 Control Field1<sup>66</sup><sup>65</sup><sup>63</sup><sup>2</sup><sup>1</sup></b></td>
 	</tr>
 	<tr>
 		<td>ignored</td>
@@ -179,12 +180,9 @@ VEX.256 encoded version: Bits (MAXVL-1:256) of the corresponding ZMM register ar
 
 Figure 5-24.  VPERMILPD Shuffle Control
 
-(immediate control version)
-
-Permute pairs of double-precision floating-point values in the first source operand (second operand), each pair
-using a 1-bit control field in the imm8 byte. Each element in the destination operand (first operand) use a separate
-control bit of the imm8 byte.
-
+Immediate control version: Permute pairs of double precision floating-point values in the first source operand
+(second operand), each pair using a 1-bit control field in the imm8 byte. Each element in the destination operand
+(first operand) use a separate control bit of the imm8 byte.
 VEX version: The source operand is a YMM/XMM register or a 256/128-bit memory location and the destination
 operand is a YMM/XMM register. Imm8 byte provides the lower 4/2 bit as permute control fields.
 
@@ -199,6 +197,7 @@ Note: For the imm8 versions, VEX.vvvv and EVEX.vvvv are reserved and must be 111
 
 
 #### VPERMILPD (EVEX immediate versions)
+
 ```java
 (KL, VL) = (8, 512)
 FOR j ← 0 TO KL-1
@@ -232,39 +231,39 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ←0 
 ```
+
 #### VPERMILPD (256-bit immediate version)
+
 ```java
-IF (imm8[0] = 0) THEN DEST[63:0]←SRC1[63:0]
-IF (imm8[0] = 1) THEN DEST[63:0]←SRC1[127:64]
-IF (imm8[1] = 0) THEN DEST[127:64]←SRC1[63:0]
-IF (imm8[1] = 1) THEN DEST[127:64]←SRC1[127:64]
-IF (imm8[2] = 0) THEN DEST[191:128]←SRC1[191:128]
-IF (imm8[2] = 1) THEN DEST[191:128]←SRC1[255:192]
-IF (imm8[3] = 0) THEN DEST[255:192]←SRC1[191:128]
-IF (imm8[3] = 1) THEN DEST[255:192]←SRC1[255:192]
-DEST[MAXVL-1:256]←0
+IF (imm8[0] = 0) THEN DEST[63:0] ← SRC1[63:0]
+IF (imm8[0] = 1) THEN DEST[63:0] ← SRC1[127:64]
+IF (imm8[1] = 0) THEN DEST[127:64] ← SRC1[63:0]
+IF (imm8[1] = 1) THEN DEST[127:64] ← SRC1[127:64]
+IF (imm8[2] = 0) THEN DEST[191:128] ← SRC1[191:128]
+IF (imm8[2] = 1) THEN DEST[191:128] ← SRC1[255:192]
+IF (imm8[3] = 0) THEN DEST[255:192] ← SRC1[191:128]
+IF (imm8[3] = 1) THEN DEST[255:192] ← SRC1[255:192]
 ```
 #### VPERMILPD (128-bit immediate version)
+
 ```java
-IF (imm8[0] = 0) THEN DEST[63:0]←SRC1[63:0]
-IF (imm8[0] = 1) THEN DEST[63:0]←SRC1[127:64]
-IF (imm8[1] = 0) THEN DEST[127:64]←SRC1[63:0]
-IF (imm8[1] = 1) THEN DEST[127:64]←SRC1[127:64]
-DEST[MAXVL-1:128]←0
+IF (imm8[0] = 0) THEN DEST[63:0] ← SRC1[63:0]
+IF (imm8[0] = 1) THEN DEST[63:0] ← SRC1[127:64]
+IF (imm8[1] = 0) THEN DEST[127:64] ← SRC1[63:0]
+IF (imm8[1] = 1) THEN DEST[127:64] ← SRC1[127:64]
 ```
 #### VPERMILPD (EVEX variable versions)
+
 ```java
 (KL, VL) = (2, 128), (4, 256), (8, 512)
 FOR j ← 0 TO KL-1
@@ -298,37 +297,37 @@ FOR j ← 0 TO KL-1
     i ← j * 64
     IF k1[j] OR *no writemask*
         THEN DEST[i+63:i] ← TMP_DEST[i+63:i]
-        ELSE 
+        ELSE
+```
+```java
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+63:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+63:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL] ←0
 ```
 #### VPERMILPD (256-bit variable version)
+
 ```java
-IF (SRC2[1] = 0) THEN DEST[63:0]←SRC1[63:0]
-IF (SRC2[1] = 1) THEN DEST[63:0]←SRC1[127:64]
-IF (SRC2[65] = 0) THEN DEST[127:64]←SRC1[63:0]
-IF (SRC2[65] = 1) THEN DEST[127:64]←SRC1[127:64]
-IF (SRC2[129] = 0) THEN DEST[191:128]←SRC1[191:128]
-IF (SRC2[129] = 1) THEN DEST[191:128]←SRC1[255:192]
-IF (SRC2[193] = 0) THEN DEST[255:192]←SRC1[191:128]
-IF (SRC2[193] = 1) THEN DEST[255:192]←SRC1[255:192]
-DEST[MAXVL-1:256]←0
+IF (SRC2[1] = 0) THEN DEST[63:0] ← SRC1[63:0]
+IF (SRC2[1] = 1) THEN DEST[63:0] ← SRC1[127:64]
+IF (SRC2[65] = 0) THEN DEST[127:64] ← SRC1[63:0]
+IF (SRC2[65] = 1) THEN DEST[127:64] ← SRC1[127:64]
+IF (SRC2[129] = 0) THEN DEST[191:128] ← SRC1[191:128]
+IF (SRC2[129] = 1) THEN DEST[191:128] ← SRC1[255:192]
+IF (SRC2[193] = 0) THEN DEST[255:192] ← SRC1[191:128]
+IF (SRC2[193] = 1) THEN DEST[255:192] ← SRC1[255:192]
 ```
 #### VPERMILPD (128-bit variable version)
+
 ```java
-IF (SRC2[1] = 0) THEN DEST[63:0]←SRC1[63:0]
-IF (SRC2[1] = 1) THEN DEST[63:0]←SRC1[127:64]
-IF (SRC2[65] = 0) THEN DEST[127:64]←SRC1[63:0]
-IF (SRC2[65] = 1) THEN DEST[127:64]←SRC1[127:64]
-DEST[MAXVL-1:128]←0
+IF (SRC2[1] = 0) THEN DEST[63:0] ← SRC1[63:0]
+IF (SRC2[1] = 1) THEN DEST[63:0] ← SRC1[127:64]
+IF (SRC2[65] = 0) THEN DEST[127:64] ← SRC1[63:0]
+IF (SRC2[65] = 1) THEN DEST[127:64] ← SRC1[127:64]
 ```
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -352,17 +351,19 @@ VPERMILPD __m128d _mm_permutevar_pd (__m128d a, __m128i control);
 VPERMILPD __m256d _mm256_permutevar_pd (__m256d a, __m256i control);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-Non-EVEX-encoded instruction, see Exceptions Type 4; additionally
+Non-EVEX-encoded instruction, see Table 2-21, “Type 4 Class Exception Conditions.”
+Additionally:
 <p>#UD
 If VEX.W = 1.
-EVEX-encoded instruction, see Exceptions Type E4NF.
+
+Additionally:
 <p>#UD
 If either (E)VEX.vvvv != 1111B and with imm8.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

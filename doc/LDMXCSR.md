@@ -36,17 +36,18 @@
 	<tr>
 		<td>M</td>
 		<td>ModRM:r/m (r)</td>
-		<td>NA</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Loads the source operand into the MXCSR control/status register. The source operand is a 32-bit memory location.
-See “MXCSR Control and Status Register” in Chapter 10, of the Intel® 64 and IA-32 Architectures Software Devel-
-oper’s Manual, Volume 1, for a description of the MXCSR register and its contents.
+®
+See “MXCSR Control and Status Register” in Chapter 10, of the Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, for a description of the MXCSR register and its contents.
 
 The LDMXCSR instruction is typically used in conjunction with the (V)STMXCSR instruction, which stores the
 contents of the MXCSR register in memory.
@@ -79,16 +80,15 @@ _mm_setcsr(unsigned int i)
 ```
 ### Numeric Exceptions
 
-None
+None.
 
 ### Other Exceptions
 
-See Exceptions Type 5; additionally
+See Table 2-22, “Type 5 Class Exception Conditions,” additionally:
 <p>#GP
 For an attempt to set reserved bits in MXCSR.
 <p>#UD
 If VEX.vvvv ≠ 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

@@ -1,9 +1,9 @@
-<b>VCVTPS2PH</b> — Convert Single-Precision FP value to 16-bit FP value
+<b>VCVTPS2PH</b> — Convert Single Precision FP Value to 16-bit FP Value
 <table>
 	<tr>
 		<td><b>Opcode/ Instruction</b></td>
 		<td><b>Op / En</b></td>
-		<td><b>64/32 bit Mode Support</b></td>
+		<td><b>64/32 Bit Mode Support</b></td>
 		<td><b>CPUID Feature Flag</b></td>
 		<td><b>Description</b></td>
 	</tr>
@@ -12,35 +12,35 @@
 		<td>A</td>
 		<td>V/V</td>
 		<td>F16C</td>
-		<td>Convert four packed single-precision floating-point values in xmm2 to packed half-precision (16-bit) floating-point values in xmm1/m64. Imm8 provides rounding controls.</td>
+		<td>Convert four packed single precision floating-point values in xmm2 to packed half-precision (16-bit) floating-point values in xmm1/m64. Imm8 provides rounding controls.</td>
 	</tr>
 	<tr>
 		<td>VEX.256.66.0F3A.W0 1D /r ib VCVTPS2PH xmm1/m128, ymm2, imm8</td>
 		<td>A</td>
 		<td>V/V</td>
 		<td>F16C</td>
-		<td>Convert eight packed single-precision floating-point values in ymm2 to packed half-precision (16-bit) floating-point values in xmm1/m128. Imm8 provides rounding controls.</td>
+		<td>Convert eight packed single precision floating-point values in ymm2 to packed half-precision (16-bit) floating-point values in xmm1/m128. Imm8 provides rounding controls.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.66.0F3A.W0 1D /r ib VCVTPS2PH xmm1/m64 {k1}{z}, xmm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Convert four packed single-precision floating-point values in xmm2 to packed half-precision (16-bit) floating-point values in xmm1/m64. Imm8 provides rounding controls.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.66.0F3A.W0 1D /r ib VCVTPS2PH xmm1/m128 {k1}{z}, ymm2, imm8</td>
 		<td>B</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Convert eight packed single-precision floating-point values in ymm2 to packed half-precision (16-bit) floating-point values in xmm1/m128. Imm8 provides rounding controls.</td>
 	</tr>
 	<tr>
-		<td>EVEX.512.66.0F3A.W0 1D /r ib VCVTPS2PH ymm1/m256 {k1}{z}, zmm2{sae}, imm8</td>
-		<td>B</td>
-		<td>V/V</td>
-		<td>AVX512F</td>
-		<td>Convert sixteen packed single-precision floating-point values in zmm2 to packed half-precision (16-bit) floating- point values in ymm1/m256. Imm8 provides rounding controls.</td>
+		<td>EVEX.512.66.0F3A.W0 1D /r ib VCVTPS2PH ymm1/m256 {k1}{z}, zmm2 {sae}, imm8</td>
+		<td>BV/V</td>
+		<td></td>
+		<td>AVX512F OR AVX10.1</td>
+		<td>Convert sixteen packed single-precision floating-point values in zmm2 to packed half-precision (16-bit) floating-point values in ymm1/m256. Imm8 provides rounding controls.</td>
 	</tr>
 </table>
 
@@ -57,25 +57,26 @@
 	</tr>
 	<tr>
 		<td>A</td>
-		<td>NA</td>
+		<td>N/A</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 	<tr>
 		<td>B</td>
 		<td>Half Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>Imm8</td>
-		<td>NA</td>
+		<td>imm8</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
-Convert packed single-precision floating values in the source operand to half-precision (16-bit) floating-point
+
+Convert packed single precision floating values in the source operand to half-precision (16-bit) floating-point
 values and store to the destination operand. The rounding mode is specified using the immediate field (imm8).
 
 Underflow results (i.e., tiny results) are converted to denormals. MXCSR.FTZ is ignored. If a source element is
@@ -83,15 +84,15 @@ denormal relative to the input format with DM masked and at least one of PM or U
 will be raised with DE, UE and PE set.
 <table>
 	<tr>
-		<td><b>127                              96 VCVTPS2PH xmm1/mem64, xmm2,  imm8 95                                64 63                                32 VS3 convert VS2 convert VS1 convert 31                                  0 VS0 xmm2 convert 127                              96 95                                64 63           48 47           32 31           16 15             0 VH3 VH2 VH1 VH0 xmm1/mem64</b></td>
+		<td><b>VCVTPS2PHxmm1/mem64, xmm2, imm8 127 96 95 64 63 32 31 0 VS3 VS2 VS1 VS0 xmm2 convert convert convert convert 127 96 95 64 63 48 47 32 31 16 15 0 VH3 VH2 VH1 VH0 xmm1/mem64</b></td>
 	</tr>
 </table>
 
 Figure 5-7.  VCVTPS2PH (128-bit Version)
-
 The immediate byte defines several bit fields that control rounding operation. The effect and encoding of the RC
-field are listed in Table 5-12.
-Table 5-12. Immediate Byte Encoding for 16-bit Floating-Point Conversion Instructions
+field are listed in Table 5-3.
+
+Table 5-3.  Immediate Byte Encoding for 16-bit Floating-Point Conversion Instructions
 <table>
 	<tr>
 		<td><b>Bits</b></td>
@@ -141,8 +142,7 @@ memory location. If the destination operand is a register then the upper bits (M
 register are zeroed.
 
 VEX.256 version: The source operand is a YMM register. The destination operand is a XMM register or 128-bit
-memory location. If the destination operand is a register, the upper bits (MAXVL-1:128) of the corresponding destination
- register are zeroed.
+memory location. If the destination operand is a register, the upper bits (MAXVL-1:128) of the corresponding destination register are zeroed.
 
 Note: VEX.vvvv and EVEX.vvvv are reserved (must be 1111b).
 
@@ -156,16 +156,17 @@ k1. Bits (MAXVL-1:256/128/64) of the corresponding destination register are zero
 vCvt_s2h(SRC1[31:0])
 {
 IF Imm[2] = 0
-THEN 
-        ; using Imm[1:0] for rounding control, see Table 5-12
+THEN ; using Imm[1:0] for rounding control, see Table 5-3
     RETURN Cvt_Single_Precision_To_Half_Precision_FP_Imm(SRC1[31:0]);
-ELSE 
+ELSE
         ; using MXCSR.RC for rounding control
     RETURN Cvt_Single_Precision_To_Half_Precision_FP_Mxcsr(SRC1[31:0]);
 FI;
 }
 ```
-#### VCVTPS2PH (EVEX encoded versions) when dest is a register
+
+#### VCVTPS2PH (EVEX Encoded Versions) When DEST is a Register
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -174,19 +175,18 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ←
             vCvt_s2h(SRC[k+31:k])
-        ELSE 
+        ELSE
             IF *merging-masking*
                             ; merging-masking
                 THEN *DEST[i+15:i] remains unchanged*
-                ELSE 
-                            ; zeroing-masking
+                ELSE ; zeroing-masking
                     DEST[i+15:i] ← 0
             FI
     FI;
 ENDFOR
-DEST[MAXVL-1:VL/2] ← 0
 ```
-#### VCVTPS2PH (EVEX encoded versions) when dest is memory
+#### VCVTPS2PH (EVEX Encoded Versions) When DEST is Memory
+
 ```java
 (KL, VL) = (4, 128), (8, 256), (16, 512)
 FOR j ← 0 TO KL-1
@@ -195,34 +195,35 @@ FOR j ← 0 TO KL-1
     IF k1[j] OR *no writemask*
         THEN DEST[i+15:i] ←
             vCvt_s2h(SRC[k+31:k])
-        ELSE 
+        ELSE
             *DEST[i+15:i] remains unchanged*
                             ; merging-masking
     FI;
 ENDFOR
 ```
-#### VCVTPS2PH (VEX.256 encoded version)
+#### VCVTPS2PH (VEX.256 Encoded Version)
+
 ```java
-DEST[15:0] ←vCvt_s2h(SRC1[31:0]);
-DEST[31:16] ←vCvt_s2h(SRC1[63:32]);
-DEST[47:32] ←vCvt_s2h(SRC1[95:64]);
-DEST[63:48] ←vCvt_s2h(SRC1[127:96]);
-DEST[79:64] ←vCvt_s2h(SRC1[159:128]);
-DEST[95:80] ←vCvt_s2h(SRC1[191:160]);
-DEST[111:96] ←vCvt_s2h(SRC1[223:192]);
-DEST[127:112] ←vCvt_s2h(SRC1[255:224]);
-DEST[MAXVL-1:128] ← 0
+DEST[15:0] ← vCvt_s2h(SRC1[31:0]);
+DEST[31:16] ← vCvt_s2h(SRC1[63:32]);
+DEST[47:32] ← vCvt_s2h(SRC1[95:64]);
+DEST[63:48] ← vCvt_s2h(SRC1[127:96]);
+DEST[79:64] ← vCvt_s2h(SRC1[159:128]);
+DEST[95:80] ← vCvt_s2h(SRC1[191:160]);
+DEST[111:96] ← vCvt_s2h(SRC1[223:192]);
+DEST[127:112] ← vCvt_s2h(SRC1[255:224]);
 ```
-#### VCVTPS2PH (VEX.128 encoded version)
+#### VCVTPS2PH (VEX.128 Encoded Version)
+
 ```java
-DEST[15:0] ←vCvt_s2h(SRC1[31:0]);
-DEST[31:16] ←vCvt_s2h(SRC1[63:32]);
-DEST[47:32] ←vCvt_s2h(SRC1[95:64]);
-DEST[63:48] ←vCvt_s2h(SRC1[127:96]);
-DEST[MAXVL-1:64] ← 0
+DEST[15:0] ← vCvt_s2h(SRC1[31:0]);
+DEST[31:16] ← vCvt_s2h(SRC1[63:32]);
+DEST[47:32] ← vCvt_s2h(SRC1[95:64]);
+DEST[63:48] ← vCvt_s2h(SRC1[127:96]);
 ```
 ### Flags Affected
-None
+
+None.
 
 ### Intel C/C++ Compiler Intrinsic Equivalent
 ```c
@@ -241,17 +242,15 @@ VCVTPS2PH __m128i _mm256_cvtps_ph(__m256 m1, const int imm);
 ```
 ### SIMD Floating-Point Exceptions
 
-Invalid, Underflow, Overflow, Precision, Denormal (if MXCSR.DAZ=0);
+Invalid, Underflow, Overflow, Precision, Denormal (if MXCSR.DAZ=0).
 
 ### Other Exceptions
-VEX-encoded instructions, see Exceptions Type 11 (do not report <p>#AC);
 
-EVEX-encoded instructions, see Exceptions Type E11.
+Additionally:
 <p>#UD
 If VEX.W=1.
 <p>#UD
 If VEX.vvvv != 1111B or EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

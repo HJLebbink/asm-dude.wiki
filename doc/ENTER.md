@@ -48,13 +48,14 @@
 		<td>II</td>
 		<td>iw</td>
 		<td>imm8</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 Creates a stack frame (comprising of space for dynamic storage and 1-32 frame pointer storage) for a procedure.
 The first operand (imm16) specifies the size of the dynamic storage in the stack frame (that is, the number of bytes
 of dynamically allocated on the stack for the procedure). The second operand (imm8) gives the lexical nesting level
@@ -77,7 +78,8 @@ copies the current stack pointer from the SP/ESP/RSP register into the BP/EBP/RB
 SP/ESP/RSP register with the current stack-pointer value minus the value in the size operand. For nesting levels of
 1 or greater, the processor pushes additional frame pointers on the stack before adjusting the stack pointer. These
 additional frame pointers provide the called procedure with access points to other nested frames on the stack. See
-“Procedure Calls for Block-Structured Languages” in Chapter 6 of the Intel® 64 and IA-32 Architectures Software
+®
+“Procedure Calls for Block-Structured Languages” in Chapter 6 of the Intel 64 and IA-32 Architectures Software
 Developer’s Manual, Volume 1, for more information about the actions of the ENTER instruction.
 
 The ENTER instruction causes a page fault whenever a write using the final value of the stack pointer (within the
@@ -101,23 +103,23 @@ in the stack. This ensures “66H LEAVE” can restore 16-bits of data from the 
 AllocSize ← imm16;
 NestingLevel ← imm8 MOD 32;
 IF (OperandSize = 64)
-    THEN 
+    THEN
         Push(RBP); (* RSP decrements by 8 *)
-        FrameTemp ← RSP; 
+        FrameTemp ← RSP;
     ELSE IF OperandSize = 32
-        THEN 
+        THEN
             Push(EBP); (* (E)SP decrements by 4 *)
             FrameTemp ← ESP; FI;
     ELSE (* OperandSize = 16 *)
             Push(BP); (* RSP or (E)SP decrements by 2 *)
-            FrameTemp ← SP; 
+            FrameTemp ← SP;
 FI;
 IF NestingLevel = 0
     THEN GOTO CONTINUE;
 FI;
-IF (NestingLevel > 1) 
+IF (NestingLevel > 1)
     THEN FOR i ← 1 to (NestingLevel - 1)
-        DO 
+        DO
             IF (OperandSize = 64)
                 THEN
                     RBP ← RBP - 8;
@@ -133,7 +135,11 @@ IF (NestingLevel > 1)
                         FI;
                     FI;
                 ELSE (* OperandSize = 16 *)
-                    IF StackSize = 32
+                    IF StackSize = 64
+                        THEN
+                            RBP ← RBP - 2;
+                            Push([RBP]); (* Word push *)
+                    ELSE IF StackSize = 32
                         THEN
                             EBP ← EBP - 2;
                             Push([EBP]); (* Word push *)
@@ -145,10 +151,12 @@ IF (NestingLevel > 1)
     OD;
 FI;
 IF (OperandSize = 64) (* nestinglevel 1 *)
+```
+```java
     THEN
         Push(FrameTemp); (* Quadword push and RSP decrements by 8 *)
     ELSE IF OperandSize = 32
-        THEN 
+        THEN
             Push(FrameTemp); FI; (* Doubleword push and (E)SP decrements by 4 *)
     ELSE (* OperandSize = 16 *)
             Push(FrameTemp); (* Word push and RSP|ESP|SP decrements by 2 *)
@@ -158,7 +166,7 @@ IF 64-Bit Mode (StackSize = 64)
     THEN
             RBP ← FrameTemp;
             RSP ← RSP − AllocSize;
-    ELSE IF OperandSize = 32 
+    ELSE IF OperandSize = 32
         THEN
             EBP ← FrameTemp;
             ESP ← ESP − AllocSize; FI;
@@ -169,6 +177,7 @@ FI;
 END;
 ```
 ### Flags Affected
+
 None.
 
 ### Protected Mode Exceptions
@@ -213,5 +222,4 @@ stack segment) would cause a page fault.
 If the LOCK prefix is used.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>

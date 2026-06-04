@@ -11,63 +11,63 @@
 		<td>EVEX.128.F3.0F38.W0 31 /r VPMOVDB xmm1/m32 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed double-word integers from xmm2 into 4 packed byte integers in xmm1/m32 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 21 /r VPMOVSDB xmm1/m32 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed signed double-word integers from xmm2 into 4 packed signed byte integers in xmm1/m32 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.128.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m32 {k1}{z}, xmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 4 packed unsigned double-word integers from xmm2 into 4 packed unsigned byte integers in xmm1/m32 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 31 /r VPMOVDB xmm1/m64 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 8 packed double-word integers from ymm2 into 8 packed byte integers in xmm1/m64 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 21 /r VPMOVSDB xmm1/m64 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 8 packed signed double-word integers from ymm2 into 8 packed signed byte integers in xmm1/m64 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.256.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m64 {k1}{z}, ymm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512VL AVX512F</td>
+		<td>(AVX512VL AND AVX512F) OR AVX10.1</td>
 		<td>Converts 8 packed unsigned double-word integers from ymm2 into 8 packed unsigned byte integers in xmm1/m64 using unsigned saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 31 /r VPMOVDB xmm1/m128 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 16 packed double-word integers from zmm2 into 16 packed byte integers in xmm1/m128 with truncation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 21 /r VPMOVSDB xmm1/m128 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 16 packed signed double-word integers from zmm2 into 16 packed signed byte integers in xmm1/m128 using signed saturation under writemask k1.</td>
 	</tr>
 	<tr>
 		<td>EVEX.512.F3.0F38.W0 11 /r VPMOVUSDB xmm1/m128 {k1}{z}, zmm2</td>
 		<td>A</td>
 		<td>V/V</td>
-		<td>AVX512F</td>
+		<td>AVX512F OR AVX10.1</td>
 		<td>Converts 16 packed unsigned double-word integers from zmm2 into 16 packed unsigned byte integers in xmm1/m128 using unsigned saturation under writemask k1.</td>
 	</tr>
 </table>
@@ -88,13 +88,14 @@
 		<td>Quarter Mem</td>
 		<td>ModRM:r/m (w)</td>
 		<td>ModRM:reg (r)</td>
-		<td>NA</td>
-		<td>NA</td>
+		<td>N/A</td>
+		<td>N/A</td>
 	</tr>
 </table>
 
 
 ### Description
+
 VPMOVDB down converts 32-bit integer elements in the source operand (the second operand) into packed bytes
 using truncation. VPMOVSDB converts signed 32-bit integers into packed signed bytes using signed saturation.
 VPMOVUSDB convert unsigned double-word values into unsigned byte values using unsigned saturation.
@@ -112,6 +113,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
 
 
 #### VPMOVDB instruction (EVEX encoded versions) when dest is a register
+
 ```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -119,7 +121,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← TruncateDoubleWordToByte (SRC[m+31:m])
-            ELSE 
+            ELSE
                 IF *merging-masking*
                             ; merging-masking
                     THEN *DEST[i+7:i] remains unchanged*
@@ -129,9 +131,9 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                 FI
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/4] ← 0;
 ```
 #### VPMOVDB instruction (EVEX encoded versions) when dest is memory
+
 ```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -145,6 +147,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
     ENDFOR
 ```
 #### VPMOVSDB instruction (EVEX encoded versions) when dest is a register
+
 ```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -152,7 +155,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateSignedDoubleWordToByte (SRC[m+31:m])
-            ELSE 
+            ELSE
                 IF *merging-masking*
                             ; merging-masking
                     THEN *DEST[i+7:i] remains unchanged*
@@ -160,11 +163,13 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                             ; zeroing-masking
                         DEST[i+7:i] ← 0
                 FI
+```
+```java
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/4] ← 0;
 ```
 #### VPMOVSDB instruction (EVEX encoded versions) when dest is memory
+
 ```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -178,6 +183,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
     ENDFOR
 ```
 #### VPMOVUSDB instruction (EVEX encoded versions) when dest is a register
+
 ```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
@@ -185,7 +191,7 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
         m ← j * 32
         IF k1[j] OR *no writemask*
             THEN DEST[i+7:i] ← SaturateUnsignedDoubleWordToByte (SRC[m+31:m])
-            ELSE 
+            ELSE
                 IF *merging-masking*
                             ; merging-masking
                     THEN *DEST[i+7:i] remains unchanged*
@@ -195,8 +201,10 @@ EVEX.vvvv is reserved and must be 1111b otherwise instructions will \#UD.
                 FI
         FI;
     ENDFOR
-    DEST[MAXVL-1:VL/4] ← 0;
-VPMOVUSDB instruction (EVEX encoded versions) when dest is memory
+```
+#### VPMOVUSDB instruction (EVEX encoded versions) when dest is memory
+
+```java
     (KL, VL) = (4, 128), (8, 256), (16, 512)
     FOR j ← 0 TO KL-1
         i ← j * 8
@@ -208,7 +216,9 @@ VPMOVUSDB instruction (EVEX encoded versions) when dest is memory
         FI;
     ENDFOR
 ```
+
 #### Intel C/C++ Compiler Intrinsic Equivalents
+
 ```java
 VPMOVDB __m128i _mm512_cvtepi32_epi8( __m512i a);
 VPMOVDB __m128i _mm512_mask_cvtepi32_epi8(__m128i s, __mmask16 k, __m512i a);
@@ -248,14 +258,14 @@ VPMOVDB __m128i _mm_maskz_cvtepi32_epi8( __mmask8 k, __m128i b);
 VPMOVDB void _mm_mask_cvtepi32_storeu_epi8(void * , __mmask8 k, __m128i b);
 ```
 ### SIMD Floating-Point Exceptions
-None
+
+None.
 
 ### Other Exceptions
 
-EVEX-encoded instruction, see Exceptions Type E6.
+Additionally:
 <p>#UD
 If EVEX.vvvv != 1111B.
 
  --- 
-<p align="right"><i>Source: Intel® Architecture Software Developer's Manual (May 2018)<br>Generated: 5-6-2018</i></p>
-
+<p align="right"><i>Source: Intel® 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes (Order Number 325462-091US, March 2026)<br>Generated: 7-6-2026</i></p>
